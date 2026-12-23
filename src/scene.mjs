@@ -4,6 +4,7 @@ import {RoomEnvironment} from './vendor/RoomEnvironment.js';
 import {assetUrl, readJson} from './assets.mjs';
 import {GARMENTS, WARDROBE, HAIRSTYLES, bodyMaterialGroups, socksCovered, deformSource, fitAttachment} from './state.mjs';
 import {paintTattooAtlas, installTattooShader} from './tattoos.mjs';
+import {captureGoldSrcSnapshot} from './goldsrc/snapshot.mjs';
 
 const PODIUM_TOP = .065;
 const HAIR = HAIRSTYLES.map(([key]) => key).filter(key => key !== 'none');
@@ -458,6 +459,8 @@ export class CharacterScene {
     if (this.viewMode === 'face') this.view('face');
     this.dirty = true;
   }
+
+  exportGoldSrcSnapshot(options) { return captureGoldSrcSnapshot(this, options); }
 
   view(name) {
     this.viewMode = name === 'reset' ? 'body' : name;

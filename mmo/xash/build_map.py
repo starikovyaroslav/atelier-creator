@@ -9,6 +9,8 @@ from struct import pack
 import argparse
 import json
 import subprocess
+import random
+import zlib
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,26 +35,39 @@ def entity(classname, **props):
     return "{\n"+f'"classname" "{classname}"\n'+"\n".join(f'"{k}" "{v}"' for k,v in props.items())+"\n}"
 
 def texture(name, colors, style):
-    im=Image.new("RGB",(64,64),colors[0]); d=ImageDraw.Draw(im)
+    im=Image.new("RGB",(128,128),colors[0]); d=ImageDraw.Draw(im)
+    rng=random.Random(zlib.crc32(name.encode()))
     if style=="floor":
-        for i in range(0,64,16):
-            d.line((i,0,i,63),fill=colors[1],width=1)
-            d.line((0,i,63,i),fill=colors[1],width=1)
-        d.line((0,30,63,30),fill=colors[2],width=3)
+        for y in range(0,128,32):
+            for x in range(0,128,32):
+                base=tuple(max(0,min(255,v+rng.randint(-8,8))) for v in colors[0]);d.rectangle((x+1,y+1,x+30,y+30),fill=base,outline=colors[1],width=1)
+                for a,b in [(x+4,y+4),(x+27,y+27)]:d.point((a,b),fill=colors[2])
+        d.line((0,63,127,63),fill=colors[2],width=2)
     elif style=="wall":
-        d.rectangle((1,1,62,62),outline=colors[1],width=2)
-        for j in (3,58):
-            for i in (3,58): d.rectangle((i,j,i+2,j+2),fill=colors[2])
-        d.line((0,44,63,44),fill=colors[2],width=3)
+        for y in range(0,128,64):
+            d.rectangle((1,y+1,126,y+62),outline=colors[1],width=3)
+            for i in (6,121):
+                for j in (y+6,y+57):d.ellipse((i-2,j-2,i+2,j+2),fill=colors[2])
+            d.line((0,y+46,127,y+46),fill=colors[2],width=1)
+        for _ in range(22):
+            x=rng.randrange(128);y=rng.randrange(96);length=rng.randrange(8,45)
+            d.line((x,y,x,min(127,y+length)),fill=tuple(max(0,v-14) for v in colors[0]),width=1)
     elif style=="mark":
-        d.rectangle((3,3,60,60),outline=colors[1],width=3)
-        d.line((20,30,44,30),fill=colors[2],width=5)
-        d.line((32,18,32,42),fill=colors[2],width=5)
+        d.rectangle((6,6,121,121),outline=colors[1],width=4)
+        d.line((40,60,88,60),fill=colors[2],width=6);d.line((64,36,64,84),fill=colors[2],width=6)
+    elif style=="window":
+        d.rectangle((5,3,122,124),fill=colors[1],outline=colors[2],width=2)
+        d.rectangle((13,7,114,120),fill=colors[0])
+        for x in range(20,120,27):d.rectangle((x,12,x+5,114),fill=colors[1])
+    elif style=="hazard":
+        for x in range(-128,256,48):d.polygon([(x,0),(x+20,0),(x+148,128),(x+128,128)],fill=colors[2])
+    for _ in range(1400):
+        x,y=rng.randrange(128),rng.randrange(128);pixel=im.getpixel((x,y));v=rng.randint(-12,12);d.point((x,y),fill=tuple(max(0,min(255,c+v)) for c in pixel))
     pal=im.quantize(colors=256); palette=bytes(pal.getpalette()[:768]).ljust(768,b"\0")
-    levels=[pal.resize((64>>i,64>>i),Image.Resampling.NEAREST).tobytes() for i in range(4)]
+    levels=[pal.resize((128>>i,128>>i),Image.Resampling.NEAREST).tobytes() for i in range(4)]
     offsets=[]; offset=40
     for level in levels: offsets.append(offset); offset+=len(level)
-    return pack("<16s6I",name.encode(),64,64,*offsets)+b"".join(levels)+pack("<H",256)+palette+b"\0\0"
+    return pack("<16s6I",name.encode(),128,128,*offsets)+b"".join(levels)+pack("<H",256)+palette+b"\0\0"
 
 def write_wad(path):
     textures=[
@@ -63,14 +78,17 @@ def write_wad(path):
       ("HIVE_GATE",((71,59,48),(38,40,40),(166,125,66)),"wall"),
       ("HIVE_PROP",((75,52,40),(38,37,37),(126,113,73)),"wall"),
       ("HIVE_TERM",((32,77,73),(109,156,135),(179,218,192)),"mark"),
-      ("HIVE_CEIL",((25,26,28),(28,29,31),(30,31,32)),"plain")]
+      ("HIVE_CEIL",((25,26,28),(28,29,31),(30,31,32)),"plain"),
+      ("HIVE_RIB",((46,40,36),(22,23,24),(104,84,55)),"wall"),
+      ("HIVE_WIN",((32,50,48),(25,31,31),(94,113,97)),"window"),
+      ("HIVE_STRIPE",((44,38,32),(23,24,24),(140,110,49)),"hazard")]
     pos=12; chunks=[]; directory=[]
     for name,colors,style in textures:
         data=texture(name,colors,style); chunks.append(data)
         directory.append(pack("<iiiBBH16s",pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
     path.write_bytes(pack("<4sii",b"WAD3",len(textures),pos)+b"".join(chunks)+b"".join(directory))
 
-def generate(directory):
+def generate(directory,authored_art=False):
     directory.mkdir(parents=True,exist_ok=True)
     write_wad(directory/"hive.wad")
     half=round(WORLD["size"]/2*UNITS_PER_METER)
@@ -98,9 +116,43 @@ def generate(directory):
     manifest=[]
     for key,mat in [("buildings","HIVE_BLD"),("barriers","HIVE_GATE"),("props","HIVE_PROP")]:
         for i,source in enumerate(WORLD[key]):
-            lo,hi=bounds(*source);world.append(box(lo,hi,mat))
+            lo,hi=bounds(*source);world.append(box(lo,hi,"CLIP" if authored_art and (key=="props" or (key=="barriers" and source[1]==-19)) else mat))
             manifest.append({"group":key,"index":i,"source":source,"goldsrc":[lo,hi]})
     world.append("}")
+    if authored_art:
+        # Raised original gantry locations from gothic.js. Keep these details
+        # non-solid, since the source server only defines ground collisions.
+        details=['{','"classname" "func_illusionary"']
+        def detail(x,z,w,d,y,h,tex):
+            lo=point(x-w/2,z+d/2,y);hi=point(x+w/2,z-d/2,y+h)
+            details.append(box(lo,hi,tex))
+        for z,y,w in [(20,9.5,34),(-3,12.6,34),(-30,13.3,29)]:
+            detail(0,z,w,3.2,y-.42,.84,"HIVE_BLD")
+            detail(0,z,w,3.4,y+.56,.18,"HIVE_GATE")
+            for side in [-1,1]:
+                for x in range(-int(w/2)+1,int(w/2),3):
+                    detail(x,z+side*1.7,.16,.16,y+.55,1.12,"HIVE_GATE")
+                detail(0,z+side*1.7,w,.18,y+1.6,.2,"HIVE_BLD")
+        for sign in [-1,1]:
+            for y,d in [(5.5,.65),(6.35,.35),(7.1,.28)]:
+                detail(sign*11.1,0,d,71,y-d/2,d,"HIVE_PROP")
+        # Repeating facade ribs and cornices, as in the source world renderer.
+        # Their collision is still solely the canonical rectangular building.
+        for x,z,w,d,h in WORLD["buildings"]:
+            inward=x+w/2+.09 if x<0 else x-w/2-.09
+            for y in range(4,int(h)-1,5):
+                detail(x,z,w+.22,d+.22,y,.24,"HIVE_RIB")
+                for longitudinal in range(-int(d/2)+1,int(d/2),3):
+                    detail(inward,z+longitudinal,.18,.9,y+.55,2.65,"HIVE_WIN")
+            for longitudinal in range(-int(d/2)+1,int(d/2),4):
+                detail(inward,z+longitudinal,.22,.27,2.4,max(3,h-3),"HIVE_RIB")
+            detail(x,z,w+.30,d+.30,h-.40,.4,"HIVE_RIB")
+            detail(x,z,w*.64,d*.7,h,2.6,"HIVE_RIB")
+        for x in [-4.3,4.3]:
+            detail(x,0,.35,78,.02,.025,"HIVE_STRIPE")
+
+        details.append("}")
+        world.extend(details)
     spawn=point(*WORLD["spawn"],1.1)
     world.append(entity("info_player_start",origin=" ".join(map(str,spawn)),angle=90))
     world.append(entity("info_player_deathmatch",origin=" ".join(map(str,spawn)),angle=90))
@@ -109,12 +161,15 @@ def generate(directory):
         for x in (-13,0,13):
             q=point(x,z,7.5)
             colors="175 206 220" if z<-21 else "249 198 139" if z<18 else "205 215 196"
-            world.append(entity("light",origin=" ".join(map(str,q)),_light=colors+" 1200"))
+            world.append(entity("light",origin=" ".join(map(str,q)),_light=colors+" 720"))
+    if authored_art:
+        for x,z,y,col in [(-7.9,8,4.6,"255 168 80"),(7.9,8,4.6,"80 213 191"),(-7.8,-10,4.6,"102 195 184"),(7.8,-10,4.6,"255 159 80"),(-3.9,-18,3.6,"255 158 84"),(3.9,-18,3.6,"255 158 84"),(0,20,9,"255 168 80"),(0,-30,12,"255 137 75")]:
+            world.append(entity("light",origin=" ".join(map(str,point(x,z,y))),_light=col+" 650"))
     for i,(x,z) in enumerate(WORLD["terminals"]):
         q=point(x,z,1.7)
         world.append(entity("info_target",targetname=f"hive_terminal_{i+1}",origin=" ".join(map(str,q))))
         world.append(entity("light",origin=" ".join(map(str,q)),_light="113 229 186 220"))
-    (directory/"hive_sector_07.map").write_text("\n".join(world)+"\n")
+    (directory/("hive_sector_07_art.map" if authored_art else "hive_sector_07.map")).write_text("\n".join(world)+"\n")
     (directory/"layout.json").write_text(json.dumps({"units_per_meter":UNITS_PER_METER,"axis":"x,-z,y","spawn":spawn,"obstacles":manifest},indent=2)+"\n")
     return manifest
 
@@ -122,10 +177,14 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--tools",type=Path,help="Directory with pinned VHLT hlcsg, hlbsp, hlvis, hlrad")
     parser.add_argument("--output",type=Path,default=ROOT/"xash/.build")
+    parser.add_argument("--authored-art",action="store_true",help="Use invisible prop collision brushes and original native Studio models")
     args=parser.parse_args()
-    dest=args.output.resolve();generate(dest)
+    dest=args.output.resolve();
+    if args.authored_art and not (dest/"art/manifest.json").is_file():raise FileNotFoundError("Run node mmo/xash/build_art.mjs first")
+    generate(dest,args.authored_art)
+    map_name="hive_sector_07_art" if args.authored_art else "hive_sector_07"
     if args.tools:
         for tool,flags in [("hlcsg",["-nowadtextures"]),("hlbsp",[]),("hlvis",["-fast"]),("hlrad",[])]:
-            subprocess.run([str((args.tools/tool).resolve()),*flags,"hive_sector_07.map"],cwd=dest,check=True)
-        print("BSP:",dest/"hive_sector_07.bsp")
+            subprocess.run([str((args.tools/tool).resolve()),*flags,map_name+".map"],cwd=dest,check=True)
+        print("BSP:",dest/(map_name+".bsp"))
 if __name__=="__main__":main()

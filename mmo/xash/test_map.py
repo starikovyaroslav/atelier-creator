@@ -27,7 +27,7 @@ class LayoutChecks(unittest.TestCase):
             self.assertTrue((out/'hive_sector_07.map').is_file())
             wad=(out/'hive.wad').read_bytes()
             self.assertEqual(wad[:4],b'WAD3')
-            self.assertEqual(struct.unpack_from('<i',wad,4)[0],8)
+            self.assertEqual(struct.unpack_from('<i',wad,4)[0],11)
     def test_targets_and_path_reachable_in_source(self):
         self.assertTrue(clear(*WORLD['spawn']))
         self.assertTrue(all(clear(0,z) for z in range(-39,40)))

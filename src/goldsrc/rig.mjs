@@ -34,39 +34,68 @@ export function createRig(parts) {
     }
     if(nz<.58)return pelvis;if(nz<.71)return spine;return chest;
   }
-  const sequences=[
-    {name:'idle',fps:12,frames:25,activity:1,channels:(bone,frame)=>{
-      const t=frame/24*Math.PI*2,a=Math.sin(t);const v=[0,0,0,0,0,0];
-      if(bone===tail)v[5]=.075*a;
-      if(bone===spine)v[3]=.018*a;if(bone===head){v[3]=-.018*a;v[5]=.04*Math.sin(t*.999);}
-      return v;
-    }},
-    {name:'walk',fps:16,frames:25,activity:3,channels:(bone,frame)=>{
-      const t=frame/24*Math.PI*2,a=Math.sin(t);const v=[0,0,0,0,0,0];
-      if(bone===pelvis)v[2]=.45*(1-Math.cos(2*t));
-      if(bone===chest)v[5]=a*.045;if(bone===tail)v[5]=.19*a;
-      for(const sign of [-1,1]){
-        const s=sides[sign],wave=a*sign;
-        if(bone===s.thigh)v[3]=.23*wave;
-        if(bone===s.shin)v[3]=-.16*Math.max(0,-wave);
-        if(bone===s.foot)v[3]=.08*Math.max(0,-wave);
-        if(bone===s.upper)v[3]=-.2*wave;
-        if(bone===s.fore)v[3]=-.07*Math.max(0,wave);
-      }
-      return v;
-    }}
-  ];
-  // HLSDK's standard player gait selects activities by numeric id and uses
-  // deep_idle by name. Reuse the authored cycles and add conservative fallbacks.
-  const idle=sequences[0],walk=sequences[1];
-  sequences.push({...walk,name:'run',fps:22,activity:4},
+  // Approximate the source Hive rig.js pose coefficients with the GoldSrc
+  // one-bone-per-vertex limit. The editor's A-pose is not the gameplay idle.
+  function idleChannels(bone,frame){
+    const t=frame/24*Math.PI*2,a=Math.sin(t),v=[0,0,0,0,0,0];
+    if(bone===tail)v[5]=.075*a;
+    if(bone===spine)v[3]=.018*a;if(bone===head){v[3]=-.018*a;v[5]=.04*Math.sin(t*.999);}
+    for(const sign of [-1,1]){
+      const s=sides[sign];
+      if(bone===s.upper)v[4]=sign*.48;
+      if(bone===s.fore)v[3]=.12;
+    }
+    return v;
+  }
+  function gait(bone,frame,run){
+    const t=frame/24*Math.PI*2,a=Math.sin(t)*(run?.72:.48),v=idleChannels(bone,frame);
+    if(bone===pelvis)v[2]=h*.007*Math.abs(Math.sin(t));
+    if(bone===chest)v[5]=a*.08;if(bone===tail)v[5]=.19*a;
+    for(const sign of [-1,1]){
+      const s=sides[sign],wave=a*sign;
+      if(bone===s.thigh)v[3]=-wave;
+      if(bone===s.shin)v[3]=-.9*Math.max(0,-wave);
+      if(bone===s.upper)v[3]=.7*wave;
+    }
+    return v;
+  }
+  function air(bone,frame){
+    const v=idleChannels(bone,frame);
+    if(bone===chest)v[3]=.08;
+    for(const sign of [-1,1]){
+      const s=sides[sign];
+      if(bone===s.thigh)v[3]=sign>0?.35:-.24;
+      if(bone===s.shin)v[3]=-.70;
+      if(bone===s.foot)v[3]=.15;
+      if(bone===s.upper){v[3]=.45;v[4]=0;}
+      if(bone===s.fore)v[3]=.60;
+    }
+    return v;
+  }
+  function kneel(bone,frame){
+    const v=idleChannels(bone,frame);
+    if(bone===pelvis)v[2]=-h*.255;
+    if(bone===chest)v[3]=-.12;
+    for(const sign of [-1,1]){
+      const s=sides[sign];
+      if(bone===s.thigh)v[3]=sign>0?1.4:-.10;
+      if(bone===s.shin)v[3]=sign>0?-1.40:-1.5;
+      if(bone===s.foot)v[3]=.12;
+      if(bone===s.upper)v[3]=.25;
+      if(bone===s.fore)v[3]=.57;
+    }
+    return v;
+  }
+  const idle={name:'idle',fps:12,frames:25,activity:1,channels:idleChannels},walk={name:'walk',fps:16,frames:25,activity:3,channels:(b,f)=>gait(b,f,false)};
+  const sequences=[idle,walk,{...walk,name:'run',fps:22,activity:4,channels:(b,f)=>gait(b,f,true)},
     {...idle,name:'deep_idle',activity:1},
-    {...walk,name:'crouch',activity:17,channels:(b,f)=>{const v=walk.channels(b,f);if(b===pelvis)v[2]-=5;return v;}},
-    {...idle,name:'crouch_idle',activity:18,channels:(b,f)=>{const v=idle.channels(b,f);if(b===pelvis)v[2]-=5;return v;}},
-    {...idle,name:'hop',activity:7,channels:(b,f)=>{const v=idle.channels(b,f);for(const side of Object.values(sides))if(b===side.shin)v[3]=-.18;return v;}},
-    {...idle,name:'leap',activity:8},
-    {...idle,name:'fall',activity:9},
-    {...idle,name:'land',activity:10});
+    {...walk,name:'crouch',activity:17,channels:(b,f)=>{const v=gait(b,f,false);if(b===pelvis)v[2]-=5;return v;}},
+    {...idle,name:'crouch_idle',activity:18,channels:kneel},
+    {...idle,name:'hop',activity:7,channels:air},
+    {...idle,name:'leap',activity:8,channels:air},
+    {...idle,name:'fall',activity:9,channels:air},
+    {...idle,name:'land',activity:10},
+    {...idle,name:'kneel',activity:18,channels:kneel}];
   function localVertex(position,bone){return position.map((v,k)=>v-bones[bone].world[k]);}
   function encodedChannel(seq,bone,channel) {
     const scale=bones[bone].scale[channel];return Array.from({length:seq.frames},(_,f)=>clamp(Math.round(seq.channels(bone,f)[channel]/scale),-32768,32767));

@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {mkdir} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+const root=fileURLToPath(new URL('../../',import.meta.url)),dir=join(root,'mmo/xash/.build');
+await mkdir(dir,{recursive:true});
+const bundle=join(dir,'build-art.mjs');
+await build({entryPoints:[join(root,'mmo/xash/build_art_entry.mjs')],bundle:true,platform:'node',format:'esm',outfile:bundle,alias:{three:join(root,'src/vendor/three.module.js')},logLevel:'error'});
+execFileSync(process.execPath,[bundle],{cwd:root,stdio:'inherit'});

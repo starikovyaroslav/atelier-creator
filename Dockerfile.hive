@@ -17,6 +17,6 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt
 COPY --from=builder /app/index.html /app/index.html
 COPY --from=builder /app/src /app/src
 COPY --from=builder /app/mmo /app/mmo
-ENV HIVE_XASH_DEFAULT=1 HIVE_REQUIRE_ACCESS=1 PYTHONUNBUFFERED=1
+ENV HIVE_XASH_DEFAULT=1 HIVE_REQUIRE_ACCESS=1 HIVE_COOKIE_SECURE=1 PORT=10000 PYTHONUNBUFFERED=1
 EXPOSE 10000
 CMD ["python","mmo/server.py","--host","0.0.0.0"]

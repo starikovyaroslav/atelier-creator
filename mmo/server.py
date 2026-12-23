@@ -24,6 +24,7 @@ HIVE_AUTH_ATTEMPTS=web.AppKey('hive_auth_attempts', dict)
 HIVE_COOKIE='hive_preview'
 HOSTED=bool(os.environ.get('RENDER') or os.environ.get('HIVE_REQUIRE_ACCESS'))
 XASH_DEFAULT=os.environ.get('HIVE_XASH_DEFAULT')=='1'
+SECURE_PREVIEW_COOKIE=os.environ.get('HIVE_COOKIE_SECURE')=='1' or bool(os.environ.get('RENDER'))
 
 def clear(x,z):
     return abs(x) <= WORLD['size']/2-RADIUS and abs(z) <= WORLD['size']/2-RADIUS and all(
@@ -210,7 +211,7 @@ def create_app():
         attempts.pop(ip,None);expiry=str(int(time.time()+8*3600))
         signature=hmac.new(req.app[HIVE_AUTH_SECRET],expiry.encode(),'sha256').hexdigest()
         response=web.json_response({'ok':True})
-        response.set_cookie(HIVE_COOKIE,expiry+'.'+signature,max_age=8*3600,httponly=True,secure=bool(os.environ.get('RENDER')) or req.secure,samesite='Strict',path='/xash/')
+        response.set_cookie(HIVE_COOKIE,expiry+'.'+signature,max_age=8*3600,httponly=True,secure=SECURE_PREVIEW_COOKIE or req.secure,samesite='Strict',path='/xash/')
         return response
     async def xash_index(req): return web.FileResponse(xash/'view/index.html')
     async def xash_map(req):

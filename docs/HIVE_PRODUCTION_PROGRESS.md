@@ -476,3 +476,53 @@ deployment `appgdep_6b2c053905148191a41363d6cbc5cda8`, source artifact
   Verified v7 live, owner-only, zero external visitors; previous stable
   preview untouched. P2 remains open: sound, physical actor consequences,
   archive mini-task, visual polish and human desktop playtest.
+
+### P2 archive interaction and consequence choreography (v8 candidate)
+- The physical hero archive console now has its own native interaction
+  target at (13.95, 7.5, -6.1), separate from Rem's briefing. Body pose,
+  floor, aim cone and unobstructed native trace required; three sequential
+  source/time/cause checks against structured log rows. Wrong answers
+  explain why; closing before signing resets the review and never awards
+  a receipt. Existing v2 save format, v1 migration and earned awards
+  remain unchanged. The in-game journal marks both Rem and archive.
+- Witness follows an authored, continuous route around the registration
+  queue through the gate only after the actual local server opening ACK.
+  Native Studio walk sequence, then gesture at service passage. Restored
+  admitted saves position Ivo at the endpoint without replaying rewards.
+  This is presentation choreography rather than autonomous NPC pathfinding.
+- Original Web Audio spatial cues: existing lift/cargo/registry hum,
+  archive relay oscillator and upper exhaust filtered-noise source; floor
+  and distance attenuation plus stereo pan. Distinct signed/invalid archive
+  and gate cues. No third-party recordings or voiced dialogue; hardware
+  listening review remains outstanding.
+- Build packaging now re-bundles the current loader and MDL export from
+  sources without downloading/replacing native WASM candidates. Stale
+  bundle reproducer caught before publication. Source commit
+  `a8abef8864a4954cb40e54c1224bb6185c0a8783`.
+- 16 arrival tests, 4 native motion tests, 1 hero manifest test, 97 editor
+  tests, 12 Python domain and 4 map tests pass; lint passes.
+- Native witness route PASS on exact candidate, including all three
+  archive steps, wrong choices, physical console collision, upper journal,
+  actual gate, Ivo moving from Z8.257 to -6.4 and native slot 1 walk
+  sequence, distinct epilogue, Continue, five audio sources; 0 JS errors,
+  0 sockets. Visual check at 720x480: final archive ledger and all options
+  visible without nested scrolling.
+- Exact candidate JS SHA-256
+  `73f56b80300497803f79c66752693746fdf5f2d8bd5a68a2a1e71bf5caafe0cd`,
+  source `38253550b504dfebe33eee67c1e80aee9c0f32b7`; same native
+  binaries and BSP as v7. Private Site source
+  `57833f0a9a1963841226c7f51da7246d9b31f5c3`, verified archive SHA
+  matches candidate; no external game archive. Legal native regression
+  in progress; publish only after PASS.
+- Legal complete native route PASS on the same candidate: real lift lands
+  (162 units), archive ledger and incorrect answers, solid cabinet,
+  service opening, actual gate, Ivo remains in queue, different epilogue,
+  reload Continue; 0 JS errors and sockets. Both routes use headless
+  relative mouse fallback; actual desktop mouse/RTX performance and audio
+  quality still await human review.
+- v8 owner-private deployment succeeded 2026-12-23 18:01 UTC,
+  deployment `appgdep_6b2c0c856bf881919cb277147e6ef1b3`; live v8 confirmed,
+  owner only and zero external visitors. Stable preview unchanged.
+  P2 remains open: native atmosphere/visual polish, first-person
+  permit/interaction presentation and post-gate consequence, desktop
+  playtest and approval.

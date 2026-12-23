@@ -128,3 +128,9 @@ button { border: 0; }
 .atelier__history { display: flex; gap: 6px; }
 .atelier__history button { width: 32px; height: 32px; padding: 0; background: transparent; border: 1px solid var(--atelier-line); color: var(--atelier-gold); font-size: 21px; }
 .atelier__history button:disabled { cursor: default; opacity: .25; }
+
+/* Secondary source-build-only action; never show hidden controls in the
+   self-contained offline build. */
+#export-goldsrc[hidden], #open-goldsrc[hidden] { display: none !important; }
+#open-goldsrc { color: #d2b47b; font-size: .8rem; white-space: nowrap; text-decoration: none; }
+#open-goldsrc:hover, #open-goldsrc:focus-visible { text-decoration: underline; }

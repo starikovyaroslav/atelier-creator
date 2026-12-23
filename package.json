@@ -19,7 +19,8 @@
     "wasm:prepare": "node tools/wasm-prepare.mjs",
     "test:wasm": "node tools/check-wasm-lab.mjs",
     "test:port:snapshot": "node tools/check-goldsrc-snapshot.mjs",
-    "test:port:models": "node tools/check-goldsrc-model-browser.mjs"
+    "test:port:models": "node tools/check-goldsrc-model-browser.mjs",
+    "test:port:flow": "node tools/check-atelier-game-flow.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

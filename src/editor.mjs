@@ -2,6 +2,7 @@ import {CharacterScene} from './scene.mjs';
 import {BODY_FIELDS, FACE_FIELDS, FACE_GROUPS, FACE_PRESETS, ALL_FIELDS, DEFORMATION_FIELD, TATTOO_FIELDS, TATTOOS, TATTOO_PLACES, HAIRSTYLES, ROBOT_OPTIONS, COLORS, DEFAULTS, WARDROBE, OUTFITS, initialState, setParameter, resetSection, applyPreset, applyFacePreset, applyOutfit, randomize} from './state.mjs';
 import {assetUrl} from './assets.mjs';
 import {AppearanceHistory} from './history.mjs';
+import {saveAppearance} from './goldsrc/transfer.mjs';
 
 const state = initialState();
 const history = new AppearanceHistory(state);
@@ -317,6 +318,36 @@ $('export').addEventListener('click', async () => {
     if (ready) { setEnabled(true); scene.controls.enabled = true; }
   }
 });
+// Only source/HTTP builds have the separate WASM runtime. The standalone
+// single-file editor keeps its original offline UX and does not fetch anything.
+if (globalThis.__ATELIER_ASSETS__ || location.protocol==='file:') {
+  $('export-goldsrc')?.remove(); $('open-goldsrc')?.remove();
+} else {
+  const button=$('export-goldsrc'),link=$('open-goldsrc');
+  button.hidden=false;
+  let modelModule; let importAttempt=0;
+  button.addEventListener('click',async()=>{
+    if(!ready||exporting)return;
+    exporting=true;setEnabled(false);scene.controls.enabled=false;
+    status('Подготовка игрового образа…');
+    try {
+      const url=new URL('../wasm-lab/runtime/model-export.js',import.meta.url).href;
+      modelModule??=await import(url+'?attempt='+importAttempt++);
+      const {encodeGoldSrcModel}=modelModule;
+      const snapshot=scene.exportGoldSrcSnapshot();
+      const result=await encodeGoldSrcModel(snapshot);
+      await saveAppearance({...result,state:snapshot.state});
+      link.hidden=false;
+      status('Образ GoldSrc сохранён · '+result.stats.triangles+' треугольников. Откройте игру.');
+      link.textContent='Открыть сохранённый образ ↗';
+    } catch(error) {
+      status('Не удалось подготовить образ GoldSrc. Проверьте npm run wasm:prepare. '+error.message);
+    } finally {
+      exporting=false;
+      if(ready){setEnabled(true);scene.controls.enabled=true;}
+    }
+  });
+}
 $('retry').addEventListener('click', start);
 $('undo').addEventListener('click', () => restoreHistory('undo'));
 $('redo').addEventListener('click', () => restoreHistory('redo'));

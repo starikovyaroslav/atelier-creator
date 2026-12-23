@@ -8,7 +8,7 @@ export const DECKS=Object.freeze([
  {id:'service',level:7.5,name:'Сервисный',label:'+7,5 м'}
 ]);
 const ZONE_LABELS={'lower-cargo':'Грузовая зона','arrival-landing':'Посадочная галерея','checkpoint':'Контроль','crossing':'Мост','service-landing':'Лестничный подход','upper-service':'Сервисный ярус','upper-bridge':'Верхний мост'};
-const PIN_NAMES={clerk:'Регистратор',worker:'Иво Грант',terminal:'Реестр',engineer:'Механик Рем',exit:'Служебный проход'};
+const PIN_NAMES={clerk:'Регистратор',worker:'Иво Грант',terminal:'Реестр',engineer:'Механик Рем',archive:'Архивный терминал',exit:'Служебный проход'};
 export function observedDeck(pose){
  if(!pose||!Number.isFinite(pose.y))return null;
  const nearest=DECKS.reduce((a,b)=>Math.abs(a.level-pose.y)<Math.abs(b.level-pose.y)?a:b);
@@ -17,7 +17,7 @@ export function observedDeck(pose){
 export function activeMapTargets(state){
  const stage=state?.stage,flags=state?.flags??{};
  const ids=stage==='arrival'?['clerk']:stage==='permit'?['exit']:stage==='investigate'?
-  !flags.hasEvidence?['worker','terminal']:!flags.auditReady?['engineer']:['clerk']:[];
+  !flags.hasEvidence?['worker','terminal']:!flags.auditReady?['engineer','archive']:['clerk']:[];
  return ids.map(id=>({...T[id],label:PIN_NAMES[id]}));
 }
 // Polylines are the authored service bypass, not a dynamic navigation mesh.
@@ -27,7 +27,7 @@ export function deckMap(id,state,pose){
  const r=layout.route;
  const route=deck.id==='landing'?
   [[r.queueCrossing[0],r.queueCrossing[2]],[r.queueOpening[0],r.queueOpening[2]],[r.crossingApproach[0],r.crossingApproach[2]],[r.stairEntry[0],r.crossing[2]],[r.stairEntry[0],r.stairEntry[2]],[layout.stair.x[0]+1,layout.stair.zEnd]]:
-  deck.id==='service'?[[r.stairTop[0],layout.stair.zEnd],[r.stairTop[0],T.engineer.z],[T.engineer.x,T.engineer.z]]:[];
+  deck.id==='service'?[[r.stairTop[0],layout.stair.zEnd],[r.stairTop[0],T.engineer.z],[T.engineer.x,T.engineer.z],[T.archive.x,T.archive.z]]:[];
  return {deck,zones:layout.zones.filter(z=>z.level===deck.level).map(z=>({...z,label:ZONE_LABELS[z.id]??z.id})),
   stairs:deck.id==='cargo'?null:{...layout.stair},route,
   pins:activeMapTargets(state).filter(t=>t.y===deck.level),

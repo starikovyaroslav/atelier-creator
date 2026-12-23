@@ -3,7 +3,7 @@
 // The existing Solo/CampaignWorld remains authoritative for the legacy map;
 // this chapter reuses progression/item rules and canonical permit puzzle.
 import layout from './atrium-layout.json' with {type:'json'};
-import {ARRIVAL_WORLD,ARRIVAL_TARGETS as TARGETS,ARRIVAL_ITEMS as ITEM,ARRIVAL_APPROACHES as APPROACHES,ARRIVAL_SEAL_CASE as SEAL} from './arrival-content.mjs';
+import {ARRIVAL_WORLD,ARRIVAL_TARGETS as TARGETS,ARRIVAL_ITEMS as ITEM,ARRIVAL_APPROACHES as APPROACHES,ARRIVAL_SEAL_CASE as SEAL,ARRIVAL_AUDIT as AUDIT} from './arrival-content.mjs';
 import {NativeMotionSample} from './native-motion.mjs';
 import {SCALE} from './fps-view.mjs';
 import {giveItem,removeItem,awardOnce} from './campaign-progress.mjs';
@@ -52,7 +52,7 @@ export class ArrivalChapter{
  changed(message){const p=this.snapshot(message);this.emit(p);return p;}
  targets(){
   const p=this.progress;if(p.stage==='arrival')return[TARGETS.clerk];
-  if(p.stage==='investigate')return[TARGETS.clerk,TARGETS.worker,TARGETS.terminal,TARGETS.engineer];
+  if(p.stage==='investigate')return[TARGETS.clerk,TARGETS.worker,TARGETS.terminal,TARGETS.engineer,TARGETS.archive];
   if(p.stage==='permit')return[TARGETS.exit];return[];
  }
  candidate(now=performance.now()){
@@ -91,23 +91,30 @@ export class ArrivalChapter{
   this.modal={id:target.id,anchor};const p=this.progress;let title,text,options=[];
   if(target.id==='clerk'){
    title='Регистратор VII';
-   if(p.stage==='arrival'){text='Смена уже открыта. Реестр объявил наряды недействительными, и людей оставят без хлебных жетонов. Получите временный наряд. Нужна действительная печать или показание задержанного, а на верхнем сервисном ярусе — независимая сверка времени у механика Рема.';options=[{id:'accept',label:'Получить временный наряд'}];}
+   if(p.stage==='arrival'){text='Смена уже открыта. Реестр объявил наряды недействительными, и людей оставят без хлебных жетонов. Получите временный наряд. Нужна действительная печать или показание задержанного, а на верхнем сервисном ярусе — сверка времени в архивном терминале.';options=[{id:'accept',label:'Получить временный наряд'}];}
    else{
-    text=p.items.auditReceipt?'Сверка принята. Расхождение устранили бы тихо, если оставить запись как есть. Или приложите показание Иво: он пройдёт, но за исправление придётся вычесть десять кредитов из вашего довольствия. Решайте.':'Без отметки сервисного узла я не имею права исправить реестр. Механик Рем на верхней галерее: перейдите мост справа, поднимитесь по лестнице.';
+    text=p.items.auditReceipt?'Сверка принята. Расхождение устранили бы тихо, если оставить запись как есть. Или приложите показание Иво: он пройдёт, но за исправление придётся вычесть десять кредитов из вашего довольствия. Решайте.':'Без отметки сервисного узла я не имею права исправить реестр. Механик Рем на верхней галерее подскажет, как сверить архивный терминал: перейдите мост справа, поднимитесь по лестнице.';
     options=APPROACHES.map(a=>({id:a.id,label:a.label,detail:a.detail,disabled:!p.items[a.needs]||!p.items.auditReceipt}));
    }
   }else if(target.id==='worker'){title='Иво Грант';text='Я стоял здесь с первой сирены. Смена — в шесть, а отметку внесли в 06:14. Теперь меня считают опоздавшим: отберут пайку, а дочери сегодня нечего будет есть. Механик на верхнем ярусе слышал тот же сигнал. Запиши моё показание, если решишь не проходить в одиночку.';options=[{id:'listen',label:'Записать свидетельство'}];}
   else if(target.id==='terminal'){title=SEAL.title;text=SEAL.text;options=SEAL.options.map(o=>({...o}));}
   else if(target.id==='engineer'){
    title='Архивный механик Рем';
-   text='Узел VII не подчиняется реестру. Вот журнал: 06:00 — сирена смены; 06:03 — отметка счётчика; 06:14 — пакет получен регистратором. По правилу допуск до 06:05 считается своевременным. Какой вывод внести в сверку?';
-   options=[{id:'audit-drift',label:'Счётчик вовремя; задержка при передаче в реестр.'},{id:'audit-late',label:'Счётчик зафиксировал опоздание рабочих.'},{id:'audit-missing',label:'В журнале нет отметки узла.'}];
+   text=p.items.auditReceipt?'Архив подписал сверку. Теперь у регистратора не получится списать всё на рабочих.':'Узел VII не подчиняется реестру. Видишь справа архивную консоль? Сначала найди время, когда счётчик отметил Иво, затем сравни его с регламентом и временем доставки. Без сверки сама печать ничего не доказывает.';
+   options=[{id:'brief',label:'Проверю архив'}];
+  }else if(target.id==='archive'){
+   if(p.items.auditReceipt){title='Архив VII · сверка подписана';text='Запись сохранена. Отметка узла 06:03; доставка 06:14. Вернитесь к регистратору.';options=[{id:'archive-close',label:'Закрыть архив'}];}
+   else{this.modal.auditStep=0;this.emitAudit();return true;}
   }else{
    title=p.decision==='witness'?'Проход VII · исправленная смена':'Проход VII · стандартный допуск';
-   text=p.decision==='witness'?'Иво уже по ту сторону ворот. Он молча поднимает руку: его имя восстановлено в списке, пайка сохранена. Регистратор удержал десять кредитов за переоформление.':'Ворота пропустили только ваш наряд. Иво остался у реестра, его отметка не изменена. Система начислила полное довольствие за соблюдение процедуры.';
+   text=p.decision==='witness'?'Ворота открыты для Иво: его имя восстановлено в списке, пайка сохранена. Теперь он может выйти к рабочему ярусу. Регистратор удержал десять кредитов за переоформление.':'Ворота пропустили только ваш наряд. Иво остался у реестра, его отметка не изменена. Система начислила полное довольствие за соблюдение процедуры.';
    options=[{id:'leave',label:'Продолжить'}];
   }
   this.emit({type:'arrival-modal',open:true,target:target.id,title,text,options});return true;
+ }
+ emitAudit(){
+  const index=this.modal.auditStep,step=AUDIT.steps[index];
+  this.emit({type:'arrival-modal',open:true,target:'archive',title:'АРХИВ VII · '+step.title,text:step.text,options:step.options,audit:{index,total:AUDIT.steps.length,rows:AUDIT.rows}});
  }
  close(message=''){this.modal=null;this.pending=null;this.emit({type:'arrival-modal',open:false});if(message)this.changed(message);}
  answer(option){
@@ -117,8 +124,12 @@ export class ArrivalChapter{
   else if(m.id==='terminal'&&p.stage==='investigate'){
    if(option!==SEAL.correct){this.emit({type:'arrival-feedback',message:'Убедитесь, что печать действительна и относится к сектору VII.'});return false;}
    giveItem(p,'sealEvidence');
-  }else if(m.id==='engineer'&&p.stage==='investigate'){
-   if(option!=='audit-drift'){this.emit({type:'arrival-feedback',message:'Сверьте отметку счётчика с пределом 06:05, а не с моментом получения пакета.'});return false;}
+  }else if(m.id==='engineer'&&p.stage==='investigate'&&option==='brief'){this.close();return true;}
+  else if(m.id==='archive'&&p.stage==='investigate'){
+   if(p.items.auditReceipt){if(option!=='archive-close')return false;this.close();return true;}
+   const step=AUDIT.steps[m.auditStep];
+   if(!step||option!==step.correct){this.emit({type:'arrival-feedback',message:step?.hint??'Откройте архив заново.'});return false;}
+   if(m.auditStep<AUDIT.steps.length-1){m.auditStep++;this.emitAudit();return true;}
    giveItem(p,'auditReceipt');
   }else if(m.id==='clerk'&&p.stage==='investigate'){
    const a=APPROACHES.find(x=>x.id===option);if(!a||!p.items[a.needs]||!p.items.auditReceipt)return false;

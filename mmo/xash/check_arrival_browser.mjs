@@ -137,7 +137,22 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.screenshot({path:out+'/service-sign.png',timeout:60000});
  await walkTo(-202,-324,20);await walkTo(432,-324,20);await walkTo(432,-180,12);await alignYaw(90);
  await p.keyboard.down('w');try{await p.waitForFunction(()=>+document.body.dataset.labPose.split(',')[2]>298,{},{timeout:45000});}finally{await p.keyboard.up('w');}
- await p.waitForTimeout(200);assert.ok(Math.abs((await pose())[2]-306)<8);await talk('engineer','Счётчик вовремя');assert.equal(await stage(),'investigate');assert.equal(await p.locator('body').getAttribute('data-arrival-audit-ready'),'true');
+ await p.waitForTimeout(200);assert.ok(Math.abs((await pose())[2]-306)<8);await talk('engineer','Проверю архив');assert.equal(await stage(),'investigate');assert.equal(await p.locator('body').getAttribute('data-arrival-audit-ready'),'false');
+ // Use the physical console from its front, with an actual native line
+ // trace. The mechanic cannot grant the receipt himself.
+ await walkTo(432,216,12);await face('archive');await p.keyboard.press('e');
+ await p.locator('.arrival-archive:not([hidden])').waitFor({timeout:30000});
+ assert.equal(await p.locator('.arrival-archive-table tbody tr').count(),3);
+ assert.match(await p.locator('.arrival-archive-status').textContent(),/1\/3/);
+ await p.getByRole('button',{name:'06:14 · Приём пакета'}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/прибытие/);
+ await p.getByRole('button',{name:'06:03 · Отметка счётчика'}).click();assert.match(await p.locator('.arrival-archive-status').textContent(),/2\/3/);
+ await p.getByRole('button',{name:'Опоздание',exact:true}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/06:05/);
+ await p.getByRole('button',{name:'Вовремя · до 06:05'}).click();assert.match(await p.locator('.arrival-archive-status').textContent(),/3\/3/);
+ assert.equal(await p.locator('body').getAttribute('data-arrival-audit-ready'),'false');
+ await p.screenshot({path:out+'/archive-ledger.png',timeout:60000});
+ await p.getByRole('button',{name:'Задержка передачи · 11 минут'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});
+ assert.equal(await p.locator('body').getAttribute('data-arrival-audit-ready'),'true');
+ await p.waitForFunction(()=>document.body.dataset.arrivalAudioSources==='5',{},{timeout:20000});
  await p.screenshot({path:out+'/upper-audit.png',timeout:60000});
  await grab();await p.keyboard.press('i');await p.locator('.arrival-journal:not([hidden])').waitFor();
  assert.equal(await p.locator('.arrival-map-drawing').getAttribute('data-map-level'),'service');
@@ -167,13 +182,19 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await walkTo(432,-324,20);await walkTo(-202,-324,20);await walkTo(-360,-324,20);
  await talk('clerk',approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво');
  await p.waitForFunction(()=>document.body.dataset.arrivalStage==='permit'&&document.body.dataset.arrivalGateNative==='true',{},{timeout:30000});
- assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);
+ assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);
+ if(approach==='witness'){
+  await p.waitForFunction(()=>{const z=Number(document.body.dataset.arrivalWorkerZ);return z<10.4&&z>-6.3&&document.body.dataset.arrivalWorkerGesture==='1';},{},{timeout:15000});
+  const first=Number(await p.locator('body').getAttribute('data-arrival-worker-z'));console.log('WITNESS_WALK_START',first);
+  await p.waitForFunction(z=>Number(document.body.dataset.arrivalWorkerZ)<z-.5,first,{timeout:15000});
+  await p.waitForFunction(()=>/HIVE_ACTOR_SEQUENCE 1 1/.test(document.querySelector('#log').textContent),{},{timeout:15000});
+ }else assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),T.worker.z);
  await p.screenshot({path:out+'/permit.png',timeout:60000});await grab();
  // Walk native geometry through the previously closed gate; do not set origin.
  await walkTo(-360,-100,18);await walkTo(-360,115,20);
- await talk('exit',null);if(approach==='witness')assert.equal(await p.locator('body').getAttribute('data-arrival-worker-gesture'),'3');await p.getByRole('button',{name:'Продолжить'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});assert.equal(await stage(),'complete');
+ await talk('exit',null);if(approach==='witness'){await p.waitForFunction(()=>document.body.dataset.arrivalWorkerArrived==='true'&&document.body.dataset.arrivalWorkerGesture==='3',{},{timeout:20000});assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),-6.4);console.log('WITNESS_WALK_FINISH',await p.locator('body').getAttribute('data-arrival-worker-z'));}await p.getByRole('button',{name:'Продолжить'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});assert.equal(await stage(),'complete');
  await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
- assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(sockets,0);assert.deepEqual(errors,[]);
- await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+ assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);assert.equal(sockets,0);assert.deepEqual(errors,[]);
+ await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

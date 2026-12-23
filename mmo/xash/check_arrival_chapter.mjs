@@ -23,7 +23,9 @@ for(const approach of ['legal','witness'])test('complete native arrival with '+a
  }
  assert.equal(interact(world,'clerk',280),true);assert.equal(world.answer(approach),false,'audit is independently required');world.close();
  at(world,'engineer',290,{floor:4.5});assert.equal(world.requestInteraction(291),null,'cannot inspect upper deck from below');
- assert.equal(interact(world,'engineer',300),true);const rem=events.at(-1);assert.equal(rem.title,'Архивный механик Рем');assert.deepEqual(rem.options.map(o=>o.id),['audit-drift','audit-late','audit-missing']);assert.equal(world.answer('audit-late'),false);assert.equal(world.answer('audit-drift'),true);assert.equal(world.progress.items.auditReceipt,1);
+ assert.equal(interact(world,'engineer',300),true);const rem=events.at(-1);assert.equal(rem.title,'Архивный механик Рем');assert.equal(world.answer('audit-drift'),false);assert.equal(world.answer('brief'),true);assert.equal(world.progress.items.auditReceipt,undefined);
+ assert.equal(interact(world,'archive',310),true);assert.equal(events.at(-1).audit.index,0);assert.equal(world.answer('audit-drift'),false,'cannot skip archive steps');assert.equal(world.answer('row-registry'),false);assert.equal(world.answer('row-counter'),true);assert.equal(events.at(-1).audit.index,1);assert.equal(world.answer('late'),false);assert.equal(world.answer('on-time'),true);assert.equal(events.at(-1).audit.index,2);assert.equal(world.answer('audit-late'),false);assert.equal(world.progress.items.auditReceipt,undefined);assert.equal(world.answer('audit-drift'),true);assert.equal(world.progress.items.auditReceipt,1);
+ assert.equal(interact(world,'archive',325),true);assert.equal(world.answer('archive-close'),true);assert.equal(world.progress.items.auditReceipt,1);
  assert.equal(interact(world,'clerk',350),true);
  const blocked=approach==='legal'?'witness':'legal';assert.equal(world.answer(blocked),false);
  assert.equal(world.answer(approach),true);assert.equal(world.progress.stage,'permit');assert.equal(world.progress.items.permit,1);assert.ok(!world.progress.items.entrySlip);
@@ -57,4 +59,11 @@ test('v1 investigation and admitted saves migrate without deleting evidence or d
  const i=new ArrivalChapter(()=>{},{storage:s});assert.ok(i.join({resume:true}));assert.equal(i.progress.items.testimony,1);assert.equal(i.progress.legacyPermit,false);assert.equal(i.progress.items.auditReceipt,undefined);assert.equal(JSON.parse(s.getItem(ARRIVAL_SAVE_KEY)).version,2);
  makeOld({stage:'complete',items:{permit:1,sealEvidence:1},reputation:{authority:2,residents:0},awards:{permit:true},decision:'legal',credits:50,xp:25,checkpoint:'service-passage',completed:true});
  const events=[],c=new ArrivalChapter(e=>events.push(e),{storage:s});assert.ok(c.join({resume:true}));assert.equal(c.progress.legacyPermit,true);assert.equal(c.progress.completed,true);assert.equal(c.progress.credits,50);assert.equal(c.progress.items.auditReceipt,undefined);assert.ok(events.some(e=>e.restore));assert.equal(readArrivalSave(s).status,'ready');
+});
+
+test('archive must be traced at correct deck and incomplete review resets without reward',()=>{
+ const s=storage(),world=new ArrivalChapter(()=>{},{storage:s});world.join({});interact(world,'clerk',100);world.answer('accept');
+ at(world,'archive',200,{floor:4.5});assert.equal(world.requestInteraction(201),null);
+ assert.equal(interact(world,'archive',250,{fraction:.4}),false);assert.equal(world.progress.items.auditReceipt,undefined);
+ assert.equal(interact(world,'archive',300),true);world.answer('row-counter');world.close();assert.equal(interact(world,'archive',400),true);assert.equal(world.modal.auditStep,0);assert.equal(world.answer('audit-drift'),false);assert.equal(readArrivalSave(s).save.progress.items.auditReceipt,undefined);
 });

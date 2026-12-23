@@ -196,3 +196,18 @@ body.atrium-preview[data-lab-ready="true"] .bottom details{display:none}
  .arrival-journal .arrival-close{margin-top:7px}
 }
 @media(max-width:559px){.arrival-journal .arrival-choices{grid-template-columns:1fr}.arrival-journal-items{max-height:36vh}.arrival-map-drawing{height:31vh}}
+
+/* Archive VII: physical console interaction with a readable event ledger.
+   Desktop-first but retains scrolling and keyboard focus at smaller sizes. */
+.arrival-archive .arrival-dialog{width:min(820px,100%);border-top:3px solid #85b7b0;border-left-color:#85b7b0;max-height:calc(100vh - 24px);overflow:auto}
+.arrival-archive .arrival-dialog-title{color:#a7d8cb;font-family:ui-monospace,monospace;font-size:clamp(16px,2vw,22px)}
+.arrival-archive .arrival-choices{max-height:none;overflow:visible}
+.arrival-archive-ledger{background:#101b1c;border:1px solid #43645f;padding:12px;min-width:0}
+.arrival-archive-status{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:.07em;color:#9ebeb2;margin-bottom:8px}
+.arrival-archive-table{border-collapse:collapse;width:100%;text-align:left;font-size:clamp(11px,1.4vw,14px);color:#e3e8d8}
+.arrival-archive-table th,.arrival-archive-table td{padding:7px 8px;border-bottom:1px solid #324744}
+.arrival-archive-table th{color:#96aea4;font-weight:600}
+.archive-time{font:600 13px ui-monospace,monospace;color:#e8c27d;white-space:nowrap}
+.arrival-archive .arrival-option{border-color:#4b6b63;color:#cde4d9;background:#203333}
+.arrival-archive .arrival-option:hover,.arrival-archive .arrival-option:focus-visible{border-color:#9dd6bf;outline-color:#9dd6bf}
+@media(max-height:600px){.arrival-archive .arrival-dialog{padding:13px}.arrival-archive .arrival-dialog-text{margin-bottom:8px;font-size:14px}.arrival-archive .arrival-choices{gap:6px}.arrival-archive .arrival-option{padding:7px 10px}.arrival-archive-table td,.arrival-archive-table th{padding:4px 6px}}

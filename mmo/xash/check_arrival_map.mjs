@@ -17,7 +17,7 @@ test('map markers are derived from chapter stage and evidence, not all interacta
  const ids=s=>activeMapTargets(s).map(x=>x.id);
  assert.deepEqual(ids({stage:'arrival'}),['clerk']);
  assert.deepEqual(ids({stage:'investigate',flags:{hasEvidence:false}}),['worker','terminal']);
- assert.deepEqual(ids({stage:'investigate',flags:{hasEvidence:true,auditReady:false}}),['engineer']);
+ assert.deepEqual(ids({stage:'investigate',flags:{hasEvidence:true,auditReady:false}}),['engineer','archive']);
  assert.deepEqual(ids({stage:'investigate',flags:{hasEvidence:true,auditReady:true}}),['clerk']);
  assert.deepEqual(ids({stage:'permit'}),['exit']);
  assert.deepEqual(ids({stage:'complete'}),[]);
@@ -27,5 +27,5 @@ test('service bypass and stairs use authored dimensions',()=>{
  assert.deepEqual(a.route.slice(0,3),[[-10,9],[-7.8,9],[-5.6,9]]);
  assert.equal(a.stairs.steps,10);assert.equal(a.pins.length,0);
  assert(a.zones.some(z=>z.id==='crossing'));
- const b=deckMap('service',{},null);assert(b.zones.some(z=>z.id==='upper-bridge'));assert.equal(b.route.at(-1)[1],-7.2);
+ const b=deckMap('service',{},null);assert(b.zones.some(z=>z.id==='upper-bridge'));assert.equal(b.route.at(-1)[1],-6.1);
 });

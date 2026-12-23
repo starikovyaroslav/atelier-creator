@@ -15,11 +15,26 @@ function shuttle(s,a,b,seconds,pause){
   yaw:face((b[0]-a[0])*(forward?1:-1),(b[1]-a[1])*(forward?1:-1)),sequence:moving?1:0};
 }
 
-export function ambientActor(id,base,seconds,{talking=false,player=null,workerAdmitted=false}={}){
+// The witness walks a physically authored clear lane, around the clerk
+// and through the gate only after the native server acknowledges opening.
+// The first second allows the vertical brush to clear the actor's head.
+const WORKER_WAYPOINTS=Object.freeze([[-10.9,10.5],[-11.75,9.5],[-11.75,4.0],[-11.75,2.4],[-10,1.3],[-10,-6.4]]);
+const WORKER_SPEED=2.15;
+export function workerRoute(seconds){
+ let remaining=Math.max(0,seconds-1)*WORKER_SPEED;
+ for(let i=1;i<WORKER_WAYPOINTS.length;i++){
+  const a=WORKER_WAYPOINTS[i-1],b=WORKER_WAYPOINTS[i],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
+  if(remaining<length){const u=remaining/length;return{x:a[0]+u*dx,z:a[1]+u*dz,yaw:face(dx,dz),sequence:seconds>1?1:0,arrived:false};}
+  remaining-=length;
+ }
+ return{x:-10,z:-6.4,yaw:Math.PI,sequence:0,arrived:true};
+}
+
+export function ambientActor(id,base,seconds,{talking=false,player=null,workerAdmitted=false,workerTravel=0}={}){
  const [x,y,z,yaw]=base;
  const t=Number.isFinite(seconds)?Math.max(0,seconds):0;
  let pose={x,y,z,yaw,sequence:0};
- if(id==='worker'&&workerAdmitted)pose={...pose,x:-10,z:-6.4};
+ if(id==='worker'&&workerAdmitted)pose={...pose,...workerRoute(workerTravel)};
  if(id==='cargo')pose={...pose,...shuttle(t,[1.5,-9],[4.5,-9],4.5,2.4)};
  if(id==='upper')pose={...pose,...shuttle(t+2,[12.8,-9],[12.8,-13.6],6.5,2)};
  // Waiting residents look toward the kiosk or one another, then settle.
@@ -29,7 +44,7 @@ export function ambientActor(id,base,seconds,{talking=false,player=null,workerAd
   pose.yaw=yaw+.36*Math.sin((t+phase)*tau/13);
   if(cycle>7.5&&cycle<9.0)pose.sequence=3;
  }
- if(talking){
+ if(talking&&!(id==='worker'&&workerAdmitted&&!pose.arrived)){
   pose.sequence=3;
   if(player&&Number.isFinite(player.x)&&Number.isFinite(player.z))
    pose.yaw=face(player.x-pose.x,player.z-pose.z);

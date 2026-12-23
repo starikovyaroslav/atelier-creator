@@ -43,13 +43,13 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   if(bytes.length>2*1024*1024||String.fromCharCode(...bytes.subarray(0,4))!=='IDST'||await sha(bytes)!==item.sha)throw Error('Модель '+style+' не прошла сверку');
   fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);
  }
- const ambientStart=performance.now();
+ const ambientStart=performance.now();let workerDepartureAt=null,workerRestored=false,gateAcknowledged=false,gateRestored=false;
  function drawActors(view){
   engine.em.command('hive_begin');
   const seconds=(performance.now()-ambientStart)/1000,player=ready?chapter.motion.current():null;
   actorRoster.forEach(([style,x,y,z,yaw,id],slot)=>{
-   const a=ambientActor(id,[x,y,z,yaw],seconds,{talking:modal?.target===id||(modal?.target==='exit'&&id==='worker'&&state?.flags.workerAdmitted),player,workerAdmitted:state?.flags.workerAdmitted});
-   if(id==='worker'){body.dataset.arrivalWorkerZ=String(a.z);body.dataset.arrivalWorkerGesture=String(a.sequence);}
+   const a=ambientActor(id,[x,y,z,yaw],seconds,{talking:modal?.target===id||(modal?.target==='exit'&&id==='worker'&&state?.flags.workerAdmitted),player,workerAdmitted:state?.flags.workerAdmitted,workerTravel:workerRestored?Infinity:workerDepartureAt===null?0:Math.max(0,(performance.now()-workerDepartureAt)/1000)});
+   if(id==='worker'){body.dataset.arrivalWorkerZ=String(a.z);body.dataset.arrivalWorkerX=fmt(a.x);body.dataset.arrivalWorkerGesture=String(a.sequence);body.dataset.arrivalWorkerArrived=String(a.arrived===true);}
    if(id==='cargo')body.dataset.arrivalCargoX=fmt(a.x);
    if(id==='upper')body.dataset.arrivalUpperZ=fmt(a.z);
    engine.em.command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence].join(' '));
@@ -78,7 +78,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  function currentGoal(packet=state){
   if(packet?.stage!=='investigate')return goals[packet?.stage]??'';
   if(!packet.flags.hasEvidence)return 'Проверьте реестр или выслушайте Иво.';
-  if(!packet.flags.auditReady)return 'Сервисный ярус +7,5 м: проход «СЕРВИС VII» у очереди, мост и лестница. Найдите Рема.';
+  if(!packet.flags.auditReady)return 'Сервисный ярус +7,5 м: проход «СЕРВИС VII» у очереди, мост и лестница. Сверьте архивный терминал рядом с Ремом.';
   return 'Вернитесь к регистратору. Выберите, чей наряд подтвердить.';
  }
  function menuVisible(){return Boolean(modal)||inventory||paused;}
@@ -89,7 +89,15 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   body.dataset.arrivalTarget=t?.id??'';
  }
  function openModal(packet){
-  modal=packet;layer.setAttribute('aria-label','Разговор');release();close.textContent='Закрыть';heading.textContent=packet.title;text.textContent=packet.text;feedback.textContent='';choices.replaceChildren();
+  modal=packet;layer.classList.toggle('arrival-archive',Boolean(packet.audit));layer.setAttribute('aria-label',packet.audit?'Архив и сверка':'Разговор');release();close.textContent='Закрыть';heading.textContent=packet.title;text.textContent=packet.text;feedback.textContent='';choices.replaceChildren();
+  if(packet.audit){
+   const log=el('section','arrival-archive-ledger');log.setAttribute('aria-label','Журнал событий узла');
+   const strap=el('div','arrival-archive-status','УЗЕЛ VII / АВТОНОМНЫЙ ЖУРНАЛ · СВЕРКА '+(packet.audit.index+1)+'/'+packet.audit.total);
+   const table=el('table','arrival-archive-table'),thead=el('thead',''),tr=el('tr','');
+   ['Время','Источник','Запись'].forEach(v=>tr.append(el('th','',v)));thead.append(tr);table.append(thead);
+   const tbody=el('tbody','');for(const row of packet.audit.rows){const r=el('tr','');for(const [i,v] of [row.time,row.source,row.record].entries())r.append(el('td',i===0?'archive-time':'',v));tbody.append(r);}table.append(tbody);log.append(strap,table);choices.append(log);
+   audio?.notify?.('archive');
+  }
   for(const o of packet.options){const b=el('button','arrival-option',o.label);b.type='button';b.disabled=o.disabled===true;
    if(o.detail)b.append(el('small','',o.detail));b.addEventListener('click',()=>{chapter.answer(o.id);});choices.append(b);}
   layer.hidden=false;(choices.querySelector('button:not([disabled])')??close).focus();updateHUD();drawActors();
@@ -159,14 +167,14 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  close.addEventListener('click',dismiss);
  const chapter=new ArrivalChapter(packet=>{
   if(packet.type==='arrival-state'){
-   state=packet;body.dataset.arrivalStage=packet.stage;body.dataset.arrivalDecision=packet.decision??'';body.dataset.arrivalPermit=String(packet.flags.permit);body.dataset.arrivalAuditReady=String(packet.flags.auditReady);
-   if(packet.message&&packet.stage==='permit')audio?.notify?.('success');goal.textContent=currentGoal(packet);save.textContent=packet.saveStatus==='saved'?'Сохранено':'Сохранение недоступно';drawActors();updateHUD();
+   const prior=state;state=packet;if(!prior&&resume&&packet.flags.workerAdmitted)workerRestored=true;if(packet.flags.workerAdmitted&&!workerRestored&&gateAcknowledged&&workerDepartureAt===null)workerDepartureAt=performance.now();body.dataset.arrivalStage=packet.stage;body.dataset.arrivalDecision=packet.decision??'';body.dataset.arrivalPermit=String(packet.flags.permit);body.dataset.arrivalAuditReady=String(packet.flags.auditReady);
+   if(packet.stage==='permit'&&prior?.stage!=='permit')audio?.notify?.('success');if(packet.flags.auditReady&&!prior?.flags.auditReady&&prior)audio?.notify?.('archiveSigned');goal.textContent=currentGoal(packet);save.textContent=packet.saveStatus==='saved'?'Сохранено':'Сохранение недоступно';drawActors();updateHUD();
   }
   if(packet.type==='arrival-modal'){
-   if(packet.open)openModal(packet);else{modal=null;layer.hidden=true;feedback.textContent='';updateHUD();drawActors();focusCapture();}
+   if(packet.open)openModal(packet);else{modal=null;layer.hidden=true;layer.classList.remove('arrival-archive');feedback.textContent='';updateHUD();drawActors();focusCapture();}
   }
-  if(packet.type==='arrival-feedback')feedback.textContent=packet.message;
-  if(packet.type==='arrival-native-effect'&&packet.id==='hive_arrival_exit')engine.em.command('hive_arrival_gate');
+  if(packet.type==='arrival-feedback'){feedback.textContent=packet.message;audio?.notify?.('failure');}
+  if(packet.type==='arrival-native-effect'&&packet.id==='hive_arrival_exit'){gateRestored=packet.restore===true;engine.em.command('hive_arrival_gate');}
  });
  if(!chapter.join({resume}))throw Error('Сохранение «Прибытия» недоступно');
  if(!resume){
@@ -209,7 +217,10 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  document.addEventListener('visibilitychange',()=>{if(document.hidden){release();chapter.save();}});
  function onEngineLine(line){
   if(line.includes('HIVE_NATIVE_POSE')||line.includes('HIVE_NATIVE_TRACE')){chapter.observeEngineLine(line);const p=chapter.motion.current();if(p){audio?.arrivalState?.(p,state?.flags);updateJournalPose(p);}updateHUD();}
-  if(line.includes('HIVE_ARRIVAL_GATE_NATIVE'))body.dataset.arrivalGateNative='true';
+  if(line.includes('HIVE_ARRIVAL_GATE_NATIVE')){
+   body.dataset.arrivalGateNative='true';if(!gateAcknowledged&&!gateRestored)audio?.notify?.('gate');gateAcknowledged=true;
+   if(state?.flags.workerAdmitted&&!workerRestored&&workerDepartureAt===null)workerDepartureAt=performance.now();
+  }
  }
  function handleKey(event){
   if(!ready)return false;

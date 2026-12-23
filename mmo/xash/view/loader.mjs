@@ -3,6 +3,7 @@ import {getAppearance,asPlayerModel} from '../../../src/goldsrc/transfer.mjs';
 import {installFPSLookCapture} from './fps-input.mjs';
 import {createOnlineGame} from './online.mjs';
 import {createArrivalRuntime} from './arrival-runtime.mjs';
+import {installArrivalLookGate} from './arrival-input.mjs';
 import {ArrivalLiftMotion} from './arrival-lift.mjs';
 import {readArrivalSave} from './arrival-chapter.mjs';
 import {setupCampaignMenu} from './campaign-menu.mjs';
@@ -39,6 +40,7 @@ if(atriumRequested){
 if(campaignRequested&&params.get('fps')==='1'&&!matchMedia('(pointer: coarse)').matches)installFPSLookCapture(canvas);
 const settings=readSettings(),audio=createCampaignAudio(settings);
 const arrivalLift=storyRequested?new ArrivalLiftMotion():null;
+if(storyRequested)installArrivalLookGate(canvas);
 if(storyRequested){
  document.title='УЛЕЙ · Прибытие';document.querySelector('header .mode').textContent='СЕКТОР VII · ПРИБЫТИЕ';
  document.querySelector('.panel h1').textContent='Прибытие';document.querySelector('.panel small').textContent='ОПЫТНЫЙ СЮЖЕТНЫЙ СРЕЗ';
@@ -120,7 +122,7 @@ async function start(load){
       engine.em.command('bind e +use');engine.em.command('bind l hive_lab_light');engine.em.command('bind t hive_lab_trace');engine.em.command('bind LEFTARROW +left');engine.em.command('bind RIGHTARROW +right');
       for(const cmd of ['unbind MOUSE1','unbind MOUSE2','hud_draw 0','default_fov 90','sensitivity 2','cl_forwardspeed 120','cl_backspeed 120','cl_sidespeed 120'])engine.em.command(cmd);
       document.body.dataset.labReady='true';
-      if(storyRequested){$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,audio,settings,liftMotion:arrivalLift}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
+      if(storyRequested){engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,audio,settings,liftMotion:arrivalLift}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
       else $('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
     }else if(bridgeRequested){
       engine.em.command('hive_ping');engine.em.command('hive_begin');

@@ -36,6 +36,7 @@ bool enabled=false,collecting=false,nativeActors=false;
 bool atmosphere=false,sectorPower=false,ambientParticles=false;
 float lastSteam=0;
 bool labEnabled=false,labLightRight=false,labMaterialLighting=false,atriumLighting=false;
+bool arrivalLookMode=false,arrivalLookEnabled=false;float arrivalLookAfter=0;
 float lastLabTelemetry=-1;
 float labFrameMs[120]={};int labFrameCount=0;
 float labEye[3]={},labAngles[3]={};
@@ -77,6 +78,13 @@ void camera(){
 void commit(){if(!collecting)return;active=staged;collecting=false;enabled=true;nativeActors=false;}
 void nativeCommit(){if(!collecting||!labEnabled)return;active=staged;collecting=false;enabled=false;nativeActors=true;}
 void arrivalGate(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("hive_arrival_gate_open");}
+void arrivalLook(){
+    if(!labEnabled||!atriumLighting||gEngfuncs.Cmd_Argc()!=2)return;
+    float value;if(!number(arg(1),value)||(value!=0&&value!=1))return;
+    arrivalLookMode=true;arrivalLookEnabled=value==1;
+    arrivalLookAfter=arrivalLookEnabled?gEngfuncs.GetClientTime()+.15f:0;
+    gEngfuncs.Con_Printf("HIVE_ARRIVAL_LOOK %d\n",arrivalLookEnabled?1:0);
+}
 void arrivalLiftStart(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("hive_arrival_lift_start");}
 void arrivalLiftSample(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("hive_arrival_lift_sample");}
 void arrivalCameraUpdate(){
@@ -172,7 +180,7 @@ void drawAtriumLights(){
         dl->die=gEngfuncs.GetClientTime()+.2f;dl->decay=0;dl->minlight=0;
     }
 }
-void clear(){nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
+void clear(){arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
 
 void Hive_Init(){
@@ -184,6 +192,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_commit",commit);
     gEngfuncs.pfnAddCommand("hive_native_commit",nativeCommit);
     gEngfuncs.pfnAddCommand("hive_arrival_gate",arrivalGate);
+    gEngfuncs.pfnAddCommand("hive_arrival_look",arrivalLook);
     gEngfuncs.pfnAddCommand("hive_arrival_lift_start",arrivalLiftStart);
     gEngfuncs.pfnAddCommand("hive_arrival_lift_sample",arrivalLiftSample);
     gEngfuncs.pfnAddCommand("hive_arrival_camera",arrivalCameraUpdate);
@@ -196,6 +205,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_native_trace",nativeTraceTarget);
 }
 bool Hive_Active(){return enabled;}
+bool Hive_ArrivalLookAllowed(){return !arrivalLookMode||(arrivalLookEnabled&&gEngfuncs.GetClientTime()>=arrivalLookAfter);}
 void Hive_ApplyCamera(ref_params_s *params){
     if(!enabled)return;
     // View originates from the confirmed MMO position, not the local HL spawn.

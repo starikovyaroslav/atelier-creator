@@ -371,3 +371,38 @@ from already published preview v1; no change to old stable campaign).
   physical performance. Expand downstream consequence with one meaningful
   in-world task, if needed to reach the human-playtest 7–15min goal.
   Real RTX 4060 desktop review and art/UX acceptance still mandatory.
+
+### P2 · Journal/deck schematic and native input isolation
+
+- Original industrial journal: three selectable deck tabs (cargo 0,
+  landing +4.5, service +7.5); authored zone rectangles/stairs/service
+  bypass; active objectives from domain stage; actual observed native
+  feet position and orientation, only on the correct level, with
+  stale/unavailable pose treated as unavailable. Inventory, evidence and
+  reputations alongside. Landscape schematic, clearly not a collision
+  map or dynamic pathfinding. Keyboard tab navigation/focus wrapping,
+  Escape close and explicit recapture.
+- Initial DOM-only gate still produced a small real native drift on
+  recapture. Fixed in pinned SDK FWGS mouse path: story-only
+  `hive_arrival_look 0/1` closes the native relative-look accumulator
+  while unlocked/cinematic/menu, clears queued relative deltas in
+  IN_Move, and briefly gates the transition on capture. DOM gate installed
+  before SDL as an additional guard. Legacy FPS/solo/lab unaffected.
+- Exact candidate native client SHA-256
+  `fbb4681ff3b3811e23fcbda0882e57c0bf4c00f24e14376a0697afcfdb345ce3`,
+  JS bundle `d8ba828980b6caa27c6c3f94164fdc9d31f6ae5c95f9a026b4f791a3c1dcb007`;
+  same tested BSP/server/renderer as v5.
+- Actual headless WASM UI proof both routes: I opens journal, native map
+  marker matches world x/z and correct deck, mouse traverses menu,
+  service tab click/keyboard navigation works, actual yaw/pitch exactly
+  unchanged before/after journal (0°,90° → 0°,90°), pause recapture
+  assertion passes. Locked look responds in actual SDK via synthetic
+  relative mouse event fallback because headless CDP movement did not
+  produce usable relative movement. This is native input-path proof,
+  NOT physical mouse/RTX confirmation. 17 focused domain/map/native
+  tests, 97 editor, 12 Python domain, 4 map tests and lint PASS.
+- Exact candidate both expanded native story paths completed including bridge,
+  ascent, audit, descent, gate, distinct ending and reload Continue; both
+  journalMap=true/noUnlockedLookDrift=true, 0 errors, 0 sockets. User-facing
+  private preview prepared; P2 remains open for art, sound, further meaningful
+  gameplay and physical desktop acceptance.

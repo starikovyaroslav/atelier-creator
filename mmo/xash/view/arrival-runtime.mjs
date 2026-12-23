@@ -4,12 +4,14 @@ import {ArrivalChapter} from './arrival-chapter.mjs';
 import {ARRIVAL_TARGETS as T} from './arrival-content.mjs';
 import {ambientActor} from './arrival-ambient.mjs';
 import {writeSettings} from './campaign-settings.mjs';
+import {createArrivalMap} from './arrival-map.mjs';
+import {cycleMenuFocus} from './arrival-input.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 const fmt=n=>Number(n).toFixed(3);
 export async function createArrivalRuntime(engine,canvas,{resume=false,audio,settings,liftMotion}={}){
- const body=document.body;body.classList.add('arrival-story');let state=null,modal=null,inventory=false,paused=false,ready=false,wasLocked=false;
+ const body=document.body;body.classList.add('arrival-story');let state=null,modal=null,inventory=false,paused=false,ready=false,wasLocked=false,journalMap=null,journalPose=null;
  const hud=el('aside','arrival-hud'),title=el('div','arrival-zone','СЕКТОР VII / ПРИБЫТИЕ'),goal=el('div','arrival-goal'),save=el('small','arrival-save');hud.append(title,goal,save);const controls=el('div','arrival-control-hint','WASD · движение   E · действие   I · журнал   Esc · меню');controls.hidden=true;
  const reticle=el('span','fps-reticle');reticle.hidden=true;reticle.setAttribute('aria-hidden','true');
  const prompt=el('span','fps-use');prompt.hidden=true;
@@ -17,7 +19,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  const layer=el('section','arrival-dialog-layer');layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','Диалог');
  const panel=el('div','arrival-dialog'),heading=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),feedback=el('p','arrival-feedback');
  const close=el('button','arrival-close','Закрыть');close.type='button';panel.append(heading,text,choices,feedback,close);layer.append(panel);body.append(hud,reticle,prompt,capture,layer,controls);
- const release=()=>{for(const cmd of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])engine.em.command(cmd);if(document.pointerLockElement===canvas)document.exitPointerLock();};
+ const release=()=>{engine.em.command('hive_arrival_look 0');for(const cmd of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])engine.em.command(cmd);if(document.pointerLockElement===canvas)document.exitPointerLock();};
  const grab=()=>{if(!ready||modal||inventory||paused)return;canvas.focus();try{canvas.requestPointerLock()?.catch?.(()=>{capture.textContent='Нажмите снова для обзора';});}catch{capture.textContent='Захват мыши недоступен';}};
  capture.addEventListener('click',grab);
  const actorRoster=[
@@ -87,17 +89,35 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   body.dataset.arrivalTarget=t?.id??'';
  }
  function openModal(packet){
-  modal=packet;release();close.textContent='Закрыть';heading.textContent=packet.title;text.textContent=packet.text;feedback.textContent='';choices.replaceChildren();
+  modal=packet;layer.setAttribute('aria-label','Разговор');release();close.textContent='Закрыть';heading.textContent=packet.title;text.textContent=packet.text;feedback.textContent='';choices.replaceChildren();
   for(const o of packet.options){const b=el('button','arrival-option',o.label);b.type='button';b.disabled=o.disabled===true;
    if(o.detail)b.append(el('small','',o.detail));b.addEventListener('click',()=>{chapter.answer(o.id);});choices.append(b);}
-  layer.hidden=false;choices.querySelector('button:not([disabled])')?.focus();updateHUD();drawActors();
+  layer.hidden=false;(choices.querySelector('button:not([disabled])')??close).focus();updateHUD();drawActors();
  }
  function inventoryShow(){
-  if(modal||paused)return;inventory=true;close.textContent='Закрыть';chapter.pause(true);release();heading.textContent='Журнал и вещи';text.textContent=currentGoal();choices.replaceChildren();
-  const info=el('p','arrival-balance',(state?.credits??0)+' кр. · '+(state?.xp??0)+' XP · Власть '+(state?.reputation.authority??0)+' · Жители '+(state?.reputation.residents??0));choices.append(info);
-  for(const item of state?.items??[]){const p=el('div','arrival-item',item.name);p.append(el('small','',item.description));choices.append(p);}
+  if(modal||paused||inventory)return;
+  // Capture the last fresh native pose before releasing input. Subsequent
+  // native telemetry updates the marker if the moving hull settles.
+  journalPose=chapter.motion.current();
+  inventory=true;close.textContent='Закрыть журнал';chapter.pause(true);release();heading.textContent='Журнал смены';text.textContent=currentGoal();choices.replaceChildren();
+  layer.classList.add('arrival-journal');layer.setAttribute('aria-label','Журнал и план Атриума');
+  journalMap=createArrivalMap(state,journalPose);
+  const items=el('section','arrival-journal-items');
+  const label=el('h3','arrival-inventory-title','Доказательства и довольствие');
+  const info=el('p','arrival-balance',(state?.credits??0)+' кр. · '+(state?.xp??0)+' XP · Власть '+(state?.reputation.authority??0)+' · Жители '+(state?.reputation.residents??0));
+  items.append(label,info);
+  for(const item of state?.items??[]){const p=el('div','arrival-item',item.name);p.append(el('small','',item.description));items.append(p);}
+  if(!(state?.items?.length))items.append(el('p','arrival-journal-empty','Пока нет полученных документов.'));
+  choices.append(journalMap.root,items);
   feedback.textContent='';layer.hidden=false;close.focus();updateHUD();
  }
+ function updateJournalPose(pose){
+  if(!journalMap||!inventory||!pose)return;
+  if(!journalPose||Math.hypot(pose.x-journalPose.x,pose.y-journalPose.y,pose.z-journalPose.z)>.035||Math.abs(pose.yaw-journalPose.yaw)>.035){
+   journalPose=pose;journalMap.update(state,pose);
+  }
+ }
+ function focusCapture(){if(ready&&!menuVisible()&&document.pointerLockElement!==canvas)capture.focus({preventScroll:true});}
  function applySettings(){
   if(!settings)return;
   engine.em.command('sensitivity '+fmt(2*settings.sensitivity));
@@ -108,7 +128,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  function pauseShow(){
   if(!ready||menuVisible())return;
   paused=true;chapter.pause(true);chapter.save();release();
-  layer.classList.add('arrival-pause');heading.textContent='Смена приостановлена';
+  layer.classList.add('arrival-pause');layer.setAttribute('aria-label','Пауза и настройки');heading.textContent='Смена приостановлена';
   text.textContent='Сектор VII · '+(currentGoal());
   choices.replaceChildren();feedback.textContent='';close.textContent='Вернуться в игру';
   choices.append(el('div','arrival-control-legend','WASD · движение   /   E · действие   /   I · журнал   /   Esc · пауза'));
@@ -132,8 +152,8 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   layer.hidden=false;close.focus();updateHUD();
  }
  function dismiss(){
-  if(paused){paused=false;chapter.pause(false);layer.hidden=true;layer.classList.remove('arrival-pause');updateHUD();return;}
-  if(inventory){inventory=false;chapter.pause(false);layer.hidden=true;updateHUD();return;}
+  if(paused){paused=false;chapter.pause(false);layer.hidden=true;layer.classList.remove('arrival-pause');updateHUD();focusCapture();return;}
+  if(inventory){inventory=false;journalMap=null;journalPose=null;chapter.pause(false);layer.hidden=true;layer.classList.remove('arrival-journal');updateHUD();focusCapture();return;}
   if(modal)chapter.close();
  }
  close.addEventListener('click',dismiss);
@@ -143,7 +163,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
    if(packet.message&&packet.stage==='permit')audio?.notify?.('success');goal.textContent=currentGoal(packet);save.textContent=packet.saveStatus==='saved'?'Сохранено':'Сохранение недоступно';drawActors();updateHUD();
   }
   if(packet.type==='arrival-modal'){
-   if(packet.open)openModal(packet);else{modal=null;layer.hidden=true;feedback.textContent='';updateHUD();drawActors();}
+   if(packet.open)openModal(packet);else{modal=null;layer.hidden=true;feedback.textContent='';updateHUD();drawActors();focusCapture();}
   }
   if(packet.type==='arrival-feedback')feedback.textContent=packet.message;
   if(packet.type==='arrival-native-effect'&&packet.id==='hive_arrival_exit')engine.em.command('hive_arrival_gate');
@@ -179,26 +199,39 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   }).then(result=>{body.dataset.arrivalIntroResult=result;});
   drawActors();caption.remove();skip.remove();body.classList.remove('arrival-intro-active');body.dataset.arrivalIntro='complete';
  }else{body.dataset.arrivalIntro='skipped-continue';startLift();}
- ready=true;applySettings();ambientFrame=requestAnimationFrame(animateAmbient);updateHUD();$('status').textContent='Атриум VII · E — действие · I — журнал · Esc — пауза';
+ ready=true;applySettings();wasLocked=document.pointerLockElement===canvas;engine.em.command('hive_arrival_look '+(wasLocked?'1':'0'));ambientFrame=requestAnimationFrame(animateAmbient);updateHUD();focusCapture();$('status').textContent='Атриум VII · E — действие · I — журнал · Esc — пауза';
  document.addEventListener('pointerlockchange',()=>{
   const locked=document.pointerLockElement===canvas;
+  engine.em.command('hive_arrival_look '+(locked&&!menuVisible()?'1':'0'));
   if(wasLocked&&!locked&&!menuVisible())pauseShow();
   wasLocked=locked;updateHUD();
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden){release();chapter.save();}});
  function onEngineLine(line){
-  if(line.includes('HIVE_NATIVE_POSE')||line.includes('HIVE_NATIVE_TRACE')){chapter.observeEngineLine(line);const p=chapter.motion.current();if(p)audio?.arrivalState?.(p,state?.flags);updateHUD();}
+  if(line.includes('HIVE_NATIVE_POSE')||line.includes('HIVE_NATIVE_TRACE')){chapter.observeEngineLine(line);const p=chapter.motion.current();if(p){audio?.arrivalState?.(p,state?.flags);updateJournalPose(p);}updateHUD();}
   if(line.includes('HIVE_ARRIVAL_GATE_NATIVE'))body.dataset.arrivalGateNative='true';
  }
  function handleKey(event){
   if(!ready)return false;
-  const code=event.code;
-  if(event.type==='keyup'&&menuVisible()&&['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','KeyE'].includes(code))return true;
+  const code=event.code,inside=event.target instanceof HTMLElement&&panel.contains(event.target),control=inside&&event.target.closest('button,input,select,a,textarea');
+  if(event.type==='keyup'&&menuVisible()&&!control&&['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','KeyE'].includes(code))return true;
   if(event.type!=='keydown'||event.repeat)return false;
   if(code==='Escape'){if(menuVisible())dismiss();else pauseShow();return true;}
-  if(menuVisible())return ['KeyW','KeyA','KeyS','KeyD','Space','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyI','KeyJ'].includes(code);
+  if(menuVisible()){
+   if(code==='Tab')return cycleMenuFocus(panel,event.shiftKey);
+   if(inventory&&event.target?.getAttribute?.('role')==='tab'&&journalMap?.navigate(code))return true;
+   if(inventory&&(code==='KeyI'||code==='KeyJ')){dismiss();return true;}
+   // Native defaults on a focused UI control remain available, including
+   // checkbox Space/Enter and arrows on settings; SDL is blocked by loader.
+   if(control)return false;
+   return ['KeyW','KeyA','KeyS','KeyD','Space','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyI','KeyJ'].includes(code);
+  }
   if(code==='KeyI'||code==='KeyJ'){inventoryShow();return true;}
-  if(code==='KeyE'&&document.pointerLockElement===canvas){
+  if(document.pointerLockElement!==canvas){
+   if(event.target===capture&&['Enter','Space'].includes(code))return false;
+   return ['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(code);
+  }
+  if(code==='KeyE'){
    const r=chapter.requestInteraction();if(r){engine.em.command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));return true;}
   }
   return false;

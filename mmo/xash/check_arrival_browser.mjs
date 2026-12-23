@@ -69,12 +69,42 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.waitForFunction(x=>Math.abs(Number(document.body.dataset.arrivalCargoX)-x)>.12,firstCargo,{timeout:15000});
  await p.waitForFunction(()=>/HIVE_ACTOR_SEQUENCE 6 1/.test(document.querySelector('#log').textContent),{},{timeout:20000});
  await p.screenshot({path:out+'/arrival-entry.png',timeout:60000});
- await p.keyboard.press('Escape');
+ const angleDelta=(a,b)=>Math.abs(((a-b+540)%360)-180);
+ const beforeJournal=await pose();
+ await p.keyboard.press('i');await p.locator('.arrival-journal:not([hidden])').waitFor();
+ assert.equal(await p.locator('.arrival-map-drawing').getAttribute('data-map-level'),'landing');
+ const playerMark=p.locator('[data-map-player]');
+ assert(Math.abs(Number(await playerMark.getAttribute('data-native-x'))-beforeJournal[0]/36)<.12);
+ assert(Math.abs(Number(await playerMark.getAttribute('data-native-z'))+beforeJournal[1]/36)<.12);
+ assert.equal(await p.locator('[data-map-target="clerk"]').count(),1);
+ // UI mouse travel is deliberate while unlocked; no camera/pose mutation.
+ await p.mouse.move(12,19,{steps:5});await p.mouse.move(680,460,{steps:8});
+ await p.getByRole('tab',{name:/Сервисный/}).click();
+ assert.equal(await p.locator('.arrival-map-drawing').getAttribute('data-map-level'),'service');
+ assert.equal(await p.locator('[data-map-player]').count(),0);
+ await p.keyboard.press('ArrowLeft');
+ assert.equal(await p.locator('.arrival-map-drawing').getAttribute('data-map-level'),'landing');
+ await p.screenshot({path:out+'/journal-map.png',timeout:60000});
+ await p.keyboard.press('Escape');await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
+ await p.waitForTimeout(300);
+ const afterJournal=await pose();
+ assert(angleDelta(afterJournal[4],beforeJournal[4])<1.2&&angleDelta(afterJournal[3],beforeJournal[3])<1.2,'native look drift '+JSON.stringify({beforeJournal,afterJournal}));
+ assert(Math.hypot(afterJournal[0]-beforeJournal[0],afterJournal[1]-beforeJournal[1],afterJournal[2]-beforeJournal[2])<2);
+ let lookSource='CDP';
+ await p.mouse.move(400,240,{steps:5});await p.waitForTimeout(400);
+ if(angleDelta((await pose())[4],afterJournal[4])<.5){
+  lookSource='synthetic relative mouse event (headless fallback)';
+  await p.evaluate(()=>{const e=new MouseEvent('mousemove',{bubbles:true,clientX:400,clientY:240,movementX:35,movementY:0});document.querySelector('canvas').dispatchEvent(e);});await p.waitForTimeout(400);
+ }
+ assert(angleDelta((await pose())[4],afterJournal[4])>.5,'locked native mouse stopped responding');
+ console.log('JOURNAL_LOOK',beforeJournal,afterJournal,lookSource);
+
+ const beforePause=await pose();await p.keyboard.press('Escape');
  await p.locator('.arrival-pause:not([hidden])').waitFor({timeout:20000});
  await p.getByLabel('Без звука').check();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.campaign.settings.v1')).muted),true);
  await p.getByLabel('Без звука').uncheck();
- await p.getByRole('button',{name:'Вернуться в игру'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
- // The browser's capture click can perturb the initial native yaw. Align
+ await p.getByRole('button',{name:'Вернуться в игру'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();await p.waitForTimeout(250);const afterPause=await pose();assert(angleDelta(afterPause[4],beforePause[4])<1.2&&angleDelta(afterPause[3],beforePause[3])<1.2,'pause caused look drift');
+ // Align
  // with the corridor by actual keyboard look, not by writing view state.
  for(let i=0;i<30;i++){
   const yaw=(await pose())[4],delta=((90-yaw+540)%360)-180;if(Math.abs(delta)<2)break;
@@ -116,5 +146,5 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(sockets,0);assert.deepEqual(errors,[]);
- await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+ await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

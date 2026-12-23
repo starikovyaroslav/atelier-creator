@@ -25,5 +25,10 @@ def main():
     edit(cl/"cdll_int.cpp",'\tEV_HookEvents();','\tEV_HookEvents();\n\tHive_Init();')
     edit(cl/"entity.cpp",'void DLLEXPORT HUD_CreateEntities( void )\n{','void DLLEXPORT HUD_CreateEntities( void )\n{\n\tHive_DrawActors();')
     edit(cl/"view.cpp",'void DLLEXPORT V_CalcRefdef( struct ref_params_s *pparams )\n{','void DLLEXPORT V_CalcRefdef( struct ref_params_s *pparams )\n{\n\tHive_LabTelemetry(pparams);\n\tif (Hive_Active()) { Hive_ApplyCamera(pparams); return; }')
+    # FWGS accumulates relative look events outside the DOM event system.
+    # Gate capture at source and discard any queued delta on every closed frame.
+    edit(cl/"input_xash3d.cpp",'#include "hud.h"','#include "hud.h"\n#include "hive_client.h"')
+    edit(cl/"input_xash3d.cpp",'void FWGSInput::IN_ClientLookEvent( float relyaw, float relpitch )\n{','void FWGSInput::IN_ClientLookEvent( float relyaw, float relpitch )\n{\n\tif( !Hive_ArrivalLookAllowed() ) return;')
+    edit(cl/"input_xash3d.cpp",'float mouse_sensitivity = gHUD.GetSensitivity()','if( !Hive_ArrivalLookAllowed() ) rel_yaw = rel_pitch = 0;\n\tfloat mouse_sensitivity = gHUD.GetSensitivity()')
     print("Hive client render bridge installed into pinned SDK checkout.")
 if __name__=="__main__":main()

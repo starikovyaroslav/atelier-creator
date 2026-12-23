@@ -180,7 +180,7 @@ def create_app():
     async def xash_runtime(req):
         # Allow only the prepared browser runtime filenames, never upstream source or arbitrary files.
         name=req.match_info['name']
-        if name not in {'hive.js','xash.wasm','filesystem_stdio.wasm','libref_webgl2.wasm','libmenu.wasm','hl_emscripten_wasm32.wasm','client_emscripten_wasm32.wasm','extras.pk3','demo.zip'}: raise web.HTTPNotFound()
+        if name not in {'hive.js','model-export.js','xash.wasm','filesystem_stdio.wasm','libref_webgl2.wasm','libmenu.wasm','hl_emscripten_wasm32.wasm','client_emscripten_wasm32.wasm','extras.pk3','demo.zip'}: raise web.HTTPNotFound()
         path=xash/'view/runtime'/name
         if not path.is_file(): raise web.HTTPNotFound(text='Сначала подготовьте runtime: npm run hive:xash:prepare')
         if os.environ.get('RENDER'): raise web.HTTPNotFound(text='WASM-эксперимент пока запускается только локально')

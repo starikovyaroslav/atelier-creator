@@ -45,4 +45,5 @@ if(raw.split(startMarker).length!==2)throw new Error('Unexpected upstream comman
 const glue=raw.replace(startMarker,"command: (cmd) => ccall('Cmd_ExecuteString', null, ['string'], [cmd]),\n            "+startMarker);
 await writeFile(join(runtime,'upstream/generated/xash.js'),glue+'\nexport default Module;\n');
 await build({entryPoints:[join(root,'view/loader.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'hive.js'),logLevel:'error'});
+await build({entryPoints:[join(root,'../../src/goldsrc/mdl.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'model-export.js'),logLevel:'error'});
 console.log('Hive map runtime ready: python mmo/server.py → http://127.0.0.1:8766/xash/');

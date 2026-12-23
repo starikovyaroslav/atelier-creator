@@ -353,6 +353,25 @@ if (gameMode) {
     try {sessionStorage.setItem('hive.appearance.v1', JSON.stringify(gameAppearance(state))); location.assign('/');}
     catch (error) {status('Не удалось передать образ: ' + error.message);}
   });
+  if (new URLSearchParams(location.search).get('xash')==='1') {
+    const xashButton=document.createElement('button');
+    xashButton.type='button';xashButton.className='atelier__export';xashButton.id='enter-xash';xashButton.textContent='Проверить образ в WASM';xashButton.disabled=true;
+    xashButton.style.cssText='position:fixed;top:16px;right:16px;z-index:110;background:#d5bb83;color:#151a1a;';
+    document.querySelector('.atelier').append(xashButton);
+    xashButton.addEventListener('click',async()=>{
+      if(!ready||exporting)return;
+      exporting=true;setEnabled(false);scene.controls.enabled=false;
+      xashButton.textContent='Подготовка образа…';status('Подготовка образа для Xash3D…');
+      try{
+        const [{captureGoldSrcSnapshot},{saveAppearance},{encodeGoldSrcModel}]=await Promise.all([import('./goldsrc/snapshot.mjs'),import('./goldsrc/transfer.mjs'),import('/xash/runtime/model-export.js')]);
+        const shot=captureGoldSrcSnapshot(scene),model=await encodeGoldSrcModel(shot);
+        await saveAppearance({...model,state:shot.state});
+        sessionStorage.setItem('hive.appearance.v1',JSON.stringify(gameAppearance(state)));
+        location.assign('/xash/?avatar=1');
+      }catch(error){status('Не удалось подготовить образ. '+error.message);}
+      finally{exporting=false;xashButton.textContent='Проверить образ в WASM';if(ready){setEnabled(true);scene.controls.enabled=true;}}
+    });
+  }
   syncHead();
 }
 renderPanels();

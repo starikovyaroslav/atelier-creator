@@ -18,7 +18,8 @@
     "assets:prepare": "python3 tools/prepare_assets.py",
     "hive:xash:prepare": "node mmo/xash/prepare_runtime.mjs",
     "hive:test:map": "python3 mmo/xash/test_map.py",
-    "hive:test:xash": "node mmo/xash/check_runtime.mjs"
+    "hive:test:xash": "node mmo/xash/check_runtime.mjs",
+    "hive:test:avatar": "node mmo/xash/check_avatar.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

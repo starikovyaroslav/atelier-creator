@@ -17,3 +17,5 @@ wasm-lab/source/*
 !wasm-lab/source/atelier.wad
 !wasm-lab/source/atelier_statue.qc
 !wasm-lab/source/idle.smd
+
+dist-hosted/

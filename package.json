@@ -21,7 +21,8 @@
     "test:port:snapshot": "node tools/check-goldsrc-snapshot.mjs",
     "test:port:models": "node tools/check-goldsrc-model-browser.mjs",
     "test:port:flow": "node tools/check-atelier-game-flow.mjs",
-    "test:port:player": "node tools/check-goldsrc-player.mjs"
+    "test:port:player": "node tools/check-goldsrc-player.mjs",
+    "build:hosted": "node tools/build-hosted-port.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

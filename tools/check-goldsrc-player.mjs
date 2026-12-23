@@ -6,6 +6,25 @@ const output=process.env.ATELIER_WASM_ARTIFACTS??'wasm-lab/test-results/player';
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
 const ctx=await browser.newContext({viewport:{width:1250,height:1000}});
+if(process.env.ATELIER_HOSTED_TEST_FIXTURES==='1'){
+ // Exercise hosted-mode Blob/WASM and hash verification without relying on live network
+ // in offline test environments. This is not a live upstream availability check.
+ const resources={
+  'hl/uplink.zip':'demo.zip',
+  'xash3d-fwgs/dist/xash.wasm':'xash.wasm',
+  'xash3d-fwgs/dist/filesystem_stdio.wasm':'filesystem_stdio.wasm',
+  'xash3d-fwgs/dist/libref_webgl2.wasm':'libref_webgl2.wasm',
+  'xash3d-fwgs/dist/libmenu.wasm':'libmenu.wasm',
+  'xash3d-fwgs/dist/valve/extras.pk3':'extras.pk3',
+  'hlsdk-portable/dist/valve/dlls/hl_emscripten_wasm32.wasm':'hl_emscripten_wasm32.wasm',
+  'hlsdk-portable/dist/valve/cl_dlls/client_emscripten_wasm32.wasm':'client_emscripten_wasm32.wasm'
+ };
+ const prefix='https://raw.githubusercontent.com/x8BitRain/webXash/c8ad29e278d18572d24f56aebd51259423180962/';
+ await ctx.route(prefix+'**',async route=>{
+  const name=resources[route.request().url().slice(prefix.length)];if(!name)return route.abort();
+  await route.fulfill({path:'wasm-lab/runtime/'+name,headers:{'access-control-allow-origin':'*'},contentType:name.endsWith('.wasm')?'application/wasm':'application/octet-stream'});
+ });
+}
 try{
  const p=await ctx.newPage();await p.goto('http://127.0.0.1:8765/index.html');await p.waitForSelector('body[data-ready="true"]',{timeout:60000});
  await p.locator('[data-head="robot"]').click();await p.getByRole('tab',{name:'Лицо',exact:true}).click();

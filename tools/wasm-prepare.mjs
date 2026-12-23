@@ -21,7 +21,9 @@ const paths=[
  ['xash3d-fwgs/dist/constants.js','upstream/constants.js','1b9f0fa372b2c3bb4a79d555b699e2a75d17763c9a5c0b72008c96bbc5a2ee40'],
  ['xash3d-fwgs/dist/generated/xash.js','upstream/generated/xash.original.js','b7def419a2ad5ab25cc6765619d989540eff5fe108da5a92acbac0fb96c819c0'],
 ];
-if(process.argv.includes('--demo')) paths.push(['hl/uplink.zip','demo.zip','3ac735117a99b9a17d3d3a133b86a9f7b48b5ca82ff96ad6f7f764fa327d1088']);
+const demo=['hl/uplink.zip','demo.zip','3ac735117a99b9a17d3d3a133b86a9f7b48b5ca82ff96ad6f7f764fa327d1088'];
+const hosted=process.argv.includes('--hosted');
+if(process.argv.includes('--demo')) paths.push(demo);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 for(const [remote,local,expected] of paths){
  const file=join(runtime,local);await mkdir(dirname(file),{recursive:true});
@@ -43,6 +45,7 @@ if(raw.split(startMarker).length!==2)throw new Error('Unexpected upstream comman
 // Provide a narrow bridge used only for the generated local map names.
 const glue=raw.replace(startMarker,"command: (cmd) => ccall('Cmd_ExecuteString', null, ['string'], [cmd]),\n            "+startMarker);
 await writeFile(join(runtime,'upstream/generated/xash.js'),glue+'\nexport default Module;\n');
-await build({entryPoints:[join(root,'wasm-lab/loader.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'lab.js'),logLevel:'error'});
+const hostedAssets=hosted?Object.fromEntries([...paths.filter(([,local])=>!local.startsWith('upstream/')),demo].map(([remote,local,hash])=>[local,{url:base+remote,hash}])):null;
+await build({entryPoints:[join(root,'wasm-lab/loader.mjs')],define:{__ATELIER_HOSTED_ASSETS__:JSON.stringify(hostedAssets)},bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'lab.js'),logLevel:'error'});
 await build({entryPoints:[join(root,'src/goldsrc/mdl.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'model-export.js'),logLevel:'error'});
 console.log('WASM Lab ready: npm start → http://127.0.0.1:8765/wasm-lab/');

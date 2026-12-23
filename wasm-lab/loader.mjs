@@ -20,7 +20,23 @@ const mappings={
  'cl_dlls/client_emscripten_wasm32.wasm':'client_emscripten_wasm32.wasm'
 };
 const dir=new URL('./',import.meta.url);
+const hostedAssets=typeof __ATELIER_HOSTED_ASSETS__==='undefined'?null:__ATELIER_HOSTED_ASSETS__;
 const runtime=name=>new URL(name,dir).href;
+const remoteRuntime=new Map();
+async function runtimeBytes(name){
+ const remote=hostedAssets?.[name];if(!remote)return fetchBytes(runtime(name));
+ const bytes=await fetchBytes(remote.url);
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+ if(hash!==remote.hash)throw new Error('SHA-256: '+name);
+ return bytes;
+}
+async function prepareHostedRuntime(){
+ if(!hostedAssets||remoteRuntime.size)return;
+ const entries=await Promise.all([...new Set(Object.values(mappings))].map(async name=>[name,await runtimeBytes(name)]));
+ for(const [name,bytes] of entries)remoteRuntime.set(name,URL.createObjectURL(new Blob([bytes],{type:'application/wasm'})));
+}
+if(hostedAssets){$('demo').textContent='Загрузить демоверсию Uplink';$('demo').title='Загрузка с исходного upstream WebXash (30 МБ)';}
+
 const fetchBytes=async url=>{const res=await fetch(url);if(!res.ok)throw new Error(res.status+' '+url);return new Uint8Array(await res.arrayBuffer());};
 function append(line){log.textContent+=(log.textContent?'\n':'')+line; log.scrollTop=log.scrollHeight;}
 function write(fs,path,bytes){fs.mkdirTree(path.slice(0,path.lastIndexOf('/')));fs.writeFile(path,bytes);}
@@ -101,8 +117,9 @@ async function run(zip){
    return true;
   }}), names=Object.keys(files).map(sanitize);
   if(!names.some(name=>name.startsWith('valve/')&&!name.endsWith('/')))throw new Error('В корне ZIP должна быть папка valve/');
+  await prepareHostedRuntime();
   const [extras,map,fallback,appearance]=await Promise.all([
-    fetchBytes(runtime('extras.pk3')),fetchBytes(new URL('../game/maps/atelier_lab.bsp',dir)),
+    runtimeBytes('extras.pk3'),fetchBytes(new URL('../game/maps/atelier_lab.bsp',dir)),
     fetchBytes(new URL('../game/models/atelier_statue.mdl',dir)),getAppearance().catch(error=>{append('Сохранённый образ недоступен: '+error.message);return null;})
   ]);
   const wanted=$('animation').value;
@@ -113,7 +130,7 @@ async function run(zip){
   baseMap=map;setActive({appearance,animation:actual,mapName:'atelier_lab',temporary:false});
   engine=new Xash3D({canvas,renderer:'gles3compat',module:{
     arguments:['-windowed','-ref','webgl2','-width','960','-height','600','-console','-dev','2',... (playerMode?['+model','atelier']:[]),'+map','atelier_lab'],
-    locateFile:path=>runtime(mappings[path]??path),
+    locateFile:path=>remoteRuntime.get(mappings[path]??path)??runtime(mappings[path]??path),
     print:line=>{append(line);if(pending&&line.includes('Spawn Server: '+pending.mapName))pending.spawned=true;if(/client connected at/i.test(line))onConnected();},
     printErr:line=>{append('! '+line)}
   }});
@@ -141,6 +158,6 @@ $('apply-latest').addEventListener('click',applyLatest);
 $('game').addEventListener('change',()=>{$('start').disabled=!$('game').files.length;});
 $('start').addEventListener('click',async()=>run(new Uint8Array(await $('game').files[0].arrayBuffer())));
 $('demo').addEventListener('click',async()=>{
- try{status.textContent='Загрузка локальной демоверсии…';await run(await fetchBytes(runtime('demo.zip')));}
- catch(error){status.textContent='Локальная демоверсия не подготовлена. Используйте ZIP с вашей копией Half-Life.';append(String(error));}
+ try{status.textContent=hostedAssets?'Загрузка демоверсии с upstream…':'Загрузка локальной демоверсии…';await run(await runtimeBytes('demo.zip'));}
+ catch(error){status.textContent=hostedAssets?'Не удалось загрузить демоверсию с upstream. Выберите свой ZIP.':'Локальная демоверсия не подготовлена. Используйте ZIP с вашей копией Half-Life.';append(String(error));}
 });

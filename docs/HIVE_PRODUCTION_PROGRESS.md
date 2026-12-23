@@ -686,3 +686,49 @@ deployment `appgdep_6b2c053905148191a41363d6cbc5cda8`, source artifact
   and software perf, native collision assertion and private owner-only
   deployment. Then P2 desktop 7–15min playtest with human mouse/GPU,
   actual sound review and art/UX acceptance (not AAA claim).
+
+### P2 v11 acceptance candidate · deployed
+- Recovered from a fresh cloud workspace using pinned Git source
+  `939d5aa1c45e99b6b0bb639d6b4d2ca0d5000670` and previous private
+  v10 asset source. Rebuilt SDK client, JS bundle and original permit
+  model reproduced the exact earlier hashes:
+  `5da077f854936f3799a0c4dc2fb15acdad8da25e39b4cb38d51c1f5e8e871039`,
+  `51277d5d062d8cedb05244b627ddb37d9510a479cc64e95a5cb064bc49febb2c`,
+  `8fe4826864ba8e75ec0aba2246e328f5454b681d62e164aef35030a16ccccd17`.
+  Recompiling the original VHLT map produced new exact BSP
+  `e2a8ff46e30f6b3dd48094a739b5486c77c95e5ffbb2b3b82043c542d16e106f`
+  (1,553,936 bytes, 6167 faces); both full story routes and exploration
+  were rerun against THESE final bytes. Existing server and candidate
+  renderer preserved; original materials, avatar and decor manifests
+  reproduced/verified. No external game archive included in hosting.
+- Actual native exploration PASS: spawn (-360,-684,198.03),
+  upper (424.34,98.8,306.03), bridge (-9.77,497.91,306.03).
+  FX-on, FX-off and particles-only A/B at actual camera preserved,
+  four nearby lights, four accepted plumes/6 dust allocations. 120
+  software-rendered samples 67.11ms mean / 176ms p95 vs v10 58.08/151,
+  slower in this cloud run; real RTX 4060 performance not measured.
+- Both **fresh** full native legal and witness journeys PASS on final
+  candidate, as distinct from earlier seeded migration smoke. Actual
+  lift, two-way bypass, bridge/stairs, three-step archive, real gate,
+  permit in gloved hands (P) native render and expiry, visually distinct
+  red/green ration panel, correct two-step ledger after wrong choices,
+  solid ration footprint (legal/witness native X -403.53/-403.66 →
+  -435.97), epilogue and Continue. Witness starts walking Z8.558 and
+  reaches -6.4 in actual native model choreography. Both report
+  rationLedger=true, nativePermit=true, zero JS errors and sockets.
+  Actual legal and witness screenshots confirm readability. Automation
+  uses synthetic relative mouse fallback; actual desktop mouse/RTX/audio
+  quality still needs human review. Full regressions completed
+  2026-12-23 19:10 UTC.
+- Owner-private v11 deployed successfully 2026-12-23 19:12 UTC
+  from exact verified archive and site source
+  `75dc1bd8de734dba7119289e9fe7950c7d19d04d`,
+  deployment `appgdep_6b2c1cfa30bc8191ba916abc4ce78a05`.
+  Live version 11 confirmed owner-only with zero external visitors;
+  previous stable preview untouched.
+- **P2 engineering vertical slice ready for human acceptance**. The
+  remaining gate is a real desktop 7–15min playthrough, mouse/FPS/sound,
+  UX/art feedback against the approved target. This is a working native
+  retro prototype, not an AAA release. Checklist:
+  [HIVE_P2_PLAYTEST.md](HIVE_P2_PLAYTEST.md). Do not begin new maps,
+  P3 expansion or Arrakis before review; follow owner feedback.

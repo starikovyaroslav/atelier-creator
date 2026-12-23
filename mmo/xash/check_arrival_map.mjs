@@ -19,7 +19,8 @@ test('map markers are derived from chapter stage and evidence, not all interacta
  assert.deepEqual(ids({stage:'investigate',flags:{hasEvidence:false}}),['worker','terminal']);
  assert.deepEqual(ids({stage:'investigate',flags:{hasEvidence:true,auditReady:false}}),['engineer','archive']);
  assert.deepEqual(ids({stage:'investigate',flags:{hasEvidence:true,auditReady:true}}),['clerk']);
- assert.deepEqual(ids({stage:'permit'}),['exit']);
+ assert.deepEqual(ids({stage:'permit'}),['ration']);
+ assert.deepEqual(ids({stage:'permit',flags:{rationReady:true}}),['exit']);
  assert.deepEqual(ids({stage:'complete'}),[]);
 });
 test('service bypass and stairs use authored dimensions',()=>{

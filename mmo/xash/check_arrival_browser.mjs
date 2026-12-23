@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import {ARRIVAL_TARGETS as T} from './view/arrival-content.mjs';
 const fixture=await readFile(process.env.HIVE_UPLINK_FIXTURE);
 assert.equal(createHash('sha256').update(fixture).digest('hex'),'3ac735117a99b9a17d3d3a133b86a9f7b48b5ca82ff96ad6f7f764fa327d1088');
-const approach=process.env.HIVE_ARRIVAL_APPROACH||'legal';
+const approach=process.env.HIVE_ARRIVAL_APPROACH||'legal';const rationRequired=process.env.HIVE_RATION_REQUIRED!=='0';
 const base=process.env.HIVE_SOLO_URL||'http://127.0.0.1:18771/';
 const out=process.env.HIVE_ARRIVAL_ARTIFACTS||'mmo/xash/.build/arrival-'+approach;
 await mkdir(out,{recursive:true});
@@ -65,8 +65,8 @@ try{
  console.log('NATIVE_LIFT',introResult,liftDelta,await p.locator('body').getAttribute('data-arrival-lift-samples'));
 await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.querySelector('#log').textContent),{},{timeout:30000});
  await p.waitForFunction(()=>{const a=document.body.dataset.atriumFx?.split(',').map(Number);return document.body.dataset.atriumSteamModel==='1'&&a&&a[0]===1&&a[1]>0&&a[1]<=18&&a[3]<=4;},{},{timeout:30000});
- if(process.env.HIVE_DECOR_REQUIRED==='1')await p.waitForFunction(()=>document.body.dataset.atriumDecorCount==='10'&&['atrium_banner','atrium_lantern','atrium_carriage'].every(id=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+id+'.mdl')),{},{timeout:30000});
- await p.waitForFunction(()=>document.body.dataset.atriumHeroCount==='2'&&/HIVE_ACTOR_LOADED models\/hive\/atrium_archive_console.mdl/.test(document.querySelector('#log').textContent)&&/HIVE_ACTOR_LOADED models\/hive\/atrium_service_sign.mdl/.test(document.querySelector('#log').textContent),{},{timeout:30000});
+ if(process.env.HIVE_DECOR_REQUIRED!=='0')await p.waitForFunction(()=>document.body.dataset.atriumDecorCount==='10'&&['atrium_banner','atrium_lantern','atrium_carriage'].every(id=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+id+'.mdl')),{},{timeout:30000});
+ await p.waitForFunction(count=>document.body.dataset.atriumHeroCount===count&&/HIVE_ACTOR_LOADED models\/hive\/atrium_archive_console.mdl/.test(document.querySelector('#log').textContent)&&/HIVE_ACTOR_LOADED models\/hive\/atrium_service_sign.mdl/.test(document.querySelector('#log').textContent),rationRequired?'3':'2',{timeout:30000});
 
  await p.waitForFunction(()=>/HIVE_NORMAL_LOADED[^\n]*AT_COOL_normal/i.test(document.querySelector('#log').textContent)&&document.querySelector('#log').textContent.includes('HIVE_NORMAL_SHADER_ACTIVE'),{},{timeout:20000});
  const firstCargo=Number(await p.locator('body').getAttribute('data-arrival-cargo-x'));
@@ -206,11 +206,37 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
   await p.waitForFunction(()=>/HIVE_ACTOR_SEQUENCE 1 1/.test(document.querySelector('#log').textContent),{},{timeout:15000});
  }else assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),T.worker.z);
  await p.screenshot({path:out+'/permit.png',timeout:60000});await grab();
+ if(rationRequired){
+  const before=await pose();await p.keyboard.press('p');
+  await p.waitForFunction(()=>document.body.dataset.arrivalPermitModel==='1'&&document.body.dataset.arrivalPermitRender==='1',{},{timeout:20000});
+  await p.screenshot({path:out+'/permit-in-hand.png',timeout:60000});
+  const after=await pose();assert(Math.hypot(after[0]-before[0],after[1]-before[1],after[2]-before[2])<3,'permit animation cannot move player');
+  await p.waitForFunction(()=>document.body.dataset.arrivalPermitRender==='0',{},{timeout:20000});
+ }
  // Walk native geometry through the previously closed gate; do not set origin.
  await walkTo(-360,-100,18);await walkTo(-360,115,20);
+ if(rationRequired){
+  await p.waitForFunction(id=>document.body.dataset.arrivalRationModel===id&&document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+id+'.mdl'),approach==='witness'?'atrium_ration_yes':'atrium_ration_no',{timeout:30000});
+  assert.equal(await p.locator('body').getAttribute('data-arrival-ration-ready'),'false');
+  await walkTo(-360,210,15);await walkTo(-406,288,14);await face('ration');
+  await p.screenshot({path:out+'/ration-counter.png',timeout:60000});
+  await p.keyboard.press('e');await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:30000});
+  assert.match(await p.locator('.arrival-dialog-title').textContent(),/ПАЁК VII/);
+  assert.match(await p.locator('.arrival-archive-table').textContent(),approach==='witness'?/паёк выдан/:/паёк удержан/);
+  await p.getByRole('button',{name:/Чужой наряд/}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/Получатель/);
+  await p.getByRole('button',{name:/Мой наряд/}).click();
+  await p.getByRole('button',{name:approach==='witness'?'Подписать: паёк Иво удержан':'Подписать: паёк Иво выдан'}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/Сверьте/);
+  await p.screenshot({path:out+'/ration-ledger.png',timeout:60000});
+  await p.getByRole('button',{name:approach==='witness'?'Подписать: паёк Иво выдан':'Подписать: паёк Иво удержан'}).click();
+  await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});assert.equal(await p.locator('body').getAttribute('data-arrival-ration-ready'),'true');await grab();
+  // Native solid counter footing: player cannot walk through the model.
+  await walkTo(-406,288,14);await alignYaw(180);const pre=await pose();await p.keyboard.down('w');await p.waitForTimeout(1100);await p.keyboard.up('w');await p.waitForTimeout(150);const post=await pose();
+  assert(post[0]<pre[0]-5&&post[0]>-452,'solid ration foundation '+JSON.stringify({pre,post}));console.log('RATION_COLLISION',pre,post);
+  await walkTo(-360,205,20);
+ }
  await talk('exit',null);if(approach==='witness'){await p.waitForFunction(()=>document.body.dataset.arrivalWorkerArrived==='true'&&document.body.dataset.arrivalWorkerGesture==='3',{},{timeout:20000});assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),-6.4);console.log('WITNESS_WALK_FINISH',await p.locator('body').getAttribute('data-arrival-worker-z'));}await p.getByRole('button',{name:'Продолжить'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});assert.equal(await stage(),'complete');
  await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
- assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);assert.equal(sockets,0);assert.deepEqual(errors,[]);
- await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,nativeAtmosphere:true,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+ assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);if(rationRequired)assert.equal(await p.locator('body').getAttribute('data-arrival-ration-ready'),'true');assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);assert.equal(sockets,0);assert.deepEqual(errors,[]);
+ await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,nativeAtmosphere:true,rationLedger:rationRequired,nativePermit:rationRequired,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

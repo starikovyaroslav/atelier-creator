@@ -38,6 +38,17 @@ elif kind=='screen':
  d.text((18,144),'06:14  РЕЕСТР',font=f,fill=(226,184,100,255))
  d.rectangle((16,189,238,231),outline=(55,114,107,255),width=2)
  d.text((25,201),'СВЕРКА  /  VII',font=ImageFont.truetype(mono,19),fill=(141,202,175,255))
+elif kind=='ration-label':
+ im=ImageOps.colorize(ImageOps.grayscale(base).resize((256,128)),(24,28,30),(62,71,70)).convert('RGBA')
+ d=ImageDraw.Draw(im);d.rectangle((4,4,251,123),outline=(168,143,86,255),width=3)
+ d.text((128,24),'ПАЁК VII',font=ImageFont.truetype(font,35),anchor='mt',fill=(240,211,149,255))
+ d.text((128,83),'ВЕДОМОСТЬ',font=ImageFont.truetype(mono,19),anchor='mt',fill=(180,216,195,255))
+elif kind in ('ration-yes','ration-no'):
+ ok=kind=='ration-yes';im=Image.new('RGBA',(256,128),(13,42,30,255) if ok else (45,19,17,255));d=ImageDraw.Draw(im)
+ color=(126,231,173,255) if ok else (241,117,84,255)
+ d.rectangle((4,4,251,123),outline=color,width=3)
+ d.text((128,25),'И. ГРАНТ',font=ImageFont.truetype(mono,26),anchor='mt',fill=color)
+ d.text((128,70),'ВЫДАН' if ok else 'УДЕРЖАН',font=ImageFont.truetype(font,29),anchor='mt',fill=color)
 elif kind in ('amber','mint','red'):
  colors={'amber':(234,172,78),'mint':(118,222,190),'red':(213,82,62)}
  im=Image.new('RGBA',(32,32),colors[kind]+(255,));d=ImageDraw.Draw(im);d.rectangle((2,2,29,29),outline=(38,38,33,255),width=1)
@@ -49,11 +60,11 @@ else:
 sys.stdout.buffer.write(im.tobytes())
 `;
 function material(kind){
- const size=kind==='sign'?[512,128]:kind==='screen'?[256,256]:['amber','mint','red'].includes(kind)?[32,32]:[128,128];
+ const size=kind==='sign'?[512,128]:kind==='screen'?[256,256]:kind.startsWith('ration-')?[256,128]:['amber','mint','red'].includes(kind)?[32,32]:[128,128];
  const rgba=execFileSync('python3',['-c',paint,substrate,kind],{maxBuffer:2**20});
- return {width:size[0],height:size[1],rgba:new Uint8Array(rgba),masked:false,fullbright:['screen','sign','amber','mint','red'].includes(kind)};
+ return {width:size[0],height:size[1],rgba:new Uint8Array(rgba),masked:false,fullbright:['screen','sign','amber','mint','red','ration-label','ration-yes','ration-no'].includes(kind)};
 }
-const materialNames=['body','dark','brass','paint','amber','mint','red','screen','sign'];
+const materialNames=['body','dark','brass','paint','amber','mint','red','screen','sign','ration-label','ration-yes','ration-no'];
 const textures=materialNames.map(material);
 function builder(id,facing){
  const meshes=[];
@@ -112,8 +123,32 @@ sign.box('sign_frame',2.55,.61,.09,0,0,0,'body');
 sign.box('sign_bezel',2.47,.54,.035,0,0,.055,'brass');
 sign.panel('service_text',2.37,.46,0,0,.078,'sign');
 for(const x of [-1.22,1.22])for(const y of [-.23,.23])sign.cyl('bolt',.028,.04,x,y,.074,'brass',[Math.PI/2,0,0]);
+// Real wall-side ration counter beyond the native gate. Solid BSP footing
+// matches cabinet footprint; green/red issued record is a separate native
+// model attached to the front, selected only by the RPG branch.
+const ration=builder('atrium_ration_counter',Math.PI/2);
+ration.box('foot',1.40,.11,.93,0,.76,0,'brass');
+ration.box('cabinet',1.31,.86,.75,0,1.22,0,'body');
+ration.box('cap',1.44,.14,.90,0,1.71,0,'dark');
+ration.box('bezel',1.12,.51,.10,0,1.91,.37,'brass');
+ration.panel('label',.99,.40,0,1.91,.425,'ration-label');
+ration.box('status_frame',.99,.40,.09,0,1.33,.39,'dark');
+ration.box('tray',1.19,.07,.87,0,.84,0,'brass');
+ration.box('reader',.36,.18,.11,-.36,1.08,.41,'dark');
+ration.cyl('reader_light',.042,.05,-.36,1.08,.48,'amber',[Math.PI/2,0,0]);
+for(const x of [-.61,.61]){
+ ration.box('rib',.08,.89,.77,x,1.18,0,'brass');
+ for(const y of [.96,1.48])ration.cyl('bolt',.039,.042,x,y,.40,'brass',[Math.PI/2,0,0]);
+}
+const marker=(id,kind)=>{
+ const m=builder(id,Math.PI/2);
+ m.box('record_bezel',.90,.35,.035,0,0,0,'dark');
+ m.panel('record',.82,.30,0,0,.023,kind);
+ return m;
+};
+const yes=marker('atrium_ration_yes','ration-yes'),no=marker('atrium_ration_no','ration-no');
 const hero=layout.heroProps;
-if(!hero?.archive?.foundation||!hero.serviceSign?.anchor)throw Error('Missing authored hero prop placement');
-const entries=[await bake(c,hero.archive.anchor,hero.archive.foundation),await bake(sign,hero.serviceSign.anchor)];
+if(!hero?.archive?.foundation||!hero.serviceSign?.anchor||!hero.ration?.foundation||!hero.rationStatus?.anchor)throw Error('Missing authored hero prop placement');
+const entries=[await bake(c,hero.archive.anchor,hero.archive.foundation),await bake(sign,hero.serviceSign.anchor),await bake(ration,hero.ration.anchor,hero.ration.foundation),await bake(yes,hero.rationStatus.anchor),await bake(no,hero.rationStatus.anchor)];
 await writeFile(join(out,'manifest.json'),JSON.stringify({version:1,source:'original native hero kit; authored substrate',substrateSha256:hash(await readFile(substrate)),entries},null,2)+'\n');
 console.log(entries.map(x=>({id:x.id,triangles:x.triangles,bytes:x.bytes,bounds:x.bounds,anchor:x.anchor})));

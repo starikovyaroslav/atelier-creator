@@ -8,7 +8,7 @@ export const DECKS=Object.freeze([
  {id:'service',level:7.5,name:'Сервисный',label:'+7,5 м'}
 ]);
 const ZONE_LABELS={'lower-cargo':'Грузовая зона','arrival-landing':'Посадочная галерея','checkpoint':'Контроль','crossing':'Мост','service-landing':'Лестничный подход','upper-service':'Сервисный ярус','upper-bridge':'Верхний мост'};
-const PIN_NAMES={clerk:'Регистратор',worker:'Иво Грант',terminal:'Реестр',engineer:'Механик Рем',archive:'Архивный терминал',exit:'Служебный проход'};
+const PIN_NAMES={clerk:'Регистратор',worker:'Иво Грант',terminal:'Реестр',engineer:'Механик Рем',archive:'Архивный терминал',ration:'Ведомость пайков',exit:'Служебный проход'};
 export function observedDeck(pose){
  if(!pose||!Number.isFinite(pose.y))return null;
  const nearest=DECKS.reduce((a,b)=>Math.abs(a.level-pose.y)<Math.abs(b.level-pose.y)?a:b);
@@ -16,7 +16,7 @@ export function observedDeck(pose){
 }
 export function activeMapTargets(state){
  const stage=state?.stage,flags=state?.flags??{};
- const ids=stage==='arrival'?['clerk']:stage==='permit'?['exit']:stage==='investigate'?
+ const ids=stage==='arrival'?['clerk']:stage==='permit'?(flags.rationReady?['exit']:['ration']):stage==='investigate'?
   !flags.hasEvidence?['worker','terminal']:!flags.auditReady?['engineer','archive']:['clerk']:[];
  return ids.map(id=>({...T[id],label:PIN_NAMES[id]}));
 }

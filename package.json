@@ -18,6 +18,7 @@
     "assets:prepare": "python3 tools/prepare_assets.py",
     "hive:build:atrium-hero": "node mmo/xash/build_atrium_hero.mjs",
     "hive:test:atrium-hero": "node --test mmo/xash/check_atrium_hero.mjs",
+    "hive:test:arrival-permit": "node mmo/xash/build_arrival_permit.mjs && node --test mmo/xash/check_arrival_permit.mjs",
     "hive:test:atrium-decor": "node mmo/xash/build_atrium_decor.mjs && node --test mmo/xash/check_atrium_decor.mjs",
     "hive:test:atrium-fx": "python3 mmo/xash/build_atrium_fx.py && node --test mmo/xash/check_atrium_fx.mjs",
     "hive:xash:prepare": "node mmo/xash/prepare_runtime.mjs",
@@ -40,7 +41,8 @@
     "hive:build:atrium": "python3 mmo/xash/build_atrium.py",
     "hive:test:native-motion": "node --test mmo/xash/check_native_motion.mjs",
     "hive:test:arrival": "node --test mmo/xash/check_arrival_chapter.mjs mmo/xash/check_arrival_ambient.mjs mmo/xash/check_arrival_lift.mjs mmo/xash/check_arrival_map.mjs mmo/xash/check_arrival_audio.mjs",
-    "hive:test:arrival-browser": "node mmo/xash/check_arrival_browser.mjs"
+    "hive:test:arrival-browser": "node mmo/xash/check_arrival_browser.mjs",
+    "hive:test:ration-migration-browser": "node mmo/xash/check_ration_migration_browser.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

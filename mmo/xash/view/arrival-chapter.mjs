@@ -3,23 +3,28 @@
 // The existing Solo/CampaignWorld remains authoritative for the legacy map;
 // this chapter reuses progression/item rules and canonical permit puzzle.
 import layout from './atrium-layout.json' with {type:'json'};
-import {ARRIVAL_WORLD,ARRIVAL_TARGETS as TARGETS,ARRIVAL_ITEMS as ITEM,ARRIVAL_APPROACHES as APPROACHES,ARRIVAL_SEAL_CASE as SEAL,ARRIVAL_AUDIT as AUDIT} from './arrival-content.mjs';
+import {ARRIVAL_WORLD,ARRIVAL_TARGETS as TARGETS,ARRIVAL_ITEMS as ITEM,ARRIVAL_APPROACHES as APPROACHES,ARRIVAL_SEAL_CASE as SEAL,ARRIVAL_AUDIT as AUDIT,rationRecord} from './arrival-content.mjs';
 import {NativeMotionSample} from './native-motion.mjs';
 import {SCALE} from './fps-view.mjs';
 import {giveItem,removeItem,awardOnce} from './campaign-progress.mjs';
 import {CAMPAIGN_DEFAULT} from './campaign-content.mjs';
 export const ARRIVAL_SAVE_KEY='hive.arrival.v1';
-const blank=()=>({stage:'arrival',items:{},reputation:{authority:0,residents:0},awards:{},decision:null,credits:0,xp:0,checkpoint:'arrival-landing',completed:false,legacyPermit:false});
+const blank=()=>({stage:'arrival',items:{},reputation:{authority:0,residents:0},awards:{},decision:null,credits:0,xp:0,checkpoint:'arrival-landing',completed:false,legacyPermit:false,legacyRation:false});
 const phases=['arrival','investigate','permit','complete'];
 const safeStorage=()=>{try{return globalThis.localStorage||null;}catch{return null;}};
 const copy=x=>JSON.parse(JSON.stringify(x));
 const dist=(pose,t)=>Math.hypot(t.x-pose.x,t.y-pose.y,t.z-pose.z);
-function validate(v,version=2){
+function validate(v,version=3){
  if(!v||!phases.includes(v.stage)||!v.items||!v.reputation||!v.awards||typeof v.completed!=='boolean')return false;
- const allowed=['entrySlip','permit','testimony','sealEvidence',...(version===2?['auditReceipt']:[])];
+ const allowed=['entrySlip','permit','testimony','sealEvidence',...(version>=2?['auditReceipt']:[]),...(version>=3?['rationReceipt']:[])];
  if(Object.entries(v.items).some(([k,n])=>!allowed.includes(k)||n!==1))return false;
- if(version===2&&typeof v.legacyPermit!=='boolean')return false;
- if(version===2&&v.legacyPermit&&['arrival','investigate'].includes(v.stage))return false;
+ if(version>=2&&typeof v.legacyPermit!=='boolean')return false;
+ if(version>=2&&v.legacyPermit&&['arrival','investigate'].includes(v.stage))return false;
+ if(version>=3){
+  if(typeof v.legacyRation!=='boolean'||v.legacyRation&&(v.stage!=='complete'||v.items.rationReceipt))return false;
+  if(['arrival','investigate'].includes(v.stage)&&v.items.rationReceipt)return false;
+  if(v.stage==='complete'&&!v.items.rationReceipt&&!v.legacyRation)return false;
+ }
  if(v.stage==='arrival')return !Object.keys(v.items).length&&!Object.keys(v.awards).length&&v.decision===null&&v.credits===0&&v.xp===0&&v.reputation.authority===0&&v.reputation.residents===0&&!v.completed&&v.checkpoint==='arrival-landing';
  if(v.stage==='investigate')return !!v.items.entrySlip&&!v.items.permit&&!Object.keys(v.awards).length&&v.decision===null&&v.credits===0&&v.xp===0&&v.reputation.authority===0&&v.reputation.residents===0&&!v.completed&&v.checkpoint==='arrival-landing';
  const a=APPROACHES.find(a=>a.id===v.decision);
@@ -27,10 +32,13 @@ function validate(v,version=2){
 }
 export function readArrivalSave(storage=safeStorage()){
  try{const raw=storage?.getItem(ARRIVAL_SAVE_KEY);if(!raw)return{status:'empty'};const a=JSON.parse(raw);
- if(![1,ARRIVAL_WORLD.version].includes(a.version)||a.worldId!==ARRIVAL_WORLD.worldId||a.zoneId!==ARRIVAL_WORLD.zoneId||!validate(a.progress,a.version)||typeof a.player?.name!=='string'||a.player.name.length>22||!a.player.appearance||typeof a.player.appearance!=='object')return{status:'invalid'};
+ if(![1,2,ARRIVAL_WORLD.version].includes(a.version)||a.worldId!==ARRIVAL_WORLD.worldId||a.zoneId!==ARRIVAL_WORLD.zoneId||!validate(a.progress,a.version)||typeof a.player?.name!=='string'||a.player.name.length>22||!a.player.appearance||typeof a.player.appearance!=='object')return{status:'invalid'};
  // Preserve already-earned permits and their rewards. Old unfinished
  // investigations retain the evidence they earned and get the new audit.
- if(a.version===1){const admitted=['permit','complete'].includes(a.progress.stage);return{status:'ready',save:{...a,version:ARRIVAL_WORLD.version,progress:{...a.progress,legacyPermit:admitted}}};}
+ if(a.version<3){
+  const admitted=['permit','complete'].includes(a.progress.stage);
+  return{status:'ready',save:{...a,version:ARRIVAL_WORLD.version,progress:{...a.progress,legacyPermit:a.version===1?admitted:a.progress.legacyPermit,legacyRation:a.progress.stage==='complete'}}};
+ }
  return{status:'ready',save:a};
  }catch{return{status:'invalid'};}
 }
@@ -47,13 +55,13 @@ export class ArrivalChapter{
  }
  snapshot(message=''){
   const p=this.progress;
-  return {type:'arrival-state',...ARRIVAL_WORLD,stage:p.stage,items:Object.entries(p.items).map(([id,quantity])=>({id,quantity,...ITEM[id]})),reputation:{...p.reputation},credits:p.credits,xp:p.xp,decision:p.decision,flags:{permit:!!p.items.permit,workerAdmitted:p.decision==='witness',auditReady:!!p.items.auditReceipt,hasEvidence:!!(p.items.testimony||p.items.sealEvidence)},completed:p.completed,checkpoint:p.checkpoint,message,saveStatus:this.saveStatus,targets:this.targets()};
+  return {type:'arrival-state',...ARRIVAL_WORLD,stage:p.stage,items:Object.entries(p.items).map(([id,quantity])=>({id,quantity,...ITEM[id]})),reputation:{...p.reputation},credits:p.credits,xp:p.xp,decision:p.decision,flags:{permit:!!p.items.permit,rationReady:!!(p.items.rationReceipt||p.legacyRation),workerAdmitted:p.decision==='witness',auditReady:!!p.items.auditReceipt,hasEvidence:!!(p.items.testimony||p.items.sealEvidence)},completed:p.completed,checkpoint:p.checkpoint,message,saveStatus:this.saveStatus,targets:this.targets()};
  }
  changed(message){const p=this.snapshot(message);this.emit(p);return p;}
  targets(){
   const p=this.progress;if(p.stage==='arrival')return[TARGETS.clerk];
   if(p.stage==='investigate')return[TARGETS.clerk,TARGETS.worker,TARGETS.terminal,TARGETS.engineer,TARGETS.archive];
-  if(p.stage==='permit')return[TARGETS.exit];return[];
+  if(p.stage==='permit')return p.items.rationReceipt?[TARGETS.ration,TARGETS.exit]:[TARGETS.ration];return[];
  }
  candidate(now=performance.now()){
   const pose=this.motion.current(now);if(!pose||!pose.grounded||this.paused||this.modal)return null;
@@ -105,9 +113,11 @@ export class ArrivalChapter{
   }else if(target.id==='archive'){
    if(p.items.auditReceipt){title='Архив VII · сверка подписана';text='Запись сохранена. Отметка узла 06:03; доставка 06:14. Вернитесь к регистратору.';options=[{id:'archive-close',label:'Закрыть архив'}];}
    else{this.modal.auditStep=0;this.emitAudit();return true;}
+  }else if(target.id==='ration'){
+   this.modal.rationStep=p.items.rationReceipt?2:0;this.emitRation();return true;
   }else{
    title=p.decision==='witness'?'Проход VII · исправленная смена':'Проход VII · стандартный допуск';
-   text=p.decision==='witness'?'Ворота открыты для Иво: его имя восстановлено в списке, пайка сохранена. Теперь он может выйти к рабочему ярусу. Регистратор удержал десять кредитов за переоформление.':'Ворота пропустили только ваш наряд. Иво остался у реестра, его отметка не изменена. Система начислила полное довольствие за соблюдение процедуры.';
+   text=p.decision==='witness'?'Ворота открыты для Иво: ведомость подтверждает, что его паёк выдан. Теперь он может выйти к рабочему ярусу. Регистратор удержал десять кредитов за переоформление.':'Ворота пропустили только ваш наряд. Иво остался у реестра, ведомость показывает удержанный паёк. Система начислила полное довольствие за соблюдение процедуры.';
    options=[{id:'leave',label:'Продолжить'}];
   }
   this.emit({type:'arrival-modal',open:true,target:target.id,title,text,options});return true;
@@ -115,6 +125,13 @@ export class ArrivalChapter{
  emitAudit(){
   const index=this.modal.auditStep,step=AUDIT.steps[index];
   this.emit({type:'arrival-modal',open:true,target:'archive',title:'АРХИВ VII · '+step.title,text:step.text,options:step.options,audit:{index,total:AUDIT.steps.length,rows:AUDIT.rows}});
+ }
+ emitRation(){
+  const p=this.progress,i=this.modal.rationStep,record=rationRecord(p.decision,this.player.name),status=record.admitted?'Выдан':'Удержан';
+  const base={type:'arrival-modal',open:true,target:'ration',ration:{index:i,total:2,rows:record.rows}};
+  if(i===2){this.emit({...base,title:'ПАЁК VII · квитанция подписана',text:'Ваш наряд отмечен. Запись Иво: '+status.toLowerCase()+'. Списки изменить здесь нельзя.',options:[{id:'ration-close',label:'Закрыть ведомость'}]});return;}
+  if(i===0){this.emit({...base,title:'ПАЁК VII · 01 / Получатель',text:'Предъявите пропуск и выберите собственную запись. Чужой паёк нельзя подписать своим нарядом.',options:[{id:'ration-self',label:'Мой наряд · '+this.player.name},{id:'ration-ivo',label:'Чужой наряд · Иво Грант'}]});return;}
+  this.emit({...base,title:'ПАЁК VII · 02 / Итог ведомости',text:'Сверьте запись Иво с уже принятым решением у регистратора. Подпись фиксирует результат, но не меняет его.',options:[{id:'ration-witness',label:'Подписать: паёк Иво выдан'},{id:'ration-legal',label:'Подписать: паёк Иво удержан'}]});
  }
  close(message=''){this.modal=null;this.pending=null;this.emit({type:'arrival-modal',open:false});if(message)this.changed(message);}
  answer(option){
@@ -135,9 +152,17 @@ export class ArrivalChapter{
    const a=APPROACHES.find(x=>x.id===option);if(!a||!p.items[a.needs]||!p.items.auditReceipt)return false;
    p.decision=a.id;giveItem(p,'permit');removeItem(p,'entrySlip');awardOnce(p,'permit',a);p.stage='permit';p.checkpoint='checkpoint';
    this.emit({type:'arrival-native-effect',id:'hive_arrival_exit',open:true}); 
-  }else if(m.id==='exit'&&p.stage==='permit'&&option==='leave'){p.completed=true;p.stage='complete';p.checkpoint='service-passage';}
+  }else if(m.id==='ration'&&p.stage==='permit'){
+   if(p.items.rationReceipt){if(option!=='ration-close')return false;this.close();return true;}
+   if(m.rationStep===0){
+    if(option!=='ration-self'){this.emit({type:'arrival-feedback',message:'Получатель должен соответствовать предъявленному наряду.'});return false;}
+    m.rationStep=1;this.emitRation();return true;
+   }
+   if(m.rationStep!==1||option!=='ration-'+p.decision){this.emit({type:'arrival-feedback',message:'Сверьте строку Иво: система уже зафиксировала решение у регистратора.'});return false;}
+   giveItem(p,'rationReceipt');
+  }else if(m.id==='exit'&&p.stage==='permit'&&option==='leave'&&p.items.rationReceipt){p.completed=true;p.stage='complete';p.checkpoint='service-passage';}
   else return false;
-  this.close();this.save();this.changed(p.stage==='permit'?'Пропуск выдан. Служебный проход открыт.':p.stage==='complete'?'Прибытие завершено.':'Запись обновлена.');return true;
+  this.close();this.save();this.changed(p.stage==='permit'?(p.items.rationReceipt?'Квитанция подписана. Пройдите в служебный проход.':'Пропуск выдан. Сверьте ведомость пайков за воротами.'):p.stage==='complete'?'Прибытие завершено.':'Запись обновлена.');return true;
  }
  pause(value){this.paused=value===true;this.pending=null;}
 }

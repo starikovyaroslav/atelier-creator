@@ -642,3 +642,47 @@ deployment `appgdep_6b2c053905148191a41363d6cbc5cda8`, source artifact
   2026-12-23 18:44 UTC `appgdep_6b2c16841e3881918a0fa499eb0551e3`;
   live version 10 confirmed owner-only with zero external visitors,
   previous stable preview unchanged.
+
+### P2 permit & ration consequence candidate (v11, not published)
+- New physical ration counter behind the gate: original 350-triangle
+  native cabinet with solid BSP foundation, Cyrillic label “ПАЁК VII” and
+  branch-specific green “И. ГРАНТ / ВЫДАН” or red “УДЕРЖАН” native
+  record model (14 triangles each), mounted flush to its screen. View
+  from the actual native camera confirms both are visually distinct.
+  No new credit/XP awards. The actual counter trace and two-step
+  verification of player recipient and Ivo's locked status are required
+  to obtain receipt and unlock the epilogue interaction. Wrong records
+  are refused with hints; repeated open is read-only.
+- Version 3 migrates valid v1/v2 permit saves preserving every reward
+  and decision, while already completed saves remain complete without
+  inventing receipt. New receipt stored once, current key unchanged.
+- Original 1142-triangle gloves/sleeves and labelled paper permit MDL
+  (246368 bytes). A short actual native Studio entity presentation
+  follows camera orientation, visible at issue and manually on P;
+  cancel on dialog/pause. No weapon, no fake DOM hands, not a game
+  authority. Actual 960x600 native screenshot shows readable Cyrillic
+  ПРОПУСК held between both gloved hands. Before/after image captured
+  at stationary pose; model submission and expiry verified.
+- Isolated fresh browser v2 admitted-save compatibility fixture
+  (not a fresh full-story traversal) ran BOTH branches through actual
+  gate, native permit inspection, native counter trace, incorrect
+  recipient/status prompts, signed receipt, solid cabinet collision,
+  exit and Continue. Legal credits exactly 50; witness exactly 40.
+  Legal hull X -401.05→-435.97 and witness -407.81→-435.97 physically
+  stopped by pedestal. Both reports v2→v3, nativePermit/rationTrace/
+  rationCollision/complete=true, zero JS errors/sockets. Renderer
+  screenshot ledger and actual red/green model proof.
+- 17 arrival/domain, 4 native pose, 1 hero, 2 decor, 2 FX, 1 permit,
+  97 editor, 12 Python domain and 4 map tests PASS, lint PASS, ten
+  materials checked. New BSP 1,554,856 bytes / 6155 faces. SDK client
+  compiled with pinned Emscripten; renderer candidate unchanged.
+- Exact aligned v11 candidate local `hive-production-ration-permit-aligned-dist`:
+  JS `51277d5d062d8cedb05244b627ddb37d9510a479cc64e95a5cb064bc49febb2c`,
+  native client `5da077f854936f3799a0c4dc2fb15acdad8da25e39b4cb38d51c1f5e8e871039`,
+  BSP `de9fba872363984622b79d6c4d8215401323ccf6da252840baaff4088d59156c`,
+  permit model `8fe4826864ba8e75ec0aba2246e328f5454b681d62e164aef35030a16ccccd17`.
+  Live preview remains v10. Before v11 deploy: full fresh legal/witness
+  native journeys with hands/ration mandatory, upper bridge exploration
+  and software perf, native collision assertion and private owner-only
+  deployment. Then P2 desktop 7–15min playtest with human mouse/GPU,
+  actual sound review and art/UX acceptance (not AAA claim).

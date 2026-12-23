@@ -1,7 +1,7 @@
 // Hero fixtures are native MDL submodels anchored to the authored BSP,
 // verified before the engine starts. No HTML/canvas overlay props.
 import layout from './atrium-layout.json' with {type:'json'};
-const expected={'atrium_archive_console':layout.heroProps.archive,'atrium_service_sign':layout.heroProps.serviceSign};
+const expected={'atrium_archive_console':layout.heroProps.archive,'atrium_service_sign':layout.heroProps.serviceSign,'atrium_ration_counter':layout.heroProps.ration,'atrium_ration_yes':layout.heroProps.rationStatus,'atrium_ration_no':layout.heroProps.rationStatus};
 const close=(a,b)=>Math.abs(a-b)<.001;
 const sha=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('');
 export function validateHeroEntry(item){
@@ -21,7 +21,7 @@ export function validateHeroEntry(item){
 export async function loadAtriumHero(fs){
  const url='/xash/atrium/hero/';
  const manifest=await fetch(url+'manifest.json').then(r=>{if(!r.ok)throw Error('Набор объектов Атриума отсутствует');return r.json();});
- if(manifest.version!==1||!Array.isArray(manifest.entries)||manifest.entries.length!==2||new Set(manifest.entries.map(e=>e.id)).size!==2||!manifest.entries.every(validateHeroEntry))throw Error('Объекты Атриума не прошли сверку размещения');
+ if(manifest.version!==1||!Array.isArray(manifest.entries)||manifest.entries.length!==Object.keys(expected).length||new Set(manifest.entries.map(e=>e.id)).size!==Object.keys(expected).length||!manifest.entries.every(validateHeroEntry))throw Error('Объекты Атриума не прошли сверку размещения');
  const dir='/rodir/valve/models/hive';fs.mkdirTree(dir);
  for(const item of manifest.entries){
   const res=await fetch(url+item.file);if(!res.ok)throw Error('Нативная модель '+item.id+' недоступна');
@@ -34,10 +34,18 @@ export async function loadAtriumHero(fs){
  return manifest.entries;
 }
 export function activateAtriumHero(engine,entries){
- entries.forEach((e,i)=>{
+ const placed=entries.filter(e=>!["atrium_ration_yes","atrium_ration_no"].includes(e.id));
+ placed.forEach((e,i)=>{
   const [x,y,z]=e.anchor;
   engine.em.command('hive_static '+[i,e.id,(x*36).toFixed(3),(-z*36).toFixed(3),(y*36).toFixed(3),e.nativeYaw,0].join(' '));
  });
  engine.em.command('hive_begin');engine.em.command('hive_native_commit');
- document.body.dataset.atriumHeroCount=String(entries.length);
+ document.body.dataset.atriumHeroCount=String(placed.length);
+}
+
+export function activateRationStatus(engine,decision){
+ if(!['legal','witness'].includes(decision))return false;
+ const [x,y,z]=layout.heroProps.rationStatus.anchor,model=decision==='witness'?'atrium_ration_yes':'atrium_ration_no';
+ engine.em.command('hive_static '+[6,model,(x*36).toFixed(3),(-z*36).toFixed(3),(y*36).toFixed(3),0,0].join(' '));
+ document.body.dataset.arrivalRationModel=model;return true;
 }

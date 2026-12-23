@@ -111,6 +111,8 @@ def generate(out):
     # cabinet footprint; not an empty non-colliding visual prop.
     foundation=LAYOUT['heroProps']['archive']['foundation']
     B(foundation['x'],foundation['z'],foundation['y'],'AT_STEEL')
+    ration=LAYOUT['heroProps']['ration']['foundation']
+    B(ration['x'],ration['z'],ration['y'],'AT_STEEL')
     # Story gate and frame: native solid brush, opened only by the local
     # server adapter after the RPG domain's permit event (no touch/use shortcut).
     B([-18,-12],[-3.2,-2.8],[4.5,7.8],'AT_STONE')

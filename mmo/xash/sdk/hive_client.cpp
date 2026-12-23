@@ -50,6 +50,12 @@ int steamIndex=0;
 bool steamAttempted=false,atriumFxEnabled=true,atriumParticlesEnabled=true;
 float fxLastEmit[3]={-100,-100,-100},fxLastDust=-100,fxLastReport=-100,fxClock=-100;
 int fxDustCount=0,fxLightCount=0;
+model_t *permitModel=nullptr;int permitIndex=0;
+cl_entity_t permitEntity={};
+float permitStart=0,permitUntil=0;
+bool permitAttempted=false,permitRendered=false;
+void resetPermit(){permitModel=nullptr;permitIndex=0;permitAttempted=false;permitRendered=false;permitStart=permitUntil=0;permitEntity=cl_entity_t{};}
+
 const float* renderEye(){return enabled?active.origin:labEye;}
 float distanceSquared(const float* a,const float* b){float d=0;for(int i=0;i<3;i++){float v=a[i]-b[i];d+=v*v;}return d;}
 void resetAtriumFx(){
@@ -149,7 +155,7 @@ void drawAtmosphere(){
     }
 }
 void labEnable(){labEnabled=true;labMaterialLighting=true;atriumLighting=false;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
-void spaceEnable(){labEnabled=true;labMaterialLighting=false;atriumLighting=true;resetAtriumFx();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
+void spaceEnable(){labEnabled=true;labMaterialLighting=false;atriumLighting=true;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
 pmtrace_t traceNativeTo(float *end){
     pmtrace_t trace={};
     auto *ev=gEngfuncs.pEventAPI;
@@ -287,7 +293,36 @@ void drawAtriumFx(){
         fxDustCount=0;
     }
 }
-void clear(){resetAtriumFx();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
+void inspectArrivalPermit(){
+    if(!labEnabled||!atriumLighting||gEngfuncs.Cmd_Argc()!=2)return;
+    float value;if(!number(arg(1),value)||(value!=0&&value!=1))return;
+    if(value==0){if(permitUntil>0)gEngfuncs.Con_Printf("HIVE_ARRIVAL_PERMIT_RENDER 0\n");permitUntil=0;permitRendered=false;return;}
+    if(!nativeActors||enabled)return;
+    permitStart=gEngfuncs.GetClientTime();permitUntil=permitStart+3.4f;permitRendered=false;
+}
+void drawArrivalPermit(){
+    if(!nativeActors||enabled||!labEnabled||!atriumLighting||permitUntil<=0)return;
+    const float now=gEngfuncs.GetClientTime();
+    if(now<permitStart||now>=permitUntil){permitUntil=0;permitRendered=false;gEngfuncs.Con_Printf("HIVE_ARRIVAL_PERMIT_RENDER 0\n");return;}
+    if(!permitAttempted){
+        permitAttempted=true;const char *path="models/hive/atrium_permit.mdl";
+        permitModel=gEngfuncs.CL_LoadModel(path,&permitIndex);
+        if(!permitModel&&IEngineStudio.Mod_ForName)permitModel=IEngineStudio.Mod_ForName(path,0);
+        gEngfuncs.Con_Printf("HIVE_ARRIVAL_PERMIT_MODEL %d\n",permitModel?1:0);
+    }
+    if(!permitModel)return;
+    const float intro=std::min(1.0f,(now-permitStart)/.32f),outro=std::min(1.0f,(permitUntil-now)/.35f);
+    const float down=-14.0f*(1.0f-std::min(intro,outro));
+    float forward[3],right[3],up[3];gEngfuncs.pfnAngleVectors(labAngles,forward,right,up);
+    cl_entity_t &e=permitEntity;e=cl_entity_t{};e.model=permitModel;e.index=1300;e.curstate.modelindex=permitIndex;
+    e.curstate.rendermode=kRenderNormal;e.curstate.renderamt=255;e.curstate.scale=1;e.curstate.framerate=1;
+    for(int k=0;k<3;k++){
+        e.origin[k]=labEye[k]+forward[k]*5.0f+up[k]*down;
+        e.curstate.origin[k]=e.origin[k];e.angles[k]=labAngles[k];e.curstate.angles[k]=e.angles[k];
+    }
+    if(gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e)&&!permitRendered&&intro>=.85f){permitRendered=true;gEngfuncs.Con_Printf("HIVE_ARRIVAL_PERMIT_RENDER 1\n");}
+}
+void clear(){resetAtriumFx();resetPermit();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
 
 void Hive_Init(){
@@ -299,6 +334,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_commit",commit);
     gEngfuncs.pfnAddCommand("hive_native_commit",nativeCommit);
     gEngfuncs.pfnAddCommand("hive_arrival_gate",arrivalGate);
+    gEngfuncs.pfnAddCommand("hive_arrival_permit",inspectArrivalPermit);
     gEngfuncs.pfnAddCommand("hive_arrival_look",arrivalLook);
     gEngfuncs.pfnAddCommand("hive_arrival_lift_start",arrivalLiftStart);
     gEngfuncs.pfnAddCommand("hive_arrival_lift_sample",arrivalLiftSample);
@@ -342,7 +378,7 @@ void Hive_LabTelemetry(ref_params_s *params){
     gEngfuncs.Con_Printf("HIVE_NATIVE_POSE %.2f %.2f %.2f %.2f %.2f %.2f %d\n",params->simorg[0],params->simorg[1],params->simorg[2],params->cl_viewangles[0],params->cl_viewangles[1],params->viewheight[2],params->onground);
 }
 void Hive_DrawActors(){
-    drawLabLight();drawAtriumLights();drawAtriumFx();
+    drawLabLight();drawAtriumLights();drawAtriumFx();drawArrivalPermit();
     if(!enabled&&!nativeActors)return;
     drawAtmosphere();
     int loadedThisFrame=0;

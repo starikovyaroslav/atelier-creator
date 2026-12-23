@@ -27,7 +27,7 @@ export async function loadAtriumDecor(fs){
 }
 export function activateAtriumDecor(engine,placements){
  placements.forEach((p,i)=>{
-  const [x,y,z]=p.anchor;engine.em.command('hive_static '+[i+2,p.model,(x*36).toFixed(3),(-z*36).toFixed(3),(y*36).toFixed(3),p.nativeYaw,0].join(' '));
+  const [x,y,z]=p.anchor;engine.em.command('hive_static '+[i+8,p.model,(x*36).toFixed(3),(-z*36).toFixed(3),(y*36).toFixed(3),p.nativeYaw,0].join(' '));
  });
  document.body.dataset.atriumDecorCount=String(placements.length);
 }

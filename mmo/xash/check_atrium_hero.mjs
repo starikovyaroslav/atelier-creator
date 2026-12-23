@@ -8,7 +8,7 @@ const dir=process.env.HIVE_HERO_OUT||'mmo/xash/.build/atrium-hero';
 const hash=b=>createHash('sha256').update(b).digest('hex');
 test('native hero artifacts have verified identity, MDL header and bounded collision footprint',async()=>{
  const manifest=JSON.parse(await readFile(join(dir,'manifest.json'),'utf8'));
- assert.equal(manifest.version,1);assert.equal(manifest.entries.length,2);
+ assert.equal(manifest.version,1);assert.equal(manifest.entries.length,5);
  for(const e of manifest.entries){
   assert(validateHeroEntry(e),e.id);const bytes=await readFile(join(dir,e.file));
   assert.equal(bytes.subarray(0,4).toString(),'IDST');assert.equal(bytes.readInt32LE(4),10);

@@ -31,7 +31,15 @@ for(const approach of ['legal','witness'])test('complete native arrival with '+a
  assert.equal(world.answer(approach),true);assert.equal(world.progress.stage,'permit');assert.equal(world.progress.items.permit,1);assert.ok(!world.progress.items.entrySlip);
  const reward=world.progress.credits;assert.equal(world.answer(approach),false);assert.equal(world.progress.credits,reward);
  assert.equal(events.filter(e=>e.type==='arrival-native-effect').length,1);assert.equal(world.snapshot().flags.workerAdmitted,approach==='witness');
- assert.equal(interact(world,'exit',400),true);assert.match(events.at(-1).title,approach==='witness'?/исправленная/:/стандартный/);assert.equal(world.answer('leave'),true);assert.equal(world.progress.stage,'complete');
+ at(world,'exit',390);assert.equal(world.requestInteraction(391),null,'exit unavailable without ration receipt');
+ assert.equal(interact(world,'ration',400),true);
+ assert.match(events.at(-1).ration.rows[1].record,approach==='witness'?/паёк выдан/:/паёк удержан/);
+ assert.equal(world.answer('ration-ivo'),false);assert.equal(world.answer('ration-'+approach),false,'cannot skip recipient verification');
+ assert.equal(world.answer('ration-self'),true);assert.equal(events.at(-1).ration.index,1);
+ assert.equal(world.answer('ration-'+blocked),false);assert.equal(world.progress.items.rationReceipt,undefined);
+ assert.equal(world.answer('ration-'+approach),true);assert.equal(world.progress.items.rationReceipt,1);assert.equal(world.progress.credits,reward);
+ assert.equal(interact(world,'ration',430),true);assert.equal(world.answer('ration-close'),true);assert.equal(world.progress.credits,reward);
+ assert.equal(interact(world,'exit',450),true);assert.match(events.at(-1).title,approach==='witness'?/исправленная/:/стандартный/);assert.equal(world.answer('leave'),true);assert.equal(world.progress.stage,'complete');
  assert.equal(readArrivalSave(s).status,'ready');
  const reloadEvents=[],again=new ArrivalChapter(e=>reloadEvents.push(e),{storage:s});assert.ok(again.join({resume:true}));assert.equal(again.progress.decision,approach);assert.equal(again.progress.credits,reward);assert.equal(again.progress.completed,true);assert.ok(reloadEvents.some(e=>e.type==='arrival-native-effect'&&e.restore));
 });
@@ -56,9 +64,9 @@ test('v1 investigation and admitted saves migrate without deleting evidence or d
  const s=storage(),world=new ArrivalChapter(()=>{},{storage:s});world.join({});
  const makeOld=progress=>{const a=JSON.parse(s.getItem(ARRIVAL_SAVE_KEY));a.version=1;a.progress=progress;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(a));};
  makeOld({stage:'investigate',items:{entrySlip:1,testimony:1},reputation:{authority:0,residents:0},awards:{},decision:null,credits:0,xp:0,checkpoint:'arrival-landing',completed:false});
- const i=new ArrivalChapter(()=>{},{storage:s});assert.ok(i.join({resume:true}));assert.equal(i.progress.items.testimony,1);assert.equal(i.progress.legacyPermit,false);assert.equal(i.progress.items.auditReceipt,undefined);assert.equal(JSON.parse(s.getItem(ARRIVAL_SAVE_KEY)).version,2);
+ const i=new ArrivalChapter(()=>{},{storage:s});assert.ok(i.join({resume:true}));assert.equal(i.progress.items.testimony,1);assert.equal(i.progress.legacyPermit,false);assert.equal(i.progress.items.auditReceipt,undefined);assert.equal(JSON.parse(s.getItem(ARRIVAL_SAVE_KEY)).version,3);
  makeOld({stage:'complete',items:{permit:1,sealEvidence:1},reputation:{authority:2,residents:0},awards:{permit:true},decision:'legal',credits:50,xp:25,checkpoint:'service-passage',completed:true});
- const events=[],c=new ArrivalChapter(e=>events.push(e),{storage:s});assert.ok(c.join({resume:true}));assert.equal(c.progress.legacyPermit,true);assert.equal(c.progress.completed,true);assert.equal(c.progress.credits,50);assert.equal(c.progress.items.auditReceipt,undefined);assert.ok(events.some(e=>e.restore));assert.equal(readArrivalSave(s).status,'ready');
+ const events=[],c=new ArrivalChapter(e=>events.push(e),{storage:s});assert.ok(c.join({resume:true}));assert.equal(c.progress.legacyPermit,true);assert.equal(c.progress.completed,true);assert.equal(c.progress.credits,50);assert.equal(c.progress.items.auditReceipt,undefined);assert.equal(c.progress.legacyRation,true);assert.equal(c.progress.items.rationReceipt,undefined);assert.ok(events.some(e=>e.restore));assert.equal(readArrivalSave(s).status,'ready');
 });
 
 test('archive must be traced at correct deck and incomplete review resets without reward',()=>{
@@ -66,4 +74,14 @@ test('archive must be traced at correct deck and incomplete review resets withou
  at(world,'archive',200,{floor:4.5});assert.equal(world.requestInteraction(201),null);
  assert.equal(interact(world,'archive',250,{fraction:.4}),false);assert.equal(world.progress.items.auditReceipt,undefined);
  assert.equal(interact(world,'archive',300),true);world.answer('row-counter');world.close();assert.equal(interact(world,'archive',400),true);assert.equal(world.modal.auditStep,0);assert.equal(world.answer('audit-drift'),false);assert.equal(readArrivalSave(s).save.progress.items.auditReceipt,undefined);
+});
+
+test('v2 permit migrates with earned rewards intact and completed v2 save does not replay ration',()=>{
+ const s=storage(),world=new ArrivalChapter(()=>{},{storage:s});world.join({});
+ const a=JSON.parse(s.getItem(ARRIVAL_SAVE_KEY));a.version=2;
+ a.progress={stage:'permit',items:{permit:1,auditReceipt:1,testimony:1},reputation:{authority:0,residents:2},awards:{permit:true},decision:'witness',credits:40,xp:25,checkpoint:'checkpoint',completed:false,legacyPermit:false};s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(a));
+ const migrated=new ArrivalChapter(()=>{},{storage:s});assert(migrated.join({resume:true}));assert.equal(migrated.progress.credits,40);assert.equal(migrated.progress.legacyRation,false);assert.equal(migrated.targets()[0].id,'ration');assert.equal(migrated.progress.items.rationReceipt,undefined);
+ a.progress.stage='complete';a.progress.checkpoint='service-passage';a.progress.completed=true;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(a));
+ const complete=new ArrivalChapter(()=>{},{storage:s});assert(complete.join({resume:true}));assert.equal(complete.progress.completed,true);assert.equal(complete.progress.legacyRation,true);assert.equal(complete.progress.credits,40);assert.equal(complete.targets().length,0);
+ const forged=JSON.parse(s.getItem(ARRIVAL_SAVE_KEY));forged.progress.legacyRation=false;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(forged));assert.equal(readArrivalSave(s).status,'invalid');
 });

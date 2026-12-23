@@ -139,7 +139,7 @@ async function atriumTest(){
   assert.equal(await p.locator('body').getAttribute('data-hive-map'),'hive_atrium_vii');assert.equal(await p.locator('#error').textContent(),'');
   const pose=async()=>await p.evaluate(()=>document.body.dataset.labPose.split(',').map(Number));const start=await pose();
   assert.ok(Math.abs(start[2]-198)<4);
-  if(process.env.HIVE_DECOR_REQUIRED==='1'){
+  if(process.env.HIVE_DECOR_REQUIRED!=='0'){
    await p.waitForFunction(()=>document.body.dataset.atriumDecorCount==='10'&&['atrium_banner','atrium_lantern','atrium_carriage'].every(id=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+id+'.mdl')),{},{timeout:30000});
    await shot(p,'atrium-decor-entry');
   }

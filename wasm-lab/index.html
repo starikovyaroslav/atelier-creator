@@ -1,0 +1,11 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Character Atelier | WASM LAB</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#141d19;color:#e5e0d1}body{max-width:1100px;margin:32px auto;padding:0 16px}header{display:flex;align-items:center;justify-content:space-between;gap:16px}h1{font-size:32px;letter-spacing:.08em;margin:8px 0}a{color:#cba96f}p{line-height:1.5;color:#b4c5b9}button,input{font:inherit}button{padding:12px 18px;border:1px solid #5d7668;border-radius:5px;background:#283e33;color:#e9e5db;cursor:pointer}button:disabled{opacity:.4;cursor:wait}#controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}canvas{width:100%;height:auto;aspect-ratio:16/10;display:block;background:#080e0c;border:1px solid #4a6555;box-sizing:border-box}#status{color:#d5c194;font-weight:600}pre{height:145px;overflow:auto;background:#0b1410;color:#a5bdac;padding:12px;font-size:12px;white-space:pre-wrap}small{color:#87a392;text-transform:uppercase;letter-spacing:.14em}
+</style><body>
+<header><div><small>ATELIER / ENGINE EXPERIMENT</small><h1>WASM LAB</h1></div><a href="../index.html">← Редактор</a></header>
+<p>GoldSrc-совместимый Xash3D, WebAssembly и тестовая комната с моделью из Atelier. Нажмите запуск, затем щёлкните внутри сцены: WASD, мышь, пробел, Esc.</p>
+<div id="controls"><label>Архив Half-Life / demo с папкой <code>valve/</code>: <input id="game" type="file" accept=".zip"></label><button id="start" disabled>Запустить архив</button><button id="demo">Локальная демоверсия</button></div>
+<p id="status" role="status">Выберите архив или подготовленную локальную демоверсию.</p>
+<canvas id="canvas" width="960" height="600" tabindex="0" aria-label="Игровая сцена Xash3D"></canvas>
+<details><summary>Лог движка</summary><pre id="log"></pre></details>
+<script type="module" src="./runtime/lab.js"></script></body></html>

@@ -9,3 +9,11 @@ Thumbs.db
 test-results/
 playwright-report/
 npm-debug.log*
+
+# Local WASM runtime / proprietary game data / regenerable intermediates.
+wasm-lab/runtime/
+wasm-lab/source/*
+!wasm-lab/source/atelier_lab.map
+!wasm-lab/source/atelier.wad
+!wasm-lab/source/atelier_statue.qc
+!wasm-lab/source/idle.smd

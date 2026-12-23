@@ -15,13 +15,16 @@
     "test:browser": "node tools/check-browser.mjs",
     "test:standalone": "node tools/check-standalone.mjs",
     "lint": "eslint src tools",
-    "assets:prepare": "python3 tools/prepare_assets.py"
+    "assets:prepare": "python3 tools/prepare_assets.py",
+    "wasm:prepare": "node tools/wasm-prepare.mjs",
+    "test:wasm": "node tools/check-wasm-lab.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",
     "@playwright/test": "1.55.1",
     "esbuild": "0.28.1",
     "eslint": "9.39.5",
+    "fflate": "0.8.2",
     "globals": "15.14.0"
   }
 }

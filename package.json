@@ -29,7 +29,10 @@
     "hive:test:campaign-browser": "node mmo/xash/check_campaign_browser.mjs",
     "hive:test:campaign-release": "node mmo/xash/check_campaign_release.mjs",
     "hive:build:campaign-avatars": "node mmo/xash/build_campaign_avatars.mjs",
-    "hive:test:campaign-edge": "node mmo/xash/check_campaign_edge.mjs"
+    "hive:test:campaign-edge": "node mmo/xash/check_campaign_edge.mjs",
+    "hive:build:material-lab": "python3 mmo/xash/build_material_lab.py",
+    "hive:test:fps-view": "node --test mmo/xash/check_fps_view.mjs",
+    "hive:test:production-browser": "node mmo/xash/check_production_browser.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

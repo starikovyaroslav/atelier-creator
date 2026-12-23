@@ -97,3 +97,7 @@ body.camp-game .camp-tools{z-index:8}
 body.camp-game .touch-controls{z-index:7}
 body.camp-game .camp-modal{z-index:15}
 @media(pointer:coarse){body.camp-game .camp-tools{position:fixed;left:8px;bottom:20px;max-width:calc(100% - 16px);pointer-events:auto}body.camp-game .camp-tools button{touch-action:manipulation}body.camp-game .touch-controls{position:fixed}}
+/* P1 isolated desktop camera: small reticle and explicit user-gesture capture. */
+.fps-capture{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:12;background:#161b1de8;color:#f3dab0;border:1px solid #af9366;padding:16px 24px;font:600 14px system-ui;cursor:pointer}
+.fps-reticle{position:fixed;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);background:#e6d4ad;border:1px solid #31302a;pointer-events:none;z-index:10}
+.fps-use{position:fixed;left:50%;top:calc(50% + 24px);transform:translateX(-50%);background:#101619dc;border:1px solid #817250;color:#f2dfb8;padding:8px 12px;pointer-events:none;z-index:10;font-size:14px}

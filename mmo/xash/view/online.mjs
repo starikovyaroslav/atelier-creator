@@ -7,6 +7,8 @@ import {createCampaignAudio} from './campaign-audio.mjs';
 import {encodeCampaignProps} from './campaign-props.mjs';
 import {cachedModel,storeModel} from './campaign-cache.mjs';
 import rpgLayout from './rpg-layout.json' with {type:'json'};
+import {setFPSLookHandler} from './fps-input.mjs';
+import {firstPersonView,lookDelta,movementAxes,contextualTarget} from './fps-view.mjs';
 import {CAMPAIGN_DEFAULT as campaignDefault} from './campaign-content.mjs';
 
 const SCALE=36,deg=180/Math.PI,POSE={idle:0,walk:1,run:2,gesture:3,kneel:10,jump:6};
@@ -56,12 +58,18 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
    waiting.add(id);queue=queue.then(async()=>{try{const name=await buildModel(source);models.set(id,name);}catch(error){console.warn('Hive avatar export',id,error.message);}finally{waiting.delete(id);}});
  }
  if(appearance){models.set('local','local');}
- const keys=new Set(),speech=new Map(),plates=new Map();let angle=Math.PI,pitch=.09,distance=7.1,drag=null,offline=false;
+ const fps=campaign&&new URLSearchParams(location.search).get('fps')==='1'&&!matchMedia('(pointer: coarse)').matches;
+ const fpsHint=document.createElement('button');fpsHint.className='fps-capture';fpsHint.type='button';fpsHint.textContent='Кликните для управления';fpsHint.hidden=true;
+ const reticle=document.createElement('span');reticle.className='fps-reticle';reticle.setAttribute('aria-hidden','true');reticle.hidden=true;
+ const useHint=document.createElement('span');useHint.className='fps-use';useHint.setAttribute('aria-live','polite');useHint.hidden=true;
+ if(fps){document.body.classList.add('fps-experimental');document.body.append(fpsHint,reticle,useHint);}
+ const keys=new Set(),speech=new Map(),plates=new Map();let angle=Math.PI,pitch=fps?0:.09,distance=7.1,drag=null,offline=false,fpsReady=false,lastFov=null,fpsTarget=null;
  const quest=createQuests(null,packet=>session.send(packet));
  const npcs=createNPCs(null,packet=>session.send(packet));
  function chat(name,message){const p=document.createElement('p'),b=document.createElement('b');b.textContent=name+': ';p.append(b,document.createTextNode(message));$('chat-messages').append(p);while($('chat-messages').children.length>80)$('chat-messages').firstChild.remove();$('chat-messages').scrollTop=$('chat-messages').scrollHeight;}
  const obstacles=[...world.buildings,...world.barriers,...world.props,...(campaign?rpgLayout.colliders:[])];
  function camera(me){
+   if(fps)return firstPersonView(me,angle,pitch);
    const x=Math.sin(angle),z=Math.cos(angle);
    const target=[me.x,me.y+(me.pose==='kneel'?1.20:1.65),me.z];
    const delta=[-x*Math.cos(pitch)*distance,Math.sin(pitch)*distance,-z*Math.cos(pitch)*distance];
@@ -117,6 +125,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
    };
    for(const p of session.players.values()){
      const id=p.id===session.id?'local':p.id;
+     if(fps&&id==='local')continue;
      if(p.appearance)requestModel(id,p.appearance);
      const visual=campaign&&id==='local'?renderMe:p;actor(id,models.get(id),visual.x,visual.y,visual.z,p.yaw,campaign&&p.pose==='idle'&&(gestures.get(id)||0)>performance.now()?'gesture':p.pose);
    }
@@ -141,7 +150,21 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
      if(!decisions?.tithe)actor('rpg_cargo_e',models.get(flags?.cargoEast?'rpg_cargo_verified':'rpg_cargo_pending'),7,0,12,0);
    }
    if(session.target&&models.has('marker'))actor('marker',models.get('marker'),session.target.x,0,session.target.z,0);
-   const view=camera(campaign?renderMe:me);batch.push('hive_camera '+view.map(num).join(' '),'hive_commit');commands(engine,batch);updateLabels(view,me);
+   const view=camera(campaign?renderMe:me);
+   if(fps){
+     const fov=Math.max(75,Math.min(110,Math.round(settings.fov??90)));
+     if(fov!==lastFov){batch.push('default_fov '+fov);lastFov=fov;}
+     const npcList=session.npcs.filter(n=>!n.background).map(n=>({...n,kind:'npc',range:2.8,y:1.48}));
+     const targets=session.target?[{...session.target,kind:'quest',y:1.25},...npcList]:npcList;
+     fpsTarget=contextualTarget(me,angle,pitch,targets,obstacles);
+     const blocked=inputBlocked();
+     fpsHint.hidden=!fpsReady||blocked||document.pointerLockElement===canvas;reticle.hidden=!fpsReady||blocked||document.pointerLockElement!==canvas;
+     useHint.hidden=!fpsTarget||reticle.hidden;
+     useHint.textContent=fpsTarget?'E · '+(fpsTarget.kind==='npc'?'Поговорить — '+fpsTarget.name:fpsTarget.action):'';
+     if(blocked&&document.pointerLockElement===canvas)releaseLook();
+     if(new URLSearchParams(location.search).get('debug')==='1'){document.body.dataset.fpsView=view.map(num).join(',');document.body.dataset.fpsTarget=fpsTarget?.id??'';document.body.dataset.fpsSelfHidden='true';document.body.dataset.fpsFov=String(fov);}
+   }
+   batch.push('hive_camera '+view.map(num).join(' '),'hive_commit');commands(engine,batch);updateLabels(view,me);
    const direction={getWorldDirection(v){v.set(Math.sin(angle),0,Math.cos(angle));return v;}};
    quest.update(me,.05,direction);npcs.update(me,.05,direction);campaignUI?.update(me);$('district').textContent=me.z<-21?'Мануфакториум':me.z<-7?'Ворота VII':me.z<18?'Нижний рынок':'Транзитный ярус';
    document.body.dataset.onlineActors=String(slot);document.body.dataset.onlinePlayers=String(session.players.size);
@@ -158,43 +181,70 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
     if(packet.type==='chat'){chat(packet.name,packet.text);if(packet.id)speech.set(packet.id,{text:packet.text,until:performance.now()+4000});}
     if(packet.type==='state'){$('online').textContent=solo?'Одиночная игра':'На связи: '+session.players.size;render();}
  },onStatus(next,message){
-    if(next==='connected'){if(campaign){document.title='УЛЕЙ · Голоса в статике';$('status').textContent='F — взаимодействие · R — разговор · J — журнал · I — сумка · M — карта';}$('online-state').textContent=solo?'Сектор доступен':'Связь установлена';$('status').textContent=campaign?'F — действие · R — разговор · J — журнал · I — сумка · M — карта':solo?'Одиночная игра · F — действие · J — журнал':'На связи с сервером Улья.';$('online-panel').hidden=false;$('online-chat').hidden=solo;$('launch').hidden=true;offline=false;}
+    if(next==='connected'){if(campaign){document.title='УЛЕЙ · Голоса в статике';$('status').textContent='F — взаимодействие · R — разговор · J — журнал · I — сумка · M — карта';}$('online-state').textContent=solo?'Сектор доступен':'Связь установлена';$('status').textContent=campaign?'F — действие · R — разговор · J — журнал · I — сумка · M — карта':solo?'Одиночная игра · F — действие · J — журнал':'На связи с сервером Улья.';$('online-panel').hidden=false;$('online-chat').hidden=solo;$('launch').hidden=true;offline=false;if(fps){fpsReady=true;fpsHint.hidden=false;document.body.dataset.fpsReady='true';}}
     if(next==='connecting'){$('status').textContent='Подключение к сектору…';}
     if(['denied','disconnected','failed'].includes(next)){
       if(next==='denied')$('error').textContent=message;
       else if(!$('error').textContent)$('error').textContent=message??'Связь прервана. Можно войти ещё раз.';
-      $('launch').hidden=false;$('demo').disabled=false;$('demo').textContent='Подключиться снова';$('online-state').textContent='Нет связи';$('online-chat').hidden=true;keys.clear();quest.reset();npcs.reset();$('nameplate-layer').replaceChildren();plates.clear();speech.clear();commands(engine,['hive_clear']);offline=true;
+      $('launch').hidden=false;$('demo').disabled=false;$('demo').textContent='Подключиться снова';$('online-state').textContent='Нет связи';$('online-chat').hidden=true;keys.clear();quest.reset();npcs.reset();$('nameplate-layer').replaceChildren();plates.clear();speech.clear();commands(engine,['hive_clear']);offline=true;if(fps){fpsReady=false;releaseLook();fpsHint.hidden=reticle.hidden=useHint.hidden=true;}
     }
  }});
  if(campaign){
-    campaignUI=createCampaignUI({send:packet=>session.send(packet),canvas,settings,audio,onClearKeys:()=>{keys.clear();session.move(0,0);drag=null;npcs.close?.();}});
+    campaignUI=createCampaignUI({send:packet=>session.send(packet),canvas,settings,audio,onClearKeys:()=>{keys.clear();session.move(0,0);drag=null;npcs.close?.();if(fps)releaseLook();}});
     document.querySelector('header a')?.addEventListener('click',()=>session.send({type:'save'}));
  }
  function join(){if(session.socket&&session.socket.readyState<2)return;$('error').textContent='';$('demo').disabled=true;session.join({name:$('name').value,appearance:state,accessCode:$('access').value,resume,applyAppearance});}
  const focused=()=>['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName);
+ function inputBlocked(){return !session.id||offline||Boolean(campaignUI?.blocked())||Boolean(document.querySelector('.npc-panel:not([hidden]), .quest-journal:not([hidden])'))||document.hidden;}
+ function clearMovement(){keys.clear();drag=null;if(session.id)session.move(0,0);}
+ function releaseLook(){clearMovement();if(document.pointerLockElement===canvas)document.exitPointerLock();}
+ function captureLook(){
+   if(!fpsReady||inputBlocked())return;
+   try{canvas.focus();const result=canvas.requestPointerLock();if(result?.catch)result.catch(()=>{fpsHint.textContent='Не удалось захватить мышь · кликните снова';});}
+   catch{fpsHint.textContent='Захват мыши недоступен · попробуйте другой браузер';}
+ }
+ fpsHint.addEventListener('click',captureLook);
  const movement=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE','ShiftLeft','ShiftRight']);
  window.addEventListener('keydown',e=>{
    if(offline||!session.id)return;
    if(campaign&&e.code==='Escape'&&quest.isJournalOpen?.()){quest.closeJournal();canvas.focus();e.preventDefault();e.stopImmediatePropagation();return;}
    if(campaignUI?.key(e)){e.preventDefault();e.stopImmediatePropagation();return;}
    if(campaignUI?.blocked()||focused())return;
+   if(fps&&document.pointerLockElement!==canvas&&movement.has(e.code)){e.preventDefault();e.stopImmediatePropagation();return;}
+   if(fps&&e.code==='KeyE'&&!e.repeat&&!inputBlocked()&&document.pointerLockElement===canvas){
+    e.preventDefault();e.stopImmediatePropagation();
+    const t=fpsTarget;if(t){const accepted=t.kind==='npc'?npcs.interactTarget(t.id):session.send({type:'quest',target:t.id});if(accepted)releaseLook();}
+    return;
+   }
    if(campaign&&document.querySelector('.npc-panel:not([hidden]), .quest-journal:not([hidden])')&&(movement.has(e.code)||['Space','KeyF','KeyK'].includes(e.code))){e.preventDefault();e.stopImmediatePropagation();return;}
    if(!solo&&e.code==='Enter'){e.preventDefault();$('chat-text').focus();keys.clear();return;}
    if(!e.repeat&&(e.code==='Space'||e.code==='KeyK')){e.preventDefault();e.stopImmediatePropagation();session.action(e.code==='Space'?'jump':'kneel');return;}
    if(movement.has(e.code)){keys.add(e.code);e.preventDefault();e.stopImmediatePropagation();}
  },true);
  window.addEventListener('keyup',e=>{if(keys.delete(e.code))e.stopImmediatePropagation();},true);
- window.addEventListener('blur',()=>{keys.clear();session.move(0,0);});
+ window.addEventListener('blur',()=>{clearMovement();if(fps)releaseLook();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&fps)releaseLook();});
+ document.addEventListener('fullscreenchange',()=>{if(fps&&!document.fullscreenElement)releaseLook();});
  // Online camera owns drag input, never captures the mouse with the local
  // Half-Life client, so dialogue and chat remain immediately clickable.
- document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===canvas)document.exitPointerLock();});
+ document.addEventListener('pointerlockchange',()=>{
+  if(!fps){if(document.pointerLockElement===canvas)document.exitPointerLock();return;}
+  const locked=document.pointerLockElement===canvas;
+  document.body.dataset.fpsLocked=String(locked);if(!locked)clearMovement();fpsHint.textContent='Кликните для управления';render();
+ });
+ document.addEventListener('pointerlockerror',()=>{if(fps)fpsHint.textContent='Захват мыши не разрешён · попробуйте снова';});
+ if(fps)setFPSLookHandler(e=>{
+  if(inputBlocked())return;
+  const result=lookDelta(angle,pitch,e.movementX||0,e.movementY||0,settings.sensitivity,settings.invertY);angle=result.yaw;pitch=result.pitch;
+  if(new URLSearchParams(location.search).get('debug')==='1')document.body.dataset.fpsMouse=(Number(document.body.dataset.fpsMouse??0)+1).toString();render();
+ });
  window.addEventListener('mousedown',e=>{if(e.target===canvas&&session.id){e.preventDefault();e.stopImmediatePropagation();}},true);
  window.addEventListener('click',e=>{if(e.target===canvas&&session.id){e.preventDefault();e.stopImmediatePropagation();}},true);
- canvas.addEventListener('pointerdown',e=>{if(session.id){e.preventDefault();drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId);canvas.focus();}});
+ canvas.addEventListener('pointerdown',e=>{if(session.id){e.preventDefault();if(fps){if(document.pointerLockElement!==canvas)captureLook();return;}drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture?.(e.pointerId);canvas.focus();}});
  document.addEventListener('focusin',e=>{if(e.target!==canvas&&document.pointerLockElement===canvas)document.exitPointerLock();});
- canvas.addEventListener('pointermove',e=>{if(!drag||campaignUI?.blocked())return;angle-=((document.pointerLockElement===canvas?e.movementX:e.clientX-drag.x)||0)*.006*settings.sensitivity;pitch=Math.max(-.2,Math.min(1.15,pitch+((document.pointerLockElement===canvas?e.movementY:e.clientY-drag.y)||0)*.005*settings.sensitivity));drag={x:e.clientX,y:e.clientY};render();});
+ canvas.addEventListener('pointermove',e=>{if(fps||!drag||campaignUI?.blocked())return;angle-=((document.pointerLockElement===canvas?e.movementX:e.clientX-drag.x)||0)*.006*settings.sensitivity;pitch=Math.max(-.2,Math.min(1.15,pitch+((document.pointerLockElement===canvas?e.movementY:e.clientY-drag.y)||0)*.005*settings.sensitivity));drag={x:e.clientX,y:e.clientY};render();});
  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{drag=null;});
- canvas.addEventListener('wheel',e=>{if(session.id){e.preventDefault();distance=Math.max(2.8,Math.min(12,distance+e.deltaY*.008));render();}},{passive:false});
+ canvas.addEventListener('wheel',e=>{if(session.id){e.preventDefault();if(fps)return;distance=Math.max(2.8,Math.min(12,distance+e.deltaY*.008));render();}},{passive:false});
  $('chat-form').addEventListener('submit',e=>{e.preventDefault();const input=$('chat-text'),text=input.value.trim();if(text){session.send({type:'chat',text});input.value='';input.blur();canvas.focus();}});
  document.querySelectorAll('.touch-controls button').forEach(button=>{
    button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);if(button.dataset.action)session.action(button.dataset.action);else keys.add(button.dataset.key);});
@@ -202,13 +252,13 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
  });
  setInterval(()=>{
    if(!session.id)return;
-   if(campaignUI?.blocked()||campaign&&document.querySelector('.npc-panel:not([hidden]), .quest-journal:not([hidden])')){keys.clear();session.move(0,0);return;}
-   if(keys.has('KeyQ'))angle+=.085;if(keys.has('KeyE'))angle-=.085;
+   if(campaignUI?.blocked()||campaign&&document.querySelector('.npc-panel:not([hidden]), .quest-journal:not([hidden])')||fps&&(inputBlocked()||document.pointerLockElement!==canvas)){clearMovement();return;}
+   if(!fps){if(keys.has('KeyQ'))angle+=.085;if(keys.has('KeyE'))angle-=.085;}
    const a=focused()?0:(+(keys.has('KeyW')||keys.has('ArrowUp')))-(+(keys.has('KeyS')||keys.has('ArrowDown')));
    const b=focused()?0:(+(keys.has('KeyD')||keys.has('ArrowRight')))-(+(keys.has('KeyA')||keys.has('ArrowLeft')));
-   const x=Math.sin(angle),z=Math.cos(angle),dx=x*a-z*b,dz=z*a+x*b,n=Math.max(1,Math.hypot(dx,dz));session.move(dx/n,dz/n,keys.has('ShiftLeft')||keys.has('ShiftRight'));
+   const [dx,dz]=movementAxes(angle,a,b);session.move(dx,dz,keys.has('ShiftLeft')||keys.has('ShiftRight'));
  },50);
- if(!appearance||campaign)requestModel('local',state);
+ if(!fps&&(!appearance||campaign))requestModel('local',state);
  // Quest target is an original HUD marker model generated by our writer.
  try{const {encodeGoldSrcModel:encode}=await dynamicImport('/xash/runtime/model-export.js');
   const position=new Float32Array([0,0,0,5,0,10,0,5,10,-5,0,10,0,-5,10,0,0,20]),normal=new Float32Array(position.length).fill(0);for(let i=2;i<normal.length;i+=3)normal[i]=1;

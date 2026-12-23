@@ -5,3 +5,5 @@ void Hive_Init();
 bool Hive_Active();
 void Hive_DrawActors();
 void Hive_ApplyCamera(ref_params_s *params);
+
+void Hive_LabTelemetry(ref_params_s *params);

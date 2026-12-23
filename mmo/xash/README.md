@@ -58,3 +58,31 @@
 4. Повторите упаковку в **новую** пустую папку dist. Убедитесь, что Valve ZIP, исходный SDK и непроверенные бинарники не размещаются публично; публикация — owner-private тест. Static site включает исходные авторские ассеты, собственный WASM/MDL и предсобранные модели; демо скачивает пользовательский браузер или выбирает легальный архив.
 
 Звук procedural WebAudio, нативные динамические лампы и лёгкие частицы вместо неподдерживаемых обещаний PBR/volumetrics. Мобильный UX и настройки качества работают независимо от WebSocket. Список ограничений и фактические результаты регрессии — в `docs/HIVE_GAMEPLAY_PROGRESS.md`.
+
+## D0.1 / P1 — isolated production experiments
+
+Development branch: `feature/hive-production`. The approved plan lives in
+[HIVE_PRODUCTION_ROADMAP.md](../../docs/HIVE_PRODUCTION_ROADMAP.md), current
+gates/results in [HIVE_PRODUCTION_PROGRESS.md](../../docs/HIVE_PRODUCTION_PROGRESS.md).
+
+- `/xash/?solo=1&campaign=1&fps=1`: opt-in desktop first-person camera on the
+  existing RPG (not the default stable episode). Mouse capture, camera-relative
+  WASD, E context action, FOV/inversion in settings, release for UI/blur. Touch
+  retains its previous orbit controls. Original F/R controls remain available
+  during this prototype; the next UI pass will unify them.
+- `npm run hive:build:material-lab -- --tools /path/to/vhlt/bin`: generate a real
+  BSP with native stairs + deck, lower route, use-only door, six 512px authored
+  texture/normal probes and one emissive companion. No game data included.
+- After the standard WASM build, use `python3 mmo/xash/build_solo_site.py --include-lab --output /new/dist`.
+  `/xash/?lab=1&materials=1` opens the native engine lab. E uses the door,
+  L changes the dynamic light. `materials=0` tests embedded WAD fallback.
+  `materialview=1` is exclusively a fixed camera for reproducible A/B screenshots.
+  This is a technical lab, not a campaign.
+- [Isolated WebGL2 normals candidate](renderer/README.md): patch the pinned
+  source candidate and build it using Emscripten. The stock binary is still used
+  by default; only explicitly packed experiment uses the candidate.
+- `npm run hive:test:fps-view`: coordinate math, yaw/pitch, movement and interaction
+  direction/range/occlusion. `HIVE_UPLINK_FIXTURE=/path/uplink.zip CHROMIUM_PATH=/path/chromium HIVE_SOLO_URL=http://127.0.0.1:18766/ npm run hive:test:production-browser`
+  checks actual WASM input and native stairs/door/materials; modes `fps`, `lab`,
+  `renderer`, `normals` select individual tests via HIVE_P1_MODE. The last mode
+  needs the experimental renderer. No fixture archive is ever published.

@@ -33,7 +33,7 @@ export function createNPCs(scene,send,{renderer,CharacterScene,rigAvatar,gameApp
  const choices=el('div','npc-choices');
  panel.append(top,role,text,choices);
  root.append(trigger,panel);document.body.append(root);
- const models=new Map();let range=2.8,position=null,current=null,active=null,time=0,rosterSignature='';
+ const models=new Map();let range=2.8,position=null,current=null,active=null,aimed=false,time=0,rosterSignature='';
  function diagnostics(){
    const values=[...models.values()];
    root.dataset.modelCount=String(values.filter(n=>n.loadStatus==='ready').length);
@@ -83,9 +83,13 @@ export function createNPCs(scene,send,{renderer,CharacterScene,rigAvatar,gameApp
    n.loading.material=n.loadStatus==='failed'?failedMat:loadingMat;n.loading.visible=true;n.model=null;n.rig=null;n.costumeEquipped=false;
    diagnostics();
  }});
- function closePanel(){active=null;panel.hidden=true;choices.replaceChildren();if(current)trigger.hidden=false;else root.hidden=true;if(document.activeElement&&root.contains(document.activeElement))document.activeElement.blur()}
+ function closePanel(){active=null;aimed=false;panel.hidden=true;choices.replaceChildren();if(current)trigger.hidden=false;else root.hidden=true;if(document.activeElement&&root.contains(document.activeElement))document.activeElement.blur()}
  close.addEventListener('click',closePanel);
- function interact(){if(current){active=current.id;send({type:'npc',id:current.id});}}
+ function interact(){if(current){aimed=false;active=current.id;send({type:'npc',id:current.id});}}
+ function interactTarget(id){
+   const n=models.get(id);if(!n||!position||Math.hypot(position.x-n.x,position.z-n.z)>range||position.y>=.3)return false;
+   current=n;active=id;aimed=true;send({type:'npc',id});return true;
+ }
  trigger.addEventListener('click',interact);
  window.addEventListener('keydown',e=>{
    if(e.repeat||root.hidden||['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)||document.activeElement?.isContentEditable)return;
@@ -147,6 +151,7 @@ export function createNPCs(scene,send,{renderer,CharacterScene,rigAvatar,gameApp
      }
      if(d<=bestDist&&p.y<.3){best=n;bestDist=d}
    }
+   if(aimed&&active){const n=models.get(active);if(n&&Math.hypot(p.x-n.x,p.z-n.z)<=range&&p.y<.3)best=n;}
    current=best;
    if(active&&(!current||current.id!==active))closePanel();
    if(panel.hidden){
@@ -154,6 +159,6 @@ export function createNPCs(scene,send,{renderer,CharacterScene,rigAvatar,gameApp
      if(current){const value=(document.body.classList.contains('campaign-running')&&window.matchMedia?.('(pointer: coarse)').matches?'':'R · ')+'Поговорить — '+current.name;if(trigger.textContent!==value)trigger.textContent=value}
    }
  }
- function reset(){clearModels();position=null;current=null;active=null;panel.hidden=true;root.hidden=true;choices.replaceChildren()}
- return {receive,update,reset,close:closePanel};
+ function reset(){clearModels();position=null;current=null;active=null;aimed=false;panel.hidden=true;root.hidden=true;choices.replaceChildren()}
+ return {receive,update,reset,close:closePanel,interactTarget};
 }

@@ -31,6 +31,8 @@ Actor staticActors[kSlots-kDynamic]={};
 bool enabled=false,collecting=false;
 bool atmosphere=false,sectorPower=false,ambientParticles=false;
 float lastSteam=0;
+bool labEnabled=false,labLightRight=false;
+float lastLabTelemetry=-1;
 cl_entity_t visible[kSlots]={};
 char loadedName[kSlots][64]={};
 bool number(const char *text,float &value) {
@@ -100,7 +102,18 @@ void drawAtmosphere(){
        p->color=gEngfuncs.pEfxAPI->R_LookupColor(132,143,140);gEngfuncs.pEfxAPI->R_GetPackedColor(&p->packedColor,p->color);p->die=now+1.7f;
     }
 }
-void clear(){enabled=collecting=false;atmosphere=false;active=Frame();}
+void labEnable(){labEnabled=true;lastLabTelemetry=-1;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
+void labLight(){if(!labEnabled)return;labLightRight=!labLightRight;gEngfuncs.Con_Printf("HIVE_LAB_LIGHT %d\n",labLightRight?1:0);}
+void drawLabLight(){
+    if(!labEnabled||!gEngfuncs.pEfxAPI)return;
+    dlight_t *dl=gEngfuncs.pEfxAPI->CL_AllocDlight(9230);
+    if(!dl)return;
+    dl->origin[0]=labLightRight?200.0f:-200.0f;
+    dl->origin[1]=350.0f;dl->origin[2]=95.0f;
+    dl->radius=380;dl->color.r=205;dl->color.g=210;dl->color.b=180;
+    dl->die=gEngfuncs.GetClientTime()+.2f;dl->decay=0;dl->minlight=0;
+}
+void clear(){enabled=collecting=false;atmosphere=false;labEnabled=false;active=Frame();}
 } // namespace
 
 void Hive_Init(){
@@ -112,6 +125,8 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_commit",commit);
     gEngfuncs.pfnAddCommand("hive_clear",clear);
     gEngfuncs.pfnAddCommand("hive_atmosphere",setAtmosphere);
+    gEngfuncs.pfnAddCommand("hive_lab_enable",labEnable);
+    gEngfuncs.pfnAddCommand("hive_lab_light",labLight);
 }
 bool Hive_Active(){return enabled;}
 void Hive_ApplyCamera(ref_params_s *params){
@@ -119,7 +134,16 @@ void Hive_ApplyCamera(ref_params_s *params){
     // View originates from the confirmed MMO position, not the local HL spawn.
     for(int i=0;i<3;i++){params->vieworg[i]=active.origin[i];params->viewangles[i]=active.angles[i];}
 }
+void Hive_LabTelemetry(ref_params_s *params){
+    if(!labEnabled||!params||params->time-lastLabTelemetry<.15f)return;
+    lastLabTelemetry=params->time;
+    // Actual predicted engine position/angles, never invented by JS.
+    gEngfuncs.Con_Printf("HIVE_LAB_POSE %.2f %.2f %.2f %.2f %.2f %d\n",
+        params->simorg[0],params->simorg[1],params->simorg[2],
+        params->cl_viewangles[0],params->cl_viewangles[1],params->onground);
+}
 void Hive_DrawActors(){
+    drawLabLight();
     if(!enabled)return;
     drawAtmosphere();
     int loadedThisFrame=0;

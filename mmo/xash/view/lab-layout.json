@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "map": "hive_material_lab",
+  "unitsPerMeter": 36,
+  "bounds": {"x":[-10,10],"z":[-13,13],"y":[0,9]},
+  "spawn": [0,1.1,9],
+  "stair": {"x":[3,6],"zStart":6,"zEnd":0,"rise":3,"steps":10},
+  "deck": {"x":[-5,6],"z":[-6,0],"y":[2.6,3]},
+  "materials": ["LAB_METAL","LAB_CONCRETE","LAB_PAINT","LAB_CLOTH","LAB_GLASS","LAB_SIGNAL"],
+  "route": {"groundUnderDeck":[0,0,-3],"stairEntry":[4.5,0,7],"stairTop":[4.5,3,-1],"deck":[0,3,-3],"doorBefore":[-7,0,3],"doorAfter":[-7,0,-2]},
+  "door": {"x":[-9,-5.2],"z":[0,0.28],"y":[0,2.9]}
+}

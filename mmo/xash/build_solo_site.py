@@ -7,7 +7,15 @@ ROOT = Path(__file__).resolve().parents[2]
 XASH = ROOT / 'mmo' / 'xash'
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', required=True, type=Path)
+parser.add_argument('--include-lab', action='store_true', help='Add isolated P1 lab, never include external game archive')
+parser.add_argument('--renderer-candidate', type=Path, help='Experimental local WebGL2 WASM for isolated lab builds')
 args = parser.parse_args()
+if args.renderer_candidate and not args.include_lab:
+    parser.error('--renderer-candidate requires --include-lab')
+if args.renderer_candidate:
+    candidate = args.renderer_candidate.resolve()
+    if candidate.read_bytes()[:4] != b'\0asm':
+        parser.error('Not a WASM renderer candidate')
 out = args.output.resolve()
 if out.exists() and any(out.iterdir()):
     raise SystemExit('Output must be empty; use a new build directory')
@@ -30,6 +38,12 @@ shutil.copytree(XASH / '.build/art', out / 'xash/art', ignore=shutil.ignore_patt
 if (XASH / '.build/avatars/manifest.json').is_file():
     shutil.copytree(XASH / '.build/avatars', out / 'xash/avatars')
 for name in ('hive.js','model-export.js','hive_client.wasm','xash.wasm','filesystem_stdio.wasm','libref_webgl2.wasm','libmenu.wasm','hl_emscripten_wasm32.wasm','extras.pk3'):
-    put(XASH / 'view/runtime' / name, 'xash/runtime/' + name)
+    put(candidate if args.renderer_candidate and name == 'libref_webgl2.wasm' else XASH / 'view/runtime' / name, 'xash/runtime/' + name)
+if args.include_lab:
+    lab=XASH / '.build/lab'
+    put(lab/'hive_material_lab.bsp','xash/lab/hive_material_lab.bsp')
+    put(lab/'lab-layout.json','xash/lab/lab-layout.json')
+    for texture in sorted((lab/'lab-materials').glob('*.tga')):
+        put(texture,'xash/lab/materials/'+texture.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
 print('Solo site prepared:', out)

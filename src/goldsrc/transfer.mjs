@@ -30,3 +30,15 @@ export async function getAppearance(){
   req.onerror=()=>reject(req.error);
  });}finally{db.close();}
 }
+
+// Cycler starts animating sequence 0; pick a sequence by swapping only the
+// 176-byte descriptors in a private copy, leaving animation data offsets intact.
+export function selectModelAnimation(bytes,label='idle'){
+ validateModelBytes(bytes);const copy=bytes.slice(),d=new DataView(copy.buffer),count=d.getInt32(164,true),offset=d.getInt32(168,true);
+ if(count<1||count>2048||offset<244||offset+count*176>copy.length)throw new Error('Некорректная таблица анимаций MDL');
+ let index=-1;
+ for(let i=0;i<count;i++){const name=new TextDecoder().decode(copy.subarray(offset+i*176,offset+i*176+32)).split('\0')[0];if(name===label){index=i;break;}}
+ if(index<0)throw new Error('В модели нет анимации '+label);
+ if(index>0){const first=copy.slice(offset,offset+176),selected=copy.slice(offset+index*176,offset+(index+1)*176);copy.set(selected,offset);copy.set(first,offset+index*176);}
+ return copy;
+}

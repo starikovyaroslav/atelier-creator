@@ -1,4 +1,4 @@
-import {getAppearance} from '../src/goldsrc/transfer.mjs';
+import {getAppearance,selectModelAnimation} from '../src/goldsrc/transfer.mjs';
 import {unzipSync} from 'fflate';
 import {Xash3D} from './runtime/upstream/xash3d.js';
 const $=id=>document.getElementById(id);
@@ -24,7 +24,7 @@ function sanitize(name){
 }
 async function run(zip){
  if(engine)return;
- $('start').disabled=true;$('demo').disabled=true;$('game').disabled=true; status.textContent='Подготовка WebAssembly…';
+ $('start').disabled=true;$('demo').disabled=true;$('game').disabled=true;$('animation').disabled=true; status.textContent='Подготовка WebAssembly…';
  try{
   const files=unzipSync(zip), names=Object.keys(files).map(sanitize);
   if(!names.some(name=>name.startsWith('valve/')&&!name.endsWith('/')))throw new Error('В корне ZIP должна быть папка valve/');
@@ -32,8 +32,11 @@ async function run(zip){
     fetchBytes(runtime('extras.pk3')),fetchBytes(new URL('../game/maps/atelier_lab.bsp',dir)),
     fetchBytes(new URL('../game/models/atelier_statue.mdl',dir)),getAppearance()
   ]);
-  const model=appearance?.bytes??fallback;
-  $('appearance').textContent=appearance?'Текущий образ: '+(appearance.state?.head==='robot'?'синтетик':'человек')+' · '+appearance.stats.triangles+' треугольников':'Демонстрационный статичный образ';
+  const wanted=$('animation').value;
+  const actual=appearance?.stats?.sequences>1?wanted:'idle';
+  const model=appearance?selectModelAnimation(appearance.bytes,actual):fallback;
+  document.body.dataset.animation=actual;
+  $('appearance').textContent=appearance?'Текущий образ: '+(appearance.state?.head==='robot'?'синтетик':'человек')+' · '+appearance.stats.triangles+' треугольников · '+(actual==='walk'?'ходьба':'ожидание'):'Демонстрационный статичный образ';
   document.body.dataset.appearance=appearance?'custom':'baseline';
   engine=new Xash3D({canvas,renderer:'gles3compat',module:{
     arguments:['-windowed','-ref','webgl2','-width','960','-height','600','-console','-dev','2','+map','atelier_lab'],
@@ -57,7 +60,7 @@ async function run(zip){
   window.atelierLab=Object.freeze({get running(){return engine.running;}});
  }catch(error){
   window.atelierLabError=String(error);append(String(error));status.textContent='Ошибка запуска: '+error.message;
-  $('game').disabled=false;$('start').disabled=!$('game').files.length;$('demo').disabled=false;engine=undefined;
+  $('game').disabled=false;$('animation').disabled=false;$('start').disabled=!$('game').files.length;$('demo').disabled=false;engine=undefined;
  }
 }
 $('game').addEventListener('change',()=>{$('start').disabled=!$('game').files.length;});

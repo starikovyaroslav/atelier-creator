@@ -77,6 +77,9 @@ export function captureGoldSrcSnapshot(scene,{textureSize=TEXTURE_SIZE}={}) {
     }
     const allIndices=g.index?.array??Uint32Array.from({length:sourcePos.count},(_,i)=>i);
     const groups=g.groups.length?g.groups:[{start:0,count:allIndices.length,materialIndex:0}];
+    const hair=Object.entries(scene.hairs??{}).find(([,entry])=>entry.object===object)?.[0];
+    let ancestor=object;while(ancestor&&ancestor!==scene.robot&&ancestor!==scene.character)ancestor=ancestor.parent;
+    const role=object===scene.eyes?'eyes':hair?'hair-'+hair:ancestor===scene.robot?'robot-head':object.name||'mesh';
     for(const group of groups) {
       const material=Array.isArray(object.material)?object.material[group.materialIndex]:object.material;
       if(!material||!material.visible||group.count<3)continue;
@@ -86,7 +89,7 @@ export function captureGoldSrcSnapshot(scene,{textureSize=TEXTURE_SIZE}={}) {
         texture=textures.length;texIds.set(material,texture);
         textures.push({name:'atelier_'+texture,...textureFor(scene,object,material,group.materialIndex,uv,indices,textureSize)});
       }
-      meshes.push({name:object.name||'synthetic',position,normal,uv,indices,texture});
+      meshes.push({name:role,position,normal,uv,indices,texture});
     }
   });
   if(!meshes.length)throw new Error('У персонажа нет видимой геометрии');

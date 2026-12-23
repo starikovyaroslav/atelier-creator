@@ -1,6 +1,7 @@
 // GoldSrc Studio Model v10 writer. Format fields follow the published HL SDK
 // studio.h structures; triangles use legal one-triangle strips. No SDK code.
 import {MeshoptSimplifier} from 'meshoptimizer';
+import {createRig} from './rig.mjs';
 
 const LIMITS={verts:1800,parts:32,textures:100,triangles:16000};
 const align4=n=>(n+3)&~3;
@@ -72,7 +73,7 @@ async function reduce(snapshot,targetTriangles) {
 }
 function splitParts(meshes) {
   const parts=[];let part;
-  function fresh(){part={positions:[],normals:[],uv:[],textureGroups:new Map(),vertexMap:new Map(),triangles:0};}
+  function fresh(){part={positions:[],normals:[],uv:[],textureGroups:new Map(),vertexMap:new Map(),meshNames:[],triangles:0};}
   function flush(){if(part.triangles)parts.push(part);fresh();}
   fresh();
   for(let mi=0;mi<meshes.length;mi++){
@@ -86,7 +87,7 @@ function splitParts(meshes) {
       const local=ids.map((v,k)=>{
         const key=keys[k];let j=part.vertexMap.get(key);
         if(j===undefined){j=part.positions.length/3;part.vertexMap.set(key,j);
-          part.positions.push(...m.position.subarray(v*3,v*3+3));part.normals.push(...m.normal.subarray(v*3,v*3+3));part.uv.push(...m.uv.subarray(v*2,v*2+2));}
+          part.meshNames.push(m.name);part.positions.push(...m.position.subarray(v*3,v*3+3));part.normals.push(...m.normal.subarray(v*3,v*3+3));part.uv.push(...m.uv.subarray(v*2,v*2+2));}
         return j;
       });
       if(new Set(local).size===3){faces.push(local);part.triangles++;}
@@ -97,7 +98,7 @@ function splitParts(meshes) {
   if(!parts.length)throw new Error('После упрощения нет треугольников');
   return{parts,triangles:n};
 }
-export async function encodeGoldSrcModel(snapshot,{targetTriangles=6000}={}) {
+export async function encodeGoldSrcModel(snapshot,{targetTriangles=6000,animated=true}={}) {
   validateSnapshot(snapshot);
   if(!Number.isInteger(targetTriangles)||targetTriangles<100||targetTriangles>LIMITS.triangles)throw new Error('Некорректный бюджет полигонов');
   const textures=snapshot.textures.map(quantizeTexture);
@@ -107,11 +108,25 @@ export async function encodeGoldSrcModel(snapshot,{targetTriangles=6000}={}) {
   const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
   for(const p of parts)for(let i=0;i<p.positions.length;i++){const k=i%3;lo[k]=Math.min(lo[k],p.positions[i]);hi[k]=Math.max(hi[k],p.positions[i]);}
   w.vec(76,[0,0,hi[2]*.9]);w.vec(88,lo);w.vec(100,hi);w.vec(112,lo);w.vec(124,hi);
-  const bone=w.reserve(112);w.i(140,1);w.i(144,bone);w.str(bone,'root',32);w.i(bone+32,-1);for(let i=0;i<6;i++)w.i(bone+40+i*4,-1);
-  const hit=w.reserve(32);w.i(156,1);w.i(160,hit);w.vec(hit+8,lo);w.vec(hit+20,hi);
-  const anim=w.reserve(12),seq=w.reserve(176),group=w.reserve(104);
-  w.i(164,1);w.i(168,seq);w.str(seq,'idle',32);w.f(seq+32,1);w.i(seq+36,1);w.i(seq+56,2);w.vec(seq+96,lo);w.vec(seq+108,hi);w.i(seq+120,1);w.i(seq+124,anim);w.f(seq+144,1);
-  w.i(172,1);w.i(176,group);w.str(group,'default',32);
+  const rig=animated?createRig(parts):null;
+  const bones=rig?.bones??[{name:'root',parent:-1,local:[0,0,0],world:[0,0,0],scale:[.01,.01,.01,.001,.001,.001]}];
+  const sequences=rig?.sequences??[{name:'idle',fps:1,frames:2,activity:1}];
+  const bone=w.reserve(bones.length*112);w.i(140,bones.length);w.i(144,bone);
+  bones.forEach((b,i)=>{const o=bone+i*112;w.str(o,b.name,32);w.i(o+32,b.parent);for(let j=0;j<6;j++){w.i(o+40+j*4,-1);w.f(o+64+j*4,b.local[j]??0);w.f(o+88+j*4,b.scale[j]);}});
+  const hit=w.reserve(32);w.i(156,1);w.i(160,hit);w.vec(hit+8,lo.map((x,i)=>x-bones[0].world[i]));w.vec(hit+20,hi.map((x,i)=>x-bones[0].world[i]));
+  const seq=w.reserve(sequences.length*176),group=w.reserve(104);
+  w.i(164,sequences.length);w.i(168,seq);w.i(172,1);w.i(176,group);w.str(group,'default',32);
+  for (let si=0;si<sequences.length;si++){
+    const s=sequences[si],o=seq+si*176,anim=w.reserve(bones.length*12);
+    w.str(o,s.name,32);w.f(o+32,s.fps);w.i(o+36,1);w.i(o+40,s.activity);w.i(o+44,1);w.i(o+56,s.frames);
+    w.vec(o+96,lo.map(x=>x-8));w.vec(o+108,hi.map(x=>x+8));w.i(o+120,1);w.i(o+124,anim);w.f(o+144,1);
+    if(rig)for(let bi=0;bi<bones.length;bi++)for(let ch=0;ch<6;ch++){
+      const values=rig.encodedChannel(s,bi,ch);if(!values.some(Boolean))continue;
+      const start=w.reserve(2+values.length*2),entry=anim+bi*12,relative=start-entry;
+      if(relative>65535)throw new Error('Слишком длинные данные анимации');
+      w.u(entry+ch*2,relative);w.buf[start]=values.length;w.buf[start+1]=values.length;values.forEach((v,i)=>w.s(start+2+i*2,v));
+    }
+  }
   const bp=w.reserve(parts.length*76),model=w.reserve(parts.length*112);
   w.i(204,parts.length);w.i(208,bp);
   parts.forEach((p,i)=>{
@@ -120,7 +135,11 @@ export async function encodeGoldSrcModel(snapshot,{targetTriangles=6000}={}) {
     w.str(m,'part_'+i,64);
     const vi=w.reserve(n),ni=w.reserve(n),vp=w.reserve(n*12),np=w.reserve(n*12);
     w.i(m+80,n);w.i(m+84,vi);w.i(m+88,vp);w.i(m+92,n);w.i(m+96,ni);w.i(m+100,np);
-    for(let j=0;j<n;j++){w.vec(vp+j*12,p.positions.slice(j*3,j*3+3));w.vec(np+j*12,p.normals.slice(j*3,j*3+3));}
+    for(let j=0;j<n;j++){
+      const position=p.positions.slice(j*3,j*3+3),b=rig?.assign(...position,p.meshNames[j])??0;
+      w.buf[vi+j]=b;w.buf[ni+j]=b;
+      w.vec(vp+j*12,rig?rig.localVertex(position,b):position);w.vec(np+j*12,p.normals.slice(j*3,j*3+3));
+    }
     const mesh=w.reserve(p.textureGroups.size*20);w.i(m+72,p.textureGroups.size);w.i(m+76,mesh);
     let j=0;for(const [tex,faces] of p.textureGroups){
       const descriptor=mesh+(j++)*20, commands=w.reserve(faces.length*26+2),{width,height}=textures[tex];
@@ -136,5 +155,5 @@ export async function encodeGoldSrcModel(snapshot,{targetTriangles=6000}={}) {
     const o=texIndex+i*80,data=w.reserve(t.indexed.length+768);w.str(o,'atelier_'+i+'.bmp',64);w.i(o+64,(t.masked?64:0)|(t.fullbright?4:0));w.i(o+68,t.width);w.i(o+72,t.height);w.i(o+76,data);
     w.buf.set(t.indexed,data);w.buf.set(t.palette,data+t.indexed.length);w.s(skin+i*2,i);
   });
-  w.i(72,w.pos);return {bytes:w.finish(),stats:{triangles,parts:parts.length,vertices:parts.reduce((s,p)=>s+p.positions.length/3,0),textures:textures.length,bones:1,sequences:1}};
+  w.i(72,w.pos);return {bytes:w.finish(),stats:{triangles,parts:parts.length,vertices:parts.reduce((s,p)=>s+p.positions.length/3,0),textures:textures.length,bones:bones.length,sequences:sequences.length}};
 }

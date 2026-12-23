@@ -19,3 +19,15 @@ test('Studio model v10 layout, geometry, triangles, texture, bone and sequence',
 test('rejects invalid snapshots and out-of-range geometry',async()=>{
  const s=sample();s.meshes[0].indices[0]=4;await assert.rejects(encodeGoldSrcModel(s),/Индекс/);
 });
+test('rigged model has independent idle and walk sequences and non-root attachment indices',async()=>{
+ const s=sample();s.meshes[0].position.set([0,0,0,20,0,45,0,0,72]);
+ const {bytes,stats}=await encodeGoldSrcModel(s);
+ assert.ok(stats.bones>10);assert.equal(stats.sequences,2);
+ const d=new DataView(bytes.buffer),i=o=>d.getInt32(o,true);
+ const seq=i(168),walk=seq+176;
+ assert.equal(new TextDecoder().decode(bytes.slice(walk,walk+4)),'walk');assert.equal(i(walk+56),25);
+ const model=i(i(208)+72),vertBone=i(model+84);assert.ok(bytes.slice(vertBone,vertBone+3).some(b=>b>0));
+ const {selectModelAnimation}=await import('../src/goldsrc/transfer.mjs');
+ const changed=selectModelAnimation(bytes,'walk');assert.equal(new TextDecoder().decode(changed.slice(seq,seq+4)),'walk');
+ assert.equal(new TextDecoder().decode(bytes.slice(seq,seq+4)),'idle');
+});

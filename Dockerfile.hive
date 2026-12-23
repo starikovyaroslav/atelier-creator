@@ -6,7 +6,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN git clone https://github.com/FreeSlave/vhlt.git /tmp/vhlt && git -C /tmp/vhlt checkout 13b83f91d093ef146a9a78834578994d85f99d96 && make -C /tmp/vhlt -j4 hlcsg hlbsp hlvis hlrad
-RUN node mmo/xash/build_art.mjs && python3 mmo/xash/build_map.py --tools /tmp/vhlt/bin && python3 mmo/xash/build_map.py --tools /tmp/vhlt/bin --authored-art
+RUN node mmo/xash/build_art.mjs && python3 mmo/xash/build_map.py --tools /tmp/vhlt/bin && python3 mmo/xash/build_map.py --tools /tmp/vhlt/bin --authored-art && python3 mmo/xash/build_map.py --tools /tmp/vhlt/bin --rpg
 RUN git clone https://github.com/x8BitRain/hlsdk-portable.git /tmp/hlsdk && git -C /tmp/hlsdk checkout 371cdf3b28998f4f3278d1eacd1b1250096324cc && python3 mmo/xash/sdk/prepare_client.py /tmp/hlsdk && cd /tmp/hlsdk && emconfigure ./waf configure --emscripten -T release && emmake ./waf build --targets client -j4
 RUN npm run hive:xash:prepare && cp /tmp/hlsdk/build/cl_dll/client_emscripten_wasm32.wasm mmo/xash/view/runtime/hive_client.wasm && test ! -f mmo/xash/view/runtime/demo.zip && find mmo/xash/view/runtime -maxdepth 1 -name '*.download' -delete
 

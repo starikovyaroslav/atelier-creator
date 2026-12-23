@@ -5,6 +5,7 @@
 #include "ref_params.h"
 #include "hive_client.h"
 #include "r_studioint.h"
+#include "r_efx.h"
 extern engine_studio_api_t IEngineStudio;
 #include <cmath>
 #include <cstdlib>
@@ -28,6 +29,8 @@ struct Frame {
 Frame staged,active;
 Actor staticActors[kSlots-kDynamic]={};
 bool enabled=false,collecting=false;
+bool atmosphere=false,sectorPower=false,ambientParticles=false;
+float lastSteam=0;
 cl_entity_t visible[kSlots]={};
 char loadedName[kSlots][64]={};
 bool number(const char *text,float &value) {
@@ -64,7 +67,40 @@ void camera(){
     staged.angles[2]=0;
 }
 void commit(){if(!collecting)return;active=staged;collecting=false;enabled=true;}
-void clear(){enabled=collecting=false;active=Frame();}
+void setAtmosphere(){
+    if(gEngfuncs.Cmd_Argc()!=3)return;
+    float power,particles;if(!number(arg(1),power)||!number(arg(2),particles))return;
+    atmosphere=true;sectorPower=power==1;ambientParticles=particles==1;
+    gEngfuncs.Con_Printf("HIVE_ATMOSPHERE power=%d particles=%d\n",sectorPower?1:0,ambientParticles?1:0);
+}
+void steamParticle(particle_t *p,float dt){
+    if(!p||dt<=0||dt>.25f)return;
+    for(int k=0;k<3;k++)p->org[k]+=p->vel[k]*dt;
+}
+void drawAtmosphere(){
+    if(!atmosphere||!gEngfuncs.pEfxAPI)return;
+    const float now=gEngfuncs.GetClientTime();
+    const float lamps[4][3]={{180,900,105},{-180,900,105},{180,1224,105},{-180,1224,105}};
+    for(int i=0;i<4;i++){
+        const float dx=lamps[i][0]-active.origin[0],dy=lamps[i][1]-active.origin[1];
+        if(dx*dx+dy*dy>1000*1000)continue;
+        dlight_t *dl=gEngfuncs.pEfxAPI->CL_AllocDlight(9100+i);if(!dl)continue;
+        for(int k=0;k<3;k++)dl->origin[k]=lamps[i][k];
+        dl->radius=sectorPower?240.0f:95.0f;dl->color.r=sectorPower?82:175;dl->color.g=sectorPower?205:45;dl->color.b=sectorPower?175:24;
+        dl->die=now+.2f;dl->decay=0;dl->minlight=0;
+    }
+    if(!ambientParticles||now-lastSteam<.18f)return;
+    lastSteam=now;
+    for(int side=-1;side<=1;side+=2){
+       const float x=side*158.0f,y=1100.0f,dx=x-active.origin[0],dy=y-active.origin[1];
+       if(dx*dx+dy*dy>520*520)continue;
+       particle_t *p=gEngfuncs.pEfxAPI->R_AllocParticle(steamParticle);if(!p)continue;
+       p->type=pt_clientcustom;p->org[0]=x+gEngfuncs.pfnRandomFloat(-12,12);p->org[1]=y+gEngfuncs.pfnRandomFloat(-12,12);p->org[2]=22;
+       p->vel[0]=gEngfuncs.pfnRandomFloat(-9,9);p->vel[1]=gEngfuncs.pfnRandomFloat(-6,6);p->vel[2]=gEngfuncs.pfnRandomFloat(18,36);
+       p->color=gEngfuncs.pEfxAPI->R_LookupColor(132,143,140);gEngfuncs.pEfxAPI->R_GetPackedColor(&p->packedColor,p->color);p->die=now+1.7f;
+    }
+}
+void clear(){enabled=collecting=false;atmosphere=false;active=Frame();}
 } // namespace
 
 void Hive_Init(){
@@ -75,6 +111,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_camera",camera);
     gEngfuncs.pfnAddCommand("hive_commit",commit);
     gEngfuncs.pfnAddCommand("hive_clear",clear);
+    gEngfuncs.pfnAddCommand("hive_atmosphere",setAtmosphere);
 }
 bool Hive_Active(){return enabled;}
 void Hive_ApplyCamera(ref_params_s *params){
@@ -84,6 +121,7 @@ void Hive_ApplyCamera(ref_params_s *params){
 }
 void Hive_DrawActors(){
     if(!enabled)return;
+    drawAtmosphere();
     int loadedThisFrame=0;
     for(int i=0;i<kSlots;i++){
         const Actor &a=i<kDynamic?active.actors[i]:staticActors[i-kDynamic];if(!a.present)continue;

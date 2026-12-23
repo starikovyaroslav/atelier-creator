@@ -48,4 +48,18 @@ class LayoutChecks(unittest.TestCase):
         self.assertIn(b'"classname" "info_player_deathmatch"',entities)
         self.assertIn(b'hive_terminal_1',entities)
         for i in (1,2,3,5,6,7,8,9,10,14):self.assertGreater(lumps[i][1],0)
+
+class RPGLayoutChecks(unittest.TestCase):
+    def test_rpg_colliders_and_map_variant(self):
+        from build_map import RPG
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d); manifest=generate(out,authored_art=True,rpg=True)
+            extra=[item for item in manifest if item['group']=='campaign_workstation']
+            self.assertEqual(len(extra),len(RPG['colliders']))
+            self.assertEqual([item['source'] for item in extra],RPG['colliders'])
+            for item in extra:
+                self.assertEqual(tuple(map(tuple,item['goldsrc'])),bounds(*item['source']))
+            self.assertTrue((out/'hive_sector_07_rpg.map').is_file())
+            self.assertGreater(struct.unpack_from('<i',(out/'hive.wad').read_bytes(),4)[0],11)
+
 if __name__=='__main__':unittest.main()

@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 WORLD = json.loads((ROOT / "client/world.json").read_text())
+RPG = json.loads((ROOT / "xash/view/rpg-layout.json").read_text())
 UNITS_PER_METER = 36
 # Original (x, y-up, z) -> GoldSrc (x, -z, y-up).
 def point(x, z, y=0):
@@ -69,7 +70,7 @@ def texture(name, colors, style):
     for level in levels: offsets.append(offset); offset+=len(level)
     return pack("<16s6I",name.encode(),128,128,*offsets)+b"".join(levels)+pack("<H",256)+palette+b"\0\0"
 
-def write_wad(path):
+def write_wad(path,rpg=False):
     textures=[
       ("HIVE_RT",((57,57,54),(33,34,34),(99,82,53)),"floor"),
       ("HIVE_MKT",((69,52,40),(38,33,30),(139,99,51)),"floor"),
@@ -82,21 +83,31 @@ def write_wad(path):
       ("HIVE_RIB",((46,40,36),(22,23,24),(104,84,55)),"wall"),
       ("HIVE_WIN",((32,50,48),(25,31,31),(94,113,97)),"window"),
       ("HIVE_STRIPE",((44,38,32),(23,24,24),(140,110,49)),"hazard")]
+    if rpg:
+        # Purposeful material / palette differences for the three districts.
+        textures.extend([
+            ("HIVE_MKT_W",((59,42,32),(31,25,22),(142,95,48)),"wall"),
+            ("HIVE_GATE_W",((42,54,58),(23,32,36),(97,133,137)),"wall"),
+            ("HIVE_MFR_W",((38,47,49),(20,29,31),(116,71,42)),"wall"),
+            ("HIVE_TRN_W",((49,51,39),(27,31,27),(101,107,63)),"wall"),
+            ("HIVE_WET",((34,48,49),(17,27,29),(61,91,91)),"floor"),
+            ("HIVE_GRIME",((49,36,27),(22,23,23),(134,76,37)),"wall"),
+        ])
     pos=12; chunks=[]; directory=[]
     for name,colors,style in textures:
         data=texture(name,colors,style); chunks.append(data)
         directory.append(pack("<iiiBBH16s",pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
     path.write_bytes(pack("<4sii",b"WAD3",len(textures),pos)+b"".join(chunks)+b"".join(directory))
 
-def generate(directory,authored_art=False):
+def generate(directory,authored_art=False,rpg=False):
     directory.mkdir(parents=True,exist_ok=True)
-    write_wad(directory/"hive.wad")
+    write_wad(directory/"hive.wad",rpg)
     half=round(WORLD["size"]/2*UNITS_PER_METER)
     height=round((max(b[-1] for b in WORLD["buildings"])+6)*UNITS_PER_METER)
     thickness=32
     # Each district is a separate floor material, with contiguous boundaries.
     world=['{','"classname" "worldspawn"','"mapversion" "100"','"message" "HIVE / SECTOR VII"','"wad" "hive.wad"']
-    for z0,z1,mat in [(-43,-21,"HIVE_MFR"),(-21,18,"HIVE_MKT"),(18,43,"HIVE_RT")]:
+    for z0,z1,mat in [(-43,-21,"HIVE_WET" if rpg else "HIVE_MFR"),(-21,18,"HIVE_MKT"),(18,43,"HIVE_RT")]:
         y0=point(0,z1)[1]-(thickness if z1==43 else 0); y1=point(0,z0)[1]+(thickness if z0==-43 else 0)
         world.append(box((-half-thickness,y0,-thickness),(half+thickness,y1,0),mat))
     for lo,hi in [((-half,-half,0),(-half+thickness,half,height)),
@@ -116,8 +127,18 @@ def generate(directory,authored_art=False):
     manifest=[]
     for key,mat in [("buildings","HIVE_BLD"),("barriers","HIVE_GATE"),("props","HIVE_PROP")]:
         for i,source in enumerate(WORLD[key]):
-            lo,hi=bounds(*source);world.append(box(lo,hi,"CLIP" if authored_art and (key=="props" or (key=="barriers" and source[1]==-19)) else mat))
+            lo,hi=bounds(*source)
+            district_mat=mat
+            if rpg and key=="buildings":
+                z=source[1];district_mat="HIVE_MFR_W" if z<-21 else "HIVE_GATE_W" if z<-7 else "HIVE_MKT_W" if z<18 else "HIVE_TRN_W"
+            world.append(box(lo,hi,"CLIP" if authored_art and (key=="props" or (key=="barriers" and source[1]==-19)) else district_mat))
             manifest.append({"group":key,"index":i,"source":source,"goldsrc":[lo,hi]})
+    if rpg:
+        # Three small explorable, open-sided industrial workstations. The same
+        # rectangles are checked by the local campaign movement/camera rules.
+        for i,source in enumerate(RPG["colliders"]):
+            lo,hi=bounds(*source);world.append(box(lo,hi,"HIVE_GATE_W" if source[1]<-7 else "HIVE_TRN_W"))
+            manifest.append({"group":"campaign_workstation","index":i,"source":source,"goldsrc":[lo,hi]})
     world.append("}")
     if authored_art:
         # Raised original gantry locations from gothic.js. Keep these details
@@ -151,6 +172,21 @@ def generate(directory,authored_art=False):
         for x in [-4.3,4.3]:
             detail(x,0,.35,78,.02,.025,"HIVE_STRIPE")
 
+        if rpg:
+            for x,z,w,d,y,h in RPG["canopies"]:
+                detail(x,z,w,d,y,h,"HIVE_RIB")
+                detail(x,z+d/2,w,.12,y-.18,.16,"HIVE_STRIPE")
+            # Localized overhead ducts / awnings and recessed wall plating; all
+            # decorative brushes remain non-solid so they cannot break the quest routes.
+            for side in (-1,1):
+                for z in (9,15,21):
+                    detail(side*7.1,z,2.6,3.3,3.5,.18,"HIVE_GRIME")
+                    detail(side*7.1,z-1.5,2.8,.2,3.25,.45,"HIVE_GATE")
+                for z in (-25,-32,-38):
+                    detail(side*5.6,z,.8,5.2,5.3,.65,"HIVE_MFR_W")
+                    detail(side*5.6,z,.85,.35,3.9,1.5,"HIVE_GRIME")
+                for z in (-10,-16):
+                    detail(side*4.5,z,.26,.26,2.7,4.5,"HIVE_GATE_W")
         details.append("}")
         world.extend(details)
     spawn=point(*WORLD["spawn"],1.1)
@@ -161,15 +197,19 @@ def generate(directory,authored_art=False):
         for x in (-13,0,13):
             q=point(x,z,7.5)
             colors="175 206 220" if z<-21 else "249 198 139" if z<18 else "205 215 196"
-            world.append(entity("light",origin=" ".join(map(str,q)),_light=colors+" 720"))
+            if rpg:
+                colors="107 157 159" if z<-21 else "166 209 223" if z<-7 else "239 175 103" if z<18 else "172 188 142"
+                intensity=260 if z<-21 else 440 if z<-7 else 510 if z<18 else 360
+            else:intensity=720
+            world.append(entity("light",origin=" ".join(map(str,q)),_light=colors+" "+str(intensity)))
     if authored_art:
         for x,z,y,col in [(-7.9,8,4.6,"255 168 80"),(7.9,8,4.6,"80 213 191"),(-7.8,-10,4.6,"102 195 184"),(7.8,-10,4.6,"255 159 80"),(-3.9,-18,3.6,"255 158 84"),(3.9,-18,3.6,"255 158 84"),(0,20,9,"255 168 80"),(0,-30,12,"255 137 75")]:
-            world.append(entity("light",origin=" ".join(map(str,point(x,z,y))),_light=col+" 650"))
+            world.append(entity("light",origin=" ".join(map(str,point(x,z,y))),_light=col+(" 390" if rpg else " 650")))
     for i,(x,z) in enumerate(WORLD["terminals"]):
         q=point(x,z,1.7)
         world.append(entity("info_target",targetname=f"hive_terminal_{i+1}",origin=" ".join(map(str,q))))
         world.append(entity("light",origin=" ".join(map(str,q)),_light="113 229 186 220"))
-    (directory/("hive_sector_07_art.map" if authored_art else "hive_sector_07.map")).write_text("\n".join(world)+"\n")
+    (directory/("hive_sector_07_rpg.map" if rpg else "hive_sector_07_art.map" if authored_art else "hive_sector_07.map")).write_text("\n".join(world)+"\n")
     (directory/"layout.json").write_text(json.dumps({"units_per_meter":UNITS_PER_METER,"axis":"x,-z,y","spawn":spawn,"obstacles":manifest},indent=2)+"\n")
     return manifest
 
@@ -178,11 +218,13 @@ def main():
     parser.add_argument("--tools",type=Path,help="Directory with pinned VHLT hlcsg, hlbsp, hlvis, hlrad")
     parser.add_argument("--output",type=Path,default=ROOT/"xash/.build")
     parser.add_argument("--authored-art",action="store_true",help="Use invisible prop collision brushes and original native Studio models")
+    parser.add_argument("--rpg",action="store_true",help="Campaign-only atmospheric map variant")
     args=parser.parse_args()
+    if args.rpg: args.authored_art=True
     dest=args.output.resolve();
     if args.authored_art and not (dest/"art/manifest.json").is_file():raise FileNotFoundError("Run node mmo/xash/build_art.mjs first")
-    generate(dest,args.authored_art)
-    map_name="hive_sector_07_art" if args.authored_art else "hive_sector_07"
+    generate(dest,args.authored_art,args.rpg)
+    map_name="hive_sector_07_rpg" if args.rpg else "hive_sector_07_art" if args.authored_art else "hive_sector_07"
     if args.tools:
         for tool,flags in [("hlcsg",["-nowadtextures"]),("hlbsp",[]),("hlvis",["-fast"]),("hlrad",[])]:
             subprocess.run([str((args.tools/tool).resolve()),*flags,map_name+".map"],cwd=dest,check=True)

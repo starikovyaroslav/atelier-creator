@@ -25,7 +25,6 @@ put(ROOT / 'index.html', 'atelier/v10/index.html')
 shutil.copytree(ROOT / 'src', out / 'atelier/v10/src', ignore=shutil.ignore_patterns('__pycache__'))
 shutil.copytree(ROOT / 'mmo/client', out / 'assets/v10', ignore=shutil.ignore_patterns('test_*', '__pycache__'))
 for name in ('hive_sector_07.bsp', 'hive_sector_07_art.bsp', 'hive_sector_07_rpg.bsp'):
-    if name=='hive_sector_07_rpg.bsp' and not (XASH / '.build' / name).is_file():continue
     put(XASH / '.build' / name, 'xash/' + name)
 shutil.copytree(XASH / '.build/art', out / 'xash/art', ignore=shutil.ignore_patterns('*.log'))
 for name in ('hive.js','model-export.js','hive_client.wasm','xash.wasm','filesystem_stdio.wasm','libref_webgl2.wasm','libmenu.wasm','hl_emscripten_wasm32.wasm','extras.pk3'):

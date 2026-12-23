@@ -1,7 +1,7 @@
 // Bounded local binary cache for the original Atelier->MDL baking pipeline.
 // The cache is not an authority for appearance or game progression.
 let opening;
-const DB='hive-atelier-model-cache-v2',STORE='mdl',MAX=24;
+const DB='hive-atelier-model-cache-v3',STORE='mdl',MAX=24;
 function db(){
  if(!globalThis.indexedDB)return Promise.resolve(null);
  if(!opening)opening=new Promise(resolve=>{try{

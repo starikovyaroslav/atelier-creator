@@ -28,7 +28,8 @@
     "hive:test:campaign": "node --test mmo/xash/check_campaign.mjs",
     "hive:test:campaign-browser": "node mmo/xash/check_campaign_browser.mjs",
     "hive:test:campaign-release": "node mmo/xash/check_campaign_release.mjs",
-    "hive:build:campaign-avatars": "node mmo/xash/build_campaign_avatars.mjs"
+    "hive:build:campaign-avatars": "node mmo/xash/build_campaign_avatars.mjs",
+    "hive:test:campaign-edge": "node mmo/xash/check_campaign_edge.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

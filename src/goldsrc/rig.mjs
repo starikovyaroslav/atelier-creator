@@ -86,9 +86,20 @@ export function createRig(parts) {
     }
     return v;
   }
+  function gesture(bone,frame){
+    const v=idleChannels(bone,frame),phase=(1-Math.cos(frame/24*Math.PI*2))*.5,right=sides[1];
+    // Small non-combat explanatory / interaction gesture. The endpoints
+    // coincide with idle so switching back does not introduce a hard snap.
+    if(bone===right.upper){v[3]=-.40*phase;v[4]=.48-.12*phase;}
+    if(bone===right.fore)v[3]=.12+.68*phase;
+    if(bone===right.hand)v[5]=-.12*phase;
+    if(bone===head)v[3]+=.10*phase;
+    if(bone===chest)v[5]+=.035*phase;
+    return v;
+  }
   const idle={name:'idle',fps:12,frames:25,activity:1,channels:idleChannels},walk={name:'walk',fps:16,frames:25,activity:3,channels:(b,f)=>gait(b,f,false)};
   const sequences=[idle,walk,{...walk,name:'run',fps:22,activity:4,channels:(b,f)=>gait(b,f,true)},
-    {...idle,name:'deep_idle',activity:1},
+    {...idle,name:'gesture',activity:1,channels:gesture},
     {...walk,name:'crouch',activity:17,channels:(b,f)=>{const v=gait(b,f,false);if(b===pelvis)v[2]-=5;return v;}},
     {...idle,name:'crouch_idle',activity:18,channels:kneel},
     {...idle,name:'hop',activity:7,channels:air},

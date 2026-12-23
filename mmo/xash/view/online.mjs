@@ -9,7 +9,7 @@ import {cachedModel,storeModel} from './campaign-cache.mjs';
 import rpgLayout from './rpg-layout.json' with {type:'json'};
 import {CAMPAIGN_DEFAULT as campaignDefault} from './campaign-content.mjs';
 
-const SCALE=36,deg=180/Math.PI,POSE={idle:0,walk:1,run:2,kneel:10,jump:6};
+const SCALE=36,deg=180/Math.PI,POSE={idle:0,walk:1,run:2,gesture:3,kneel:10,jump:6};
 const $=id=>document.getElementById(id);
 const coordinate=(x,y,z)=>[x*SCALE,-z*SCALE,y*SCALE];
 const num=n=>Number.isFinite(n)?n.toFixed(3):'0';
@@ -23,7 +23,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
 
  let state;try{state=gameAppearance(appearance?.state??JSON.parse(sessionStorage.getItem('hive.appearance.v1')||'null')??(campaign?campaignDefault:null));}catch{state=gameAppearance(campaign?campaignDefault:null);}
  if(campaign&&resume&&!applyAppearance){const saved=readCampaignSave();if(saved.status==='ready')state=gameAppearance(saved.save.player.appearance);}
- let campaignUI=null,lastAtmosphere="",renderMe=null;const npcPositions=new Map();
+ let campaignUI=null,lastAtmosphere="",renderMe=null;const npcPositions=new Map(),gestures=new Map();
  const fs=engine.em.FS, modelDir='/rodir/valve/models/hive';fs.mkdirTree(modelDir);
  commands(engine,art.map((a,i)=>'hive_static '+[i,a.name,...coordinate(a.x,a.y,a.z).map(num),0,0].join(' ')));
  const avatarCache=new Map(),models=new Map(),waiting=new Set(),slots=new Map();
@@ -34,7 +34,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
  async function buildModel(source){
   const normalized=gameAppearance(source),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(normalized)))),x=>x.toString(16).padStart(2,'0')).join('').slice(0,20);
   if(avatarCache.has(hash))return avatarCache.get(hash);
-  const name='a_'+hash,cacheKey='rpg-mdl-v2:'+hash;
+  const name='a_'+hash,cacheKey='rpg-mdl-v3:'+hash;
   if(campaign){
    const baked=(await bakedIndex).get(hash);
    if(baked){try{const response=await fetch('/xash/avatars/'+baked.file);if(response.ok){const bytes=new Uint8Array(await response.arrayBuffer()),sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
@@ -118,13 +118,13 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
    for(const p of session.players.values()){
      const id=p.id===session.id?'local':p.id;
      if(p.appearance)requestModel(id,p.appearance);
-     const visual=campaign&&id==='local'?renderMe:p;actor(id,models.get(id),visual.x,visual.y,visual.z,p.yaw,p.pose);
+     const visual=campaign&&id==='local'?renderMe:p;actor(id,models.get(id),visual.x,visual.y,visual.z,p.yaw,campaign&&p.pose==='idle'&&(gestures.get(id)||0)>performance.now()?'gesture':p.pose);
    }
    for(const n of [...session.npcs].sort((a,b)=>Math.hypot(a.x-me.x,a.z-me.z)-Math.hypot(b.x-me.x,b.z-me.z))){
      if(Math.hypot(n.x-me.x,n.z-me.z)>36)continue;
      const id='npc_'+n.id;requestModel(id,npcAppearance(n.style,gameAppearance));
      let pos=n;if(campaign&&n.background){const old=npcPositions.get(id)??{x:n.x,z:n.z};pos={x:old.x+(n.x-old.x)*.23,z:old.z+(n.z-old.z)*.23};npcPositions.set(id,pos);}
-     actor(id,models.get(id),pos.x,0,pos.z,n.yaw,n.pose??'idle');
+     actor(id,models.get(id),pos.x,0,pos.z,n.yaw,campaign&&!n.background&&(gestures.get(id)||0)>performance.now()?'gesture':n.pose??'idle');
    }
    if(campaign){
      const atmosphere=(flags?.power?1:0)+' '+(settings.reduceMotion?0:1);
@@ -147,7 +147,11 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
    document.body.dataset.onlineActors=String(slot);document.body.dataset.onlinePlayers=String(session.players.size);
  }
  const session=new HiveSession({...(solo?{url:'local://hive',WebSocketImpl:campaign?CampaignSocket:SoloSocket}:{}),onPacket(packet){
-    if(campaign){if(packet.type==='campaign-modal'&&packet.open)npcs.close?.();campaignUI?.receive(packet);}
+    if(campaign){
+     if(packet.type==='campaign-modal'&&packet.open){npcs.close?.();gestures.set('local',performance.now()+2200);}
+     if(packet.type==='npc-dialogue'&&packet.ok){gestures.set('npc_'+packet.id,performance.now()+2400);gestures.set('local',performance.now()+1600);}
+     campaignUI?.receive(packet);
+    }
     if(packet.type==='quest')quest.receive(packet);
     if(packet.type==='npcs')npcs.receive(campaign?{...packet,npcs:packet.npcs.filter(n=>!n.background)}:packet);
     if(packet.type==='npc-dialogue')npcs.receive(packet);

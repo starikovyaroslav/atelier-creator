@@ -73,3 +73,12 @@ test('optional sector events and reputation cannot be farmed',()=>{
  assert.equal(core.dialogue('guard','ledger').ok,false);assert.equal(core.progress.reputation.authority,before+1);
  const restored=init(storage,true).core;assert.equal(restored.progress.events.ledger,true);
 });
+test('market/worker side scenes and their outcomes are single-use',()=>{
+ const {core}=init();launch(core);action(core,'cargo-west',CARGO_CASES['cargo-west'].correct);action(core,'cargo-east',CARGO_CASES['cargo-east'].correct);
+ action(core,'tithe-decision','mercy');walk(core,{x:-6,z:13,range:2.8});
+ let before=core.progress.reputation.residents;assert.equal(core.dialogue('merchant','market').ok,true);assert.equal(core.progress.reputation.residents,before+1);
+ assert.equal(core.dialogue('merchant','market').ok,false);assert.equal(core.progress.reputation.residents,before+1);
+ action(core,'vox-order');action(core,'diagnose');action(core,'fuse');action(core,'repair',REPAIR_CASE.correct);
+ walk(core,{x:3,z:-34,range:2.8});before=core.progress.reputation.residents;
+ assert.equal(core.dialogue('worker','worker').ok,true);assert.equal(core.progress.reputation.residents,before+1);assert.equal(core.dialogue('worker','worker').ok,false);
+});

@@ -51,7 +51,7 @@ try{
  await p.goto(base);await p.waitForURL(/\/xash\/\?solo=1&campaign=1/);await p.goto(startUrl);await p.locator('#settings-menu').click();await p.locator('.camp-menu-settings select').selectOption('0.6');await p.locator('#settings-menu').click();
  let t0=Date.now();await p.locator('#demo').click();await ready('arrival');metrics.launchMs=Date.now()-t0;console.log('Launch ms',metrics.launchMs);
  assert.equal(await p.locator('body').getAttribute('data-art'),'37');assert.equal(await p.locator('body').getAttribute('data-hive-map'),'hive_sector_07_rpg');metrics.start=await frameMetrics();
- await p.locator('#canvas').focus();await p.keyboard.press('r');await p.locator('.npc-panel').waitFor({timeout:30000});assert.match(await p.locator('.npc-name').textContent(),/Префект/);await p.keyboard.press('r');await p.locator('canvas').focus();
+ await p.locator('#canvas').focus();await p.keyboard.press('r');await p.locator('.npc-panel').waitFor({timeout:30000});assert.match(await p.locator('.npc-name').textContent(),/Префект/);if(process.env.HIVE_EXPECT_GESTURE==='1'){await p.waitForFunction(()=>/HIVE_ACTOR_SEQUENCE \d+ 3/.test(document.querySelector('#log').textContent),{},{timeout:20000});}await p.keyboard.press('r');await p.locator('canvas').focus();
  await interact('arrival');await check('seal');
  await single('seal','VII–17 / действительна','VII–17 / отозвана');await check('permit-report');
  await interact('permit-report');await check('tithe-order');assert.equal(await p.locator('body').getAttribute('data-campaign-permit'),'true');

@@ -448,3 +448,31 @@ deployment `appgdep_6b2c053905148191a41363d6cbc5cda8`, source artifact
   Actual menu held-key stop/release/resume works, no dialog look drift,
   old story save schema preserved. Both full branch regressions and
   exploratory perf test in progress; don't publish before verified.
+
+#### Native hero kit / bypass verification
+- Final exact v7 candidate JS SHA-256
+  `25051c95bc599f2f809819d74a3bca17c538df96c59030708020bd0a2097ff5a`;
+  BSP 1,521,816 bytes, 5928 faces, native client/server/renderer same as
+  verified v6. Archive anchor placement metadata and MDL local vertices
+  were adjusted after BSP build; no world brush changed.
+- Both complete native legal and witness journeys PASS on final lit
+  candidate, including actual short signed opening in both directions,
+  two Studio models loaded by native renderer, correct floor map marker,
+  no unlocked/dialog recapture drift, held-movement menu stop/release
+  and resume, Rem trace, physical solid cabinet base (both attempts stopped
+  at X492.97 native units), real descent, restored gate and save after
+  Continue. All reports heroProps/heroCollision/queueOpening/journalMap/
+  noStuckMovement/upperAudit=true; 0 JS errors and 0 sockets. Actual
+  archive screen and sign visibly rendered in native screenshot.
+- 18 focused native/domain/hero tests including actual MDL manifest/Hull
+  bounds, 97 editor, 12 Python domain, 4 map tests and lint pass.
+- Exploratory real native WASM atrium route PASS: start (-360,-684,198.03),
+  upper (427.91,96.59,306.03), bridge (8.33,499.25,306.03), zero JS errors
+  and sockets. 120 software-rendered samples mean 62.46 ms / p95 110 ms
+  (v5 63.18/155 ms); not a hardware GPU benchmark.
+- Private preview v7 deployed successfully 2026-12-23 17:45 UTC,
+  site source `858b316449209e0f77374b85f4e6f147c516f96d`,
+  deployment `appgdep_6b2c08a0ce3c8191bc1bc69a361cb14b`.
+  Verified v7 live, owner-only, zero external visitors; previous stable
+  preview untouched. P2 remains open: sound, physical actor consequences,
+  archive mini-task, visual polish and human desktop playtest.

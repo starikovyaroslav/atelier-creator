@@ -139,6 +139,10 @@ async function atriumTest(){
   assert.equal(await p.locator('body').getAttribute('data-hive-map'),'hive_atrium_vii');assert.equal(await p.locator('#error').textContent(),'');
   const pose=async()=>await p.evaluate(()=>document.body.dataset.labPose.split(',').map(Number));const start=await pose();
   assert.ok(Math.abs(start[2]-198)<4);
+  if(process.env.HIVE_DECOR_REQUIRED==='1'){
+   await p.waitForFunction(()=>document.body.dataset.atriumDecorCount==='10'&&['atrium_banner','atrium_lantern','atrium_carriage'].every(id=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+id+'.mdl')),{},{timeout:30000});
+   await shot(p,'atrium-decor-entry');
+  }
   await p.waitForFunction(()=>document.body.dataset.atriumSteamModel==='1'&&document.body.dataset.atriumFx?.split(',').map(Number).slice(0,5).every((v,i)=>i===0?v===1:i===1?v>0&&v<=18:i===2?v>0:i===3?v>0&&v<=4:v>0),{},{timeout:30000});
   const fxOn=(await p.locator('body').getAttribute('data-atrium-fx')).split(',').map(Number);
   assert(Math.hypot(fxOn[5]-start[0],fxOn[6]-start[1])<10,'effects culling uses actual native view');

@@ -588,3 +588,25 @@ deployment `appgdep_6b2c053905148191a41363d6cbc5cda8`, source artifact
 - v9 owner-private publishing succeeded 2026-12-23 18:24 UTC,
   deployment `appgdep_6b2c11ead7ec8191b666e8487b27c76e`; live v9 verified,
   owner only, zero external visitors, previous stable preview unchanged.
+
+### P2 art kit draft (v10, not published)
+- Original source-built folded burgundy standards with weathered textile
+  and abstract sector crest, caged amber lanterns, suspended freight
+  carriage. Three native MDL models (1032 / 648 / 724 tris, 214188 /
+  84452 / 143864 bytes), ten authored placements, verified manifest/hash/
+  bounds; standards and carriage above player clearance, lanterns at
+  the wall/booth rather than in corridors. Two focused decor tests PASS.
+- Native story launch smoke at 960x600 PASS: all three models loaded,
+  10 static placements, actual spawn (-360,-684,198.03), zero JS errors.
+  Entry screenshot shows three red standards, suspended freight wagon,
+  steam and residents. This is a genuine renderer image but still far
+  from the approved art reference. Improve front-facing banner alignment
+  (left standard currently nearly edge-on) and lamp bracket visibility
+  (side lamps partly occluded by pilasters), then verify full routes and
+  frame samples before any v10 publication. No v10 changes in live v9.
+- Draft exact JS SHA-256
+  `b1ffc0353771ceddddc20594a6d66d9d8593b37da9332f102ceec0fedacfc17b`;
+  local `hive-production-decor-draft-dist` is separate from v9.
+  Native renderer/client/BSP unchanged from v9. Next: native art kit
+  visual pass and full route regressions with HIVE_DECOR_REQUIRED=1,
+  then first-person permit and post-gate consequence.

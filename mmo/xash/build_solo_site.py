@@ -78,5 +78,7 @@ if args.include_atrium:
     shutil.copytree(hero,out/'xash/atrium/hero')
     subprocess.run(['python3',str(XASH/'build_atrium_fx.py')],cwd=ROOT,check=True)
     shutil.copytree(XASH/'.build/atrium-fx',out/'xash/atrium/fx')
+    subprocess.run(['node',str(XASH/'build_atrium_decor.mjs')],cwd=ROOT,check=True)
+    shutil.copytree(XASH/'.build/atrium-decor',out/'xash/atrium/decor')
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
 print('Solo site prepared:', out)

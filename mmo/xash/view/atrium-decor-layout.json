@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "placements": [
+    {
+      "id": "banner-landing",
+      "model": "atrium_banner",
+      "anchor": [
+        -13.32,
+        12.0,
+        5
+      ],
+      "nativeYaw": 90
+    },
+    {
+      "id": "banner-checkpoint",
+      "model": "atrium_banner",
+      "anchor": [
+        -13.32,
+        12.0,
+        -9
+      ],
+      "nativeYaw": 90
+    },
+    {
+      "id": "banner-service",
+      "model": "atrium_banner",
+      "anchor": [
+        13.32,
+        13.0,
+        -9
+      ],
+      "nativeYaw": 270
+    },
+    {
+      "id": "lantern-arrival",
+      "model": "atrium_lantern",
+      "anchor": [
+        -15.82,
+        6.65,
+        19
+      ],
+      "nativeYaw": 90
+    },
+    {
+      "id": "lantern-landing",
+      "model": "atrium_lantern",
+      "anchor": [
+        -15.82,
+        6.65,
+        4
+      ],
+      "nativeYaw": 90
+    },
+    {
+      "id": "lantern-passage",
+      "model": "atrium_lantern",
+      "anchor": [
+        -15.82,
+        6.65,
+        -9
+      ],
+      "nativeYaw": 90
+    },
+    {
+      "id": "lantern-east",
+      "model": "atrium_lantern",
+      "anchor": [
+        15.82,
+        6.65,
+        9
+      ],
+      "nativeYaw": 270
+    },
+    {
+      "id": "lantern-booth-west",
+      "model": "atrium_lantern",
+      "anchor": [
+        -12.65,
+        7.0,
+        4.35
+      ],
+      "nativeYaw": 0
+    },
+    {
+      "id": "lantern-booth-east",
+      "model": "atrium_lantern",
+      "anchor": [
+        -7.35,
+        7.0,
+        4.35
+      ],
+      "nativeYaw": 0
+    },
+    {
+      "id": "gantry-carriage",
+      "model": "atrium_carriage",
+      "anchor": [
+        2.0,
+        14.4,
+        0
+      ],
+      "nativeYaw": 0
+    }
+  ]
+}

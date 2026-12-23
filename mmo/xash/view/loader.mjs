@@ -1,3 +1,4 @@
+import {loadAtriumDecor,activateAtriumDecor} from './atrium-decor.mjs';
 import {loadAtriumFx} from './atrium-fx.mjs';
 import {unzipSync} from 'fflate';
 import {getAppearance,asPlayerModel} from '../../../src/goldsrc/transfer.mjs';
@@ -20,7 +21,7 @@ const mappings={
  'dlls/hl_emscripten_wasm32.wasm':'hl_emscripten_wasm32.wasm',
  'cl_dlls/client_emscripten_wasm32.wasm':'client_emscripten_wasm32.wasm'
 };
-let engine,starting=false,onlineGame,reloadRequired=false,atriumHero=[];const params=new URLSearchParams(location.search),avatarRequested=params.get('avatar')==='1',onlineRequested=params.get('online')==='1',soloRequested=params.get('solo')==='1',campaignRequested=soloRequested&&params.get('campaign')==='1',labRequested=!soloRequested&&!onlineRequested&&params.get('lab')==='1',atriumRequested=!soloRequested&&!onlineRequested&&!labRequested&&params.get('atrium')==='1',storyRequested=atriumRequested&&params.get('story')==='1',spaceRequested=labRequested||atriumRequested,gameRequested=onlineRequested||soloRequested,bridgeRequested=params.get('bridge')==='1'||gameRequested||spaceRequested;let playerModel=false,storyRuntime=null,storyResume=false,storyStarting=false;
+let engine,starting=false,onlineGame,reloadRequired=false,atriumHero=[],atriumDecor=[];const params=new URLSearchParams(location.search),avatarRequested=params.get('avatar')==='1',onlineRequested=params.get('online')==='1',soloRequested=params.get('solo')==='1',campaignRequested=soloRequested&&params.get('campaign')==='1',labRequested=!soloRequested&&!onlineRequested&&params.get('lab')==='1',atriumRequested=!soloRequested&&!onlineRequested&&!labRequested&&params.get('atrium')==='1',storyRequested=atriumRequested&&params.get('story')==='1',spaceRequested=labRequested||atriumRequested,gameRequested=onlineRequested||soloRequested,bridgeRequested=params.get('bridge')==='1'||gameRequested||spaceRequested;let playerModel=false,storyRuntime=null,storyResume=false,storyStarting=false;
 if(onlineRequested){document.querySelector('header .mode').textContent='НИЖНИЙ УЛЕЙ · СЕТЕВАЯ ИГРА';document.querySelector('header a').href='/atelier/v10/?game=1&online=1';$('join-fields').hidden=false;$('demo').textContent='Войти в сектор';document.querySelector('.panel h1').textContent='УЛЕЙ · Сетевой эксперимент';document.querySelector('.panel p').textContent='Подключение к оригинальному серверу Hive через новый визуализатор Xash3D. Эксперимент: проверяем движение, персонажей и поручения.';}
 if(soloRequested){document.title='УЛЕЙ · Одиночная игра';document.querySelector('header .mode').textContent='СЕКТОР VII · ОДИНОЧНАЯ ИГРА';document.querySelector('header a').href='/atelier/v10/?game=1&solo=1';document.querySelector('header a[href="/original/"]').hidden=true;document.querySelector('#online-panel strong').textContent='СЕКТОР VII · ОДИНОЧНАЯ ИГРА';$('join-fields').hidden=false;$('access').hidden=true;document.querySelector('label[for=access]').hidden=true;$('demo').textContent='Играть';document.querySelector('.panel small').textContent='НИЖНИЙ УЛЕЙ · СЕКТОР VII';document.querySelector('.panel h1').textContent='УЛЕЙ';document.querySelector('.panel p').textContent='Исследуйте сектор, разговаривайте с жителями и выполняйте поручения префекта. Одиночная игра без сервера и регистрации.';$('status').textContent='Сектор готов к запуску';document.querySelector('.keys').textContent='WASD — движение · мышь — обзор · пробел — прыжок · F — действие · J — журнал';}
 if(labRequested){
@@ -117,7 +118,7 @@ async function start(load){
       createOnlineGame(engine,appearance,canvas,art,{solo:soloRequested,campaign:campaignRequested,resume:resumeMode,settings,audio,applyAppearance:params.get('appearanceEdited')==='1'}).then(game=>{onlineGame=game;game.join();}).catch(e=>{$('error').textContent='Не удалось запустить игру: '+e.message;append(String(e));reloadRequired=true;menu?.setBusy(false);$('demo').disabled=false;status.textContent='Ошибка запуска. Попробуйте войти заново.';});
     }else if(spaceRequested){
       engine.em.command(labRequested?'hive_lab_enable':'hive_space_enable');
-      if(atriumRequested){activateAtriumHero(engine,atriumHero);if(params.get('effects')==='0'||storyRequested&&settings.atriumEffects===false)engine.em.command('hive_atrium_fx 0');if(params.get('debug')==='1'){engine.em.command('bind F7 hive_atrium_fx_toggle');engine.em.command('bind F8 hive_atrium_particles_toggle');}}
+      if(atriumRequested){activateAtriumHero(engine,atriumHero);activateAtriumDecor(engine,atriumDecor);if(params.get('effects')==='0'||storyRequested&&settings.atriumEffects===false)engine.em.command('hive_atrium_fx 0');if(params.get('debug')==='1'){engine.em.command('bind F7 hive_atrium_fx_toggle');engine.em.command('bind F8 hive_atrium_particles_toggle');}}
       if(labRequested&&params.get('materialview')==='1'){
        // Fixed camera ONLY for reproducible lab image comparisons, never campaign movement.
        for(const cmd of ['hive_begin','hive_camera 0 240 82 0 90','hive_commit'])engine.em.command(cmd);
@@ -149,7 +150,7 @@ async function start(load){
     write(fs,'/rodir/valve/materials/maps/'+mapName+'.bsp/'+file,data);
    }
   }
-  if(atriumRequested){atriumHero=await loadAtriumHero(fs);await loadAtriumFx(fs);}
+  if(atriumRequested){atriumHero=await loadAtriumHero(fs);await loadAtriumFx(fs);atriumDecor=await loadAtriumDecor(fs);}
   write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);document.body.dataset.hiveMap=mapName;
   write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'+(spaceRequested?'bind e +use\nbind l hive_lab_light\n':'')));
   fs.chdir('/rodir');engine.main();

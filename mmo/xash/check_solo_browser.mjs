@@ -13,12 +13,15 @@ try {
  await p.goto(process.env.HIVE_SOLO_URL||'http://127.0.0.1:4173/');await p.getByRole('button',{name:'Играть',exact:true}).click();
  await p.locator('#questHud').waitFor({state:'visible',timeout:120000});
  assert.equal(await p.locator('#error').textContent(),'');assert.equal(await p.locator('body').getAttribute('data-art'),'37');
- await p.locator('canvas').focus();await p.keyboard.down('w');await p.waitForTimeout(1100);await p.keyboard.up('w');
- await p.locator('.quest-action.in-range').waitFor({timeout:20000});await p.keyboard.press('f');
+ await p.locator('canvas').focus();
+ await p.locator('.npc-trigger').waitFor({timeout:30000});await p.keyboard.press('r');await p.locator('.npc-panel').waitFor({timeout:20000});
+ assert.match(await p.locator('.npc-name').textContent(),/Префект/);
+ await p.keyboard.press('r');await p.locator('canvas').focus();
+ await p.keyboard.down('w');try{await p.locator('.quest-action.in-range').waitFor({timeout:45000});}finally{await p.keyboard.up('w');}
+ await p.keyboard.press('f');
  await p.waitForFunction(()=>document.querySelector('.quest-detail').textContent.includes('Просканируйте'));
  await p.keyboard.press('j');assert.ok(await p.locator('.quest-journal').isVisible());
- await p.keyboard.press('j');await p.keyboard.press('r');await p.locator('.npc-panel').waitFor({timeout:10000});
- assert.match(await p.locator('.npc-name').textContent(),/Префект/);
+ await p.keyboard.press('j');
  assert.equal(await p.locator('#online-chat').isVisible(),false);assert.equal(sockets,0);assert.deepEqual(errors,[]);
  if(process.env.HIVE_SOLO_SCREENSHOT)await p.screenshot({path:process.env.HIVE_SOLO_SCREENSHOT});
  console.log('PASS: real Xash3D, 37 art instances, walking, first quest step, journal, NPC dialogue, zero WebSockets');

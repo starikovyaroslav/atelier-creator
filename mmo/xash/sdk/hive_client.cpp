@@ -77,6 +77,18 @@ void camera(){
 void commit(){if(!collecting)return;active=staged;collecting=false;enabled=true;nativeActors=false;}
 void nativeCommit(){if(!collecting||!labEnabled)return;active=staged;collecting=false;enabled=false;nativeActors=true;}
 void arrivalGate(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("hive_arrival_gate_open");}
+void arrivalLiftStart(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("hive_arrival_lift_start");}
+void arrivalLiftSample(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("hive_arrival_lift_sample");}
+void arrivalCameraUpdate(){
+    // Same native cinematic camera as hive_commit, without resetting
+    // resident snapshots for every server-position telemetry sample.
+    if(!labEnabled||!atriumLighting||!enabled||collecting||gEngfuncs.Cmd_Argc()!=6)return;
+    float view[5];for(int i=0;i<5;i++)if(!number(arg(i+1),view[i]))return;
+    if(view[3]<-89||view[3]>89||view[4]<-360||view[4]>360)return;
+    for(int i=0;i<3;i++)active.origin[i]=view[i];
+    active.angles[0]=view[3];active.angles[1]=view[4];active.angles[2]=0;
+}
+
 void setAtmosphere(){
     if(gEngfuncs.Cmd_Argc()!=3)return;
     float power,particles;if(!number(arg(1),power)||!number(arg(2),particles))return;
@@ -172,6 +184,9 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_commit",commit);
     gEngfuncs.pfnAddCommand("hive_native_commit",nativeCommit);
     gEngfuncs.pfnAddCommand("hive_arrival_gate",arrivalGate);
+    gEngfuncs.pfnAddCommand("hive_arrival_lift_start",arrivalLiftStart);
+    gEngfuncs.pfnAddCommand("hive_arrival_lift_sample",arrivalLiftSample);
+    gEngfuncs.pfnAddCommand("hive_arrival_camera",arrivalCameraUpdate);
     gEngfuncs.pfnAddCommand("hive_clear",clear);
     gEngfuncs.pfnAddCommand("hive_atmosphere",setAtmosphere);
     gEngfuncs.pfnAddCommand("hive_lab_enable",labEnable);

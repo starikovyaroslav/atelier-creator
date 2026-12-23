@@ -169,5 +169,22 @@
       0
     ]
   },
-  "notes": "Production greybox, first visual blockout. No campaign door/choice/story acceptance yet."
+  "notes": "Production arrival prototype: native lift, gate and multiple decks; art/playtest acceptance pending.",
+  "lift": {
+    "target": "hive_arrival_lift",
+    "x": [
+      -12.6,
+      -7.4
+    ],
+    "z": [
+      20,
+      25
+    ],
+    "startFloor": 9,
+    "dockFloor": 4.5,
+    "height": 4.5,
+    "speed": 48,
+    "floorThickness": 0.18,
+    "cameraZ": 23.4
+  }
 }

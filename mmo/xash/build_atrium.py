@@ -72,12 +72,25 @@ def generate(out):
     for zone in LAYOUT['zones']:
         if zone['id'] in ('lower-cargo','checkpoint'):continue
         y=zone['level'];B(zone['x'],zone['z'],[y-.45,y],'AT_FLOOR')
-    # First staged cabin, at its completed arrival position. Full moving
-    # freight elevator animation lives on the next cinematic task.
-    B([-12.6,-12.2],[20,25],[4.5,8.3],'AT_STEEL')
-    B([-7.8,-7.4],[20,25],[4.5,8.3],'AT_STEEL')
-    B([-12.6,-7.4],[24.6,25],[4.5,8.3],'AT_PAINT')
-    B([-12.6,-7.4],[20,25],[8.0,8.3],'AT_STEEL')
+    # Cabin starts 4.5m above the docking position. It is an actual
+    # native moving BSP submodel (MOVETYPE_PUSH func_door), not a world
+    # brush or UI interpolation. Landing remains solid underneath it;
+    # the player spawns outside the motion envelope at z=19.
+    lift=LAYOUT['lift'];x0,x1=lift['x'];z0,z1=lift['z'];base=lift['startFloor'];top=base+lift['height']
+    cabin=[
+        brush([x0,x1],[z0,z1],[base,base+lift['floorThickness']],'AT_FLOOR'),
+        brush([x0,x0+.4],[z0,z1],[base,top],'AT_STEEL'),
+        brush([x1-.4,x1],[z0,z1],[base,top],'AT_STEEL'),
+        brush([x0,x1],[z1-.4,z1],[base,top],'AT_PAINT'),
+        brush([x0,x1],[z0,z1],[top-.3,top],'AT_STEEL'),
+        brush([x0+.5,x1-.5],[z1-.47,z1-.4],[base+2.55,base+2.85],'AT_LIGHT'),
+    ]
+    # Frame & guide rails are structural world geometry outside the cabin
+    # envelope, making travel visible whilst the player stands at the dock.
+    for x in (x0-.42,x1+.42):
+        B([x-.12,x+.12],[z0,z0+.22],[4.5,top+.4],'AT_RAIL')
+        B([x-.18,x+.18],[z0-.20,z0],[4.5,5.25],'AT_BRASS')
+    B([x0-.5,x1+.5],[z0-.20,z0],[top+.4,top+.75],'AT_STEEL')
     # entry porch, two guard/checkpoint queues, low railing separates flow.
     B([-18,-4],[20,26],[4.5,4.52],'AT_FLOOR')
     B([-13.5,-12.9],[-1.8,3.5],[4.5,7.7],'AT_STEEL');B([-7.5,-6.9],[-1.8,3.5],[4.5,7.7],'AT_STEEL')
@@ -217,6 +230,10 @@ def generate(out):
     # VHLT detail brushes are merged into the world hull and lightmapped,
     # but do not split structural VIS portals. Keep their physical collision.
     world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"',*details,'}']
+    # Downward travel == (height - lip), HLSDK subtracts 2-unit
+    # bbox expansion. No touch activation; server adapter owns start.
+    world+=['{','"classname" "func_door"','"targetname" "'+lift['target']+'"','"angle" "-2"',
+            '"speed" "'+str(lift['speed'])+'"','"wait" "-1"','"lip" "0"','"spawnflags" "256"',*cabin,'}']
     world+=['{','"classname" "func_door"','"targetname" "hive_arrival_exit"','"angle" "-1"','"speed" "96"','"wait" "-1"','"lip" "0"',brush([-12,-8],[-3.2,-2.8],[4.5,7.3],'AT_STEEL'),'}']
     x,y,z=LAYOUT['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
     # Mixed warm human-scale light and cold upper ambient.

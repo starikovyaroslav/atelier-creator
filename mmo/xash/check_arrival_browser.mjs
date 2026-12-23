@@ -54,7 +54,16 @@ async function talk(id,button){
  if(button){await p.getByRole('button',{name:new RegExp(button)}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});}
 }
 try{
- await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1',base).href);await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness'&&await p.locator('.arrival-skip').isVisible())await p.locator('.arrival-skip').click({force:true,timeout:8000}).catch(async e=>{if(await p.locator('body').getAttribute('data-arrival-intro')!=='complete')throw e;});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.querySelector('#log').textContent),{},{timeout:30000});
+ await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1',base).href);await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness'&&await p.locator('.arrival-skip').isVisible())await p.locator('.arrival-skip').click({force:true,timeout:8000}).catch(async e=>{if(await p.locator('body').getAttribute('data-arrival-intro')!=='complete')throw e;});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');
+ const introResult=await p.locator('body').getAttribute('data-arrival-intro-result');
+ if(approach==='legal'){
+  assert.equal(introResult,'landed','cinematic must wait for actual native docking');
+  assert(Number(await p.locator('body').getAttribute('data-arrival-lift-camera-samples'))>2);
+ }else assert(['skipped','landed'].includes(introResult));
+ await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftStarted==='true'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});
+ const liftDelta=Number(await p.locator('body').getAttribute('data-arrival-lift-delta'));assert(Math.abs(liftDelta-162)<=4);
+ console.log('NATIVE_LIFT',introResult,liftDelta,await p.locator('body').getAttribute('data-arrival-lift-samples'));
+await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.querySelector('#log').textContent),{},{timeout:30000});
  await p.waitForFunction(()=>/HIVE_NORMAL_LOADED[^\n]*AT_COOL_normal/i.test(document.querySelector('#log').textContent)&&document.querySelector('#log').textContent.includes('HIVE_NORMAL_SHADER_ACTIVE'),{},{timeout:20000});
  const firstCargo=Number(await p.locator('body').getAttribute('data-arrival-cargo-x'));
  await p.waitForFunction(x=>Math.abs(Number(document.body.dataset.arrivalCargoX)-x)>.12,firstCargo,{timeout:15000});
@@ -82,7 +91,7 @@ try{
  await walkTo(-360,-100,18);await walkTo(-360,115,20);
  await talk('exit','Продолжить');assert.equal(await stage(),'complete');
  await p.screenshot({path:out+'/complete.png',timeout:60000});
- await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
+ await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(sockets,0);assert.deepEqual(errors,[]);
- await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+ await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

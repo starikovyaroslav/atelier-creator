@@ -275,3 +275,47 @@ from already published preview v1; no change to old stable campaign).
   so this is a real performance regression to address, NOT RTX 4060
   performance. Optimize detail draw calls and PVS/lighting, measure
   hardware before P2 acceptance.
+
+### P2 · Native freight lift and cinematic handoff (control D candidate)
+
+- Cabin is now a named **moving native BSP brush entity**
+  `hive_arrival_lift` (func_door, MOVETYPE_PUSH): floor, side walls,
+  roof and luma interior strip are one submodel. Structural guide rails
+  remain in world geometry. Authored bounds Z=324..486 (GoldSrc units),
+  travel down 162 units / 4.5 m, speed 48 units/s. The actual player
+  spawns outside the motion envelope at the existing landing; no teleport.
+- Pinned singleplayer-only server adapter starts the specific lift and
+  supplies its actual origin, velocity and expanded brush bounds. The
+  cinematic camera follows measured world height with at most 100 ms
+  extrapolation using measured velocity, then an in-engine disembark
+  camera handoff. Separate camera update command avoids rebuilding actor
+  snapshots on every camera frame. Skip and Continue restore native
+  control and the cabin still finishes its native travel behind the player.
+  Missing native telemetry fails open after a timeout, not a fake lift.
+- Original procedural motor/brake cue follows observed start/landing;
+  atmospheric subtitle and unobtrusive WASD/E/I/Esc controls hint added.
+  Freight cabin is not yet a freely rideable gameplay elevator (player
+  remains outside during cinematic, art and physical interaction polish
+  still open).
+- Rebuilt pinned external HLSDK with Emscripten 4.0.23; exact candidate
+  hashes: BSP `9b002b44035e7650af6cb64ca6079a4a0cb11f1534cde8f570e01035980cff98`,
+  native client `ab425eb8ed16db6947558065ad716821b8a2bc6eff8e8ad25c7c146d50859414`,
+  local server `3706ee5d7d0c7185a2c1a61412f4cd2e1f4ea40cfcf4f1328775dadd0f4ab76a`.
+  VHLT CSG/BSP/VIS/RAD and all ten material manifests pass.
+- Exact candidate real WASM story both routes PASS: legal intro observed
+  162-unit dock (28 native samples); witness pressed Skip and independently
+  observed the same native travel (16 native samples). Both reached
+  actual trace/door/choice/ending, reload Continue was tested including
+  native lift dock and restored gate/choice, pause and residents; no page
+  errors or sockets. Pure tests cover measured motion, bounded camera
+  interpolation, malformed/out-of-shaft/stale samples. 13 domain/native
+  tests, 97 editor, 12 Python domain and 4 map tests, lint PASS.
+- Next: use the actual upper service deck for evidence/audit, meaningful
+  human stakes and distinct consequences. Preserve old saved decisions.
+  More authored prop and materials polish and actual GPU/playtest remain;
+  P2 gate is not accepted.
+- Exploratory whole native route again PASS: lower body Z198.03 → upper
+  Z306.03 → bridge (18.14,498.98,306.03); map has separate lift and gate
+  BSP submodels, 5879 faces, 1,506,956 bytes. Software-only 720×480 frame
+  sample average 63.18 ms / p95 155 ms (v3 70.22/170); still heavier than
+  prior blockout, no claim of hardware FPS or target performance.

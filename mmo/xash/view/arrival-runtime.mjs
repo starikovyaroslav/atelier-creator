@@ -8,15 +8,15 @@ const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 const fmt=n=>Number(n).toFixed(3);
-export async function createArrivalRuntime(engine,canvas,{resume=false,audio,settings}={}){
+export async function createArrivalRuntime(engine,canvas,{resume=false,audio,settings,liftMotion}={}){
  const body=document.body;body.classList.add('arrival-story');let state=null,modal=null,inventory=false,paused=false,ready=false,wasLocked=false;
- const hud=el('aside','arrival-hud'),title=el('div','arrival-zone','СЕКТОР VII / ПРИБЫТИЕ'),goal=el('div','arrival-goal'),save=el('small','arrival-save');hud.append(title,goal,save);
+ const hud=el('aside','arrival-hud'),title=el('div','arrival-zone','СЕКТОР VII / ПРИБЫТИЕ'),goal=el('div','arrival-goal'),save=el('small','arrival-save');hud.append(title,goal,save);const controls=el('div','arrival-control-hint','WASD · движение   E · действие   I · журнал   Esc · меню');controls.hidden=true;
  const reticle=el('span','fps-reticle');reticle.hidden=true;reticle.setAttribute('aria-hidden','true');
  const prompt=el('span','fps-use');prompt.hidden=true;
  const capture=el('button','fps-capture','Кликните для управления');capture.type='button';capture.hidden=true;
  const layer=el('section','arrival-dialog-layer');layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','Диалог');
  const panel=el('div','arrival-dialog'),heading=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),feedback=el('p','arrival-feedback');
- const close=el('button','arrival-close','Закрыть');close.type='button';panel.append(heading,text,choices,feedback,close);layer.append(panel);body.append(hud,reticle,prompt,capture,layer);
+ const close=el('button','arrival-close','Закрыть');close.type='button';panel.append(heading,text,choices,feedback,close);layer.append(panel);body.append(hud,reticle,prompt,capture,layer,controls);
  const release=()=>{for(const cmd of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])engine.em.command(cmd);if(document.pointerLockElement===canvas)document.exitPointerLock();};
  const grab=()=>{if(!ready||modal||inventory||paused)return;canvas.focus();try{canvas.requestPointerLock()?.catch?.(()=>{capture.textContent='Нажмите снова для обзора';});}catch{capture.textContent='Захват мыши недоступен';}};
  capture.addEventListener('click',grab);
@@ -53,16 +53,29 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   });
   if(view){engine.em.command('hive_camera '+view.map(fmt).join(' '));engine.em.command('hive_commit');}else engine.em.command('hive_native_commit');body.dataset.arrivalActors=String(actorRoster.length);
  }
- let lastAmbient=0,ambientFrame=0;
+ let lastAmbient=0,ambientFrame=0,lastLiftQuery=-Infinity,liftStarted=false,liftBraked=false;
+ function queryLift(now,interval=125){
+  if(liftMotion&&!liftMotion.landed&&now-lastLiftQuery>=interval){
+   lastLiftQuery=now;engine.em.command('hive_arrival_lift_sample');
+  }
+ }
+ function startLift(){
+  if(liftStarted)return;liftStarted=true;
+  engine.em.command('hive_arrival_lift_start');
+  audio?.arrivalCue?.(false);
+ }
+ function brakeLift(){
+  if(liftBraked||!liftMotion?.landed)return;liftBraked=true;audio?.arrivalCue?.(true);
+ }
  const animateAmbient=now=>{
-  if(!document.hidden&&ready&&now-lastAmbient>=125){lastAmbient=now;drawActors();}
+  if(!document.hidden&&ready&&now-lastAmbient>=125){lastAmbient=now;drawActors();queryLift(now,250);brakeLift();}
   ambientFrame=requestAnimationFrame(animateAmbient);
  };
  const goals={arrival:'Подойдите к стойке регистрации.',investigate:'Проверьте реестр или выслушайте рабочего.',permit:'Пройдите через служебные ворота.',complete:'Прибытие завершено. Сектор VII открыт.'};
  function menuVisible(){return Boolean(modal)||inventory||paused;}
  function updateHUD(){
   const locked=document.pointerLockElement===canvas,visible=ready&&!menuVisible();
-  capture.hidden=!visible||locked;reticle.hidden=!visible||!locked;const t=visible&&locked?chapter.candidate():null;
+  capture.hidden=!visible||locked;reticle.hidden=!visible||!locked;controls.hidden=!visible;const t=visible&&locked?chapter.candidate():null;
   prompt.hidden=!t;prompt.textContent=t?'E · '+t.description:'';
   body.dataset.arrivalTarget=t?.id??'';
  }
@@ -131,19 +144,34 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  if(!chapter.join({resume}))throw Error('Сохранение «Прибытия» недоступно');
  if(!resume){
   release();body.dataset.arrivalIntro='playing';body.classList.add('arrival-intro-active');
-  const caption=el('div','arrival-intro-caption','Громкоговоритель · Сектор VII. Граждане, приготовьте наряды.');
+  const caption=el('div','arrival-intro-caption','Кабина грузового лифта · Ожидание швартовки');
   const skip=el('button','arrival-skip','Пропустить вступление');skip.type='button';body.append(caption,skip);
-  let skipped=false;skip.addEventListener('click',()=>{skipped=true;});audio?.arrivalCue?.(false);
-  const begun=performance.now(),duration=3900;
+  let skipped=false;skip.addEventListener('click',()=>{skipped=true;});
+  let begun=performance.now(),dockAt=null,cameraSet=false,cameraSamples=0,lastActors=-Infinity;
   await new Promise(resolve=>{
    function frame(now){
-    const t=Math.min(1,(now-begun)/duration),ease=t*t*(3-2*t),z=23.4-(23.4-19)*ease;
-    drawActors([-360,-z*36,226,0,90]);
-    if(skipped||t>=1)resolve();else requestAnimationFrame(frame);
+    if(skipped){startLift();resolve('skipped');return;}
+    queryLift(now,90);
+    if(liftMotion?.latest&&!liftStarted)startLift();
+    let view=liftMotion?.camera(now);
+    if(liftMotion?.landed){
+     if(dockAt===null){dockAt=now;brakeLift();caption.textContent='Громкоговоритель · Сектор VII. Граждане, приготовьте наряды.';}
+     view=liftMotion.dockCamera((now-dockAt)/1900);
+    }else if(liftMotion?.movingObserved)caption.textContent='Грузовой лифт · Спуск на посадочную галерею VII';
+    if(view){
+     if(!cameraSet||now-lastActors>=250){drawActors(view);cameraSet=true;lastActors=now;}
+     else engine.em.command('hive_arrival_camera '+view.map(fmt).join(' '));
+     body.dataset.arrivalLiftCameraY=fmt(view[2]);body.dataset.arrivalLiftCameraSamples=String(++cameraSamples);
+    }
+    if(dockAt!==null&&now-dockAt>=1900){resolve('landed');return;}
+    // Release player rather than trapping the session if a native module
+    // fails to provide lift telemetry. Do NOT report a successful lift.
+    if(now-begun>22000){startLift();resolve('timeout');return;}
+    requestAnimationFrame(frame);
    }requestAnimationFrame(frame);
-  });
-  audio?.arrivalCue?.(true);drawActors();caption.remove();skip.remove();body.classList.remove('arrival-intro-active');body.dataset.arrivalIntro='complete';
- }else body.dataset.arrivalIntro='skipped-continue';
+  }).then(result=>{body.dataset.arrivalIntroResult=result;});
+  drawActors();caption.remove();skip.remove();body.classList.remove('arrival-intro-active');body.dataset.arrivalIntro='complete';
+ }else{body.dataset.arrivalIntro='skipped-continue';startLift();}
  ready=true;applySettings();ambientFrame=requestAnimationFrame(animateAmbient);updateHUD();$('status').textContent='Атриум VII · E — действие · I — журнал · Esc — пауза';
  document.addEventListener('pointerlockchange',()=>{
   const locked=document.pointerLockElement===canvas;

@@ -3,6 +3,7 @@ import {getAppearance,asPlayerModel} from '../../../src/goldsrc/transfer.mjs';
 import {installFPSLookCapture} from './fps-input.mjs';
 import {createOnlineGame} from './online.mjs';
 import {createArrivalRuntime} from './arrival-runtime.mjs';
+import {ArrivalLiftMotion} from './arrival-lift.mjs';
 import {readArrivalSave} from './arrival-chapter.mjs';
 import {setupCampaignMenu} from './campaign-menu.mjs';
 import {readSettings} from './campaign-settings.mjs';
@@ -37,6 +38,7 @@ if(atriumRequested){
 }
 if(campaignRequested&&params.get('fps')==='1'&&!matchMedia('(pointer: coarse)').matches)installFPSLookCapture(canvas);
 const settings=readSettings(),audio=createCampaignAudio(settings);
+const arrivalLift=storyRequested?new ArrivalLiftMotion():null;
 if(storyRequested){
  document.title='УЛЕЙ · Прибытие';document.querySelector('header .mode').textContent='СЕКТОР VII · ПРИБЫТИЕ';
  document.querySelector('.panel h1').textContent='Прибытие';document.querySelector('.panel small').textContent='ОПЫТНЫЙ СЮЖЕТНЫЙ СРЕЗ';
@@ -103,6 +105,7 @@ async function start(load){
    arguments:['-windowed','-ref','webgl2','-width',String(Math.max(320,Math.round(Math.min(innerWidth,spaceRequested?2560:1920)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-height',String(Math.max(240,Math.round(Math.min(innerHeight,spaceRequested?1440:1080)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-console','-dev',(campaignRequested||spaceRequested)&&params.get('debug')!=='1'?'0':'2',...(playerModel?['+model','hive']:[]),...(spaceRequested?['+host_allow_materials',params.get('materials')==='0'?'0':'2']:[]),'+map',mapName],
    locateFile:p=>runtime(mappings[p]??p),
    print:s=>{append(s);if(s.includes('HIVE_ARRIVAL_GATE_NATIVE'))document.body.dataset.arrivalGateNative='true';storyRuntime?.onEngineLine(s);
+    if(arrivalLift?.observe(s)){const l=arrivalLift.telemetry();Object.assign(document.body.dataset,{arrivalLiftStatus:l.status,arrivalLiftDelta:String(l.delta),arrivalLiftSamples:String(l.count),arrivalLiftMoving:String(l.movingObserved),arrivalLiftStarted:String(l.started)});}
     if(spaceRequested){const pose=s.match(/HIVE_LAB_POSE ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) (-?\d+)/);if(pose)document.body.dataset.labPose=pose.slice(1).join(',');const light=s.match(/HIVE_LAB_LIGHT (\d)/);if(light)document.body.dataset.labLight=light[1];const trace=s.match(/HIVE_LAB_TRACE ([^\n]+)/);if(trace){document.body.dataset.labTrace=trace[1].replace(/\s+/g,',');document.body.dataset.labTraceSeq=String(Number(document.body.dataset.labTraceSeq||0)+1);}const native=s.match(/HIVE_NATIVE_POSE ([^\n]+)/);if(native)document.body.dataset.nativePose=native[1].replace(/\s+/g,',');const perf=s.match(/HIVE_ENGINE_PERF ([^\n]+)/);if(perf)document.body.dataset.enginePerf=perf[1].replace(/\s+/g,',');}
     if(/Can't initialize any renderer/i.test(s)){reloadRequired=true;$('status').textContent='Графический движок не запустился';$('error').textContent='Нет подходящего графического контекста WebGL. Попробуйте открыть игру в Chrome или Edge на компьютере с включённым аппаратным ускорением.';menu?.setBusy(false);$('demo').disabled=false;$('demo').textContent='Попробовать снова';}if(/client connected at/i.test(s)){document.body.dataset.running='true';$('launch').hidden=!gameRequested;status.textContent=soloRequested?'Карта отправлена в одиночный режим…':onlineRequested?'Карта загружена. Подключаемся к серверу…':'Карта загружена. Нажмите на игровую область.';queueMicrotask(()=>{try{for(const cmd of ['con_notifytime 0',...(playerModel&&!bridgeRequested?['thirdperson','cam_idealyaw 0','cam_idealpitch 10','cam_idealdist 96','cam_snapto 1']:[])])engine.em.command(cmd);}catch{/* optional */}
     if(gameRequested){
@@ -117,7 +120,7 @@ async function start(load){
       engine.em.command('bind e +use');engine.em.command('bind l hive_lab_light');engine.em.command('bind t hive_lab_trace');engine.em.command('bind LEFTARROW +left');engine.em.command('bind RIGHTARROW +right');
       for(const cmd of ['unbind MOUSE1','unbind MOUSE2','hud_draw 0','default_fov 90','sensitivity 2','cl_forwardspeed 120','cl_backspeed 120','cl_sidespeed 120'])engine.em.command(cmd);
       document.body.dataset.labReady='true';
-      if(storyRequested){$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,audio,settings}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
+      if(storyRequested){$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,audio,settings,liftMotion:arrivalLift}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
       else $('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
     }else if(bridgeRequested){
       engine.em.command('hive_ping');engine.em.command('hive_begin');

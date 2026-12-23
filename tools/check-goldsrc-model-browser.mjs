@@ -30,7 +30,7 @@ try{
   console.log('EXPORTED',exported);assert.ok(exported.stats.bones>10);assert.ok(exported.stats.sequences>=2);await p.close();
   const lab=await ctx.newPage();const logs=[];lab.on('console',m=>logs.push(m.text()));lab.on('pageerror',e=>logs.push('ERROR: '+e.message));
   await lab.goto(new URL('/wasm-lab/',location).href);
-  await lab.locator('#animation').selectOption(head==='human'?'walk':'idle');
+  await lab.locator('#advanced summary').click();await lab.locator('#animation').selectOption(head==='human'?'walk':'idle');
   await lab.locator('#demo').focus();await lab.keyboard.press('Enter');
   await lab.waitForFunction(()=>window.atelierLabError||document.body.dataset.running==='true',{},{timeout:90000});
   const error=await lab.evaluate(()=>window.atelierLabError);assert.equal(error,undefined);

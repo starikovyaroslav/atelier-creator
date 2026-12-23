@@ -32,7 +32,7 @@ try{
  await p.locator('#export-goldsrc').click();await p.waitForFunction(()=>document.querySelector('#status').textContent.includes('Образ GoldSrc сохранён'),{},{timeout:60000});
  const [lab]=await Promise.all([ctx.waitForEvent('page'),p.locator('#open-goldsrc').click()]);
  const logs=[];lab.on('console',m=>logs.push(m.text()));lab.on('pageerror',e=>logs.push('ERROR: '+e.message));
- await lab.waitForLoadState('domcontentloaded');await lab.locator('#player-mode').check();await lab.locator('#demo').focus();await lab.keyboard.press('Enter');await lab.waitForFunction(()=>window.atelierLabError||document.body.dataset.running==='true',{},{timeout:90000});
+ await lab.waitForLoadState('domcontentloaded');await lab.locator('#advanced summary').click();await lab.locator('#player-mode').check();await lab.locator('#demo').focus();await lab.keyboard.press('Enter');await lab.waitForFunction(()=>window.atelierLabError||document.body.dataset.running==='true',{},{timeout:90000});
  assert.equal(await lab.evaluate(()=>window.atelierLabError),undefined);
  assert.equal(await lab.locator('body').getAttribute('data-player-mode'),'thirdperson');
  await lab.waitForTimeout(3000);const canvas=lab.locator('canvas');

@@ -38,7 +38,7 @@ try {
  // Change the appearance while the original game tab is still alive.
  await page.locator('[data-head="human"]').click();await page.locator('#export-goldsrc').click();
  await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Образ GoldSrc сохранён'),{},{timeout:60000});
- await lab.bringToFront();await lab.locator('#animation').selectOption('walk');
+ await lab.bringToFront();await lab.locator('#advanced summary').click();await lab.locator('#animation').selectOption('walk');
  await lab.locator('#apply-latest').click();
  try{await lab.waitForFunction(prev=>document.body.dataset.running==='true'&&document.body.dataset.revision!==prev,oldRevision,{timeout:35000});}catch(e){console.log('REFRESH STATUS',await lab.locator('#status').textContent());console.log('REFRESH LOG',(await lab.locator('#log').textContent()).slice(-10000));await lab.screenshot({path:output+'/refresh-failed.png'});throw e;}
  assert.match(await lab.locator('body').getAttribute('data-map'),/^atelier_u/);

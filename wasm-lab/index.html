@@ -1,12 +1,39 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Character Atelier | WASM LAB</title>
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATELIER — Игровая комната</title>
+<link rel="icon" href="data:,">
 <style>
-:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#141d19;color:#e5e0d1}body{max-width:1100px;margin:32px auto;padding:0 16px}header{display:flex;align-items:center;justify-content:space-between;gap:16px}h1{font-size:32px;letter-spacing:.08em;margin:8px 0}a{color:#cba96f}p{line-height:1.5;color:#b4c5b9}button,input{font:inherit}button{padding:12px 18px;border:1px solid #5d7668;border-radius:5px;background:#283e33;color:#e9e5db;cursor:pointer}button:disabled{opacity:.4;cursor:wait}#controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}canvas{width:100%;height:auto;aspect-ratio:16/10;display:block;background:#080e0c;border:1px solid #4a6555;box-sizing:border-box}#status{color:#d5c194;font-weight:600}pre{height:145px;overflow:auto;background:#0b1410;color:#a5bdac;padding:12px;font-size:12px;white-space:pre-wrap}small{color:#87a392;text-transform:uppercase;letter-spacing:.14em}
-</style><body>
-<header><div><small>ATELIER / ENGINE EXPERIMENT</small><h1>WASM LAB</h1></div><a href="../index.html">← Редактор</a></header>
-<p>GoldSrc-совместимый Xash3D, WebAssembly и тестовая комната с моделью из Atelier. Нажмите запуск, затем щёлкните внутри сцены: WASD, мышь, пробел, Esc.</p>
-<div id="controls"><label>Архив Half-Life / demo с папкой <code>valve/</code>: <input id="game" type="file" accept=".zip"></label><button id="start" disabled>Запустить архив</button><button id="demo">Локальная демоверсия</button><label>Анимация: <select id="animation"><option value="idle">Ожидание</option><option value="walk">Ходьба</option></select></label><button id="apply-latest" disabled>Применить последний образ</button><label><input id="player-mode" type="checkbox"> Аватар от третьего лица</label></div>
-<p id="appearance" aria-live="polite">Образ определяется при запуске.</p>
-<p id="status" role="status">Выберите архив или подготовленную локальную демоверсию.</p>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#141d19;color:#e5e0d1;--accent:#ddc18a;--line:#394c40;--muted:#b4c5b9}*{box-sizing:border-box}body{margin:0}main{max-width:1200px;margin:auto;padding:24px 24px 36px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.emblem{display:grid;place-items:center;background:#263c31;border:1px solid #657c65;width:42px;height:42px;color:var(--accent);font:26px Georgia,serif}.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.1em}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.back{border:1px solid var(--line);border-radius:6px;padding:10px 14px;white-space:nowrap}.heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:24px 0 12px}h1{font:36px Georgia,serif;font-weight:normal;margin:5px 0}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent);font-weight:650}.heading p{margin:4px 0;color:var(--muted);line-height:1.5}.badge{background:#263c31;border:1px solid var(--line);padding:7px 11px;border-radius:99px;font-size:12px;white-space:nowrap;color:var(--muted)}button,input,select{font:inherit}button{padding:10px 16px;border:1px solid #597162;border-radius:6px;background:#283e33;color:#e9e5db;cursor:pointer;min-height:42px;font-weight:600}button:hover:not(:disabled){background:#3e5948}button:disabled{opacity:.48;cursor:wait}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}.primary{font-size:18px;background:var(--accent);color:#20271d;border-color:var(--accent);padding:15px 26px;min-width:210px}.primary:hover:not(:disabled){background:#eddbad}.game-stage{position:relative;background:#0b1410;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:380px}canvas{width:100%;height:auto;aspect-ratio:16/10;display:block;background:#080e0c;outline:none;min-height:380px}.launch{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 24%,#34513b 0%,#18271e 53%,#0a120d 100%);padding:24px;text-align:center}.launch-card{max-width:460px}.launch-icon{font-size:32px;color:var(--accent);margin-bottom:12px}.launch h2{font:30px Georgia,serif;margin:0 0 12px}.launch p{line-height:1.5;color:var(--muted);margin:0 0 22px}.launch .hint{font-size:13px;margin:12px 0 0;color:#b9c7ba}.launch[hidden]{display:none}.below{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--line)}#status{font-weight:650;line-height:1.5;margin:0;color:#e4d4ad}#appearance{color:var(--muted);margin:4px 0 0;font-size:13px}.controls{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:18px 0}kbd{display:inline-block;min-width:26px;border:1px solid #647a69;border-bottom-width:3px;background:#263a2f;border-radius:4px;padding:3px 6px;color:white;text-align:center;font:13px system-ui}.controls strong{color:#e5e0d1}details{border-top:1px solid var(--line);padding:14px 0;color:var(--muted)}summary{cursor:pointer;font-weight:650}.settings{display:flex;flex-wrap:wrap;gap:16px;align-items:end;margin-top:15px}.settings label{display:flex;flex-direction:column;gap:8px;font-size:14px}input[type=file]{max-width:100%;font-size:14px}select{background:#1e3025;border:1px solid #597162;color:#e5e0d1;border-radius:5px;padding:10px}.settings .check{flex-direction:row;align-items:center;min-height:42px}.settings .check input{width:18px;height:18px}.settings p{font-size:13px;margin:0;flex-basis:100%;line-height:1.5}pre{height:145px;overflow:auto;background:#0b1410;color:#a5bdac;padding:12px;font-size:12px;white-space:pre-wrap}.status-error #status{color:#ffc4a5}.mobile-note{display:none}
+@media(min-width:641px){.game-stage{width:min(100%,max(540px,calc((100dvh - 355px)*1.6)));margin-inline:auto;min-height:0}canvas{min-height:0}}
+@media(max-width:640px){main{padding:16px 12px}header{gap:10px}.brand small{font-size:9px}.back{padding:8px;font-size:13px}.heading{align-items:flex-start;flex-direction:column;margin:18px 0 12px}h1{font-size:30px}.game-stage,canvas{min-height:340px}.launch{padding:18px}.launch h2{font-size:26px}.below{align-items:flex-start;flex-direction:column}.controls{gap:8px}.mobile-note{display:block;color:#d4bd91;font-size:13px}.settings{flex-direction:column;align-items:stretch}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><span class="emblem" aria-hidden="true">A</span><span>ATELIER<small>ИГРОВАЯ КОМНАТА · 02</small></span></div><a class="back" href="../index.html">← К персонажу</a></header>
+<div class="heading"><div><div class="eyebrow">Проверка образа в движении</div><h1>Игровая комната</h1><p>Попробуйте вашего персонажа в настоящем игровом движке.</p></div><span class="badge">Тестовая сцена</span></div>
+<div class="game-stage">
 <canvas id="canvas" width="960" height="600" tabindex="0" aria-label="Игровая сцена Xash3D"></canvas>
-<details><summary>Лог движка</summary><pre id="log"></pre></details>
-<script type="module" src="./runtime/lab.js"></script></body></html>
+<section class="launch" id="launch-panel" aria-label="Запуск игры">
+<div class="launch-card"><div class="launch-icon" aria-hidden="true">◇</div><h2 id="launch-title">Ваш персонаж готов</h2><p id="launch-description">Начните игру, чтобы осмотреть комнату и управлять выбранным образом.</p><button id="demo" class="primary" type="button">Начать игру</button><p class="hint" id="download-hint">При первом запуске загрузятся ресурсы движка.</p></div>
+</section>
+</div>
+<div class="below"><div><p id="status" role="status" aria-live="polite">Нажмите «Начать игру».</p><p id="appearance" aria-live="polite">Образ определяется при запуске.</p></div><button id="focus-game" type="button" hidden>Управлять персонажем</button></div>
+<div class="controls"><strong>Управление:</strong><span><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> движение</span><span><kbd>Мышь</kbd> осмотр</span><span><kbd>Пробел</kbd> прыжок</span><span><kbd>Esc</kbd> курсор</span></div>
+<p class="mobile-note">Для управления в тестовой комнате нужна клавиатура и мышь.</p>
+<details id="advanced"><summary>Дополнительные настройки</summary><div class="settings">
+<label class="check"><input id="player-mode" type="checkbox"> Вид от третьего лица</label>
+<label>Анимация демонстрационной модели<select id="animation"><option value="idle">Ожидание</option><option value="walk">Ходьба</option></select></label>
+<button id="apply-latest" disabled>Обновить образ</button>
+<label>Свой ZIP Half-Life<input id="game" type="file" accept=".zip"></label><button id="start" disabled>Запустить ZIP</button>
+<p>В ZIP должна находиться папка valve/. Игра обрабатывает архив локально, не отправляя его на сервер.</p>
+</div></details>
+<details><summary>Технический журнал</summary><pre id="log"></pre></details>
+</main>
+<script>document.querySelector('#focus-game').addEventListener('click',()=>{const canvas=document.querySelector('#canvas');canvas.focus();try{const p=canvas.requestPointerLock();if(p?.catch)p.catch(()=>{});}catch{}})</script>
+<script type="module" src="./runtime/lab.js"></script>
+</body>
+</html>

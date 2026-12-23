@@ -321,15 +321,16 @@ $('export').addEventListener('click', async () => {
 // Only source/HTTP builds have the separate WASM runtime. The standalone
 // single-file editor keeps its original offline UX and does not fetch anything.
 if (globalThis.__ATELIER_ASSETS__ || location.protocol==='file:') {
-  $('export-goldsrc')?.remove(); $('open-goldsrc')?.remove();
+  $('export-goldsrc')?.remove(); $('open-goldsrc')?.remove(); $('play-action')?.remove();
 } else {
-  const button=$('export-goldsrc'),link=$('open-goldsrc');
-  button.hidden=false;
+  const button=$('export-goldsrc'),link=$('open-goldsrc'),play=$('play');
+  button.hidden=false;$('play-action').hidden=false;
   let modelModule; let importAttempt=0;
-  button.addEventListener('click',async()=>{
+  async function prepareGame(navigate=false){
     if(!ready||exporting)return;
     exporting=true;setEnabled(false);scene.controls.enabled=false;
     status('Подготовка игрового образа…');
+    if(navigate){$('play-label').textContent='Подготавливаем…';$('play-feedback').textContent='Сохраняем вашу внешность';}
     try {
       const url=new URL('../wasm-lab/runtime/model-export.js',import.meta.url).href;
       modelModule??=await import(url+'?attempt='+importAttempt++);
@@ -339,14 +340,22 @@ if (globalThis.__ATELIER_ASSETS__ || location.protocol==='file:') {
       await saveAppearance({...result,state:snapshot.state});
       link.hidden=false;
       status('Образ GoldSrc сохранён · '+result.stats.triangles+' треугольников. Откройте игру.');
-      link.textContent='Открыть сохранённый образ ↗';
+      link.textContent='Открыть в отдельной вкладке ↗';
+      if(navigate){
+        try{sessionStorage.setItem('atelier-return',JSON.stringify({state,entries:history.entries,position:history.position,section}));}catch{/* gameplay remains available if storage is disabled */}
+        location.assign(new URL('../wasm-lab/?play=1',import.meta.url).href);
+      }
     } catch(error) {
-      status('Не удалось подготовить образ GoldSrc. Проверьте npm run wasm:prepare. '+error.message);
+      status('Не удалось подготовить образ. Повторите запуск. '+error.message);
+      if(navigate)$('play-feedback').textContent='Не удалось подготовить. Попробуйте ещё раз.';
     } finally {
       exporting=false;
       if(ready){setEnabled(true);scene.controls.enabled=true;}
+      if(navigate)$('play-label').textContent='Играть';
     }
-  });
+  }
+  play.addEventListener('click',()=>prepareGame(true));
+  button.addEventListener('click',()=>prepareGame(false));
 }
 $('retry').addEventListener('click', start);
 $('undo').addEventListener('click', () => restoreHistory('undo'));
@@ -358,6 +367,20 @@ window.addEventListener('keydown', event => {
 });
 window.addEventListener('pagehide', () => scene?.dispose());
 window.addEventListener('pageshow', event => { if (event.persisted) start(); });
-renderPanels();
+// Same-tab play preserves the unfinished editor and undo history on return.
+try{
+ const saved=sessionStorage.getItem('atelier-return');
+ if(saved&&!globalThis.__ATELIER_ASSETS__){
+  const restored=JSON.parse(saved);
+  if(restored.state&&Array.isArray(restored.entries)&&restored.position>=0&&restored.position<restored.entries.length){
+   Object.assign(state,restored.state);history.entries=restored.entries;history.position=restored.position;
+   if(Object.hasOwn(TITLES,restored.section))section=restored.section;
+   syncHead();clearPreset();
+   for(const light of document.querySelectorAll('[data-light]'))light.setAttribute('aria-pressed',String(light.dataset.light===state.light));
+  }
+  sessionStorage.removeItem('atelier-return');
+ }
+}catch{/* unavailable session storage is non-fatal */}
+renderPanels();selectTab(section);
 setEnabled(false);
 start();

@@ -35,7 +35,21 @@ async function prepareHostedRuntime(){
  const entries=await Promise.all([...new Set(Object.values(mappings))].map(async name=>[name,await runtimeBytes(name)]));
  for(const [name,bytes] of entries)remoteRuntime.set(name,URL.createObjectURL(new Blob([bytes],{type:'application/wasm'})));
 }
-if(hostedAssets){$('demo').textContent='Загрузить демоверсию Uplink';$('demo').title='Загрузка с исходного upstream WebXash (30 МБ)';}
+const playEntry=new URLSearchParams(location.search).get('play')==='1';
+$('player-mode').checked=playEntry;
+if(hostedAssets)$('download-hint').textContent='Первый запуск: около 40 МБ ресурсов из сети.';
+if(playEntry)$('launch-description').textContent='Ваш образ уже сохранён. Начните игру и управляйте персонажем от третьего лица.';
+function launchState(mode){
+ document.body.classList.toggle('status-error',mode==='error');
+ $('launch-panel').hidden=mode==='running';$('focus-game').hidden=mode!=='running';
+ $('demo').textContent=mode==='loading'?'Загрузка…':mode==='error'?'Повторить запуск':'Начать игру';
+ $('launch-title').textContent=mode==='loading'?'Загружаем комнату':mode==='error'?'Не удалось запустить игру':'Ваш персонаж готов';
+ $('demo').disabled=mode==='loading'||mode==='running';
+ if(mode==='error'){$('advanced').open=true;$('launch-description').textContent=status.textContent;}
+ if(mode==='loading')$('launch-description').textContent='Подождите немного. Загружаем ресурсы и запускаем движок.';
+}
+if(!playEntry){getAppearance().then(a=>{if(!a)$('launch-description').textContent='Доступна демонстрационная комната. Чтобы играть своим образом, сначала выберите персонажа в редакторе.';}).catch(()=>{});}
+
 
 const fetchBytes=async url=>{const res=await fetch(url);if(!res.ok)throw new Error(res.status+' '+url);return new Uint8Array(await res.arrayBuffer());};
 function append(line){log.textContent+=(log.textContent?'\n':'')+line; log.scrollTop=log.scrollHeight;}
@@ -65,7 +79,7 @@ function onConnected(){
   const old=current;clearTimeout(pending.timer);const entry=pending;pending=undefined;setActive(entry);
   if(old?.temporary){try{engine.em.FS.unlink(old.modelPath);engine.em.FS.unlink(old.mapPath);}catch{/* map already released */}}
  }
- status.textContent='Сцена запущена. Щёлкните внутри окна.';
+ status.textContent='Игра запущена. Нажмите на сцену, чтобы управлять.';launchState('running');
  document.body.dataset.running='true';
  if(playerMode&&current?.appearance){
   queueMicrotask(()=>{try{for(const cmd of ['thirdperson','cam_idealyaw 0','cam_idealpitch 10','cam_idealdist 96','cam_snapto 1'])engine.em.command(cmd);}
@@ -105,6 +119,7 @@ async function applyLatest(){
 }
 async function run(zip){
  if(engine)return;
+ launchState('loading');delete window.atelierLabError;
  $('start').disabled=true;$('demo').disabled=true;$('game').disabled=true;$('animation').disabled=true;$('player-mode').disabled=true; status.textContent='Подготовка WebAssembly…';
  try{
   if(zip.byteLength>256*1024*1024)throw new Error('ZIP превышает 256 МиБ; используйте минимальный набор игровых ресурсов.');
@@ -150,7 +165,7 @@ async function run(zip){
   // Expose verified game commands to the local integration test only.
   window.atelierLab=Object.freeze({get running(){return engine.running;}});
  }catch(error){
-  window.atelierLabError=String(error);append(String(error));status.textContent='Ошибка запуска: '+error.message;
+  window.atelierLabError=String(error);append(String(error));status.textContent='Не удалось запустить игру. '+(hostedAssets?'Проверьте соединение с GitHub и повторите.':'Проверьте архив и повторите.');launchState('error');
   $('game').disabled=false;$('animation').disabled=false;$('player-mode').disabled=false;$('start').disabled=!$('game').files.length;$('demo').disabled=false;engine=undefined;
  }
 }
@@ -158,6 +173,6 @@ $('apply-latest').addEventListener('click',applyLatest);
 $('game').addEventListener('change',()=>{$('start').disabled=!$('game').files.length;});
 $('start').addEventListener('click',async()=>run(new Uint8Array(await $('game').files[0].arrayBuffer())));
 $('demo').addEventListener('click',async()=>{
- try{status.textContent=hostedAssets?'Загрузка демоверсии с upstream…':'Загрузка локальной демоверсии…';await run(await runtimeBytes('demo.zip'));}
- catch(error){status.textContent=hostedAssets?'Не удалось загрузить демоверсию с upstream. Выберите свой ZIP.':'Локальная демоверсия не подготовлена. Используйте ZIP с вашей копией Half-Life.';append(String(error));}
+ try{launchState('loading');$('game').disabled=true;$('start').disabled=true;status.textContent='Загрузка ресурсов игры…';await run(await runtimeBytes('demo.zip'));}
+ catch(error){status.textContent=hostedAssets?'Не удалось загрузить демоверсию. Проверьте доступ к GitHub или выберите свой ZIP в настройках.':'Локальная демоверсия не подготовлена. Выберите свой ZIP в настройках.';append(String(error));launchState('error');$('game').disabled=false;$('start').disabled=!$('game').files.length;}
 });

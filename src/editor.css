@@ -134,3 +134,16 @@ button { border: 0; }
 #export-goldsrc[hidden], #open-goldsrc[hidden] { display: none !important; }
 #open-goldsrc { color: #d2b47b; font-size: .8rem; white-space: nowrap; text-decoration: none; }
 #open-goldsrc:hover, #open-goldsrc:focus-visible { text-decoration: underline; }
+
+/* The primary game action belongs in the persistent header, not behind an export. */
+.atelier__header-actions { display:flex; align-items:center; gap:24px; }
+.atelier__play-action { display:flex; flex-direction:column; align-items:flex-end; gap:5px; min-width:140px; }
+.atelier__play-action[hidden] { display:none !important; }
+.atelier__play { display:flex; align-items:center; justify-content:center; gap:10px; border:1px solid #ead5a4; border-radius:6px; background:#d6bc83; padding:11px 26px; min-height:44px; color:#20271d; font-size:16px; font-weight:750; cursor:pointer; box-shadow:0 4px 18px #b7954828; }
+.atelier__play:hover:not(:disabled) { background:#ead5a4; }
+.atelier__play:disabled { opacity:.55; cursor:wait; }
+#play-feedback { max-width:200px; font-size:10px; color:#c0c4b9; text-align:right; }
+#play-feedback:not(:empty) { line-height:1.35; }
+.atelier__play:focus-visible { outline:2px solid white; outline-offset:4px; }
+@media(max-width:900px){.atelier__header-actions .atelier__edition{display:none}.atelier__header-actions{gap:8px}}
+@media(max-width:640px){.atelier__chapter{display:none}.atelier__header-actions{margin-left:auto}.atelier__play-action{min-width:106px}.atelier__play{font-size:14px;padding:9px 16px}#play-feedback{max-width:145px;font-size:9px}}

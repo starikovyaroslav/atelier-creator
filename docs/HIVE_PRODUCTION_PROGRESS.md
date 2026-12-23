@@ -341,3 +341,33 @@ from already published preview v1; no change to old stable campaign).
   teleport, no synthetic quest writes. Do not publish this candidate
   until both full native paths and reload/Continue pass. Stable
   production preview v4 remains the verified freight-lift build.
+
+#### Service deck investigation · verified and deployed
+
+- Exact v5 candidate, same tested native BSP / SDK / renderer as control
+  D (no physical geometry change); JS bundle SHA-256
+  `bf23345faba2f377227f159aefaca8945ab459ff696f4aacde650ac208fc0d0f`.
+- Both extended paths independently PASS in real WASM from new game:
+  native lift (normal and Skip, respectively), actual lower record/Ivo,
+  refusal of incomplete evidence, actual cross-bridge and stair ascent,
+  native trace to Rem on +7.5m, audit item, centred real keyboard descent
+  (Z306.03 to 198.03), cross back to registration, branch-specific
+  reward/door, witness relocation and exit gesture, distinct closing
+  dialogue, reload Continue and native lift/gate restored. 0 page errors,
+  0 WebSocket in both. Legal and witness reports include upperAudit=true.
+- Native source commits `107ba6b078d1a0dc3eee8e82ec62a17de43862a3` (lift)
+  and `ea92fe0debf8a3d43ebed67774dda3fb22f86565` (audit/migration).
+  Private production preview v4 lift and v5 audit deployed sequentially,
+  v5 deployment `appgdep_6b2c015ca820819191b314ca47806592`, owner-only,
+  source artifact commit `b1887034b7f1a6164880bcaeba9e9d715ab3649f`.
+  Stable separate solo site untouched.
+- P2 remains open. Actual screenshot from upper deck confirms the mechanic
+  and architecture. The view can drift when the player clicks dialogs/
+  capture while unlocked (browser QA observed native pitch/yaw changes);
+  address native input gating, focus and journal map next. Add readable
+  service bypass signage and a purposeful shorter opening from queue,
+  original low-poly archive console/hero props with corresponding collision,
+  distinct upper deck and sound; optimize renderer/detail without faking
+  physical performance. Expand downstream consequence with one meaningful
+  in-world task, if needed to reach the human-playtest 7–15min goal.
+  Real RTX 4060 desktop review and art/UX acceptance still mandatory.

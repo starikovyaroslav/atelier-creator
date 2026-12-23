@@ -20,10 +20,15 @@ test('original decor models have verified IDST identity and explicit triangle bu
 test('art placement is explicitly outside primary player path or above head level',()=>{
  const used=new Set();
  for(const p of layout.placements){
-  assert(!used.has(p.id));used.add(p.id);assert([0,90,270].includes(p.nativeYaw));
+  assert(!used.has(p.id));used.add(p.id);assert([0,60,90,270,300].includes(p.nativeYaw));
   const e=manifest.entries.find(e=>e.id===p.model);assert(e);
   const [x,y,z]=p.anchor;assert(Math.abs(x)<18&&Math.abs(z)<28&&y>4.5);
   if(p.model==='atrium_banner'||p.model==='atrium_carriage'){const deck=p.id==='banner-service'?7.5:p.model==='atrium_carriage'?7.5:4.5;assert(y+e.bounds[0][2]/36>deck+2.0);}
   if(p.model==='atrium_lantern')assert(x< -12.4||x> -7.8);
+  if(p.id==='lantern-landing'||p.id==='lantern-passage'||p.id==='lantern-arrival'){
+   // Facing +x: attachment is about 0.32m behind the model centre;
+   // inner pilaster face at -13.55. Decorative lamp remains outside lane.
+   assert(Math.abs((x-.32)-(-13.55))<.08);
+  }
  }
 });

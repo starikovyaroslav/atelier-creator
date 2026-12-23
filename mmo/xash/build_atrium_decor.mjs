@@ -47,6 +47,11 @@ if kind=='cloth':
  for i in range(70):
   x=rng.choice([rng.randrange(6,23),rng.randrange(233,250)]);y=rng.randrange(20,490)
   d.line((x,y,x,y+rng.randrange(2,15)),fill=(74,43,33,255))
+elif kind=='cargo-label':
+ im=ImageOps.colorize(steel.resize((256,64)),(24,22,18),(93,76,45)).convert('RGBA')
+ d=ImageDraw.Draw(im);d.rectangle((2,2,253,61),outline=(169,135,76,255),width=2)
+ f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',28)
+ d.text((128,32),'ГРУЗ / VII',font=f,anchor='mm',fill=(214,190,126,255))
 elif kind=='warm':
  im=Image.new('RGBA',(64,64));d=ImageDraw.Draw(im)
  for y in range(64):
@@ -72,9 +77,9 @@ else:
   x,y=corner;d.ellipse((x,y,x+5,y+5),fill=(28,27,23,255),outline=(151,120,72,255))
 sys.stdout.buffer.write(im.tobytes())
 `;
-const kinds=['cloth','iron','bronze','warm','amber','cargo','trim','stripe'];
+const kinds=['cloth','iron','bronze','warm','amber','cargo','trim','stripe','cargo-label'];
 function material(kind){
- const size=kind==='cloth'?[256,512]:kind==='warm'?[64,64]:kind==='amber'?[32,32]:[128,128];
+ const size=kind==='cloth'?[256,512]:kind==='cargo-label'?[256,64]:kind==='warm'?[64,64]:kind==='amber'?[32,32]:[128,128];
  const rgba=execFileSync('python3',['-c',paint,substrate,kind],{maxBuffer:2**20});
  return {width:size[0],height:size[1],rgba:new Uint8Array(rgba),masked:false,fullbright:['warm','amber'].includes(kind)};
 }
@@ -128,6 +133,13 @@ for(let i=0;i<8;i++){
 }
 for(const y of [-.21,.13])lc('cage_ring',.238,.238,.037,0,y,0,'bronze',undefined,16);
 lb('backplate',.25,.64,.06,0,.15,-.32,'iron');lb('bracket',.075,.08,.32,0,.5,-.2,'bronze');
+// Wall-fed conduit, separate from the warm glass. Original bronze collars
+// and black insulated pipe run vertically along the pilaster.
+for(const x of [-.25,.25]){
+ lc('conduit',.038,.038,1.56,x,.11,-.29,'iron',undefined,8);
+ for(const y of [-.49,.62])lc('collar',.063,.063,.085,x,y,-.29,'bronze',undefined,8);
+}
+
 const carriage=builder('atrium_carriage');
 const {box:cb,cyl:cc}=carriage;
 cb('body',4.15,1.68,1.62,0,0,0,'cargo');cb('top',4.45,.18,1.88,0,.91,0,'iron');cb('under',4.38,.17,1.85,0,-.94,0,'iron');
@@ -140,8 +152,11 @@ for(const z of [-.84,.84]){
   cb('recess_panel',1.04,1.10,.055,x,.06,z,'iron');
   cb('cargo_plate',.91,.89,.075,x,.06,z*1.04,'cargo');
  }
- for(const x of [-1.68,1.68])cb('marker',.22,.22,.11,x,-.56,z*1.08,'amber');
+ for(const x of [-1.68,1.68])cb('marker',.25,.25,.13,x,-.56,z*1.09,'amber');
  cb('hazard_sill',3.88,.18,.09,0,-.69,z*1.045,'stripe');
+// Mounted registry plaque reads as a distinct cargo unit, not generic box.
+carriage.add('cargo_plaque',new THREE.PlaneGeometry(1.05,.26),'cargo-label',[0,.36,z*1.10],z<0?[0,Math.PI,0]:[0,0,0]);
+
 }
 for(const x of [-1.43,1.43]){
  cb('suspension',.24,.70,.27,x,1.22,0,'trim');

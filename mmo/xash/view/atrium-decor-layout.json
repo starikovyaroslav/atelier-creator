@@ -5,37 +5,37 @@
       "id": "banner-landing",
       "model": "atrium_banner",
       "anchor": [
-        -13.32,
+        -13.0,
         12.0,
         5
       ],
-      "nativeYaw": 90
+      "nativeYaw": 60
     },
     {
       "id": "banner-checkpoint",
       "model": "atrium_banner",
       "anchor": [
-        -13.32,
+        -13.0,
         12.0,
         -9
       ],
-      "nativeYaw": 90
+      "nativeYaw": 60
     },
     {
       "id": "banner-service",
       "model": "atrium_banner",
       "anchor": [
-        13.32,
+        13.0,
         13.0,
         -9
       ],
-      "nativeYaw": 270
+      "nativeYaw": 300
     },
     {
       "id": "lantern-arrival",
       "model": "atrium_lantern",
       "anchor": [
-        -15.82,
+        -13.2,
         6.65,
         19
       ],
@@ -45,7 +45,7 @@
       "id": "lantern-landing",
       "model": "atrium_lantern",
       "anchor": [
-        -15.82,
+        -13.2,
         6.65,
         4
       ],
@@ -55,7 +55,7 @@
       "id": "lantern-passage",
       "model": "atrium_lantern",
       "anchor": [
-        -15.82,
+        -13.2,
         6.65,
         -9
       ],

@@ -39,4 +39,5 @@ const raw=await readFile(join(runtime,'upstream/generated/xash.original.js'),'ut
 if(!raw.includes('module.exports.default = Module'))throw new Error('Unexpected upstream glue');
 await writeFile(join(runtime,'upstream/generated/xash.js'),raw+'\nexport default Module;\n');
 await build({entryPoints:[join(root,'wasm-lab/loader.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'lab.js'),logLevel:'error'});
+await build({entryPoints:[join(root,'src/goldsrc/mdl.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'model-export.js'),logLevel:'error'});
 console.log('WASM Lab ready: npm start → http://127.0.0.1:8765/wasm-lab/');

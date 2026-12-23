@@ -11,13 +11,15 @@
   "scripts": {
     "start": "python3 -m http.server 8765 --bind 127.0.0.1 --directory .",
     "build": "node tools/build-standalone.mjs && python3 tools/pack_pages.py",
-    "test": "node --test tools/model.test.mjs",
+    "test": "node --test tools/model.test.mjs tools/goldsrc-model.test.mjs",
     "test:browser": "node tools/check-browser.mjs",
     "test:standalone": "node tools/check-standalone.mjs",
     "lint": "eslint src tools",
     "assets:prepare": "python3 tools/prepare_assets.py",
     "wasm:prepare": "node tools/wasm-prepare.mjs",
-    "test:wasm": "node tools/check-wasm-lab.mjs"
+    "test:wasm": "node tools/check-wasm-lab.mjs",
+    "test:port:snapshot": "node tools/check-goldsrc-snapshot.mjs",
+    "test:port:models": "node tools/check-goldsrc-model-browser.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",
@@ -25,6 +27,7 @@
     "esbuild": "0.28.1",
     "eslint": "9.39.5",
     "fflate": "0.8.2",
-    "globals": "15.14.0"
+    "globals": "15.14.0",
+    "meshoptimizer": "1.0.1"
   }
 }

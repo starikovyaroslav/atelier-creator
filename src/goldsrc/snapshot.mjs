@@ -69,10 +69,10 @@ export function captureGoldSrcSnapshot(scene,{textureSize=TEXTURE_SIZE}={}) {
     const tmp=new THREE.Vector3(), matN=new THREE.Matrix3().getNormalMatrix(object.matrixWorld);
     for(let i=0;i<sourcePos.count;i++) {
       tmp.fromBufferAttribute(sourcePos,i).applyMatrix4(object.matrixWorld);
-      // Meters -> GoldSrc units; source forward +Z becomes +X.
-      position.set([tmp.z*42.857142857,tmp.x*42.857142857,(tmp.y-.065)*42.857142857],i*3);
+      // Meters -> GoldSrc units; source forward +Z becomes +Y, matching the laboratory model orientation.
+      position.set([-tmp.x*42.857142857,tmp.z*42.857142857,(tmp.y-.065)*42.857142857],i*3);
       if(sourceNorm)tmp.fromBufferAttribute(sourceNorm,i).applyMatrix3(matN).normalize();else tmp.set(0,1,0);
-      normal.set([tmp.z,tmp.x,tmp.y],i*3);
+      normal.set([-tmp.x,tmp.z,tmp.y],i*3);
       if(sourceUv)uv.set([sourceUv.getX(i),sourceUv.getY(i)],i*2);
     }
     const allIndices=g.index?.array??Uint32Array.from({length:sourcePos.count},(_,i)=>i);

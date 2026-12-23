@@ -15,13 +15,18 @@
     "test:browser": "node tools/check-browser.mjs",
     "test:standalone": "node tools/check-standalone.mjs",
     "lint": "eslint src tools",
-    "assets:prepare": "python3 tools/prepare_assets.py"
+    "assets:prepare": "python3 tools/prepare_assets.py",
+    "hive:xash:prepare": "node mmo/xash/prepare_runtime.mjs",
+    "hive:test:map": "python3 mmo/xash/test_map.py",
+    "hive:test:xash": "node mmo/xash/check_runtime.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",
     "@playwright/test": "1.55.1",
     "esbuild": "0.28.1",
     "eslint": "9.39.5",
-    "globals": "15.14.0"
+    "globals": "15.14.0",
+    "fflate": "0.8.2",
+    "meshoptimizer": "1.0.1"
   }
 }

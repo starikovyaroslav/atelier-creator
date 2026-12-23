@@ -9,3 +9,7 @@ Thumbs.db
 test-results/
 playwright-report/
 npm-debug.log*
+
+# Generated Hive BSP intermediate files
+mmo/xash/.build/
+mmo/xash/view/runtime/

@@ -170,6 +170,24 @@ def create_app():
     async def index(req): return web.FileResponse(ROOT/'index.html', headers={'Cache-Control':'no-cache, must-revalidate'})
     async def editor(req): return web.FileResponse(ATELIER/'index.html')
     async def health(req): return web.Response(text='ok')
+    # Explicitly labeled Xash layout preview; the original online game stays at /.
+    xash = ROOT.parent / 'xash'
+    async def xash_index(req): return web.FileResponse(xash/'view/index.html')
+    async def xash_map(req):
+        path=xash/'.build/hive_sector_07.bsp'
+        if not path.is_file(): raise web.HTTPNotFound(text='Сначала соберите BSP: python mmo/xash/build_map.py --tools PATH')
+        return web.FileResponse(path)
+    async def xash_runtime(req):
+        # Allow only the prepared browser runtime filenames, never upstream source or arbitrary files.
+        name=req.match_info['name']
+        if name not in {'hive.js','xash.wasm','filesystem_stdio.wasm','libref_webgl2.wasm','libmenu.wasm','hl_emscripten_wasm32.wasm','client_emscripten_wasm32.wasm','extras.pk3','demo.zip'}: raise web.HTTPNotFound()
+        path=xash/'view/runtime'/name
+        if not path.is_file(): raise web.HTTPNotFound(text='Сначала подготовьте runtime: npm run hive:xash:prepare')
+        if os.environ.get('RENDER'): raise web.HTTPNotFound(text='WASM-эксперимент пока запускается только локально')
+        return web.FileResponse(path)
+    app.router.add_get('/xash/',xash_index)
+    app.router.add_get('/xash/hive_sector_07.bsp',xash_map)
+    app.router.add_get('/xash/runtime/{name}',xash_runtime)
     app.router.add_get('/',index)
     app.router.add_get('/health',health)
     app.router.add_get('/atelier/',editor)

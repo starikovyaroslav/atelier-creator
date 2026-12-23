@@ -69,5 +69,8 @@ if args.include_atrium:
     put(atrium/'atrium-materials/manifest.json','xash/atrium/materials/manifest.json')
     for texture in sorted((atrium/'atrium-materials').glob('*.tga')):
         put(texture,'xash/atrium/materials/'+texture.name)
+    hero=XASH / '.build/atrium-hero'
+    if not (hero/'manifest.json').is_file():raise SystemExit('Build Atrium hero props first: npm run hive:build:atrium-hero')
+    shutil.copytree(hero,out/'xash/atrium/hero')
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
 print('Solo site prepared:', out)

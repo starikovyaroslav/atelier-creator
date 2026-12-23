@@ -24,7 +24,7 @@ test('map markers are derived from chapter stage and evidence, not all interacta
 });
 test('service bypass and stairs use authored dimensions',()=>{
  const a=deckMap('landing',{stage:'investigate',flags:{hasEvidence:true}},null);
- assert.deepEqual(a.route.slice(0,3),[[-10,19],[-5.6,19],[-5.6,9]]);
+ assert.deepEqual(a.route.slice(0,3),[[-10,9],[-7.8,9],[-5.6,9]]);
  assert.equal(a.stairs.steps,10);assert.equal(a.pins.length,0);
  assert(a.zones.some(z=>z.id==='crossing'));
  const b=deckMap('service',{},null);assert(b.zones.some(z=>z.id==='upper-bridge'));assert.equal(b.route.at(-1)[1],-7.2);

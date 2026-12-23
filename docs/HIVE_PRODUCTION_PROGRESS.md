@@ -406,3 +406,45 @@ from already published preview v1; no change to old stable campaign).
   journalMap=true/noUnlockedLookDrift=true, 0 errors, 0 sockets. User-facing
   private preview prepared; P2 remains open for art, sound, further meaningful
   gameplay and physical desktop acceptance.
+
+#### Native journal release
+Private preview v6 was published owner-only after both full paths passed:
+deployment `appgdep_6b2c053905148191a41363d6cbc5cda8`, source artifact
+`3fc5978780058abb6b43308f2b82cd9f0c386af3`, repository
+`be649382cb0745322a4dcee0227c9b1a11755903`. Stable solo unchanged.
+
+### P2 · Service bypass and native archival terminal (candidate)
+
+- Actual BSP gap (2.6 m clear through queue-side rail) at z=9 leads to the
+  existing crossing without walking back to spawn. Native uprights,
+  overhead lintel and threshold, matching service route in journal.
+  Original console pedestal on service deck is a real solid BSP brush
+  covering the native prop footprint, outside the main travel lane.
+- Reproducible `npm run hive:build:atrium-hero` generates two Studio MDLs:
+  service sign (218 triangles, layered metallic frame + text),
+  archive console (878 triangles, body, knobs, fins, con­duits, glowing
+  display with the same 06:00/06:03/06:14 evidence as Rem). Original
+  geometry/procedural textures from existing authored steel substrate.
+  Separate manifest with SHA-256, native model bounds, anchors and
+  collision footprint; loader verifies IDs, bytes, header, hashes and
+  authored layout before engine main. No DOM prop or picture overlay.
+- Initial black-looking archive model in actual WASM was diagnosed as
+  studio light sampled inside the solid pedestal. Rebased its local
+  vertices and lifted model origin to y8.4 m, preserving world-space
+  geometry and physical footprint; brighter weathered material palette.
+  Actual corrected native screenshot visibly shows body, brass edge,
+  indicator buttons and legible cyan log; actual sign reads «СЕРВИС VII».
+- Exact BSP candidate SHA-256
+  `77af2c50bf1812edf64ac091e0d2d32df3050e6870aedd459972aa6e8a1e1cdf`
+  (compiler light output may vary between rebuilds).
+- Final archive SHA
+  `1d4e2bf3bfe98880f239e391942287155f493a19ab791a91419450f2693a2612`;
+  sign SHA `097c103e688dacef05121060d2956d6bb04ca94b70dc3018e4b4c04d26de`.
+  Unit validation of MDL header, hash, budget, bounds, and invalid
+  placement PASS, all ten material manifests PASS.
+- Actual legal path already crossed the signed gap, reached Rem, inspected
+  upper-deck journal, loaded both native models, and stopped at cabinet
+  physical base (X438.55 →492.97, Z306.03 at same deck, no teleport).
+  Actual menu held-key stop/release/resume works, no dialog look drift,
+  old story save schema preserved. Both full branch regressions and
+  exploratory perf test in progress; don't publish before verified.

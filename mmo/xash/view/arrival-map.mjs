@@ -21,12 +21,12 @@ export function activeMapTargets(state){
  return ids.map(id=>({...T[id],label:PIN_NAMES[id]}));
 }
 // Polylines are the authored service bypass, not a dynamic navigation mesh.
-// The current queue has no side opening at the bridge; bypass its south end.
+// Signed service opening is authored with the matching native queue rail.
 export function deckMap(id,state,pose){
  const deck=DECKS.find(d=>d.id===id)??DECKS[1],loc=observedDeck(pose);
  const r=layout.route;
  const route=deck.id==='landing'?
-  [[r.entry[0],r.entry[2]],[r.crossingApproach[0],r.entry[2]],[r.crossingApproach[0],r.crossingApproach[2]],[r.stairEntry[0],r.crossing[2]],[r.stairEntry[0],r.stairEntry[2]],[layout.stair.x[0]+1,layout.stair.zEnd]]:
+  [[r.queueCrossing[0],r.queueCrossing[2]],[r.queueOpening[0],r.queueOpening[2]],[r.crossingApproach[0],r.crossingApproach[2]],[r.stairEntry[0],r.crossing[2]],[r.stairEntry[0],r.stairEntry[2]],[layout.stair.x[0]+1,layout.stair.zEnd]]:
   deck.id==='service'?[[r.stairTop[0],layout.stair.zEnd],[r.stairTop[0],T.engineer.z],[T.engineer.x,T.engineer.z]]:[];
  return {deck,zones:layout.zones.filter(z=>z.level===deck.level).map(z=>({...z,label:ZONE_LABELS[z.id]??z.id})),
   stairs:deck.id==='cargo'?null:{...layout.stair},route,

@@ -51,7 +51,7 @@ async function talk(id,button){
  await p.keyboard.press('e');
  await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:30000});
  console.log('INTERACTION',id,await p.locator('.arrival-dialog-title').textContent(),await pose());
- if(button){await p.getByRole('button',{name:new RegExp(button)}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});}
+ if(button){const before=await pose();await p.getByRole('button',{name:new RegExp(button)}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();await p.waitForTimeout(250);const after=await pose();const d=(a,b)=>Math.abs(((a-b+540)%360)-180);assert(d(before[3],after[3])<1.2&&d(before[4],after[4])<1.2,'dialog recapture drift');}
 }
 try{
  await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1',base).href);await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness'&&await p.locator('.arrival-skip').isVisible())await p.locator('.arrival-skip').click({force:true,timeout:8000}).catch(async e=>{if(await p.locator('body').getAttribute('data-arrival-intro')!=='complete')throw e;});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');
@@ -64,6 +64,8 @@ try{
  const liftDelta=Number(await p.locator('body').getAttribute('data-arrival-lift-delta'));assert(Math.abs(liftDelta-162)<=4);
  console.log('NATIVE_LIFT',introResult,liftDelta,await p.locator('body').getAttribute('data-arrival-lift-samples'));
 await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.querySelector('#log').textContent),{},{timeout:30000});
+ await p.waitForFunction(()=>document.body.dataset.atriumHeroCount==='2'&&/HIVE_ACTOR_LOADED models\/hive\/atrium_archive_console.mdl/.test(document.querySelector('#log').textContent)&&/HIVE_ACTOR_LOADED models\/hive\/atrium_service_sign.mdl/.test(document.querySelector('#log').textContent),{},{timeout:30000});
+
  await p.waitForFunction(()=>/HIVE_NORMAL_LOADED[^\n]*AT_COOL_normal/i.test(document.querySelector('#log').textContent)&&document.querySelector('#log').textContent.includes('HIVE_NORMAL_SHADER_ACTIVE'),{},{timeout:20000});
  const firstCargo=Number(await p.locator('body').getAttribute('data-arrival-cargo-x'));
  await p.waitForFunction(x=>Math.abs(Number(document.body.dataset.arrivalCargoX)-x)>.12,firstCargo,{timeout:15000});
@@ -84,6 +86,8 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  assert.equal(await p.locator('[data-map-player]').count(),0);
  await p.keyboard.press('ArrowLeft');
  assert.equal(await p.locator('.arrival-map-drawing').getAttribute('data-map-level'),'landing');
+ await p.keyboard.press('Tab');assert(await p.evaluate(()=>document.activeElement?.closest('.arrival-dialog')!==null));
+ await p.keyboard.press('Tab');assert(await p.evaluate(()=>document.activeElement?.closest('.arrival-dialog')!==null));
  await p.screenshot({path:out+'/journal-map.png',timeout:60000});
  await p.keyboard.press('Escape');await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
  await p.waitForTimeout(300);
@@ -110,6 +114,14 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
   const yaw=(await pose())[4],delta=((90-yaw+540)%360)-180;if(Math.abs(delta)<2)break;
   const key=delta>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(key);await p.waitForTimeout(Math.min(85,Math.max(20,Math.abs(delta)*2)));await p.keyboard.up(key);await p.waitForTimeout(140);
  }
+ // Opening a menu while holding a movement key must release the native
+ // button state, and releasing it over a focused menu must not stick.
+ await p.keyboard.down('w');await p.waitForTimeout(170);await p.keyboard.press('i');await p.locator('.arrival-journal:not([hidden])').waitFor();
+ await p.keyboard.up('w');await p.waitForTimeout(300);const stopped=await pose();await p.waitForTimeout(350);const still=await pose();
+ assert(Math.hypot(still[0]-stopped[0],still[1]-stopped[1])<2,'native locomotion leaked into journal');
+ await p.keyboard.press('Escape');await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
+ const resumeFrom=await pose();await p.keyboard.down('w');await p.waitForTimeout(250);await p.keyboard.up('w');await p.waitForTimeout(250);const resumeTo=await pose();
+ assert(Math.hypot(resumeTo[0]-resumeFrom[0],resumeTo[1]-resumeFrom[1])>5,'movement key stuck after journal');
  console.log('ARRIVAL_READY',await pose());
  await talk('clerk','Получить временный наряд');assert.equal(await stage(),'investigate');
  if(approach==='legal')await talk('terminal','VII–17 / действительна');else await talk('worker','Записать свидетельство');
@@ -119,12 +131,29 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
   for(let i=0;i<30;i++){const yaw=(await pose())[4],delta=((degrees-yaw+540)%360)-180;if(Math.abs(delta)<2)return;
    const key=delta>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(key);await p.waitForTimeout(Math.min(85,Math.max(20,Math.abs(delta)*2)));await p.keyboard.up(key);await p.waitForTimeout(140);}
  }
- // Return to the visible bypass, cross the real pit bridge, then climb.
- await alignYaw(90);await walkTo(-360,-684,20);await walkTo(-202,-684,20);await walkTo(-202,-324,20);
- await walkTo(432,-324,20);await walkTo(432,-180,12);await alignYaw(90);
+ // Walk through the actual signed queue-side opening rather than
+ // backtracking to spawn; the collision/bridge are native BSP.
+ await alignYaw(90);await walkTo(-360,-324,20);await alignYaw(0);
+ await p.screenshot({path:out+'/service-sign.png',timeout:60000});
+ await walkTo(-202,-324,20);await walkTo(432,-324,20);await walkTo(432,-180,12);await alignYaw(90);
  await p.keyboard.down('w');try{await p.waitForFunction(()=>+document.body.dataset.labPose.split(',')[2]>298,{},{timeout:45000});}finally{await p.keyboard.up('w');}
  await p.waitForTimeout(200);assert.ok(Math.abs((await pose())[2]-306)<8);await talk('engineer','Счётчик вовремя');assert.equal(await stage(),'investigate');assert.equal(await p.locator('body').getAttribute('data-arrival-audit-ready'),'true');
  await p.screenshot({path:out+'/upper-audit.png',timeout:60000});
+ await grab();await p.keyboard.press('i');await p.locator('.arrival-journal:not([hidden])').waitFor();
+ assert.equal(await p.locator('.arrival-map-drawing').getAttribute('data-map-level'),'service');
+ assert(Math.abs(Number(await p.locator('[data-map-player]').getAttribute('data-native-y'))-7.5)<.2);
+ await p.getByRole('tab',{name:/Посадочный/}).click();assert.equal(await p.locator('[data-map-target="clerk"]').count(),1);
+ await p.screenshot({path:out+'/upper-journal.png',timeout:60000});
+ await p.keyboard.press('Escape');await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});
+ await grab();await alignYaw(0);await p.screenshot({path:out+'/archive-console.png',timeout:60000});
+ // The hero model is not a walk-through overlay: the authored BSP
+ // pedestal actually stops the standing hull at the cabinet front.
+ await walkTo(432,216,12);await alignYaw(0);const heroBefore=await pose();
+ await p.keyboard.down('w');await p.waitForTimeout(1400);await p.keyboard.up('w');await p.waitForTimeout(180);
+ const heroAfter=await pose();assert(heroAfter[0]>heroBefore[0]+8&&heroAfter[0]<14.15*36-7,'cabinet foundation '+JSON.stringify({heroBefore,heroAfter}));
+ assert(Math.abs(heroAfter[2]-306)<8);console.log('HERO_COLLISION',heroBefore,heroAfter);
+ await walkTo(432,216,14);await alignYaw(90);
+
  // Come back using the same native stair and route (no teleport).
  await grab();await alignYaw(90);
  // Centre the standing hull on the narrow stair before descending. Using
@@ -135,7 +164,7 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.keyboard.down('s');try{await p.waitForFunction(()=>{const a=document.body.dataset.labPose.split(',').map(Number);return a[1]<-169&&a[2]<205;},{},{timeout:45000});}finally{await p.keyboard.up('s');}
  await p.waitForTimeout(200);assert.ok(Math.abs((await pose())[2]-198)<8);
  console.log('DESCENT_DONE',await pose());await walkTo(432,-180,20);
- await walkTo(432,-324,20);await walkTo(-202,-324,20);await walkTo(-202,-684,20);await walkTo(-360,-684,20);
+ await walkTo(432,-324,20);await walkTo(-202,-324,20);await walkTo(-360,-324,20);
  await talk('clerk',approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво');
  await p.waitForFunction(()=>document.body.dataset.arrivalStage==='permit'&&document.body.dataset.arrivalGateNative==='true',{},{timeout:30000});
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);
@@ -146,5 +175,5 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(sockets,0);assert.deepEqual(errors,[]);
- await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+ await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

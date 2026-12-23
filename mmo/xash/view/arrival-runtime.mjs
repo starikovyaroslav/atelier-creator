@@ -78,7 +78,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  function currentGoal(packet=state){
   if(packet?.stage!=='investigate')return goals[packet?.stage]??'';
   if(!packet.flags.hasEvidence)return 'Проверьте реестр или выслушайте Иво.';
-  if(!packet.flags.auditReady)return 'Сервисный ярус +7,5 м: мост справа, затем лестница. Найдите механика Рема.';
+  if(!packet.flags.auditReady)return 'Сервисный ярус +7,5 м: проход «СЕРВИС VII» у очереди, мост и лестница. Найдите Рема.';
   return 'Вернитесь к регистратору. Выберите, чей наряд подтвердить.';
  }
  function menuVisible(){return Boolean(modal)||inventory||paused;}
@@ -214,7 +214,6 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  function handleKey(event){
   if(!ready)return false;
   const code=event.code,inside=event.target instanceof HTMLElement&&panel.contains(event.target),control=inside&&event.target.closest('button,input,select,a,textarea');
-  if(event.type==='keyup'&&menuVisible()&&!control&&['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','KeyE'].includes(code))return true;
   if(event.type!=='keydown'||event.repeat)return false;
   if(code==='Escape'){if(menuVisible())dismiss();else pauseShow();return true;}
   if(menuVisible()){

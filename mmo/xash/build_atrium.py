@@ -97,7 +97,20 @@ def generate(out):
     B([-13.5,-6.9],[-1.8,3.5],[7.6,7.95],'AT_PAINT')
     B([-12.9,-11],[-1.8,-.8],[4.5,5.6],'AT_BRASS');B([-9,-7.5],[-1.8,-.8],[4.5,5.6],'AT_BRASS')
     B([-9.3,-8.5],[4.8,5.15],[4.5,5.45],'AT_STEEL');B([-9.3,-8.5],[4.8,5.15],[5.45,5.65],'AT_LIGHT')
-    for x in (-12.4,-7.8):B([x,x+.10],[4.1,14.5],[4.5,5.45],'AT_RAIL')
+    B([-12.4,-12.3],[4.1,14.5],[4.5,5.45],'AT_RAIL')
+    # A signed service bypass beside the queue leads directly to the
+    # crossing. Native 2.6m clear opening, not an invisible trigger.
+    opening=LAYOUT['route']['queueOpening'][2]
+    B([-7.8,-7.7],[4.1,opening-1.3],[4.5,5.45],'AT_RAIL')
+    B([-7.8,-7.7],[opening+1.3,14.5],[4.5,5.45],'AT_RAIL')
+    for z in (opening-1.45,opening+1.45):
+        B([-7.85,-7.60],[z-.12,z+.12],[4.5,7.45],'AT_STEEL')
+    B([-7.85,-7.55],[opening-1.50,opening+1.50],[6.88,7.35],'AT_STEEL')
+    B([-8.15,-7.35],[opening-.48,opening+.48],[4.5,4.52],'AT_BRASS')
+    # Visible solid foundation for the native hero MDL. Covers the
+    # cabinet footprint; not an empty non-colliding visual prop.
+    foundation=LAYOUT['heroProps']['archive']['foundation']
+    B(foundation['x'],foundation['z'],foundation['y'],'AT_STEEL')
     # Story gate and frame: native solid brush, opened only by the local
     # server adapter after the RPG domain's permit event (no touch/use shortcut).
     B([-18,-12],[-3.2,-2.8],[4.5,7.8],'AT_STONE')
@@ -208,6 +221,7 @@ def generate(out):
         # hand-height visual indicator, no extra collision in the pathway.
     for z in (5.0,9.5,14.0):
         for x in (-12.55,-7.67):
+            if x==-7.67 and z==9.5:continue
             B([x-.095,x+.095],[z-.12,z+.12],[4.5,5.55],'AT_STEEL')
             B([x-.12,x+.12],[z-.15,z+.15],[5.49,5.63],'AT_BRASS')
     # Portal after registration: layered frame and warm threshold lighting.
@@ -237,7 +251,7 @@ def generate(out):
     world+=['{','"classname" "func_door"','"targetname" "hive_arrival_exit"','"angle" "-1"','"speed" "96"','"wait" "-1"','"lip" "0"',brush([-12,-8],[-3.2,-2.8],[4.5,7.3],'AT_STEEL'),'}']
     x,y,z=LAYOUT['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
     # Mixed warm human-scale light and cold upper ambient.
-    for x,z,y,col,power in [(-10,18,8,'255 184 99',700),(-10,4.7,7.35,'255 184 92',520),(-12.2,2.7,6.85,'255 189 117',290),(-7.8,2.7,6.85,'243 163 75',280),(-10,-9,10,'210 145 80',400),(12,9,9,'200 152 91',400),(14,-9,12,'204 161 100',340),(0,-14,15.4,'143 192 226',900),(-10,-25.5,15,'108 173 229',850),(0,-25.5,15,'110 172 225',900),(10,-25.5,15,'108 173 229',850),(0,7,19,'143 174 201',650),(-3,-23,21,'144 171 204',650),(2,0,5,'126 152 162',250),(-8,-16,3,'225 153 76',380),(5,17,3,'219 160 94',350),(-6,15,14,'160 181 192',470)]:
+    for x,z,y,col,power in [(-7.0,9,6.7,'255 193 111',230),(14.0,-6.1,10.0,'144 215 204',360),(-10,18,8,'255 184 99',700),(-10,4.7,7.35,'255 184 92',520),(-12.2,2.7,6.85,'255 189 117',290),(-7.8,2.7,6.85,'243 163 75',280),(-10,-9,10,'210 145 80',400),(12,9,9,'200 152 91',400),(14,-9,12,'204 161 100',340),(0,-14,15.4,'143 192 226',900),(-10,-25.5,15,'108 173 229',850),(0,-25.5,15,'110 172 225',900),(10,-25.5,15,'108 173 229',850),(0,7,19,'143 174 201',650),(-3,-23,21,'144 171 204',650),(2,0,5,'126 152 162',250),(-8,-16,3,'225 153 76',380),(5,17,3,'219 160 94',350),(-6,15,14,'160 181 192',470)]:
         world.append(entity('light',origin=' '.join(map(str,point(x,z,y))),_light=col+' '+str(power)))
     (out/(MAP+'.map')).write_text('\n'.join(world)+'\n',encoding='ascii')
     (out/'atrium-layout.json').write_text(json.dumps(LAYOUT,indent=2),encoding='utf8')

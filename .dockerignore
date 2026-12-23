@@ -1,0 +1,12 @@
+.git
+node_modules
+dist
+dist-hosted
+.cache
+.venv
+**/__pycache__
+**/test-results
+mmo/xash/.build
+mmo/xash/view/runtime
+.env
+.env.*

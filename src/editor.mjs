@@ -5,7 +5,7 @@ import {AppearanceHistory} from './history.mjs';
 
 const gameMode = location.pathname.startsWith("/atelier/") && new URLSearchParams(location.search).get("game") === "1";
 const state = initialState();
-if(gameMode) {try {Object.assign(state,gameAppearance(JSON.parse(sessionStorage.getItem("hive.appearance.v1") || "null")));} catch {}}
+if(gameMode) {try {Object.assign(state,gameAppearance(JSON.parse(sessionStorage.getItem("hive.appearance.v1") || "null")));} catch {/* Invalid or unavailable saved appearance: retain defaults. */}}
 const history = new AppearanceHistory(state);
 let scene;
 let ready = false;
@@ -344,13 +344,13 @@ window.addEventListener('pageshow', event => { if (event.persisted) start(); });
 if (gameMode) {
   const button = document.createElement('button');
   button.type = 'button'; button.className = 'atelier__export'; button.id = 'enter-world';
-  button.textContent = 'Применить образ и войти в Улей';
+  button.textContent = 'Играть';
   button.disabled = true;
-  button.style.cssText = 'position:fixed;bottom:16px;inset-inline:16px;margin:auto;width:min(420px,calc(100% - 32px));z-index:100;padding:12px;background:#ae9056;color:#111;box-shadow:0 6px 26px #000a;';
-  document.querySelector('.atelier').append(button);
+  button.style.cssText = 'min-width:120px;z-index:100;padding:12px 22px;background:#d5bb83;color:#151a1a;font-size:16px;font-weight:700;border-radius:5px;';
+  document.querySelector('.atelier__header').append(button);
   button.addEventListener('click', () => {
     if (!ready || exporting) return;
-    try {sessionStorage.setItem('hive.appearance.v1', JSON.stringify(gameAppearance(state))); location.assign('/');}
+    try {sessionStorage.setItem('hive.appearance.v1', JSON.stringify(gameAppearance(state))); location.assign(new URLSearchParams(location.search).get('online')==='1'?'/xash/?online=1':new URLSearchParams(location.search).get('original')==='1'?'/original/':'/');}
     catch (error) {status('Не удалось передать образ: ' + error.message);}
   });
   if (new URLSearchParams(location.search).get('xash')==='1') {

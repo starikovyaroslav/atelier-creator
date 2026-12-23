@@ -1,18 +1,19 @@
 import {HiveSession} from './session.mjs';
 
-const SCALE=36,deg=180/Math.PI,POSE={idle:0,walk:1,run:2,kneel:5,jump:6};
+const SCALE=36,deg=180/Math.PI,POSE={idle:0,walk:1,run:2,kneel:10,jump:6};
 const $=id=>document.getElementById(id);
 const coordinate=(x,y,z)=>[x*SCALE,-z*SCALE,y*SCALE];
 const num=n=>Number.isFinite(n)?n.toFixed(3):'0';
 const commands=(engine,list)=>{for(const c of list)engine.em.command(c);};
 const dynamicImport=url=>import(url);
-export async function createOnlineGame(engine,appearance,canvas){
+export async function createOnlineGame(engine,appearance,canvas,art=[]){
  const [THREE,{CharacterScene},{gameAppearance},{captureGoldSrcSnapshot},{encodeGoldSrcModel},{npcAppearance},{equipNPCCostume},{createQuests},{createNPCs},world]=await Promise.all([
    dynamicImport('/atelier/v10/src/vendor/three.module.js'),dynamicImport('/atelier/v10/src/scene.mjs'),dynamicImport('/atelier/v10/src/state.mjs'),dynamicImport('/atelier/v10/src/goldsrc/snapshot.mjs'),dynamicImport('/xash/runtime/model-export.js'),dynamicImport('/assets/v10/npc-appearance.js'),dynamicImport('/assets/v10/npc-costumes.js'),dynamicImport('/assets/v10/quests.js'),dynamicImport('/assets/v10/npcs.js'),
    fetch('/assets/v10/world.json').then(r=>r.json())
  ]);
  let state;try{state=gameAppearance(appearance?.state??JSON.parse(sessionStorage.getItem('hive.appearance.v1')||'null'));}catch{state=gameAppearance(null);}
  const fs=engine.em.FS, modelDir='/rodir/valve/models/hive';fs.mkdirTree(modelDir);
+ commands(engine,art.map((a,i)=>'hive_static '+[i,a.name,...coordinate(a.x,a.y,a.z).map(num),0,0].join(' ')));
  const avatarCache=new Map(),models=new Map(),waiting=new Set(),slots=new Map();
  // Temporary offscreen renderer only serves the existing Atelier mesh/texture
  // fitting pipeline for remote avatars. All gameplay rendering is Xash3D.
@@ -34,7 +35,7 @@ export async function createOnlineGame(engine,appearance,canvas){
    waiting.add(id);queue=queue.then(async()=>{try{const name=await buildModel(source);models.set(id,name);}catch(error){console.warn('Hive avatar export',id,error.message);}finally{waiting.delete(id);}});
  }
  if(appearance){models.set('local','local');}
- const keys=new Set();let angle=Math.PI,pitch=.09,distance=7.1,drag=null,offline=false;
+ const keys=new Set(),speech=new Map(),plates=new Map();let angle=Math.PI,pitch=.09,distance=7.1,drag=null,offline=false;
  const quest=createQuests(null,packet=>session.send(packet));
  const npcs=createNPCs(null,packet=>session.send(packet));
  function chat(name,message){const p=document.createElement('p'),b=document.createElement('b');b.textContent=name+': ';p.append(b,document.createTextNode(message));$('chat-messages').append(p);while($('chat-messages').children.length>80)$('chat-messages').firstChild.remove();$('chat-messages').scrollTop=$('chat-messages').scrollHeight;}
@@ -47,6 +48,33 @@ export async function createOnlineGame(engine,appearance,canvas){
    for(let i=1;i<=36;i++){const f=i/36,xx=target[0]+delta[0]*f,yy=target[1]+delta[1]*f,zz=target[2]+delta[2]*f;if(obstacles.some(([bx,bz,w,d,h])=>Math.abs(xx-bx)<w/2+.3&&Math.abs(zz-bz)<d/2+.3&&yy<h+.3)){frac=Math.max(.15,(i-1)/36);break;}}
    const eye=target.map((v,i)=>v+delta[i]*frac),origin=coordinate(...eye),t=coordinate(...target),v=t.map((n,i)=>n-origin[i]);
    return [...origin,-Math.atan2(v[2],Math.hypot(v[0],v[1]))*deg,Math.atan2(v[1],v[0])*deg];
+ }
+ function projectLabel(point,view,source){
+   const rel=point.map((n,i)=>n-view[i]),yaw=view[4]/deg,pitch=view[3]/deg;
+   const f=[Math.cos(pitch)*Math.cos(yaw),Math.cos(pitch)*Math.sin(yaw),-Math.sin(pitch)],right=[Math.sin(yaw),-Math.cos(yaw),0],up=[right[1]*f[2],-right[0]*f[2],right[0]*f[1]-right[1]*f[0]];
+   const dot=(v,w)=>v.reduce((sum,n,i)=>sum+n*w[i],0),depth=dot(rel,f);
+   if(depth<1||depth>1400)return null;
+   const aspect=canvas.clientWidth/canvas.clientHeight,x=dot(rel,right)/depth,y=dot(rel,up)/depth*aspect;
+   if(Math.abs(x)>1||Math.abs(y)>1)return null;
+   // Approximate occlusion with the same canonical collision rectangles.
+   const eye=[view[0]/SCALE,view[2]/SCALE,-view[1]/SCALE];
+   for(let i=1;i<15;i++){const f=i/15,p=eye.map((n,k)=>n+(source[k]-n)*f);if(obstacles.some(([bx,bz,w,d,h])=>Math.abs(p[0]-bx)<w/2&&Math.abs(p[2]-bz)<d/2&&p[1]<h))return null;}
+   return [(x+1)*canvas.clientWidth/2,(1-y)*canvas.clientHeight/2];
+ }
+ function updateLabels(view,me){
+   const layer=$('nameplate-layer'),active=new Set(),now=performance.now();
+   const show=(id,name,x,y,z,height,text)=>{
+    const point=projectLabel(coordinate(x,y+height+.25,z),view,[x,y+height+.25,z]);if(!point)return;
+    active.add(id);let item=plates.get(id);if(!item){item=document.createElement('div');item.className='nameplate';item.append(document.createElement('span'),document.createElement('span'));item.children[0].className='speech';layer.append(item);plates.set(id,item);}
+    item.style.left=point[0]+'px';item.style.top=point[1]+'px';item.children[0].hidden=!text;item.children[0].textContent=text??'';item.children[1].textContent=name;
+   };
+   for(const player of session.players.values()){
+    const bubble=speech.get(player.id);if(bubble&&now>bubble.until)speech.delete(player.id);
+    const height=(player.appearance?.height??168)/100-(player.pose==='kneel'?.38:0);
+    show(player.id,player.name,player.x,player.y,player.z,height,speech.get(player.id)?.text);
+   }
+   for(const n of session.npcs)if(Math.hypot(n.x-me.x,n.z-me.z)<12)show('npc_'+n.id,n.name,n.x,0,n.z,1.72);
+   for(const [id,plate] of plates)if(!active.has(id)){plate.remove();plates.delete(id);}
  }
  function render(){
    const me=session.me;if(!me)return;
@@ -70,15 +98,15 @@ export async function createOnlineGame(engine,appearance,canvas){
      const id='npc_'+n.id;requestModel(id,npcAppearance(n.style,gameAppearance));actor(id,models.get(id),n.x,0,n.z,n.yaw);
    }
    if(session.target&&models.has('marker'))actor('marker',models.get('marker'),session.target.x,0,session.target.z,0);
-   batch.push('hive_camera '+camera(me).map(num).join(' '),'hive_commit');commands(engine,batch);
+   const view=camera(me);batch.push('hive_camera '+view.map(num).join(' '),'hive_commit');commands(engine,batch);updateLabels(view,me);
    const direction={getWorldDirection(v){v.set(Math.sin(angle),0,Math.cos(angle));return v;}};
-   quest.update(me,.05,direction);npcs.update(me,.05,direction);
+   quest.update(me,.05,direction);npcs.update(me,.05,direction);$('district').textContent=me.z<-21?'Мануфакториум':me.z<-7?'Ворота VII':me.z<18?'Нижний рынок':'Транзитный ярус';
    document.body.dataset.onlineActors=String(slot);document.body.dataset.onlinePlayers=String(session.players.size);
  }
  const session=new HiveSession({onPacket(packet){
     if(packet.type==='quest')quest.receive(packet);
     if(packet.type==='npcs'||packet.type==='npc-dialogue')npcs.receive(packet);
-    if(packet.type==='chat')chat(packet.name,packet.text);
+    if(packet.type==='chat'){chat(packet.name,packet.text);if(packet.id)speech.set(packet.id,{text:packet.text,until:performance.now()+4000});}
     if(packet.type==='state'){$('online').textContent='На связи: '+session.players.size;render();}
  },onStatus(next,message){
     if(next==='connected'){$('online-state').textContent='Связь установлена';$('status').textContent='На связи с сервером Улья.';$('online-panel').hidden=false;$('online-chat').hidden=false;$('launch').hidden=true;offline=false;}
@@ -86,7 +114,7 @@ export async function createOnlineGame(engine,appearance,canvas){
     if(['denied','disconnected','failed'].includes(next)){
       if(next==='denied')$('error').textContent=message;
       else if(!$('error').textContent)$('error').textContent=message??'Связь прервана. Можно войти ещё раз.';
-      $('launch').hidden=false;$('demo').disabled=false;$('demo').textContent='Подключиться снова';$('online-state').textContent='Нет связи';$('online-chat').hidden=true;keys.clear();quest.reset();npcs.reset();commands(engine,['hive_clear']);offline=true;
+      $('launch').hidden=false;$('demo').disabled=false;$('demo').textContent='Подключиться снова';$('online-state').textContent='Нет связи';$('online-chat').hidden=true;keys.clear();quest.reset();npcs.reset();$('nameplate-layer').replaceChildren();plates.clear();speech.clear();commands(engine,['hive_clear']);offline=true;
     }
  }});
  function join(){if(session.socket&&session.socket.readyState<2)return;$('error').textContent='';$('demo').disabled=true;session.join({name:$('name').value,appearance:state,accessCode:$('access').value});}
@@ -111,6 +139,10 @@ export async function createOnlineGame(engine,appearance,canvas){
  for(const type of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(type,()=>{drag=null;});
  canvas.addEventListener('wheel',e=>{if(session.id){e.preventDefault();distance=Math.max(2.8,Math.min(12,distance+e.deltaY*.008));render();}},{passive:false});
  $('chat-form').addEventListener('submit',e=>{e.preventDefault();const input=$('chat-text'),text=input.value.trim();if(text){session.send({type:'chat',text});input.value='';input.blur();canvas.focus();}});
+ document.querySelectorAll('.touch-controls button').forEach(button=>{
+   button.addEventListener('pointerdown',e=>{e.preventDefault();button.setPointerCapture(e.pointerId);if(button.dataset.action)session.action(button.dataset.action);else keys.add(button.dataset.key);});
+   for(const ev of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(ev,()=>keys.delete(button.dataset.key));
+ });
  setInterval(()=>{
    if(!session.id)return;
    if(keys.has('KeyQ'))angle+=.085;if(keys.has('KeyE'))angle-=.085;

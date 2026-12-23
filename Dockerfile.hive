@@ -1,0 +1,22 @@
+# Private non-commercial Hive preview; never place Half-Life game data in the image.
+FROM emscripten/emsdk:4.0.23 AS builder
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends git curl make g++ python3 python3-pil fonts-dejavu-core && rm -rf /var/lib/apt/lists/*
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY . .
+RUN git clone https://github.com/FreeSlave/vhlt.git /tmp/vhlt && git -C /tmp/vhlt checkout 13b83f91d093ef146a9a78834578994d85f99d96 && make -C /tmp/vhlt -j4 hlcsg hlbsp hlvis hlrad
+RUN node mmo/xash/build_art.mjs && python3 mmo/xash/build_map.py --tools /tmp/vhlt/bin && python3 mmo/xash/build_map.py --tools /tmp/vhlt/bin --authored-art
+RUN git clone https://github.com/x8BitRain/hlsdk-portable.git /tmp/hlsdk && git -C /tmp/hlsdk checkout 371cdf3b28998f4f3278d1eacd1b1250096324cc && python3 mmo/xash/sdk/prepare_client.py /tmp/hlsdk && cd /tmp/hlsdk && emconfigure ./waf configure --emscripten -T release && emmake ./waf build --targets client -j4
+RUN npm run hive:xash:prepare && cp /tmp/hlsdk/build/cl_dll/client_emscripten_wasm32.wasm mmo/xash/view/runtime/hive_client.wasm && test ! -f mmo/xash/view/runtime/demo.zip && find mmo/xash/view/runtime -maxdepth 1 -name '*.download' -delete
+
+FROM python:3.12-slim
+WORKDIR /app
+COPY mmo/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt
+COPY --from=builder /app/index.html /app/index.html
+COPY --from=builder /app/src /app/src
+COPY --from=builder /app/mmo /app/mmo
+ENV HIVE_XASH_DEFAULT=1 HIVE_REQUIRE_ACCESS=1 PYTHONUNBUFFERED=1
+EXPOSE 10000
+CMD ["python","mmo/server.py","--host","0.0.0.0"]

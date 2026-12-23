@@ -21,7 +21,10 @@
     "hive:test:xash": "node mmo/xash/check_runtime.mjs",
     "hive:test:avatar": "node mmo/xash/check_avatar.mjs",
     "hive:test:session": "node mmo/xash/check_session.mjs",
-    "hive:test:online": "node mmo/xash/check_online.mjs"
+    "hive:test:online": "node mmo/xash/check_online.mjs",
+    "hive:build:art": "node mmo/xash/build_art.mjs",
+    "hive:test:quests": "node mmo/xash/check_quests_online.mjs",
+    "hive:test:hosted": "node mmo/xash/check_hosted.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

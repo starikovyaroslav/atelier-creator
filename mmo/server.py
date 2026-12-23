@@ -19,6 +19,11 @@ ATELIER = ROOT.parent.parent
 COLORS = {'amber','crimson','steel','jade'}
 RADIUS = .45
 PLAYERS = web.AppKey('players', dict)
+HIVE_AUTH_SECRET=web.AppKey('hive_auth_secret', bytes)
+HIVE_AUTH_ATTEMPTS=web.AppKey('hive_auth_attempts', dict)
+HIVE_COOKIE='hive_preview'
+HOSTED=bool(os.environ.get('RENDER') or os.environ.get('HIVE_REQUIRE_ACCESS'))
+XASH_DEFAULT=os.environ.get('HIVE_XASH_DEFAULT')=='1'
 
 def clear(x,z):
     return abs(x) <= WORLD['size']/2-RADIUS and abs(z) <= WORLD['size']/2-RADIUS and all(
@@ -165,16 +170,54 @@ async def background(app):
 def create_app():
     app=web.Application(client_max_size=16_384)
     app[PLAYERS]={}
+    app[HIVE_AUTH_SECRET]=secrets.token_bytes(32)
+    app[HIVE_AUTH_ATTEMPTS]={}
     app.cleanup_ctx.append(background)
     app.router.add_get('/ws',connection)
-    async def index(req): return web.FileResponse(ROOT/'index.html', headers={'Cache-Control':'no-cache, must-revalidate'})
+    async def original(req): return web.FileResponse(ROOT/'index.html', headers={'Cache-Control':'no-cache, must-revalidate'})
+    async def index(req):
+        if XASH_DEFAULT: raise web.HTTPFound('/xash/?online=1')
+        return await original(req)
     async def editor(req): return web.FileResponse(ATELIER/'index.html')
-    async def health(req): return web.Response(text='ok')
-    # Explicitly labeled Xash layout preview; the original online game stays at /.
+    async def health(req):
+        if XASH_DEFAULT and not all((ROOT.parent/'xash'/name).is_file() for name in ('view/runtime/hive_client.wasm','.build/hive_sector_07_art.bsp','.build/art/manifest.json')):
+            raise web.HTTPServiceUnavailable(text='WASM assets not prepared')
+        return web.Response(text='ok')
+    # Xash routes remain separate from the original client; production can select it as root.
     xash = ROOT.parent / 'xash'
+    def has_preview_access(req):
+        if not HOSTED:return True
+        token=req.cookies.get(HIVE_COOKIE,'')
+        if len(token)>150:return False
+        try: expiry,signature=token.split('.',1); expires=int(expiry)
+        except (ValueError,TypeError):return False
+        if expires<time.time():return False
+        expected=hmac.new(req.app[HIVE_AUTH_SECRET],expiry.encode(),'sha256').hexdigest()
+        return hmac.compare_digest(expected,signature)
+    async def xash_auth(req):
+        if not HOSTED:return web.json_response({'ok':True})
+        if not CODE:raise web.HTTPServiceUnavailable(text='Не настроен код доступа')
+        # Rate-limit invalid attempts without storing submitted codes.
+        now=time.monotonic();ip=req.remote or 'unknown';attempts=req.app[HIVE_AUTH_ATTEMPTS]
+        for old,(start,_) in list(attempts.items()):
+            if now-start>60:attempts.pop(old,None)
+        first,count=attempts.get(ip,(now,0))
+        if count>=8:raise web.HTTPTooManyRequests(text='Повторите попытку через минуту')
+        try:body=await req.json();attempt=body.get('code') if isinstance(body,dict) else None
+        except ValueError:attempt=None
+        if not isinstance(attempt,str) or len(attempt)>128 or not hmac.compare_digest(CODE.encode(),attempt.encode()):
+            attempts[ip]=(first,count+1);raise web.HTTPUnauthorized(text='Неверный код сектора')
+        attempts.pop(ip,None);expiry=str(int(time.time()+8*3600))
+        signature=hmac.new(req.app[HIVE_AUTH_SECRET],expiry.encode(),'sha256').hexdigest()
+        response=web.json_response({'ok':True})
+        response.set_cookie(HIVE_COOKIE,expiry+'.'+signature,max_age=8*3600,httponly=True,secure=bool(os.environ.get('RENDER')) or req.secure,samesite='Strict',path='/xash/')
+        return response
     async def xash_index(req): return web.FileResponse(xash/'view/index.html')
     async def xash_map(req):
-        path=xash/'.build/hive_sector_07.bsp'
+        if not has_preview_access(req): raise web.HTTPUnauthorized(text='Введите код сектора')
+        name=req.match_info.get('mapname','hive_sector_07.bsp')
+        if name not in {'hive_sector_07.bsp','hive_sector_07_art.bsp'}: raise web.HTTPNotFound()
+        path=xash/'.build'/name
         if not path.is_file(): raise web.HTTPNotFound(text='Сначала соберите BSP: python mmo/xash/build_map.py --tools PATH')
         return web.FileResponse(path)
     async def xash_runtime(req):
@@ -183,12 +226,23 @@ def create_app():
         if name not in {'hive.js','model-export.js','hive_client.wasm','xash.wasm','filesystem_stdio.wasm','libref_webgl2.wasm','libmenu.wasm','hl_emscripten_wasm32.wasm','client_emscripten_wasm32.wasm','extras.pk3','demo.zip'}: raise web.HTTPNotFound()
         path=xash/'view/runtime'/name
         if not path.is_file(): raise web.HTTPNotFound(text='Сначала подготовьте runtime: npm run hive:xash:prepare')
-        if os.environ.get('RENDER'): raise web.HTTPNotFound(text='WASM-эксперимент пока запускается только локально')
+        if HOSTED and name=='demo.zip': raise web.HTTPNotFound(text='Не размещаем игровые данные Valve')
+        if name not in {'hive.js','model-export.js'} and not has_preview_access(req): raise web.HTTPUnauthorized(text='Введите код сектора')
         return web.FileResponse(path)
     app.router.add_get('/xash/',xash_index)
-    app.router.add_get('/xash/hive_sector_07.bsp',xash_map)
+    app.router.add_post('/xash/auth',xash_auth)
+    async def xash_art(req):
+        if not has_preview_access(req): raise web.HTTPUnauthorized(text='Введите код сектора')
+        name=req.match_info['name']
+        if not (name=='manifest.json' or (name.startswith('art_') and name.endswith('.mdl') and name[4:-4].isdigit() and len(name)==10)): raise web.HTTPNotFound()
+        path=xash/'.build/art'/name
+        if not path.is_file(): raise web.HTTPNotFound()
+        return web.FileResponse(path)
+    app.router.add_get(r'/xash/{mapname:hive_sector_07(?:_art)?\.bsp}',xash_map)
+    app.router.add_get('/xash/art/{name}',xash_art)
     app.router.add_get('/xash/runtime/{name}',xash_runtime)
     app.router.add_get('/',index)
+    app.router.add_get('/original/',original)
     app.router.add_get('/health',health)
     app.router.add_get('/atelier/',editor)
     app.router.add_get('/atelier/v05/',editor)
@@ -217,6 +271,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('--host',default='127.0.0.1')
     parser.add_argument('--port',type=int,default=int(os.environ.get('PORT','8766')))
-    if os.environ.get('RENDER') and not CODE: raise RuntimeError('Set GAME_ACCESS_CODE before publishing this test sector.')
+    if HOSTED and not CODE: raise RuntimeError('Set GAME_ACCESS_CODE before publishing this test sector.')
     args=parser.parse_args()
     web.run_app(create_app(),host=args.host,port=args.port)

@@ -1,12 +1,15 @@
 services:
   - type: web
-    name: hive-atelier-online
-    runtime: python
+    name: hive-atelier-wasm
+    runtime: docker
     plan: free
-    branch: mmorpg/hive
-    buildCommand: pip install -r mmo/requirements.txt
-    startCommand: python mmo/server.py --host 0.0.0.0 --port $PORT
+    branch: feature/hive-xash3d-wasm
+    dockerfilePath: ./Dockerfile.hive
     healthCheckPath: /health
     envVars:
       - key: GAME_ACCESS_CODE
         sync: false
+      - key: HIVE_XASH_DEFAULT
+        value: "1"
+      - key: HIVE_REQUIRE_ACCESS
+        value: "1"

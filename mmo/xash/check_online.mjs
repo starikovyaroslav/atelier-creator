@@ -38,7 +38,7 @@ try{
  await a.locator('.quest-action.in-range').waitFor({timeout:30000});await a.locator('.quest-action').click();
  await a.waitForFunction(()=>document.querySelector('.quest-distance').textContent.includes('Терминал допуска'),{},{timeout:15000});
  await a.locator('canvas').focus();await a.keyboard.press('KeyR');await a.locator('.npc-panel').waitFor({state:'visible',timeout:15000});
- await a.keyboard.press('Escape');await a.evaluate(()=>document.exitPointerLock());await a.locator('#chat-text').fill('Связь через WASM');await a.locator('#chat-text').press('Enter');await c.getByText('Связь через WASM',{exact:false}).waitFor({timeout:15000});
+ await a.keyboard.press('Escape');await a.evaluate(()=>document.exitPointerLock());await a.locator('#chat-text').fill('Связь через WASM');await a.locator('#chat-text').press('Enter');await c.locator('#chat-messages').getByText('Связь через WASM',{exact:false}).waitFor({timeout:15000});
  await a.screenshot({path:out+'/client-a.png'});await c.screenshot({path:out+'/client-b.png'});
  console.log('LOAD LOGS',await actorLog(a),await actorLog(c));
  await c.close();await a.waitForFunction(()=>document.body.dataset.onlinePlayers==='1',{},{timeout:30000});

@@ -1,0 +1,256 @@
+diff --git a/ref/gl/gl2_shim/fragment.glsl.inc b/ref/gl/gl2_shim/fragment.glsl.inc
+index 803bc2b..64d1e96 100644
+--- a/ref/gl/gl2_shim/fragment.glsl.inc
++++ b/ref/gl/gl2_shim/fragment.glsl.inc
+@@ -16,6 +16,10 @@
+ "#endif\n"
+ "#if ATTR_TEXCOORD0\n"
+ "uniform sampler2D uTex0;\n"
++"#if VER >= 300\n"
++"uniform sampler2D uHiveNormal;\n"
++"uniform vec4 uHiveLight[4];\n"
++"#endif\n"
+ "#endif\n"
+ "#if ATTR_TEXCOORD1\n"
+ "uniform sampler2D uTex1;\n"
+@@ -32,6 +36,9 @@
+ "#endif\n"
+ "#if ATTR_TEXCOORD0\n"
+ "in PREC vec2 vTexCoord0;\n"
++"#if VER >= 300\n"
++"in vec3 vHiveSurfacePos;\n"
++"#endif\n"
+ "#endif\n"
+ "#if ATTR_TEXCOORD1\n"
+ "in PREC vec2 vTexCoord1;\n"
+@@ -53,6 +60,30 @@
+ "#endif\n"
+ "#if ATTR_TEXCOORD0\n"
+ "c = c * texture(uTex0, vTexCoord0);\n"
++"#if VER >= 300\n"
++"// Tangent derivatives preserve mirrored UV handedness.\n"
++"if(uHiveLight[0].w > 0.0) {\n"
++" vec3 px=dFdx(vHiveSurfacePos), py=dFdy(vHiveSurfacePos);\n"
++" vec2 ux=dFdx(vTexCoord0), uy=dFdy(vTexCoord0);\n"
++" float det=ux.x*uy.y-ux.y*uy.x;\n"
++" if(abs(det)>1e-8 && length(cross(px,py))>1e-5) {\n"
++"  vec3 n=normalize(cross(px,py));\n"
++"  vec3 t=normalize((px*uy.y-py*ux.y)/det);\n"
++"  vec3 b=normalize((py*ux.x-px*uy.x)/det);\n"
++"  vec3 nm=normalize(texture(uHiveNormal,vTexCoord0).xyz*2.0-1.0);\n"
++"  vec3 perturbed=normalize(mat3(t,b,n)*nm);\n"
++"  float contrast=0.0;\n"
++"  for(int i=0;i<4;i++){\n"
++"   if(uHiveLight[i].w<=0.0)continue;\n"
++"   vec3 delta=uHiveLight[i].xyz-vHiveSurfacePos;\n"
++"   float dist=length(delta); vec3 l=delta/max(dist,0.01);\n"
++"   float atten=clamp(1.0-dist/uHiveLight[i].w,0.0,1.0);\n"
++"   contrast+=atten*(max(dot(perturbed,l),0.0)-max(dot(n,l),0.0));\n"
++"  }\n"
++"  c.rgb*=clamp(1.0+1.4*contrast,0.45,1.7);\n"
++" }\n"
++"}\n"
++"#endif\n"
+ "#endif\n"
+ "#if ATTR_TEXCOORD1\n"
+ "c = c * texture(uTex1, vTexCoord1);\n"
+diff --git a/ref/gl/gl2_shim/gl2_shim.c b/ref/gl/gl2_shim/gl2_shim.c
+index b66b0ee..b784f5b 100644
+--- a/ref/gl/gl2_shim/gl2_shim.c
++++ b/ref/gl/gl2_shim/gl2_shim.c
+@@ -35,7 +35,7 @@ It just allows to draw similar way as in native legacy context, but in es/core c
+ #if !XASH_GL_STATIC
+ #include "gl2_shim.h"
+ 
+-#define MAX_SHADERLEN 4096
++#define MAX_SHADERLEN 8192
+ // increase this when adding more attributes
+ #define MAX_PROGS 32
+ // must be LESS GL2_MAX_VERTS
+@@ -68,6 +68,8 @@ typedef struct
+ 	GLint ualpha;
+ 	GLint utex0;
+ 	GLint utex1;
++	GLint uHiveNormal;
++	GLint uHiveLight;
+ 	GLint ufog;
+ 	GLint uMVP;
+ 	GLuint *vao_begin;
+@@ -369,6 +371,8 @@ static gl2wrap_prog_t *GL2_GetProg( const GLuint flags )
+ 	prog->ualpha = pglGetUniformLocationARB( glprog, "uAlphaTest" );
+ 	prog->utex0  = pglGetUniformLocationARB( glprog, "uTex0" );
+ 	prog->utex1  = pglGetUniformLocationARB( glprog, "uTex1" );
++	prog->uHiveNormal = pglGetUniformLocationARB( glprog, "uHiveNormal" );
++	prog->uHiveLight = pglGetUniformLocationARB( glprog, "uHiveLight[0]" );
+ 	prog->ufog   = pglGetUniformLocationARB( glprog, "uFog" );
+ 	prog->uMVP   = pglGetUniformLocationARB( glprog, "uMVP" );
+ 
+@@ -411,6 +415,51 @@ static gl2wrap_prog_t *GL2_GetProg( const GLuint flags )
+ 	return prog;
+ }
+ 
++// Temporary binding on unused unit 2, restore after every draw.
++static qboolean hiveNormalBound;
++static qboolean hiveNormalReported;
++static void GL2_HiveNormalRestore( void )
++{
++	if( !hiveNormalBound ) return;
++	pglActiveTextureARB( GL_TEXTURE0_ARB + 2 );
++	pglBindTexture( GL_TEXTURE_2D, glState.currentTextureTargets[2] == GL_TEXTURE_2D && glState.currentTextures[2] > 0 ? glState.currentTextures[2] : 0 );
++	pglActiveTextureARB( GL_TEXTURE0_ARB + glState.activeTMU );
++	hiveNormalBound = false;
++}
++static void GL2_HiveNormalSetup( gl2wrap_prog_t *prog )
++{
++	if( prog->uHiveLight < 0 || prog->uHiveNormal < 0 ) return;
++	GLfloat light[16] = {0};
++	int count=0;
++	int unit = 0;
++	const int base = glState.currentTexturesIndex[0];
++	if( RI.currententity && RI.currententity->index == 0 && base > 0 && base < MAX_TEXTURES && gp_dlights )
++	{
++		const gl_texture_t *tex = R_GetTexture( base );
++		if( tex->hiveLabNormal > 0 && tex->hiveLabNormal < MAX_TEXTURES )
++		{
++			const gl_texture_t *normal = R_GetTexture( tex->hiveLabNormal );
++			for( int i = 0; i < MAX_DLIGHTS; ++i )
++			{
++				const dlight_t *dl = &gp_dlights[i];
++				if( dl->radius <= 0 || dl->die < gp_cl->time || dl->dark || !normal->texnum ) continue;
++				light[count*4]=dl->origin[0];light[count*4+1]=dl->origin[1];light[count*4+2]=dl->origin[2];light[count*4+3]=dl->radius;
++				if(++count==4)break;
++			}
++			if(count > 0)
++			{
++				unit=2;pglActiveTextureARB( GL_TEXTURE0_ARB + unit );
++				pglBindTexture( GL_TEXTURE_2D, normal->texnum );
++				pglActiveTextureARB( GL_TEXTURE0_ARB + glState.activeTMU );
++				hiveNormalBound=true;
++				if(!hiveNormalReported){gEngfuncs.Con_Printf("HIVE_NORMAL_SHADER_ACTIVE\n");hiveNormalReported=true;}
++			}
++		}
++	}
++	pglUniform1iARB( prog->uHiveNormal, unit );
++	pglUniform4fvARB( prog->uHiveLight, 4, light );
++}
++
+ static void GL2_UpdateMVP( gl2wrap_prog_t *prog );
+ static gl2wrap_prog_t *GL2_SetProg( const GLuint flags )
+ {
+@@ -434,6 +483,7 @@ static gl2wrap_prog_t *GL2_SetProg( const GLuint flags )
+ 			gl2wrap.uchanged = GL_FALSE;
+ 		}
+ 		GL2_UpdateMVP( prog );
++		GL2_HiveNormalSetup( prog );
+ 	}
+ 	else
+ 	{
+@@ -995,6 +1045,7 @@ static void GL2_FlushPrims( void )
+ 		rpglDrawArrays( gl2wrap.prim, startindex, count );
+ 
+ leave_label:
++	GL2_HiveNormalRestore();
+ 	if( gl2wrap_config.vao_mandatory )
+ 	{
+ 		pglBindVertexArray( 0 );
+@@ -1688,6 +1739,7 @@ static void APIENTRY GL2_DrawElements( GLenum mode, GLsizei count, GLenum type,
+ {
+ 	GL2_SetupArrays( 0, 0 );
+ 	rpglDrawElements( mode, count, type, indices );
++	GL2_HiveNormalRestore();
+ }
+ 
+ static void APIENTRY GL2_DrawRangeElements( GLenum mode, GLuint start, GLuint end, GLsizei count, GLenum type, const GLvoid *indices )
+@@ -1697,12 +1749,14 @@ static void APIENTRY GL2_DrawRangeElements( GLenum mode, GLuint start, GLuint en
+ 		rpglDrawRangeElements( mode, start, end, count, type, indices );
+ 	else
+ 		rpglDrawElements( mode, count, type, indices );
++	GL2_HiveNormalRestore();
+ }
+ 
+ static void APIENTRY GL2_DrawArrays( GLenum mode, GLint first, GLsizei count )
+ {
+ 	GL2_SetupArrays( 0, count );
+ 	rpglDrawArrays( mode, first, count );
++	GL2_HiveNormalRestore();
+ }
+ 
+ static void APIENTRY GL2_BindBufferARB( GLenum buf, GLuint obj )
+diff --git a/ref/gl/gl2_shim/vertex.glsl.inc b/ref/gl/gl2_shim/vertex.glsl.inc
+index 70986c0..8033335 100644
+--- a/ref/gl/gl2_shim/vertex.glsl.inc
++++ b/ref/gl/gl2_shim/vertex.glsl.inc
+@@ -25,6 +25,9 @@
+ "#endif\n"
+ "#if ATTR_TEXCOORD0\n"
+ "out vec2 vTexCoord0;\n"
++"#if VER >= 300\n"
++"out vec3 vHiveSurfacePos;\n"
++"#endif\n"
+ "#endif\n"
+ "#if ATTR_TEXCOORD1\n"
+ "out vec2 vTexCoord1;\n"
+@@ -46,6 +49,9 @@
+ "#endif\n"
+ "#if ATTR_TEXCOORD0\n"
+ "vTexCoord0 = inTexCoord0;\n"
++"#if VER >= 300\n"
++"vHiveSurfacePos=inPosition;\n"
++"#endif\n"
+ "#endif\n"
+ "#if ATTR_TEXCOORD1\n"
+ "vTexCoord1 = inTexCoord1;\n"
+diff --git a/ref/gl/gl_image.c b/ref/gl/gl_image.c
+index 42e0901..f8d66dd 100644
+--- a/ref/gl/gl_image.c
++++ b/ref/gl/gl_image.c
+@@ -1326,6 +1326,13 @@ static void GL_DeleteTexture( gl_texture_t *tex )
+ 		}
+ 	}
+ 
++	// The lab companion is unique to its map base texture.
++	if( tex->hiveLabNormal > 0 && tex->hiveLabNormal < MAX_TEXTURES && FBitSet( gl_textures[tex->hiveLabNormal].flags, TF_NORMALMAP ))
++	{
++		int normal = tex->hiveLabNormal;
++		tex->hiveLabNormal = 0;
++		GL_DeleteTexture( &gl_textures[normal] );
++	}
+ 	// release source
+ 	if( tex->original )
+ 		gEngfuncs.FS_FreeImage( tex->original );
+@@ -1407,6 +1414,23 @@ int GL_LoadTexture( const char *name, const byte *buf, size_t size, int flags )
+ 	GL_ApplyTextureParams( tex ); // update texture filter, wrap etc
+ 	gEngfuncs.FS_FreeImage( pic ); // release source texture
+ 
++#if XASH_WEBGL
++	// P1 map-specific opt-in: Hive map textures with an explicit normal companion, unrelated maps excluded.
++	if( !FBitSet( flags, TF_NORMALMAP ) && !Q_strncmp( name, "materials/maps/hive_", sizeof("materials/maps/hive_") - 1 ) && !Q_strstr( name, "_normal" ) && !Q_strstr( name, "_luma" ))
++	{
++		char normalname[256];
++		size_t len = Q_strlen( name );
++		if( len > 4 && len + 8 < sizeof( normalname ) && !Q_stricmp( name + len - 4, ".tga" ))
++		{
++			Q_strncpy( normalname, name, sizeof( normalname ));
++			normalname[len - 4] = 0;
++			Q_strncat( normalname, "_normal.tga", sizeof( normalname ));
++			tex->hiveLabNormal = GL_LoadTexture( normalname, NULL, 0, TF_NORMALMAP );
++			if( tex->hiveLabNormal )
++				gEngfuncs.Con_Printf( "HIVE_NORMAL_LOADED %s\n", normalname );
++		}
++	}
++#endif
+ 	// NOTE: always return texnum as index in array or engine will stop work !!!
+ 	return tex - gl_textures;
+ }
+diff --git a/ref/gl/gl_local.h b/ref/gl/gl_local.h
+index e6e7712..bb059e6 100644
+--- a/ref/gl/gl_local.h
++++ b/ref/gl/gl_local.h
+@@ -98,6 +98,7 @@ typedef struct gltexture_s
+ 
+ 	GLuint		target;		// glTarget
+ 	GLuint		texnum;		// gl texture binding
++	int hiveLabNormal; // renderer-owned index of optional lab normal texture
+ 	GLint		format;		// uploaded format
+ 	GLint		encode;		// using GLSL decoder
+ 	texFlags_t	flags;

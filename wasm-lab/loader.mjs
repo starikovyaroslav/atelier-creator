@@ -1,10 +1,16 @@
+import {patchLabMapModel} from '../src/goldsrc/map.mjs';
 import {getAppearance,selectModelAnimation} from '../src/goldsrc/transfer.mjs';
 import {unzipSync} from 'fflate';
 import {Xash3D} from './runtime/upstream/xash3d.js';
 const $=id=>document.getElementById(id);
 const log=$('log'),status=$('status');
 const canvas=$('canvas');
-let engine;
+// Do not let SDL's global keydown handler consume keyboard activation of HTML controls.
+for(const type of ['keydown','keyup','keypress'])window.addEventListener(type,event=>{
+ if(event.target instanceof HTMLElement&&event.target.closest('button,input,select,a,summary'))event.stopImmediatePropagation();
+},true);
+let engine,baseMap,current,pending;
+let reloadCounter=0;
 const mappings={
  'xash.wasm':'xash.wasm','filesystem_stdio.wasm':'filesystem_stdio.wasm',
  'libref_webgl2.wasm':'libref_webgl2.wasm',
@@ -22,26 +28,79 @@ function sanitize(name){
  if(p.startsWith('/')||p.split('/').some(part=>part==='..'))throw new Error('Недопустимый путь в архиве: '+p);
  return p;
 }
+function appearanceLabel(appearance,animation){
+ return appearance?'Текущий образ: '+(appearance.state?.head==='robot'?'синтетик':'человек')+' · '+appearance.stats.triangles+' треугольников · '+(animation==='walk'?'ходьба':'ожидание'):'Демонстрационный статичный образ';
+}
+function setActive(entry){
+ current=entry;document.body.dataset.appearance=entry.appearance?'custom':'baseline';
+ document.body.dataset.animation=entry.animation;document.body.dataset.revision=String(entry.appearance?.savedAt??0);
+ document.body.dataset.map=entry.mapName;$('appearance').textContent=appearanceLabel(entry.appearance,entry.animation);
+}
+function onConnected(){
+ if(pending&&!pending.spawned)return;
+ if(pending){
+  const old=current;clearTimeout(pending.timer);const entry=pending;pending=undefined;setActive(entry);
+  if(old?.temporary){try{engine.em.FS.unlink(old.modelPath);engine.em.FS.unlink(old.mapPath);}catch{/* map already released */}}
+ }
+ status.textContent='Сцена запущена. Щёлкните внутри окна.';
+ document.body.dataset.running='true';
+ $('animation').disabled=false;$('apply-latest').disabled=false;canvas.focus();
+}
+async function applyLatest(){
+ if(!engine?.running||pending||!current)return;
+ $('apply-latest').disabled=true;$('animation').disabled=true;
+ let newEntry;
+ try{
+  const appearance=await getAppearance();if(!appearance)throw new Error('Сначала сохраните образ в редакторе');
+  const animation=appearance.stats?.sequences>1?$('animation').value:'idle';
+  if(current.appearance?.savedAt===appearance.savedAt&&current.animation===animation){status.textContent='Этот образ и анимация уже открыты.';return;}
+  const id=String(++reloadCounter).padStart(6,'0'),mapName='atelier_u'+id;
+  const modelName='models/atelier_'+id+'.mdl',modelPath='/rodir/valve/'+modelName,mapPath='/rodir/valve/maps/'+mapName+'.bsp';
+  newEntry={appearance,animation,mapName,modelPath,mapPath,temporary:true,spawned:false};
+  const fs=engine.em.FS;
+  write(fs,newEntry.modelPath,selectModelAnimation(appearance.bytes,animation));
+  write(fs,newEntry.mapPath,patchLabMapModel(baseMap,modelName));
+  pending=newEntry;
+  status.textContent='Перезагрузка сцены с новым образом…';document.body.dataset.running='false';
+  engine.em.command('map '+mapName);
+  newEntry.timer=setTimeout(()=>{
+   if(pending!==newEntry)return;
+   pending=undefined;
+   status.textContent='Не дождались загрузки. Восстанавливаем предыдущую сцену.';
+   try{engine.em.command('map '+current.mapName);}catch(e){status.textContent='Ошибка восстановления: '+e.message;}
+   $('apply-latest').disabled=false;$('animation').disabled=false;
+  },20000);
+ }catch(error){
+  if(pending===newEntry)pending=undefined;
+  status.textContent='Не удалось применить образ. Предыдущая модель сохранена. '+error.message;
+ }finally{if(!pending){$('apply-latest').disabled=false;$('animation').disabled=false;}}
+}
 async function run(zip){
  if(engine)return;
  $('start').disabled=true;$('demo').disabled=true;$('game').disabled=true;$('animation').disabled=true; status.textContent='Подготовка WebAssembly…';
  try{
-  const files=unzipSync(zip), names=Object.keys(files).map(sanitize);
+  if(zip.byteLength>256*1024*1024)throw new Error('ZIP превышает 256 МиБ; используйте минимальный набор игровых ресурсов.');
+  let expanded=0;
+  const files=unzipSync(zip,{filter:entry=>{
+   const name=sanitize(entry.name);
+   if(!name.startsWith('valve/')||name.endsWith('/'))return false;
+   expanded+=entry.originalSize;
+   if(!Number.isSafeInteger(expanded)||expanded>512*1024*1024)throw new Error('Размер распакованных ресурсов превышает 512 МиБ.');
+   return true;
+  }}), names=Object.keys(files).map(sanitize);
   if(!names.some(name=>name.startsWith('valve/')&&!name.endsWith('/')))throw new Error('В корне ZIP должна быть папка valve/');
   const [extras,map,fallback,appearance]=await Promise.all([
     fetchBytes(runtime('extras.pk3')),fetchBytes(new URL('../game/maps/atelier_lab.bsp',dir)),
-    fetchBytes(new URL('../game/models/atelier_statue.mdl',dir)),getAppearance()
+    fetchBytes(new URL('../game/models/atelier_statue.mdl',dir)),getAppearance().catch(error=>{append('Сохранённый образ недоступен: '+error.message);return null;})
   ]);
   const wanted=$('animation').value;
   const actual=appearance?.stats?.sequences>1?wanted:'idle';
   const model=appearance?selectModelAnimation(appearance.bytes,actual):fallback;
-  document.body.dataset.animation=actual;
-  $('appearance').textContent=appearance?'Текущий образ: '+(appearance.state?.head==='robot'?'синтетик':'человек')+' · '+appearance.stats.triangles+' треугольников · '+(actual==='walk'?'ходьба':'ожидание'):'Демонстрационный статичный образ';
-  document.body.dataset.appearance=appearance?'custom':'baseline';
+  baseMap=map;setActive({appearance,animation:actual,mapName:'atelier_lab',temporary:false});
   engine=new Xash3D({canvas,renderer:'gles3compat',module:{
     arguments:['-windowed','-ref','webgl2','-width','960','-height','600','-console','-dev','2','+map','atelier_lab'],
     locateFile:path=>runtime(mappings[path]??path),
-    print:line=>{append(line); if(/client connected at/i.test(line)){status.textContent='Сцена запущена. Щёлкните внутри окна.';document.body.dataset.running='true';canvas.focus();}},
+    print:line=>{append(line);if(pending&&line.includes('Spawn Server: '+pending.mapName))pending.spawned=true;if(/client connected at/i.test(line))onConnected();},
     printErr:line=>{append('! '+line)}
   }});
   await engine.init();
@@ -63,6 +122,7 @@ async function run(zip){
   $('game').disabled=false;$('animation').disabled=false;$('start').disabled=!$('game').files.length;$('demo').disabled=false;engine=undefined;
  }
 }
+$('apply-latest').addEventListener('click',applyLatest);
 $('game').addEventListener('change',()=>{$('start').disabled=!$('game').files.length;});
 $('start').addEventListener('click',async()=>run(new Uint8Array(await $('game').files[0].arrayBuffer())));
 $('demo').addEventListener('click',async()=>{

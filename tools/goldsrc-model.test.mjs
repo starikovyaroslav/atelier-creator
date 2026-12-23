@@ -31,3 +31,12 @@ test('rigged model has independent idle and walk sequences and non-root attachme
  const changed=selectModelAnimation(bytes,'walk');assert.equal(new TextDecoder().decode(changed.slice(seq,seq+4)),'walk');
  assert.equal(new TextDecoder().decode(bytes.slice(seq,seq+4)),'idle');
 });
+test('BSP model replacement is fixed-width and does not modify source bytes',async()=>{
+ const {patchLabMapModel}=await import('../src/goldsrc/map.mjs');
+ const {readFile}=await import('node:fs/promises');
+ const raw=new Uint8Array(await readFile(new URL('../wasm-lab/game/maps/atelier_lab.bsp',import.meta.url)));
+ const next=patchLabMapModel(raw,'models/atelier_000012.mdl');
+ const str=new TextDecoder().decode(next),prev=new TextDecoder().decode(raw);
+ assert.equal(raw.length,next.length);assert.ok(str.includes('models/atelier_000012.mdl'));assert.ok(prev.includes('models/atelier_statue.mdl'));
+ assert.throws(()=>patchLabMapModel(raw,'../bad'),/Некорректный/);
+});

@@ -37,7 +37,12 @@ for(const [remote,local,expected] of paths){
 // Apply one explicit local compatibility correction (leave the verified bytes untouched).
 const raw=await readFile(join(runtime,'upstream/generated/xash.original.js'),'utf8');
 if(!raw.includes('module.exports.default = Module'))throw new Error('Unexpected upstream glue');
-await writeFile(join(runtime,'upstream/generated/xash.js'),raw+'\nexport default Module;\n');
+const startMarker='start: () => {';
+if(raw.split(startMarker).length!==2)throw new Error('Unexpected upstream command bridge layout');
+// Emscripten's ccall exists internally but is not exported on this build.
+// Provide a narrow bridge used only for the generated local map names.
+const glue=raw.replace(startMarker,"command: (cmd) => ccall('Cmd_ExecuteString', null, ['string'], [cmd]),\n            "+startMarker);
+await writeFile(join(runtime,'upstream/generated/xash.js'),glue+'\nexport default Module;\n');
 await build({entryPoints:[join(root,'wasm-lab/loader.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'lab.js'),logLevel:'error'});
 await build({entryPoints:[join(root,'src/goldsrc/mdl.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'model-export.js'),logLevel:'error'});
 console.log('WASM Lab ready: npm start → http://127.0.0.1:8765/wasm-lab/');

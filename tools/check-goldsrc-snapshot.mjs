@@ -18,6 +18,10 @@ try{
   };
   await scene.load(base);
   const normal=summary(scene.exportGoldSrcSnapshot({textureSize:64}));
+  // Isolate the tattoo bake from geometry, color and clothing changes.
+  scene.apply({...base,tattoo:'bolt',tattooPlace:'face',tattooOpacity:100,tattooSize:140});
+  const tattoo=summary(scene.exportGoldSrcSnapshot({textureSize:64}));
+  scene.apply(base);
   scene.schedule({...base,height:184,hips:50,eyeTilt:30,skin:'#d8aa86',eyes:'#d4b66b',hair:'#363331',tattoo:'circuit',tattooPlace:'face'});
   const changed=summary(scene.exportGoldSrcSnapshot({textureSize:64}));
   const casual={...base,hairstyle:'afro01'};applyOutfit(casual,'casual');scene.apply(casual);
@@ -25,11 +29,12 @@ try{
   const synthetic={...casual,head:'robot',robotShape:'angular',robotEyes:'visor',robotEars:'antennas',robotMouth:'grille',metal:'#c6a367',glow:'#ff7d6e'};
   scene.apply(synthetic);const robot=summary(scene.exportGoldSrcSnapshot({textureSize:64}));
   const grotesque={...base};applyFacePreset(grotesque,'grin');scene.apply(grotesque);const extreme=summary(scene.exportGoldSrcSnapshot({textureSize:64}));
-  scene.dispose();mount.remove();return {normal,changed,clothes,robot,extreme};
+  scene.dispose();mount.remove();return {normal,tattoo,changed,clothes,robot,extreme};
  });
  for(const item of Object.values(report)){assert.equal(item.finite,true);assert.ok(item.meshes>0&&item.textures>0);assert.ok(item.minZ>-3&&item.maxZ<110);}
  assert.notEqual(report.changed.checksum,report.normal.checksum);
  assert.notEqual(report.changed.textureChecksum,report.normal.textureChecksum);
+ assert.equal(report.tattoo.checksum,report.normal.checksum);assert.notEqual(report.tattoo.textureChecksum,report.normal.textureChecksum);
  assert.ok(report.changed.maxZ>report.normal.maxZ);
  assert.ok(report.clothes.names.includes('casualTop')&&report.clothes.names.includes('casualBottom')&&report.clothes.names.includes('boots'));
  assert.ok(report.robot.meshes>report.clothes.meshes);

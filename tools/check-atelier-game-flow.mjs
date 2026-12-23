@@ -32,7 +32,20 @@ try {
  assert.equal(await lab.evaluate(()=>window.atelierLabError),undefined);
  assert.equal(await lab.locator('body').getAttribute('data-appearance'),'custom');
  await lab.waitForTimeout(2000);await lab.locator('canvas').screenshot({path:output+'/game.png'});
- await lab.close();await page.bringToFront();assert.equal(await height.inputValue(),'177');
+ const oldRevision=await lab.locator('body').getAttribute('data-revision');
+ await page.bringToFront();assert.equal(await height.inputValue(),'177');
  assert.equal(await page.locator('[data-head="robot"]').getAttribute('aria-pressed'),'true');
- console.log('PASS: real editor controls, failed export recovery, live model handoff, Xash runtime, editor preserved');await writeFile(output+'/result.json',JSON.stringify(saved,null,2));
+ // Change the appearance while the original game tab is still alive.
+ await page.locator('[data-head="human"]').click();await page.locator('#export-goldsrc').click();
+ await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Образ GoldSrc сохранён'),{},{timeout:60000});
+ await lab.bringToFront();await lab.locator('#animation').selectOption('walk');
+ await lab.locator('#apply-latest').click();
+ try{await lab.waitForFunction(prev=>document.body.dataset.running==='true'&&document.body.dataset.revision!==prev,oldRevision,{timeout:35000});}catch(e){console.log('REFRESH STATUS',await lab.locator('#status').textContent());console.log('REFRESH LOG',(await lab.locator('#log').textContent()).slice(-10000));await lab.screenshot({path:output+'/refresh-failed.png'});throw e;}
+ assert.match(await lab.locator('body').getAttribute('data-map'),/^atelier_u/);
+ assert.equal(await lab.locator('body').getAttribute('data-animation'),'walk');
+ assert.match(await lab.locator('#appearance').textContent(),/человек/);
+ await lab.waitForTimeout(1800);await lab.locator('canvas').screenshot({path:output+'/game-refreshed.png'});
+ await lab.close();
+ console.log('PASS: editor UI, failed export recovery, handoff, same-instance model/animation refresh, editor preserved');
+ await writeFile(output+'/result.json',JSON.stringify(saved,null,2));
 }finally{await ctx.close();await browser.close();}

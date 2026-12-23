@@ -126,11 +126,13 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   }
  }
  function focusCapture(){if(ready&&!menuVisible()&&document.pointerLockElement!==canvas)capture.focus({preventScroll:true});}
+ let appliedFx=null;
  function applySettings(){
   if(!settings)return;
   engine.em.command('sensitivity '+fmt(2*settings.sensitivity));
   engine.em.command('default_fov '+fmt(settings.fov));
   engine.em.command('m_pitch '+fmt(settings.invertY?-.022:.022));
+  const fx=settings.atriumEffects!==false;if(fx!==appliedFx){appliedFx=fx;engine.em.command('hive_atrium_fx '+(fx?'1':'0'));}
   audio?.apply?.();writeSettings(settings);
  }
  function pauseShow(){
@@ -149,7 +151,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
     input.addEventListener('input',()=>{settings[key]=type==='checkbox'?input.checked:Number(input.value);applySettings();});
     form.append(row);
    };
-   control('Громкость','volume',0,1,.05);control('Без звука','muted',0,0,0,'checkbox');
+   control('Громкость','volume',0,1,.05);control('Без звука','muted',0,0,0,'checkbox');control('Пар, пыль и декоративный свет','atriumEffects',0,0,0,'checkbox');
    control('Чувствительность мыши','sensitivity',.4,2,.1);control('Угол обзора','fov',75,110,1);
    control('Инверсия мыши','invertY',0,0,0,'checkbox');
    const row=el('label','arrival-setting'),quality=el('select');row.append(el('span','','Разрешение при следующем запуске'),quality);

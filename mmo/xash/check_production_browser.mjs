@@ -138,8 +138,27 @@ async function atriumTest(){
   await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.labReady==='true'&&document.body.dataset.nativePose,{},{timeout:120000});
   assert.equal(await p.locator('body').getAttribute('data-hive-map'),'hive_atrium_vii');assert.equal(await p.locator('#error').textContent(),'');
   const pose=async()=>await p.evaluate(()=>document.body.dataset.labPose.split(',').map(Number));const start=await pose();
-  assert.ok(Math.abs(start[2]-198)<4);await p.waitForTimeout(500);await shot(p,'atrium-entry');
-  await p.locator('canvas').click({position:{x:360,y:240}});
+  assert.ok(Math.abs(start[2]-198)<4);
+  await p.waitForFunction(()=>document.body.dataset.atriumSteamModel==='1'&&document.body.dataset.atriumFx?.split(',').map(Number).slice(0,5).every((v,i)=>i===0?v===1:i===1?v>0&&v<=18:i===2?v>0:i===3?v>0&&v<=4:v>0),{},{timeout:30000});
+  const fxOn=(await p.locator('body').getAttribute('data-atrium-fx')).split(',').map(Number);
+  assert(Math.hypot(fxOn[5]-start[0],fxOn[6]-start[1])<10,'effects culling uses actual native view');
+  await p.locator('canvas').click({position:{x:360,y:240}});await p.waitForTimeout(600);
+  const onPose=await pose();await shot(p,'atrium-entry');await shot(p,'atrium-fx-on');
+  const clip={x:0,y:75,width:720,height:300};const on=await p.screenshot({path:out+'/atrium-particles-on-crop.png',clip});
+  await p.keyboard.press('F8');
+  await p.waitForFunction(()=>{const a=document.body.dataset.atriumFx?.split(',').map(Number);return a&&a[0]===1&&a[1]===0&&a[2]===0&&a[8]===0;},{},{timeout:20000});
+  const particlesOff=(await p.locator('body').getAttribute('data-atrium-fx')).split(',').map(Number);
+  await p.waitForTimeout(1800);const off=await p.screenshot({path:out+'/atrium-particles-off-crop.png',clip});
+  await shot(p,'atrium-particles-off');
+  const stationary=await pose();assert(Math.hypot(stationary[0]-onPose[0],stationary[1]-onPose[1])<3);
+  assert(Math.abs(stationary[3]-onPose[3])<.3&&Math.abs(stationary[4]-onPose[4])<.3,'camera changed during FX comparison');
+  assert.equal(particlesOff[3],fxOn[3],'particle-only comparison preserves accents');
+  assert.notEqual(hash(on),hash(off),'native particle-only frame must visibly change');
+  await p.keyboard.press('F8');await p.waitForFunction(()=>{const a=document.body.dataset.atriumFx?.split(',').map(Number);return a&&a[0]===1&&a[1]>0&&a[1]<=18&&a[8]===1;},{},{timeout:20000});
+  await p.keyboard.press('F7');await p.waitForFunction(()=>{const a=document.body.dataset.atriumFx?.split(',').map(Number);return a&&a[0]===0&&a[1]===0&&a[2]===0;},{},{timeout:20000});
+  const fxOff=(await p.locator('body').getAttribute('data-atrium-fx')).split(',').map(Number);await shot(p,'atrium-fx-off');
+  await p.keyboard.press('F7');await p.waitForFunction(()=>{const a=document.body.dataset.atriumFx?.split(',').map(Number);return a&&a[0]===1&&a[1]>0&&a[1]<=18;},{},{timeout:20000});
+  console.log('ATRIUM_NATIVE_FX',fxOn,fxOff);
   async function walkTo(x,y,tolerance=26){
    for(let i=0;i<100;i++){
     const [px,py,,_,yaw]=await pose(),dx=x-px,dy=y-py;
@@ -166,7 +185,7 @@ async function atriumTest(){
   const upper=await pose();assert.ok(Math.abs(upper[2]-306)<8,'upper floor '+upper);await shot(p,'atrium-upper');
   await walkTo(432,504);await walkTo(0,504);await shot(p,'atrium-bridge');
   const end=await pose();assert.ok(Math.abs(end[2]-306)<8,'bridge '+end);
-  await p.waitForFunction(()=>document.body.dataset.enginePerf,{},{timeout:30000});const perf=await p.locator('body').getAttribute('data-engine-perf');assert.match(await p.locator('.engine-perf').textContent(),/Native engine/);console.log('Software-only native frame samples',perf);assert.deepEqual(errors,[]);assert.equal(socketCount(),0);reports.push({part:'atrium-graybox',perf,start,upper,end,errors});console.log('PASS atrium greybox native route',start,upper,end);
+  await p.waitForFunction(()=>document.body.dataset.enginePerf,{},{timeout:30000});const perf=await p.locator('body').getAttribute('data-engine-perf');assert.match(await p.locator('.engine-perf').textContent(),/Native engine/);console.log('Software-only native frame samples',perf);assert.deepEqual(errors,[]);assert.equal(socketCount(),0);reports.push({part:'atrium-graybox',perf,start,upper,end,fxOn,fxOff,particlesOff,errors});console.log('PASS atrium greybox native route',start,upper,end);
  }catch(e){await shot(p,'atrium-failed');console.log('Atrium failure',await p.locator('body').getAttribute('data-lab-pose'));throw e;}finally{await p.close();}
 }
 try{if(fpsMode==='all'||fpsMode==='fps')await fpsTest();if(fpsMode==='all'||fpsMode==='lab'){await labTest('1',true);await labTest('0',false);}if(fpsMode==='renderer')await labTest('1',false);if(fpsMode==='normals'){await normalTest(false);await normalTest(true);}if(fpsMode==='atrium')await atriumTest();console.log(JSON.stringify(reports,null,2));await writeFile(out+'/report-'+fpsMode+'.json',JSON.stringify(reports,null,2));}finally{await browser.close();}

@@ -1,3 +1,4 @@
+import {loadAtriumFx} from './atrium-fx.mjs';
 import {unzipSync} from 'fflate';
 import {getAppearance,asPlayerModel} from '../../../src/goldsrc/transfer.mjs';
 import {installFPSLookCapture} from './fps-input.mjs';
@@ -109,14 +110,14 @@ async function start(load){
    locateFile:p=>runtime(mappings[p]??p),
    print:s=>{append(s);if(s.includes('HIVE_ARRIVAL_GATE_NATIVE'))document.body.dataset.arrivalGateNative='true';storyRuntime?.onEngineLine(s);
     if(arrivalLift?.observe(s)){const l=arrivalLift.telemetry();Object.assign(document.body.dataset,{arrivalLiftStatus:l.status,arrivalLiftDelta:String(l.delta),arrivalLiftSamples:String(l.count),arrivalLiftMoving:String(l.movingObserved),arrivalLiftStarted:String(l.started)});}
-    if(spaceRequested){const pose=s.match(/HIVE_LAB_POSE ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) (-?\d+)/);if(pose)document.body.dataset.labPose=pose.slice(1).join(',');const light=s.match(/HIVE_LAB_LIGHT (\d)/);if(light)document.body.dataset.labLight=light[1];const trace=s.match(/HIVE_LAB_TRACE ([^\n]+)/);if(trace){document.body.dataset.labTrace=trace[1].replace(/\s+/g,',');document.body.dataset.labTraceSeq=String(Number(document.body.dataset.labTraceSeq||0)+1);}const native=s.match(/HIVE_NATIVE_POSE ([^\n]+)/);if(native)document.body.dataset.nativePose=native[1].replace(/\s+/g,',');const perf=s.match(/HIVE_ENGINE_PERF ([^\n]+)/);if(perf)document.body.dataset.enginePerf=perf[1].replace(/\s+/g,',');}
+    if(spaceRequested){const pose=s.match(/HIVE_LAB_POSE ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) (-?\d+)/);if(pose)document.body.dataset.labPose=pose.slice(1).join(',');const light=s.match(/HIVE_LAB_LIGHT (\d)/);if(light)document.body.dataset.labLight=light[1];const trace=s.match(/HIVE_LAB_TRACE ([^\n]+)/);if(trace){document.body.dataset.labTrace=trace[1].replace(/\s+/g,',');document.body.dataset.labTraceSeq=String(Number(document.body.dataset.labTraceSeq||0)+1);}const native=s.match(/HIVE_NATIVE_POSE ([^\n]+)/);if(native)document.body.dataset.nativePose=native[1].replace(/\s+/g,',');const perf=s.match(/HIVE_ENGINE_PERF ([^\n]+)/);if(perf)document.body.dataset.enginePerf=perf[1].replace(/\s+/g,',');const fx=s.match(/HIVE_ATRIUM_FX ([^\n]+)/);if(fx)document.body.dataset.atriumFx=fx[1].replace(/\s+/g,',');const sprite=s.match(/HIVE_ATRIUM_STEAM_MODEL (0|1)/);if(sprite)document.body.dataset.atriumSteamModel=sprite[1];}
     if(/Can't initialize any renderer/i.test(s)){reloadRequired=true;$('status').textContent='Графический движок не запустился';$('error').textContent='Нет подходящего графического контекста WebGL. Попробуйте открыть игру в Chrome или Edge на компьютере с включённым аппаратным ускорением.';menu?.setBusy(false);$('demo').disabled=false;$('demo').textContent='Попробовать снова';}if(/client connected at/i.test(s)){document.body.dataset.running='true';$('launch').hidden=!gameRequested;status.textContent=soloRequested?'Карта отправлена в одиночный режим…':onlineRequested?'Карта загружена. Подключаемся к серверу…':'Карта загружена. Нажмите на игровую область.';queueMicrotask(()=>{try{for(const cmd of ['con_notifytime 0',...(playerModel&&!bridgeRequested?['thirdperson','cam_idealyaw 0','cam_idealpitch 10','cam_idealdist 96','cam_snapto 1']:[])])engine.em.command(cmd);}catch{/* optional */}
     if(gameRequested){
       engine.em.command('hive_ping');
       createOnlineGame(engine,appearance,canvas,art,{solo:soloRequested,campaign:campaignRequested,resume:resumeMode,settings,audio,applyAppearance:params.get('appearanceEdited')==='1'}).then(game=>{onlineGame=game;game.join();}).catch(e=>{$('error').textContent='Не удалось запустить игру: '+e.message;append(String(e));reloadRequired=true;menu?.setBusy(false);$('demo').disabled=false;status.textContent='Ошибка запуска. Попробуйте войти заново.';});
     }else if(spaceRequested){
       engine.em.command(labRequested?'hive_lab_enable':'hive_space_enable');
-      if(atriumRequested){activateAtriumHero(engine,atriumHero);}
+      if(atriumRequested){activateAtriumHero(engine,atriumHero);if(params.get('effects')==='0'||storyRequested&&settings.atriumEffects===false)engine.em.command('hive_atrium_fx 0');if(params.get('debug')==='1'){engine.em.command('bind F7 hive_atrium_fx_toggle');engine.em.command('bind F8 hive_atrium_particles_toggle');}}
       if(labRequested&&params.get('materialview')==='1'){
        // Fixed camera ONLY for reproducible lab image comparisons, never campaign movement.
        for(const cmd of ['hive_begin','hive_camera 0 240 82 0 90','hive_commit'])engine.em.command(cmd);
@@ -148,7 +149,7 @@ async function start(load){
     write(fs,'/rodir/valve/materials/maps/'+mapName+'.bsp/'+file,data);
    }
   }
-  if(atriumRequested)atriumHero=await loadAtriumHero(fs);
+  if(atriumRequested){atriumHero=await loadAtriumHero(fs);await loadAtriumFx(fs);}
   write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);document.body.dataset.hiveMap=mapName;
   write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'+(spaceRequested?'bind e +use\nbind l hive_lab_light\n':'')));
   fs.chdir('/rodir');engine.main();

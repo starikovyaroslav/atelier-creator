@@ -4,6 +4,7 @@
 #include "entity_types.h"
 #include "ref_params.h"
 #include "hive_client.h"
+#include "hive_atrium_fx_layout.h"
 #include "r_studioint.h"
 #include "r_efx.h"
 #include "event_api.h"
@@ -40,6 +41,23 @@ bool arrivalLookMode=false,arrivalLookEnabled=false;float arrivalLookAfter=0;
 float lastLabTelemetry=-1;
 float labFrameMs[120]={};int labFrameCount=0;
 float labEye[3]={},labAngles[3]={};
+constexpr int kMaxAtriumPuffs=18;
+struct AtriumPuff { float born=-100,life=0,origin[3]={},vel[3]={},scale=1; };
+AtriumPuff puffs[kMaxAtriumPuffs];
+cl_entity_t puffEntities[kMaxAtriumPuffs]={};
+model_t *steamModel=nullptr;
+int steamIndex=0;
+bool steamAttempted=false,atriumFxEnabled=true,atriumParticlesEnabled=true;
+float fxLastEmit[3]={-100,-100,-100},fxLastDust=-100,fxLastReport=-100,fxClock=-100;
+int fxDustCount=0,fxLightCount=0;
+const float* renderEye(){return enabled?active.origin:labEye;}
+float distanceSquared(const float* a,const float* b){float d=0;for(int i=0;i<3;i++){float v=a[i]-b[i];d+=v*v;}return d;}
+void resetAtriumFx(){
+    for(auto &p:puffs)p=AtriumPuff();
+    for(float &t:fxLastEmit)t=-100;
+    fxLastDust=fxLastReport=fxClock=-100;fxDustCount=fxLightCount=0;
+    steamModel=nullptr;steamIndex=0;steamAttempted=false;atriumFxEnabled=true;atriumParticlesEnabled=true;
+}
 cl_entity_t visible[kSlots]={};
 char loadedName[kSlots][64]={};
 bool number(const char *text,float &value) {
@@ -131,7 +149,7 @@ void drawAtmosphere(){
     }
 }
 void labEnable(){labEnabled=true;labMaterialLighting=true;atriumLighting=false;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
-void spaceEnable(){labEnabled=true;labMaterialLighting=false;atriumLighting=true;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
+void spaceEnable(){labEnabled=true;labMaterialLighting=false;atriumLighting=true;resetAtriumFx();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
 pmtrace_t traceNativeTo(float *end){
     pmtrace_t trace={};
     auto *ev=gEngfuncs.pEventAPI;
@@ -170,17 +188,106 @@ void drawLabLight(){
     dl->radius=380;dl->color.r=205;dl->color.g=210;dl->color.b=180;
     dl->die=gEngfuncs.GetClientTime()+.2f;dl->decay=0;dl->minlight=0;
 }
+void setAtriumFx(){
+    if(!labEnabled||!atriumLighting||gEngfuncs.Cmd_Argc()!=2)return;
+    float value;if(!number(arg(1),value)||(value!=0&&value!=1))return;
+    atriumFxEnabled=value==1;
+    if(!atriumFxEnabled)for(auto &p:puffs)p=AtriumPuff();
+    gEngfuncs.Con_Printf("HIVE_ATRIUM_FX_MODE %d\n",atriumFxEnabled?1:0);
+}
+void toggleAtriumFx(){
+    if(!labEnabled||!atriumLighting)return;
+    atriumFxEnabled=!atriumFxEnabled;
+    if(!atriumFxEnabled)for(auto &p:puffs)p=AtriumPuff();
+    gEngfuncs.Con_Printf("HIVE_ATRIUM_FX_MODE %d\n",atriumFxEnabled?1:0);
+}
+void toggleAtriumParticles(){
+    if(!labEnabled||!atriumLighting)return;
+    atriumParticlesEnabled=!atriumParticlesEnabled;
+    if(!atriumParticlesEnabled)for(auto &p:puffs)p=AtriumPuff();
+    gEngfuncs.Con_Printf("HIVE_ATRIUM_PARTICLES_MODE %d\n",atriumParticlesEnabled?1:0);
+}
 void drawAtriumLights(){
     if(!labEnabled||!atriumLighting||!gEngfuncs.pEfxAPI)return;
-    const float positions[4][3]={{-594,-684,242},{-594,-144,242},{-594,324,242},{594,-324,242}};
+    constexpr float positions[4][3]={{-594,-684,242},{-594,-144,242},{-594,324,242},{594,-324,242}};
+    const float* eye=renderEye();const float now=gEngfuncs.GetClientTime();
+    fxLightCount=0;
     for(int i=0;i<4;i++){
+        if(distanceSquared(positions[i],eye)>740*740)continue;
         dlight_t *dl=gEngfuncs.pEfxAPI->CL_AllocDlight(9300+i);if(!dl)continue;
         for(int k=0;k<3;k++)dl->origin[k]=positions[i][k];
         dl->radius=235;dl->color.r=236;dl->color.g=165;dl->color.b=85;
-        dl->die=gEngfuncs.GetClientTime()+.2f;dl->decay=0;dl->minlight=0;
+        dl->die=now+.2f;dl->decay=0;dl->minlight=0;++fxLightCount;
+    }
+    if(!atriumFxEnabled)return;
+    for(int i=0;i<4;i++){
+        const auto &a=kAtriumAccents[i];const float range=a.radius+350;
+        if(distanceSquared(a.origin,eye)>range*range||fxLightCount>=4)continue;
+        dlight_t *dl=gEngfuncs.pEfxAPI->CL_AllocDlight(9310+i);if(!dl)continue;
+        for(int k=0;k<3;k++)dl->origin[k]=a.origin[k];
+        dl->radius=a.radius;
+        dl->color.r=static_cast<unsigned char>(a.rgb[0]);dl->color.g=static_cast<unsigned char>(a.rgb[1]);dl->color.b=static_cast<unsigned char>(a.rgb[2]);
+        dl->die=now+.2f;dl->decay=0;dl->minlight=0;++fxLightCount;
     }
 }
-void clear(){arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
+void spawnAtriumPuff(int id,float now){
+    for(auto &p:puffs){
+        if(now<p.born+p.life)continue;
+        const auto &v=kAtriumVents[id];p.born=now;p.life=2.65f;
+        p.scale=gEngfuncs.pfnRandomFloat(.70f,.95f);
+        for(int i=0;i<3;i++){p.origin[i]=v.origin[i]+gEngfuncs.pfnRandomFloat(-5,5);p.vel[i]=v.direction[i]*27+gEngfuncs.pfnRandomFloat(-3,3);}
+        return; // bounded pool, never catch up missed emissions.
+    }
+}
+void drawAtriumFx(){
+    if(!labEnabled||!atriumLighting||!gEngfuncs.pEfxAPI)return;
+    const float now=gEngfuncs.GetClientTime();const float* eye=renderEye();
+    if(now<fxClock){for(auto &p:puffs)p=AtriumPuff();for(float &t:fxLastEmit)t=-100;fxLastDust=fxLastReport=-100;}
+    fxClock=now;int submitted=0,nearVents=0;
+    if(atriumFxEnabled&&atriumParticlesEnabled){
+        if(!steamAttempted){
+            steamAttempted=true;
+            const char *path="sprites/hive/atrium_steam.spr";
+            steamModel=gEngfuncs.CL_LoadModel(path,&steamIndex);
+            if(!steamModel&&IEngineStudio.Mod_ForName)steamModel=IEngineStudio.Mod_ForName(path,0);
+            gEngfuncs.Con_Printf("HIVE_ATRIUM_STEAM_MODEL %d\n",steamModel?1:0);
+        }
+        for(int i=0;i<3;i++){
+            if(distanceSquared(kAtriumVents[i].origin,eye)>720*720)continue;
+            ++nearVents;
+            if(steamModel&&now-fxLastEmit[i]>=.48f){fxLastEmit[i]=now;spawnAtriumPuff(i,now);}
+        }
+        for(int i=0;i<kMaxAtriumPuffs;i++){
+            const auto &p=puffs[i];const float age=now-p.born;if(!steamModel||age<0||age>=p.life)continue;
+            const float u=age/p.life;
+            cl_entity_t &e=puffEntities[i];e=cl_entity_t{};
+            e.model=steamModel;e.index=1200+i;e.curstate.modelindex=steamIndex;
+            e.curstate.rendermode=kRenderTransTexture;
+            e.curstate.renderamt=static_cast<int>(220*std::min(1.0f,u*7.0f)*(1-u)*(1-u));
+            e.curstate.rendercolor.r=185;e.curstate.rendercolor.g=194;e.curstate.rendercolor.b=191;
+            e.curstate.scale=p.scale+u*1.65f;e.curstate.framerate=0;e.curstate.frame=0;
+            for(int j=0;j<3;j++){e.origin[j]=p.origin[j]+p.vel[j]*age;e.curstate.origin[j]=e.origin[j];}
+            if(distanceSquared(e.origin,eye)>790*790||e.curstate.renderamt<2)continue;
+            if(gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e))++submitted;
+        }
+        if(now-fxLastDust>=.28f){
+            fxLastDust=now;
+            for(const auto &origin:kAtriumDust){
+                if(distanceSquared(origin,eye)>375*375)continue;
+                particle_t *p=gEngfuncs.pEfxAPI->R_AllocParticle(steamParticle);if(!p)continue;
+                p->type=pt_clientcustom;p->die=now+1.6f;
+                for(int k=0;k<3;k++){p->org[k]=origin[k]+gEngfuncs.pfnRandomFloat(-28,28);p->vel[k]=gEngfuncs.pfnRandomFloat(-8,8);}
+                p->color=gEngfuncs.pEfxAPI->R_LookupColor(137,151,145);gEngfuncs.pEfxAPI->R_GetPackedColor(&p->packedColor,p->color);++fxDustCount;
+            }
+        }
+    }
+    if(now-fxLastReport>=2.0f){
+        fxLastReport=now;
+        gEngfuncs.Con_Printf("HIVE_ATRIUM_FX %d %d %d %d %d %.1f %.1f %.1f %d\n",atriumFxEnabled?1:0,submitted,fxDustCount,fxLightCount,nearVents,eye[0],eye[1],eye[2],atriumParticlesEnabled?1:0);
+        fxDustCount=0;
+    }
+}
+void clear(){resetAtriumFx();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
 
 void Hive_Init(){
@@ -198,6 +305,9 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_arrival_camera",arrivalCameraUpdate);
     gEngfuncs.pfnAddCommand("hive_clear",clear);
     gEngfuncs.pfnAddCommand("hive_atmosphere",setAtmosphere);
+    gEngfuncs.pfnAddCommand("hive_atrium_fx",setAtriumFx);
+    gEngfuncs.pfnAddCommand("hive_atrium_fx_toggle",toggleAtriumFx);
+    gEngfuncs.pfnAddCommand("hive_atrium_particles_toggle",toggleAtriumParticles);
     gEngfuncs.pfnAddCommand("hive_lab_enable",labEnable);
     gEngfuncs.pfnAddCommand("hive_space_enable",spaceEnable);
     gEngfuncs.pfnAddCommand("hive_lab_light",labLight);
@@ -232,15 +342,15 @@ void Hive_LabTelemetry(ref_params_s *params){
     gEngfuncs.Con_Printf("HIVE_NATIVE_POSE %.2f %.2f %.2f %.2f %.2f %.2f %d\n",params->simorg[0],params->simorg[1],params->simorg[2],params->cl_viewangles[0],params->cl_viewangles[1],params->viewheight[2],params->onground);
 }
 void Hive_DrawActors(){
-    drawLabLight();drawAtriumLights();
+    drawLabLight();drawAtriumLights();drawAtriumFx();
     if(!enabled&&!nativeActors)return;
     drawAtmosphere();
     int loadedThisFrame=0;
     for(int i=0;i<kSlots;i++){
         const Actor &a=i<kDynamic?active.actors[i]:staticActors[i-kDynamic];if(!a.present)continue;
         if(i>=kDynamic){
-          const float dx=a.position[0]-active.origin[0],dy=a.position[1]-active.origin[1];
-          if(dx*dx+dy*dy>1600*1600)continue;
+          const float* eye=renderEye();
+          if(distanceSquared(a.position,eye)>1600*1600)continue;
         }
         cl_entity_t &e=visible[i];
         if(!e.model||std::strcmp(loadedName[i],a.model)){

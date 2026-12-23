@@ -76,5 +76,7 @@ if args.include_atrium:
     hero=XASH / '.build/atrium-hero'
     if not (hero/'manifest.json').is_file():raise SystemExit('Build Atrium hero props first: npm run hive:build:atrium-hero')
     shutil.copytree(hero,out/'xash/atrium/hero')
+    subprocess.run(['python3',str(XASH/'build_atrium_fx.py')],cwd=ROOT,check=True)
+    shutil.copytree(XASH/'.build/atrium-fx',out/'xash/atrium/fx')
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
 print('Solo site prepared:', out)

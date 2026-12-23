@@ -236,6 +236,18 @@ def generate(out):
             B([x+dx-1.1,x+dx+1.1],[z-.94,z+.94],[2.10,2.25],'AT_STEEL')
             for edge in (-1.0,1.0):
                 B([x+dx+edge-.09,x+dx+edge+.09],[z-1.06,z+1.06],[.06,2.19],'AT_RAIL')
+    # Real exhaust fixtures at the exact native plume emitters. Place
+    # bodies outside all published walk/interaction corridors.
+    for vent in LAYOUT['atmosphere']['ventEmitters']:
+        x,top,z=vent['origin'];floor=vent['floor']
+        B([x-.60,x+.60],[z-.52,z+.52],[floor,top-.24],'AT_STEEL')
+        B([x-.70,x+.70],[z-.61,z+.61],[floor+.08,floor+.21],'AT_BRASS')
+        B([x-.69,x+.69],[z-.61,z+.61],[top-.25,top-.13],'AT_STEEL')
+        B([x-.56,x+.56],[z-.46,z+.46],[top-.13,top-.08],'AT_PAINT')
+        for dx in (-.43,-.21,0,.21,.43):
+            B([x+dx-.034,x+dx+.034],[z-.46,z+.46],[top-.08,top+.015],'AT_RAIL')
+        # Small maintenance indicator and flange are recognizable at eye height.
+        B([x-.36,x+.36],[z+.51,z+.57],[floor+.30,floor+.45],'AT_COOL')
     details=world[detail_start:];del world[detail_start:]
     # Upper/lower cargo masses make the vertical scale readable.
     for x,z in [(-5,-18),(1,-21),(9,14),(4,1)]:

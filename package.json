@@ -18,6 +18,7 @@
     "assets:prepare": "python3 tools/prepare_assets.py",
     "hive:build:atrium-hero": "node mmo/xash/build_atrium_hero.mjs",
     "hive:test:atrium-hero": "node --test mmo/xash/check_atrium_hero.mjs",
+    "hive:test:atrium-fx": "python3 mmo/xash/build_atrium_fx.py && node --test mmo/xash/check_atrium_fx.mjs",
     "hive:xash:prepare": "node mmo/xash/prepare_runtime.mjs",
     "hive:test:map": "python3 mmo/xash/test_map.py",
     "hive:test:xash": "node mmo/xash/check_runtime.mjs",

@@ -64,6 +64,7 @@ try{
  const liftDelta=Number(await p.locator('body').getAttribute('data-arrival-lift-delta'));assert(Math.abs(liftDelta-162)<=4);
  console.log('NATIVE_LIFT',introResult,liftDelta,await p.locator('body').getAttribute('data-arrival-lift-samples'));
 await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.querySelector('#log').textContent),{},{timeout:30000});
+ await p.waitForFunction(()=>{const a=document.body.dataset.atriumFx?.split(',').map(Number);return document.body.dataset.atriumSteamModel==='1'&&a&&a[0]===1&&a[1]>0&&a[1]<=18&&a[3]<=4;},{},{timeout:30000});
  await p.waitForFunction(()=>document.body.dataset.atriumHeroCount==='2'&&/HIVE_ACTOR_LOADED models\/hive\/atrium_archive_console.mdl/.test(document.querySelector('#log').textContent)&&/HIVE_ACTOR_LOADED models\/hive\/atrium_service_sign.mdl/.test(document.querySelector('#log').textContent),{},{timeout:30000});
 
  await p.waitForFunction(()=>/HIVE_NORMAL_LOADED[^\n]*AT_COOL_normal/i.test(document.querySelector('#log').textContent)&&document.querySelector('#log').textContent.includes('HIVE_NORMAL_SHADER_ACTIVE'),{},{timeout:20000});
@@ -107,6 +108,9 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.locator('.arrival-pause:not([hidden])').waitFor({timeout:20000});
  await p.getByLabel('Без звука').check();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.campaign.settings.v1')).muted),true);
  await p.getByLabel('Без звука').uncheck();
+ await p.getByLabel('Пар, пыль и декоративный свет').uncheck();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.campaign.settings.v1')).atriumEffects),false);
+ await p.waitForFunction(()=>document.body.dataset.atriumFx?.split(',')[0]==='0',{},{timeout:20000});
+ await p.getByLabel('Пар, пыль и декоративный свет').check();await p.waitForFunction(()=>{const a=document.body.dataset.atriumFx?.split(',').map(Number);return a&&a[0]===1&&a[1]>0;},{},{timeout:20000});
  await p.getByRole('button',{name:'Вернуться в игру'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();await p.waitForTimeout(250);const afterPause=await pose();assert(angleDelta(afterPause[4],beforePause[4])<1.2&&angleDelta(afterPause[3],beforePause[3])<1.2,'pause caused look drift');
  // Align
  // with the corridor by actual keyboard look, not by writing view state.
@@ -196,5 +200,5 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);assert.equal(sockets,0);assert.deepEqual(errors,[]);
- await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+ await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,nativeAtmosphere:true,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

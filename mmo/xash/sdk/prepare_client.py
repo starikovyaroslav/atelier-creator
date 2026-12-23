@@ -1,5 +1,7 @@
 """Install the original Hive bridge into a local SDK checkout. No SDK code is vendored."""
 import argparse
+import json
+import math
 from pathlib import Path
 import shutil
 import subprocess
@@ -11,6 +13,20 @@ def edit(path,needle,replacement):
     if replacement in s:return
     if s.count(needle)!=1:raise ValueError(f"Unexpected pinned SDK source: {path.name}")
     path.write_text(s.replace(needle,replacement))
+def fx_header(layout):
+    fx=layout['atmosphere']; scale=layout['unitsPerMeter']
+    if scale!=36 or len(fx['ventEmitters'])!=3 or len(fx['dustEmitters'])!=4 or len(fx['accentLights'])!=4:
+        raise ValueError('Unexpected Atrium effects layout')
+    def nums(values):
+        if not all(isinstance(v,(int,float)) and math.isfinite(v) and abs(v)<8192 for v in values):raise ValueError('Invalid native effect geometry')
+        return '{'+','.join(f'{v:.5f}f' for v in values)+'}'
+    def xyz(v):return nums([v[0]*scale,-v[2]*scale,v[1]*scale])
+    def direction(v):return nums([v[0],-v[2],v[1]])
+    vents=',\n'.join('{'+xyz(v['origin'])+','+direction(v['direction'])+'}' for v in fx['ventEmitters'])
+    dust=',\n'.join(xyz(v) for v in fx['dustEmitters'])
+    lights=',\n'.join('{'+xyz(v['origin'])+','+f"{v['radius']*scale:.5f}f"+','+nums(v['rgb'])+'}' for v in fx['accentLights'])
+    return '// Generated from original atrium-layout.json. Do not edit.\n#pragma once\nstruct AtriumVent {float origin[3],direction[3];};\nstruct AtriumAccent {float origin[3],radius,rgb[3];};\nconstexpr AtriumVent kAtriumVents[]={'+vents+'};\nconstexpr float kAtriumDust[][3]={'+dust+'};\nconstexpr AtriumAccent kAtriumAccents[]={'+lights+'};\n'
+
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("sdk",type=Path)
@@ -20,6 +36,7 @@ def main():
         raise ValueError("Unexpected hlsdk-portable revision")
     cl=sdk/"cl_dll"
     for file in ("hive_client.cpp","hive_client.h"):shutil.copyfile(HERE/file,cl/file)
+    (cl/'hive_atrium_fx_layout.h').write_text(fx_header(json.loads((HERE.parent/'view/atrium-layout.json').read_text())))
     for file in ("cdll_int.cpp","entity.cpp","view.cpp"):
         edit(cl/file,'#include "hud.h"','#include "hud.h"\n#include "hive_client.h"')
     edit(cl/"cdll_int.cpp",'\tEV_HookEvents();','\tEV_HookEvents();\n\tHive_Init();')

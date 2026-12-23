@@ -1,6 +1,7 @@
 """Pack the owner-private standalone web build, without any Valve game archive."""
 import argparse
 import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,6 +27,9 @@ if args.renderer_candidate:
 out = args.output.resolve()
 if out.exists() and any(out.iterdir()):
     raise SystemExit('Output must be empty; use a new build directory')
+# Prevent stale JS from a previous prepared runtime entering a deploy.
+# This local bundle step never downloads or changes the WASM candidates.
+subprocess.run(['node', str(XASH / 'bundle_runtime.mjs')], cwd=ROOT, check=True)
 out.mkdir(parents=True, exist_ok=True)
 def put(source, destination):
     dest = out / destination

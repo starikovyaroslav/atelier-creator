@@ -4,7 +4,7 @@ import {readFile,writeFile,mkdir,rename,rm} from 'node:fs/promises';
 import {dirname,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import {build} from 'esbuild';
+import {bundleRuntime} from './bundle_runtime.mjs';
 const root=fileURLToPath(new URL('./',import.meta.url));
 const runtime=join(root,'view/runtime');
 const commit='c8ad29e278d18572d24f56aebd51259423180962';
@@ -44,6 +44,5 @@ if(raw.split(startMarker).length!==2)throw new Error('Unexpected upstream comman
 // Provide a narrow bridge used only for the generated local map names.
 const glue=raw.replace(startMarker,"command: (cmd) => ccall('Cmd_ExecuteString', null, ['string'], [cmd]),\n            "+startMarker);
 await writeFile(join(runtime,'upstream/generated/xash.js'),glue+'\nexport default Module;\n');
-await build({entryPoints:[join(root,'view/loader.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'hive.js'),logLevel:'error'});
-await build({entryPoints:[join(root,'../../src/goldsrc/mdl.mjs')],bundle:true,format:'esm',platform:'browser',outfile:join(runtime,'model-export.js'),logLevel:'error'});
+await bundleRuntime();
 console.log('Hive map runtime ready: python mmo/server.py → http://127.0.0.1:8766/xash/');

@@ -217,7 +217,7 @@ def create_app():
     async def xash_map(req):
         if not has_preview_access(req): raise web.HTTPUnauthorized(text='Введите код сектора')
         name=req.match_info.get('mapname','hive_sector_07.bsp')
-        if name not in {'hive_sector_07.bsp','hive_sector_07_art.bsp'}: raise web.HTTPNotFound()
+        if name not in {'hive_sector_07.bsp','hive_sector_07_art.bsp','hive_sector_07_rpg.bsp'}: raise web.HTTPNotFound()
         path=xash/'.build'/name
         if not path.is_file(): raise web.HTTPNotFound(text='Сначала соберите BSP: python mmo/xash/build_map.py --tools PATH')
         return web.FileResponse(path)
@@ -231,6 +231,8 @@ def create_app():
         if name not in {'hive.js','model-export.js'} and not has_preview_access(req): raise web.HTTPUnauthorized(text='Введите код сектора')
         return web.FileResponse(path)
     app.router.add_get('/xash/',xash_index)
+    async def campaign_css(req): return web.FileResponse(xash/'view/campaign.css')
+    app.router.add_get('/xash/campaign.css',campaign_css)
     app.router.add_post('/xash/auth',xash_auth)
     async def xash_art(req):
         if not has_preview_access(req): raise web.HTTPUnauthorized(text='Введите код сектора')
@@ -239,7 +241,7 @@ def create_app():
         path=xash/'.build/art'/name
         if not path.is_file(): raise web.HTTPNotFound()
         return web.FileResponse(path)
-    app.router.add_get(r'/xash/{mapname:hive_sector_07(?:_art)?\.bsp}',xash_map)
+    app.router.add_get(r'/xash/{mapname:hive_sector_07(?:_art|_rpg)?\.bsp}',xash_map)
     app.router.add_get('/xash/art/{name}',xash_art)
     app.router.add_get('/xash/runtime/{name}',xash_runtime)
     app.router.add_get('/',index)

@@ -59,7 +59,7 @@ export function createQuests(scene, send) {
    if(!state?.target||!allowed||performance.now()-sentAt<350)return;
    sentAt=performance.now();send({type:'quest',target:state.target.id});
  }
- action.addEventListener('click',interact);
+ action.addEventListener('click',()=>{interact();if(document.body.classList.contains('campaign-running')&&!document.querySelector('.camp-modal:not([hidden])'))document.querySelector('#canvas')?.focus();});
  window.addEventListener('keydown',e=>{
    if(root.hidden||e.repeat||['INPUT','TEXTAREA'].includes(document.activeElement?.tagName)||document.activeElement?.isContentEditable)return;
    if(e.code==='KeyF'&&allowed){e.preventDefault();interact()}

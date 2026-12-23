@@ -58,7 +58,7 @@ export class CampaignWorld extends SoloWorld{
   if(options.resume){
    if(loaded.status!=='ready'){this.emit({type:'denied',message:'Сохранение недоступно. Начните новую игру.'});this.player=null;return;}
    const {player,progress}=loaded.save;this.progress=copy(progress);
-   Object.assign(this.player,player,{id:'solo',y:0,vy:0,move:[0,0],pose:'idle',kneeling:false,running:false,jumpPending:false});
+   Object.assign(this.player,player,options.applyAppearance?{appearance:options.appearance}:{},{id:'solo',y:0,vy:0,move:[0,0],pose:'idle',kneeling:false,running:false,jumpPending:false});
    if(!this.canOccupy(this.player.x,this.player.z))Object.assign(this.player,{x:0,z:8,y:0});
   }
   this.emit({type:'welcome',id:'solo',tick:.05});
@@ -212,7 +212,7 @@ export class CampaignWorld extends SoloWorld{
   }
   super.tick(dt);
   if(this.stage==='cargo'&&this.target()?.id!==this.lastTarget){this.lastTarget=this.target()?.id;this.emit(this.snapshot());}
-  if(this.elapsed-this.lastRosterAt>=1){this.lastRosterAt=this.elapsed;this.emitRoster();}
+  if(this.elapsed-this.lastRosterAt>=.25){this.lastRosterAt=this.elapsed;this.emitRoster();}
  }
 }
 export class CampaignSocket extends SoloSocket {static World=CampaignWorld;}

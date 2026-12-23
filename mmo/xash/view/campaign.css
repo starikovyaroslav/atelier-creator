@@ -1,0 +1,71 @@
+/* Owner-private RPG presentation. Scoped to campaign, legacy solo and multiplayer remain unchanged. */
+body.camp-game{--camp-gold:#e1bc75;--camp-ink:#0d1214;--camp-paper:#e9e4d5;--camp-line:#6d6049;--camp-muted:#aeb5b2;--camp-surface:#141a1deF;font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--camp-paper)}
+body.camp-game canvas{touch-action:none}
+body.camp-game header{padding:14px 18px;align-items:center;background:linear-gradient(180deg,#080d10e8,transparent)}
+body.camp-game header b{font-size:24px;letter-spacing:.12em;color:var(--camp-gold)}
+body.camp-game header .mode{font-size:11px;letter-spacing:.1em;color:#c9c5b6}
+body.camp-game #launch{background:radial-gradient(ellipse at 75% 24%,#30423c70,transparent 45%),radial-gradient(ellipse at 25% 80%,#58402955,transparent 46%),repeating-linear-gradient(0deg,#11171955 0px,#11171955 2px,transparent 2px,transparent 6px),#0c1114;padding:70px 16px 20px;overflow:auto;align-items:center}
+body.camp-game #launch .panel{width:min(620px,100%);max-height:100%;overflow:auto;background:linear-gradient(135deg,#182024,#101719);border:1px solid #9c8458;padding:clamp(20px,5vw,40px);box-shadow:0 18px 80px #0009;position:relative}
+body.camp-game #launch .panel::before{position:absolute;content:'';inset:5px;border:1px solid #6b583540;pointer-events:none}
+body.camp-game #launch .panel>small,.camp-kicker{color:#bca575;letter-spacing:.13em;font-weight:700;font-size:12px;line-height:1.5}
+body.camp-game #launch h1{font-size:clamp(32px,7vw,64px);letter-spacing:.07em;color:#e4c78b;line-height:.94;margin:18px 0}
+body.camp-game #launch .camp-subtitle{font-size:20px;font-weight:650;margin:0 0 15px;color:#dbd4c1}
+body.camp-game #launch .panel p{line-height:1.5;font-size:16px}
+body.camp-game .camp-menu-actions{display:grid;gap:9px;margin:18px 0}
+body.camp-game .camp-menu-actions button{font-size:16px;min-height:48px;text-align:left;padding:12px 16px;background:#232c2d;border:1px solid #5c655e;border-radius:3px}
+body.camp-game #demo,.camp-primary{background:#c8a363!important;color:#111719!important;border-color:#e2bd78!important;font-weight:750}
+body.camp-game #continue-game:not(:disabled){border-color:#b99458;color:#f3dbad}
+body.camp-game .camp-menu-actions button:disabled{opacity:.4;cursor:not-allowed}
+body.camp-game .join-fields{margin:12px 0}
+body.camp-game .join-fields input{height:43px;border-color:#5f655b;background:#111a1e}
+body.camp-game .join-fields label{font-size:13px;color:#bdc3bd}
+body.camp-game .camp-save-note{font-size:13px!important;color:#adbab4!important;margin:5px 0;line-height:1.4!important}
+body.camp-game #error:not(:empty){border:1px solid #b16e58;color:#ffd7c8;background:#3f211b;padding:12px;margin-top:12px}
+body.camp-game #status{font-size:13px}
+body.camp-game:not(.campaign-running) .bottom{display:none}
+body.camp-game.campaign-running .bottom{padding:8px 14px;pointer-events:none;font-size:12px;bottom:0}
+body.camp-game.campaign-running .bottom details{display:none}
+body.camp-game.campaign-running .bottom .keys{display:none}
+body.camp-game #online-panel{display:none!important}
+.camp-hud{position:absolute;left:16px;top:67px;z-index:3;max-width:245px;background:linear-gradient(90deg,#101719e8,#141a1cb0);border-left:2px solid #ad925d;padding:10px 12px;pointer-events:none;display:grid;gap:3px}
+.camp-player{font-size:21px;line-height:1.1;color:#e7dcc7}.camp-rep{font-size:12px;color:#c2cdc2;line-height:1.4}.camp-save-state{font-size:12px;margin:2px 0;color:#9eb4a0}
+body.camp-game .quest-hud{top:65px;right:16px;max-width:270px;width:min(270px,46vw);background:#10171beb;border:1px solid #8b7654;box-shadow:0 5px 20px #0008;padding:12px}
+body.camp-game .quest-title{font-size:17px!important;color:#dfc487}
+body.camp-game .quest-detail{font-size:14px!important;line-height:1.4}
+body.camp-game .quest-action{min-height:38px;font-weight:700}
+body.camp-game .quest-action.in-range{background:#d3b36c;color:#161c1d;border-color:#d3b36c}
+body.camp-game .quest-journal{max-height:45vh;overflow:auto}
+body.camp-game .npc-hud{z-index:4}
+.camp-tools{position:absolute;bottom:35px;left:16px;display:flex;gap:6px;z-index:4;flex-wrap:wrap;max-width:77vw}
+.camp-btn,.camp-option,.camp-node{border:1px solid #74694d;border-radius:3px;background:#20282a;color:#f0ede2;padding:10px 14px;font:inherit;cursor:pointer;touch-action:manipulation}
+.camp-tools .camp-btn{font-size:13px;padding:8px 12px;min-height:36px;background:#101719ed}
+.camp-btn:hover,.camp-option:hover,.camp-node:hover{border-color:#e1bc75;background:#303a3a}
+.camp-btn:disabled,.camp-node:disabled{cursor:not-allowed;opacity:.45}
+.camp-btn:focus-visible,.camp-option:focus-visible,.camp-node:focus-visible,.camp-close:focus-visible{outline:2px solid #e1bc75;outline-offset:2px}
+.camp-toast{position:absolute;bottom:94px;left:50%;transform:translateX(-50%);width:max-content;max-width:min(620px,83vw);background:#151b1be8;border:1px solid #a28a55;color:#eddfb5;padding:11px 16px;z-index:4;font-size:14px;line-height:1.45;text-align:center;pointer-events:none}
+.camp-modal{position:absolute;inset:0;display:grid;place-items:center;z-index:12;background:#060a0dd9;padding:18px;overflow:auto}
+.camp-dialog{width:min(620px,100%);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#222c2d,#12191d);border:1px solid #af965e;box-shadow:0 18px 50px #0009;padding:22px;position:relative}
+.camp-dialog-head{display:grid;gap:4px;padding-right:42px;border-bottom:1px solid #524a35;padding-bottom:12px;margin-bottom:16px}
+.camp-heading{font-size:clamp(23px,4vw,32px);line-height:1.1;margin:0;color:#e4c78a}
+.camp-close{position:absolute;right:13px;top:12px;height:38px;width:38px;font:26px/1 system-ui;border:1px solid #776346;background:#171f22;color:#efe8d4;cursor:pointer}
+.camp-content{display:grid;gap:12px;font-size:16px;line-height:1.5}.camp-content p{margin:0}
+.camp-options{display:grid;gap:9px}.camp-option{display:grid;gap:5px;text-align:left;min-height:55px;background:#182124;border-left:3px solid #a98f55;font-weight:650;color:#f3e6c4}.camp-option small{font-size:14px;color:#c1c8c4;font-weight:400;line-height:1.4}
+.camp-chain{display:flex;gap:6px;flex-wrap:wrap}.camp-slot{flex:1;min-width:80px;min-height:45px;display:grid;place-items:center;border:1px dashed #ad925d;font-size:14px;color:#dcceaa;background:#121b1f;padding:5px}
+.camp-node{min-height:40px;text-align:left}.camp-hint{padding:10px 12px;border-left:3px solid #68a29a;background:#19302c;color:#cbe0d8}.camp-feedback{color:#ffb89b;font-size:15px;line-height:1.35;margin:12px 0 0}.camp-feedback:empty{display:none}
+.camp-inventory{display:grid;gap:9px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.camp-item{background:#11191d;border:1px solid #515c54;padding:11px;display:grid;gap:5px}.camp-item h3{font-size:17px;color:#e5d2a5;margin:0}.camp-item p{font-size:14px;line-height:1.4;color:#bfc7c2}.camp-quantity{font-size:13px;color:#a7c3b9}.camp-muted{color:#bfc6c1;font-size:14px}.camp-balance{font-weight:650;color:#f4d594}
+.camp-map-panel{max-width:700px}.camp-map-panel svg{width:min(100%,470px);max-height:50vh;display:block;margin:0 auto;background:#0e1518;border:1px solid #6e6851}.camp-map-legend{font-size:13px;color:#e1d3af;text-align:center}
+.camp-settings{display:grid;gap:10px}.camp-setting{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:15px;padding:9px 0;border-bottom:1px solid #454a42}.camp-setting small{grid-column:1/-1;color:#aeb9b0;font-size:12px}.camp-setting input[type=range]{width:min(165px,36vw);accent-color:#bd9c5c}.camp-setting select{background:#10191c;color:#eee;border:1px solid #8e7958;padding:8px;font-size:14px}.camp-setting input[type=checkbox]{accent-color:#bb9c5d;width:18px;height:18px}
+.camp-ending{font-size:25px;margin:0;color:#e9c984}.camp-ending + p{line-height:1.5}
+body.camp-game.campaign-running::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at center,transparent 37%,#080f13a0 100%);opacity:.32}
+body.camp-game[data-campaign-district="МАНУФАКТОРИУМ"][data-campaign-power="false"]::after{opacity:.6;background:radial-gradient(ellipse at center,transparent 30%,#3a100cb0 100%)}
+body.camp-game[data-campaign-district="МАНУФАКТОРИУМ"][data-campaign-power="true"]::after{opacity:.27;background:radial-gradient(ellipse at center,transparent 30%,#123c3ca0 100%)}
+@media (max-width:640px){body.camp-game header{padding:9px 11px}body.camp-game header b{font-size:18px}body.camp-game header .mode{display:none}body.camp-game header button,body.camp-game header a{font-size:12px;padding:7px}
+ body.camp-game #launch{padding-top:54px}body.camp-game #launch .panel{padding:22px}body.camp-game #launch h1{font-size:39px}.camp-hud{top:auto;bottom:80px;left:9px;max-width:140px;padding:6px 8px}.camp-player{font-size:15px}.camp-rep,.camp-save-state{font-size:10px}
+ body.camp-game .quest-hud{top:48px;right:8px;max-width:min(270px,calc(100vw - 18px));width:min(270px,calc(100vw - 18px));padding:8px}
+ body.camp-game .quest-title{font-size:15px!important}body.camp-game .quest-detail{font-size:13px!important}
+ .camp-tools{bottom:20px;left:8px;max-width:calc(100vw - 16px);gap:4px}.camp-tools .camp-btn{font-size:12px;padding:7px 8px}
+ .camp-toast{bottom:190px;font-size:13px}.camp-modal{padding:8px}.camp-dialog{max-height:93vh;padding:15px}.camp-content{font-size:15px}.camp-options{gap:7px}
+ body.camp-game .touch-controls{bottom:80px;right:7px}body.camp-game .touch-controls button{min-width:40px;min-height:40px}
+ body.camp-game .bottom{display:none}body.camp-game .npc-hud{bottom:38%}
+}
+@media(prefers-reduced-motion:reduce){.camp-modal *{transition:none!important;animation:none!important}}body.camp-reduce-motion *{transition:none!important}

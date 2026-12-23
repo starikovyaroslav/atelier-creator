@@ -1,4 +1,5 @@
 import {HiveSession} from './session.mjs';
+import {SoloSocket} from './solo.mjs';
 
 const SCALE=36,deg=180/Math.PI,POSE={idle:0,walk:1,run:2,kneel:10,jump:6};
 const $=id=>document.getElementById(id);
@@ -6,7 +7,7 @@ const coordinate=(x,y,z)=>[x*SCALE,-z*SCALE,y*SCALE];
 const num=n=>Number.isFinite(n)?n.toFixed(3):'0';
 const commands=(engine,list)=>{for(const c of list)engine.em.command(c);};
 const dynamicImport=url=>import(url);
-export async function createOnlineGame(engine,appearance,canvas,art=[]){
+export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=false}={}){
  const [THREE,{CharacterScene},{gameAppearance},{captureGoldSrcSnapshot},{encodeGoldSrcModel},{npcAppearance},{equipNPCCostume},{createQuests},{createNPCs},world]=await Promise.all([
    dynamicImport('/atelier/v10/src/vendor/three.module.js'),dynamicImport('/atelier/v10/src/scene.mjs'),dynamicImport('/atelier/v10/src/state.mjs'),dynamicImport('/atelier/v10/src/goldsrc/snapshot.mjs'),dynamicImport('/xash/runtime/model-export.js'),dynamicImport('/assets/v10/npc-appearance.js'),dynamicImport('/assets/v10/npc-costumes.js'),dynamicImport('/assets/v10/quests.js'),dynamicImport('/assets/v10/npcs.js'),
    fetch('/assets/v10/world.json').then(r=>r.json())
@@ -103,13 +104,13 @@ export async function createOnlineGame(engine,appearance,canvas,art=[]){
    quest.update(me,.05,direction);npcs.update(me,.05,direction);$('district').textContent=me.z<-21?'Мануфакториум':me.z<-7?'Ворота VII':me.z<18?'Нижний рынок':'Транзитный ярус';
    document.body.dataset.onlineActors=String(slot);document.body.dataset.onlinePlayers=String(session.players.size);
  }
- const session=new HiveSession({onPacket(packet){
+ const session=new HiveSession({...(solo?{url:'local://hive',WebSocketImpl:SoloSocket}:{}),onPacket(packet){
     if(packet.type==='quest')quest.receive(packet);
     if(packet.type==='npcs'||packet.type==='npc-dialogue')npcs.receive(packet);
     if(packet.type==='chat'){chat(packet.name,packet.text);if(packet.id)speech.set(packet.id,{text:packet.text,until:performance.now()+4000});}
-    if(packet.type==='state'){$('online').textContent='На связи: '+session.players.size;render();}
+    if(packet.type==='state'){$('online').textContent=solo?'Одиночная игра':'На связи: '+session.players.size;render();}
  },onStatus(next,message){
-    if(next==='connected'){$('online-state').textContent='Связь установлена';$('status').textContent='На связи с сервером Улья.';$('online-panel').hidden=false;$('online-chat').hidden=false;$('launch').hidden=true;offline=false;}
+    if(next==='connected'){$('online-state').textContent=solo?'Сектор доступен':'Связь установлена';$('status').textContent=solo?'Одиночная игра · F — действие · J — журнал':'На связи с сервером Улья.';$('online-panel').hidden=false;$('online-chat').hidden=solo;$('launch').hidden=true;offline=false;}
     if(next==='connecting'){$('status').textContent='Подключение к сектору…';}
     if(['denied','disconnected','failed'].includes(next)){
       if(next==='denied')$('error').textContent=message;
@@ -122,7 +123,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[]){
  const movement=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE','ShiftLeft','ShiftRight']);
  window.addEventListener('keydown',e=>{
    if(offline||!session.id||focused())return;
-   if(e.code==='Enter'){e.preventDefault();$('chat-text').focus();keys.clear();return;}
+   if(!solo&&e.code==='Enter'){e.preventDefault();$('chat-text').focus();keys.clear();return;}
    if(!e.repeat&&(e.code==='Space'||e.code==='KeyK')){e.preventDefault();e.stopImmediatePropagation();session.action(e.code==='Space'?'jump':'kneel');return;}
    if(movement.has(e.code)){keys.add(e.code);e.preventDefault();e.stopImmediatePropagation();}
  },true);

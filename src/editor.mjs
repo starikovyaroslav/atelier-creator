@@ -350,7 +350,7 @@ if (gameMode) {
   document.querySelector('.atelier__header').append(button);
   button.addEventListener('click', () => {
     if (!ready || exporting) return;
-    try {sessionStorage.setItem('hive.appearance.v1', JSON.stringify(gameAppearance(state))); location.assign(new URLSearchParams(location.search).get('online')==='1'?'/xash/?online=1':new URLSearchParams(location.search).get('original')==='1'?'/original/':'/');}
+    try {sessionStorage.setItem('hive.appearance.v1', JSON.stringify(gameAppearance(state))); location.assign(new URLSearchParams(location.search).get('online')==='1'?'/xash/?online=1':new URLSearchParams(location.search).get('solo')==='1'?'/xash/?solo=1':new URLSearchParams(location.search).get('original')==='1'?'/original/':'/');}
     catch (error) {status('Не удалось передать образ: ' + error.message);}
   });
   if (new URLSearchParams(location.search).get('xash')==='1') {

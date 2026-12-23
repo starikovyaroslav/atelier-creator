@@ -21,7 +21,7 @@ export function createQuests(scene, send) {
  root.append(top,balance,title,detail,location,action,message,journal);
  document.body.append(root);
 
- const group=new THREE.Group();group.visible=false;scene.add(group);
+ const group=new THREE.Group();group.visible=false;scene?.add(group);
  const ringMat=new THREE.MeshBasicMaterial({color:0xe9c361,transparent:true,opacity:.85,depthWrite:false,side:THREE.DoubleSide});
  const ring=new THREE.Mesh(new THREE.RingGeometry(.70,.81,32),ringMat);ring.rotation.x=-Math.PI/2;ring.position.y=.065;group.add(ring);
  const coreMat=new THREE.MeshBasicMaterial({color:0xeac36b,transparent:true,opacity:.13,depthWrite:false,side:THREE.DoubleSide});

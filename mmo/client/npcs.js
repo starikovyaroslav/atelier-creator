@@ -22,7 +22,7 @@ const loadingMat=new THREE.MeshBasicMaterial({color:0xaaa79c,transparent:true,op
 const failedMat=new THREE.MeshBasicMaterial({color:0xae765b,transparent:true,opacity:.65,depthWrite:false,side:THREE.DoubleSide});
 
 export function createNPCs(scene,send,{renderer,CharacterScene,rigAvatar,gameAppearance}={}){
- if(!renderer||!CharacterScene||!rigAvatar||!gameAppearance)throw new Error('NPCs require the shared Atelier renderer, class, appearance validator and rig');
+ if(scene&&(!renderer||!CharacterScene||!rigAvatar||!gameAppearance))throw new Error('NPCs require the shared Atelier renderer, class, appearance validator and rig');
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
  const root=el('div','npc-hud');root.id='npcHud';root.hidden=true;
  const trigger=el('button','npc-trigger');trigger.type='button';
@@ -97,11 +97,12 @@ export function createNPCs(scene,send,{renderer,CharacterScene,rigAvatar,gameApp
    // may finish but cannot add a second model or revive a removed NPC.
    loader.reset();
    for(const o of models.values()){
-     scene.remove(o.group);o.group.traverse(m=>{if(m.isSprite){m.material.map.dispose();m.material.dispose()}});
+     if(!o.group)continue;scene.remove(o.group);o.group.traverse(m=>{if(m.isSprite){m.material.map.dispose();m.material.dispose()}});
    }
    models.clear();rosterSignature='';diagnostics();
  }
  function build(n,index){
+   if(!scene){models.set(n.id,{...n,phase:index*1.12,arms:[]});return;}
    const group=new THREE.Group(),pivot=new THREE.Group(),floor=new THREE.Mesh(floorGeo,floorMat);
    floor.rotation.x=-Math.PI/2;floor.position.y=.045;
    const loading=new THREE.Mesh(loadingGeo,loadingMat);loading.rotation.x=-Math.PI/2;loading.position.y=.048;
@@ -116,7 +117,7 @@ export function createNPCs(scene,send,{renderer,CharacterScene,rigAvatar,gameApp
      // Duplicate roster updates should not unload or reconstruct characters.
      if(rosterSignature===signature)return;
      clearModels();rosterSignature=signature;packet.npcs.forEach(build);
-     loader.replace([...models.values()]);loader.update(position||{x:0,z:8});diagnostics();return;
+     if(scene){loader.replace([...models.values()]);loader.update(position||{x:0,z:8});}diagnostics();return;
    }
    if(packet.type!=='npc-dialogue')return;
    if(!packet.ok){
@@ -131,10 +132,10 @@ export function createNPCs(scene,send,{renderer,CharacterScene,rigAvatar,gameApp
  }
  function update(p,dt){
    position=p;time+=dt;let best=null,bestDist=range;
-   loader.update(p);
+   if(scene)loader.update(p);
    for(const n of models.values()){
      const dx=p.x-n.x,dz=p.z-n.z,d=Math.hypot(dx,dz),phase=time+n.phase;
-     n.group.visible=d<48;n.title.visible=d<12;
+     if(scene){n.group.visible=d<48;n.title.visible=d<12;}
      if(d<48&&n.rig&&n.loadStatus==='ready'){
        const desired=d<6?Math.atan2(dx,dz):n.yaw,delta=Math.atan2(Math.sin(desired-n.pivot.rotation.y),Math.cos(desired-n.pivot.rotation.y));
        n.pivot.rotation.y+=delta*(1-Math.exp(-dt*3));

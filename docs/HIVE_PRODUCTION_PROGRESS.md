@@ -526,3 +526,65 @@ deployment `appgdep_6b2c053905148191a41363d6cbc5cda8`, source artifact
   P2 remains open: native atmosphere/visual polish, first-person
   permit/interaction presentation and post-gate consequence, desktop
   playtest and approval.
+
+### P2 native atmosphere (v9 candidate)
+- The original Atrium BSP now has three supported exhaust assemblies on
+  landing, cargo and upper service deck, outside main routes. Layout also
+  defines four dust volumes and four accent lights; the SDK build emits
+  the native-coordinate header from this single authored JSON. New BSP
+  1,547,720 bytes, 6159 lightmapped faces; all 10 material manifests PASS.
+- Original 64x64 index-alpha IDSP v2 sprite from seeded layered noise
+  (4926 bytes, no external asset). Mounted via verified SHA/ID/format to
+  native VFS; `CL_LoadModel`/Studio fallback and native visible entity
+  submission. Maximum 18 live puffs, no missed-emission catchup, bounded
+  dust and up to four nearby lights, using the actual engine view
+  position (cinematic camera when active). Static actor culling uses
+  that same view. Warm booth/gate and cool archive/gantry accents;
+  basic lights retained when optional effects disabled. This is native
+  translucent steam, not volumetric fog or postprocess.
+- New persisted pause setting “Пар, пыль и декоративный свет” defaults
+  on in older settings, toggles native FX without restarting; original
+  reward/save schema untouched.
+- Native exploration route on final candidate PASS: spawn
+  (-360,-684,198.03), upper (434.73,98.83,306.03),
+  bridge (-3.48,503.20,306.03), no JS errors or sockets. Frame samples
+  120 software-rendered mean 56.86 ms/p95 132 ms vs v7 62.46/110;
+  mean lower, p95 higher, not a real RTX benchmark. Initial uncapped
+  candidate had 72.22/188; near-camera max four lights retained.
+- Real renderer particle-only A/B with identical actual pose and lights:
+  ON 4 submitted puffs, 6 dust allocations, 4 lights, 1 nearby vent;
+  particle-OFF 0 puffs/dust, 4 lights; all effects OFF 0 puffs/dust and
+  2 base lights. Camera (-360,-684,226) confirmed actual eye. Sprite loaded
+  successfully. Cropped 720x300 image difference: 3,759 pixels delta >8,
+  3,712 in landing vent region, 0 in unrelated right-wall sample.
+  Visible native steam rises above actual exhaust grate. F7/F8 diagnostic
+  only; not normal game controls. No fake screenshot or DOM overlay.
+- 16 arrival, 4 native pose, 2 FX sprite/layout, 1 hero, 97 editor,
+  12 Python domain and 4 map tests PASS; lint PASS.
+- Exact candidate: JS SHA-256
+  `a573962faac3005cebdaeb3b1ce3c62e2d6d8923d949c357cf1e04aa7b08b0a2`;
+  native client `a7d669b7fe88100fbe83a1abda31d4367747c84a8e2e7b290645490852e9efdb`;
+  BSP `dad3b0282b0880210205583213aadb33765201c8eed34cf5b51bb352f5aa29f1`;
+  sprite `c9323102a696e6d80ccd1641f78b0adb303a2e5f50bdf44267ed76261e1992fb`.
+  Source `f053b0081bce4f9cd81782d6f56a55f092de28dc`; private site
+  source `9ff01cccb47c54a5f8d916332f819d7ec167fb24` packed from exact
+  tested files, no external game archive. Both full story replays
+  ongoing before owner-private publication.
+- Art target revisited: still a retro architectural prototype, not
+  finished art. Highest-value next cues are burgundy cloth banners,
+  dark caged amber lanterns, cables/rail texture and hanging cargo
+  machinery, then first-person permit and post-gate ration consequence.
+  Preserve established native routes/collision; human desktop visual,
+  sound and performance review still required.
+- Both complete native story branches now PASS on exact v9 candidate.
+  Legal: live intro docking, settings FX OFF/ON persists to local storage,
+  archive, solid cabinet, real gate, distinct ending, reload. Witness:
+  first replay's diagonal keyboard pulse pinned hull against the queue
+  railing; no new world obstruction (vent outside path). Harness now
+  centers approach and walks straight through actual throat; full rerun
+  PASS in both directions (X -355.38→-172.88, then -202.93→-373.05,
+  Y within throat). Ivo walks to Z-6.4 and gestures; both endings and
+  Continue verified, nativeAtmosphere=true, 0 JS errors and sockets.
+- v9 owner-private publishing succeeded 2026-12-23 18:24 UTC,
+  deployment `appgdep_6b2c11ead7ec8191b666e8487b27c76e`; live v9 verified,
+  owner only, zero external visitors, previous stable preview unchanged.

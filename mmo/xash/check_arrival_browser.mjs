@@ -65,6 +65,7 @@ try{
  console.log('NATIVE_LIFT',introResult,liftDelta,await p.locator('body').getAttribute('data-arrival-lift-samples'));
 await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.querySelector('#log').textContent),{},{timeout:30000});
  await p.waitForFunction(()=>{const a=document.body.dataset.atriumFx?.split(',').map(Number);return document.body.dataset.atriumSteamModel==='1'&&a&&a[0]===1&&a[1]>0&&a[1]<=18&&a[3]<=4;},{},{timeout:30000});
+ if(process.env.HIVE_DECOR_REQUIRED==='1')await p.waitForFunction(()=>document.body.dataset.atriumDecorCount==='10'&&['atrium_banner','atrium_lantern','atrium_carriage'].every(id=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+id+'.mdl')),{},{timeout:30000});
  await p.waitForFunction(()=>document.body.dataset.atriumHeroCount==='2'&&/HIVE_ACTOR_LOADED models\/hive\/atrium_archive_console.mdl/.test(document.querySelector('#log').textContent)&&/HIVE_ACTOR_LOADED models\/hive\/atrium_service_sign.mdl/.test(document.querySelector('#log').textContent),{},{timeout:30000});
 
  await p.waitForFunction(()=>/HIVE_NORMAL_LOADED[^\n]*AT_COOL_normal/i.test(document.querySelector('#log').textContent)&&document.querySelector('#log').textContent.includes('HIVE_NORMAL_SHADER_ACTIVE'),{},{timeout:20000});
@@ -135,11 +136,22 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
   for(let i=0;i<30;i++){const yaw=(await pose())[4],delta=((degrees-yaw+540)%360)-180;if(Math.abs(delta)<2)return;
    const key=delta>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(key);await p.waitForTimeout(Math.min(85,Math.max(20,Math.abs(delta)*2)));await p.keyboard.up(key);await p.waitForTimeout(140);}
  }
+ async function crossOpening(fromX,toX){
+  // The railing and posts form a narrow physical throat. Approach its
+  // centre then move along only one axis; diagonal key pulses can overshoot
+  // at low software frame rates and trap the hull in a rail corner.
+  await walkTo(fromX,-324,11);await alignYaw(0);
+  const initial=await pose();assert(Math.abs(initial[1]+324)<15,'center queue opening '+JSON.stringify(initial));
+  const forward=toX>fromX,key=forward?'w':'s',threshold=forward?toX-10:toX+10;
+  console.log('OPENING_START',initial,{toX});
+  await p.keyboard.down(key);try{await p.waitForFunction(({forward,threshold})=>{const a=document.body.dataset.labPose.split(',').map(Number);return forward?a[0]>=threshold:a[0]<=threshold;},{forward,threshold},{timeout:25000});}finally{await p.keyboard.up(key);}
+  await p.waitForTimeout(140);const end=await pose();assert(Math.abs(end[1]+324)<26,'queue throat lateral drift '+JSON.stringify(end));console.log('OPENING_END',end);
+ }
  // Walk through the actual signed queue-side opening rather than
  // backtracking to spawn; the collision/bridge are native BSP.
  await alignYaw(90);await walkTo(-360,-324,20);await alignYaw(0);
  await p.screenshot({path:out+'/service-sign.png',timeout:60000});
- await walkTo(-202,-324,20);await walkTo(432,-324,20);await walkTo(432,-180,12);await alignYaw(90);
+ await crossOpening(-360,-202);await walkTo(432,-324,20);await walkTo(432,-180,12);await alignYaw(90);
  await p.keyboard.down('w');try{await p.waitForFunction(()=>+document.body.dataset.labPose.split(',')[2]>298,{},{timeout:45000});}finally{await p.keyboard.up('w');}
  await p.waitForTimeout(200);assert.ok(Math.abs((await pose())[2]-306)<8);await talk('engineer','Проверю архив');assert.equal(await stage(),'investigate');assert.equal(await p.locator('body').getAttribute('data-arrival-audit-ready'),'false');
  // Use the physical console from its front, with an actual native line
@@ -183,7 +195,7 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.keyboard.down('s');try{await p.waitForFunction(()=>{const a=document.body.dataset.labPose.split(',').map(Number);return a[1]<-169&&a[2]<205;},{},{timeout:45000});}finally{await p.keyboard.up('s');}
  await p.waitForTimeout(200);assert.ok(Math.abs((await pose())[2]-198)<8);
  console.log('DESCENT_DONE',await pose());await walkTo(432,-180,20);
- await walkTo(432,-324,20);await walkTo(-202,-324,20);await walkTo(-360,-324,20);
+ await walkTo(432,-324,20);await crossOpening(-202,-360);
  await talk('clerk',approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво');
  await p.waitForFunction(()=>document.body.dataset.arrivalStage==='permit'&&document.body.dataset.arrivalGateNative==='true',{},{timeout:30000});
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);

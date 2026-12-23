@@ -610,3 +610,35 @@ deployment `appgdep_6b2c053905148191a41363d6cbc5cda8`, source artifact
   Native renderer/client/BSP unchanged from v9. Next: native art kit
   visual pass and full route regressions with HIVE_DECOR_REQUIRED=1,
   then first-person permit and post-gate consequence.
+
+### P2 art kit visual polish (v10 candidate)
+- Rotated left/right standards 60/300 degrees, moved anchors forward off
+  columns; mounted three caged lanterns on visible inner faces, with
+  original cable/conduit and bronze collars. Freight carriage has
+  enlarged marker lights and original Cyrillic cargo plaque.
+- Three native meshes now 1032 / 840 / 728 triangles and 214188 / 97556 /
+  161436 bytes. 10 placements, no BSP/client/renderer changes from v9.
+  Entry renderer screenshots show visibly front-facing burgundy banners,
+  amber lanterns on the pilasters, suspended carriage, steam and people.
+  The scene has its own recognizable design but not AAA art fidelity.
+- Native exploration route PASS with decor asset assertions:
+  spawn (-360,-684,198.03), upper (427.68,124.68,306.03),
+  bridge (5.48,504.07,306.03); native particle A/B and actual floor intact,
+  no JS errors/sockets. 120 software frames mean 58.08ms / p95 151ms
+  (v9 56.86/132); small measured mean/p95 increase, not an RTX benchmark.
+  Decor tests PASS, native permit/queue inputs unchanged.
+- Exact v10 JS SHA-256 `e8e6ec695fa1c0830c8b901044d49bd9c526a606e479cb5a301c17723894f1dc`;
+  banner `9852cc888bed5bbace670ed6c30f666ad2675c10f1574473cd7d7448dd44a3f6`,
+  lantern `ccac7111289dc24edc8c36f293bdd55ff61459e1288d84fa39a60fa8415b0fe4`,
+  carriage `d3ce5f3a22d79198572db82139aced81e711521ebbe93964f35d408e71e97577`.
+  Source `6d436578edea2cae46b0f73b4cde22b04e2a695a`; private site
+  source `4c1ff89fa6411f4ce36a140270d9bc4c0acd328e`; exact archive verified
+  renderer/client/BSP and all model hashes, no external game archive.
+  Legal native full story PASS, witness in progress before publication.
+- Both full v10 native story branches PASS with all three ornament models
+  loaded, actual forward/reverse service opening traversal, archive,
+  solid cabinet, animated witness through real gate, distinct endings,
+  Continue. No JS errors/sockets. Owner-private v10 deployment succeeded
+  2026-12-23 18:44 UTC `appgdep_6b2c16841e3881918a0fa499eb0551e3`;
+  live version 10 confirmed owner-only with zero external visitors,
+  previous stable preview unchanged.

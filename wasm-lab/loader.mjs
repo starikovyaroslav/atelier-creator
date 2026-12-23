@@ -1,5 +1,5 @@
 import {patchLabMapModel} from '../src/goldsrc/map.mjs';
-import {getAppearance,selectModelAnimation} from '../src/goldsrc/transfer.mjs';
+import {getAppearance,selectModelAnimation,asPlayerModel} from '../src/goldsrc/transfer.mjs';
 import {unzipSync} from 'fflate';
 import {Xash3D} from './runtime/upstream/xash3d.js';
 const $=id=>document.getElementById(id);
@@ -11,6 +11,7 @@ for(const type of ['keydown','keyup','keypress'])window.addEventListener(type,ev
 },true);
 let engine,baseMap,current,pending;
 let reloadCounter=0;
+let playerMode=false;
 const mappings={
  'xash.wasm':'xash.wasm','filesystem_stdio.wasm':'filesystem_stdio.wasm',
  'libref_webgl2.wasm':'libref_webgl2.wasm',
@@ -36,6 +37,12 @@ function setActive(entry){
  document.body.dataset.animation=entry.animation;document.body.dataset.revision=String(entry.appearance?.savedAt??0);
  document.body.dataset.map=entry.mapName;$('appearance').textContent=appearanceLabel(entry.appearance,entry.animation);
 }
+function installPlayerModel(fs,appearance,name){
+ if(!playerMode||!appearance||appearance.stats?.bones<10)return;
+ const model=asPlayerModel(appearance.bytes);
+ write(fs,'/rodir/valve/models/player.mdl',model);
+ write(fs,'/rodir/valve/models/player/'+name+'/'+name+'.mdl',model);
+}
 function onConnected(){
  if(pending&&!pending.spawned)return;
  if(pending){
@@ -44,6 +51,10 @@ function onConnected(){
  }
  status.textContent='Сцена запущена. Щёлкните внутри окна.';
  document.body.dataset.running='true';
+ if(playerMode&&current?.appearance){
+  queueMicrotask(()=>{try{for(const cmd of ['thirdperson','cam_idealyaw 0','cam_idealpitch 10','cam_idealdist 96','cam_snapto 1'])engine.em.command(cmd);}
+  catch(error){append('Камера третьего лица: '+error.message);}});
+ }
  $('animation').disabled=false;$('apply-latest').disabled=false;canvas.focus();
 }
 async function applyLatest(){
@@ -60,6 +71,7 @@ async function applyLatest(){
   const fs=engine.em.FS;
   write(fs,newEntry.modelPath,selectModelAnimation(appearance.bytes,animation));
   write(fs,newEntry.mapPath,patchLabMapModel(baseMap,modelName));
+  if(playerMode){const name='atelier'+id;installPlayerModel(fs,appearance,name);engine.em.command('model '+name);}
   pending=newEntry;
   status.textContent='Перезагрузка сцены с новым образом…';document.body.dataset.running='false';
   engine.em.command('map '+mapName);
@@ -77,7 +89,7 @@ async function applyLatest(){
 }
 async function run(zip){
  if(engine)return;
- $('start').disabled=true;$('demo').disabled=true;$('game').disabled=true;$('animation').disabled=true; status.textContent='Подготовка WebAssembly…';
+ $('start').disabled=true;$('demo').disabled=true;$('game').disabled=true;$('animation').disabled=true;$('player-mode').disabled=true; status.textContent='Подготовка WebAssembly…';
  try{
   if(zip.byteLength>256*1024*1024)throw new Error('ZIP превышает 256 МиБ; используйте минимальный набор игровых ресурсов.');
   let expanded=0;
@@ -96,9 +108,11 @@ async function run(zip){
   const wanted=$('animation').value;
   const actual=appearance?.stats?.sequences>1?wanted:'idle';
   const model=appearance?selectModelAnimation(appearance.bytes,actual):fallback;
+  playerMode=$('player-mode').checked&&!!appearance&&appearance.stats?.bones>=10;
+  document.body.dataset.playerMode=playerMode?'thirdperson':'firstperson';
   baseMap=map;setActive({appearance,animation:actual,mapName:'atelier_lab',temporary:false});
   engine=new Xash3D({canvas,renderer:'gles3compat',module:{
-    arguments:['-windowed','-ref','webgl2','-width','960','-height','600','-console','-dev','2','+map','atelier_lab'],
+    arguments:['-windowed','-ref','webgl2','-width','960','-height','600','-console','-dev','2',... (playerMode?['+model','atelier']:[]),'+map','atelier_lab'],
     locateFile:path=>runtime(mappings[path]??path),
     print:line=>{append(line);if(pending&&line.includes('Spawn Server: '+pending.mapName))pending.spawned=true;if(/client connected at/i.test(line))onConnected();},
     printErr:line=>{append('! '+line)}
@@ -111,6 +125,7 @@ async function run(zip){
   write(fs,'/rodir/valve/extras.pk3',extras);
   write(fs,'/rodir/valve/maps/atelier_lab.bsp',map);
   write(fs,'/rodir/valve/models/atelier_statue.mdl',model);
+  installPlayerModel(fs,appearance,'atelier');
   write(fs,'/rodir/valve/maps/atelier_lab_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'));
   fs.chdir('/rodir');
   status.textContent='Запуск карты atelier_lab…';
@@ -119,7 +134,7 @@ async function run(zip){
   window.atelierLab=Object.freeze({get running(){return engine.running;}});
  }catch(error){
   window.atelierLabError=String(error);append(String(error));status.textContent='Ошибка запуска: '+error.message;
-  $('game').disabled=false;$('animation').disabled=false;$('start').disabled=!$('game').files.length;$('demo').disabled=false;engine=undefined;
+  $('game').disabled=false;$('animation').disabled=false;$('player-mode').disabled=false;$('start').disabled=!$('game').files.length;$('demo').disabled=false;engine=undefined;
  }
 }
 $('apply-latest').addEventListener('click',applyLatest);

@@ -27,7 +27,7 @@ try{
    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',res.bytes))).map(x=>x.toString(16).padStart(2,'0')).join('');
    return {head,hash,stats:res.stats,size:res.bytes.length};
   },head);
-  console.log('EXPORTED',exported);assert.ok(exported.stats.bones>10);assert.equal(exported.stats.sequences,2);await p.close();
+  console.log('EXPORTED',exported);assert.ok(exported.stats.bones>10);assert.ok(exported.stats.sequences>=2);await p.close();
   const lab=await ctx.newPage();const logs=[];lab.on('console',m=>logs.push(m.text()));lab.on('pageerror',e=>logs.push('ERROR: '+e.message));
   await lab.goto(new URL('/wasm-lab/',location).href);
   await lab.locator('#animation').selectOption(head==='human'?'walk':'idle');

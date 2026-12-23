@@ -22,7 +22,7 @@ test('rejects invalid snapshots and out-of-range geometry',async()=>{
 test('rigged model has independent idle and walk sequences and non-root attachment indices',async()=>{
  const s=sample();s.meshes[0].position.set([0,0,0,20,0,45,0,0,72]);
  const {bytes,stats}=await encodeGoldSrcModel(s);
- assert.ok(stats.bones>10);assert.equal(stats.sequences,2);
+ assert.ok(stats.bones>10);assert.equal(stats.sequences,10);
  const d=new DataView(bytes.buffer),i=o=>d.getInt32(o,true);
  const seq=i(168),walk=seq+176;
  assert.equal(new TextDecoder().decode(bytes.slice(walk,walk+4)),'walk');assert.equal(i(walk+56),25);
@@ -39,4 +39,14 @@ test('BSP model replacement is fixed-width and does not modify source bytes',asy
  const str=new TextDecoder().decode(next),prev=new TextDecoder().decode(raw);
  assert.equal(raw.length,next.length);assert.ok(str.includes('models/atelier_000012.mdl'));assert.ok(prev.includes('models/atelier_statue.mdl'));
  assert.throws(()=>patchLabMapModel(raw,'../bad'),/Некорректный/);
+});
+test('third-person copy rotates and shifts only player model root/bounds, retains gallery model',async()=>{
+ const s=sample();s.meshes[0].position.set([0,0,0,20,0,45,0,0,72]);
+ const {bytes,stats}=await encodeGoldSrcModel(s);assert.equal(stats.sequences,10);
+ const {asPlayerModel}=await import('../src/goldsrc/transfer.mjs');
+ const player=asPlayerModel(bytes),d=new DataView(bytes.buffer),p=new DataView(player.buffer),root=d.getInt32(144,true);
+ assert.ok(Math.abs(p.getFloat32(root+72,true)-d.getFloat32(root+72,true)+36)<.001);
+ assert.ok(Math.abs(p.getFloat32(root+84,true)-d.getFloat32(root+84,true)+Math.PI/2)<.001);
+ assert.notEqual(p.getFloat32(root+84,true),d.getFloat32(root+84,true));
+ assert.equal(p.getInt32(164,true),10);
 });

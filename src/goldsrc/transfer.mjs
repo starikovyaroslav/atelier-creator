@@ -42,3 +42,26 @@ export function selectModelAnimation(bytes,label='idle'){
  if(index>0){const first=copy.slice(offset,offset+176),selected=copy.slice(offset+index*176,offset+(index+1)*176);copy.set(selected,offset);copy.set(first,offset+index*176);}
  return copy;
 }
+
+// Atelier's gallery model is based at its feet and faces +Y. HLSDK's player
+// entity origin sits in the middle of its collision hull and faces +X at yaw 0.
+// Transform root rest pose and bounding boxes for a local player-model copy.
+export function asPlayerModel(bytes){
+ validateModelBytes(bytes);const copy=bytes.slice(),d=new DataView(copy.buffer);
+ const boneIndex=d.getInt32(144,true),boneCount=d.getInt32(140,true);
+ if(boneCount<10||boneIndex<244||boneIndex+boneCount*112>copy.length)throw new Error('Для аватара требуется риг');
+ const f=o=>d.getFloat32(o,true),set=(o,v)=>d.setFloat32(o,v,true);
+ const originalRootZ=f(boneIndex+72);
+ set(boneIndex+72,originalRootZ-36);
+ set(boneIndex+84,f(boneIndex+84)-Math.PI/2);
+ const transformBounds=(lo,hi)=>{
+   const a=[f(lo),f(lo+4),f(lo+8)],b=[f(hi),f(hi+4),f(hi+8)];
+   [a[1],-b[0],a[2]-36].forEach((v,i)=>set(lo+i*4,v));
+   [b[1],-a[0],b[2]-36].forEach((v,i)=>set(hi+i*4,v));
+ };
+ transformBounds(88,100);transformBounds(112,124);
+ const seq=d.getInt32(168,true),count=d.getInt32(164,true);
+ if(count<2||seq<244||seq+count*176>copy.length)throw new Error('Некорректные анимации аватара');
+ for(let i=0;i<count;i++)transformBounds(seq+i*176+96,seq+i*176+108);
+ return copy;
+}

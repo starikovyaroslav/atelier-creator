@@ -10,7 +10,7 @@ export function createRig(parts) {
   const bottom=lo[2],bones=[];
   function add(name,parent,x,y,z){const world=[cx+x*h,cy+y*h,bottom+z*h];const p=parent<0?[0,0,0]:bones[parent].world;
    bones.push({name,parent,world,local:world.map((v,k)=>v-p[k]),scale:[.01,.01,.01,.001,.001,.001]});return bones.length-1;}
-  const root=add('root',-1,0,0,0),pelvis=add('pelvis',root,0,0,.49),spine=add('spine',pelvis,0,0,.60),chest=add('chest',spine,0,0,.73),head=add('head',chest,0,0,.86);
+  const root=add('Bip01',-1,0,0,0),pelvis=add('Bip01 Pelvis',root,0,0,.49),spine=add('Bip01 Spine',pelvis,0,0,.60),chest=add('chest',spine,0,0,.73),head=add('head',chest,0,0,.86);
   const sides={};
   for(const sign of [-1,1]){
    const name=sign===-1?'l':'r';
@@ -52,6 +52,17 @@ export function createRig(parts) {
       return v;
     }}
   ];
+  // HLSDK's standard player gait selects activities by numeric id and uses
+  // deep_idle by name. Reuse the authored cycles and add conservative fallbacks.
+  const idle=sequences[0],walk=sequences[1];
+  sequences.push({...walk,name:'run',fps:22,activity:4},
+    {...idle,name:'deep_idle',activity:1},
+    {...walk,name:'crouch',activity:17,channels:(b,f)=>{const v=walk.channels(b,f);if(b===pelvis)v[2]-=5;return v;}},
+    {...idle,name:'crouch_idle',activity:18,channels:(b,f)=>{const v=idle.channels(b,f);if(b===pelvis)v[2]-=5;return v;}},
+    {...idle,name:'hop',activity:7,channels:(b,f)=>{const v=idle.channels(b,f);for(const side of Object.values(sides))if(b===side.shin)v[3]=-.18;return v;}},
+    {...idle,name:'leap',activity:8},
+    {...idle,name:'fall',activity:9},
+    {...idle,name:'land',activity:10});
   function localVertex(position,bone){return position.map((v,k)=>v-bones[bone].world[k]);}
   function encodedChannel(seq,bone,channel) {
     const scale=bones[bone].scale[channel];return Array.from({length:seq.frames},(_,f)=>clamp(Math.round(seq.channels(bone,f)[channel]/scale),-32768,32767));

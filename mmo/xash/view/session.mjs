@@ -8,11 +8,11 @@ export class HiveSession {
   this.url=url;this.WebSocketImpl=WebSocketImpl;this.onPacket=onPacket;this.onStatus=onStatus;
   this.socket=null;this.id=null;this.players=new Map();this.npcs=[];this.target=null;
  }
- join({name,appearance,accessCode='',color='amber'}){
+ join({name,appearance,accessCode='',color='amber',resume=false}){
   if(this.socket&&this.socket.readyState<2)throw Error('Соединение уже открыто');
   this.players.clear();this.npcs=[];this.target=null;this.id=null;
   const socket=new this.WebSocketImpl(this.url);this.socket=socket;this.onStatus('connecting');
-  socket.addEventListener('open',()=>socket.send(JSON.stringify({type:'join',name,appearance,accessCode,color})));
+  socket.addEventListener('open',()=>socket.send(JSON.stringify({type:'join',name,appearance,accessCode,color,...(resume?{resume:true}:{})})));
   socket.addEventListener('message',event=>{
    if(this.socket!==socket)return;
    let packet;try{packet=JSON.parse(event.data);}catch{return;}

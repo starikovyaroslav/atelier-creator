@@ -7,9 +7,12 @@ const targetID=(q,s)=>'contract-'+(q+1)+':'+(s+1);
 const roster=()=>({type:'npcs',range:npcRange,npcs:Object.entries(npcs).map(([id,{name,role,x,z,yaw,style}])=>({id,name,role,x,z,yaw,style}))});
 export class SoloWorld {
  constructor(emit){this.emit=emit;this.player=null;}
- join({name,appearance,color='amber'}){
+ createPlayer({name,appearance,color='amber'}){
   const [x,z]=world.spawn;
-  this.player={id:'solo',name:((typeof name==='string'?name:'').trim().replace(/\s+/g,' ').slice(0,22)||'Странник'),color,x,z,y:0,vy:0,yaw:0,pose:'idle',move:[0,0],running:false,kneeling:false,jumpPending:false,appearance,quest:0,step:0,credits:0,xp:0};
+  return {id:'solo',name:((typeof name==='string'?name:'').trim().replace(/\s+/g,' ').slice(0,22)||'Странник'),color,x,z,y:0,vy:0,yaw:0,pose:'idle',move:[0,0],running:false,kneeling:false,jumpPending:false,appearance,quest:0,step:0,credits:0,xp:0};
+ }
+ join(options){
+  this.player=this.createPlayer(options);
   this.emit({type:'welcome',id:'solo',tick:.05});this.emit(this.snapshot('Вокс-узел префекта ждёт вас.'));this.emit(roster());this.state();
  }
  snapshot(message='',ok=true){
@@ -50,12 +53,13 @@ export class SoloWorld {
   }else if(d.type==='quest')this.emit(this.quest(d.target));
   else if(d.type==='npc')this.emit(this.dialogue(d.id,d.choice));
  }
+ canOccupy(x,z){return clear(x,z);}
  tick(dt=.05){
   const p=this.player;if(!p)return;
   let [dx,dz]=p.move;const norm=Math.max(1,Math.hypot(dx,dz));dx/=norm;dz/=norm;
   if(p.kneeling)dx=dz=0;if(Math.hypot(dx,dz)>.01)p.yaw=Math.atan2(dx,dz);
   let {x,z}=p;const speed=p.running?7:4.2;
-  if(clear(x+dx*speed*dt,z))x+=dx*speed*dt;if(clear(x,z+dz*speed*dt))z+=dz*speed*dt;
+  if(this.canOccupy(x+dx*speed*dt,z))x+=dx*speed*dt;if(this.canOccupy(x,z+dz*speed*dt))z+=dz*speed*dt;
   const moved=Math.hypot(x-p.x,z-p.z)>.001;p.x=x;p.z=z;
   if(p.jumpPending&&p.y<=.001&&!p.kneeling)p.vy=5.4;p.jumpPending=false;
   if(p.y>0||p.vy>0){p.vy-=15*dt;p.y+=p.vy*dt;if(p.y<=0)p.y=p.vy=0;}
@@ -65,7 +69,7 @@ export class SoloWorld {
 }
 export class SoloSocket extends EventTarget {
  constructor(){
-  super();this.readyState=0;this.core=new SoloWorld(packet=>{if(this.readyState===1)this.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(packet)}));});
+  super();this.readyState=0;this.core=new (this.constructor.World??SoloWorld)(packet=>{if(this.readyState===1)this.dispatchEvent(new MessageEvent('message',{data:JSON.stringify(packet)}));});
   queueMicrotask(()=>{if(this.readyState!==0)return;this.readyState=1;this.dispatchEvent(new Event('open'));this.timer=setInterval(()=>this.core.tick(),50);});
  }
  send(raw){if(this.readyState===1){try{this.core.receive(JSON.parse(raw));}catch(e){console.error('Solo session',e);}}}

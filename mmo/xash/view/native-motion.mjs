@@ -27,7 +27,15 @@ export function decodeNativeTrace(line){
 export class NativeMotionSample {
  constructor(bounds,maxAge=450){this.bounds=bounds;this.maxAge=maxAge;this.sample=null;}
  observeEngineLine(line,now=performance.now()){
-  const pose=decodeNativePose(line,this.bounds);if(!pose)return false;this.sample={pose,at:now};return true;
+  const pose=decodeNativePose(line,this.bounds);if(!pose)return false;
+  const previous=this.sample,dt=previous?(now-previous.at)/1000:0;
+  if(pose.pose==='idle'&&previous?.pose.grounded&&previous.pose.stable&&dt>=.03&&dt<=.55){
+   const speed=Math.hypot(pose.x-previous.pose.x,pose.z-previous.pose.z)/dt;
+   // Ignore map resets/teleports and tiny numeric jitter. Presentation only:
+   // still require stable native hull and trace for an interaction.
+   if(speed>.28&&speed<15)pose.pose=speed>4.5?'run':'walk';
+  }
+  this.sample={pose,at:now};return true;
  }
  current(now=performance.now()){const s=this.sample;return s&&now>=s.at&&now-s.at<=this.maxAge&&s.pose.stable?{...s.pose}:null;}
  clear(){this.sample=null;}

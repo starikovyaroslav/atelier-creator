@@ -31,6 +31,7 @@ async function walkTo(x,y,tolerance=24){
  for(let i=0;i<100;i++){
   const [px,py,,_,yaw]=await pose(),dx=x-px,dy=y-py;
   if(Math.hypot(dx,dy)<tolerance)return;
+  if(i%20===19)console.log('WALK_PROGRESS',i,[px,py],{x,y});
   const a=yaw*Math.PI/180,fore=dx*Math.cos(a)+dy*Math.sin(a),right=dx*Math.sin(a)-dy*Math.cos(a);
   const keys=[];if(Math.abs(fore)>tolerance*.45)keys.push(fore>0?'w':'s');if(Math.abs(right)>tolerance*.45)keys.push(right>0?'d':'a');
   for(const key of keys)await p.keyboard.down(key);await p.waitForTimeout(Math.min(420,Math.max(75,Math.hypot(dx,dy)*1.5)));for(const key of keys)await p.keyboard.up(key);await p.waitForTimeout(130);
@@ -53,19 +54,35 @@ async function talk(id,button){
  if(button){await p.getByRole('button',{name:new RegExp(button)}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});}
 }
 try{
- await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1',base).href);await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness')await p.locator('.arrival-skip').click();else await p.screenshot({path:out+'/intro.png'});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.querySelector('#log').textContent),{},{timeout:30000});
+ await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1',base).href);await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness'&&await p.locator('.arrival-skip').isVisible())await p.locator('.arrival-skip').click({force:true,timeout:8000}).catch(async e=>{if(await p.locator('body').getAttribute('data-arrival-intro')!=='complete')throw e;});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.querySelector('#log').textContent),{},{timeout:30000});
+ await p.waitForFunction(()=>/HIVE_NORMAL_LOADED[^\n]*AT_COOL_normal/i.test(document.querySelector('#log').textContent)&&document.querySelector('#log').textContent.includes('HIVE_NORMAL_SHADER_ACTIVE'),{},{timeout:20000});
+ const firstCargo=Number(await p.locator('body').getAttribute('data-arrival-cargo-x'));
+ await p.waitForFunction(x=>Math.abs(Number(document.body.dataset.arrivalCargoX)-x)>.12,firstCargo,{timeout:15000});
+ await p.waitForFunction(()=>/HIVE_ACTOR_SEQUENCE 6 1/.test(document.querySelector('#log').textContent),{},{timeout:20000});
+ await p.screenshot({path:out+'/arrival-entry.png',timeout:60000});
+ await p.keyboard.press('Escape');
+ await p.locator('.arrival-pause:not([hidden])').waitFor({timeout:20000});
+ await p.getByLabel('Без звука').check();assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.campaign.settings.v1')).muted),true);
+ await p.getByLabel('Без звука').uncheck();
+ await p.getByRole('button',{name:'Вернуться в игру'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
+ // The browser's capture click can perturb the initial native yaw. Align
+ // with the corridor by actual keyboard look, not by writing view state.
+ for(let i=0;i<30;i++){
+  const yaw=(await pose())[4],delta=((90-yaw+540)%360)-180;if(Math.abs(delta)<2)break;
+  const key=delta>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(key);await p.waitForTimeout(Math.min(85,Math.max(20,Math.abs(delta)*2)));await p.keyboard.up(key);await p.waitForTimeout(140);
+ }
  console.log('ARRIVAL_READY',await pose());
  await talk('clerk','Получить временный наряд');assert.equal(await stage(),'investigate');
  if(approach==='legal')await talk('terminal','VII–17 / действительна');else await talk('worker','Записать свидетельство');
  await talk('clerk',approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво');
  await p.waitForFunction(()=>document.body.dataset.arrivalStage==='permit'&&document.body.dataset.arrivalGateNative==='true',{},{timeout:30000});
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);
- await p.screenshot({path:out+'/permit.png'});await grab();
+ await p.screenshot({path:out+'/permit.png',timeout:60000});await grab();
  // Walk native geometry through the previously closed gate; do not set origin.
  await walkTo(-360,-100,18);await walkTo(-360,115,20);
  await talk('exit','Продолжить');assert.equal(await stage(),'complete');
- await p.screenshot({path:out+'/complete.png'});
+ await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(sockets,0);assert.deepEqual(errors,[]);
- await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
-}catch(e){await p.screenshot({path:out+'/failed.png'});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}
+ await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+}catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

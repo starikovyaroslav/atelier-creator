@@ -25,3 +25,12 @@ test('native trace distinguishes obstruction and clear route; converts actual hi
  assert.equal(decodeNativeTrace('HIVE_LAB_TRACE 1.0000 0 1 0 96 36').clear,false);
  assert.equal(decodeNativeTrace('HIVE_LAB_TRACE 1.2 0 0 0 96 36'),null);
 });
+
+test('presentation locomotion derives from native displacement without changing contact',()=>{
+ const adapter=new NativeMotionSample(bounds);
+ adapter.observeEngineLine('HIVE_NATIVE_POSE 0 0 36 0 90 28 1',1000);
+ adapter.observeEngineLine('HIVE_NATIVE_POSE 18 0 36 0 90 28 1',1200);
+ assert.equal(adapter.current(1200).pose,'walk');
+ adapter.observeEngineLine('HIVE_NATIVE_POSE 18 0 36 0 90 28 1',1400);
+ assert.equal(adapter.current(1400).pose,'idle');
+});

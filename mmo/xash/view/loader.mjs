@@ -47,7 +47,7 @@ if(storyRequested){
  for(const type of ['keydown','keyup'])window.addEventListener(type,event=>{if(storyRuntime?.handleKey(event)||storyStarting&&!storyRuntime&&['KeyW','KeyA','KeyS','KeyD','Space','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.code)){event.preventDefault();event.stopImmediatePropagation();}},true);
 }
 
-const spaceScale=[.6,.85,1].includes(Number(params.get('quality')))?Number(params.get('quality')):1;
+const spaceScale=[.6,.85,1].includes(Number(params.get('quality')))?Number(params.get('quality')):storyRequested?settings.quality:1;
 if(spaceRequested&&params.get('perf')==='1'){
  const pane=document.createElement('aside');pane.className='engine-perf';pane.textContent='Engine frame time: ожидание 120 кадров';document.body.append(pane);
  const update=()=>{const d=document.body.dataset.enginePerf?.split(',').map(Number);if(d)pane.textContent='Native engine · '+Math.round(1000/d[1])+' FPS · p95 '+d[2].toFixed(1)+' ms · '+canvas.width+'×'+canvas.height;};
@@ -117,7 +117,7 @@ async function start(load){
       engine.em.command('bind e +use');engine.em.command('bind l hive_lab_light');engine.em.command('bind t hive_lab_trace');engine.em.command('bind LEFTARROW +left');engine.em.command('bind RIGHTARROW +right');
       for(const cmd of ['unbind MOUSE1','unbind MOUSE2','hud_draw 0','default_fov 90','sensitivity 2','cl_forwardspeed 120','cl_backspeed 120','cl_sidespeed 120'])engine.em.command(cmd);
       document.body.dataset.labReady='true';
-      if(storyRequested){$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,audio}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
+      if(storyRequested){$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,audio,settings}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
       else $('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
     }else if(bridgeRequested){
       engine.em.command('hive_ping');engine.em.command('hive_begin');
@@ -133,8 +133,8 @@ async function start(load){
   for(const [name,data] of Object.entries(files))write(fs,'/rodir/'+clean(name),data);
   if(appearance){const player=asPlayerModel(appearance.bytes);write(fs,'/rodir/valve/models/player.mdl',player);write(fs,'/rodir/valve/models/player/hive/hive.mdl',player);if(bridgeRequested)write(fs,'/rodir/valve/models/hive/local.mdl',appearance.bytes);document.body.dataset.avatar=appearance.state.head;}
   if(spaceRequested&&params.get('materials')!=='0'){
-   const materials=labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT'];
-   for(const name of materials)for(const suffix of (name==='LAB_SIGNAL'||name==='AT_LIGHT')?['','_normal','_luma']:['','_normal']){
+   const materials=labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL'];
+   for(const name of materials)for(const suffix of (name==='LAB_SIGNAL'||name==='AT_LIGHT'||name==='AT_COOL')?['','_normal','_luma']:['','_normal']){
     if(suffix==='_normal'&&params.get('normals')==='0')continue;
     const file=name+suffix+'.tga';const data=await bytes(new URL('../'+(labRequested?'lab':'atrium')+'/materials/'+file,import.meta.url));
     if(data.length>4*1024*1024)throw Error('Слишком большая текстура '+file);

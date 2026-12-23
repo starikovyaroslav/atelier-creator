@@ -225,3 +225,53 @@ from already published preview v1; no change to old stable campaign).
   только вступительный камерный shot, без настоящей вертикально движущейся
   scene cabin, минимальная озвучка/ambience; визуальная детализация и
   sound/HUD production pass остаются, реальный desktop GPU ещё не подтверждён.
+
+### P2 · Art / ambient / desktop console pass (control C candidate)
+
+- Original BSP production detail: three distant cold industrial glazed
+  recesses with metal tracery, practical overhead gantry luminaires, layered
+  columns/arch ribs, metal guardrail collars, reinforced booth and relief
+  VII sign, illuminated threshold, freight crate frames. Mixed cold upper
+  and warm task lighting remains embedded/native, not a canvas overlay.
+  New AT_COOL diffuse, normal and luma; 10-entry source material kit,
+  eight actual BSP material references. Full VHLT CSG/BSP/VIS/RAD PASS.
+- Detail brushes are merged into the world hull by VHLT `func_detail`
+  rather than cutting structural visibility portals. For the same added
+  geometry: 1603 → 685 portal leaves, 6311 → 2835 undirected portals in
+  compiler logs (unoptimized build stopped after BSP/partial VIS).
+  New exact map 1,491,200 bytes, 5821 faces. Candidate BSP SHA-256
+  `a3bdf738e886abed9b58d7fde5981344604805630acfe4cd93d62df4c68b1dfd`.
+- Ambient native actor choreography: two authored walking routes on
+  distinct floors, queue and guard idle-turn/gesture cycles, fixed quest
+  targets, actual MDL walk sequence; no synthetic collision or reward
+  changes. Witness-specific relocation retained. This is authored path
+  choreography, not a general NPC navigation system or physical NPC hull.
+- Native position-derived locomotion audio with procedural distance and
+  stereo pan from three machinery zones. WebAudio context running in
+  browser; human listening review is still required.
+- Escape now opens a real desktop pause console and releases controls;
+  audio, sensitivity, FOV, inversion and next-entry quality controls
+  persisted in existing settings; resume with recapture and save/exit.
+  Tests verify actual pause, mute persistence and native progression.
+- Next: actual moving freight cabin in local SDK/BSP with native travel
+  telemetry and camera following the observed platform; strengthen the
+  story using the upper service deck, more explicit stakes and visible
+  downstream consequence. Continue art through distinctive hero props,
+  silhouette and material variation; actual voice and user GPU review
+  remain open. No P2 acceptance claim.
+- Exact candidate: both legal and witness complete from new game through
+  native checkpoint/physical gate and reload Continue; native actor walk
+  sequence and changing route position, AT_COOL native normal shader,
+  mute toggle persistence and pause/resume verified; zero page errors
+  and WebSocket on both routes. 11 arrival/ambient/native-motion tests,
+  97 editor tests, 12 Python domain and 4 map tests, lint PASS. Parallel
+  initial SwiftShader tests exceeded screenshot/click limits; sequential
+  retries used actual pointer lock and keyboard-look alignment to the
+  entrance corridor. No synthetic teleport or progress writes.
+- Exact art BSP native route also PASS: start (-360,-684,198.03),
+  upper (449.84,115.52,306.03), upper bridge (24.10,502.73,306.03).
+  Full-resolution 720×480 software-only sample (120 frames) averaged
+  70.22 ms, p95 170 ms against prior 31.83/100 ms; the scene is heavier,
+  so this is a real performance regression to address, NOT RTX 4060
+  performance. Optimize detail draw calls and PVS/lighting, measure
+  hardware before P2 acceptance.

@@ -1,6 +1,6 @@
 // Original procedural environmental audio; no third-party sound recordings.
 export function createCampaignAudio(settings){
- let ctx,master,hum,hgain,noise,lowpass,noiseGain,bed,timer,lastStep=0,previousPower=false,district='market';
+ let ctx,master,hum,hgain,noise,lowpass,noiseGain,bed,timer,lastStep=0,previousPower=false,district='market',arrivalSources;
  const active=()=>ctx&&ctx.state==='running';
  function init(){
   if(ctx){ctx.resume().catch(()=>{});return;}
@@ -27,6 +27,25 @@ export function createCampaignAudio(settings){
   if(flags?.power&&!previousPower){tone(110,.8,.32,420);hum.frequency.setTargetAtTime(64,ctx.currentTime,1);previousPower=true;}
   if(['walk','run'].includes(p.pose)&&performance.now()-lastStep>(p.pose==='run'?260:440)){lastStep=performance.now();footstep(p.z,p.pose==='run');}
  }
+ // Positional, original loop layers for the atrium. Pan and attenuation
+ // are derived from the native listener pose, not a screen overlay or timer.
+ function arrivalState(p,flags){
+  state(p,flags);if(!active()||!p||!bed)return;
+  if(!arrivalSources){
+   arrivalSources=[{x:-10,z:24,y:4.5,f:62,level:.25},{x:2,z:-9,y:0,f:38,level:.23},{x:-9,z:4.8,y:4.5,f:182,level:.10}].map(s=>{
+    const o=ctx.createOscillator(),g=ctx.createGain(),pan=ctx.createStereoPanner?.();
+    o.type='sine';o.frequency.value=s.f;g.gain.value=0;o.connect(g);
+    if(pan)g.connect(pan).connect(master);else g.connect(master);
+    o.start();return{...s,g,pan};
+   });
+  }
+  for(const s of arrivalSources){
+   const dx=s.x-p.x,dz=s.z-p.z,dy=s.y-p.y;
+   const distance=Math.hypot(dx,dz,dy*1.5),pan=(-dx*Math.cos(p.yaw)+dz*Math.sin(p.yaw))/Math.max(1,Math.hypot(dx,dz));
+   s.g.gain.setTargetAtTime(s.level/(1+distance*distance*.16),ctx.currentTime,.25);
+   s.pan?.pan.setTargetAtTime(Math.max(-1,Math.min(1,pan)),ctx.currentTime,.2);
+  }
+ }
  function notify(kind){if(kind==='success')tone(380,.22,.18,710);else if(kind==='failure')tone(175,.18,.12,95);else tone(240,.08,.10,320);}
  function arrivalCue(end=false){
   if(!active())return;
@@ -34,5 +53,5 @@ export function createCampaignAudio(settings){
   tone(48,2.8,.24,84);tone(93,1.9,.10,49);
  }
  function dispose(){clearInterval(timer);try{ctx?.close();}catch{/* optional */}}
- return {init,apply,state,notify,arrivalCue,dispose};
+ return {init,apply,state,arrivalState,notify,arrivalCue,dispose};
 }

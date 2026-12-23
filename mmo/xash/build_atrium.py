@@ -14,6 +14,7 @@ MATS={
  'AT_STONE':'LAB_CONCRETE','AT_STEEL':'LAB_METAL','AT_PAINT':'LAB_PAINT',
  'AT_BRASS':'LAB_SIGNAL','AT_FLOOR':'LAB_METAL','AT_RAIL':'LAB_METAL',
  'AT_GLASS':'LAB_GLASS','AT_FABRIC':'LAB_CLOTH','AT_LIGHT':'LAB_SIGNAL',
+ 'AT_COOL':'LAB_GLASS',
 }
 def brush(x,z,y,mat):
     return box(point(x[0],z[1],y[0]),point(x[1],z[0],y[1]),mat)
@@ -45,15 +46,15 @@ def generate(out):
     for name,source in MATS.items():
         diffuse,normal,height=authored(name,source)
         diffuse.save(textures/(name+'.tga'),compression='tga_rle');normal.save(textures/(name+'_normal.tga'),compression='tga_rle')
-        if name=='AT_LIGHT':
+        if name in ('AT_LIGHT','AT_COOL'):
             from PIL import Image, ImageDraw
-            emissive=Image.new('RGB',(512,512),(234,160,74))
+            emissive=Image.new('RGB',(512,512),(234,160,74) if name=='AT_LIGHT' else (122,184,212))
             d=ImageDraw.Draw(emissive)
             for q in range(0,512,128):d.rectangle((0,q,511,q+7),fill=(15,13,10))
             diffuse=emissive.copy();diffuse.save(textures/(name+'.tga'),compression='tga_rle')
             emissive.save(textures/(name+'_luma.tga'),compression='tga_rle')
         files=[textures/(name+'.tga'),textures/(name+'_normal.tga')]
-        if name=='AT_LIGHT':files.append(textures/(name+'_luma.tga'))
+        if name in ('AT_LIGHT','AT_COOL'):files.append(textures/(name+'_luma.tga'))
         manifest.append({'id':name,'template':source,'resolution':diffuse.width,'tile_meters':128/36,
                          'normal':'tangent-space RGB, approximate height-derived',
                          'base_colorspace':'sRGB','normal_colorspace':'linear',
@@ -61,7 +62,7 @@ def generate(out):
         data=miptex(name,diffuse);chunks.append(data);entries.append(pack('<iiiBBH16s',pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
     (textures/'manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
     (out/'atrium.wad').write_bytes(pack('<4sii',b'WAD3',len(entries),pos)+b''.join(chunks)+b''.join(entries))
-    world=['{','"classname" "worldspawn"','"mapversion" "100"','"wad" "atrium.wad"','"message" "ATRIUM VII - PRODUCTION BLOCKOUT"']
+    world=['{','"classname" "worldspawn"','"mapversion" "100"','"wad" "atrium.wad"','"message" "ATRIUM VII - PRODUCTION ART PASS"']
     def B(xs,zs,ys,mat='AT_STONE'):world.append(brush(xs,zs,ys,mat))
     # Exterior shell and base slab.
     B([-19,19],[-29,29],[-1,0],'AT_FLOOR');B([-19,19],[-29,29],[25,26],'AT_STEEL')
@@ -137,14 +138,89 @@ def generate(out):
         B([face-.045,face+.045],[z-.35,z+.35],[6.25,6.33],'AT_RAIL')
         B([face-.045,face+.045],[z-.35,z+.35],[7.17,7.25],'AT_RAIL')
         for offset in (-.22,0,.22):B([face-.045,face+.045],[z+offset-.025,z+offset+.025],[6.33,7.17],'AT_RAIL')
+    detail_start=len(world)
+    # Production architecture pass: layered metal ribs, deep shaft wall
+    # tracery, practical lamps and recognisable checkpoint signage. Detail
+    # stays outside the verified walk/trace corridor (x -12.4..-7.8).
+    # Far end: monumental recesses with cool industrial glazing, ornamental
+    # pointed steel ribs and vertical mullions. Actual emissive luma surfaces.
+    for x in (-10,0,10):
+        B([x-3.1,x+3.1],[-28,-27.65],[8.3,20.8],'AT_STEEL')
+        B([x-2.7,x+2.7],[-27.65,-27.55],[9,17.1],'AT_COOL')
+        B([x-2.7,x+2.7],[-27.50,-27.30],[8.65,9.12],'AT_BRASS')
+        B([x-2.7,x+2.7],[-27.50,-27.30],[16.95,17.35],'AT_STEEL')
+        for dx in (-2.6,-1.3,0,1.3,2.6):
+            B([x+dx-.09,x+dx+.09],[-27.55,-27.25],[9,17.4],'AT_RAIL')
+        for h in (11,13,15):
+            B([x-2.7,x+2.7],[-27.55,-27.22],[h,h+.12],'AT_RAIL')
+        crown=[(x-2.8,17),(x-2.1,18.3),(x,20.3),(x+2.1,18.3),(x+2.8,17)]
+        world.extend(arch(-27.37,crown,.24,.42,'AT_BRASS'))
+    # Layered engaged pilasters, service bands and inset vertical lights.
+    for z in (-23,-9,5,19):
+        for side in (-1,1):
+            x=side*15
+            # Above both playable floors: rolled-metal inner ribs and collars.
+            ib=x-side*1.12
+            B([ib-.17,ib+.17],[z-.52,z+.52],[9.55,20.8],'AT_STEEL')
+            B([ib-.20,ib+.20],[z-.22,z+.22],[10.4,13.4],'AT_BRASS')
+            for h in (10,14.4,18.4):
+                B([x-1.22,x+1.22],[z-1.08,z+1.08],[h,h+.20],'AT_STEEL')
+            B([ib-side*.24-.10,ib-side*.24+.10],[z-.20,z+.20],[15,17.65],'AT_COOL')
+        # Finer raised metal edge following the original masonry ribs.
+        world.extend(arch(z+.63,profile,.24,.31,'AT_STEEL'))
+    # Gantry side lattice and suspended maintenance lights. Clearance is
+    # >8m over the main landing, no new obstruction of stair or bridge.
+    for z in (-18,0,16):
+        for x in range(-16,17,4):
+            B([x-.10,x+.10],[z-.65,z+.84],[16.3,18.10],'AT_STEEL')
+            B([x-.85,x+.85],[z-.55,z+.55],[15.78,16.01],'AT_STEEL')
+            B([x-.65,x+.65],[z-.39,z+.39],[15.66,15.78],'AT_COOL')
+        B([-18,18],[z-.76,z-.63],[17.95,18.12],'AT_BRASS')
+    # Human scale: reinforced booth fascia, amber counter lamps, practical
+    # duty signage VII made from relief metal, not a screen-space overlay.
+    B([-13.52,-6.88],[3.48,3.83],[7.58,8.35],'AT_STEEL')
+    B([-13.46,-6.94],[3.83,3.91],[7.64,8.26],'AT_PAINT')
+    B([-12.9,-7.55],[3.91,4.01],[7.65,7.77],'AT_BRASS')
+    B([-12.9,-7.55],[3.91,4.01],[8.12,8.22],'AT_BRASS')
+    # Roman numeral in warm luma; segmented diagonal strokes form the V.
+    def glyph(poly):world.append(prism(poly,4.01,4.11,'AT_LIGHT'))
+    glyph([(-10.95,8.07),(-10.84,8.07),(-10.63,7.81),(-10.72,7.81)])
+    glyph([(-10.63,7.81),(-10.54,7.81),(-10.35,8.07),(-10.46,8.07)])
+    for gx in (-10.21,-9.98):
+        B([gx,gx+.085],[4.01,4.11],[7.81,8.07],'AT_LIGHT')
+    for x in (-12.6,-7.4):
+        B([x-.22,x+.22],[3.90,4.16],[7.0,7.48],'AT_STEEL')
+        B([x-.14,x+.14],[4.16,4.23],[7.06,7.42],'AT_LIGHT')
+        # Queue approach: separate, wall-hugging upright stanchions with
+        # hand-height visual indicator, no extra collision in the pathway.
+    for z in (5.0,9.5,14.0):
+        for x in (-12.55,-7.67):
+            B([x-.095,x+.095],[z-.12,z+.12],[4.5,5.55],'AT_STEEL')
+            B([x-.12,x+.12],[z-.15,z+.15],[5.49,5.63],'AT_BRASS')
+    # Portal after registration: layered frame and warm threshold lighting.
+    for x in (-12.22,-7.78):
+        B([x-.18,x+.18],[-2.65,-2.53],[4.5,7.8],'AT_STEEL')
+        B([x-.10,x+.10],[-2.53,-2.43],[5.5,6.9],'AT_LIGHT')
+    B([-12.25,-7.75],[-2.74,-2.48],[7.8,8.1],'AT_BRASS')
+    # Lower cargo servicing: grooved casing, stacked secondary crates,
+    # loading marker lights, ceiling hangars; viewable from upper rails.
+    for x,z in ((-5,-18),(1,-21),(9,14),(4,1)):
+        for dx in (-1.4,1.4):
+            B([x+dx-1.1,x+dx+1.1],[z-.94,z+.94],[2.10,2.25],'AT_STEEL')
+            for edge in (-1.0,1.0):
+                B([x+dx+edge-.09,x+dx+edge+.09],[z-1.06,z+1.06],[.06,2.19],'AT_RAIL')
+    details=world[detail_start:];del world[detail_start:]
     # Upper/lower cargo masses make the vertical scale readable.
     for x,z in [(-5,-18),(1,-21),(9,14),(4,1)]:
         for dx in (-1.4,1.4):B([x+dx-1.1,x+dx+1.1],[z-1,z+1],[0,2.1],'AT_PAINT')
     world.append('}')
+    # VHLT detail brushes are merged into the world hull and lightmapped,
+    # but do not split structural VIS portals. Keep their physical collision.
+    world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"',*details,'}']
     world+=['{','"classname" "func_door"','"targetname" "hive_arrival_exit"','"angle" "-1"','"speed" "96"','"wait" "-1"','"lip" "0"',brush([-12,-8],[-3.2,-2.8],[4.5,7.3],'AT_STEEL'),'}']
     x,y,z=LAYOUT['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
     # Mixed warm human-scale light and cold upper ambient.
-    for x,z,y,col,power in [(-10,19,8,'242 171 94',450),(-10,4,8,'238 172 99',500),(-10,-9,10,'210 145 80',400),(12,9,9,'200 152 91',400),(14,-9,12,'204 161 100',340),(0,-14,16,'173 202 219',520),(0,7,19,'143 174 201',650),(-3,-23,21,'144 171 204',650),(2,0,5,'126 152 162',250),(-8,-16,3,'225 153 76',380),(5,17,3,'219 160 94',350),(-6,15,14,'160 181 192',470)]:
+    for x,z,y,col,power in [(-10,18,8,'255 184 99',700),(-10,4.7,7.35,'255 184 92',520),(-12.2,2.7,6.85,'255 189 117',290),(-7.8,2.7,6.85,'243 163 75',280),(-10,-9,10,'210 145 80',400),(12,9,9,'200 152 91',400),(14,-9,12,'204 161 100',340),(0,-14,15.4,'143 192 226',900),(-10,-25.5,15,'108 173 229',850),(0,-25.5,15,'110 172 225',900),(10,-25.5,15,'108 173 229',850),(0,7,19,'143 174 201',650),(-3,-23,21,'144 171 204',650),(2,0,5,'126 152 162',250),(-8,-16,3,'225 153 76',380),(5,17,3,'219 160 94',350),(-6,15,14,'160 181 192',470)]:
         world.append(entity('light',origin=' '.join(map(str,point(x,z,y))),_light=col+' '+str(power)))
     (out/(MAP+'.map')).write_text('\n'.join(world)+'\n',encoding='ascii')
     (out/'atrium-layout.json').write_text(json.dumps(LAYOUT,indent=2),encoding='utf8')

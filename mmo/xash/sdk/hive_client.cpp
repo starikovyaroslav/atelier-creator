@@ -6,8 +6,12 @@
 #include "hive_client.h"
 #include "r_studioint.h"
 #include "r_efx.h"
+#include "event_api.h"
+#include "pmtrace.h"
+#include "pm_defs.h"
 extern engine_studio_api_t IEngineStudio;
 #include <cmath>
+#include <algorithm>
 #include <cstdlib>
 #include <cstring>
 #include <cstdio>
@@ -31,8 +35,10 @@ Actor staticActors[kSlots-kDynamic]={};
 bool enabled=false,collecting=false;
 bool atmosphere=false,sectorPower=false,ambientParticles=false;
 float lastSteam=0;
-bool labEnabled=false,labLightRight=false;
+bool labEnabled=false,labLightRight=false,labMaterialLighting=false,atriumLighting=false;
 float lastLabTelemetry=-1;
+float labFrameMs[120]={};int labFrameCount=0;
+float labEye[3]={},labAngles[3]={};
 cl_entity_t visible[kSlots]={};
 char loadedName[kSlots][64]={};
 bool number(const char *text,float &value) {
@@ -102,10 +108,21 @@ void drawAtmosphere(){
        p->color=gEngfuncs.pEfxAPI->R_LookupColor(132,143,140);gEngfuncs.pEfxAPI->R_GetPackedColor(&p->packedColor,p->color);p->die=now+1.7f;
     }
 }
-void labEnable(){labEnabled=true;lastLabTelemetry=-1;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
+void labEnable(){labEnabled=true;labMaterialLighting=true;atriumLighting=false;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
+void spaceEnable(){labEnabled=true;labMaterialLighting=false;atriumLighting=true;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
+void labTrace(){
+    if(!labEnabled||!gEngfuncs.pEventAPI)return;
+    constexpr float rad=3.14159265358979323846f/180.0f;
+    const float pitch=labAngles[0]*rad,yaw=labAngles[1]*rad;
+    float end[3]={labEye[0]+96*std::cos(pitch)*std::cos(yaw),labEye[1]+96*std::cos(pitch)*std::sin(yaw),labEye[2]-96*std::sin(pitch)};
+    pmtrace_t trace={};
+    auto *ev=gEngfuncs.pEventAPI;ev->EV_SetUpPlayerPrediction(0,1);ev->EV_PushPMStates();
+    ev->EV_SetSolidPlayers(-1);ev->EV_SetTraceHull(2);ev->EV_PlayerTrace(labEye,end,PM_STUDIO_IGNORE,-1,&trace);ev->EV_PopPMStates();
+    gEngfuncs.Con_Printf("HIVE_LAB_TRACE %.4f %d %d %.2f %.2f %.2f\n",trace.fraction,trace.ent,trace.startsolid,trace.endpos[0],trace.endpos[1],trace.endpos[2]);
+}
 void labLight(){if(!labEnabled)return;labLightRight=!labLightRight;gEngfuncs.Con_Printf("HIVE_LAB_LIGHT %d\n",labLightRight?1:0);}
 void drawLabLight(){
-    if(!labEnabled||!gEngfuncs.pEfxAPI)return;
+    if(!labEnabled||!labMaterialLighting||!gEngfuncs.pEfxAPI)return;
     dlight_t *dl=gEngfuncs.pEfxAPI->CL_AllocDlight(9230);
     if(!dl)return;
     dl->origin[0]=labLightRight?200.0f:-200.0f;
@@ -113,7 +130,17 @@ void drawLabLight(){
     dl->radius=380;dl->color.r=205;dl->color.g=210;dl->color.b=180;
     dl->die=gEngfuncs.GetClientTime()+.2f;dl->decay=0;dl->minlight=0;
 }
-void clear(){enabled=collecting=false;atmosphere=false;labEnabled=false;active=Frame();}
+void drawAtriumLights(){
+    if(!labEnabled||!atriumLighting||!gEngfuncs.pEfxAPI)return;
+    const float positions[4][3]={{-594,-684,242},{-594,-144,242},{-594,324,242},{594,-324,242}};
+    for(int i=0;i<4;i++){
+        dlight_t *dl=gEngfuncs.pEfxAPI->CL_AllocDlight(9300+i);if(!dl)continue;
+        for(int k=0;k<3;k++)dl->origin[k]=positions[i][k];
+        dl->radius=235;dl->color.r=236;dl->color.g=165;dl->color.b=85;
+        dl->die=gEngfuncs.GetClientTime()+.2f;dl->decay=0;dl->minlight=0;
+    }
+}
+void clear(){enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
 
 void Hive_Init(){
@@ -126,7 +153,9 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_clear",clear);
     gEngfuncs.pfnAddCommand("hive_atmosphere",setAtmosphere);
     gEngfuncs.pfnAddCommand("hive_lab_enable",labEnable);
+    gEngfuncs.pfnAddCommand("hive_space_enable",spaceEnable);
     gEngfuncs.pfnAddCommand("hive_lab_light",labLight);
+    gEngfuncs.pfnAddCommand("hive_lab_trace",labTrace);
 }
 bool Hive_Active(){return enabled;}
 void Hive_ApplyCamera(ref_params_s *params){
@@ -135,15 +164,27 @@ void Hive_ApplyCamera(ref_params_s *params){
     for(int i=0;i<3;i++){params->vieworg[i]=active.origin[i];params->viewangles[i]=active.angles[i];}
 }
 void Hive_LabTelemetry(ref_params_s *params){
-    if(!labEnabled||!params||params->time-lastLabTelemetry<.15f)return;
+    if(!labEnabled||!params)return;
+    for(int i=0;i<3;i++){labEye[i]=params->simorg[i]+params->viewheight[i];labAngles[i]=params->cl_viewangles[i];}
+    if(params->frametime>0&&params->frametime<2){
+        labFrameMs[labFrameCount++]=params->frametime*1000;
+        if(labFrameCount==120){
+            float sum=0;for(float v:labFrameMs)sum+=v;
+            std::sort(labFrameMs,labFrameMs+120);
+            gEngfuncs.Con_Printf("HIVE_ENGINE_PERF 120 %.2f %.2f\n",sum/120,labFrameMs[113]);
+            labFrameCount=0;
+        }
+    }
+    if(params->time-lastLabTelemetry<.15f)return;
     lastLabTelemetry=params->time;
     // Actual predicted engine position/angles, never invented by JS.
     gEngfuncs.Con_Printf("HIVE_LAB_POSE %.2f %.2f %.2f %.2f %.2f %d\n",
         params->simorg[0],params->simorg[1],params->simorg[2],
         params->cl_viewangles[0],params->cl_viewangles[1],params->onground);
+    gEngfuncs.Con_Printf("HIVE_NATIVE_POSE %.2f %.2f %.2f %.2f %.2f %.2f %d\n",params->simorg[0],params->simorg[1],params->simorg[2],params->cl_viewangles[0],params->cl_viewangles[1],params->viewheight[2],params->onground);
 }
 void Hive_DrawActors(){
-    drawLabLight();
+    drawLabLight();drawAtriumLights();
     if(!enabled)return;
     drawAtmosphere();
     int loadedThisFrame=0;

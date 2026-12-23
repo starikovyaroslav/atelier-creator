@@ -93,10 +93,26 @@ async function labTest(materials='1',walk=true){
       const key=delta>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(key);await p.waitForTimeout(Math.min(110,Math.max(35,Math.abs(delta)*2)));await p.keyboard.up(key);await p.waitForTimeout(180);
     }
     await p.keyboard.down('w');await p.waitForTimeout(800);await p.keyboard.up('w');await p.waitForTimeout(200);const blocked=await pose();assert.ok(blocked[1]<0,'closed door blocked route '+blocked);
-    await p.keyboard.press('e');await p.waitForTimeout(1600);
+    async function trace(){
+     const seq=await p.locator('body').getAttribute('data-lab-trace-seq');
+     await p.keyboard.down('t');await p.waitForTimeout(180);await p.keyboard.up('t');
+     await p.waitForFunction(v=>document.body.dataset.labTraceSeq&&document.body.dataset.labTraceSeq!==v,seq,{timeout:10000});
+     return await p.locator('body').getAttribute('data-lab-trace');
+    }
+    const closedTrace=await trace();console.log('LAB trace closed',closedTrace);assert.ok(Number(closedTrace.split(',')[0])<.8,'closed door trace '+closedTrace);
+    let openedTrace=closedTrace;
+    for(let attempt=0;attempt<3;attempt++){
+     await p.keyboard.down('e');await p.waitForTimeout(320);await p.keyboard.up('e');await p.waitForTimeout(1800);
+     openedTrace=await trace();console.log('LAB trace after use',openedTrace);
+     if(Number(openedTrace.split(',')[0])>.95)break;
+    }
+    assert.ok(Number(openedTrace.split(',')[0])>.95,'open door trace '+openedTrace);
     await hold('w',()=>+document.body.dataset.labPose.split(',')[1]>25,15000);
     const through=await pose();await shot(p,'lab-door');assert.ok(through[1]>25);console.log('LAB door',blocked,through);
-    reports.push({part:'lab-movement',start,upper,lower,beneath,blocked,through});
+    await walkTo(0,100);await walkTo(0,-150);await walkTo(-72,-150);await walkTo(-72,-65);
+    await p.waitForFunction(()=>+document.body.dataset.labPose.split(',')[2]>135,{},{timeout:15000});
+    const lift=await pose();console.log('LAB lift',lift);assert.ok(lift[2]>135);
+    await shot(p,'lab-lift');reports.push({part:'lab-movement',start,upper,lower,beneath,blocked,through,closedTrace,openedTrace,lift});
   }
   const log=await p.locator('#log').textContent();const matched=log.split('\n').filter(l=>/hive_material_lab\.bsp:LAB_/.test(l));
   if(materials==='1'){assert.equal(matched.filter(l=>/:LAB_[A-Z]+ tex replacement.*OK/.test(l)).length,6);assert.ok(matched.some(l=>/:LAB_SIGNAL_luma tex replacement.*OK/.test(l)));}
@@ -116,4 +132,41 @@ async function normalTest(enabled){
   assert.deepEqual(errors,[]);assert.equal(socketCount(),0);reports.push({part:'normal-ab',enabled,loaded,errors});
  }catch(e){await shot(p,'normal-failed');console.log('Normal lab failure '+(await p.locator('#log').textContent()).slice(-5000));throw e;}finally{await p.close();}
 }
-try{if(fpsMode==='all'||fpsMode==='fps')await fpsTest();if(fpsMode==='all'||fpsMode==='lab'){await labTest('1',true);await labTest('0',false);}if(fpsMode==='renderer')await labTest('1',false);if(fpsMode==='normals'){await normalTest(false);await normalTest(true);}console.log(JSON.stringify(reports,null,2));await writeFile(out+'/report-'+fpsMode+'.json',JSON.stringify(reports,null,2));}finally{await browser.close();}
+async function atriumTest(){
+ const {page:p,errors,socketCount}=await open('/xash/?atrium=1&debug=1&perf=1');
+ try{
+  await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.labReady==='true'&&document.body.dataset.nativePose,{},{timeout:120000});
+  assert.equal(await p.locator('body').getAttribute('data-hive-map'),'hive_atrium_vii');assert.equal(await p.locator('#error').textContent(),'');
+  const pose=async()=>await p.evaluate(()=>document.body.dataset.labPose.split(',').map(Number));const start=await pose();
+  assert.ok(Math.abs(start[2]-198)<4);await p.waitForTimeout(500);await shot(p,'atrium-entry');
+  await p.locator('canvas').click({position:{x:360,y:240}});
+  async function walkTo(x,y,tolerance=26){
+   for(let i=0;i<100;i++){
+    const [px,py,,_,yaw]=await pose(),dx=x-px,dy=y-py;
+    if(Math.hypot(dx,dy)<tolerance)return;
+    const a=yaw*Math.PI/180,fore=dx*Math.cos(a)+dy*Math.sin(a),right=dx*Math.sin(a)-dy*Math.cos(a);
+    const keys=[];if(Math.abs(fore)>tolerance*.5)keys.push(fore>0?'w':'s');if(Math.abs(right)>tolerance*.5)keys.push(right>0?'d':'a');
+    for(const key of keys)await p.keyboard.down(key);
+    await p.waitForTimeout(Math.min(400,Math.max(100,Math.hypot(dx,dy)*1.4)));
+    for(const key of keys)await p.keyboard.up(key);await p.waitForTimeout(120);
+   }
+   throw Error('Atrium walk blocked '+JSON.stringify({x,y,actual:await pose()}));
+  }
+  // Walk the actual upper landing, along the bypass beside the queue,
+  // across the pit, then the solid steps to the upper level and bridge.
+  await walkTo(-202,-684);await walkTo(-202,-324);await shot(p,'atrium-crossing');
+  await walkTo(432,-324);await walkTo(432,-180,12);
+  for(let i=0;i<30;i++){
+   const yaw=(await pose())[4],delta=((90-yaw+540)%360)-180;if(Math.abs(delta)<2)break;
+   const key=delta>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(key);await p.waitForTimeout(Math.min(85,Math.max(20,Math.abs(delta)*2)));await p.keyboard.up(key);await p.waitForTimeout(140);
+  }
+  await walkTo(432,-180,10);console.log('atrium stair approach',await pose());
+  await p.keyboard.down('w');try{await p.waitForFunction(()=>+document.body.dataset.labPose.split(',')[2]>298,{},{timeout:45000});}finally{await p.keyboard.up('w');}
+  await p.waitForTimeout(200);await walkTo(432,121);
+  const upper=await pose();assert.ok(Math.abs(upper[2]-306)<8,'upper floor '+upper);await shot(p,'atrium-upper');
+  await walkTo(432,504);await walkTo(0,504);await shot(p,'atrium-bridge');
+  const end=await pose();assert.ok(Math.abs(end[2]-306)<8,'bridge '+end);
+  await p.waitForFunction(()=>document.body.dataset.enginePerf,{},{timeout:30000});const perf=await p.locator('body').getAttribute('data-engine-perf');assert.match(await p.locator('.engine-perf').textContent(),/Native engine/);console.log('Software-only native frame samples',perf);assert.deepEqual(errors,[]);assert.equal(socketCount(),0);reports.push({part:'atrium-graybox',perf,start,upper,end,errors});console.log('PASS atrium greybox native route',start,upper,end);
+ }catch(e){await shot(p,'atrium-failed');console.log('Atrium failure',await p.locator('body').getAttribute('data-lab-pose'));throw e;}finally{await p.close();}
+}
+try{if(fpsMode==='all'||fpsMode==='fps')await fpsTest();if(fpsMode==='all'||fpsMode==='lab'){await labTest('1',true);await labTest('0',false);}if(fpsMode==='renderer')await labTest('1',false);if(fpsMode==='normals'){await normalTest(false);await normalTest(true);}if(fpsMode==='atrium')await atriumTest();console.log(JSON.stringify(reports,null,2));await writeFile(out+'/report-'+fpsMode+'.json',JSON.stringify(reports,null,2));}finally{await browser.close();}

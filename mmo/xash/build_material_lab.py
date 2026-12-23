@@ -94,13 +94,13 @@ def generate(out):
       ([-10.8,10.8],[-13.8,-13],[0,9],'LAB_METAL'),
       ([-10.8,10.8],[13,13.8],[0,9],'LAB_METAL'),
     ]
-    s=LAYOUT['stair'];d=LAYOUT['deck'];door=LAYOUT['door']
+    s=LAYOUT['stair'];d=LAYOUT['deck'];door=LAYOUT['door'];lift=LAYOUT['lift']
     for i in range(s['steps']):
         start=s['zStart']+(s['zEnd']-s['zStart'])*i/s['steps'];end=s['zStart']+(s['zEnd']-s['zStart'])*(i+1)/s['steps']
         walls.append((s['x'],[end,start],[0,s['rise']*(i+1)/s['steps']],'LAB_METAL'))
     walls.append((d['x'],d['z'],d['y'],'LAB_PAINT'))
     # railing solid at edges, no railing across the stair access
-    walls.extend([([-5,-4.8],[-6,0],[3,4.0],'LAB_METAL'),([-5,6],[-6,-5.8],[3,4.0],'LAB_METAL'),([5.8,6],[-6,0],[3,4.0],'LAB_METAL'),([-5,3],[-.2,0],[3,4.0],'LAB_METAL')])
+    walls.extend([([-5,-4.8],[-6,0],[3,4.0],'LAB_METAL'),([-5,6],[-6,-5.8],[3,4.0],'LAB_METAL'),([5.8,6],[-6,0],[3,4.0],'LAB_METAL'),([-5,-3],[-.2,0],[3,4.0],'LAB_METAL'),([-1,3],[-.2,0],[3,4.0],'LAB_METAL')])
     # Cross-floor door on west: divider creates a real closed route.
     walls.extend([([-10,-9],[0,.28],[0,3.8],'LAB_METAL'),([-5.2,-5],[0,.28],[0,3.8],'LAB_METAL'),([-9,-5.2],[0,.28],[2.9,3.8],'LAB_METAL')])
     # six equal panels on a common north wall, aligned for comparative light tests.
@@ -110,6 +110,7 @@ def generate(out):
         for z in (-10,10):walls.append(([x-.28,x+.28],[z-.28,z+.28],[0,9],'LAB_METAL'))
     world=['{','"classname" "worldspawn"','"mapversion" "100"','"wad" "lab.wad"','"message" "HIVE MATERIAL AND SPACE LAB"']+[brush(*q) for q in walls]+['}']
     world+=['{','"classname" "func_door"','"angle" "-1"','"speed" "96"','"wait" "4"','"spawnflags" "256"','"lip" "0"',brush(door['x'],door['z'],door['y'],'LAB_SIGNAL'),'}']
+    world+=['{','"classname" "func_plat"','"speed" "80"',f'"height" "{round(lift["travel"]*36)}"','"sounds" "0"',brush(lift['x'],lift['z'],lift['y'],'LAB_PAINT'),'}']
     x,y,z=LAYOUT['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
     for x,z,y,col,power in [(-7,9,6,'215 173 119',280),(6,5,6,'180 208 220',320),(0,-3,7,'228 222 205',350),(-7,-10,4,'255 183 106',260),(6,-10,4,'135 185 220',260),(0,-10,4,'234 234 228',290),(0,-3,1.8,'173 144 107',130)]:
         world.append(entity('light',origin=' '.join(map(str,point(x,z,y))),_light=col+' '+str(power)))

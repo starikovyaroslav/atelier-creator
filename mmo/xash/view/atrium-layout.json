@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "worldId": "hive",
+  "zoneId": "atrium-vii",
+  "map": "hive_atrium_vii",
+  "unitsPerMeter": 36,
+  "bounds": {
+    "x": [
+      -18,
+      18
+    ],
+    "z": [
+      -28,
+      28
+    ],
+    "y": [
+      0,
+      25
+    ]
+  },
+  "spawn": [
+    -10,
+    5.6,
+    19
+  ],
+  "zones": [
+    {
+      "id": "lower-cargo",
+      "level": 0,
+      "x": [
+        -18,
+        18
+      ],
+      "z": [
+        -28,
+        28
+      ]
+    },
+    {
+      "id": "arrival-landing",
+      "level": 4.5,
+      "x": [
+        -18,
+        -4
+      ],
+      "z": [
+        -20,
+        26
+      ]
+    },
+    {
+      "id": "checkpoint",
+      "level": 4.5,
+      "x": [
+        -14,
+        -7
+      ],
+      "z": [
+        -2,
+        4
+      ]
+    },
+    {
+      "id": "crossing",
+      "level": 4.5,
+      "x": [
+        -4,
+        12
+      ],
+      "z": [
+        7,
+        11
+      ]
+    },
+    {
+      "id": "service-landing",
+      "level": 4.5,
+      "x": [
+        10,
+        18
+      ],
+      "z": [
+        -8,
+        18
+      ]
+    },
+    {
+      "id": "upper-service",
+      "level": 7.5,
+      "x": [
+        10,
+        18
+      ],
+      "z": [
+        -22,
+        -2
+      ]
+    },
+    {
+      "id": "upper-bridge",
+      "level": 7.5,
+      "x": [
+        -15,
+        12
+      ],
+      "z": [
+        -16,
+        -12
+      ]
+    }
+  ],
+  "stair": {
+    "x": [
+      11,
+      13
+    ],
+    "zStart": 4,
+    "zEnd": -2,
+    "rise": 3,
+    "base": 4.5,
+    "steps": 10
+  },
+  "route": {
+    "entry": [
+      -10,
+      4.5,
+      19
+    ],
+    "checkpoint": [
+      -10,
+      4.5,
+      6
+    ],
+    "crossing": [
+      -3,
+      4.5,
+      9
+    ],
+    "stairEntry": [
+      12,
+      4.5,
+      5
+    ],
+    "stairTop": [
+      12,
+      7.5,
+      -3
+    ],
+    "upperBridge": [
+      0,
+      7.5,
+      -14
+    ],
+    "crossingApproach": [
+      -5.6,
+      4.5,
+      9
+    ]
+  },
+  "keyframe": {
+    "eye": [
+      -10,
+      6.05,
+      19
+    ],
+    "lookToward": [
+      -7,
+      5.5,
+      0
+    ]
+  },
+  "notes": "Production greybox, first visual blockout. No campaign door/choice/story acceptance yet."
+}

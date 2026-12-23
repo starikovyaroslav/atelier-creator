@@ -86,3 +86,28 @@ gates/results in [HIVE_PRODUCTION_PROGRESS.md](../../docs/HIVE_PRODUCTION_PROGRE
   checks actual WASM input and native stairs/door/materials; modes `fps`, `lab`,
   `renderer`, `normals` select individual tests via HIVE_P1_MODE. The last mode
   needs the experimental renderer. No fixture archive is ever published.
+
+## P2 · Atrium VII native spatial/art blockout
+
+`npm run hive:build:atrium -- --tools /path/to/vhlt/bin` builds the
+original 3-level BSP with modular arches, stairs, crossing/bridge, first
+authored tileable stone/steel/material kit. Check generated assets using
+`python3 mmo/xash/check_atrium_materials.py mmo/xash/.build/atrium/atrium-materials`.
+The approved scene plan is in [HIVE_ARRIVAL_SLICE.md](../../docs/HIVE_ARRIVAL_SLICE.md).
+
+Optionally package isolated experiments as a separate PRIVATE preview:
+`python3 mmo/xash/build_solo_site.py --include-lab --include-atrium --production-preview --renderer-candidate /path/to/local/libref_webgl2.wasm --output /new/dist`.
+Omit experimental flags for the stable default build. No Valve game archive
+is ever embedded. `?atrium=1&perf=1` opens the native 3D blockout with a
+120-sample engine frame summary. `quality=0.6` reduces render resolution;
+the desktop canvas supports up to 2560×1440. Native performance reported in
+software/headless mode is NOT the target PC's hardware performance.
+
+Trace, lift, and coordinate adapter are proven separately in P1 lab.
+`npm run hive:test:native-motion` validates shared coordinate contract and
+rejection of stale, out-of-bounds and malformed native samples.
+`HIVE_P1_MODE=atrium npm run hive:test:production-browser` checks native
+route from landing to crossing, up stairs and along the upper bridge,
+plus engine frame telemetry. This is deliberately not a complete P2
+story scene yet: narrative, NPC, cinematic, HUD, save integration and art
+polish remain in progress.

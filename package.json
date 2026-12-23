@@ -32,7 +32,9 @@
     "hive:test:campaign-edge": "node mmo/xash/check_campaign_edge.mjs",
     "hive:build:material-lab": "python3 mmo/xash/build_material_lab.py",
     "hive:test:fps-view": "node --test mmo/xash/check_fps_view.mjs",
-    "hive:test:production-browser": "node mmo/xash/check_production_browser.mjs"
+    "hive:test:production-browser": "node mmo/xash/check_production_browser.mjs",
+    "hive:build:atrium": "python3 mmo/xash/build_atrium.py",
+    "hive:test:native-motion": "node --test mmo/xash/check_native_motion.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

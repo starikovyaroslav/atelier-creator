@@ -8,10 +8,14 @@ XASH = ROOT / 'mmo' / 'xash'
 parser = argparse.ArgumentParser()
 parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--include-lab', action='store_true', help='Add isolated P1 lab, never include external game archive')
+parser.add_argument('--include-atrium', action='store_true', help='Add experimental P2 atrium blockout')
+parser.add_argument('--production-preview', action='store_true', help='Experimental launcher rather than stable game redirect')
 parser.add_argument('--renderer-candidate', type=Path, help='Experimental local WebGL2 WASM for isolated lab builds')
 args = parser.parse_args()
-if args.renderer_candidate and not args.include_lab:
-    parser.error('--renderer-candidate requires --include-lab')
+if args.production_preview and not (args.include_lab and args.include_atrium):
+    parser.error('--production-preview requires --include-lab and --include-atrium')
+if args.renderer_candidate and not (args.include_lab or args.include_atrium):
+    parser.error('--renderer-candidate requires --include-lab or --include-atrium')
 if args.renderer_candidate:
     candidate = args.renderer_candidate.resolve()
     if candidate.read_bytes()[:4] != b'\0asm':
@@ -27,6 +31,8 @@ def put(source, destination):
 
 # Link to a real full-viewport Xash client, not an iframe or simulator.
 (out / 'index.html').write_text('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>УЛЕЙ</title><meta http-equiv="refresh" content="0;url=/xash/?solo=1&amp;campaign=1"><a href="/xash/?solo=1&amp;campaign=1">Играть</a></html>', encoding='utf-8')
+if args.production_preview:
+    put(XASH / 'view/production-preview.html','index.html')
 put(XASH / 'view/index.html', 'xash/index.html')
 put(XASH / 'view/campaign.css', 'xash/campaign.css')
 put(ROOT / 'index.html', 'atelier/v10/index.html')
@@ -45,5 +51,12 @@ if args.include_lab:
     put(lab/'lab-layout.json','xash/lab/lab-layout.json')
     for texture in sorted((lab/'lab-materials').glob('*.tga')):
         put(texture,'xash/lab/materials/'+texture.name)
+if args.include_atrium:
+    atrium=XASH / '.build/atrium'
+    put(atrium/'hive_atrium_vii.bsp','xash/atrium/hive_atrium_vii.bsp')
+    put(atrium/'atrium-layout.json','xash/atrium/atrium-layout.json')
+    put(atrium/'atrium-materials/manifest.json','xash/atrium/materials/manifest.json')
+    for texture in sorted((atrium/'atrium-materials').glob('*.tga')):
+        put(texture,'xash/atrium/materials/'+texture.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
 print('Solo site prepared:', out)

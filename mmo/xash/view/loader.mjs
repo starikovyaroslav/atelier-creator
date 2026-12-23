@@ -14,7 +14,7 @@ const mappings={
  'dlls/hl_emscripten_wasm32.wasm':'hl_emscripten_wasm32.wasm',
  'cl_dlls/client_emscripten_wasm32.wasm':'client_emscripten_wasm32.wasm'
 };
-let engine,starting=false,onlineGame,reloadRequired=false;const params=new URLSearchParams(location.search),avatarRequested=params.get('avatar')==='1',onlineRequested=params.get('online')==='1',soloRequested=params.get('solo')==='1',campaignRequested=soloRequested&&params.get('campaign')==='1',labRequested=!soloRequested&&!onlineRequested&&params.get('lab')==='1',gameRequested=onlineRequested||soloRequested,bridgeRequested=params.get('bridge')==='1'||gameRequested||labRequested;let playerModel=false;
+let engine,starting=false,onlineGame,reloadRequired=false;const params=new URLSearchParams(location.search),avatarRequested=params.get('avatar')==='1',onlineRequested=params.get('online')==='1',soloRequested=params.get('solo')==='1',campaignRequested=soloRequested&&params.get('campaign')==='1',labRequested=!soloRequested&&!onlineRequested&&params.get('lab')==='1',atriumRequested=!soloRequested&&!onlineRequested&&!labRequested&&params.get('atrium')==='1',spaceRequested=labRequested||atriumRequested,gameRequested=onlineRequested||soloRequested,bridgeRequested=params.get('bridge')==='1'||gameRequested||spaceRequested;let playerModel=false;
 if(onlineRequested){document.querySelector('header .mode').textContent='НИЖНИЙ УЛЕЙ · СЕТЕВАЯ ИГРА';document.querySelector('header a').href='/atelier/v10/?game=1&online=1';$('join-fields').hidden=false;$('demo').textContent='Войти в сектор';document.querySelector('.panel h1').textContent='УЛЕЙ · Сетевой эксперимент';document.querySelector('.panel p').textContent='Подключение к оригинальному серверу Hive через новый визуализатор Xash3D. Эксперимент: проверяем движение, персонажей и поручения.';}
 if(soloRequested){document.title='УЛЕЙ · Одиночная игра';document.querySelector('header .mode').textContent='СЕКТОР VII · ОДИНОЧНАЯ ИГРА';document.querySelector('header a').href='/atelier/v10/?game=1&solo=1';document.querySelector('header a[href="/original/"]').hidden=true;document.querySelector('#online-panel strong').textContent='СЕКТОР VII · ОДИНОЧНАЯ ИГРА';$('join-fields').hidden=false;$('access').hidden=true;document.querySelector('label[for=access]').hidden=true;$('demo').textContent='Играть';document.querySelector('.panel small').textContent='НИЖНИЙ УЛЕЙ · СЕКТОР VII';document.querySelector('.panel h1').textContent='УЛЕЙ';document.querySelector('.panel p').textContent='Исследуйте сектор, разговаривайте с жителями и выполняйте поручения префекта. Одиночная игра без сервера и регистрации.';$('status').textContent='Сектор готов к запуску';document.querySelector('.keys').textContent='WASD — движение · мышь — обзор · пробел — прыжок · F — действие · J — журнал';}
 if(labRequested){
@@ -23,10 +23,24 @@ if(labRequested){
  document.querySelector('.panel small').textContent='ИЗОЛИРОВАННЫЙ ENGINE LAB';document.querySelector('.panel h1').textContent='Лаборатория Улья';
  document.querySelector('.panel p').textContent='Испытание настоящих коллизий лестницы и двух этажей, двери, текстур и подвижного света. Это тестовая карта, не сюжетный уровень.';
  $('demo').textContent='Запустить лабораторию';$('status').textContent='Испытательная карта готова';
- document.querySelector('.keys').textContent='WASD — движение · мышь — обзор · E — дверь · L — смена света · Esc — курсор';
+ document.querySelector('.keys').textContent='WASD — движение · мышь — обзор · E — дверь · T — проверка видимости · L — смена света · Esc — курсор';
+}
+if(atriumRequested){
+ document.body.classList.add('material-lab','atrium-preview');document.title='УЛЕЙ · Атриум VII (blockout)';
+ document.querySelector('header .mode').textContent='P2 · АТРИУМ VII · ПРОТОТИП';document.querySelector('header a').hidden=true;document.querySelector('header a[href="/original/"]').hidden=true;
+ document.querySelector('.panel small').textContent='ПРОСТРАНСТВЕННЫЙ ПРОТОТИП';document.querySelector('.panel h1').textContent='Атриум VII';
+ document.querySelector('.panel p').textContent='Первый трёхмерный блок-аут уровня. Исследуйте посадочную площадку, мосты, лестницу и верхний ярус. Сюжет и художественная детализация ещё не добавлены.';
+ $('demo').textContent='Исследовать атриум';$('status').textContent='Уровень готов к испытанию';
+ document.querySelector('.keys').textContent='WASD — движение · мышь — обзор · T — проверка видимости · Esc — курсор';
 }
 if(campaignRequested&&params.get('fps')==='1'&&!matchMedia('(pointer: coarse)').matches)installFPSLookCapture(canvas);
 const settings=readSettings(),audio=createCampaignAudio(settings);
+const spaceScale=[.6,.85,1].includes(Number(params.get('quality')))?Number(params.get('quality')):1;
+if(spaceRequested&&params.get('perf')==='1'){
+ const pane=document.createElement('aside');pane.className='engine-perf';pane.textContent='Engine frame time: ожидание 120 кадров';document.body.append(pane);
+ const update=()=>{const d=document.body.dataset.enginePerf?.split(',').map(Number);if(d)pane.textContent='Native engine · '+Math.round(1000/d[1])+' FPS · p95 '+d[2].toFixed(1)+' ms · '+canvas.width+'×'+canvas.height;};
+ new MutationObserver(update).observe(document.body,{attributes:true,attributeFilter:['data-engine-perf']});
+}
 let menu=null,resumeMode=false;
 if(campaignRequested){menu=setupCampaignMenu(settings,resume=>{resumeMode=resume;audio.init();if(reloadRequired){location.reload();return;}if(onlineGame)onlineGame.join();else start(loadDemo);});}
 if(bridgeRequested)mappings['cl_dlls/client_emscripten_wasm32.wasm']='hive_client.wasm';
@@ -40,7 +54,7 @@ async function authorize(){
  if(!r.ok)throw Error(r.status===401?'Неверный код сектора':r.status===429?'Слишком много попыток. Повторите через минуту.':'Не удалось получить доступ к сектору');
 }
 async function loadDemo(){
- try{if(soloRequested||labRequested)throw Error('external demo only');return await bytes(runtime('demo.zip'));}
+ try{if(soloRequested||spaceRequested)throw Error('external demo only');return await bytes(runtime('demo.zip'));}
  catch{
   status.textContent='Загрузка демоверсии Uplink из исходного репозитория…';
   const data=await bytes('https://raw.githubusercontent.com/x8BitRain/webXash/c8ad29e278d18572d24f56aebd51259423180962/hl/uplink.zip');
@@ -53,14 +67,14 @@ async function start(load){
  if(starting||engine)return;starting=true;busy(true);$('error').textContent='';status.textContent='Загрузка карты и движка…';
  try{
   if(onlineRequested)await authorize();
-  if(campaignRequested||labRequested){
+  if(campaignRequested||spaceRequested){
     const probe=document.createElement('canvas');const gl=probe.getContext('webgl2',{failIfMajorPerformanceCaveat:false});
     if(!gl)throw Error('WebGL 2 недоступен. Откройте игру в Chrome или Edge на компьютере с аппаратным ускорением.');
     gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
-  let [zip,extra,map,appearance]=await Promise.all([load(),bytes(runtime('extras.pk3')),bytes(labRequested?new URL('../lab/hive_material_lab.bsp',import.meta.url):mapUrl),avatarRequested?getAppearance():Promise.resolve(null)]);
+  let [zip,extra,map,appearance]=await Promise.all([load(),bytes(runtime('extras.pk3')),bytes(labRequested?new URL('../lab/hive_material_lab.bsp',import.meta.url):atriumRequested?new URL('../atrium/hive_atrium_vii.bsp',import.meta.url):mapUrl),avatarRequested?getAppearance():Promise.resolve(null)]);
   if(avatarRequested&&!appearance)throw Error('Сначала подготовьте образ в редакторе');playerModel=!!appearance;
-  let mapName=labRequested?'hive_material_lab':'hive_sector_07',art=[];
+  let mapName=labRequested?'hive_material_lab':atriumRequested?'hive_atrium_vii':'hive_sector_07',art=[];
   if(gameRequested&&params.get('art')!=='0'){
     try{
       const assets=await fetch(new URL('../art/manifest.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('art manifest unavailable');return r.json();});
@@ -73,23 +87,23 @@ async function start(load){
   const files=unzipSync(zip,{filter(entry){const p=clean(entry.name);if(!p.startsWith('valve/')||p.endsWith('/'))return false;total+=entry.originalSize;if(total>512*1024*1024)throw Error('Слишком большие ресурсы');return true;}});
   if(!Object.keys(files).length)throw Error('В ZIP нужна папка valve/');
   engine=new Xash3D({canvas,renderer:'gles3compat',module:{
-   arguments:['-windowed','-ref','webgl2','-width',String(Math.max(320,Math.round(Math.min(innerWidth,1920)*(campaignRequested?settings.quality:1)))),'-height',String(Math.max(240,Math.round(Math.min(innerHeight,1080)*(campaignRequested?settings.quality:1)))),'-console','-dev',campaignRequested&&params.get('debug')!=='1'?'0':'2',...(playerModel?['+model','hive']:[]),...(labRequested?['+host_allow_materials',params.get('materials')==='0'?'0':'2']:[]),'+map',mapName],
+   arguments:['-windowed','-ref','webgl2','-width',String(Math.max(320,Math.round(Math.min(innerWidth,spaceRequested?2560:1920)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-height',String(Math.max(240,Math.round(Math.min(innerHeight,spaceRequested?1440:1080)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-console','-dev',(campaignRequested||spaceRequested)&&params.get('debug')!=='1'?'0':'2',...(playerModel?['+model','hive']:[]),...(spaceRequested?['+host_allow_materials',params.get('materials')==='0'?'0':'2']:[]),'+map',mapName],
    locateFile:p=>runtime(mappings[p]??p),
    print:s=>{append(s);
-    if(labRequested){const pose=s.match(/HIVE_LAB_POSE ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) (-?\d+)/);if(pose)document.body.dataset.labPose=pose.slice(1).join(',');const light=s.match(/HIVE_LAB_LIGHT (\d)/);if(light)document.body.dataset.labLight=light[1];}
+    if(spaceRequested){const pose=s.match(/HIVE_LAB_POSE ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) (-?\d+)/);if(pose)document.body.dataset.labPose=pose.slice(1).join(',');const light=s.match(/HIVE_LAB_LIGHT (\d)/);if(light)document.body.dataset.labLight=light[1];const trace=s.match(/HIVE_LAB_TRACE ([^\n]+)/);if(trace){document.body.dataset.labTrace=trace[1].replace(/\s+/g,',');document.body.dataset.labTraceSeq=String(Number(document.body.dataset.labTraceSeq||0)+1);}const native=s.match(/HIVE_NATIVE_POSE ([^\n]+)/);if(native)document.body.dataset.nativePose=native[1].replace(/\s+/g,',');const perf=s.match(/HIVE_ENGINE_PERF ([^\n]+)/);if(perf)document.body.dataset.enginePerf=perf[1].replace(/\s+/g,',');}
     if(/Can't initialize any renderer/i.test(s)){reloadRequired=true;$('status').textContent='Графический движок не запустился';$('error').textContent='Нет подходящего графического контекста WebGL. Попробуйте открыть игру в Chrome или Edge на компьютере с включённым аппаратным ускорением.';menu?.setBusy(false);$('demo').disabled=false;$('demo').textContent='Попробовать снова';}if(/client connected at/i.test(s)){document.body.dataset.running='true';$('launch').hidden=!gameRequested;status.textContent=soloRequested?'Карта отправлена в одиночный режим…':onlineRequested?'Карта загружена. Подключаемся к серверу…':'Карта загружена. Нажмите на игровую область.';queueMicrotask(()=>{try{for(const cmd of ['con_notifytime 0',...(playerModel&&!bridgeRequested?['thirdperson','cam_idealyaw 0','cam_idealpitch 10','cam_idealdist 96','cam_snapto 1']:[])])engine.em.command(cmd);}catch{/* optional */}
     if(gameRequested){
       engine.em.command('hive_ping');
       createOnlineGame(engine,appearance,canvas,art,{solo:soloRequested,campaign:campaignRequested,resume:resumeMode,settings,audio,applyAppearance:params.get('appearanceEdited')==='1'}).then(game=>{onlineGame=game;game.join();}).catch(e=>{$('error').textContent='Не удалось запустить игру: '+e.message;append(String(e));reloadRequired=true;menu?.setBusy(false);$('demo').disabled=false;status.textContent='Ошибка запуска. Попробуйте войти заново.';});
-    }else if(labRequested){
-      engine.em.command('hive_lab_enable');
-      if(params.get('materialview')==='1'){
+    }else if(spaceRequested){
+      engine.em.command(labRequested?'hive_lab_enable':'hive_space_enable');
+      if(labRequested&&params.get('materialview')==='1'){
        // Fixed camera ONLY for reproducible lab image comparisons, never campaign movement.
        for(const cmd of ['hive_begin','hive_camera 0 240 82 0 90','hive_commit'])engine.em.command(cmd);
       }
-      engine.em.command('bind e +use');engine.em.command('bind l hive_lab_light');engine.em.command('bind LEFTARROW +left');engine.em.command('bind RIGHTARROW +right');
+      engine.em.command('bind e +use');engine.em.command('bind l hive_lab_light');engine.em.command('bind t hive_lab_trace');engine.em.command('bind LEFTARROW +left');engine.em.command('bind RIGHTARROW +right');
       for(const cmd of ['unbind MOUSE1','unbind MOUSE2','hud_draw 0','default_fov 90','sensitivity 2','cl_forwardspeed 120','cl_backspeed 120','cl_sidespeed 120'])engine.em.command(cmd);
-      document.body.dataset.labReady='true';$('status').textContent='Лаборатория · кликните в игровую область';
+      document.body.dataset.labReady='true';$('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
     }else if(bridgeRequested){
       engine.em.command('hive_ping');engine.em.command('hive_begin');
       if(playerModel)engine.em.command('hive_actor 0 local 0 -288 0 0 0');
@@ -103,22 +117,22 @@ async function start(load){
   const fs=engine.em.FS;fs.mkdirTree('/rodir/valve');
   for(const [name,data] of Object.entries(files))write(fs,'/rodir/'+clean(name),data);
   if(appearance){const player=asPlayerModel(appearance.bytes);write(fs,'/rodir/valve/models/player.mdl',player);write(fs,'/rodir/valve/models/player/hive/hive.mdl',player);if(bridgeRequested)write(fs,'/rodir/valve/models/hive/local.mdl',appearance.bytes);document.body.dataset.avatar=appearance.state.head;}
-  if(labRequested&&params.get('materials')!=='0'){
-   const materials=['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL'];
-   for(const name of materials)for(const suffix of name==='LAB_SIGNAL'?['','_normal','_luma']:['','_normal']){
+  if(spaceRequested&&params.get('materials')!=='0'){
+   const materials=labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT'];
+   for(const name of materials)for(const suffix of (name==='LAB_SIGNAL'||name==='AT_LIGHT')?['','_normal','_luma']:['','_normal']){
     if(suffix==='_normal'&&params.get('normals')==='0')continue;
-    const file=name+suffix+'.tga';const data=await bytes(new URL('../lab/materials/'+file,import.meta.url));
-    if(data.length>2*1024*1024)throw Error('Слишком большая текстура '+file);
-    write(fs,'/rodir/valve/materials/maps/hive_material_lab.bsp/'+file,data);
+    const file=name+suffix+'.tga';const data=await bytes(new URL('../'+(labRequested?'lab':'atrium')+'/materials/'+file,import.meta.url));
+    if(data.length>4*1024*1024)throw Error('Слишком большая текстура '+file);
+    write(fs,'/rodir/valve/materials/maps/'+mapName+'.bsp/'+file,data);
    }
   }
   write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);document.body.dataset.hiveMap=mapName;
-  write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'+(labRequested?'bind e +use\nbind l hive_lab_light\n':'')));
+  write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'+(spaceRequested?'bind e +use\nbind l hive_lab_light\n':'')));
   fs.chdir('/rodir');engine.main();
  }catch(error){append(String(error));$('error').textContent='Не удалось запустить: '+error.message;status.textContent='Ошибка запуска';if(campaignRequested&&!/WebGL|графическ/i.test(error.message))menu?.showRecovery();if(engine)reloadRequired=true;engine=undefined;}
  finally{starting=false;if(!engine)busy(false);}
 }
-if(labRequested){const release=()=>{if(engine&&document.body.dataset.labReady==='true')for(const cmd of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])engine.em.command(cmd);};window.addEventListener('blur',release);document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==canvas)release();});}
+if(spaceRequested){const release=()=>{if(engine&&document.body.dataset.labReady==='true')for(const cmd of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])engine.em.command(cmd);};window.addEventListener('blur',release);document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==canvas)release();});}
 if(!campaignRequested)$('demo').addEventListener('click',()=>{if(reloadRequired){location.reload();return;}if(onlineGame)onlineGame.join();else start(loadDemo);});$('game').addEventListener('change',()=>{$('start').disabled=!$('game').files.length;});$('start').addEventListener('click',()=>{if(campaignRequested)audio.init();start(async()=>new Uint8Array(await $('game').files[0].arrayBuffer()));});
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='Полноэкранный режим недоступен в этом окне. Откройте страницу в браузере.';}});
 document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Выйти из полного экрана':'На весь экран';});

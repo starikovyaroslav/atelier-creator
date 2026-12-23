@@ -101,3 +101,10 @@ body.camp-game .camp-modal{z-index:15}
 .fps-capture{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:12;background:#161b1de8;color:#f3dab0;border:1px solid #af9366;padding:16px 24px;font:600 14px system-ui;cursor:pointer}
 .fps-reticle{position:fixed;left:50%;top:50%;width:5px;height:5px;transform:translate(-50%,-50%);background:#e6d4ad;border:1px solid #31302a;pointer-events:none;z-index:10}
 .fps-use{position:fixed;left:50%;top:calc(50% + 24px);transform:translateX(-50%);background:#101619dc;border:1px solid #817250;color:#f2dfb8;padding:8px 12px;pointer-events:none;z-index:10;font-size:14px}
+/* Native atrium exploratory view: no MMO navigation chrome. */
+body.atrium-preview header{background:linear-gradient(180deg,#0c1116cc,transparent);border:0;pointer-events:none}
+body.atrium-preview header button{pointer-events:auto;background:#131b20e0;border-color:#90764d}
+body.atrium-preview[data-lab-ready="true"] .bottom{background:linear-gradient(transparent,#0c1116cc)}
+body.atrium-preview[data-lab-ready="true"] .bottom details{display:none}
+
+.engine-perf{position:fixed;right:14px;bottom:62px;padding:8px 12px;font:13px ui-monospace,monospace;color:#e4d8ae;background:#101719d9;border:1px solid #746449;pointer-events:none;z-index:20}

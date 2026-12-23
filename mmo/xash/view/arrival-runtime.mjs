@@ -28,7 +28,8 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   ['merchant',-10.4,4.5,12.7,Math.PI,'queue3'],
   ['guard',-7.1,4.5,4.7,0,'guard'],
   ['worker',1.5,0,-9,0,'cargo'],
-  ['enginseer',12.8,7.5,-9,Math.PI/2,'upper']
+  ['enginseer',12.8,7.5,-9,Math.PI/2,'upper'],
+  ['enginseer',T.engineer.x,T.engineer.y,T.engineer.z,Math.PI/2,'engineer']
  ];
  const fs=engine.em.FS,models=new Map();const dir='/rodir/valve/models/hive';fs.mkdirTree(dir);
  const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Пресеты жителей недоступны');return r.json();});
@@ -45,8 +46,8 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   engine.em.command('hive_begin');
   const seconds=(performance.now()-ambientStart)/1000,player=ready?chapter.motion.current():null;
   actorRoster.forEach(([style,x,y,z,yaw,id],slot)=>{
-   const a=ambientActor(id,[x,y,z,yaw],seconds,{talking:modal?.target===id,player,workerAdmitted:state?.flags.workerAdmitted});
-   if(id==='worker')body.dataset.arrivalWorkerZ=String(a.z);
+   const a=ambientActor(id,[x,y,z,yaw],seconds,{talking:modal?.target===id||(modal?.target==='exit'&&id==='worker'&&state?.flags.workerAdmitted),player,workerAdmitted:state?.flags.workerAdmitted});
+   if(id==='worker'){body.dataset.arrivalWorkerZ=String(a.z);body.dataset.arrivalWorkerGesture=String(a.sequence);}
    if(id==='cargo')body.dataset.arrivalCargoX=fmt(a.x);
    if(id==='upper')body.dataset.arrivalUpperZ=fmt(a.z);
    engine.em.command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence].join(' '));
@@ -71,7 +72,13 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   if(!document.hidden&&ready&&now-lastAmbient>=125){lastAmbient=now;drawActors();queryLift(now,250);brakeLift();}
   ambientFrame=requestAnimationFrame(animateAmbient);
  };
- const goals={arrival:'Подойдите к стойке регистрации.',investigate:'Проверьте реестр или выслушайте рабочего.',permit:'Пройдите через служебные ворота.',complete:'Прибытие завершено. Сектор VII открыт.'};
+ const goals={arrival:'Подойдите к стойке регистрации.',permit:'Пройдите через служебные ворота.',complete:'Прибытие завершено. Сектор VII открыт.'};
+ function currentGoal(packet=state){
+  if(packet?.stage!=='investigate')return goals[packet?.stage]??'';
+  if(!packet.flags.hasEvidence)return 'Проверьте реестр или выслушайте Иво.';
+  if(!packet.flags.auditReady)return 'Сервисный ярус +7,5 м: мост справа, затем лестница. Найдите механика Рема.';
+  return 'Вернитесь к регистратору. Выберите, чей наряд подтвердить.';
+ }
  function menuVisible(){return Boolean(modal)||inventory||paused;}
  function updateHUD(){
   const locked=document.pointerLockElement===canvas,visible=ready&&!menuVisible();
@@ -86,7 +93,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   layer.hidden=false;choices.querySelector('button:not([disabled])')?.focus();updateHUD();drawActors();
  }
  function inventoryShow(){
-  if(modal||paused)return;inventory=true;close.textContent='Закрыть';chapter.pause(true);release();heading.textContent='Журнал и вещи';text.textContent=goals[state?.stage]??'';choices.replaceChildren();
+  if(modal||paused)return;inventory=true;close.textContent='Закрыть';chapter.pause(true);release();heading.textContent='Журнал и вещи';text.textContent=currentGoal();choices.replaceChildren();
   const info=el('p','arrival-balance',(state?.credits??0)+' кр. · '+(state?.xp??0)+' XP · Власть '+(state?.reputation.authority??0)+' · Жители '+(state?.reputation.residents??0));choices.append(info);
   for(const item of state?.items??[]){const p=el('div','arrival-item',item.name);p.append(el('small','',item.description));choices.append(p);}
   feedback.textContent='';layer.hidden=false;close.focus();updateHUD();
@@ -102,7 +109,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   if(!ready||menuVisible())return;
   paused=true;chapter.pause(true);chapter.save();release();
   layer.classList.add('arrival-pause');heading.textContent='Смена приостановлена';
-  text.textContent='Сектор VII · '+(goals[state?.stage]??'');
+  text.textContent='Сектор VII · '+(currentGoal());
   choices.replaceChildren();feedback.textContent='';close.textContent='Вернуться в игру';
   choices.append(el('div','arrival-control-legend','WASD · движение   /   E · действие   /   I · журнал   /   Esc · пауза'));
   if(settings){
@@ -132,8 +139,8 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  close.addEventListener('click',dismiss);
  const chapter=new ArrivalChapter(packet=>{
   if(packet.type==='arrival-state'){
-   state=packet;body.dataset.arrivalStage=packet.stage;body.dataset.arrivalDecision=packet.decision??'';body.dataset.arrivalPermit=String(packet.flags.permit);
-   if(packet.message&&packet.stage==='permit')audio?.notify?.('success');goal.textContent=goals[packet.stage]??'';save.textContent=packet.saveStatus==='saved'?'Сохранено':'Сохранение недоступно';drawActors();updateHUD();
+   state=packet;body.dataset.arrivalStage=packet.stage;body.dataset.arrivalDecision=packet.decision??'';body.dataset.arrivalPermit=String(packet.flags.permit);body.dataset.arrivalAuditReady=String(packet.flags.auditReady);
+   if(packet.message&&packet.stage==='permit')audio?.notify?.('success');goal.textContent=currentGoal(packet);save.textContent=packet.saveStatus==='saved'?'Сохранено':'Сохранение недоступно';drawActors();updateHUD();
   }
   if(packet.type==='arrival-modal'){
    if(packet.open)openModal(packet);else{modal=null;layer.hidden=true;feedback.textContent='';updateHUD();drawActors();}

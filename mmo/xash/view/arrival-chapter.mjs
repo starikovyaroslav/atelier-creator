@@ -9,22 +9,28 @@ import {SCALE} from './fps-view.mjs';
 import {giveItem,removeItem,awardOnce} from './campaign-progress.mjs';
 import {CAMPAIGN_DEFAULT} from './campaign-content.mjs';
 export const ARRIVAL_SAVE_KEY='hive.arrival.v1';
-const blank=()=>({stage:'arrival',items:{},reputation:{authority:0,residents:0},awards:{},decision:null,credits:0,xp:0,checkpoint:'arrival-landing',completed:false});
+const blank=()=>({stage:'arrival',items:{},reputation:{authority:0,residents:0},awards:{},decision:null,credits:0,xp:0,checkpoint:'arrival-landing',completed:false,legacyPermit:false});
 const phases=['arrival','investigate','permit','complete'];
 const safeStorage=()=>{try{return globalThis.localStorage||null;}catch{return null;}};
 const copy=x=>JSON.parse(JSON.stringify(x));
 const dist=(pose,t)=>Math.hypot(t.x-pose.x,t.y-pose.y,t.z-pose.z);
-function validate(v){
+function validate(v,version=2){
  if(!v||!phases.includes(v.stage)||!v.items||!v.reputation||!v.awards||typeof v.completed!=='boolean')return false;
- if(Object.entries(v.items).some(([k,n])=>!['entrySlip','permit','testimony','sealEvidence'].includes(k)||n!==1))return false;
+ const allowed=['entrySlip','permit','testimony','sealEvidence',...(version===2?['auditReceipt']:[])];
+ if(Object.entries(v.items).some(([k,n])=>!allowed.includes(k)||n!==1))return false;
+ if(version===2&&typeof v.legacyPermit!=='boolean')return false;
+ if(version===2&&v.legacyPermit&&['arrival','investigate'].includes(v.stage))return false;
  if(v.stage==='arrival')return !Object.keys(v.items).length&&!Object.keys(v.awards).length&&v.decision===null&&v.credits===0&&v.xp===0&&v.reputation.authority===0&&v.reputation.residents===0&&!v.completed&&v.checkpoint==='arrival-landing';
  if(v.stage==='investigate')return !!v.items.entrySlip&&!v.items.permit&&!Object.keys(v.awards).length&&v.decision===null&&v.credits===0&&v.xp===0&&v.reputation.authority===0&&v.reputation.residents===0&&!v.completed&&v.checkpoint==='arrival-landing';
  const a=APPROACHES.find(a=>a.id===v.decision);
- return !!a&&!!v.items[a.needs]&&!!v.items.permit&&!v.items.entrySlip&&v.awards.permit===true&&Object.keys(v.awards).length===1&&v.credits===a.credits&&v.xp===a.xp&&v.reputation.authority===a.authority&&v.reputation.residents===a.residents&&v.completed===(v.stage==='complete')&&v.checkpoint===(v.completed?'service-passage':'checkpoint');
+ return !!a&&!!v.items[a.needs]&&(version===1||!!v.items.auditReceipt||v.legacyPermit===true)&&!!v.items.permit&&!v.items.entrySlip&&v.awards.permit===true&&Object.keys(v.awards).length===1&&v.credits===a.credits&&v.xp===a.xp&&v.reputation.authority===a.authority&&v.reputation.residents===a.residents&&v.completed===(v.stage==='complete')&&v.checkpoint===(v.completed?'service-passage':'checkpoint');
 }
 export function readArrivalSave(storage=safeStorage()){
  try{const raw=storage?.getItem(ARRIVAL_SAVE_KEY);if(!raw)return{status:'empty'};const a=JSON.parse(raw);
- if(a.version!==ARRIVAL_WORLD.version||a.worldId!==ARRIVAL_WORLD.worldId||a.zoneId!==ARRIVAL_WORLD.zoneId||!validate(a.progress)||typeof a.player?.name!=='string'||a.player.name.length>22||!a.player.appearance||typeof a.player.appearance!=='object')return{status:'invalid'};
+ if(![1,ARRIVAL_WORLD.version].includes(a.version)||a.worldId!==ARRIVAL_WORLD.worldId||a.zoneId!==ARRIVAL_WORLD.zoneId||!validate(a.progress,a.version)||typeof a.player?.name!=='string'||a.player.name.length>22||!a.player.appearance||typeof a.player.appearance!=='object')return{status:'invalid'};
+ // Preserve already-earned permits and their rewards. Old unfinished
+ // investigations retain the evidence they earned and get the new audit.
+ if(a.version===1){const admitted=['permit','complete'].includes(a.progress.stage);return{status:'ready',save:{...a,version:ARRIVAL_WORLD.version,progress:{...a.progress,legacyPermit:admitted}}};}
  return{status:'ready',save:a};
  }catch{return{status:'invalid'};}
 }
@@ -41,12 +47,12 @@ export class ArrivalChapter{
  }
  snapshot(message=''){
   const p=this.progress;
-  return {type:'arrival-state',...ARRIVAL_WORLD,stage:p.stage,items:Object.entries(p.items).map(([id,quantity])=>({id,quantity,...ITEM[id]})),reputation:{...p.reputation},credits:p.credits,xp:p.xp,decision:p.decision,flags:{permit:!!p.items.permit,workerAdmitted:p.decision==='witness'},completed:p.completed,checkpoint:p.checkpoint,message,saveStatus:this.saveStatus,targets:this.targets()};
+  return {type:'arrival-state',...ARRIVAL_WORLD,stage:p.stage,items:Object.entries(p.items).map(([id,quantity])=>({id,quantity,...ITEM[id]})),reputation:{...p.reputation},credits:p.credits,xp:p.xp,decision:p.decision,flags:{permit:!!p.items.permit,workerAdmitted:p.decision==='witness',auditReady:!!p.items.auditReceipt,hasEvidence:!!(p.items.testimony||p.items.sealEvidence)},completed:p.completed,checkpoint:p.checkpoint,message,saveStatus:this.saveStatus,targets:this.targets()};
  }
  changed(message){const p=this.snapshot(message);this.emit(p);return p;}
  targets(){
   const p=this.progress;if(p.stage==='arrival')return[TARGETS.clerk];
-  if(p.stage==='investigate')return[TARGETS.clerk,TARGETS.worker,TARGETS.terminal];
+  if(p.stage==='investigate')return[TARGETS.clerk,TARGETS.worker,TARGETS.terminal,TARGETS.engineer];
   if(p.stage==='permit')return[TARGETS.exit];return[];
  }
  candidate(now=performance.now()){
@@ -85,11 +91,22 @@ export class ArrivalChapter{
   this.modal={id:target.id,anchor};const p=this.progress;let title,text,options=[];
   if(target.id==='clerk'){
    title='Регистратор VII';
-   if(p.stage==='arrival'){text='Смена началась. Ваш наряд не проведён. Подтвердите печать в реестре, либо найдите свидетеля задержки.';options=[{id:'accept',label:'Получить временный наряд'}];}
-   else{text='У вас есть доказательство? Порядок требует подтверждения. От него зависит, кто попадёт на работу сегодня.';options=APPROACHES.map(a=>({id:a.id,label:a.label,detail:a.detail,disabled:!p.items[a.needs]}));}
-  }else if(target.id==='worker'){title='Иво Грант';text='Я стоял в этой очереди с первой сирены. Запись внесли позже и теперь говорят, что опоздали мы. Если зафиксируешь это, мне дадут пройти.';options=[{id:'listen',label:'Записать свидетельство'}];}
+   if(p.stage==='arrival'){text='Смена уже открыта. Реестр объявил наряды недействительными, и людей оставят без хлебных жетонов. Получите временный наряд. Нужна действительная печать или показание задержанного, а на верхнем сервисном ярусе — независимая сверка времени у механика Рема.';options=[{id:'accept',label:'Получить временный наряд'}];}
+   else{
+    text=p.items.auditReceipt?'Сверка принята. Расхождение устранили бы тихо, если оставить запись как есть. Или приложите показание Иво: он пройдёт, но за исправление придётся вычесть десять кредитов из вашего довольствия. Решайте.':'Без отметки сервисного узла я не имею права исправить реестр. Механик Рем на верхней галерее: перейдите мост справа, поднимитесь по лестнице.';
+    options=APPROACHES.map(a=>({id:a.id,label:a.label,detail:a.detail,disabled:!p.items[a.needs]||!p.items.auditReceipt}));
+   }
+  }else if(target.id==='worker'){title='Иво Грант';text='Я стоял здесь с первой сирены. Смена — в шесть, а отметку внесли в 06:14. Теперь меня считают опоздавшим: отберут пайку, а дочери сегодня нечего будет есть. Механик на верхнем ярусе слышал тот же сигнал. Запиши моё показание, если решишь не проходить в одиночку.';options=[{id:'listen',label:'Записать свидетельство'}];}
   else if(target.id==='terminal'){title=SEAL.title;text=SEAL.text;options=SEAL.options.map(o=>({...o}));}
-  else{title='Проход VII';text='Пропуск принят, путь дальше открыт.';options=[{id:'leave',label:'Продолжить'}];}
+  else if(target.id==='engineer'){
+   title='Архивный механик Рем';
+   text='Узел VII не подчиняется реестру. Вот журнал: 06:00 — сирена смены; 06:03 — отметка счётчика; 06:14 — пакет получен регистратором. По правилу допуск до 06:05 считается своевременным. Какой вывод внести в сверку?';
+   options=[{id:'audit-drift',label:'Счётчик вовремя; задержка при передаче в реестр.'},{id:'audit-late',label:'Счётчик зафиксировал опоздание рабочих.'},{id:'audit-missing',label:'В журнале нет отметки узла.'}];
+  }else{
+   title=p.decision==='witness'?'Проход VII · исправленная смена':'Проход VII · стандартный допуск';
+   text=p.decision==='witness'?'Иво уже по ту сторону ворот. Он молча поднимает руку: его имя восстановлено в списке, пайка сохранена. Регистратор удержал десять кредитов за переоформление.':'Ворота пропустили только ваш наряд. Иво остался у реестра, его отметка не изменена. Система начислила полное довольствие за соблюдение процедуры.';
+   options=[{id:'leave',label:'Продолжить'}];
+  }
   this.emit({type:'arrival-modal',open:true,target:target.id,title,text,options});return true;
  }
  close(message=''){this.modal=null;this.pending=null;this.emit({type:'arrival-modal',open:false});if(message)this.changed(message);}
@@ -100,8 +117,11 @@ export class ArrivalChapter{
   else if(m.id==='terminal'&&p.stage==='investigate'){
    if(option!==SEAL.correct){this.emit({type:'arrival-feedback',message:'Убедитесь, что печать действительна и относится к сектору VII.'});return false;}
    giveItem(p,'sealEvidence');
+  }else if(m.id==='engineer'&&p.stage==='investigate'){
+   if(option!=='audit-drift'){this.emit({type:'arrival-feedback',message:'Сверьте отметку счётчика с пределом 06:05, а не с моментом получения пакета.'});return false;}
+   giveItem(p,'auditReceipt');
   }else if(m.id==='clerk'&&p.stage==='investigate'){
-   const a=APPROACHES.find(x=>x.id===option);if(!a||!p.items[a.needs])return false;
+   const a=APPROACHES.find(x=>x.id===option);if(!a||!p.items[a.needs]||!p.items.auditReceipt)return false;
    p.decision=a.id;giveItem(p,'permit');removeItem(p,'entrySlip');awardOnce(p,'permit',a);p.stage='permit';p.checkpoint='checkpoint';
    this.emit({type:'arrival-native-effect',id:'hive_arrival_exit',open:true}); 
   }else if(m.id==='exit'&&p.stage==='permit'&&option==='leave'){p.completed=true;p.stage='complete';p.checkpoint='service-passage';}

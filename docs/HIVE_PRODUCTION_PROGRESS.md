@@ -319,3 +319,25 @@ from already published preview v1; no change to old stable campaign).
   BSP submodels, 5879 faces, 1,506,956 bytes. Software-only 720×480 frame
   sample average 63.18 ms / p95 155 ms (v3 70.22/170); still heavier than
   prior blockout, no claim of hardware FPS or target performance.
+
+### P2 · Service deck investigation (candidate, verification in progress)
+
+- Added a second independently required evidence step, actual native
+  interaction with archive mechanic Rem on the +7.5m service deck. The
+  player must cross the bridge/stair and interpret the node log, then
+  return to registration. Registration refuses either approach without
+  the audit; both original pieces of evidence are retained. The final
+  dialogue explains the distinct ration/credit consequences; witness Ivo
+  has native gesture at the exit.
+- Version 2 save migration is validated: old completed/admitted v1 slots
+  keep gate/decision/award, old unfinished slots keep items and receive
+  the new audit. No duplicate award or fabricated audit. 14 focused
+  domain/native/ambient/lift tests pass.
+- Actual WASM verified the new upper-floor native trace and Rem's correct
+  dialog/receipt (player body Z306.03); however full round-trip test is
+  still IN PROGRESS. The first automated descent approached a side of
+  the narrow stair and pinned its hull at a riser. Harness now centres
+  the player and walks straight down using real keyboard input; no
+  teleport, no synthetic quest writes. Do not publish this candidate
+  until both full native paths and reload/Continue pass. Stable
+  production preview v4 remains the verified freight-lift build.

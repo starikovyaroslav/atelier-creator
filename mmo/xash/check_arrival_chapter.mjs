@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {ArrivalChapter,ARRIVAL_SAVE_KEY,readArrivalSave} from './view/arrival-chapter.mjs';
 import {ARRIVAL_TARGETS as TARGETS} from './view/arrival-content.mjs';
 const storage=()=>{const map=new Map();return{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),map};};
-function at(world,id,time,{floor=4.5,dx=0,dz=1.5,pitch=16,yaw=90}={}){
+function at(world,id,time,{floor=TARGETS[id].y,dx=0,dz=1.5,pitch=16,yaw=90}={}){
  const t=TARGETS[id];world.observeEngineLine('HIVE_NATIVE_POSE '+[(t.x+dx)*36,-(t.z+dz)*36,(floor+1)*36,pitch,yaw,28,1].join(' '),time);
 }
 function interact(world,id,time,{fraction=1,solid=0}={}){
@@ -21,12 +21,15 @@ for(const approach of ['legal','witness'])test('complete native arrival with '+a
  }else{
   assert.equal(interact(world,'worker',200),true);assert.equal(world.answer('listen'),true);
  }
- assert.equal(interact(world,'clerk',300),true);
+ assert.equal(interact(world,'clerk',280),true);assert.equal(world.answer(approach),false,'audit is independently required');world.close();
+ at(world,'engineer',290,{floor:4.5});assert.equal(world.requestInteraction(291),null,'cannot inspect upper deck from below');
+ assert.equal(interact(world,'engineer',300),true);const rem=events.at(-1);assert.equal(rem.title,'Архивный механик Рем');assert.deepEqual(rem.options.map(o=>o.id),['audit-drift','audit-late','audit-missing']);assert.equal(world.answer('audit-late'),false);assert.equal(world.answer('audit-drift'),true);assert.equal(world.progress.items.auditReceipt,1);
+ assert.equal(interact(world,'clerk',350),true);
  const blocked=approach==='legal'?'witness':'legal';assert.equal(world.answer(blocked),false);
  assert.equal(world.answer(approach),true);assert.equal(world.progress.stage,'permit');assert.equal(world.progress.items.permit,1);assert.ok(!world.progress.items.entrySlip);
  const reward=world.progress.credits;assert.equal(world.answer(approach),false);assert.equal(world.progress.credits,reward);
  assert.equal(events.filter(e=>e.type==='arrival-native-effect').length,1);assert.equal(world.snapshot().flags.workerAdmitted,approach==='witness');
- assert.equal(interact(world,'exit',400),true);assert.equal(world.answer('leave'),true);assert.equal(world.progress.stage,'complete');
+ assert.equal(interact(world,'exit',400),true);assert.match(events.at(-1).title,approach==='witness'?/исправленная/:/стандартный/);assert.equal(world.answer('leave'),true);assert.equal(world.progress.stage,'complete');
  assert.equal(readArrivalSave(s).status,'ready');
  const reloadEvents=[],again=new ArrivalChapter(e=>reloadEvents.push(e),{storage:s});assert.ok(again.join({resume:true}));assert.equal(again.progress.decision,approach);assert.equal(again.progress.credits,reward);assert.equal(again.progress.completed,true);assert.ok(reloadEvents.some(e=>e.type==='arrival-native-effect'&&e.restore));
 });
@@ -45,4 +48,13 @@ test('corrupt or cross-world saves fail closed and legacy keys untouched',()=>{
  const old=s.getItem(ARRIVAL_SAVE_KEY);const data=JSON.parse(old);data.worldId='arrakis';s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(data));assert.equal(readArrivalSave(s).status,'invalid');
  data.worldId='hive';data.progress.credits=999;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(data));assert.equal(readArrivalSave(s).status,'invalid');
  assert.equal(s.getItem('hive.campaign.v1'),null);
+});
+
+test('v1 investigation and admitted saves migrate without deleting evidence or duplicating awards',()=>{
+ const s=storage(),world=new ArrivalChapter(()=>{},{storage:s});world.join({});
+ const makeOld=progress=>{const a=JSON.parse(s.getItem(ARRIVAL_SAVE_KEY));a.version=1;a.progress=progress;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(a));};
+ makeOld({stage:'investigate',items:{entrySlip:1,testimony:1},reputation:{authority:0,residents:0},awards:{},decision:null,credits:0,xp:0,checkpoint:'arrival-landing',completed:false});
+ const i=new ArrivalChapter(()=>{},{storage:s});assert.ok(i.join({resume:true}));assert.equal(i.progress.items.testimony,1);assert.equal(i.progress.legacyPermit,false);assert.equal(i.progress.items.auditReceipt,undefined);assert.equal(JSON.parse(s.getItem(ARRIVAL_SAVE_KEY)).version,2);
+ makeOld({stage:'complete',items:{permit:1,sealEvidence:1},reputation:{authority:2,residents:0},awards:{permit:true},decision:'legal',credits:50,xp:25,checkpoint:'service-passage',completed:true});
+ const events=[],c=new ArrivalChapter(e=>events.push(e),{storage:s});assert.ok(c.join({resume:true}));assert.equal(c.progress.legacyPermit,true);assert.equal(c.progress.completed,true);assert.equal(c.progress.credits,50);assert.equal(c.progress.items.auditReceipt,undefined);assert.ok(events.some(e=>e.restore));assert.equal(readArrivalSave(s).status,'ready');
 });

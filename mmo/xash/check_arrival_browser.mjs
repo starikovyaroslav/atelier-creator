@@ -19,7 +19,7 @@ const pose=async()=>p.evaluate(()=>document.body.dataset.labPose.split(',').map(
 const stage=()=>p.locator('body').getAttribute('data-arrival-stage');
 async function ready(expected){
  await p.waitForFunction(v=>document.body.dataset.arrivalReady==='true'&&document.body.dataset.arrivalStage===v&&document.body.dataset.nativePose,expected,{timeout:120000});
- assert.equal(await p.locator('#error').textContent(),'');assert.equal(await p.locator('body').getAttribute('data-arrival-actors'),'8');
+ assert.equal(await p.locator('#error').textContent(),'');assert.equal(await p.locator('body').getAttribute('data-arrival-actors'),'9');
  await grab();
 }
 async function grab(){
@@ -83,15 +83,38 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  console.log('ARRIVAL_READY',await pose());
  await talk('clerk','Получить временный наряд');assert.equal(await stage(),'investigate');
  if(approach==='legal')await talk('terminal','VII–17 / действительна');else await talk('worker','Записать свидетельство');
+ // Before either choice, audit the independent upper service node.
+ await talk('clerk',null);assert(await p.getByRole('button',{name:approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво'}).isDisabled());await p.getByRole('button',{name:'Закрыть'}).click();await grab();
+ async function alignYaw(degrees){
+  for(let i=0;i<30;i++){const yaw=(await pose())[4],delta=((degrees-yaw+540)%360)-180;if(Math.abs(delta)<2)return;
+   const key=delta>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(key);await p.waitForTimeout(Math.min(85,Math.max(20,Math.abs(delta)*2)));await p.keyboard.up(key);await p.waitForTimeout(140);}
+ }
+ // Return to the visible bypass, cross the real pit bridge, then climb.
+ await alignYaw(90);await walkTo(-360,-684,20);await walkTo(-202,-684,20);await walkTo(-202,-324,20);
+ await walkTo(432,-324,20);await walkTo(432,-180,12);await alignYaw(90);
+ await p.keyboard.down('w');try{await p.waitForFunction(()=>+document.body.dataset.labPose.split(',')[2]>298,{},{timeout:45000});}finally{await p.keyboard.up('w');}
+ await p.waitForTimeout(200);assert.ok(Math.abs((await pose())[2]-306)<8);await talk('engineer','Счётчик вовремя');assert.equal(await stage(),'investigate');assert.equal(await p.locator('body').getAttribute('data-arrival-audit-ready'),'true');
+ await p.screenshot({path:out+'/upper-audit.png',timeout:60000});
+ // Come back using the same native stair and route (no teleport).
+ await grab();await alignYaw(90);
+ // Centre the standing hull on the narrow stair before descending. Using
+ // simultaneous lateral/forward keys on the tread edge can pin the hull
+ // against a riser; the player should walk straight down the stairs.
+ await walkTo(432,150,9);await walkTo(432,83,9);await alignYaw(90);
+ console.log('DESCENT_START',await pose());
+ await p.keyboard.down('s');try{await p.waitForFunction(()=>{const a=document.body.dataset.labPose.split(',').map(Number);return a[1]<-169&&a[2]<205;},{},{timeout:45000});}finally{await p.keyboard.up('s');}
+ await p.waitForTimeout(200);assert.ok(Math.abs((await pose())[2]-198)<8);
+ console.log('DESCENT_DONE',await pose());await walkTo(432,-180,20);
+ await walkTo(432,-324,20);await walkTo(-202,-324,20);await walkTo(-202,-684,20);await walkTo(-360,-684,20);
  await talk('clerk',approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво');
  await p.waitForFunction(()=>document.body.dataset.arrivalStage==='permit'&&document.body.dataset.arrivalGateNative==='true',{},{timeout:30000});
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);
  await p.screenshot({path:out+'/permit.png',timeout:60000});await grab();
  // Walk native geometry through the previously closed gate; do not set origin.
  await walkTo(-360,-100,18);await walkTo(-360,115,20);
- await talk('exit','Продолжить');assert.equal(await stage(),'complete');
+ await talk('exit',null);if(approach==='witness')assert.equal(await p.locator('body').getAttribute('data-arrival-worker-gesture'),'3');await p.getByRole('button',{name:'Продолжить'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});assert.equal(await stage(),'complete');
  await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);assert.equal(sockets,0);assert.deepEqual(errors,[]);
- await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+ await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

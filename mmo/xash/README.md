@@ -111,3 +111,24 @@ route from landing to crossing, up stairs and along the upper bridge,
 plus engine frame telemetry. This is deliberately not a complete P2
 story scene yet: narrative, NPC, cinematic, HUD, save integration and art
 polish remain in progress.
+
+### P2 experimental «Прибытие» story mode
+
+With the pinned HLSDK checkout, run
+`python3 mmo/xash/sdk/prepare_arrival_server.py /path/to/hlsdk-portable`,
+`python3 mmo/xash/sdk/prepare_client.py /path/to/hlsdk-portable`,
+then `emmake ./waf build --targets client,server -j4` in the configured
+Emscripten SDK checkout. Copy the client binary as previously documented;
+copy `build/dlls/hl_emscripten_wasm32.wasm` to the local runtime path
+`mmo/xash/view/runtime/hive_arrival_server.wasm`. The isolated server
+accepts only the specifically named local singleplayer Atrium story door
+effect; normal legacy engine server remains unchanged. Pack using all
+three include flags: `--include-lab --include-atrium --include-story`.
+`?atrium=1&story=1` is the playable arrival prototype. E looks at and
+interacts with nearby characters/terminal; I/J open the journal and
+inventory, Esc closes a panel or releases mouse. Stage/choice saves
+are separate from the old campaign; Continue restores gate state.
+`npm run hive:test:arrival` runs the domain tests; the desktop real WASM
+test `npm run hive:test:arrival-browser` takes `HIVE_ARRIVAL_APPROACH=legal|witness`
+and the usual test fixture, browser path, and base URL. Both routes must
+be exercised; no state teleport or fake rendering.

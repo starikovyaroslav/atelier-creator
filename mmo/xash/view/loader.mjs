@@ -2,6 +2,8 @@ import {unzipSync} from 'fflate';
 import {getAppearance,asPlayerModel} from '../../../src/goldsrc/transfer.mjs';
 import {installFPSLookCapture} from './fps-input.mjs';
 import {createOnlineGame} from './online.mjs';
+import {createArrivalRuntime} from './arrival-runtime.mjs';
+import {readArrivalSave} from './arrival-chapter.mjs';
 import {setupCampaignMenu} from './campaign-menu.mjs';
 import {readSettings} from './campaign-settings.mjs';
 import {createCampaignAudio} from './campaign-audio.mjs';
@@ -14,7 +16,7 @@ const mappings={
  'dlls/hl_emscripten_wasm32.wasm':'hl_emscripten_wasm32.wasm',
  'cl_dlls/client_emscripten_wasm32.wasm':'client_emscripten_wasm32.wasm'
 };
-let engine,starting=false,onlineGame,reloadRequired=false;const params=new URLSearchParams(location.search),avatarRequested=params.get('avatar')==='1',onlineRequested=params.get('online')==='1',soloRequested=params.get('solo')==='1',campaignRequested=soloRequested&&params.get('campaign')==='1',labRequested=!soloRequested&&!onlineRequested&&params.get('lab')==='1',atriumRequested=!soloRequested&&!onlineRequested&&!labRequested&&params.get('atrium')==='1',spaceRequested=labRequested||atriumRequested,gameRequested=onlineRequested||soloRequested,bridgeRequested=params.get('bridge')==='1'||gameRequested||spaceRequested;let playerModel=false;
+let engine,starting=false,onlineGame,reloadRequired=false;const params=new URLSearchParams(location.search),avatarRequested=params.get('avatar')==='1',onlineRequested=params.get('online')==='1',soloRequested=params.get('solo')==='1',campaignRequested=soloRequested&&params.get('campaign')==='1',labRequested=!soloRequested&&!onlineRequested&&params.get('lab')==='1',atriumRequested=!soloRequested&&!onlineRequested&&!labRequested&&params.get('atrium')==='1',storyRequested=atriumRequested&&params.get('story')==='1',spaceRequested=labRequested||atriumRequested,gameRequested=onlineRequested||soloRequested,bridgeRequested=params.get('bridge')==='1'||gameRequested||spaceRequested;let playerModel=false,storyRuntime=null,storyResume=false,storyStarting=false;
 if(onlineRequested){document.querySelector('header .mode').textContent='НИЖНИЙ УЛЕЙ · СЕТЕВАЯ ИГРА';document.querySelector('header a').href='/atelier/v10/?game=1&online=1';$('join-fields').hidden=false;$('demo').textContent='Войти в сектор';document.querySelector('.panel h1').textContent='УЛЕЙ · Сетевой эксперимент';document.querySelector('.panel p').textContent='Подключение к оригинальному серверу Hive через новый визуализатор Xash3D. Эксперимент: проверяем движение, персонажей и поручения.';}
 if(soloRequested){document.title='УЛЕЙ · Одиночная игра';document.querySelector('header .mode').textContent='СЕКТОР VII · ОДИНОЧНАЯ ИГРА';document.querySelector('header a').href='/atelier/v10/?game=1&solo=1';document.querySelector('header a[href="/original/"]').hidden=true;document.querySelector('#online-panel strong').textContent='СЕКТОР VII · ОДИНОЧНАЯ ИГРА';$('join-fields').hidden=false;$('access').hidden=true;document.querySelector('label[for=access]').hidden=true;$('demo').textContent='Играть';document.querySelector('.panel small').textContent='НИЖНИЙ УЛЕЙ · СЕКТОР VII';document.querySelector('.panel h1').textContent='УЛЕЙ';document.querySelector('.panel p').textContent='Исследуйте сектор, разговаривайте с жителями и выполняйте поручения префекта. Одиночная игра без сервера и регистрации.';$('status').textContent='Сектор готов к запуску';document.querySelector('.keys').textContent='WASD — движение · мышь — обзор · пробел — прыжок · F — действие · J — журнал';}
 if(labRequested){
@@ -35,6 +37,16 @@ if(atriumRequested){
 }
 if(campaignRequested&&params.get('fps')==='1'&&!matchMedia('(pointer: coarse)').matches)installFPSLookCapture(canvas);
 const settings=readSettings(),audio=createCampaignAudio(settings);
+if(storyRequested){
+ document.title='УЛЕЙ · Прибытие';document.querySelector('header .mode').textContent='СЕКТОР VII · ПРИБЫТИЕ';
+ document.querySelector('.panel h1').textContent='Прибытие';document.querySelector('.panel small').textContent='ОПЫТНЫЙ СЮЖЕТНЫЙ СРЕЗ';
+ document.querySelector('.panel p').textContent='Получите пропуск. У каждого здесь своя цена ошибки. Первая сюжетная ситуация на новом нативном уровне.';
+ $('demo').textContent='Новая игра';const saved=readArrivalSave();let confirmNew=false;
+ if(saved.status==='ready'){const next=document.createElement('button');next.type='button';next.id='arrival-continue';next.className='primary';next.textContent='Продолжить';$('demo').before(next);next.addEventListener('click',()=>{storyResume=true;storyStarting=true;audio.init();start(loadDemo);});}
+ $('demo').addEventListener('click',()=>{if(saved.status!=='empty'&&!confirmNew){confirmNew=true;$('demo').textContent='Начать заново · заменить сейв';return;}storyResume=false;storyStarting=true;audio.init();start(loadDemo);});
+ for(const type of ['keydown','keyup'])window.addEventListener(type,event=>{if(storyRuntime?.handleKey(event)||storyStarting&&!storyRuntime&&['KeyW','KeyA','KeyS','KeyD','Space','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.code)){event.preventDefault();event.stopImmediatePropagation();}},true);
+}
+
 const spaceScale=[.6,.85,1].includes(Number(params.get('quality')))?Number(params.get('quality')):1;
 if(spaceRequested&&params.get('perf')==='1'){
  const pane=document.createElement('aside');pane.className='engine-perf';pane.textContent='Engine frame time: ожидание 120 кадров';document.body.append(pane);
@@ -44,6 +56,7 @@ if(spaceRequested&&params.get('perf')==='1'){
 let menu=null,resumeMode=false;
 if(campaignRequested){menu=setupCampaignMenu(settings,resume=>{resumeMode=resume;audio.init();if(reloadRequired){location.reload();return;}if(onlineGame)onlineGame.join();else start(loadDemo);});}
 if(bridgeRequested)mappings['cl_dlls/client_emscripten_wasm32.wasm']='hive_client.wasm';
+if(storyRequested)mappings['dlls/hl_emscripten_wasm32.wasm']='hive_arrival_server.wasm';
 function append(s){const log=$('log');log.textContent=(log.textContent+'\n'+s).slice(-180000);log.scrollTop=log.scrollHeight;}
 async function bytes(url){const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(90000):undefined});if(!r.ok)throw Error('HTTP '+r.status+' '+url);return new Uint8Array(await r.arrayBuffer());}
 function write(fs,path,data){fs.mkdirTree(path.slice(0,path.lastIndexOf('/')));fs.writeFile(path,data);}
@@ -89,7 +102,7 @@ async function start(load){
   engine=new Xash3D({canvas,renderer:'gles3compat',module:{
    arguments:['-windowed','-ref','webgl2','-width',String(Math.max(320,Math.round(Math.min(innerWidth,spaceRequested?2560:1920)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-height',String(Math.max(240,Math.round(Math.min(innerHeight,spaceRequested?1440:1080)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-console','-dev',(campaignRequested||spaceRequested)&&params.get('debug')!=='1'?'0':'2',...(playerModel?['+model','hive']:[]),...(spaceRequested?['+host_allow_materials',params.get('materials')==='0'?'0':'2']:[]),'+map',mapName],
    locateFile:p=>runtime(mappings[p]??p),
-   print:s=>{append(s);
+   print:s=>{append(s);if(s.includes('HIVE_ARRIVAL_GATE_NATIVE'))document.body.dataset.arrivalGateNative='true';storyRuntime?.onEngineLine(s);
     if(spaceRequested){const pose=s.match(/HIVE_LAB_POSE ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) (-?\d+)/);if(pose)document.body.dataset.labPose=pose.slice(1).join(',');const light=s.match(/HIVE_LAB_LIGHT (\d)/);if(light)document.body.dataset.labLight=light[1];const trace=s.match(/HIVE_LAB_TRACE ([^\n]+)/);if(trace){document.body.dataset.labTrace=trace[1].replace(/\s+/g,',');document.body.dataset.labTraceSeq=String(Number(document.body.dataset.labTraceSeq||0)+1);}const native=s.match(/HIVE_NATIVE_POSE ([^\n]+)/);if(native)document.body.dataset.nativePose=native[1].replace(/\s+/g,',');const perf=s.match(/HIVE_ENGINE_PERF ([^\n]+)/);if(perf)document.body.dataset.enginePerf=perf[1].replace(/\s+/g,',');}
     if(/Can't initialize any renderer/i.test(s)){reloadRequired=true;$('status').textContent='Графический движок не запустился';$('error').textContent='Нет подходящего графического контекста WebGL. Попробуйте открыть игру в Chrome или Edge на компьютере с включённым аппаратным ускорением.';menu?.setBusy(false);$('demo').disabled=false;$('demo').textContent='Попробовать снова';}if(/client connected at/i.test(s)){document.body.dataset.running='true';$('launch').hidden=!gameRequested;status.textContent=soloRequested?'Карта отправлена в одиночный режим…':onlineRequested?'Карта загружена. Подключаемся к серверу…':'Карта загружена. Нажмите на игровую область.';queueMicrotask(()=>{try{for(const cmd of ['con_notifytime 0',...(playerModel&&!bridgeRequested?['thirdperson','cam_idealyaw 0','cam_idealpitch 10','cam_idealdist 96','cam_snapto 1']:[])])engine.em.command(cmd);}catch{/* optional */}
     if(gameRequested){
@@ -103,7 +116,9 @@ async function start(load){
       }
       engine.em.command('bind e +use');engine.em.command('bind l hive_lab_light');engine.em.command('bind t hive_lab_trace');engine.em.command('bind LEFTARROW +left');engine.em.command('bind RIGHTARROW +right');
       for(const cmd of ['unbind MOUSE1','unbind MOUSE2','hud_draw 0','default_fov 90','sensitivity 2','cl_forwardspeed 120','cl_backspeed 120','cl_sidespeed 120'])engine.em.command(cmd);
-      document.body.dataset.labReady='true';$('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
+      document.body.dataset.labReady='true';
+      if(storyRequested){$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,audio}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
+      else $('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
     }else if(bridgeRequested){
       engine.em.command('hive_ping');engine.em.command('hive_begin');
       if(playerModel)engine.em.command('hive_actor 0 local 0 -288 0 0 0');
@@ -133,7 +148,7 @@ async function start(load){
  finally{starting=false;if(!engine)busy(false);}
 }
 if(spaceRequested){const release=()=>{if(engine&&document.body.dataset.labReady==='true')for(const cmd of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])engine.em.command(cmd);};window.addEventListener('blur',release);document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==canvas)release();});}
-if(!campaignRequested)$('demo').addEventListener('click',()=>{if(reloadRequired){location.reload();return;}if(onlineGame)onlineGame.join();else start(loadDemo);});$('game').addEventListener('change',()=>{$('start').disabled=!$('game').files.length;});$('start').addEventListener('click',()=>{if(campaignRequested)audio.init();start(async()=>new Uint8Array(await $('game').files[0].arrayBuffer()));});
+if(!campaignRequested&&!storyRequested)$('demo').addEventListener('click',()=>{if(reloadRequired){location.reload();return;}if(onlineGame)onlineGame.join();else start(loadDemo);});$('game').addEventListener('change',()=>{$('start').disabled=!$('game').files.length;});$('start').addEventListener('click',()=>{if(campaignRequested)audio.init();start(async()=>new Uint8Array(await $('game').files[0].arrayBuffer()));});
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='Полноэкранный режим недоступен в этом окне. Откройте страницу в браузере.';}});
 document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Выйти из полного экрана':'На весь экран';});
 for(const type of ['keydown','keyup','keypress'])window.addEventListener(type,event=>{if(event.target instanceof HTMLElement&&event.target.closest('button,input,a,summary,select,textarea')&&!(campaignRequested&&event.code==='Escape'))event.stopImmediatePropagation();},true);

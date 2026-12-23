@@ -9,9 +9,12 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--include-lab', action='store_true', help='Add isolated P1 lab, never include external game archive')
 parser.add_argument('--include-atrium', action='store_true', help='Add experimental P2 atrium blockout')
+parser.add_argument('--include-story', action='store_true', help='Adds experimental Atrium native story SDK')
 parser.add_argument('--production-preview', action='store_true', help='Experimental launcher rather than stable game redirect')
 parser.add_argument('--renderer-candidate', type=Path, help='Experimental local WebGL2 WASM for isolated lab builds')
 args = parser.parse_args()
+if args.include_story and not args.include_atrium:
+    parser.error('--include-story requires --include-atrium')
 if args.production_preview and not (args.include_lab and args.include_atrium):
     parser.error('--production-preview requires --include-lab and --include-atrium')
 if args.renderer_candidate and not (args.include_lab or args.include_atrium):
@@ -45,6 +48,14 @@ if (XASH / '.build/avatars/manifest.json').is_file():
     shutil.copytree(XASH / '.build/avatars', out / 'xash/avatars')
 for name in ('hive.js','model-export.js','hive_client.wasm','xash.wasm','filesystem_stdio.wasm','libref_webgl2.wasm','libmenu.wasm','hl_emscripten_wasm32.wasm','extras.pk3'):
     put(candidate if args.renderer_candidate and name == 'libref_webgl2.wasm' else XASH / 'view/runtime' / name, 'xash/runtime/' + name)
+if args.include_story:
+    put(XASH / 'view/runtime/hive_arrival_server.wasm','xash/runtime/hive_arrival_server.wasm')
+    if args.production_preview:
+        entry = out/'index.html'
+        entry.write_text(entry.read_text().replace(
+            '<a class="primary" href="/xash/?atrium=1&amp;perf=1">Исследовать атриум</a>',
+            '<a class="primary" href="/xash/?atrium=1&amp;story=1&amp;perf=1">Играть: «Прибытие»</a><a href="/xash/?atrium=1&amp;perf=1">Исследовать атриум</a>'
+        ).replace('Сюжет пока не добавлен.', 'Открыт первый сюжетный срез о получении допуска (два решения).'),encoding='utf8')
 if args.include_lab:
     lab=XASH / '.build/lab'
     put(lab/'hive_material_lab.bsp','xash/lab/hive_material_lab.bsp')

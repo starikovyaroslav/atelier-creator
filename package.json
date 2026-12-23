@@ -34,7 +34,9 @@
     "hive:test:fps-view": "node --test mmo/xash/check_fps_view.mjs",
     "hive:test:production-browser": "node mmo/xash/check_production_browser.mjs",
     "hive:build:atrium": "python3 mmo/xash/build_atrium.py",
-    "hive:test:native-motion": "node --test mmo/xash/check_native_motion.mjs"
+    "hive:test:native-motion": "node --test mmo/xash/check_native_motion.mjs",
+    "hive:test:arrival": "node --test mmo/xash/check_arrival_chapter.mjs",
+    "hive:test:arrival-browser": "node mmo/xash/check_arrival_browser.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

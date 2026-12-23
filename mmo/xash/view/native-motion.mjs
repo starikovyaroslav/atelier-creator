@@ -16,7 +16,7 @@ export function decodeNativePose(line,bounds){
  const kneel=viewHeight<20,stable= viewHeight>=26||viewHeight<=14;
  const x=ex/SCALE,z=-ez/SCALE,y=(ey-(kneel?18:36))/SCALE;
  if(!bounds||x<bounds.x[0]-.1||x>bounds.x[1]+.1||z<bounds.z[0]-.1||z>bounds.z[1]+.1||y<bounds.y[0]-.2||y>bounds.y[1]+.2)return null;
- return {x,y:Math.max(bounds.y[0],y),z,yaw:normalizeYaw(Math.atan2(Math.cos(yaw*DEG),-Math.sin(yaw*DEG))),pitch:pitch*DEG,grounded:onGround===1,stable,pose:kneel?'kneel':onGround===1?'idle':'jump'};
+ return {x,y:Math.max(bounds.y[0],y),z,eyeY:(ey+viewHeight)/SCALE,yaw:normalizeYaw(Math.atan2(Math.cos(yaw*DEG),-Math.sin(yaw*DEG))),pitch:pitch*DEG,grounded:onGround===1,stable,pose:kneel?'kneel':onGround===1?'idle':'jump'};
 }
 export function decodeNativeTrace(line){
  const m=line.match(/(?:^|\s)HIVE_LAB_TRACE\s+([^\n]+)/);if(!m)return null;

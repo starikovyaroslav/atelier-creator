@@ -71,12 +71,24 @@ def generate(out):
     for zone in LAYOUT['zones']:
         if zone['id'] in ('lower-cargo','checkpoint'):continue
         y=zone['level'];B(zone['x'],zone['z'],[y-.45,y],'AT_FLOOR')
+    # First staged cabin, at its completed arrival position. Full moving
+    # freight elevator animation lives on the next cinematic task.
+    B([-12.6,-12.2],[20,25],[4.5,8.3],'AT_STEEL')
+    B([-7.8,-7.4],[20,25],[4.5,8.3],'AT_STEEL')
+    B([-12.6,-7.4],[24.6,25],[4.5,8.3],'AT_PAINT')
+    B([-12.6,-7.4],[20,25],[8.0,8.3],'AT_STEEL')
     # entry porch, two guard/checkpoint queues, low railing separates flow.
     B([-18,-4],[20,26],[4.5,4.52],'AT_FLOOR')
     B([-13.5,-12.9],[-1.8,3.5],[4.5,7.7],'AT_STEEL');B([-7.5,-6.9],[-1.8,3.5],[4.5,7.7],'AT_STEEL')
     B([-13.5,-6.9],[-1.8,3.5],[7.6,7.95],'AT_PAINT')
-    B([-12.9,-7.5],[-1.8,-.8],[4.5,5.6],'AT_BRASS')
+    B([-12.9,-11],[-1.8,-.8],[4.5,5.6],'AT_BRASS');B([-9,-7.5],[-1.8,-.8],[4.5,5.6],'AT_BRASS')
+    B([-9.3,-8.5],[4.8,5.15],[4.5,5.45],'AT_STEEL');B([-9.3,-8.5],[4.8,5.15],[5.45,5.65],'AT_LIGHT')
     for x in (-12.4,-7.8):B([x,x+.10],[4.1,14.5],[4.5,5.45],'AT_RAIL')
+    # Story gate and frame: native solid brush, opened only by the local
+    # server adapter after the RPG domain's permit event (no touch/use shortcut).
+    B([-18,-12],[-3.2,-2.8],[4.5,7.8],'AT_STONE')
+    B([-8,-4],[-3.2,-2.8],[4.5,7.8],'AT_STONE')
+    B([-12,-8],[-3.2,-2.8],[7.3,8.2],'AT_STEEL')
     # Real safe rails with openings at crossing and staircase.
     def rail(x0,x1,z0,z1,y):
         B([x0,x1],[z0,z1],[y,y+.11],'AT_STEEL');B([x0,x1],[z0,z1],[y+.98,y+1.1],'AT_RAIL')
@@ -129,6 +141,7 @@ def generate(out):
     for x,z in [(-5,-18),(1,-21),(9,14),(4,1)]:
         for dx in (-1.4,1.4):B([x+dx-1.1,x+dx+1.1],[z-1,z+1],[0,2.1],'AT_PAINT')
     world.append('}')
+    world+=['{','"classname" "func_door"','"targetname" "hive_arrival_exit"','"angle" "-1"','"speed" "96"','"wait" "-1"','"lip" "0"',brush([-12,-8],[-3.2,-2.8],[4.5,7.3],'AT_STEEL'),'}']
     x,y,z=LAYOUT['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
     # Mixed warm human-scale light and cold upper ambient.
     for x,z,y,col,power in [(-10,19,8,'242 171 94',450),(-10,4,8,'238 172 99',500),(-10,-9,10,'210 145 80',400),(12,9,9,'200 152 91',400),(14,-9,12,'204 161 100',340),(0,-14,16,'173 202 219',520),(0,7,19,'143 174 201',650),(-3,-23,21,'144 171 204',650),(2,0,5,'126 152 162',250),(-8,-16,3,'225 153 76',380),(5,17,3,'219 160 94',350),(-6,15,14,'160 181 192',470)]:

@@ -1,5 +1,6 @@
 // Local authoritative campaign adapter. All persistent changes happen here, not in the HUD.
 import {SoloWorld,SoloSocket} from './solo.mjs';
+import {giveItem,removeItem,changeReputation} from './campaign-progress.mjs';
 import data from './solo-data.json' with {type:'json'};
 import rpgLayout from './rpg-layout.json' with {type:'json'};
 import {ITEM,CHAPTERS,TARGETS,STAGES,SEAL_CASE,CARGO_CASES,TITHE_CHOICES,REPAIR_CASE,FINAL_CHOICES,chapterIndex,validateCampaignContent} from './campaign-content.mjs';
@@ -8,7 +9,6 @@ export const SAVE_VERSION=1;
 const KEYS=Object.keys(ITEM),NPCS=data.npcs;
 const safeStorage=()=>{try{return globalThis.localStorage||null;}catch{return null;}};
 const blank=()=>({index:0,items:{},reputation:{authority:0,residents:0},decisions:{},events:{},flags:{cargoWest:false,cargoEast:false,power:false,signal:false},credits:0,xp:0});
-const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const bool=v=>typeof v==='boolean';
 const decision=(value,allowed)=>value==null||allowed.includes(value);
 function validProgress(v){
@@ -97,9 +97,9 @@ export class CampaignWorld extends SoloWorld{
   this.emit({type:'npcs',range:data.npcRange,npcs:roster});
  }
  save(){this.saveStatus=writeCampaignSave(this.storage,this.player,this.progress)?'saved':'unavailable';}
- item(id){this.progress.items[id]=1;}
- remove(id){delete this.progress.items[id];}
- rep(a,b){const r=this.progress.reputation;r.authority=clamp(r.authority+a,-10,10);r.residents=clamp(r.residents+b,-10,10);}
+ item(id){giveItem(this.progress,id);}
+ remove(id){removeItem(this.progress,id);}
+ rep(a,b){changeReputation(this.progress,a,b);}
  advance(message){
   this.progress.index++;this.modal=null;this.lastTarget=this.target()?.id??null;this.emit({type:'campaign-modal',open:false});this.save();
   this.emit(this.snapshot(message));this.emitCampaign(message);return this.snapshot(message);

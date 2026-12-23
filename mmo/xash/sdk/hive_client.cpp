@@ -32,7 +32,7 @@ struct Frame {
 };
 Frame staged,active;
 Actor staticActors[kSlots-kDynamic]={};
-bool enabled=false,collecting=false;
+bool enabled=false,collecting=false,nativeActors=false;
 bool atmosphere=false,sectorPower=false,ambientParticles=false;
 float lastSteam=0;
 bool labEnabled=false,labLightRight=false,labMaterialLighting=false,atriumLighting=false;
@@ -74,7 +74,9 @@ void camera(){
     if(!number(arg(4),staged.angles[0])||!number(arg(5),staged.angles[1]))return;
     staged.angles[2]=0;
 }
-void commit(){if(!collecting)return;active=staged;collecting=false;enabled=true;}
+void commit(){if(!collecting)return;active=staged;collecting=false;enabled=true;nativeActors=false;}
+void nativeCommit(){if(!collecting||!labEnabled)return;active=staged;collecting=false;enabled=false;nativeActors=true;}
+void arrivalGate(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("hive_arrival_gate_open");}
 void setAtmosphere(){
     if(gEngfuncs.Cmd_Argc()!=3)return;
     float power,particles;if(!number(arg(1),power)||!number(arg(2),particles))return;
@@ -110,15 +112,33 @@ void drawAtmosphere(){
 }
 void labEnable(){labEnabled=true;labMaterialLighting=true;atriumLighting=false;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
 void spaceEnable(){labEnabled=true;labMaterialLighting=false;atriumLighting=true;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
+pmtrace_t traceNativeTo(float *end){
+    pmtrace_t trace={};
+    auto *ev=gEngfuncs.pEventAPI;
+    if(!ev){trace.startsolid=1;return trace;}
+    ev->EV_SetUpPlayerPrediction(0,1);ev->EV_PushPMStates();
+    ev->EV_SetSolidPlayers(-1);ev->EV_SetTraceHull(2);ev->EV_PlayerTrace(labEye,end,PM_STUDIO_IGNORE,-1,&trace);ev->EV_PopPMStates();
+    return trace;
+}
 void labTrace(){
     if(!labEnabled||!gEngfuncs.pEventAPI)return;
     constexpr float rad=3.14159265358979323846f/180.0f;
     const float pitch=labAngles[0]*rad,yaw=labAngles[1]*rad;
     float end[3]={labEye[0]+96*std::cos(pitch)*std::cos(yaw),labEye[1]+96*std::cos(pitch)*std::sin(yaw),labEye[2]-96*std::sin(pitch)};
-    pmtrace_t trace={};
-    auto *ev=gEngfuncs.pEventAPI;ev->EV_SetUpPlayerPrediction(0,1);ev->EV_PushPMStates();
-    ev->EV_SetSolidPlayers(-1);ev->EV_SetTraceHull(2);ev->EV_PlayerTrace(labEye,end,PM_STUDIO_IGNORE,-1,&trace);ev->EV_PopPMStates();
+    const pmtrace_t trace=traceNativeTo(end);
     gEngfuncs.Con_Printf("HIVE_LAB_TRACE %.4f %d %d %.2f %.2f %.2f\n",trace.fraction,trace.ent,trace.startsolid,trace.endpos[0],trace.endpos[1],trace.endpos[2]);
+}
+void nativeTraceTarget(){
+    // Query is local, read-only and limited to a short environmental interaction.
+    if(!labEnabled||!gEngfuncs.pEventAPI||gEngfuncs.Cmd_Argc()!=5)return;
+    const char *token=arg(1);const size_t len=std::strlen(token);
+    if(!len||len>8)return;
+    for(size_t i=0;i<len;i++)if(token[i]<'0'||token[i]>'9')return;
+    float end[3]={};float dist2=0;
+    for(int i=0;i<3;i++){if(!number(arg(i+2),end[i]))return;float d=end[i]-labEye[i];dist2+=d*d;}
+    if(dist2>144*144){gEngfuncs.Con_Printf("HIVE_NATIVE_TRACE %s 0.0000 -1 1\n",token);return;}
+    const pmtrace_t trace=traceNativeTo(end);
+    gEngfuncs.Con_Printf("HIVE_NATIVE_TRACE %s %.4f %d %d\n",token,trace.fraction,trace.ent,trace.startsolid);
 }
 void labLight(){if(!labEnabled)return;labLightRight=!labLightRight;gEngfuncs.Con_Printf("HIVE_LAB_LIGHT %d\n",labLightRight?1:0);}
 void drawLabLight(){
@@ -140,7 +160,7 @@ void drawAtriumLights(){
         dl->die=gEngfuncs.GetClientTime()+.2f;dl->decay=0;dl->minlight=0;
     }
 }
-void clear(){enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
+void clear(){nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
 
 void Hive_Init(){
@@ -150,12 +170,15 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_static",staticActor);
     gEngfuncs.pfnAddCommand("hive_camera",camera);
     gEngfuncs.pfnAddCommand("hive_commit",commit);
+    gEngfuncs.pfnAddCommand("hive_native_commit",nativeCommit);
+    gEngfuncs.pfnAddCommand("hive_arrival_gate",arrivalGate);
     gEngfuncs.pfnAddCommand("hive_clear",clear);
     gEngfuncs.pfnAddCommand("hive_atmosphere",setAtmosphere);
     gEngfuncs.pfnAddCommand("hive_lab_enable",labEnable);
     gEngfuncs.pfnAddCommand("hive_space_enable",spaceEnable);
     gEngfuncs.pfnAddCommand("hive_lab_light",labLight);
     gEngfuncs.pfnAddCommand("hive_lab_trace",labTrace);
+    gEngfuncs.pfnAddCommand("hive_native_trace",nativeTraceTarget);
 }
 bool Hive_Active(){return enabled;}
 void Hive_ApplyCamera(ref_params_s *params){
@@ -185,7 +208,7 @@ void Hive_LabTelemetry(ref_params_s *params){
 }
 void Hive_DrawActors(){
     drawLabLight();drawAtriumLights();
-    if(!enabled)return;
+    if(!enabled&&!nativeActors)return;
     drawAtmosphere();
     int loadedThisFrame=0;
     for(int i=0;i<kSlots;i++){

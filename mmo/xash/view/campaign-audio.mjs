@@ -28,6 +28,11 @@ export function createCampaignAudio(settings){
   if(['walk','run'].includes(p.pose)&&performance.now()-lastStep>(p.pose==='run'?260:440)){lastStep=performance.now();footstep(p.z,p.pose==='run');}
  }
  function notify(kind){if(kind==='success')tone(380,.22,.18,710);else if(kind==='failure')tone(175,.18,.12,95);else tone(240,.08,.10,320);}
+ function arrivalCue(end=false){
+  if(!active())return;
+  if(end){tone(76,.65,.30,35);tone(210,.32,.13,108);return;}
+  tone(48,2.8,.24,84);tone(93,1.9,.10,49);
+ }
  function dispose(){clearInterval(timer);try{ctx?.close();}catch{/* optional */}}
- return {init,apply,state,notify,dispose};
+ return {init,apply,state,notify,arrivalCue,dispose};
 }

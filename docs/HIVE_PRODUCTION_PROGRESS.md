@@ -172,3 +172,56 @@ gfx 4.91 MB. Контрольный engine lab лог подтверждает 5
   добавлен совпадающий hash-manifest материалов. VHLT lighting сборка
   не объявляется побайтно детерминированной; для публикации сохраняется
   конкретный проверенный артефакт.
+
+### P2 · Native arrival story integration
+
+First story control B implemented on the experimental Atrium map (separate
+from already published preview v1; no change to old stable campaign).
+- Arrival domain with two genuine paths: existing seal puzzle / testimony
+  of Ivo. Shared progression item/reputation logic; native pose+aim+trace
+  token required before UI opens. World/zone save validation, no double
+  award, stale/blocked/different-level targets rejected. 4 new domain
+  tests pass; original campaign regression passes.
+- Native server adapter only local singleplayer `hive_atrium_vii` actual
+  door effect, separate SDK binary. Native client supports actor snapshots
+  without overriding normal player camera; 8 visible MDL residents from
+  vetted existing character assets. Worker moves to the other side after
+  testimony outcome. New UI covers context E, dialog, journal/inventory,
+  honest stage saves and Continue. Actual first-person native player can
+  walk through the gate only after domain permit. Context controls coexist
+  with native engine movement; no second JS collision.
+- Two complete real WASM browser paths passed on story build before intro
+  addition: legal and witness, dialog at actual native pose, native gate
+  console confirmation, movement through door, end, reload Continue,
+  restored gate/decision, zero errors/WebSocket.
+- Subsequent in-engine arrival shot added: actual camera approaches from
+  inside an authored cabin to the native player's landing, subtitle,
+  original lift sound cue, Skip and Continue logic. This is a staged
+  camera entrance, not yet a fully moving cinematic freight lift. Exact
+  new artifact now under test. Prior private preview v1 remains the
+  validated spatial blockout until new story candidate verified and
+  published.
+- P2 remains **open**: 7–15 minute target not met/proven yet, richer branching,
+  animation, scene direction, actual gate consequence across world,
+  HUD/settings, art detail, real hardware and subjective playtest.
+
+#### Контроль B · complete verified arrival prototype
+- На точном новом private candidate артефакте пройдены **оба полных сюжета**
+  legal и witness в настоящем WASM: вступительный in-engine shot, обычное
+  завершение/Skip, 8 native MDL актёров, реальное движение клавиатурой,
+  native ray trace до NPC/терминала, два способа допуска, вменяемый
+  диалог/HUD, actual native door opens after permit, walk through gate,
+  видимое изменение позиции Иво при witness, эпилог, reload/Continue
+  с отдельным сохранением, восстановлением выбора и gate. 0 page errors,
+  0 WebSocket в обоих путях. Native story server SHA-256
+  `51a90c302d2a18d9c6b0b235ee07c2e5ee4a65bfe9d39eff6e5033c38ebbd9ff`;
+  Atrium BSP from exact tested artifact
+  `04d682b587d349451e701e8be82c63941f386a2e23d73df284c1591e312a4646`.
+- 21 FPS/native/arrival/legacy logic tests + 12 Python domain + lint PASS.
+  New arrival server SDK only applies to local story mode, code released
+  in source form; proprietary demo/archive not hosted.
+- Это первый полноценный *короткий* сценарный срез новой architecture,
+  но не принятие P2 7–15 минут и не AAA: актёры пока статичны,
+  только вступительный камерный shot, без настоящей вертикально движущейся
+  scene cabin, минимальная озвучка/ambience; визуальная детализация и
+  sound/HUD production pass остаются, реальный desktop GPU ещё не подтверждён.

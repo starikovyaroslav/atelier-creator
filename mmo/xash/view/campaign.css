@@ -108,3 +108,25 @@ body.atrium-preview[data-lab-ready="true"] .bottom{background:linear-gradient(tr
 body.atrium-preview[data-lab-ready="true"] .bottom details{display:none}
 
 .engine-perf{position:fixed;right:14px;bottom:62px;padding:8px 12px;font:13px ui-monospace,monospace;color:#e4d8ae;background:#101719d9;border:1px solid #746449;pointer-events:none;z-index:20}
+/* P2 story slice: intentionally understated diegetic industrial UI. */
+.arrival-story .bottom{display:none!important}
+.arrival-hud{position:fixed;top:68px;left:24px;max-width:340px;z-index:12;color:#ede0c2;text-shadow:0 1px 4px #000;pointer-events:none}
+.arrival-zone{font:600 11px ui-monospace,monospace;letter-spacing:.13em;color:#e0bb7b}
+.arrival-goal{font-size:16px;line-height:1.38;margin:6px 0 4px}
+.arrival-save{font-size:11px;color:#bfc1b1}
+.arrival-dialog-layer{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;z-index:22;background:linear-gradient(transparent 10%,#0b1014bd 100%);padding:clamp(20px,5vw,64px)}
+.arrival-dialog{width:min(760px,100%);padding:24px;background:#131a1ee8;border:1px solid #846d47;border-left:3px solid #caac72;box-shadow:0 15px 50px #0009}
+.arrival-dialog-title{font-size:22px;color:#eacc92;margin:0 0 13px;letter-spacing:.015em}
+.arrival-dialog-text{font-size:16px;line-height:1.6;color:#e4e0d6;margin:0 0 18px}
+.arrival-choices{display:grid;gap:9px;max-height:35vh;overflow:auto}
+.arrival-option{display:block;width:100%;text-align:left;padding:11px 15px;background:#222b2d;border:1px solid #675943;color:#f0dfbd;font-size:15px}
+.arrival-option:hover,.arrival-option:focus-visible{border-color:#d4b477;outline:1px solid #d4b477}
+.arrival-option small,.arrival-item small{display:block;font-size:13px;color:#c1c6ba;margin-top:5px;line-height:1.4}
+.arrival-feedback{color:#eab18c;font:14px system-ui;margin:12px 0}
+.arrival-close{background:transparent;color:#d3c198;border:1px solid #81704e;padding:8px 12px}
+.arrival-item{border:1px solid #4a5047;padding:12px;color:#e8d5b0}
+.arrival-balance{color:#dabd8b;margin:0}
+@media(max-width:700px){.arrival-dialog-layer{padding:10px}.arrival-dialog{padding:16px}.arrival-hud{left:11px;top:58px;max-width:165px}.arrival-goal{font-size:13px}}
+.arrival-intro-active .arrival-hud{visibility:hidden}
+.arrival-intro-caption{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);max-width:min(90vw,630px);text-align:center;background:#0d1518cc;border:1px solid #81704e;padding:12px 18px;color:#ebd9ac;font-size:15px;z-index:23}
+.arrival-skip{position:fixed;right:22px;bottom:22px;z-index:24;background:#12191dbb;color:#e0c89a;border:1px solid #807052}

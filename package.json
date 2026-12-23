@@ -24,7 +24,11 @@
     "hive:test:online": "node mmo/xash/check_online.mjs",
     "hive:build:art": "node mmo/xash/build_art.mjs",
     "hive:test:quests": "node mmo/xash/check_quests_online.mjs",
-    "hive:test:hosted": "node mmo/xash/check_hosted.mjs"
+    "hive:test:hosted": "node mmo/xash/check_hosted.mjs",
+    "hive:test:campaign": "node --test mmo/xash/check_campaign.mjs",
+    "hive:test:campaign-browser": "node mmo/xash/check_campaign_browser.mjs",
+    "hive:test:campaign-release": "node mmo/xash/check_campaign_release.mjs",
+    "hive:build:campaign-avatars": "node mmo/xash/build_campaign_avatars.mjs"
   },
   "devDependencies": {
     "@eslint/js": "9.19.0",

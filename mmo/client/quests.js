@@ -108,5 +108,5 @@ export function createQuests(scene, send) {
    }
  }
  function reset(){root.hidden=true;journal.hidden=true;expanded=false;journalButton.setAttribute('aria-expanded','false');group.visible=false;state=null;currentPosition=null;distance=Infinity;allowed=false}
- return {receive,update,reset};
+ return {receive,update,reset,isJournalOpen:()=>expanded,closeJournal:()=>{if(expanded)toggle();}};
 }

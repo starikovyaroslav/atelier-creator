@@ -243,6 +243,14 @@ def create_app():
         return web.FileResponse(path)
     app.router.add_get(r'/xash/{mapname:hive_sector_07(?:_art|_rpg)?\.bsp}',xash_map)
     app.router.add_get('/xash/art/{name}',xash_art)
+    async def xash_avatar(req):
+        if not has_preview_access(req): raise web.HTTPUnauthorized(text='Введите код сектора')
+        name=req.match_info['name']
+        if not (name=='manifest.json' or (name.startswith('a_') and name.endswith('.mdl') and len(name)==26 and all(c in '0123456789abcdef' for c in name[2:-4]))): raise web.HTTPNotFound()
+        path=xash/'.build/avatars'/name
+        if not path.is_file(): raise web.HTTPNotFound()
+        return web.FileResponse(path)
+    app.router.add_get('/xash/avatars/{name}',xash_avatar)
     app.router.add_get('/xash/runtime/{name}',xash_runtime)
     app.router.add_get('/',index)
     app.router.add_get('/original/',original)

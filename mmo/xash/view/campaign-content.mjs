@@ -1,5 +1,6 @@
 // Stable authoring identifiers; these define the approved solo episode only.
 // Existing Python multiplayer contracts remain unchanged.
+export const CAMPAIGN_DEFAULT={head:'human',bodyType:'male',kit:'worker',top:'maleCoatTop',bottom:'maleCoatBottom',footwear:'boots',topColor:'#49564d',bottomColor:'#414849',footwearColor:'#393b3a',hair:'#3b332c',hairstyle:'short01'};
 export const ITEM = {
  entrySlip:{name:'Временный наряд',description:'Позывной зарегистрирован на сегодня. Сектор VII, запись 17. До сверки печати северный проход закрыт.',kind:'document'},
  permit:{name:'Пропуск VII',description:'Печать допуска в мануфакториум.',kind:'document'},

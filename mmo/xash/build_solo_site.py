@@ -27,6 +27,8 @@ shutil.copytree(ROOT / 'mmo/client', out / 'assets/v10', ignore=shutil.ignore_pa
 for name in ('hive_sector_07.bsp', 'hive_sector_07_art.bsp', 'hive_sector_07_rpg.bsp'):
     put(XASH / '.build' / name, 'xash/' + name)
 shutil.copytree(XASH / '.build/art', out / 'xash/art', ignore=shutil.ignore_patterns('*.log'))
+if (XASH / '.build/avatars/manifest.json').is_file():
+    shutil.copytree(XASH / '.build/avatars', out / 'xash/avatars')
 for name in ('hive.js','model-export.js','hive_client.wasm','xash.wasm','filesystem_stdio.wasm','libref_webgl2.wasm','libmenu.wasm','hl_emscripten_wasm32.wasm','extras.pk3'):
     put(XASH / 'view/runtime' / name, 'xash/runtime/' + name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'

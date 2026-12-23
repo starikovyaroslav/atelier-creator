@@ -4,7 +4,7 @@ import {CampaignWorld,CampaignSocket,readCampaignSave,SAVE_KEY} from './view/cam
 import {TARGETS,SEAL_CASE,CARGO_CASES,REPAIR_CASE,validateCampaignContent} from './view/campaign-content.mjs';
 import {HiveSession} from './view/session.mjs';
 class MemoryStorage{items=new Map();getItem(k){return this.items.get(k)??null;}setItem(k,v){this.items.set(k,v);}removeItem(k){this.items.delete(k);}}
-const init=(storage=new MemoryStorage(),resume=false)=>{const packets=[];const core=new CampaignWorld(p=>packets.push(p),{storage});core.receive({type:'join',name:'Пилигрим',appearance:{head:'felinid',height:168},resume});return {core,storage,packets};};
+const init=(storage=new MemoryStorage(),resume=false,head='felinid')=>{const packets=[];const core=new CampaignWorld(p=>packets.push(p),{storage});core.receive({type:'join',name:'Пилигрим',appearance:{head,height:168},resume});return {core,storage,packets};};
 function axis(core,key,target){
  const p=core.player;
  for(let i=0;i<800&&Math.abs(p[key]-target)>.4;i++){
@@ -29,7 +29,7 @@ function launch(core){
 }
 test('content references and original solo compatibility',()=>assert.equal(validateCampaignContent(),true));
 for(const [choice,report,credits] of [['report','official',295],['bargain','truth',295],['mercy','truth',275]])test('complete episode with '+choice+' / '+report,()=>{
- let {core,storage,packets}=init();
+ let {core,storage,packets}=init(new MemoryStorage(),false,choice==='report'?'human':choice==='bargain'?'robot':'felinid');
  assert.equal(core.dialogue('merchant').ok,false);
  core.receive({type:'quest',target:'repair'});assert.equal(core.stage,'arrival');
  launch(core);

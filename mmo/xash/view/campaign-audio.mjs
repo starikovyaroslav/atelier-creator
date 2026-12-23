@@ -6,7 +6,7 @@ export function createCampaignAudio(settings){
   if(ctx){ctx.resume().catch(()=>{});return;}
   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   try{
-   ctx=new AC();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+   ctx=new AC();const syncState=()=>{if(new URLSearchParams(location.search).get('debug')==='1')document.body.dataset.campaignAudio=ctx.state;};ctx.onstatechange=syncState;syncState();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
    hum=ctx.createOscillator();hum.type='sine';hum.frequency.value=52;hgain=ctx.createGain();hgain.gain.value=.12;hum.connect(hgain).connect(master);hum.start();
    bed=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate);const samples=bed.getChannelData(0);
    let n=0;for(let i=0;i<samples.length;i++){n=(n+(Math.random()*2-1)*.04)*.98;samples[i]=n;}

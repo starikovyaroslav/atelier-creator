@@ -7,6 +7,7 @@ import {createCampaignAudio} from './campaign-audio.mjs';
 import {encodeCampaignProps} from './campaign-props.mjs';
 import {cachedModel,storeModel} from './campaign-cache.mjs';
 import rpgLayout from './rpg-layout.json' with {type:'json'};
+import {CAMPAIGN_DEFAULT as campaignDefault} from './campaign-content.mjs';
 
 const SCALE=36,deg=180/Math.PI,POSE={idle:0,walk:1,run:2,kneel:10,jump:6};
 const $=id=>document.getElementById(id);
@@ -19,13 +20,14 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
    dynamicImport('/atelier/v10/src/vendor/three.module.js'),dynamicImport('/atelier/v10/src/scene.mjs'),dynamicImport('/atelier/v10/src/state.mjs'),dynamicImport('/atelier/v10/src/goldsrc/snapshot.mjs'),dynamicImport('/xash/runtime/model-export.js'),dynamicImport('/assets/v10/npc-appearance.js'),dynamicImport('/assets/v10/npc-costumes.js'),dynamicImport('/assets/v10/quests.js'),dynamicImport('/assets/v10/npcs.js'),
    fetch('/assets/v10/world.json').then(r=>r.json())
  ]);
- const campaignDefault={head:'human',bodyType:'male',kit:'worker',top:'maleCoatTop',bottom:'maleCoatBottom',footwear:'boots',topColor:'#49564d',bottomColor:'#414849',footwearColor:'#393b3a',hair:'#3b332c',hairstyle:'short01'};
+
  let state;try{state=gameAppearance(appearance?.state??JSON.parse(sessionStorage.getItem('hive.appearance.v1')||'null')??(campaign?campaignDefault:null));}catch{state=gameAppearance(campaign?campaignDefault:null);}
  if(campaign&&resume&&!applyAppearance){const saved=readCampaignSave();if(saved.status==='ready')state=gameAppearance(saved.save.player.appearance);}
  let campaignUI=null,lastAtmosphere="",renderMe=null;const npcPositions=new Map();
  const fs=engine.em.FS, modelDir='/rodir/valve/models/hive';fs.mkdirTree(modelDir);
  commands(engine,art.map((a,i)=>'hive_static '+[i,a.name,...coordinate(a.x,a.y,a.z).map(num),0,0].join(' ')));
  const avatarCache=new Map(),models=new Map(),waiting=new Set(),slots=new Map();
+ const bakedIndex=campaign?fetch('/xash/avatars/manifest.json').then(r=>r.ok?r.json():[]).then(list=>new Map((Array.isArray(list)?list:[]).filter(v=>/^[a-f0-9]{20}$/.test(v.hash)&&/^[a-f0-9]{64}$/.test(v.sha)&&v.file==='a_'+v.hash+'.mdl').map(v=>[v.hash,v]))).catch(()=>new Map()):Promise.resolve(new Map());
  // Temporary offscreen renderer only serves the existing Atelier mesh/texture
  // fitting pipeline for remote avatars. All gameplay rendering is Xash3D.
  let baker=null, queue=Promise.resolve();
@@ -33,7 +35,13 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
   const normalized=gameAppearance(source),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(normalized)))),x=>x.toString(16).padStart(2,'0')).join('').slice(0,20);
   if(avatarCache.has(hash))return avatarCache.get(hash);
   const name='a_'+hash,cacheKey='rpg-mdl-v2:'+hash;
-  if(campaign){const bytes=await cachedModel(cacheKey);if(bytes){fs.writeFile(modelDir+'/'+name+'.mdl',bytes);avatarCache.set(hash,name);return name;}}
+  if(campaign){
+   const baked=(await bakedIndex).get(hash);
+   if(baked){try{const response=await fetch('/xash/avatars/'+baked.file);if(response.ok){const bytes=new Uint8Array(await response.arrayBuffer()),sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+    if(bytes.length>244&&bytes.length<=2*1024*1024&&String.fromCharCode(...bytes.subarray(0,4))==='IDST'&&sha===baked.sha){fs.writeFile(modelDir+'/'+name+'.mdl',bytes);avatarCache.set(hash,name);document.body.dataset.bakedAvatars=String(Number(document.body.dataset.bakedAvatars||0)+1);return name;}
+   }}catch{/* custom renderer fallback */}}
+   const bytes=await cachedModel(cacheKey);if(bytes){fs.writeFile(modelDir+'/'+name+'.mdl',bytes);avatarCache.set(hash,name);return name;}
+  }
   if(!baker)baker=new THREE.WebGLRenderer({antialias:false,alpha:true});
   const parent=new THREE.Group(),model=new CharacterScene(null,null,{renderer:baker,parent});
   let costume;try{
@@ -163,6 +171,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
  const movement=new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyQ','KeyE','ShiftLeft','ShiftRight']);
  window.addEventListener('keydown',e=>{
    if(offline||!session.id)return;
+   if(campaign&&e.code==='Escape'&&quest.isJournalOpen?.()){quest.closeJournal();canvas.focus();e.preventDefault();e.stopImmediatePropagation();return;}
    if(campaignUI?.key(e)){e.preventDefault();e.stopImmediatePropagation();return;}
    if(campaignUI?.blocked()||focused())return;
    if(campaign&&document.querySelector('.npc-panel:not([hidden]), .quest-journal:not([hidden])')&&(movement.has(e.code)||['Space','KeyF','KeyK'].includes(e.code))){e.preventDefault();e.stopImmediatePropagation();return;}

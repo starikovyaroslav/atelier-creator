@@ -41,3 +41,20 @@
 ## Одиночный режим без хостинга Python
 `/xash/?solo=1` использует тот же WASM-клиент, авторские MDL, HUD, карту, исходных жителей и задания. Локальный транспорт SoloSocket не открывает WebSocket; он проверяет движение, коллизии, диалоги и шаги поручений. Текст заданий и диалогов экспортируется из исходных Python-модулей: `python3 mmo/xash/build_solo_data.py`. Тесты: `python3 mmo/xash/build_solo_data.py --check && node --test mmo/xash/check_solo.mjs`. Все 12 этапов дают исходные 295 кредитов / 145 опыта. Как и исходная демоверсия, прогресс живёт в сессии до перезагрузки. Сетевой режим не удалён.
 После сборки обеих карт, art pack и custom SDK/WASM (см. выше) обновить JS через `npm run hive:xash:prepare`, затем `python3 mmo/xash/build_solo_site.py --output /path/to/empty/dist`. Статический build предназначен для приватного некоммерческого тестирования. Он не содержит Valve ZIP: при входе браузер загружает закреплённую Uplink напрямую с upstream с проверкой хэша; предусмотрен выбор собственного легального ZIP. Бинарные SDK/WASM и игровые данные не коммитить в публичный Git.
+
+## «Голоса в статике» — полноценная RPG-кампания
+Режим `/xash/?solo=1&campaign=1` — отдельная расширенная кампания. Legacy `?solo=1` и сетевой `?online=1` не удалены. Основная страница статического RPG build переводит в кампанию. Состояние и правила находятся в CampaignWorld; `campaign-content.mjs` содержит декларативный контент. Сохранение локальное, версионированное, перенос в будущий сетевой аккаунт не обещан.
+
+Проверки:
+- `npm run hive:test:campaign` — все варианты десятины/финала, расстояния, повторы, сейвы, побочные события и транспорт.
+- `python3 mmo/xash/test_map.py` — базовая коллизия и дополнительная кампания.
+- `HIVE_UPLINK_FIXTURE=/path/uplink.zip CHROMIUM_PATH=/path/chromium HIVE_SOLO_URL=http://127.0.0.1:18766/ npm run hive:test:campaign-browser` — настоящие клавиатурные действия от меню через каждую мини-игру до эпилога; SHA-256 fixture проверяется. Можно задать `HIVE_TITHE_CHOICE=report|bargain|mercy`, `HIVE_REPORT_CHOICE=official|truth`. Не включайте fixture в публикуемый каталог.
+- `HIVE_BASELINE_URL=... HIVE_SOLO_URL=... HIVE_UPLINK_FIXTURE=... CHROMIUM_PATH=... npm run hive:test:campaign-release` — сравнение software-renderer при одинаковом физическом разрешении, UI, предсобранные модели, WebAudio и тач-viewport. Эмулированный мобильный viewport не равен проверке реального iPhone.
+
+Сборка (после установки зависимостей, закреплённого VHLT и Emscripten/HLSDK как выше):
+1. Соберите base и authored BSP, затем `python3 mmo/xash/build_map.py --tools /path/vhlt/bin --rpg`: отдельная карта с районной палитрой и тремя служебными помещениями; коллизии совпадают с `rpg-layout.json`. Не публикуйте частично собранный BSP.
+2. Соберите обновлённый native client через `prepare_client.py` и emmake/waf, копируйте его в игнорируемый `view/runtime/hive_client.wasm`. `npm run hive:xash:prepare` обновляет проверенные upstream и JS.
+3. `python3 mmo/xash/build_solo_site.py --output /path/to/empty/staging`. Запустите локальный статический сервер для staging. `HIVE_ASSET_URL=http://127.0.0.1:18766/xash/?solo=1&campaign=1 CHROMIUM_PATH=/path/chromium npm run hive:build:campaign-avatars` создаёт семь проверенных MDL из исходного Atelier. Выход — только игнорируемая `.build/avatars`. Игра использует SHA-256 манифест; произвольная внешность продолжает генерироваться локально и кэшируется.
+4. Повторите упаковку в **новую** пустую папку dist. Убедитесь, что Valve ZIP, исходный SDK и непроверенные бинарники не размещаются публично; публикация — owner-private тест. Static site включает исходные авторские ассеты, собственный WASM/MDL и предсобранные модели; демо скачивает пользовательский браузер или выбирает легальный архив.
+
+Звук procedural WebAudio, нативные динамические лампы и лёгкие частицы вместо неподдерживаемых обещаний PBR/volumetrics. Мобильный UX и настройки качества работают независимо от WebSocket. Список ограничений и фактические результаты регрессии — в `docs/HIVE_GAMEPLAY_PROGRESS.md`.

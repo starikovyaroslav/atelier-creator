@@ -30,7 +30,7 @@ export function setupCampaignMenu(settings,onStart){
  });
  const character=make('choose-character','Персонаж и внешность',()=>location.assign(char.href));
  const settingsPanel=el('section','camp-menu-settings');settingsPanel.hidden=true;settingsPanel.append(settingsControls(settings));
- const config=make('settings-menu','Настройки',()=>{settingsPanel.hidden=!settingsPanel.hidden;});
+ const config=make('settings-menu','Настройки',()=>{settingsPanel.hidden=!settingsPanel.hidden;if(settingsPanel.hidden)panel.scrollTop=0;});
  actions.append(next,demo,character,config);
  panel.querySelector('#join-fields').after(change,actions,newNote,settingsPanel);
  if(window.matchMedia?.('(pointer: coarse)').matches)actions.after(el('p','camp-save-note','Управление сенсорное. Для большего обзора поверните устройство горизонтально.'));

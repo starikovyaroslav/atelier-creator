@@ -11,7 +11,7 @@ function db(){
  }catch{resolve(null);}});
  return opening;
 }
-function valid(bytes){return bytes instanceof Uint8Array&&bytes.byteLength>=244&&bytes.byteLength<=2*1024*1024&&String.fromCharCode(...bytes.subarray(0,4))==='IDST';}
+function valid(bytes){return bytes instanceof Uint8Array&&bytes.byteLength>=244&&bytes.byteLength<=2*1024*1024&&String.fromCharCode(...bytes.subarray(0,4))==='IDST'&&new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getInt32(4,true)===10&&new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength).getInt32(72,true)===bytes.byteLength;}
 export async function cachedModel(key){
  try{const handle=await db();if(!handle)return null;return await new Promise(resolve=>{
   const tx=handle.transaction(STORE,'readonly'),req=tx.objectStore(STORE).get(key);

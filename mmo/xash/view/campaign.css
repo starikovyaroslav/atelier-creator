@@ -77,3 +77,23 @@ body.camp-game .npc-hud{bottom:135px}
 body.camp-game .nameplate{background:#101618cd;font-size:11px;color:#e4d8b8}
 @media(max-width:820px){body.camp-game .quest-hud{width:min(235px,42vw);font-size:12px}body.camp-game .quest-title{font-size:15px!important}body.camp-game .quest-detail{font-size:12px!important}.camp-hud{max-width:185px}.camp-player{font-size:18px}.camp-rep{font-size:11px}body.camp-game .npc-hud{bottom:128px}.camp-toast{bottom:74px}}
 @media(max-width:640px){body.camp-game .quest-hud{width:min(250px,calc(100vw - 18px))}body.camp-game .npc-hud{bottom:40%}.camp-toast{bottom:180px}.camp-hud{max-width:140px}}
+@media(max-height:650px) and (min-width:500px){
+ body.camp-game #launch{padding:58px 14px 14px}
+ body.camp-game #launch .panel{padding:18px 24px;max-height:calc(100vh - 74px)}
+ body.camp-game #launch h1{font-size:36px;margin:7px 0 5px}
+ body.camp-game #launch .camp-subtitle{font-size:17px;margin:0 0 5px}
+ body.camp-game #launch .panel>small{font-size:10px}
+ body.camp-game #launch .panel p{font-size:13px;line-height:1.35;margin:5px 0}
+ body.camp-game .join-fields{margin:6px 0;gap:3px}
+ body.camp-game .join-fields input{height:32px;padding:5px 9px}
+ body.camp-game .camp-menu-actions{gap:4px;margin:7px 0}
+ body.camp-game .camp-menu-actions button{min-height:34px;padding:7px 12px;font-size:14px}
+}
+/* Nameplates must never enlarge the mobile visual viewport. */
+body.camp-game{width:100%;max-width:100%;overflow:clip}
+body.camp-game canvas{z-index:0!important}
+body.camp-game .nameplate-layer{position:fixed;inset:0;overflow:hidden;max-width:100%;max-height:100%;pointer-events:none}
+body.camp-game .camp-tools{z-index:8}
+body.camp-game .touch-controls{z-index:7}
+body.camp-game .camp-modal{z-index:15}
+@media(pointer:coarse){body.camp-game .camp-tools{position:fixed;left:8px;bottom:20px;max-width:calc(100% - 16px);pointer-events:auto}body.camp-game .camp-tools button{touch-action:manipulation}body.camp-game .touch-controls{position:fixed}}

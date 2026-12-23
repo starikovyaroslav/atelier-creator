@@ -64,3 +64,12 @@ test('campaign socket uses existing session contract without network',async()=>{
  try{s.join({name:'Тест',appearance:{head:'human'}});await new Promise(r=>setTimeout(r,120));assert.equal(s.id,'solo');assert.equal(s.target.id,'arrival');assert.equal(s.npcs.length,9);}
  finally{s.close();}
 });
+test('optional sector events and reputation cannot be farmed',()=>{
+ const {core,storage}=init();action(core,'arrival');
+ const guard={x:3,z:-12,range:2.8};walk(core,guard);
+ const before=core.progress.reputation.authority;
+ const result=core.dialogue('guard','ledger');assert.equal(result.ok,true);
+ assert.equal(core.progress.reputation.authority,before+1);assert.equal(core.progress.events.ledger,true);
+ assert.equal(core.dialogue('guard','ledger').ok,false);assert.equal(core.progress.reputation.authority,before+1);
+ const restored=init(storage,true).core;assert.equal(restored.progress.events.ledger,true);
+});

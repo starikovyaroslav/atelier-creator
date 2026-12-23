@@ -82,7 +82,7 @@ async function start(load){
   const fs=engine.em.FS;fs.mkdirTree('/rodir/valve');
   for(const [name,data] of Object.entries(files))write(fs,'/rodir/'+clean(name),data);
   if(appearance){const player=asPlayerModel(appearance.bytes);write(fs,'/rodir/valve/models/player.mdl',player);write(fs,'/rodir/valve/models/player/hive/hive.mdl',player);if(bridgeRequested)write(fs,'/rodir/valve/models/hive/local.mdl',appearance.bytes);document.body.dataset.avatar=appearance.state.head;}
-  write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);
+  write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);document.body.dataset.hiveMap=mapName;
   write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'));
   fs.chdir('/rodir');engine.main();
  }catch(error){append(String(error));$('error').textContent='Не удалось запустить: '+error.message;status.textContent='Ошибка запуска';if(campaignRequested)menu?.showRecovery();engine=undefined;}

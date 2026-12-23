@@ -41,11 +41,16 @@ async function single(id,label,wrong){
  if(wrong){await p.getByRole('button',{name:new RegExp(wrong)}).click();assert.ok(await p.locator('.camp-feedback').isVisible());}
  await p.getByRole('button',{name:new RegExp(label)}).click();await p.locator('.camp-modal').waitFor({state:'hidden',timeout:20000});
 }
-const results=[];async function check(expected){await p.waitForFunction(v=>document.body.dataset.campaignStage===v&&document.body.dataset.campaignX!=null,expected,{timeout:30000});results.push(expected);console.log('PASS stage',expected,JSON.stringify(await position()));}
+const results=[],metrics={};const titheChoice=process.env.HIVE_TITHE_CHOICE||'mercy',reportChoice=process.env.HIVE_REPORT_CHOICE||'truth';
+const expectedCredits=titheChoice==='mercy'?275:295;
+const expectedEnding=reportChoice==='truth'?(titheChoice==='report'?'Правда и порядок':'Голос жителей'):(titheChoice==='mercy'?'Тихая солидарность':'Порядок сектора');
+async function frameMetrics(){const frames=await p.evaluate(()=>new Promise(resolve=>{const values=[];let last=performance.now();function frame(t){values.push(t-last);last=t;if(values.length>=42)resolve(values.slice(2));else requestAnimationFrame(frame);}requestAnimationFrame(frame);}));
+ const sorted=[...frames].sort((a,b)=>a-b),avg=frames.reduce((a,b)=>a+b,0)/frames.length;return {fps:1000/avg,p50ms:sorted[Math.floor(sorted.length*.5)],p95ms:sorted[Math.floor(sorted.length*.95)]};}
+async function check(expected){await p.waitForFunction(v=>document.body.dataset.campaignStage===v&&document.body.dataset.campaignX!=null,expected,{timeout:30000});results.push(expected);console.log('PASS stage',expected,JSON.stringify(await position()));}
 try{
- await p.goto(startUrl);await p.locator('#settings-menu').click();await p.locator('.camp-menu-settings select').selectOption('0.6');await p.locator('#settings-menu').click();
- let t0=Date.now();await p.locator('#demo').click();await ready('arrival');console.log('Launch ms',Date.now()-t0);
- assert.equal(await p.locator('body').getAttribute('data-art'),'37');
+ await p.goto(base);await p.waitForURL(/\/xash\/\?solo=1&campaign=1/);await p.goto(startUrl);await p.locator('#settings-menu').click();await p.locator('.camp-menu-settings select').selectOption('0.6');await p.locator('#settings-menu').click();
+ let t0=Date.now();await p.locator('#demo').click();await ready('arrival');metrics.launchMs=Date.now()-t0;console.log('Launch ms',metrics.launchMs);
+ assert.equal(await p.locator('body').getAttribute('data-art'),'37');assert.equal(await p.locator('body').getAttribute('data-hive-map'),'hive_sector_07_rpg');metrics.start=await frameMetrics();
  await p.locator('#canvas').focus();await p.keyboard.press('r');await p.locator('.npc-panel').waitFor({timeout:30000});assert.match(await p.locator('.npc-name').textContent(),/Префект/);await p.keyboard.press('r');await p.locator('canvas').focus();
  await interact('arrival');await check('seal');
  await single('seal','VII–17 / действительна','VII–17 / отозвана');await check('permit-report');
@@ -58,7 +63,7 @@ try{
  await interact('tithe-order');await check('cargo');
  await single('cargo-east','Б-04 / фильтры / сегодня');await check('cargo');
  await single('cargo-west','А-17 / провизия / цела');await check('tithe-decision');
- await single('tithe-decision','Оставить часть провизии жителям');await check('vox-order');
+ await single('tithe-decision',({mercy:'Оставить часть провизии жителям',report:'Доложить о нарушении',bargain:'Договориться о возврате'})[titheChoice]);await check('vox-order');
  await interact('vox-order');await check('diagnose');
  await interact('diagnose');await check('fuse');
  await interact('fuse');await check('repair');
@@ -69,11 +74,11 @@ try{
  for(const s of ['Питание','Стабилизация','Вокс'])await p.getByRole('button',{name:s,exact:true}).click();
  await p.getByRole('button',{name:'Проверить контур'}).click();await check('signal');
  assert.equal(await p.locator('body').getAttribute('data-campaign-power'),'true');
- await p.screenshot({path:out+'/02-powered.png'});
+ metrics.powered=await frameMetrics();await p.screenshot({path:out+'/02-powered.png'});
  await interact('signal');await check('final-report');
- await interact('final-report');await p.getByRole('button',{name:/Рассказать, что происходило/}).click();await check('complete');
- await p.getByText('Голос жителей',{exact:true}).waitFor();assert.match(await p.locator('.camp-dialog').textContent(),/275 кр. · 145 XP/);await p.screenshot({path:out+'/03-ending.png'});
- assert.equal(sockets,0);assert.deepEqual(errors,[]);assert.match(await p.locator('#log').textContent(),/HIVE_ATMOSPHERE power=1/);
- await writeFile(out+'/result.json',JSON.stringify({results,credits:275,xp:145,sockets,errors,art:37,completed:true},null,2));console.log('PASS: full real WASM campaign from menu through final, reload, all puzzles, two deliveries and zero WebSockets');
+ await interact('final-report');await p.getByRole('button',{name:reportChoice==='truth'?/Рассказать, что происходило/:/Передать официальный отчёт/}).click();await check('complete');
+ await p.getByText(expectedEnding,{exact:true}).waitFor();assert.ok((await p.locator('.camp-dialog').textContent()).includes(expectedCredits+' кр. · 145 XP'));await p.screenshot({path:out+'/03-ending.png'});
+ assert.equal(sockets,0);assert.deepEqual(errors,[]);assert.match(await p.locator('#log').textContent(),/HIVE_ATMOSPHERE power=1/);assert.match(await p.locator('#log').textContent(),/HIVE_ACTOR_LOADED models\/hive\/rpg_generator_on.mdl/);
+ await writeFile(out+'/result.json',JSON.stringify({results,credits:expectedCredits,xp:145,titheChoice,reportChoice,expectedEnding,metrics,sockets,errors,art:37,completed:true},null,2));console.log('PASS: full real WASM campaign from menu through final, reload, all puzzles, two deliveries and zero WebSockets');
 }catch(e){console.error('FAIL',e.message,'stage',await stage().catch(()=>null),'pos',await position().catch(()=>null),'errors',errors);await p.screenshot({path:out+'/failure.png'}).catch(()=>{});await writeFile(out+'/partial.json',JSON.stringify({results,errors},null,2));throw e;}
 finally{await browser.close();}

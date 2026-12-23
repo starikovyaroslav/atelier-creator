@@ -5,6 +5,8 @@ import {createCampaignUI} from './campaign-ui.mjs';
 import {readSettings} from './campaign-settings.mjs';
 import {createCampaignAudio} from './campaign-audio.mjs';
 import {encodeCampaignProps} from './campaign-props.mjs';
+import {cachedModel,storeModel} from './campaign-cache.mjs';
+import rpgLayout from './rpg-layout.json' with {type:'json'};
 
 const SCALE=36,deg=180/Math.PI,POSE={idle:0,walk:1,run:2,kneel:10,jump:6};
 const $=id=>document.getElementById(id);
@@ -17,9 +19,10 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
    dynamicImport('/atelier/v10/src/vendor/three.module.js'),dynamicImport('/atelier/v10/src/scene.mjs'),dynamicImport('/atelier/v10/src/state.mjs'),dynamicImport('/atelier/v10/src/goldsrc/snapshot.mjs'),dynamicImport('/xash/runtime/model-export.js'),dynamicImport('/assets/v10/npc-appearance.js'),dynamicImport('/assets/v10/npc-costumes.js'),dynamicImport('/assets/v10/quests.js'),dynamicImport('/assets/v10/npcs.js'),
    fetch('/assets/v10/world.json').then(r=>r.json())
  ]);
- let state;try{state=gameAppearance(appearance?.state??JSON.parse(sessionStorage.getItem('hive.appearance.v1')||'null'));}catch{state=gameAppearance(null);}
+ const campaignDefault={head:'human',bodyType:'male',kit:'worker',top:'maleCoatTop',bottom:'maleCoatBottom',footwear:'boots',topColor:'#49564d',bottomColor:'#414849',footwearColor:'#393b3a',hair:'#3b332c',hairstyle:'short01'};
+ let state;try{state=gameAppearance(appearance?.state??JSON.parse(sessionStorage.getItem('hive.appearance.v1')||'null')??(campaign?campaignDefault:null));}catch{state=gameAppearance(campaign?campaignDefault:null);}
  if(campaign&&resume&&!applyAppearance){const saved=readCampaignSave();if(saved.status==='ready')state=gameAppearance(saved.save.player.appearance);}
- let campaignUI=null,lastAtmosphere="";const npcPositions=new Map();
+ let campaignUI=null,lastAtmosphere="",renderMe=null;const npcPositions=new Map();
  const fs=engine.em.FS, modelDir='/rodir/valve/models/hive';fs.mkdirTree(modelDir);
  commands(engine,art.map((a,i)=>'hive_static '+[i,a.name,...coordinate(a.x,a.y,a.z).map(num),0,0].join(' ')));
  const avatarCache=new Map(),models=new Map(),waiting=new Set(),slots=new Map();
@@ -29,13 +32,15 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
  async function buildModel(source){
   const normalized=gameAppearance(source),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(normalized)))),x=>x.toString(16).padStart(2,'0')).join('').slice(0,20);
   if(avatarCache.has(hash))return avatarCache.get(hash);
+  const name='a_'+hash,cacheKey='rpg-mdl-v2:'+hash;
+  if(campaign){const bytes=await cachedModel(cacheKey);if(bytes){fs.writeFile(modelDir+'/'+name+'.mdl',bytes);avatarCache.set(hash,name);return name;}}
   if(!baker)baker=new THREE.WebGLRenderer({antialias:false,alpha:true});
   const parent=new THREE.Group(),model=new CharacterScene(null,null,{renderer:baker,parent});
   let costume;try{
     await model.load(normalized);
     if(normalized.kit!=='none')costume=equipNPCCostume(model,normalized.kit);
     const shot=captureGoldSrcSnapshot(model,{textureSize:128}),result=await encodeGoldSrcModel(shot,{targetTriangles:4000});
-    const name='a_'+hash;fs.writeFile(modelDir+'/'+name+'.mdl',result.bytes);avatarCache.set(hash,name);return name;
+    fs.writeFile(modelDir+'/'+name+'.mdl',result.bytes);avatarCache.set(hash,name);if(campaign)storeModel(cacheKey,result.bytes);return name;
   }finally{costume?.dispose();model.dispose();}
  }
  function requestModel(id,source){
@@ -47,7 +52,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
  const quest=createQuests(null,packet=>session.send(packet));
  const npcs=createNPCs(null,packet=>session.send(packet));
  function chat(name,message){const p=document.createElement('p'),b=document.createElement('b');b.textContent=name+': ';p.append(b,document.createTextNode(message));$('chat-messages').append(p);while($('chat-messages').children.length>80)$('chat-messages').firstChild.remove();$('chat-messages').scrollTop=$('chat-messages').scrollHeight;}
- const obstacles=[...world.buildings,...world.barriers,...world.props];
+ const obstacles=[...world.buildings,...world.barriers,...world.props,...(campaign?rpgLayout.colliders:[])];
  function camera(me){
    const x=Math.sin(angle),z=Math.cos(angle);
    const target=[me.x,me.y+(me.pose==='kneel'?1.20:1.65),me.z];
@@ -77,22 +82,26 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
     item.style.left=point[0]+'px';item.style.top=point[1]+'px';item.children[0].hidden=!text;item.children[0].textContent=text??'';item.children[1].textContent=name;
    };
    for(const player of session.players.values()){
+    if(campaign&&player.id===session.id)continue;
     const bubble=speech.get(player.id);if(bubble&&now>bubble.until)speech.delete(player.id);
     const height=(player.appearance?.height??168)/100-(player.pose==='kneel'?.38:0);
     show(player.id,player.name,player.x,player.y,player.z,height,speech.get(player.id)?.text);
    }
    for(const n of session.npcs)if(!n.background&&Math.hypot(n.x-me.x,n.z-me.z)<12)show('npc_'+n.id,n.name,n.x,0,n.z,1.72);
+   if(campaign&&session.target&&Math.hypot(me.x-session.target.x,me.z-session.target.z)<12)show('objective','◆ '+session.target.name,session.target.x,0,session.target.z,1.95);
    for(const [id,plate] of plates)if(!active.has(id)){plate.remove();plates.delete(id);}
  }
  function render(){
    const me=session.me;if(!me)return;
+   if(campaign){if(!renderMe||Math.hypot(renderMe.x-me.x,renderMe.z-me.z)>3)renderMe={...me};else renderMe={...me,x:renderMe.x+(me.x-renderMe.x)*.68,z:renderMe.z+(me.z-renderMe.z)*.68,y:renderMe.y+(me.y-renderMe.y)*.68};}
    const batch=['hive_begin'];let slot=0;
    const active=new Set([...session.players.keys()].map(id=>id===session.id?'local':id));
    for(const n of session.npcs)active.add('npc_'+n.id);active.add('marker');
    const flags=campaignUI?.data?.flags;
-   if(campaign){if(!flags?.permit)active.add('rpg_gate');if(!flags?.filter)active.add('rpg_hazard');for(let i=0;i<4;i++)active.add('rpg_light'+i);active.add('rpg_terminal');}
+   if(campaign){if(!flags?.permit)for(let i=0;i<9;i++)active.add('rpg_gate'+i);if(!flags?.filter)for(let i=0;i<3;i++)active.add('rpg_hazard'+i);for(let i=0;i<4;i++)active.add('rpg_light'+i);active.add('rpg_terminal');active.add('rpg_pass_station');active.add('rpg_supply_station');active.add('rpg_generator0');active.add('rpg_generator1');active.add('rpg_cargo_w');active.add('rpg_cargo_e');}
    for(const id of slots.keys())if(!active.has(id))slots.delete(id);
    const actor=(id,model,x,y,z,yaw,pose='idle')=>{
+    if(campaign&&id.startsWith('rpg_')&&Math.hypot(x-me.x,z-me.z)>36)return;
     if(!model||!/^[a-z0-9_]{1,40}$/.test(model)||![x,y,z,yaw].every(Number.isFinite))return;
     if(!slots.has(id)){const used=new Set(slots.values());let first=0;while(used.has(first))first++;if(first>=48)return;slots.set(id,first);}
     const xyz=coordinate(x,y,z);slot++;
@@ -101,7 +110,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
    for(const p of session.players.values()){
      const id=p.id===session.id?'local':p.id;
      if(p.appearance)requestModel(id,p.appearance);
-     actor(id,models.get(id),p.x,p.y,p.z,p.yaw,p.pose);
+     const visual=campaign&&id==='local'?renderMe:p;actor(id,models.get(id),visual.x,visual.y,visual.z,p.yaw,p.pose);
    }
    for(const n of [...session.npcs].sort((a,b)=>Math.hypot(a.x-me.x,a.z-me.z)-Math.hypot(b.x-me.x,b.z-me.z))){
      if(Math.hypot(n.x-me.x,n.z-me.z)>36)continue;
@@ -112,19 +121,25 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
    if(campaign){
      const atmosphere=(flags?.power?1:0)+' '+(settings.reduceMotion?0:1);
      if(lastAtmosphere!==atmosphere){lastAtmosphere=atmosphere;commands(engine,['hive_atmosphere '+atmosphere]);}
-     if(!flags?.permit)actor('rpg_gate',models.get('rpg_gate'),0,0,-19,0);
-     if(!flags?.filter)actor('rpg_hazard',models.get('rpg_hazard'),0,0,-32,0);
+     if(!flags?.permit)for(let i=0;i<9;i++)actor('rpg_gate'+i,models.get('rpg_gate'),-40+i*10,0,-19,0);
+     if(!flags?.filter)for(let i=0;i<3;i++)actor('rpg_hazard'+i,models.get('rpg_hazard'),-3+i*3,0,-32,0);
      for(let i=0;i<4;i++)actor('rpg_light'+i,models.get(flags?.power?'rpg_light_on':'rpg_light_off'),i%2?-5:5,0,i<2?-25:-34,0);
      actor('rpg_terminal',models.get(flags?.power?'rpg_terminal_on':'rpg_terminal_off'),-1.7,0,-28,0);
+     actor('rpg_pass_station',models.get(flags?.permit?'rpg_terminal_on':'rpg_terminal_off'),-4.8,0,-13,0);
+     actor('rpg_supply_station',models.get('rpg_supply'),1.25,0,22,0);
+     actor('rpg_generator0',models.get(flags?.power?'rpg_generator_on':'rpg_generator_off'),-5.2,0,-30,0);
+     actor('rpg_generator1',models.get(flags?.power?'rpg_generator_on':'rpg_generator_off'),5.2,0,-30,0);
+     const decisions=campaignUI?.data?.decisions;if(!decisions?.tithe||decisions.tithe==='mercy')actor('rpg_cargo_w',models.get(flags?.cargoWest?'rpg_cargo_verified':'rpg_cargo_pending'),-7,0,12,0);
+     if(!decisions?.tithe)actor('rpg_cargo_e',models.get(flags?.cargoEast?'rpg_cargo_verified':'rpg_cargo_pending'),7,0,12,0);
    }
    if(session.target&&models.has('marker'))actor('marker',models.get('marker'),session.target.x,0,session.target.z,0);
-   const view=camera(me);batch.push('hive_camera '+view.map(num).join(' '),'hive_commit');commands(engine,batch);updateLabels(view,me);
+   const view=camera(campaign?renderMe:me);batch.push('hive_camera '+view.map(num).join(' '),'hive_commit');commands(engine,batch);updateLabels(view,me);
    const direction={getWorldDirection(v){v.set(Math.sin(angle),0,Math.cos(angle));return v;}};
    quest.update(me,.05,direction);npcs.update(me,.05,direction);campaignUI?.update(me);$('district').textContent=me.z<-21?'Мануфакториум':me.z<-7?'Ворота VII':me.z<18?'Нижний рынок':'Транзитный ярус';
    document.body.dataset.onlineActors=String(slot);document.body.dataset.onlinePlayers=String(session.players.size);
  }
  const session=new HiveSession({...(solo?{url:'local://hive',WebSocketImpl:campaign?CampaignSocket:SoloSocket}:{}),onPacket(packet){
-    if(campaign)campaignUI?.receive(packet);
+    if(campaign){if(packet.type==='campaign-modal'&&packet.open)npcs.close?.();campaignUI?.receive(packet);}
     if(packet.type==='quest')quest.receive(packet);
     if(packet.type==='npcs')npcs.receive(campaign?{...packet,npcs:packet.npcs.filter(n=>!n.background)}:packet);
     if(packet.type==='npc-dialogue')npcs.receive(packet);
@@ -140,7 +155,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
     }
  }});
  if(campaign){
-    campaignUI=createCampaignUI({send:packet=>session.send(packet),canvas,settings,audio,onClearKeys:()=>{keys.clear();session.move(0,0);drag=null;}});
+    campaignUI=createCampaignUI({send:packet=>session.send(packet),canvas,settings,audio,onClearKeys:()=>{keys.clear();session.move(0,0);drag=null;npcs.close?.();}});
     document.querySelector('header a')?.addEventListener('click',()=>session.send({type:'save'}));
  }
  function join(){if(session.socket&&session.socket.readyState<2)return;$('error').textContent='';$('demo').disabled=true;session.join({name:$('name').value,appearance:state,accessCode:$('access').value,resume,applyAppearance});}
@@ -150,6 +165,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
    if(offline||!session.id)return;
    if(campaignUI?.key(e)){e.preventDefault();e.stopImmediatePropagation();return;}
    if(campaignUI?.blocked()||focused())return;
+   if(campaign&&document.querySelector('.npc-panel:not([hidden]), .quest-journal:not([hidden])')&&(movement.has(e.code)||['Space','KeyF','KeyK'].includes(e.code))){e.preventDefault();e.stopImmediatePropagation();return;}
    if(!solo&&e.code==='Enter'){e.preventDefault();$('chat-text').focus();keys.clear();return;}
    if(!e.repeat&&(e.code==='Space'||e.code==='KeyK')){e.preventDefault();e.stopImmediatePropagation();session.action(e.code==='Space'?'jump':'kneel');return;}
    if(movement.has(e.code)){keys.add(e.code);e.preventDefault();e.stopImmediatePropagation();}
@@ -173,7 +189,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
  });
  setInterval(()=>{
    if(!session.id)return;
-   if(campaignUI?.blocked()){keys.clear();session.move(0,0);return;}
+   if(campaignUI?.blocked()||campaign&&document.querySelector('.npc-panel:not([hidden]), .quest-journal:not([hidden])')){keys.clear();session.move(0,0);return;}
    if(keys.has('KeyQ'))angle+=.085;if(keys.has('KeyE'))angle-=.085;
    const a=focused()?0:(+(keys.has('KeyW')||keys.has('ArrowUp')))-(+(keys.has('KeyS')||keys.has('ArrowDown')));
    const b=focused()?0:(+(keys.has('KeyD')||keys.has('ArrowRight')))-(+(keys.has('KeyA')||keys.has('ArrowLeft')));

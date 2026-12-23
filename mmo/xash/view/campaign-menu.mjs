@@ -33,6 +33,7 @@ export function setupCampaignMenu(settings,onStart){
  const config=make('settings-menu','Настройки',()=>{settingsPanel.hidden=!settingsPanel.hidden;});
  actions.append(next,demo,character,config);
  panel.querySelector('#join-fields').after(change,actions,newNote,settingsPanel);
+ if(window.matchMedia?.('(pointer: coarse)').matches)actions.after(el('p','camp-save-note','Управление сенсорное. Для большего обзора поверните устройство горизонтально.'));
  const loading=el('p','camp-save-note');loading.hidden=true;loading.setAttribute('role','status');actions.after(loading);const observer=new MutationObserver(()=>{loading.textContent=$('status').textContent;});observer.observe($('status'),{childList:true,subtree:true,characterData:true});
  const recovery=panel.querySelector('details');recovery.id='archive-recovery';recovery.hidden=true;recovery.querySelector('summary').textContent='Если загрузка не удалась: выбрать свой архив';
  $('status').textContent='Готово к запуску';

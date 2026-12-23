@@ -78,7 +78,7 @@ export function createQuests(scene, send) {
    group.visible=!!target;
    if(target){
      location.textContent=target.name;
-     action.hidden=false;action.textContent='F · '+target.action;
+     action.hidden=false;action.textContent=(document.body.classList.contains('campaign-running')&&window.matchMedia?.('(pointer: coarse)').matches?'':'F · ')+target.action;
      group.position.set(target.x,0,target.z);drawMarker(target);
    }else{location.textContent=''; action.hidden=true}
    if(expanded)drawJournal();

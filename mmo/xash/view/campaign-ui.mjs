@@ -1,6 +1,7 @@
 import {settingsControls} from './campaign-settings.mjs';
 import {DISTRICTS} from './campaign-content.mjs';
 import world from '../../client/world.json' with {type:'json'};
+import rpgLayout from './rpg-layout.json' with {type:'json'};
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;};
 const $=id=>document.getElementById(id);
 const button=(label,handler,cls='camp-btn')=>{const b=el('button',cls,label);b.type='button';b.addEventListener('click',handler);return b;};
@@ -11,6 +12,7 @@ export function createCampaignUI({send,canvas,settings,audio,onClearKeys=()=>{}}
  const hud=el('section','camp-hud');hud.id='campaign-hud';hud.setAttribute('aria-label','Состояние персонажа');hud.hidden=true;
  const district=el('small','camp-kicker','СЕКТОР VII'),name=el('strong','camp-player','Пилигрим'),rep=el('div','camp-rep'),status=el('p','camp-save-state','');
  hud.append(district,name,rep,status);document.body.append(hud);
+ const isTouch=window.matchMedia?.('(pointer: coarse)').matches;
  const toolbar=el('nav','camp-tools');toolbar.setAttribute('aria-label','Игровые инструменты');toolbar.hidden=true;
  const note=el('div','camp-toast');note.hidden=true;note.setAttribute('role','status');document.body.append(note);
  let toastTimer=null;
@@ -44,7 +46,9 @@ export function createCampaignUI({send,canvas,settings,audio,onClearKeys=()=>{}}
   map.append(svg('rect',{x:-43,z:-43,y:-43,width:86,height:86,fill:'#151a1b',stroke:'#997b4d','stroke-width':.2}));
   for(const [y,h,color] of [[-43,22,'#263538'],[-21,14,'#292d30'],[-7,25,'#3b3025'],[18,25,'#282c28']])map.append(svg('rect',{x:-43,y,width:86,height:h,fill:color}));
   for(const [x,z,w,d] of world.buildings)map.append(svg('rect',{x:x-w/2,y:z-d/2,width:w,height:d,fill:'#0c1013',stroke:'#887657','stroke-width':.17}));
-  for(const [x,z,w,d] of [...world.barriers,...world.props])map.append(svg('rect',{x:x-w/2,y:z-d/2,width:w,height:d,fill:'#756249',opacity:.75}));
+  for(const [x,z,w,d] of [...world.barriers,...world.props,...rpgLayout.colliders])map.append(svg('rect',{x:x-w/2,y:z-d/2,width:w,height:d,fill:'#756249',opacity:.75}));
+  if(!data?.flags?.permit)map.append(svg('path',{d:'M-43 -19 H43',stroke:'#bd795c','stroke-width':.6,'stroke-dasharray':'1 1'}));
+  if(!data?.flags?.filter)map.append(svg('rect',{x:-4,y:-43,width:8,height:11,fill:'#bd795c',opacity:.22}));
   map.append(svg('path',{d:'M0 -40 V40',stroke:'#978766','stroke-width':.35,'stroke-dasharray':'1 1',opacity:.55}));
   for(const d of DISTRICTS){const t=svg('text',{x:0,y:d.z-2.5,'text-anchor':'middle','font-size':2.35,fill:'#e5d7ae'});t.textContent=d.title.toUpperCase();map.append(t);}
   mapObjectives=svg('g');map.append(mapObjectives);mapMarker=svg('circle',{r:1.4,fill:'#68d5d2',stroke:'#e7ffff','stroke-width':.4});map.append(mapMarker);
@@ -57,13 +61,16 @@ export function createCampaignUI({send,canvas,settings,audio,onClearKeys=()=>{}}
   mapObjectives.replaceChildren();for(const t of data?.objectives??[]){const marker=svg('rect',{x:t.x-1,y:t.z-1,width:2,height:2,fill:'#e1b969',transform:'rotate(45 '+t.x+' '+t.z+')'});mapObjectives.append(marker);}
  }
  function options(){
-  show('settings','Настройки','ПАУЗА');content.append(settingsControls(settings,()=>audio.apply()),button('Сохранить игру',()=>{send({type:'save'});toast('Запрос сохранения отправлен.');}),button('Вернуться в главное меню',()=>{
+  show('settings','Настройки','ПАУЗА');content.append(settingsControls(settings,()=>audio.apply()),button('Сохранить игру',()=>send({type:'save'})),button('Вернуться в главное меню',()=>{
    send({type:'save'});location.assign('/xash/?solo=1&campaign=1');
   }));
  }
  function showInteraction(packet){
   if(!packet.open){if(mode==='interaction')hide(false);return;}
   activeModal=packet;show('interaction',packet.title,'ВЗАИМОДЕЙСТВИЕ');selected=[];content.append(el('p','camp-dialog-text',packet.text));
+  const evidenceId=packet.target==='seal'?'entrySlip':packet.target?.startsWith('cargo-')?'invoice':packet.target==='repair'?'maintenance':null;
+  const evidence=data?.items?.find(item=>item.id===evidenceId);
+  if(evidence){const details=el('details','camp-evidence');const summary=el('summary','',evidence.name+' · посмотреть документ');details.append(summary,el('p','',evidence.description));content.append(details);}
   const hint=packet.hint?el('p','camp-hint',packet.hint):null;if(hint){hint.hidden=true;content.append(button('Показать подсказку',()=>{hint.hidden=!hint.hidden;},'camp-btn camp-secondary'),hint);}
   if(packet.kind==='sequence'){
    const chain=el('div','camp-chain'),grid=el('div','camp-options');const draw=()=>{chain.replaceChildren();for(let i=0;i<3;i++){const node=packet.nodes.find(n=>n.id===selected[i]);chain.append(el('span','camp-slot',node?.label??('Шаг '+(i+1))));}
@@ -79,7 +86,7 @@ export function createCampaignUI({send,canvas,settings,audio,onClearKeys=()=>{}}
   show('epilogue','Сектор стабилизирован','ЭПИЗОД ЗАВЕРШЁН');content.append(el('h3','camp-ending',data.ending),el('p','camp-dialog-text','Вокс-сеть снова работает. Последствия ваших решений останутся с жителями сектора.'),el('p','camp-balance',data.credits+' кр. · '+data.xp+' XP'),el('p','', 'Десятина: '+({report:'официальный доклад',bargain:'согласованный возврат',mercy:'помощь жителям'}[data.decisions.tithe]||'—')),el('p','','Итог: '+(data.decisions.report==='truth'?'правдивый отчёт':'официальный отчёт')),button('Исследовать сектор',()=>hide(),'camp-btn camp-primary'));
  }
  function toggle(kind,fn){if(mode==='interaction')return;if(mode===kind){hide();return;}fn();}
- toolbar.append(button('I · Инвентарь',()=>toggle('inventory',inventory)),button('M · Карта',()=>toggle('map',map)),button('Сохранить',()=>send({type:'save'})),button('Настройки',()=>toggle('settings',options)));
+ toolbar.append(button(isTouch?'Инвентарь':'I · Инвентарь',()=>toggle('inventory',inventory)),button(isTouch?'Карта':'M · Карта',()=>toggle('map',map)),button('Сохранить',()=>send({type:'save'})),button('Настройки',()=>toggle('settings',options)));
  document.body.append(toolbar);
  function receive(packet){
   if(packet.type==='campaign-modal'){showInteraction(packet);return;}

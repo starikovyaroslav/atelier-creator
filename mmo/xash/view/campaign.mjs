@@ -1,12 +1,13 @@
 // Local authoritative campaign adapter. All persistent changes happen here, not in the HUD.
 import {SoloWorld,SoloSocket} from './solo.mjs';
 import data from './solo-data.json' with {type:'json'};
+import rpgLayout from './rpg-layout.json' with {type:'json'};
 import {ITEM,CHAPTERS,TARGETS,STAGES,SEAL_CASE,CARGO_CASES,TITHE_CHOICES,REPAIR_CASE,FINAL_CHOICES,chapterIndex,validateCampaignContent} from './campaign-content.mjs';
 export const SAVE_KEY='hive.campaign.v1';
 export const SAVE_VERSION=1;
 const KEYS=Object.keys(ITEM),NPCS=data.npcs;
 const safeStorage=()=>{try{return globalThis.localStorage||null;}catch{return null;}};
-const blank=()=>({index:0,items:{},reputation:{authority:0,residents:0},decisions:{},flags:{cargoWest:false,cargoEast:false,power:false,signal:false},credits:0,xp:0});
+const blank=()=>({index:0,items:{},reputation:{authority:0,residents:0},decisions:{},events:{},flags:{cargoWest:false,cargoEast:false,power:false,signal:false},credits:0,xp:0});
 const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const bool=v=>typeof v==='boolean';
 const decision=(value,allowed)=>value==null||allowed.includes(value);
@@ -15,6 +16,7 @@ function validProgress(v){
  if(Object.entries(v.items).some(([k,n])=>!KEYS.includes(k)||!Number.isInteger(n)||n<1||n>1))return false;
  if(!['authority','residents'].every(k=>Number.isInteger(v.reputation[k])&&Math.abs(v.reputation[k])<=10))return false;
  if(!['cargoWest','cargoEast','power','signal'].every(k=>bool(v.flags[k])))return false;
+ if(v.events&&Object.entries(v.events).some(([key,value])=>!['ledger','market','worker'].includes(key)||value!==true))return false;
  if(!decision(v.decisions.tithe,TITHE_CHOICES.map(x=>x.id))||!decision(v.decisions.report,FINAL_CHOICES.map(x=>x.id)))return false;
  if(!Number.isInteger(v.credits)||v.credits<0||v.credits>1000||!Number.isInteger(v.xp)||v.xp<0||v.xp>1000)return false;
  // Stage dependencies are deliberately redundant checks against a corrupted save.
@@ -57,7 +59,7 @@ export class CampaignWorld extends SoloWorld{
   const loaded=readCampaignSave(this.storage);
   if(options.resume){
    if(loaded.status!=='ready'){this.emit({type:'denied',message:'Сохранение недоступно. Начните новую игру.'});this.player=null;return;}
-   const {player,progress}=loaded.save;this.progress=copy(progress);
+   const {player,progress}=loaded.save;this.progress=copy(progress);this.progress.events??={};if(this.stage==='seal'&&!this.progress.items.entrySlip)this.item('entrySlip');
    Object.assign(this.player,player,options.applyAppearance?{appearance:options.appearance}:{},{id:'solo',y:0,vy:0,move:[0,0],pose:'idle',kneeling:false,running:false,jumpPending:false});
    if(!this.canOccupy(this.player.x,this.player.z))Object.assign(this.player,{x:0,z:8,y:0});
   }
@@ -83,7 +85,7 @@ export class CampaignWorld extends SoloWorld{
  }
  emitCampaign(message=''){
   const p=this.progress;
-  this.emit({type:'campaign',stage:this.stage,chapter:Math.max(0,chapterIndex(this.stage)),completed:this.stage===null,items:Object.entries(p.items).map(([id,quantity])=>({id,quantity,...ITEM[id]})),reputation:{...p.reputation},decisions:{...p.decisions},flags:{...p.flags,permit:Boolean(p.items.permit),filter:Boolean(p.items.filter)},credits:p.credits,xp:p.xp,ending:this.stage===null?ending(p):null,saveStatus:this.saveStatus,message,
+  this.emit({type:'campaign',stage:this.stage,chapter:Math.max(0,chapterIndex(this.stage)),completed:this.stage===null,items:Object.entries(p.items).map(([id,quantity])=>({id,quantity,...ITEM[id]})),reputation:{...p.reputation},decisions:{...p.decisions},events:{...p.events},flags:{...p.flags,permit:Boolean(p.items.permit),filter:Boolean(p.items.filter)},credits:p.credits,xp:p.xp,ending:this.stage===null?ending(p):null,saveStatus:this.saveStatus,message,
    objectives:this.stage==='cargo'?[!p.flags.cargoWest&&TARGETS['cargo-west'],!p.flags.cargoEast&&TARGETS['cargo-east']].filter(Boolean):this.target()?[this.target()]:[]});
  }
  emitRoster(){
@@ -119,9 +121,9 @@ export class CampaignWorld extends SoloWorld{
   const t=this.validTarget(id);if(!t)return this.error('Цель уже завершена или находится слишком далеко. Подойдите ближе.');
   const p=this.progress;
   switch(id){
-   case 'arrival':return this.advance('ПРЕФЕКТ: Найдите действительную печать на терминале у ворот VII.');
+   case 'arrival':this.item('entrySlip');return this.advance('ПРЕФЕКТ: Найдите действительную печать на терминале у ворот VII.');
    case 'seal':return this.openModal(t,'single',SEAL_CASE);
-   case 'permit-report':this.item('permit');p.credits+=50;p.xp+=25;this.rep(1,0);return this.advance('Допуск подтверждён. Северный проход теперь открыт. +50 кр. · +25 XP');
+   case 'permit-report':this.remove('entrySlip');this.item('permit');p.credits+=50;p.xp+=25;this.rep(1,0);return this.advance('Допуск подтверждён. Северный проход теперь открыт. +50 кр. · +25 XP');
    case 'tithe-order':this.item('invoice');return this.advance('Получен наряд. Две поставки нужно сверить на рынке.');
    case 'cargo-west':case 'cargo-east':return this.openModal(t,'single',CARGO_CASES[id]);
    case 'tithe-decision':return this.openModal(t,'choice',{title:'Судьба десятины',text:'Мара объяснила: часть пайков нужна семьям рабочих. Как поступить с найденными грузами?',options:TITHE_CHOICES});
@@ -172,18 +174,26 @@ export class CampaignWorld extends SoloWorld{
   const greeting=id==='merchant'&&p.decisions.tithe==='mercy'?'Мара: Спасибо. Сегодня наши дети получат рационы.':id==='merchant'&&p.decisions.tithe==='report'?'Мара: Теперь за каждой накладной следит стражник. Уходи, если пришёл просто посмотреть.':id==='worker'&&p.flags.power?'Иво: Слышишь этот гул? Наконец смена снова получает связь.':id==='guard'&&p.items.permit?'Допуск подтверждён. Проходи, гражданин.':n.greeting;
   const choices={...n.choices,task:['Что мне делать сейчас?',this.target()?.detail??'Связь восстановлена. Сектор свободен для исследования.']};
   if(id==='guard')choices.seal=['Как сверять печать?',SEAL_CASE.hint];
+  if(id==='guard'&&['seal','permit-report'].includes(this.stage)&&!p.events.ledger)choices.ledger=['Сообщить о старой записи','Стражник пометил отозванную печать. Другие новички теперь не будут путаться.'];
+  if(id==='merchant'&&p.decisions.tithe&&p.decisions.tithe!=='report'&&!p.events.market)choices.market=['Сообщить, что отчёт принят','Мара передаст новости соседям. Теперь они знают, что поставка не потеряна.'];
+  if(id==='worker'&&p.flags.power&&!p.events.worker)choices.worker=['Передать рабочему копию подтверждения','Иво: Теперь у нас есть доказательство, что смена восстановила связь.'];
   if(id==='merchant')choices.cargo=['Что с западным грузом?',CARGO_CASES['cargo-west'].hint];
   if(id==='felinid')choices.cargo=['Что с восточным грузом?',CARGO_CASES['cargo-east'].hint];
   if(id==='enginseer')choices.chain=['Что про вокс-цепь?',REPAIR_CASE.hint];
   if(id==='prefect')choices.quests=['О поручениях',this.target()?.detail??'Сектор стабилизирован.'];
   if(choice!=null&&!Object.hasOwn(choices,choice))return {type:'npc-dialogue',ok:false,message:'Такого вопроса нет.'};
   let message=choice==null?greeting:choices[choice][1];
+  if(choice!=null&&['ledger','market','worker'].includes(choice)&&!p.events[choice]&&((id==='guard'&&choice==='ledger')||(id==='merchant'&&choice==='market')||(id==='worker'&&choice==='worker'&&p.flags.power))){
+    p.events[choice]=true;this.rep(choice==='ledger'?1:0,choice==='ledger'?0:1);this.save();this.emitCampaign('Побочное событие завершено. '+message);
+  }
+  if(id==='prefect'&&choice==null&&p.reputation.authority>=3)message='Ваши отчёты приняты, гражданин. '+message;
+  if(id==='worker'&&choice==null&&p.reputation.residents>=3)message='Ты тот, кто помог рынку. Мы это помним. '+message;
   if(choice==null&&id==='felinid'&&origin==='felinid')message='Ты из наших. Следи за хвостом рядом с цеховыми дверями. '+message;
   if(choice==null&&id==='enginseer'&&origin==='robot')message='Синтетический путник. Бинарное приветствие. '+message;
   return {type:'npc-dialogue',ok:true,id,name:n.name,role:n.role,message,choices:Object.entries(choices).map(([id,[label]])=>({id,label}))};
  }
  canOccupy(x,z){
-  if(!super.canOccupy(x,z))return false;
+  if(!super.canOccupy(x,z)||rpgLayout.colliders.some(([bx,bz,w,d])=>Math.abs(x-bx)<=w/2+.45&&Math.abs(z-bz)<=d/2+.45))return false;
   const p=this.progress;
   if(!p.items.permit&&z<-19)return false;
   if(!p.items.filter&&Math.abs(x)<4&&z<-32)return false;

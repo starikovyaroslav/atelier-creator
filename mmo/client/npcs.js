@@ -151,9 +151,9 @@ export function createNPCs(scene,send,{renderer,CharacterScene,rigAvatar,gameApp
    if(active&&(!current||current.id!==active))closePanel();
    if(panel.hidden){
      root.hidden=!current;trigger.hidden=!current;
-     if(current){const value='R · Поговорить — '+current.name;if(trigger.textContent!==value)trigger.textContent=value}
+     if(current){const value=(document.body.classList.contains('campaign-running')&&window.matchMedia?.('(pointer: coarse)').matches?'':'R · ')+'Поговорить — '+current.name;if(trigger.textContent!==value)trigger.textContent=value}
    }
  }
  function reset(){clearModels();position=null;current=null;active=null;panel.hidden=true;root.hidden=true;choices.replaceChildren()}
- return {receive,update,reset};
+ return {receive,update,reset,close:closePanel};
 }

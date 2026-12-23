@@ -69,3 +69,11 @@ body.camp-game[data-campaign-district="МАНУФАКТОРИУМ"][data-campaig
  body.camp-game .bottom{display:none}body.camp-game .npc-hud{bottom:38%}
 }
 @media(prefers-reduced-motion:reduce){.camp-modal *{transition:none!important;animation:none!important}}body.camp-reduce-motion *{transition:none!important}
+
+.camp-evidence{border:1px solid #806d4e;background:#202a29;padding:10px 12px;color:#e0d1aa;font-size:14px}.camp-evidence summary{cursor:pointer;font-weight:650}.camp-evidence p{margin-top:8px!important;color:#c7d5c8}
+
+body.camp-game .quest-notice:not(.error){display:none}
+body.camp-game .npc-hud{bottom:135px}
+body.camp-game .nameplate{background:#101618cd;font-size:11px;color:#e4d8b8}
+@media(max-width:820px){body.camp-game .quest-hud{width:min(235px,42vw);font-size:12px}body.camp-game .quest-title{font-size:15px!important}body.camp-game .quest-detail{font-size:12px!important}.camp-hud{max-width:185px}.camp-player{font-size:18px}.camp-rep{font-size:11px}body.camp-game .npc-hud{bottom:128px}.camp-toast{bottom:74px}}
+@media(max-width:640px){body.camp-game .quest-hud{width:min(250px,calc(100vw - 18px))}body.camp-game .npc-hud{bottom:40%}.camp-toast{bottom:180px}.camp-hud{max-width:140px}}

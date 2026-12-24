@@ -1,0 +1,79 @@
+[
+  {
+    "style": "shift-clerk",
+    "sha": "160e5e608a23da5af7ae31cd7907fdbf79a19dd8e176afefd4b1baf2405e1c31",
+    "bytes": 1678932,
+    "stride": 1.48,
+    "contactSamples": 32,
+    "weightedVertices": 4509,
+    "bones": 53,
+    "sequences": 17,
+    "triangles": 15195
+  },
+  {
+    "style": "shift-ivo",
+    "sha": "b045de4d70edaa2fba3f48bc4dcbfe306b9342f32b512992f5de03e2ac0d9f68",
+    "bytes": 1584900,
+    "stride": 1.391,
+    "contactSamples": 32,
+    "weightedVertices": 4115,
+    "bones": 53,
+    "sequences": 17,
+    "triangles": 12726
+  },
+  {
+    "style": "shift-witness",
+    "sha": "ed9a30ffff29643ace281f8198e106d0fc4589c576a8d921d87afecc4795782a",
+    "bytes": 1601832,
+    "stride": 1.358,
+    "contactSamples": 32,
+    "weightedVertices": 4672,
+    "bones": 53,
+    "sequences": 17,
+    "triangles": 11280
+  },
+  {
+    "style": "shift-rem",
+    "sha": "d20fbe3b879e5da75b4dedcdf35120f09679cb4e658298d1254d9ce8552234a1",
+    "bytes": 2363544,
+    "stride": 1.448,
+    "contactSamples": 32,
+    "weightedVertices": 5662,
+    "bones": 53,
+    "sequences": 17,
+    "triangles": 19399
+  },
+  {
+    "style": "shift-guard",
+    "sha": "c54017eaf47486ac78b37f887d476dd83f901c9c1cb86fa931283eaf7bfbc46e",
+    "bytes": 1683808,
+    "stride": 1.496,
+    "contactSamples": 32,
+    "weightedVertices": 5756,
+    "bones": 53,
+    "sequences": 17,
+    "triangles": 17537
+  },
+  {
+    "style": "shift-resident",
+    "sha": "012ee8bfaa1508956a2896e8da34c8826b38be93ac2062b1f7143078c91498d8",
+    "bytes": 1543880,
+    "stride": 1.298,
+    "contactSamples": 32,
+    "weightedVertices": 4064,
+    "bones": 53,
+    "sequences": 17,
+    "triangles": 11970
+  },
+  {
+    "style": "shift-ration",
+    "sha": "16358b96b4631c78036d49916b9a3a24b3e2dc269d9c87fa62afbe4ea5dd7076",
+    "bytes": 1677664,
+    "stride": 1.361,
+    "contactSamples": 32,
+    "weightedVertices": 4709,
+    "bones": 53,
+    "sequences": 17,
+    "triangles": 13366
+  }
+]

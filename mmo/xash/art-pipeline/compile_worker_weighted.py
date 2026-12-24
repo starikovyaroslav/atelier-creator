@@ -17,7 +17,10 @@ def compile(root,compiler,parts=False):
  if parts:
   for j,part in enumerate(json.loads((root/'parts-report.json').read_text())):qc.append(f'$body "part{j}" "{unit_path(part["file"])}"')
  else:qc.append(f'$body "worker" "{unit_path("worker-reference.glb")}"')
- qc.extend(['$texrendermode "atelier_mat_01.tga" masked','$texrendermode "atelier_mat_02.tga" masked'])
+ meta=json.loads((root/'source-materials.json').read_text()) if (root/'source-materials.json').exists() else {'materials':[{'name':'atelier_mat_01','masked':True},{'name':'atelier_mat_02','masked':True}]}
+ for t in meta['materials']:
+  if t.get('masked'):qc.append(f'$texrendermode "{t["name"]}.tga" masked')
+  if t.get('fullbright'):qc.append(f'$texrendermode "{t["name"]}.tga" fullbright')
  for name,clip,loop in mapping:
   a=clips[clip];assert a['fps']==fps
   qc.append(f'$sequence "{name}" "{unit_path('clean/'+a["file"])}" fps {fps}'+(' loop' if loop else ''))
@@ -48,7 +51,9 @@ def compile(root,compiler,parts=False):
  textures=[]
  for j in range(i(180)):
   o=i(184)+80*j;name=b[o:o+64].split(b'\0')[0].decode();flags=i(o+64);textures.append({'name':name,'flags':flags,'width':i(o+68),'height':i(o+72)})
- assert all(any(f'atelier_mat_{n:02d}.tga'==t['name'] and t['flags']&64 for t in textures) for n in (1,2)),textures
+ for a in meta['materials']:
+  if a.get('masked'):assert any(a['name']+'.tga'==t['name'] and t['flags']&64 for t in textures),(a,textures)
+  if a.get('fullbright'):assert any(a['name']+'.tga'==t['name'] and t['flags']&4 for t in textures),(a,textures)
  # A human bind pelvis must be roughly 33 units, not 0.93 metres:
  # the latter produced visibly stretched joints in the exact native engine.
  bi=i(144);pelvis=next(bi+j*112 for j in range(i(140)) if b[bi+j*112:bi+j*112+32].split(b'\0')[0]==b'spine05')

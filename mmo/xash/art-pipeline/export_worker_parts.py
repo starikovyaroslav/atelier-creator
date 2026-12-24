@@ -12,10 +12,14 @@ t=bpy.data.objects['AtelierWorkerRig'];m=bpy.data.objects['AtelierWorkerWeighted
 for ob in list(bpy.context.scene.objects):
  if ob not in (t,m):bpy.data.objects.remove(ob,do_unlink=True)
 t.animation_data_clear()
+metadata=json.loads((P/'source-materials.json').read_text()) if (P/'source-materials.json').exists() else None
+roleinfo={x['name']:x for x in metadata['materials']} if metadata else {}
+def belongs(name,mesh):return mesh in roleinfo.get(name,{}).get('meshes',[])
+def is_garment(name):return any(n.startswith(('hive','maleCoat','casual','leatherShoes','boots')) for n in roleinfo.get(name,{}).get('meshes',[]))
 for pb in t.pose.bones:pb.matrix_basis=Matrix.Identity(4)
 bpy.context.view_layer.update()
 for img in bpy.data.images:
- cap=512 if quality and any(n in img.name for n in ('atelier_mat_00','atelier_mat_03')) else 256
+ cap=512 if quality and (img.name.startswith('atelier_mat_00') or any(img.name.startswith(n) and any(m in ('hiveWorker','hiveOfficerMale','hiveOfficerFemale','hiveTrader','hiveRobe','robot-head','hiveGuard') for m in r['meshes']) for n,r in roleinfo.items()) or (not metadata and img.name.startswith('atelier_mat_03'))) else 256
  if img.size[0]>cap or img.size[1]>cap:
   w,h=img.size;factor=min(cap/w,cap/h);img.scale(round(w*factor),round(h*factor))
   img.pack()
@@ -53,7 +57,7 @@ parts=[];quality_details={}
 if quality:
  meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
  body=next(o for o in meshes if material_name(o)=='atelier_mat_00')
- clothes=[o for o in meshes if material_name(o) in ('atelier_mat_03','atelier_mat_04')]
+ clothes=[o for o in meshes if (is_garment(material_name(o)) if metadata else material_name(o) in ('atelier_mat_03','atelier_mat_04'))]
  trees=[body_occluder(o) for o in clothes]
  bm=bmesh.new();bm.from_mesh(body.data)
  covered={v:inside_body(v.co,trees) for v in bm.verts}
@@ -68,7 +72,7 @@ if quality:
  # detect connected parts across welded UV seams, remove only physically
  # occluded inner shirt faces and restore clearance of the outer bib.
  for ob in clothes:
-  if material_name(ob)!='atelier_mat_03':continue
+  if not (belongs(material_name(ob),'hiveWorker') if metadata else material_name(ob)=='atelier_mat_03'):continue
   data=ob.data
   keys=[tuple(round(x,5) for x in v.co) for v in data.vertices]
   vertex_faces={}
@@ -109,7 +113,7 @@ if quality:
 for j,mesh in enumerate(sorted([x for x in bpy.context.scene.objects if x.type=='MESH'],key=lambda x:x.name)):
  bpy.ops.object.select_all(action='DESELECT');mesh.select_set(True);bpy.context.view_layer.objects.active=mesh
  # Keep silhouette and UVs, avoid exceeding native per-part resource budget.
- limit=({'atelier_mat_00':4400,'atelier_mat_03':4200}.get(material_name(mesh),2500) if quality else 2500)
+ limit=(4400 if material_name(mesh)=='atelier_mat_00' else 4200 if (is_garment(material_name(mesh)) or (not metadata and material_name(mesh)=='atelier_mat_03')) else 2500) if quality else 2500
  if len(mesh.data.polygons)>limit:
   dec=mesh.modifiers.new('Bounded Studio mesh','DECIMATE');dec.ratio=limit/len(mesh.data.polygons);bpy.ops.object.modifier_apply(modifier=dec.name)
  # The original mask must stay associated with each part.
@@ -126,7 +130,7 @@ for j,mesh in enumerate(sorted([x for x in bpy.context.scene.objects if x.type==
  t.select_set(True);bpy.context.view_layer.objects.active=t
  f=O/f'body-{j}.glb'
  bpy.ops.export_scene.gltf(filepath=str(f.resolve()),export_format='GLB',use_selection=True,export_animations=False,export_skins=True,export_image_format='AUTO')
- parts.append({'file':str(f.relative_to(P)),'vertices':len(mesh.data.vertices),'triangles':len(mesh.data.polygons)})
+ parts.append({'file':str(f.relative_to(P)),'material':material_name(mesh),'vertices':len(mesh.data.vertices),'triangles':len(mesh.data.polygons)})
 print('QA',quality_details,parts)
 (P/'parts-quality.json').write_text(json.dumps({'quality':quality,'details':quality_details,'parts':parts},indent=2))
 (P/'parts-report.json').write_text(json.dumps(parts,indent=2))

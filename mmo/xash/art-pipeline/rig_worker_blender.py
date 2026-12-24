@@ -7,12 +7,13 @@ Usage: blender -b -t 4 --python rig_worker_blender.py -- SNAPSHOT RIGDIR UAL ADD
 import bpy, sys, json, pathlib, struct, zlib, importlib.util, math
 from collections import defaultdict
 from mathutils import Vector, Matrix
+from mathutils.kdtree import KDTree
 S,R,U,A,O=map(pathlib.Path,sys.argv[sys.argv.index('--')+1:])
 O.mkdir(parents=True,exist_ok=True)
 srcdata=json.loads(S.read_text()); rigdata=json.loads((R/'default.mhskel').read_text()); weights=json.loads((R/'default_weights.mhw').read_text())
 assert rigdata['license']==weights['license']=='CC0'
 assert srcdata['sourceRevision']=='a8bc2d54ff0ac92e78ff71431b1023eda42bf482'
-raw=srcdata['source']; sc=srcdata['scale']; fl=srcdata['floor']
+style=srcdata.get('style','shift-ivo');raw=srcdata['source']; sc=srcdata['scale']; fl=srcdata['floor']
 def point(i):
  return Vector((raw[i*3]*sc,-raw[i*3+2]*sc,(raw[i*3+1]-fl)*sc))
 def joint(n):
@@ -67,7 +68,39 @@ def normalize(w):
  total=sum(x[1] for x in a)
  if total<1e-8:raise ValueError('unweighted vertex')
  return [(k,v/total) for k,v in a]
-def mesh_weight(m,vi):
+# Original costume authoring groups use "chest" even for hats, goggles
+# and helmets. Split their geometrically connected rigid pieces and bind each
+# to the measured anatomical anchor instead of moving all accessories with
+# the skull. Pelvis groups (pouches) remain rigid to spine05.
+rigid_report=[]
+def accessory_bindings(m,used):
+ name=m['name']
+ if name=='robot-head':return {i:'head' for i in used}
+ if not name.startswith('Atelier wardrobe kit:'):raise ValueError('unsupported rigid part '+name)
+ label=name.split(': ',1)[1].split('|')[0]
+ if label=='pelvis':return {i:'spine05' for i in used}
+ v=m['position'];keys={i:tuple(round(v[i*3+j]/36,4) for j in range(3)) for i in used}
+ adj=defaultdict(set)
+ for j in range(0,len(m['indices']),3):
+  a,b,c=[keys[i] for i in m['indices'][j:j+3]];adj[a].update((b,c));adj[b].update((a,c));adj[c].update((a,b))
+ remain=set(adj);binding={};parts=[];head_limit=(tgt.data.bones['head'].head_local.z+tgt.data.bones['neck01'].head_local.z)/2
+ while remain:
+  k=remain.pop();comp={k};stack=[k]
+  while stack:
+   for n in adj[stack.pop()]:
+    if n in remain:remain.remove(n);comp.add(n);stack.append(n)
+  zs=[q[2] for q in comp];z=sum(zs)/len(zs);x=-sum(q[0] for q in comp)/len(comp)
+  if label.startswith(('upper','forearm','shin')):
+   side=min(['L','R'],key=lambda side:abs(tgt.data.bones[{'upper':'upperarm01','forearm':'lowerarm01','shin':'lowerleg01'}[next(a for a in ('upper','forearm','shin') if label.startswith(a))]+'.'+side].head_local.x-x))
+   bone={'upper':'upperarm01','forearm':'lowerarm01','shin':'lowerleg01'}[next(a for a in ('upper','forearm','shin') if label.startswith(a))]+'.'+side
+  elif label in ('head','chest'):
+   bone='head' if label=='head' or z>=head_limit else 'spine01'
+  else:raise ValueError('unsupported author accessory '+label)
+  for k in comp:binding[k]=bone
+  parts.append({'verts':len(comp),'z':round(z,3),'bone':bone})
+ rigid_report.append({'name':name,'headThreshold':head_limit,'parts':parts})
+ return {i:binding[keys[i]] for i in used}
+def mesh_weight(m,vi,rigid):
  ref=srcdata['refs'][m['name']]
  if ref['type']=='head':return [('head',1)]
  if ref['type']=='body':return normalize(allw[ref['refs'][vi]])
@@ -76,8 +109,7 @@ def mesh_weight(m,vi):
   for k,contrib in zip(row[:3],row[3:6]):
    for n,v in allw[k].items():w[n]+=contrib*v
   return normalize(w)
- # This original worker rigid kit contains actual goggles on head.
- if 'Atelier wardrobe kit:' in m['name']:return [('head',1)]
+ if ref['type']=='rigid':return [(rigid[vi],1)]
  raise ValueError('unsupported rigid part '+m['name'])
 # Store exact source RGBA as standard PNG, Blender glTF exporter packs
 # image/material assets without regenerating textures.
@@ -97,7 +129,24 @@ for i,t in enumerate(srcdata['textures']):
   except:pass
  mats.append(mat)
 objects=[]; counts=[]; alln=0; mixed=0
-for index,m in enumerate(srcdata['meshes']):
+# The robot's head consists of many author pieces using just three textures.
+# Merge its rigid source geometry by texture before decimation; do not invent
+# geometry or texture. Preserve captured UV and material.
+source_meshes=[]
+robot={}
+for m in srcdata['meshes']:
+ if m['name']!='robot-head':source_meshes.append(m);continue
+ dest=robot.setdefault(m['texture'],{'name':'robot-head','texture':m['texture'],'position':[],'normal':[],'uv':[],'indices':[]})
+ used=sorted(set(m['indices']));offset=len(dest['position'])//3;lookup={q:offset+i for i,q in enumerate(used)}
+ for q in used:
+  dest['position'].extend(m['position'][q*3:q*3+3]);dest['normal'].extend(m['normal'][q*3:q*3+3]);dest['uv'].extend(m['uv'][q*2:q*2+2])
+ dest['indices'].extend(lookup[q] for q in m['indices'])
+source_meshes.extend(robot.values())
+materials={}
+for m in source_meshes:
+ i=m['texture'];materials.setdefault(i,set()).add(m['name'])
+(P:=O/'source-materials.json').write_text(json.dumps({'style':style,'state':srcdata['state'],'materials':[{'name':f'atelier_mat_{i:02d}','meshes':sorted(materials.get(i,[])),'masked':t.get('masked',False),'fullbright':t.get('fullbright',False)} for i,t in enumerate(srcdata['textures'])]},indent=2))
+for index,m in enumerate(source_meshes):
  # keep only visible triangles, excluding hidden underlying body polygons
  used=sorted(set(m['indices'])); lookup={q:i for i,q in enumerate(used)}
  verts=[(-m['position'][i*3]/36,-m['position'][i*3+1]/36,m['position'][i*3+2]/36) for i in used]
@@ -109,8 +158,9 @@ for index,m in enumerate(srcdata['meshes']):
  for face in me.polygons:face.use_smooth=True
  me.materials.append(mats[m['texture']]);ob=bpy.data.objects.new(m['name'],me);bpy.context.collection.objects.link(ob)
  for n in keep:ob.vertex_groups.new(name=n)
+ rigid=accessory_bindings(m,used) if srcdata['refs'][m['name']]['type']=='rigid' else {}
  for i,v in enumerate(used):
-  ws=mesh_weight(m,v)
+  ws=mesh_weight(m,v,rigid)
   for n,w in ws:ob.vertex_groups[n].add([i],w,'REPLACE')
   alln+=1;mixed+=len(ws)>1
  # Blender production decimation, preserve UV and weights. Facial skin and
@@ -119,6 +169,8 @@ for index,m in enumerate(srcdata['meshes']):
  if m['name']=='eyes':ratio=.16
  if m['name'].startswith('hair-'):ratio=.52
  if 'wardrobe kit' in m['name']:ratio=.75
+ if m['name']=='robot-head':ratio=min(1,1800/max(1,len(me.polygons)))
+ if m['name'] in ('hiveGuard','hiveGuardBase','hiveRobe','hiveOfficerMale','hiveOfficerFemale','hiveHoodDown'):ratio=min(.75,5200/max(1,len(me.polygons)))
  if len(me.polygons)>200:
   bpy.ops.object.select_all(action='DESELECT');ob.select_set(True);bpy.context.view_layer.objects.active=ob
   dec=ob.modifiers.new('Blender asset decimation','DECIMATE');dec.ratio=ratio
@@ -177,11 +229,12 @@ for dst,source in mapping:
  assert action,source
  src.animation_data.action=action;s.action_name='AT_'+source
  proof=rb.do_bake(bpy.context,s)
+ tgt.animation_data.action.use_fake_user=True
  file='anim-'+source+'.glb';baked[source]=file
- bpy.context.scene.frame_start=proof['frames'][0];bpy.context.scene.frame_end=proof['frames'][1];export(O/file,True)
+ bpy.context.scene.frame_start=proof['frames'][0];bpy.context.scene.frame_end=proof['frames'][1] # clean export in separate step
  rows.append({'sequence':dst,'source':source,'file':file,'bake':proof})
  print('Baked via upstream retarget',dst,source,proof,flush=True)
 # Save actual editable Blender rig with all baked actions, source excluded.
 bpy.ops.wm.save_as_mainfile(filepath=str((O/'worker-rig.blend').resolve()))
-result={'status':'pass','sourceRevision':srcdata['sourceRevision'],'bones':len(keep),'sourceWeightedVertices':alln,'sourceMultiweightVertices':mixed,'meshParts':counts,'targetVertices':len(mesh.data.vertices),'targetTriangles':len(mesh.data.polygons),'animations':rows,'turnFallback':'Idle_Loop (visual gate not fulfilled)','retargetTool':'garedfrost/blender-retarget-bake pinned checkout','note':'Source actual joint weights, Blender decimation, existing CC0 animation retargeter; native compiler/render separate gate'}
+result={'status':'pass','style':style,'rigidBindings':rigid_report,'sourceRevision':srcdata['sourceRevision'],'bones':len(keep),'sourceWeightedVertices':alln,'sourceMultiweightVertices':mixed,'meshParts':counts,'targetVertices':len(mesh.data.vertices),'targetTriangles':len(mesh.data.polygons),'animations':rows,'turnFallback':'Idle_Loop (visual gate not fulfilled)','retargetTool':'garedfrost/blender-retarget-bake pinned checkout','note':'Source actual joint weights, Blender decimation, existing CC0 animation retargeter; native compiler/render separate gate'}
 (O/'report.json').write_text(json.dumps(result,indent=2))

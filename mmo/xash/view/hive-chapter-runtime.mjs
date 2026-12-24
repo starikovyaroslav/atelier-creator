@@ -1,7 +1,9 @@
+import {CHAPTER_INTROS,chapterSceneSample} from './hive-chapter-scenes.mjs';
 import {chapterDialogue,CHAPTER_CHALLENGES} from './hive-dialog-content.mjs';
 import {NativeHiveChapter} from './hive-native-chapter.mjs';
 import {actorRoster} from './zone-contract.mjs';
-import {ambientActor,actorAnimation} from './arrival-ambient.mjs';
+import {actorAnimation} from './arrival-ambient.mjs';
+import {chapterActor} from './hive-chapter-ambient.mjs';
 import {cycleMenuFocus} from './arrival-input.mjs';
 import {HIVE_CHAPTER_INDEX} from './hive-chapter-data.mjs';
 import {availableActions} from './hive-campaign-state.mjs';
@@ -70,7 +72,31 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет моделей жителей');return r.json();});
  for(const style of new Set(roster.map(a=>a[0]))){const item=manifest.find(m=>m.style===style&&/^[a-f0-9]{20}$/.test(m.hash)&&m.file==='a_'+m.hash+'.mdl');if(!item)throw Error('Нет модели '+style);const raw=await fetch('/xash/avatars/'+item.file).then(r=>{if(!r.ok)throw Error('Нет модели '+style);return r.arrayBuffer();});const bytes=new Uint8Array(raw);const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');if(bytes.length>2**21||hash!==item.sha||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);}
  const start=performance.now(),clocks=new Map();let last=0;
- function tick(now){if(!document.hidden&&now-last>=125){last=now;const s=(now-start)/1000;command('hive_begin');for(const [slot,[style,x,y,z,yaw,id]] of roster.entries()){const a=ambientActor(id,[x,y,z,yaw],s,{talking:modal===id,player:chapter.motion.current()});const clock=actorAnimation(id,a,s,clocks.get(id));clocks.set(id,clock);command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence,fmt(clock.phase),fmt(clock.rate)].join(' '));}command('hive_native_commit');body.dataset.chapterActors=String(roster.length);}requestAnimationFrame(tick);}
+ function draw(now,view=null){
+  const s=(now-start)/1000;command('hive_begin');
+  for(const [slot,[style,x,y,z,yaw,id]] of roster.entries()){const a=chapterActor(layout.zoneId,id,[x,y,z,yaw],s,{talking:modal===id,player:chapter.motion.current()});const clock=actorAnimation(id,a,s,clocks.get(id));clocks.set(id,clock);command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence,fmt(clock.phase),fmt(clock.rate)].join(' '));}
+  if(view){command('hive_camera '+view.map(fmt).join(' '));command('hive_commit');}else command('hive_native_commit');
+  body.dataset.chapterActors=String(roster.length);
+ }
+ function tick(now){if(!document.hidden&&now-last>=125){last=now;draw(now);}requestAnimationFrame(tick);}
+ // Story boundary: no inventory/choice mutation. Resume after a recorded
+ // action skips the intro; before the first action the spectator may replay
+ // or skip safely, as the real hull remains at the same spawn point.
+ const alreadyStarted=save.history.some(e=>e.chapter===layout.zoneId),spec=CHAPTER_INTROS[layout.zoneId];
+ if(spec&&!alreadyStarted){
+  release();body.classList.add('arrival-intro-active');body.dataset.chapterIntro='playing';
+  const caption=el('div','arrival-intro-caption'),skip=el('button','arrival-skip','Пропустить вступление');skip.type='button';body.append(caption,skip);
+  let cancelled=false;skip.addEventListener('click',()=>{cancelled=true;});let base=null,lastActors=-Infinity,samples=0;
+  await new Promise(resolve=>{const frame=now=>{
+   if(base===null)base=now;
+   const shot=chapterSceneSample(spec,now-base);
+   if(cancelled||shot.done||document.hidden){resolve(cancelled?'skipped':document.hidden?'interrupted':'complete');return;}
+   caption.textContent=shot.caption;
+   if(now-lastActors>=125){draw(now,shot.view);lastActors=now;}else command('hive_arrival_camera '+shot.view.map(fmt).join(' '));
+   body.dataset.chapterIntroSamples=String(++samples);requestAnimationFrame(frame);
+  };requestAnimationFrame(frame);}).then(result=>{body.dataset.chapterIntro=result;});
+  draw(performance.now());caption.remove();skip.remove();body.classList.remove('arrival-intro-active');
+ }else body.dataset.chapterIntro='resume';
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;command('hive_arrival_look '+(locked&&!menu&&!modal?'1':'0'));if(lockedBefore&&!locked&&!menu&&!modal)pause();lockedBefore=locked;update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
  ready=true;body.dataset.chapterHistory=String(save.history.length);body.dataset.chapterReady='true';command('hive_arrival_look 0');update();requestAnimationFrame(tick);

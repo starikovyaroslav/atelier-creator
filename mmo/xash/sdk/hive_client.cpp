@@ -121,7 +121,7 @@ void arrivalLiftSample(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("h
 void arrivalCameraUpdate(){
     // Same native cinematic camera as hive_commit, without resetting
     // resident snapshots for every server-position telemetry sample.
-    if(!labEnabled||!atriumLighting||!enabled||collecting||gEngfuncs.Cmd_Argc()!=6)return;
+    if(!labEnabled||(!atriumLighting&&!chapterMode)||!enabled||collecting||gEngfuncs.Cmd_Argc()!=6)return;
     float view[5];for(int i=0;i<5;i++)if(!number(arg(i+1),view[i]))return;
     if(view[3]<-89||view[3]>89||view[4]<-360||view[4]>360)return;
     for(int i=0;i<3;i++)active.origin[i]=view[i];

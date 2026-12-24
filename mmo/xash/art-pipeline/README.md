@@ -130,3 +130,22 @@ The subset of actual walk/turn records is in
 652-observation report. This closes the isolated native behavior gate;
 separate closeup visual review of guard/ration worker and full witness/legal
 campaign regression on the original spawn remain open.
+
+### Closeup native proofs and remaining apron limitation
+
+Guard and ration worker each passed the real native closeup fixture:
+3 submitted native frames at about 2.8–2.9m, no JS/offsite errors/crash.
+Guard front view is coherent. Ration worker rear work view is genuine
+but is not yet a complete visual signoff. A BVH check of actual source
+UV-island triangles in the skinned mesh confirms bind, idle and work
+clips have 0 apron/trouser intersecting triangle pairs. The captured
+walk can have up to 61 non-shared triangle pairs and kneeling up to 27.
+A rejected radial-clearance experiment still had 50 at its most aggressive
+8cm setting, so the existing geometry has **not** been silently inflated.
+See `check_chef_apron_intersections.py`, `probe_chef_apron_clearance.py`
+and `rocketbox-role-closeup-cloth.proof.json`.
+
+For full witness/legal regression, `check_shift_npc_ending_browser.mjs`
+now accepts optional `HIVE_CAST_MANIFEST` and verifies every exact
+weighted cast file and stride marker both initially and after save
+reload. Use only the original verified art BSP (not any QA spawn BSP).

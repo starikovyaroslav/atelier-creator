@@ -1,0 +1,1922 @@
+{
+  "status": "native-closeups-pass-visual-cloth-blocker-remains",
+  "roles": {
+    "guard": {
+      "status": "actual-native-closeup-pass",
+      "reportSHA256": "ebccd63cef33628de180ac93c68b7cbc867806675fa1ecae5ea41b9924f2041b",
+      "model": "a_a24465170a0a4b2956fd",
+      "distances": [
+        2.80000551145842,
+        2.80000551145842,
+        2.80000551145842
+      ],
+      "frames": [
+        {
+          "time": 5.13,
+          "native": {
+            "x": 3.6999999999999997,
+            "y": 0,
+            "z": -5.800000000000001,
+            "sequence": 0,
+            "submitted": 1,
+            "at": 23845.300000000047
+          },
+          "pose": "133.00,108.00,36.03,0.00,90.00,28.00,1"
+        },
+        {
+          "time": 9.7,
+          "native": {
+            "x": 3.6999999999999997,
+            "y": 0,
+            "z": -5.800000000000001,
+            "sequence": 0,
+            "submitted": 1,
+            "at": 33381.200000000186
+          },
+          "pose": "133.00,108.00,36.03,0.00,90.00,28.00,1"
+        },
+        {
+          "time": 14.05,
+          "native": {
+            "x": 3.6999999999999997,
+            "y": 0,
+            "z": -5.800000000000001,
+            "sequence": 0,
+            "submitted": 1,
+            "at": 43635.40000000014
+          },
+          "pose": "133.00,108.00,36.03,0.00,90.00,28.00,1"
+        }
+      ],
+      "screenshotsSHA256": [
+        "f8a7baf6e69dbc4e66164e2caba3e67266dd88ac2b50c1c00e5dbc73b6bc3e87",
+        "f6b89979848e17d23c13f69735f1815bf48ad551777d27eed43b50538f77209b",
+        "5df330247d1bc6a1b5efe8bd06896b8b28e10398a63b328dfc5776b814837916"
+      ],
+      "gallery": {
+        "count": 6,
+        "loaded": [
+          "ph_toolchest",
+          "ph_commode"
+        ]
+      },
+      "visualReview": "coherent recognizable full-body from front; idle pose still broad and stylized"
+    },
+    "ration": {
+      "status": "actual-native-closeup-pass",
+      "reportSHA256": "b86750f5b69362d3bb55931d54e32b3fe87d1f368f6e0824e4a8f322392e67b5",
+      "model": "a_785bc2cf5fc7d2124927",
+      "distances": [
+        2.8888888888888893,
+        2.8888888888888893,
+        2.8888888888888893
+      ],
+      "frames": [
+        {
+          "time": 3.04,
+          "native": {
+            "x": -4,
+            "y": 0,
+            "z": -15,
+            "sequence": 11,
+            "submitted": 1,
+            "at": 18744
+          },
+          "pose": "-144.00,436.00,36.03,0.00,90.00,28.00,1"
+        },
+        {
+          "time": 7.71,
+          "native": {
+            "x": -4,
+            "y": 0,
+            "z": -15,
+            "sequence": 11,
+            "submitted": 1,
+            "at": 23777.100000000093
+          },
+          "pose": "-144.00,436.00,36.03,0.00,90.00,28.00,1"
+        },
+        {
+          "time": 11.53,
+          "native": {
+            "x": -4,
+            "y": 0,
+            "z": -15,
+            "sequence": 11,
+            "submitted": 1,
+            "at": 29168.90000000014
+          },
+          "pose": "-144.00,436.00,36.03,0.00,90.00,28.00,1"
+        }
+      ],
+      "screenshotsSHA256": [
+        "f1ec29ca40e76a899544ecfdd68cbb2450a24fd552d3c85127a1e1af6ed470b4",
+        "8ff6ee3ea9e10d2184267705763a2f14fd5ca2eba72b96bc15e7e9f33f3d3697",
+        "e09aaa24dc2c5a3f4d6047aac9beee36f919c6a32d3a8f8e92e438b8548b7af6"
+      ],
+      "gallery": {
+        "count": 6,
+        "loaded": [
+          "ph_toolchest",
+          "ph_commode"
+        ]
+      },
+      "visualReview": "coherent rear work pose and original cloth silhouette; front view pending and walking apron intersects trousers, no visual acceptance of that clip"
+    }
+  },
+  "apronDiagnosis": {
+    "scope": "Offline skinned geometry BVH overlap, exclude shared vertex seams. Identifies actual apron and black trouser source UV triangles below waist. Not full-body visual acceptance.",
+    "candidateTriangles": {
+      "apron": 296,
+      "trouser": 502
+    },
+    "bind": {
+      "intersectionPairs": 0,
+      "apronTrianglesInvolved": 0,
+      "trouserTrianglesInvolved": 0
+    },
+    "clips": {
+      "RB_Idle_Loop": {
+        "range": [
+          0,
+          60
+        ],
+        "samples": [
+          {
+            "frame": 0,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 1,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 2,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 3,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 4,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 5,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 6,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 7,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 8,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 9,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 10,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 11,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 12,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 13,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 14,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 15,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 16,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 17,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 18,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 19,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 20,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 21,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 22,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 23,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 24,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 25,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 26,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 27,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 28,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 29,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 30,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 31,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 32,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 33,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 34,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 35,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 36,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 37,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 38,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 39,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 40,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 41,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 42,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 43,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 44,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 45,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 46,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 47,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 48,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 49,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 50,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 51,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 52,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 53,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 54,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 55,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 56,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 57,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 58,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 59,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 60,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          }
+        ],
+        "maxPairs": 0,
+        "medianPairs": 0,
+        "maxApronTriangles": 0
+      },
+      "RB_Interact": {
+        "range": [
+          0,
+          48
+        ],
+        "samples": [
+          {
+            "frame": 0,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 1,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 2,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 3,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 4,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 5,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 6,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 7,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 8,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 9,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 10,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 11,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 12,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 13,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 14,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 15,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 16,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 17,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 18,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 19,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 20,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 21,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 22,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 23,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 24,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 25,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 26,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 27,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 28,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 29,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 30,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 31,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 32,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 33,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 34,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 35,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 36,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 37,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 38,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 39,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 40,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 41,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 42,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 43,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 44,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 45,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 46,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 47,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 48,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          }
+        ],
+        "maxPairs": 0,
+        "medianPairs": 0,
+        "maxApronTriangles": 0
+      },
+      "RB_CMU_Walk_07_04_Planted": {
+        "range": [
+          13,
+          48
+        ],
+        "samples": [
+          {
+            "frame": 13,
+            "intersectionPairs": 41,
+            "apronTrianglesInvolved": 13,
+            "trouserTrianglesInvolved": 17
+          },
+          {
+            "frame": 14,
+            "intersectionPairs": 41,
+            "apronTrianglesInvolved": 13,
+            "trouserTrianglesInvolved": 17
+          },
+          {
+            "frame": 15,
+            "intersectionPairs": 41,
+            "apronTrianglesInvolved": 13,
+            "trouserTrianglesInvolved": 17
+          },
+          {
+            "frame": 16,
+            "intersectionPairs": 43,
+            "apronTrianglesInvolved": 13,
+            "trouserTrianglesInvolved": 19
+          },
+          {
+            "frame": 17,
+            "intersectionPairs": 17,
+            "apronTrianglesInvolved": 6,
+            "trouserTrianglesInvolved": 7
+          },
+          {
+            "frame": 18,
+            "intersectionPairs": 19,
+            "apronTrianglesInvolved": 12,
+            "trouserTrianglesInvolved": 7
+          },
+          {
+            "frame": 19,
+            "intersectionPairs": 15,
+            "apronTrianglesInvolved": 12,
+            "trouserTrianglesInvolved": 3
+          },
+          {
+            "frame": 20,
+            "intersectionPairs": 4,
+            "apronTrianglesInvolved": 4,
+            "trouserTrianglesInvolved": 1
+          },
+          {
+            "frame": 21,
+            "intersectionPairs": 4,
+            "apronTrianglesInvolved": 4,
+            "trouserTrianglesInvolved": 1
+          },
+          {
+            "frame": 22,
+            "intersectionPairs": 4,
+            "apronTrianglesInvolved": 4,
+            "trouserTrianglesInvolved": 1
+          },
+          {
+            "frame": 23,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 24,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 25,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 26,
+            "intersectionPairs": 29,
+            "apronTrianglesInvolved": 14,
+            "trouserTrianglesInvolved": 16
+          },
+          {
+            "frame": 27,
+            "intersectionPairs": 56,
+            "apronTrianglesInvolved": 27,
+            "trouserTrianglesInvolved": 26
+          },
+          {
+            "frame": 28,
+            "intersectionPairs": 61,
+            "apronTrianglesInvolved": 27,
+            "trouserTrianglesInvolved": 27
+          },
+          {
+            "frame": 29,
+            "intersectionPairs": 58,
+            "apronTrianglesInvolved": 27,
+            "trouserTrianglesInvolved": 25
+          },
+          {
+            "frame": 30,
+            "intersectionPairs": 61,
+            "apronTrianglesInvolved": 22,
+            "trouserTrianglesInvolved": 27
+          },
+          {
+            "frame": 31,
+            "intersectionPairs": 61,
+            "apronTrianglesInvolved": 22,
+            "trouserTrianglesInvolved": 27
+          },
+          {
+            "frame": 32,
+            "intersectionPairs": 59,
+            "apronTrianglesInvolved": 22,
+            "trouserTrianglesInvolved": 26
+          },
+          {
+            "frame": 33,
+            "intersectionPairs": 60,
+            "apronTrianglesInvolved": 22,
+            "trouserTrianglesInvolved": 27
+          },
+          {
+            "frame": 34,
+            "intersectionPairs": 47,
+            "apronTrianglesInvolved": 14,
+            "trouserTrianglesInvolved": 21
+          },
+          {
+            "frame": 35,
+            "intersectionPairs": 20,
+            "apronTrianglesInvolved": 12,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 36,
+            "intersectionPairs": 22,
+            "apronTrianglesInvolved": 12,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 37,
+            "intersectionPairs": 12,
+            "apronTrianglesInvolved": 5,
+            "trouserTrianglesInvolved": 4
+          },
+          {
+            "frame": 38,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 39,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 40,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 41,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 42,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 43,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 44,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 45,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 46,
+            "intersectionPairs": 41,
+            "apronTrianglesInvolved": 13,
+            "trouserTrianglesInvolved": 17
+          },
+          {
+            "frame": 47,
+            "intersectionPairs": 59,
+            "apronTrianglesInvolved": 20,
+            "trouserTrianglesInvolved": 28
+          },
+          {
+            "frame": 48,
+            "intersectionPairs": 41,
+            "apronTrianglesInvolved": 13,
+            "trouserTrianglesInvolved": 17
+          }
+        ],
+        "maxPairs": 61,
+        "medianPairs": 19.5,
+        "maxApronTriangles": 27
+      },
+      "RB_Fixing_Kneeling": {
+        "range": [
+          0,
+          124
+        ],
+        "samples": [
+          {
+            "frame": 0,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 1,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 2,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 3,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 4,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 5,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 6,
+            "intersectionPairs": 2,
+            "apronTrianglesInvolved": 1,
+            "trouserTrianglesInvolved": 2
+          },
+          {
+            "frame": 7,
+            "intersectionPairs": 10,
+            "apronTrianglesInvolved": 6,
+            "trouserTrianglesInvolved": 3
+          },
+          {
+            "frame": 8,
+            "intersectionPairs": 18,
+            "apronTrianglesInvolved": 12,
+            "trouserTrianglesInvolved": 5
+          },
+          {
+            "frame": 9,
+            "intersectionPairs": 20,
+            "apronTrianglesInvolved": 12,
+            "trouserTrianglesInvolved": 7
+          },
+          {
+            "frame": 10,
+            "intersectionPairs": 18,
+            "apronTrianglesInvolved": 12,
+            "trouserTrianglesInvolved": 7
+          },
+          {
+            "frame": 11,
+            "intersectionPairs": 19,
+            "apronTrianglesInvolved": 13,
+            "trouserTrianglesInvolved": 7
+          },
+          {
+            "frame": 12,
+            "intersectionPairs": 22,
+            "apronTrianglesInvolved": 14,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 13,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 14,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 15,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 16,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 17,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 18,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 19,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 20,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 21,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 22,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 23,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 24,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 25,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 26,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 27,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 28,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 29,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 30,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 31,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 32,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 33,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 34,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 35,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 36,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 37,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 38,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 39,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 40,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 41,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 42,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 43,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 44,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 45,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 46,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 47,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 48,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 49,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 50,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 51,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 52,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 53,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 54,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 55,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 56,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 57,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 58,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 59,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 60,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 61,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 62,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 63,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 64,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 65,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 66,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 67,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 68,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 69,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 70,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 71,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 72,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 73,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 74,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 75,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 76,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 77,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 78,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 79,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 80,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 81,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 82,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 83,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 84,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 85,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 86,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 87,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 88,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 89,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 90,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 91,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 92,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 93,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 94,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 95,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 96,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 97,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 98,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 99,
+            "intersectionPairs": 24,
+            "apronTrianglesInvolved": 16,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 100,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 17,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 101,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 17,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 102,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 17,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 103,
+            "intersectionPairs": 25,
+            "apronTrianglesInvolved": 17,
+            "trouserTrianglesInvolved": 9
+          },
+          {
+            "frame": 104,
+            "intersectionPairs": 26,
+            "apronTrianglesInvolved": 17,
+            "trouserTrianglesInvolved": 10
+          },
+          {
+            "frame": 105,
+            "intersectionPairs": 27,
+            "apronTrianglesInvolved": 17,
+            "trouserTrianglesInvolved": 11
+          },
+          {
+            "frame": 106,
+            "intersectionPairs": 21,
+            "apronTrianglesInvolved": 14,
+            "trouserTrianglesInvolved": 8
+          },
+          {
+            "frame": 107,
+            "intersectionPairs": 8,
+            "apronTrianglesInvolved": 6,
+            "trouserTrianglesInvolved": 2
+          },
+          {
+            "frame": 108,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 109,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 110,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 111,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 112,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 113,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 114,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 115,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 116,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 117,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 118,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 119,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 120,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 121,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 122,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 123,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          },
+          {
+            "frame": 124,
+            "intersectionPairs": 0,
+            "apronTrianglesInvolved": 0,
+            "trouserTrianglesInvolved": 0
+          }
+        ],
+        "maxPairs": 27,
+        "medianPairs": 24,
+        "maxApronTriangles": 17
+      }
+    }
+  },
+  "offsetExperiment": [
+    {
+      "offsetMaxM": 0,
+      "RB_CMU_Walk_07_04_Planted": {
+        "max": 61,
+        "median": 16.0,
+        "total": 444
+      },
+      "RB_Interact": {
+        "max": 0,
+        "median": 0,
+        "total": 0
+      },
+      "RB_Fixing_Kneeling": {
+        "max": 26,
+        "median": 24,
+        "total": 1216
+      }
+    },
+    {
+      "offsetMaxM": 0.02,
+      "RB_CMU_Walk_07_04_Planted": {
+        "max": 57,
+        "median": 14.5,
+        "total": 422
+      },
+      "RB_Interact": {
+        "max": 0,
+        "median": 0,
+        "total": 0
+      },
+      "RB_Fixing_Kneeling": {
+        "max": 19,
+        "median": 16,
+        "total": 731
+      }
+    },
+    {
+      "offsetMaxM": 0.035,
+      "RB_CMU_Walk_07_04_Planted": {
+        "max": 58,
+        "median": 11.0,
+        "total": 390
+      },
+      "RB_Interact": {
+        "max": 0,
+        "median": 0,
+        "total": 0
+      },
+      "RB_Fixing_Kneeling": {
+        "max": 5,
+        "median": 0,
+        "total": 63
+      }
+    },
+    {
+      "offsetMaxM": 0.05,
+      "RB_CMU_Walk_07_04_Planted": {
+        "max": 54,
+        "median": 7.5,
+        "total": 343
+      },
+      "RB_Interact": {
+        "max": 0,
+        "median": 0,
+        "total": 0
+      },
+      "RB_Fixing_Kneeling": {
+        "max": 6,
+        "median": 0,
+        "total": 10
+      }
+    },
+    {
+      "offsetMaxM": 0.065,
+      "RB_CMU_Walk_07_04_Planted": {
+        "max": 50,
+        "median": 8.0,
+        "total": 300
+      },
+      "RB_Interact": {
+        "max": 0,
+        "median": 0,
+        "total": 0
+      },
+      "RB_Fixing_Kneeling": {
+        "max": 4,
+        "median": 0,
+        "total": 8
+      }
+    },
+    {
+      "offsetMaxM": 0.08,
+      "RB_CMU_Walk_07_04_Planted": {
+        "max": 50,
+        "median": 2.0,
+        "total": 263
+      },
+      "RB_Interact": {
+        "max": 0,
+        "median": 0,
+        "total": 0
+      },
+      "RB_Fixing_Kneeling": {
+        "max": 4,
+        "median": 0,
+        "total": 6
+      }
+    }
+  ],
+  "decision": "Reject global radial offset: up to 8cm still leaves 50 intersections in worst captured walking sample. Source apron geometry unchanged in tested cast; follow targeted cloth/weight fix rather than inflate. Full campaign regression pending."
+}

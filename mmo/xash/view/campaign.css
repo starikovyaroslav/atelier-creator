@@ -256,3 +256,7 @@ body.shift-intro-loading #canvas{pointer-events:none}
 body.shift-intro-loading .arrival-skip{pointer-events:auto;z-index:100}
 .shift-intro-overlay{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
 .shift-intro-overlay::backdrop{background:transparent}
+.shift-action-dialog{width:min(38rem,92vw);max-height:85vh;padding:24px;color:#ede0c2;background:#111b20;border:1px solid #927b52}
+.shift-action-dialog::backdrop{background:#03060999}
+.shift-action-dialog .arrival-choices{display:grid;gap:10px}
+.shift-action-dialog .arrival-option{cursor:pointer}

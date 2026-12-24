@@ -13,6 +13,14 @@ export function validateCastBytes(item,bytes,{artCast=false}={}){
  }
  const height=(v.getFloat32(108,true)-v.getFloat32(96,true))/36;
  const result={weighted,stride:weighted?item.stride:Math.max(.65,Math.min(.96,.8*height/1.8))};
+ if(weighted){
+  const off=v.getInt32(168,true);if(off<244||off+17*176>bytes.length)throw Error('Неверный указатель анимации');
+  result.durations=Array.from({length:17},(_,i)=>{
+   const fps=v.getFloat32(off+i*176+32,true),frames=v.getInt32(off+i*176+56,true),duration=(frames-1)/fps;
+   if(!Number.isFinite(duration)||fps<1||fps>120||frames<2||duration<.05||duration>30)throw Error('Неверная длительность анимации');
+   return duration;
+  });
+ }
  if(weighted&&item.turnMotion==='cmu-69-17'){
   const off=v.getInt32(168,true)+13*176;
   if(off<244||off+176>bytes.length)throw Error('Неверный указатель анимации поворота');

@@ -11,7 +11,7 @@ export function actorAnimation(id,pose,seconds,previous){
  const changed=!previous||previous.sequence!==pose.sequence;
  const dt=changed?0:clamp(seconds-previous.seconds,0,.35);
  const seed=Array.from(id).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)%97/97;
- const rate=pose.sequence===1?(pose.speed??0)/(pose.stride??WALK_STRIDE_METRES):pose.sequence===3?.5:.5;
+ const rate=pose.sequence===1?(pose.speed??0)/(pose.stride??WALK_STRIDE_METRES):Number.isFinite(pose.sequenceDuration)&&pose.sequenceDuration>0?1/pose.sequenceDuration:.5;
  const phase=changed?(pose.sequence===0?seed:0):wrap(previous.phase+dt*rate,1);
  return {sequence:pose.sequence,seconds,phase,rate};
 }

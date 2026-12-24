@@ -9,6 +9,13 @@ def compile(root,compiler,parts=False):
  clips={a['source']:a for a in r['clips']};assert r['status']=='pass'
  fps=int(clips['Walk_Loop']['fps']);turn='CMU_Turn_90' in clips
  mapping=[(name,'CMU_Turn_90',0) if name=='turn' and turn else (name,clip,loop) for name,clip,loop in MAPPING]
+ # Alternate professionally authored actions are explicit and opt-in by
+ # role, not a global replacement. The Studio sequence ABI stays intact.
+ if (root/'role-sequences.json').exists():
+  overrides=json.loads((root/'role-sequences.json').read_text())
+  allowed={'idle':{'UAL2_Idle_FoldArms_Loop'},'work':{'Fixing_Kneeling','UAL2_Chest_Open'},'listen':{'UAL2_Idle_FoldArms_Loop','UAL2_Idle_No_Loop'}}
+  assert all(k in allowed and v in allowed[k] and v in clips for k,v in overrides.items())
+  mapping=[(name,overrides.get(name,clip),loop) for name,clip,loop in mapping]
  qc=['$modelname "worker-weighted.mdl"','$cd "."','$cdtexture "."','$scale 1.0','$origin 0 0 0 90','$boneweights','$bbox -18 -18 0 18 18 66','$cbox -28 -28 0 28 28 72','$eyeposition 0 0 60']
  def unit_path(name):
   dest='goldsrc-units/'+name

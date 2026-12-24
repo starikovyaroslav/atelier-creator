@@ -1,0 +1,36 @@
+{
+  "scope": "Native cast/renderer observation before route. Browser test timed out on intro skip race, route NOT passed.",
+  "loadedAllSeven": true,
+  "submittedSlots": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "submittedSequences": [
+    0,
+    1,
+    11,
+    13
+  ],
+  "actualModels": {
+    "shift-clerk": "160e5e608a23da5af7ae31cd7907fdbf79a19dd8e176afefd4b1baf2405e1c31",
+    "shift-ivo": "bbfdc4fb3007399ed8541b857388b55c2a07b973ceeffeeef855bad742088ae3",
+    "shift-witness": "ed9a30ffff29643ace281f8198e106d0fc4589c576a8d921d87afecc4795782a",
+    "shift-rem": "d20fbe3b879e5da75b4dedcdf35120f09679cb4e658298d1254d9ce8552234a1",
+    "shift-guard": "0281ac46726ea60bc901029c36de06cc1c2f131a188b8eae3f2bd51823e904e8",
+    "shift-resident": "61e575f24e9929a25cbef3d5e5e43ff1689a48c2438f8d3b378b47ef3d92876a",
+    "shift-ration": "16358b96b4631c78036d49916b9a3a24b3e2dc269d9c87fa62afbe4ea5dd7076"
+  },
+  "capturedLogSha256": "5f497d8ff8177b1d2704a219438f018680c838d3dbda1f1fd7aa5b48ce5d3d5d",
+  "nativeMapSmokeSha256": "a4e5ea9aaa69b4271cef09c35ffb2c6bc2b9b45c2ff1b058c2c91d07475482bd",
+  "roleGuardRebuild": "55c671bf12221687ad062de36ff92f65e35bce109d66bb8c70bf1c5209ea156d",
+  "roleGuardQuality": {
+    "removedOccultedBodyFaces": 58,
+    "removedOccludedUndersuitFaces": 263,
+    "armorClearanceMeters": 0.008
+  }
+}

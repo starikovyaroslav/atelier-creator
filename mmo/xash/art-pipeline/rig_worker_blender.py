@@ -100,7 +100,43 @@ def accessory_bindings(m,used):
   parts.append({'verts':len(comp),'z':round(z,3),'bone':bone})
  rigid_report.append({'name':name,'headThreshold':head_limit,'parts':parts})
  return {i:binding[keys[i]] for i in used}
+def armor_bindings(m,used):
+ # The original guard plates are 22 connected solid components. Preserve
+ # rigid plate shapes through turns/flexion instead of skinning the whole
+ # pauldron or knee plate like bare flesh. Articulated boots stay weighted.
+ v=m['position'];keys={i:tuple(round(v[i*3+j]/36,4) for j in range(3)) for i in used}
+ adj=defaultdict(set)
+ for j in range(0,len(m['indices']),3):
+  a,b,c=[keys[i] for i in m['indices'][j:j+3]];adj[a].update((b,c));adj[b].update((a,c));adj[c].update((a,b))
+ remain=set(adj);bykey={};parts=[]
+ while remain:
+  k=remain.pop();comp={k};stack=[k]
+  while stack:
+   for n in adj[stack.pop()]:
+    if n in remain:remain.remove(n);comp.add(n);stack.append(n)
+  pts=[Vector((-q[0],-q[1],q[2])) for q in comp]
+  center=sum(pts,Vector((0,0,0)))/len(pts);lo=min(p.z for p in pts);hi=max(p.z for p in pts)
+  if lo<.08 and hi>.25:bone=None # full boot crosses the ankle, preserve real source weights
+  else:
+   side=min(['L','R'],key=lambda x:abs(tgt.data.bones['upperleg01.'+x].head_local.x-center.x))
+   if hi<1.0: # legs: thigh plates and knee plates anchored at actual bone
+    candidates=['upperleg01.'+side,'lowerleg01.'+side]
+   elif abs(center.x)>.19:
+    side=min(['L','R'],key=lambda x:abs(tgt.data.bones['upperarm01.'+x].head_local.x-center.x))
+    candidates=[n+'.'+side for n in ('clavicle','upperarm01','lowerarm01','wrist')]
+   else:
+    candidates=['spine05','spine03','spine02','spine01']
+   def dist(n):
+    b=tgt.data.bones[n];a=b.head_local;c=b.tail_local;d=c-a
+    return (center-(a+d*max(0,min(1,(center-a).dot(d)/max(1.e-9,d.length_squared))))).length
+   bone=min(candidates,key=dist)
+   for q in comp:bykey[q]=bone
+  parts.append({'vertices':len(comp),'center':list(center),'bone':bone or 'weighted boot'})
+ assert len(parts)>=18
+ rigid_report.append({'name':'hiveGuard segmented armor','parts':parts})
+ return {i:bykey[keys[i]] for i in used if keys[i] in bykey}
 def mesh_weight(m,vi,rigid):
+ if m['name']=='hiveGuard' and vi in rigid:return [(rigid[vi],1)]
  ref=srcdata['refs'][m['name']]
  if ref['type']=='head':return [('head',1)]
  if ref['type']=='body':return normalize(allw[ref['refs'][vi]])
@@ -158,7 +194,7 @@ for index,m in enumerate(source_meshes):
  for face in me.polygons:face.use_smooth=True
  me.materials.append(mats[m['texture']]);ob=bpy.data.objects.new(m['name'],me);bpy.context.collection.objects.link(ob)
  for n in keep:ob.vertex_groups.new(name=n)
- rigid=accessory_bindings(m,used) if srcdata['refs'][m['name']]['type']=='rigid' else {}
+ rigid=armor_bindings(m,used) if m['name']=='hiveGuard' else accessory_bindings(m,used) if srcdata['refs'][m['name']]['type']=='rigid' else {}
  for i,v in enumerate(used):
   ws=mesh_weight(m,v,rigid)
   for n,w in ws:ob.vertex_groups[n].add([i],w,'REPLACE')

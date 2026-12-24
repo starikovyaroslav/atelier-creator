@@ -19,6 +19,12 @@ def is_garment(name):return any(n.startswith(('hive','maleCoat','casual','leathe
 for pb in t.pose.bones:pb.matrix_basis=Matrix.Identity(4)
 bpy.context.view_layer.update()
 for img in bpy.data.images:
+ # When a derived role is staged in a copied workdir, use its explicitly
+ # staged source atlas rather than a stale absolute path in the .blend.
+ atlas=P/pathlib.Path(img.filepath).name
+ if atlas.is_file() and atlas.name.startswith('atelier_mat_') and atlas.suffix=='.png':
+  if img.packed_file:img.unpack(method='REMOVE')
+  img.filepath=str(atlas.resolve());img.reload()
  cap=512 if quality and (img.name.startswith('atelier_mat_00') or any(img.name.startswith(n) and any(m in ('hiveWorker','hiveOfficerMale','hiveOfficerFemale','hiveTrader','hiveRobe','robot-head','hiveGuard') for m in r['meshes']) for n,r in roleinfo.items()) or (not metadata and img.name.startswith('atelier_mat_03'))) else 256
  if img.size[0]>cap or img.size[1]>cap:
   w,h=img.size;factor=min(cap/w,cap/h);img.scale(round(w*factor),round(h*factor))
@@ -67,6 +73,23 @@ if quality:
  unused=[v for v in bm.verts if not v.link_faces]
  if unused:bmesh.ops.delete(bm,geom=unused,context='VERTS')
  bm.to_mesh(body.data);bm.free();body.data.update()
+ # Guard armor is a layered shell over a true undersuit. Remove only
+ # underlying faces occluded by the original plate surfaces, preserve joints.
+ if metadata and metadata['style']=='shift-guard':
+  inner=next(o for o in clothes if belongs(material_name(o),'hiveGuardBase'))
+  outer=next(o for o in clothes if belongs(material_name(o),'hiveGuard'))
+  trees=[body_occluder(outer)]
+  bm=bmesh.new();bm.from_mesh(inner.data)
+  hide=[f for f in bm.faces if all(inside_body(v.co,trees) for v in f.verts)
+        or(sum(inside_body(v.co,trees) for v in f.verts)>=2 and inside_body(f.calc_center_median(),trees))]
+  quality_details['removedOccludedUndersuitFaces']=len(hide)
+  bmesh.ops.delete(bm,geom=hide,context='FACES')
+  unused=[v for v in bm.verts if not v.link_faces]
+  if unused:bmesh.ops.delete(bm,geom=unused,context='VERTS')
+  bm.to_mesh(inner.data);bm.free();inner.data.update()
+  # Rigid outer plates have a small physical clearance over the undersuit.
+  for v in outer.data.vertices:v.co+=v.normal*.008
+  outer.data.update();quality_details['armorClearanceMeters']=.008
  # Actual hiveWorker garment has a distinct inner shirt component and
  # outer overalls/bib and strap components. Preserve UV-tied geometry,
  # detect connected parts across welded UV seams, remove only physically

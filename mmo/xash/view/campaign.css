@@ -327,3 +327,24 @@ body.shift-consequence-active :is(.arrival-hud,.fps-use,.shift-quick-toast,heade
 .shift-consequence-overlay .arrival-intro-caption{background:transparent;border:0;padding:4px 8px;margin:0;text-shadow:0 2px 5px #000}
 .shift-consequence-overlay .arrival-skip{font-size:12px;padding:6px 10px;margin-top:5px}
 .story-key-details{border:1px solid #65716a;padding:8px;margin:10px 0;color:#dfd1ae}.story-key-details summary{cursor:pointer;padding:6px;font-size:14px}.story-key-details .story-bindings{border:0;margin:4px 0 0;padding:4px}
+
+/* Shift VII desktop gallery. Keep the goal legible against both pools
+   of light, leave the central sightline and the full-screen control free. */
+@media (min-width: 900px) {
+  body[data-shift-gallery-count="6"][data-shift-story-ready="true"] {
+    & header {background: none; padding: 18px 22px; pointer-events: none}
+    & header nav {margin-left: auto; pointer-events: auto}
+    & header > :is(b,.mode) {display: none}
+    & #fullscreen {font-size: 12px; border-radius: 0; padding: 7px 12px;
+      color: #e7dcc6; background: #0e171ad9; border: 1px solid #97774999}
+    & #fullscreen:is(:focus-visible,:hover) {color: #fff3da; border-color: #efbd72}
+    & .arrival-hud {left: 22px; top: auto; bottom: 20px; max-width: min(350px,30vw);
+      padding: 10px 24px 12px 15px; border-left: 2px solid #dfa25d;
+      background: linear-gradient(100deg,#081216f2 4%,#0b151ade 68%,#0b151a00);
+      text-shadow: 0 1px 3px #000}
+    &:has(.shift-quick-toast:not([hidden])) .arrival-hud {visibility: hidden}
+    & .arrival-goal {font-size: clamp(15px,1.14vw,19px); line-height: 1.36;
+      margin: 5px 0 7px; color: #fff2d6}
+    & .arrival-save {font-size: 12px; line-height: 1.35; color: #c0d2cf}
+  }
+}

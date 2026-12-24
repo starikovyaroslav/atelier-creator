@@ -1,0 +1,83 @@
+{
+  "changed": [
+    "xash/campaign.css",
+    "xash/shift/hive_shift_vii_art.bsp"
+  ],
+  "before": {
+    "map": "20f01c7111afd6ff6d22dc9680b5d9e6364a325c250ffd9ca25fb67af0ab4f67",
+    "css": "0a666a542ec0a372a70bddc0dd0137b66b2d586aaee3adc02582b7d6bfe6c2f2",
+    "runtime": "5db0116543be41afab85c3c3a493d883023572466b5b792fbd89bea33db969f3",
+    "wasm": "a633544237384cb527045958677bc270477e51c4455691203259c97e1aa3633a",
+    "inventory": "6248b78aa95d4531d2bcd131ef8910114bf5c7bb8ccf00c5ee51e32ba6b35232",
+    "files": 427,
+    "bspBytes": 2478984,
+    "faces": 12217,
+    "lightmapBytes": 660798,
+    "pointLights": 29,
+    "spotLights": 17,
+    "embeddedPrints": {},
+    "spawnAndGate": [
+      {
+        "model": "*1",
+        "lip": "0",
+        "wait": "-1",
+        "speed": "96",
+        "angle": "-1",
+        "targetname": "hive_shift_story_gate",
+        "classname": "func_door"
+      },
+      {
+        "angle": "90",
+        "origin": "0 -864 40",
+        "classname": "info_player_start"
+      }
+    ]
+  },
+  "after": {
+    "map": "174873c2fc655328bc040bcf2aaf92f59bfa0ddadac172f44cbb3c12d43d3230",
+    "css": "28ab732e9f00617dd66632b87dc5145186d4e2c324b61c71e51a78afbf05c573",
+    "runtime": "5db0116543be41afab85c3c3a493d883023572466b5b792fbd89bea33db969f3",
+    "wasm": "a633544237384cb527045958677bc270477e51c4455691203259c97e1aa3633a",
+    "inventory": "9a80304eaea8d0ef3a6f971cec3410325a387b96708b902cb8fb93fef4014800",
+    "files": 427,
+    "bspBytes": 2738420,
+    "faces": 13026,
+    "lightmapBytes": 686157,
+    "pointLights": 42,
+    "spotLights": 25,
+    "embeddedPrints": {
+      "VII_INLAY": [
+        64,
+        256
+      ],
+      "VII_LINE": [
+        384,
+        96
+      ],
+      "VII_SLIPS": [
+        128,
+        192
+      ],
+      "VII_STACK": [
+        384,
+        96
+      ]
+    },
+    "spawnAndGate": [
+      {
+        "model": "*1",
+        "lip": "0",
+        "wait": "-1",
+        "speed": "96",
+        "angle": "-1",
+        "targetname": "hive_shift_story_gate",
+        "classname": "func_door"
+      },
+      {
+        "angle": "90",
+        "origin": "0 -864 40",
+        "classname": "info_player_start"
+      }
+    ]
+  }
+}

@@ -29,10 +29,10 @@ export class NativeHiveChapter{
   const {target,pose}=proof;this.modal={target:target.id,anchor:pose};
   this.emit({type:'chapter-modal',target:target.id,options:this.domain.options(this.state,target.id).map(a=>({id:a.id,label:a.label}))});return true;
  }
- answer(action){
+ answer(action,proof){
   if(this.paused||!this.modal)return false;
   const prev=this.state.chapter;
-  return this.#commit({type:'choice',chapter:prev,target:this.modal.target,action});
+  return this.#commit({type:'choice',chapter:prev,target:this.modal.target,action,...(proof!==undefined?{proof}: {})});
  }
  train(skill){if(!this.paused||this.modal||!this.domain.train)return false;const next=this.domain.append(this.save,{type:'train',skill});if(!next)return false;if(this.storage&&!this.domain.write(this.storage,next)){this.emit({type:'chapter-error',message:'Сохранение недоступно'});return false;}this.save=next;this.state=this.domain.state(next);this.emit({type:'chapter-training',state:this.state});return true;}
  completeScene(id,mode){if(!this.domain.scene)return false;return this.#commit({type:'scene-complete',id,mode});}

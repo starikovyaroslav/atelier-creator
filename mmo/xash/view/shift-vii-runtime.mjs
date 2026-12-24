@@ -1,11 +1,13 @@
 // Shift VII onboarding: a real native trace opens one grounded conversation
 // or inspection. Only fully implemented verbs are exposed during R1.04/05.
+import {requiresObjectProof} from './shift-object-contract.mjs';
+import {createObjectUI} from './shift-object-ui.mjs';
 import {NativeHiveChapter} from './hive-native-chapter.mjs';
 import {shiftDomain,readShift,newShiftSave,shiftAvailable} from './shift-vii-domain.mjs';
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT} from './native-movement-profile.mjs';
 import layout from './shift-vii-layout.json' with {type:'json'};
 
-const allowed=new Set(['accept','listen','service-access','read-rule']);
+const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy']);
 const domain={...shiftDomain,options:(s,t)=>shiftAvailable(s,t).filter(a=>allowed.has(a.id)),append:(s,e)=>allowed.has(e.action)?shiftDomain.append(s,e):null};
 const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
 const fmt=n=>Number(n).toFixed(3);
@@ -13,12 +15,13 @@ const lines={
  clerk:['Регистратор','Временный наряд даёт право сверить запись, а не пройти ворота. Выберите, откуда начать: очередь, служебная панель или публичный реестр.'],
  worker:['Иво','Я пришёл до сигнала, но мой номер не отразился в ведомости. Копия наряда осталась у меня.'],
  engineer:['Рем','Смотрите на сигнальный узел. Сначала допуск к панели, затем проверка независимой отметки.'],
+ 'public-registry':['Реестр смены','Сравните номер, печать и след последующей правки.'], 'public-archive':['Публичный архив','Найдите независимую архивную запись.'],
  'public-regulation':['Регламент смены','Пайковая ведомость принимается только с действительной печатью и независимой отметкой счётчика. Публичная копия хранится в архиве.']
 };
 export function createShiftRuntime(engine,canvas,{storage=localStorage}={}){
  const body=document.body,command=c=>engine.em.command(c),saved=readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
- let chapter,modal=false,ready=true;
+ let chapter,object=null,modal=false,ready=true;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');
  hud.append(zone,goal,journal);
  const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Кликните для управления');
@@ -43,9 +46,9 @@ export function createShiftRuntime(engine,canvas,{storage=localStorage}={}){
   if(packet.type==='chapter-modal'){
    modal=!!packet.target;
    if(modal){release();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=content[1];choices.replaceChildren();
-    for(const option of packet.options){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>chapter.answer(option.id);choices.append(b);}
+    for(const option of packet.options){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>chapter.answer(option.id,proof));choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else chapter.answer(option.id);};choices.append(b);}
     if(!dialog.open)dialog.showModal();choices.querySelector('button')?.focus();
-   }else if(dialog.open)dialog.close();
+   }else{object?.close();object=null;if(dialog.open)dialog.close();}
   }else if(packet.type==='chapter-error')text.textContent=packet.message;
   update();
  }});

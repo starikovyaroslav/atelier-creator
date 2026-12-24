@@ -1,6 +1,7 @@
 // Working Shift VII domain for native object interaction. The authored graph
 // defines prerequisites; a runtime session supplies the native confirmation.
 // Isolated story save, never replace legacy Arrival/campaign saves in this lab.
+import {requiresObjectProof,verifyObjectProof} from './shift-object-contract.mjs';
 import {ACTIONS,FACTS,SKILLS,PROJECTIONS} from '../design/shift-vii-contract.mjs';
 export const SHIFT_SAVE_KEY='hive.shift-vii.lab.v1';
 export const LABELS=Object.freeze({
@@ -16,7 +17,7 @@ export function shiftAvailable(state,target=null){return state.finished?[]:ACTIO
 function apply(st,e){
  if(e?.type!=='choice'||e.chapter!=='shift-vii')return false;
  const a=shiftAvailable(st,e.target).find(a=>a.id===e.action);
- if(!a||typeof e.target!=='string')return false;
+ if(!a||typeof e.target!=='string'||requiresObjectProof(a.id)&&!verifyObjectProof(a.id,e.proof))return false;
  st.used[a.id]=true;st.facts=[...new Set([...st.facts,...a.facts])].sort();
  // Item records derive from single accepted actions; no secondary currency.
  for(const f of a.facts)if(['entrySlip','workerCopy','witnessCounterCopy','archiveCounterCopy','auditReceipt','permit','rationReceipt'].includes(f))st.items[f]=1;
@@ -29,7 +30,7 @@ export function shiftState(save){
  if(st.facts.some(f=>!FACTS.includes(f))||st.skills.some(s=>!SKILLS.includes(s)))throw Error('Invalid Shift VII state');
  return {...st,projection:st.decision?PROJECTIONS[st.decision]:null};
 }
-export function shiftAppend(save,event){const st=shiftState(save);if(!apply(st,event))return null;return {...save,history:[...save.history,{type:event.type,chapter:event.chapter,target:event.target,action:event.action}]};}
+export function shiftAppend(save,event){const st=shiftState(save);if(!apply(st,event))return null;return {...save,history:[...save.history,{type:event.type,chapter:event.chapter,target:event.target,action:event.action,...(requiresObjectProof(event.action)?{proof:event.proof.map(e=>({...e}))}:{})}]};}
 export function readShift(storage){try{const raw=storage.getItem(SHIFT_SAVE_KEY);if(!raw)return {status:'empty'};const save=JSON.parse(raw);return{status:'ready',save,state:shiftState(save)};}catch{return {status:'invalid'};}}
 export function writeShift(storage,save){try{shiftState(save);storage.setItem(SHIFT_SAVE_KEY,JSON.stringify(save));return true;}catch{return false;}}
 export const shiftDomain=Object.freeze({train:false,state:shiftState,options:shiftAvailable,all:()=>ACTIONS,append:shiftAppend,write:writeShift});

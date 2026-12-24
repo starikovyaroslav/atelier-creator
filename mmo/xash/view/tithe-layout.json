@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "worldId": "hive",
+  "zoneId": "tithe",
+  "map": "hive_tithe",
+  "unitsPerMeter": 36,
+  "bounds": {"x":[-18,18],"y":[0,14],"z":[-24,24]},
+  "spawn": [0,1.1,20],
+  "decks": [
+    {"id":"warehouse","level":0,"name":"Склад","label":"0 м"},
+    {"id":"supervision","level":3,"name":"Дозорный ярус","label":"+3 м"}
+  ],
+  "zones": [
+    {"id":"central-nave","level":0,"x":[-18,18],"z":[-24,24]},
+    {"id":"west-bay","level":0,"x":[-18,-6],"z":[-13,15]},
+    {"id":"east-bay","level":0,"x":[6,18],"z":[-13,15]},
+    {"id":"supervision-deck","level":3,"x":[10,18],"z":[-23,-10]}
+  ],
+  "stair":{"x":[13,15],"zStart":-3,"zEnd":-10,"rise":3,"base":0,"steps":10},
+  "route":{"entry":[0,0,20],"west":[-10,0,9],"east":[10,0,10],"ledger":[0,0,-10],"freight":[0,0,-20],"stairBase":[14,0,-2],"stairTop":[14,3,-11]},
+  "interactions":[
+    {"id":"mara","position":[-10,0,9],"area":"west-bay"},
+    {"id":"cargo-west","position":[-12,0,1.5],"area":"west-bay","prop":"westBox"},
+    {"id":"cargo-east","position":[12,0,1.5],"area":"east-bay","prop":"eastBox"},
+    {"id":"sari","position":[10,0,10],"area":"east-bay"},
+    {"id":"ledger","position":[0,0,-10],"area":"central-nave","prop":"ledger"},
+    {"id":"freight-lift","position":[0,0,-20],"area":"central-nave"}
+  ],
+  "actors":[
+    {"id":"mara","style":"merchant","target":"mara","yaw":0},
+    {"id":"sari","style":"felinid","target":"sari","yaw":0},
+    {"id":"clerk","style":"prefect","position":[2.4,0,-11],"yaw":0},
+    {"id":"shift-worker","style":"worker","position":[-7.5,0,-5.0],"yaw":90},
+    {"id":"watchman","style":"guard","position":[16,3,-17],"yaw":180}
+  ],
+  "heroProps":{
+    "westBox":{"anchor":[-12,0.7,0],"foundation":{"x":[-13,-11],"z":[-1.1,1.0],"y":[0,1.35]}},
+    "eastBox":{"anchor":[12,0.7,0],"foundation":{"x":[11,13],"z":[-1.1,1.0],"y":[0,1.35]}},
+    "ledger":{"anchor":[0,0.8,-11.4],"foundation":{"x":[-1.4,1.4],"z":[-12.1,-10.5],"y":[0,1.35]}}
+  },
+  "notes":"P5 native graybox; authored connected warehouse, physical crates and record counter. No combat or placeholder external game assets."
+}

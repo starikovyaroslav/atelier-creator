@@ -1,15 +1,18 @@
 // Original first production chapter. Stable canonical IDs; coordinates in metres.
 // The native Atrium BSP and its collision/traces are authoritative for movement.
 import {SEAL_CASE,ITEM} from './campaign-content.mjs';
-const target=(id,name,x,z,description,y=4.5)=>Object.freeze({id,name,x,y,z,eye:1.35,range:2.8,description});
+import layout from './atrium-layout.json' with {type:'json'};
+import {interactionPositions} from './zone-contract.mjs';
+const positions=interactionPositions(layout);
+const target=(id,name,description)=>Object.freeze({id,name,...positions[id],eye:1.35,range:2.8,description});
 export const ARRIVAL_TARGETS=Object.freeze({
- clerk:target('clerk','Регистратор',-10,2.8,'Предъявить наряд'),
- worker:target('worker','Иво Грант',-10.9,10.5,'Поговорить с рабочим'),
- terminal:target('terminal','Реестр допуска',-8.9,5.45,'Проверить запись'),
- engineer:target('engineer','Архивный механик Рем',12.15,-7.2,'Поговорить с Ремом',7.5),
- archive:target('archive','Архивный терминал VII',13.95,-6.1,'Открыть архив узла',7.5),
- ration:target('ration','Ведомость пайков VII',-12.40,-8.0,'Сверить и получить паёк'),
- exit:target('exit','Служебный проход',-10,-5.2,'Пройти по пропуску')
+ clerk:target('clerk','Регистратор','Предъявить наряд'),
+ worker:target('worker','Иво Грант','Поговорить с рабочим'),
+ terminal:target('terminal','Реестр допуска','Проверить запись'),
+ engineer:target('engineer','Архивный механик Рем','Поговорить с Ремом'),
+ archive:target('archive','Архивный терминал VII','Открыть архив узла'),
+ ration:target('ration','Ведомость пайков VII','Сверить и получить паёк'),
+ exit:target('exit','Служебный проход','Пройти по пропуску')
 });
 export const ARRIVAL_ITEMS=Object.freeze({...ITEM,testimony:{name:'Свидетельство Иво',description:'Рабочий видел, что запись о смене внесена позже объявления. Учетную ошибку можно подтвердить.',kind:'document'},sealEvidence:{name:'Подтверждённая запись',description:'Журнал VII–17 содержит действительную печать текущей смены.',kind:'document'},auditReceipt:{name:'Сверка узла VII',description:'Сирена и счётчик отмечены до 06:05; задержку до 06:14 создал реестр. Сверка архивного терминала.',kind:'document'},rationReceipt:{name:'Квитанция пайка VII',description:'Наряд зарегистрирован в служебной части посадочной галереи. Получение подтверждено без изменения начисленных кредитов.',kind:'document'}});
 export const ARRIVAL_SEAL_CASE=SEAL_CASE;

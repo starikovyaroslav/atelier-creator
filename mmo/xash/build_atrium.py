@@ -41,6 +41,7 @@ def arch(z,inner,thickness,depth,mat):
         outer.append((x-dy/l*thickness,y+dx/l*thickness))
     return [prism([inner[i],inner[i+1],outer[i+1],outer[i]],z-depth/2,z+depth/2,mat) for i in range(len(inner)-1)]
 def generate(out):
+    subprocess.run(['node',str(ROOT/'validate_zone.mjs'),str(ROOT/'view/atrium-layout.json')],check=True)
     out.mkdir(parents=True,exist_ok=True);textures=out/'atrium-materials';textures.mkdir(exist_ok=True)
     chunks=[];entries=[];manifest=[];pos=12
     for name,source in MATS.items():

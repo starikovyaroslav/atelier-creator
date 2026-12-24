@@ -2,11 +2,7 @@
 // It never overrides movement, performs pathfinding or changes quest state.
 import layout from './atrium-layout.json' with {type:'json'};
 import {ARRIVAL_TARGETS as T} from './arrival-content.mjs';
-export const DECKS=Object.freeze([
- {id:'cargo',level:0,name:'Грузовой',label:'0 м'},
- {id:'landing',level:4.5,name:'Посадочный',label:'+4,5 м'},
- {id:'service',level:7.5,name:'Сервисный',label:'+7,5 м'}
-]);
+export const DECKS=Object.freeze(layout.decks.map(d=>Object.freeze({...d})));
 const ZONE_LABELS={'lower-cargo':'Грузовая зона','arrival-landing':'Посадочная галерея','checkpoint':'Контроль','crossing':'Мост','service-landing':'Лестничный подход','upper-service':'Сервисный ярус','upper-bridge':'Верхний мост'};
 const PIN_NAMES={clerk:'Регистратор',worker:'Иво Грант',terminal:'Реестр',engineer:'Механик Рем',archive:'Архивный терминал',ration:'Ведомость пайков',exit:'Служебный проход'};
 export function observedDeck(pose){

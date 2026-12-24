@@ -391,5 +391,172 @@
         ]
       }
     ]
-  }
+  },
+  "decks": [
+    {
+      "id": "cargo",
+      "level": 0,
+      "name": "Грузовой",
+      "label": "0 м"
+    },
+    {
+      "id": "landing",
+      "level": 4.5,
+      "name": "Посадочный",
+      "label": "+4,5 м"
+    },
+    {
+      "id": "service",
+      "level": 7.5,
+      "name": "Сервисный",
+      "label": "+7,5 м"
+    }
+  ],
+  "interactions": [
+    {
+      "id": "clerk",
+      "position": [
+        -10,
+        4.5,
+        2.8
+      ],
+      "area": "checkpoint"
+    },
+    {
+      "id": "worker",
+      "position": [
+        -10.9,
+        4.5,
+        10.5
+      ],
+      "area": "arrival-landing"
+    },
+    {
+      "id": "terminal",
+      "position": [
+        -8.9,
+        4.5,
+        5.45
+      ],
+      "area": "arrival-landing"
+    },
+    {
+      "id": "engineer",
+      "position": [
+        12.15,
+        7.5,
+        -7.2
+      ],
+      "area": "upper-service"
+    },
+    {
+      "id": "archive",
+      "position": [
+        13.95,
+        7.5,
+        -6.1
+      ],
+      "area": "upper-service",
+      "prop": "archive"
+    },
+    {
+      "id": "ration",
+      "position": [
+        -12.4,
+        4.5,
+        -8.0
+      ],
+      "area": "arrival-landing",
+      "prop": "ration"
+    },
+    {
+      "id": "exit",
+      "position": [
+        -10,
+        4.5,
+        -5.2
+      ],
+      "area": "arrival-landing"
+    }
+  ],
+  "actors": [
+    {
+      "id": "clerk",
+      "style": "prefect",
+      "target": "clerk",
+      "yaw": 0
+    },
+    {
+      "id": "worker",
+      "style": "worker",
+      "target": "worker",
+      "yaw": 0
+    },
+    {
+      "id": "queue1",
+      "style": "worker",
+      "position": [
+        -11.2,
+        4.5,
+        8.15
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "queue2",
+      "style": "worker",
+      "position": [
+        -10.0,
+        4.5,
+        6.3
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "queue3",
+      "style": "merchant",
+      "position": [
+        -10.4,
+        4.5,
+        12.7
+      ],
+      "yaw": 180
+    },
+    {
+      "id": "guard",
+      "style": "guard",
+      "position": [
+        -7.1,
+        4.5,
+        4.7
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "cargo",
+      "style": "worker",
+      "position": [
+        1.5,
+        0,
+        -9
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "upper",
+      "style": "enginseer",
+      "position": [
+        12.8,
+        7.5,
+        -9
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "engineer",
+      "style": "enginseer",
+      "target": "engineer",
+      "yaw": 90
+    }
+  ]
 }

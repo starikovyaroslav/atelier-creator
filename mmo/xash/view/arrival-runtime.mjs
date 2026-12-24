@@ -1,3 +1,5 @@
+import layout from './atrium-layout.json' with {type:'json'};
+import {actorRoster as authoredRoster} from './zone-contract.mjs';
 import {activateRationStatus} from './atrium-hero.mjs';
 // Native first-person arrival runtime. Engine supplies movement and collision;
 // chapter handles the narrative and UI consumes snapshots. No DOM game rules.
@@ -24,17 +26,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  const release=()=>{engine.em.command('hive_arrival_permit 0');engine.em.command('hive_arrival_look 0');for(const cmd of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])engine.em.command(cmd);if(document.pointerLockElement===canvas)document.exitPointerLock();};
  const grab=()=>{if(!ready||modal||inventory||paused)return;canvas.focus();try{canvas.requestPointerLock()?.catch?.(()=>{capture.textContent='Нажмите снова для обзора';});}catch{capture.textContent='Захват мыши недоступен';}};
  capture.addEventListener('click',grab);
- const actorRoster=[
-  ['prefect',T.clerk.x,T.clerk.y,T.clerk.z,0,'clerk'],
-  ['worker',T.worker.x,T.worker.y,T.worker.z,0,'worker'],
-  ['worker',-11.2,4.5,8.15,Math.PI,'queue1'],
-  ['worker',-10.0,4.5,6.3,Math.PI,'queue2'],
-  ['merchant',-10.4,4.5,12.7,Math.PI,'queue3'],
-  ['guard',-7.1,4.5,4.7,0,'guard'],
-  ['worker',1.5,0,-9,0,'cargo'],
-  ['enginseer',12.8,7.5,-9,Math.PI/2,'upper'],
-  ['enginseer',T.engineer.x,T.engineer.y,T.engineer.z,Math.PI/2,'engineer']
- ];
+ const actorRoster=authoredRoster(layout);
  const fs=engine.em.FS,models=new Map();const dir='/rodir/valve/models/hive';fs.mkdirTree(dir);
  const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Пресеты жителей недоступны');return r.json();});
  for(const style of new Set(actorRoster.map(a=>a[0]))){
@@ -189,9 +181,10 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   const caption=el('div','arrival-intro-caption',ARRIVAL_INTRO.cues.waiting);
   const skip=el('button','arrival-skip',ARRIVAL_INTRO.skipLabel);skip.type='button';body.append(caption,skip);
   let skipped=false;skip.addEventListener('click',()=>{skipped=true;});
-  const scene=new NativeLiftScene(ARRIVAL_INTRO,performance.now());let cameraSet=false,cameraSamples=0,lastActors=-Infinity;
+  let scene=null,cameraSet=false,cameraSamples=0,lastActors=-Infinity;
   await new Promise(resolve=>{
    function frame(now){
+    if(!scene)scene=new NativeLiftScene(ARRIVAL_INTRO,now);
     if(!skipped)queryLift(now,ARRIVAL_INTRO.liftPollMs);
     const frameState=scene.step(now,liftMotion,{skip:skipped,liftStarted});
     if(frameState.start)startLift();if(frameState.brake)brakeLift();

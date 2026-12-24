@@ -55,3 +55,30 @@ weighted proof in WASM, actual source licence and playback measured; if
 not feasible with GoldSrc/WebXash, isolate already-researched renderer
 alternative and ask owner to decide on engine path, not quietly migrate.
 Actual R3 reference visual gates and physical GPU/human gates remain open.
+
+## Actual imported animation source
+Retrieved CC0 UAL free Standard glTF mirror at
+https://github.com/J-Ponzo/gltf-universal-animation-library/tree/e24c23cf2a1323488a3faa226ea7ea21f644b73e
+(the mirror identifies 2025-06-10 original itch release, contains CC0 license;
+official pack page independently confirms CC0). Pin exact files:
+- AnimationLibrary_Godot_Standard.gltf
+  0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765
+- AnimationLibrary_Godot_Standard.bin
+  6e65377d81558333c4093dbb144a48fd19019343d82b1a3a7992a98ec0e0543c
+
+Blender 4.3.2 native glTF import succeeded, 53 actual bones, 12 sampled
+noncombat clips (idle, ordinary/formal walk, jog, crouch, talking,
+interact, fixing kneeling, sitting enter/idle/exit). Each source action
+evaluated on its existing rig, nine actual joint-world samples per action,
+nonzero body motion. Report SHA256
+de36878e18a251bc0962664ed03fa2a9b371c2671112b44f7d72441c6e281da2.
+This is import/pipeline proof, not retargeted or native gameplay. Existing
+ready options: https://threejs.org/docs/pages/module-SkeletonUtils
+retargetClip and https://github.com/Mesh2Motion/mesh2motion-app . MakeHuman
+MPFB provides actual automatic rig and weights:
+https://static.makehumancommunity.org/mpfb/docs/characters/rig.html .
+Source metadata extraction in snapshot now uses actual MakeHuman CC0 joint
+marker refs from same pinned source, not helmet/garment extents. Existing
+v7 Studio exporter still untouched; do not ship another hand-authored gait.
+Next one-character native weighted/retarget proof, fix clip timing and
+transition, then scale roster.

@@ -1,6 +1,7 @@
 // Copy the live, already-deformed visible character only. Keep the editor's
 // morphs, attachment fitting, wardrobe masks, and material state authoritative.
 import * as THREE from 'three';
+import jointRefs from './makehuman-joint-refs.json' with {type:'json'};
 
 export const TEXTURE_SIZE = 256;
 export const HIVE_UNITS_PER_METER = 36;
@@ -80,6 +81,20 @@ export function captureGoldSrcSnapshot(scene,{textureSize=TEXTURE_SIZE}={}) {
   scene.character.updateWorldMatrix(true,true);
   const localRoot=new THREE.Matrix4();if(scene.character.parent)localRoot.copy(scene.character.parent.matrixWorld).invert();
   const meshes=[], textures=[], texIds=new Map();
+  // The MakeHuman joint marker vertices are part of the original 19k
+  // anatomy topology and remain available after body/wardrobe morphs.
+  // Never derive the skeleton from helmet/coat/pauldron bounding boxes.
+  let anatomy=null;
+  if(scene.source&&scene.body&&scene.data?.source===jointRefs.sourceRevision){
+    const matrix=localRoot.clone().multiply(scene.body.matrixWorld),joints={},tmp=new THREE.Vector3();
+    for(const [name,ids] of Object.entries(jointRefs.joints)){
+      let x=0,y=0,z=0;
+      for(const id of ids){x+=scene.source[id*3];y+=scene.source[id*3+1];z+=scene.source[id*3+2];}
+      tmp.set(x/ids.length*scene.scale,(y/ids.length-scene.floor)*scene.scale+.065,z/ids.length*scene.scale).applyMatrix4(matrix);
+      joints[name]=[-tmp.x*HIVE_UNITS_PER_METER,tmp.z*HIVE_UNITS_PER_METER,(tmp.y-(scene.worldAvatar?0:.065))*HIVE_UNITS_PER_METER];
+    }
+    if(Object.values(joints).every(a=>a.every(Number.isFinite)))anatomy={joints,height:scene.height*HIVE_UNITS_PER_METER};
+  }
   scene.character.traverseVisible(object=>{
     if(!object.isMesh||!object.geometry.attributes.position)return;
     const g=object.geometry, sourcePos=g.attributes.position,sourceNorm=g.attributes.normal,sourceUv=g.attributes.uv;
@@ -112,5 +127,5 @@ export function captureGoldSrcSnapshot(scene,{textureSize=TEXTURE_SIZE}={}) {
     }
   });
   if(!meshes.length)throw new Error('У персонажа нет видимой геометрии');
-  return {version:1,state:{...scene.currentState},meshes,textures};
+  return {version:1,state:{...scene.currentState},meshes,textures,...(anatomy?{anatomy}:{})};
 }

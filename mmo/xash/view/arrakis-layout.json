@@ -1,0 +1,20 @@
+{
+ "version":1,"worldId":"arrakis","zoneId":"basin","map":"arrakis_basin","unitsPerMeter":36,
+ "bounds":{"x":[-45,45],"y":[0,34],"z":[-62,46]},"spawn":[0,1.1,36],
+ "decks":[{"id":"basin-floor","level":0,"name":"Каменная терраса","label":"Плато"}],
+ "zones":[{"id":"terrace","level":0,"x":[-45,45],"z":[-62,46]}],
+ "route":{"entry":[0,0,36],"water":[-13,0,26],"guide":[13,0,25],"shelter":[-18,0,8],"lookout":[0,0,-7],"station":[18,0,-12],"exit":[0,0,-24]},
+ "interactions":[
+ {"id":"water","position":[-13,0,26],"area":"terrace","prop":"waterRack"},
+ {"id":"guide","position":[13,0,25],"area":"terrace"},
+ {"id":"shelter","position":[-18,0,8],"area":"terrace"},
+ {"id":"lookout","position":[0,0,-7],"area":"terrace"},
+ {"id":"station","position":[18,0,-12],"area":"terrace","prop":"station"},
+ {"id":"exit","position":[0,0,-24],"area":"terrace"}],
+ "actors":[{"id":"guide","style":"worker","target":"guide","yaw":0},{"id":"waterkeeper","style":"merchant","position":[-16,0,27],"yaw":0},{"id":"surveyor","style":"default","position":[20,0,-10],"yaw":15}],
+ "heroProps":{
+ "waterRack":{"anchor":[-13,0.8,24.6],"foundation":{"x":[-14.5,-11.5],"z":[23.8,25.3],"y":[0,1.35]}},
+ "station":{"anchor":[18,0.8,-13.4],"foundation":{"x":[16.5,19.5],"z":[-14.3,-12.7],"y":[0,1.35]}}
+ },
+ "worm":{"path":[[-33,-9,-47],[-26,-6,-46],[-15,3,-45],[0,12,-44],[12,14,-46],[22,7,-49],[32,-8,-51]],"durationMs":14000,"safeObservationZ":-7,"sandBoundaryZ":-29}
+}

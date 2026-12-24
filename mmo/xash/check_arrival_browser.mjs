@@ -268,7 +268,7 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
   assert.equal(await p.locator('body').getAttribute('data-arrival-ration-ready'),'false');
   await walkTo(-360,210,15);await walkTo(-406,288,14);await face('ration');
   await p.screenshot({path:out+'/ration-counter.png',timeout:60000});
-  await p.keyboard.press('e');await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:30000});
+  for(let i=0;i<5;i++){await face('ration');await p.keyboard.press('e');if(await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:1800}).then(()=>true,()=>false))break;}await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:30000});
   assert.match(await p.locator('.arrival-dialog-title').textContent(),/ПАЁК VII/);
   assert.match(await p.locator('.arrival-archive-table').textContent(),approach==='witness'?/паёк выдан/:/паёк удержан/);
   await p.getByRole('button',{name:/Чужой наряд/}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/Получатель/);

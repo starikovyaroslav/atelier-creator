@@ -1,0 +1,24 @@
+{
+  "scope": "Actual native load and idle sequence on limited QA entity spawn; NOT art signoff",
+  "reportSha256": "339159b79ecab6c2c13e95cc8b0d6abf4601900104b783c955e66bc7823dccaf",
+  "modelSha256": "0005165c6ff7d41a51acfbd5565dd4de4fac303f4f059a9ada531e789ba13862",
+  "fixtureBspSha256": "5c3ecc6c5113821e74699b7b08e8e03d37bd79de6f13193999fd98eb8cf976c3",
+  "positions": [
+    2.095092737863151,
+    2.095092737863151,
+    2.095092737863151
+  ],
+  "sequence": [
+    0,
+    0,
+    0
+  ],
+  "shots": {
+    "frame-0.png": "db00cf5d5d86e676aca1e1d64dc0b963d33e831a3b727ad08027208fb883dd44",
+    "frame-1.png": "15915d43ef5bc60c0859b7a8de1e5e5bcfaee76313026c54734b5132bd98a919",
+    "frame-2.png": "c9e766bb7e2f9568e4c728dc82194901f1a93fd5438aa43c856b8fff28ae94ef"
+  },
+  "nativeStatus": "pass",
+  "visualStatus": "fail",
+  "visualFinding": "Actual camera shows shredded armor/undersuit on upper arms, thighs and knees; substantial skin patches remain, silhouette and readability not acceptable. Do not mark R3 complete."
+}

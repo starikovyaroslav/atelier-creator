@@ -877,3 +877,31 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   Rebuild v14 candidate JS from current source, preserve exact native
   assets and manifest. Mechanic full route and migrated save still need
   native verification before v14 promotion.
+
+### P5 · Native chapter build candidate · 24 Dec 01:25 UTC
+
+- Source commits `01f906e` (native Tithe runtime, trace-only interactions, durable
+  transition from a validated completed Arrival) and `64c7a88` (Vox, Verdict,
+  Epilogue). All four chapter BSPs built with pinned VHLT. No leak files;
+  distinct warehouse nave, machine hall with relay stair, council chamber
+  and residential square. Four complete chapter action graphs and native
+  anchors; four original scene layouts are now in the loader. Five authored
+  evidence/repair challenges reject incorrect answers before the action is
+  committed. Outcome-specific epilogue dialogue reads saved decisions.
+- Current v16 candidate private local only (274 files); Site remains verified
+  v13. Native SDK rebuilt for marked single-player authored maps, does not
+  widen external demo fallback. Initial real Tithe browser smoke proved the
+  standalone game, BSP and normal-map assets loaded but discovered production
+  `-dev 0` suppresses the connection marker required by the native loader.
+  Keep diagnostics enabled for original story and chapters; repeat real
+  default-URL smoke *without* `debug=1` to prove that fix.
+- P4 full technique smoke reached registration, then software-rendered test
+  path overshot into the queue railing. Added a centered approach waypoint.
+  Migration smoke passed v2→v4, native gate, native visible permit and reached
+  ration counter; first E trace did not open the dialogue at that frame.
+  Added bounded re-aim/retry in the harness; need repeat through completion
+  and Continue. Do not call these full passes or promote v14 on this basis.
+  All 27 arrival unit tests + 4 chapter domain/native-adapter tests still pass.
+- Next: native default Tithe route and save + all three new zones, real transitions,
+  optional branch, native relay stair, ending; then P4 replay with corrected
+  steps and P6 visual/cinematic pass. No claim of finished P5 or 2–4h gameplay.

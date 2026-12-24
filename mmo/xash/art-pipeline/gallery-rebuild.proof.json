@@ -1,0 +1,32 @@
+{
+  "scope": "Rebuilt gallery candidate on the preserved industrial native cast; not a release, visual review and route QA remain separate. Earlier corrected guard and trader binaries are not present in this restored build.",
+  "sourceCommit": "d887bc1b0944cdf5129bffba8e313a1b0f2bd308",
+  "nativeMapSha256": "20f01c7111afd6ff6d22dc9680b5d9e6364a325c250ffd9ca25fb67af0ab4f67",
+  "runtimeSha256": "7db41aad77bb85f0639ae19e4aff3e59247ff8286aff7a7e121394761c9cabeb",
+  "inventoryEntries": 427,
+  "inventorySha256": "1069cda27f462eaab81d60a34307519dd16b36f2b48c52b339a96db8fa4dac13",
+  "galleryModels": [
+    {
+      "id": "ph_toolchest",
+      "file": "ph_toolchest.mdl",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/metal_tool_chest",
+      "bytes": 362352,
+      "sha256": "5814b61956b0e9e6067e91b0b39bae36ebfc06702840f651ef5864fe7ccb2cdb"
+    },
+    {
+      "id": "ph_commode",
+      "file": "ph_commode.mdl",
+      "license": "CC0",
+      "source": "https://polyhaven.com/a/GothicCommode_01",
+      "bytes": 339888,
+      "sha256": "836870579794677f5e48f490007c2355d8432a2e70921c804580595b70d95b61"
+    }
+  ],
+  "nativeMaterialProofSha256": "6d76f5f8195ca597769bfced7f4edfb8ee0671e2f9a1fa8b578f3f19d2e8e70c",
+  "materialResponses200": 40,
+  "nativeGalleryCount": 6,
+  "nativeErrors": [],
+  "sourceMatchedBothProps": true,
+  "screenshotSha256": "606e0d8029061850de52d17d34c24bdd760a79be0968f5d04bb692e4e34347c0"
+}

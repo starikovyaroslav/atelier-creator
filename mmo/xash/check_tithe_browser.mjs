@@ -37,7 +37,7 @@ try{
  await walkTo(0,36*2);
  await talk('ledger','Исправить ведомость без обвинения');
  await p.keyboard.press('i');await p.locator('.arrival-journal:not([hidden])').waitFor();await shot('journal');await p.keyboard.press('Escape');await grab();
- await talk('freight-lift','Перейти к вокс-узлу',true);
+ await walkTo(4*36,8*36);await walkTo(4*36,18*36);await talk('freight-lift','Перейти к вокс-узлу',true);
  const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.production.v1')));
  assert.deepEqual(stored.history.map(e=>e.action),['open-tithe','inspect-west','hear-sari','inspect-east','tithe-bargain','tithe-depart']);
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);

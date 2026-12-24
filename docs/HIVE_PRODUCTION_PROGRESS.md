@@ -944,3 +944,24 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   visual consequences and real hardware QA still outstanding.
 - Site remains owner-only v13. New candidates are local until real native
   validation of their exact bytes; no redistribution of original HL files.
+
+### P4 regression closed; P6/P7 test candidate · 24 Dec 01:38 UTC
+
+- Mechanic legal full native replay **PASS** on v17: independent technical
+  archive puzzle (both wrong steps rejected), XP-earned communication
+  training, actual staircase/queue gate, permit, ration ledger, exit,
+  Continue; zero external requests/errors/sockets. The updated migration
+  witness report is also PASS. Four skills have observed routes; P4
+  mechanics complete for the approved scope.
+- `eb700f2`: mounted original native sector heraldry and task lanterns in
+  later chapters; three distinct epilogue notice models and resident/guard
+  roster choices sourced from the saved verdict. v17 visual Tithe replay
+  confirmed launch and first five actions after scene/hero integration;
+  direct automated route to lift hit the intentionally solid front desk.
+  Correct the browser harness to walk around the desk (not alter physical
+  collision). v19 adds native-position journal schematics to all maps and
+  disables the debug notify overlap/version label during gameplay.
+- v19 package now includes both worlds, exact native assets and runtime.
+  Real Arrakis smoke launched; next prove native sand/sky, actual visible
+  head/segments, safe scene completion, separate saves, final choices,
+  then second route/skip and v19 Hive regression + QA. Site still v13.

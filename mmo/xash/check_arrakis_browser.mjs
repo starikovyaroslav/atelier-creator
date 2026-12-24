@@ -32,8 +32,8 @@ try{
  await p.goto(new URL('/xash/?world=arrakis',base).href);
  await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrakisReady==='true'&&document.body.dataset.nativePose,{},{timeout:120000});
  assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');assert.equal(await p.locator('body').getAttribute('data-hive-map'),'arrakis_basin');await grab();await shot('arrakis-entry');console.log('ARRAKIS_READY',await pose());
- await use('water','Получить две меры воды');
- await walkTo(-5*36,-36*34);await walkTo(13*36,-36*34);await use('guide','Выслушать проводника');
+ await walkTo(0,-34*36);await walkTo(-13*36,-34*36);await use('water','Получить две меры воды');
+ await walkTo(-13*36,-36*34);await walkTo(-5*36,-36*34);await walkTo(13*36,-36*34);await use('guide','Выслушать проводника');
  await walkTo(0,-36*19);await walkTo(-18*36,-36*17);
  await use('shelter','Идти по камню и выбрать тень');
  await walkTo(0,0);await use('lookout','Наблюдать Шай-Хулуда с каменного уступа',[],true);

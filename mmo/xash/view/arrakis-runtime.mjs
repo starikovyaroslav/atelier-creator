@@ -1,3 +1,4 @@
+import {createZoneJournalMap} from './hive-zone-map.mjs';
 import layout from './arrakis-layout.json' with {type:'json'};
 import {NativeHiveChapter} from './hive-native-chapter.mjs';
 import {arrakisState,arrakisOptions,arrakisAppend,writeArrakis,ARRAKIS_ACTIONS} from './arrakis-state.mjs';
@@ -49,7 +50,7 @@ export async function createArrakisRuntime(engine,canvas,save,storage=localStora
   if(e.type==='chapter-state'){saved.textContent='Сохранено';if(e.state.scenePending&&!e.state.sceneSeen&&!scene&&e.state.used['observe-worm'])observeWorm();if(e.state.finished){show('finish','Экспедиция завершена',e.state.decision==='community'?'Вода распределена общине. Были сохранены люди, а не только отчёт.':'Резерв остался экспедиции. Следующая смена получит запас.');close.hidden=true;button('Главное меню',()=>location.assign('/'));}update();}
   if(e.type==='chapter-error')feedback.textContent=e.message;
  }});
- function journal(){show('journal','Маршрут экспедиции','Вода: '+chapter.state.water+' меры. Расход только на выбранном маршруте.');for(const text of [currentGoal(),chapter.state.route==='shade'?'Путь: тень':chapter.state.route==='direct'?'Путь: прямая дорога':'Путь ещё не выбран'])choices.append(el('p','',text));close.focus();}
+ function journal(){const pose=chapter.motion.current(),targets=chapter.targets();show('journal','Маршрут экспедиции','Вода: '+chapter.state.water+' меры. Расход только на выбранном маршруте.');choices.append(createZoneJournalMap(layout,pose,targets));for(const text of [currentGoal(),chapter.state.route==='shade'?'Путь: тень':chapter.state.route==='direct'?'Путь: прямая дорога':'Путь ещё не выбран'])choices.append(el('p','',text));close.focus();}
  function pause(){show('pause','Пауза','Экспедиция сохранена.');button('Продолжить',dismiss);button('Маршрут',journal);button('Главное меню',()=>location.assign('/'));close.focus();}
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;command('hive_arrival_look '+(locked&&!menu&&!modal&&!scene?'1':'0'));if(wasLocked&&!locked&&!menu&&!modal&&!scene)pause();wasLocked=locked;update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});

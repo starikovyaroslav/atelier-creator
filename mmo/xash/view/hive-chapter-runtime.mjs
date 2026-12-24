@@ -1,3 +1,4 @@
+import {createZoneJournalMap} from './hive-zone-map.mjs';
 import {CHAPTER_INTROS,chapterSceneSample} from './hive-chapter-scenes.mjs';
 import {chapterDialogue,CHAPTER_CHALLENGES} from './hive-dialog-content.mjs';
 import {NativeHiveChapter} from './hive-native-chapter.mjs';
@@ -66,7 +67,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
   for(const [i,label] of step.options.entries())button(label,()=>{if(i!==step.correct){feedback.textContent='Сверьте показание с записью выше.';return;}challenge(action,index+1);});
   (choices.querySelector('button')??close).focus();
  }
- function journal(){const p=chapter.state.progress;show('journal','Личное дело',currentGoal());paragraph.textContent+='  •  '+p.credits+' кр.  •  '+p.xp+' ОП';const records=el('div','arrival-archive-ledger');for(const a of HIVE_CHAPTER_INDEX[layout.zoneId].actions.filter(a=>chapter.state.used[a.id]))records.append(el('p','', '✓ '+a.label));choices.append(records);close.focus();}
+ function journal(){const p=chapter.state.progress,pose=chapter.motion.current(),targets=chapter.targets();show('journal','Личное дело',currentGoal());paragraph.textContent+='  •  '+p.credits+' кр.  •  '+p.xp+' ОП';choices.append(createZoneJournalMap(layout,pose,targets));const records=el('div','arrival-archive-ledger');for(const a of HIVE_CHAPTER_INDEX[layout.zoneId].actions.filter(a=>chapter.state.used[a.id]))records.append(el('p','', '✓ '+a.label));choices.append(records);close.focus();}
  function pause(){show('pause','Пауза','Наряд и решения сохраняются после каждого действия.');button('Продолжить',dismiss);button('Журнал',journal);button('Главное меню',()=>location.assign('/xash/?atrium=1&story=1'));close.focus();}
  const rawRoster=actorRoster(layout),roster=layout.zoneId!=='epilogue'?rawRoster:rawRoster.map(a=>a[5]==='resident-b'&&chapter.state.decisions.verdict==='order'?Object.freeze(['guard',...a.slice(1)]):a),models=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';fs.mkdirTree(dir);
  const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет моделей жителей');return r.json();});

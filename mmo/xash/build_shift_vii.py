@@ -135,6 +135,38 @@ def generate(out,materials,story=False,art=False):
         for x in (-5.45,5.45):
             for za,zb in [(10.8,17.0),(-5.5,-2.0)]:
                 B([x-.20,x+.20],[za,zb],[0,.028],'AT_MARK')
+        # Three distinctive monumental focal silhouettes instead of a
+        # repeated box corridor. The central fan is well above the walkable
+        # gate; machine and record banks remain wall-integrated.
+        center_y=9.05;fan_z=-7.98
+        B([-4.65,4.65],[-8.18,-7.84],[7.3,12.15],'AT_IRON')
+        for i in range(12):
+            a=i*math.tau/12;b=(i+1)*math.tau/12
+            poly=[(math.cos(a)*2.72,center_y+math.sin(a)*2.72),(math.cos(b)*2.72,center_y+math.sin(b)*2.72),(math.cos(b)*2.31,center_y+math.sin(b)*2.31),(math.cos(a)*2.31,center_y+math.sin(a)*2.31)]
+            detail.append(prism(poly,fan_z+.14,fan_z+.45,'AT_STEEL'))
+            if i%2==0:
+                theta=a+.13;u,v=math.cos(theta),math.sin(theta);nx,ny=-v*.20,u*.20
+                blade=[(u*.20+nx,center_y+v*.20+ny),(u*2.28+nx,center_y+v*2.28+ny),(u*2.22-nx,center_y+v*2.22-ny),(u*.20-nx,center_y+v*.20-ny)]
+                detail.append(prism(blade,fan_z+.50,fan_z+.67,'AT_IRON'))
+        hub=[(math.cos(i*math.tau/8)*.50,center_y+math.sin(i*math.tau/8)*.50) for i in range(8)]
+        detail.append(prism(hub,fan_z+.52,fan_z+.78,'AT_BRASS'))
+        for x in (-3.75,3.75):
+            B([x-.23,x+.23],[-7.81,-7.46],[7.62,11.9],'AT_RIB')
+            B([x-.07,x+.07],[-7.44,-7.35],[8.0,11.36],'AT_COOL')
+        # Service transformer assembly beside, not on, the panel approach.
+        B([17.15,17.82],[-5.95,-2.22],[.1,6.13],'AT_IRON')
+        for z in (-5.72,-4.10,-2.48):
+            B([16.88,17.30],[z-.21,z+.21],[.2,6.15],'AT_STEEL')
+            B([16.78,16.90],[z-.12,z+.12],[2.0,5.3],'AT_COOL')
+        for y in (1.15,3.35,5.72):
+            B([16.78,17.28],[-5.97,-2.20],[y,y+.11],'AT_RAIL')
+        # Archive's repeated narrow records alcoves with barred reveals and
+        # small light strips, all outside the public staircase route.
+        for z in (-5.8,-3.8,-1.8):
+            B([-17.95,-17.28],[z-.57,z+.57],[3.02,5.98],'AT_IRON')
+            B([-17.26,-17.15],[z-.45,z+.45],[5.0,5.15],'AT_LIGHT')
+            for k in (-.38,-.12,.12,.38):
+                B([-17.22,-17.13],[z+k-.036,z+k+.036],[3.2,4.92],'AT_RAIL')
         # Public archive: coppergrey rail accents, upper inset records bays and
         # repeatable storage alcoves along the outer wall, never across stairs.
         for z in (-5.8,-3.8,-1.8,4.6,10.8,15.0,20.5):
@@ -180,7 +212,7 @@ def generate(out,materials,story=False,art=False):
     if art:
         # Restrained fill plus real spotlights from visible fixtures. The
         # same world collision and target locations are maintained.
-        lights=[(0,21,5,'91 113 119',200),(0,12,8,'94 116 122',145),(0,2,5.8,'147 129 99',235),(-2.4,1.7,3.4,'249 194 112',390),(2.4,1.7,3.4,'249 194 112',390),(-5,4,5.3,'182 139 91',120),(5,4,5.3,'168 139 104',120),(-13,13,4,'133 198 200',290),(-13,3,6.8,'132 198 183',325),(-13,-3,6.8,'107 168 164',290),(12,12,4.4,'132 185 211',240),(14,-3,3.8,'116 204 171',440),(0,-6,5.4,'222 160 81',245),(0,-12,6,'138 153 142',210),(-4,-15,4,'252 210 140',430),(0,-23,5,'128 174 200',240)]
+        lights=[(0,21,5,'91 113 119',200),(0,12,8,'94 116 122',145),(0,2,5.8,'147 129 99',235),(-2.4,1.7,3.4,'249 194 112',390),(2.4,1.7,3.4,'249 194 112',390),(-5,4,5.3,'182 139 91',120),(5,4,5.3,'168 139 104',120),(-13,13,4,'133 198 200',290),(-13,3,6.8,'132 198 183',325),(-13,-3,6.8,'107 168 164',290),(12,12,4.4,'132 185 211',240),(14,-3,3.8,'116 204 171',440),(0,-6,5.4,'222 160 81',245),(0,-6.8,10.6,'115 175 195',360),(0,-12,6,'138 153 142',210),(-4,-15,4,'252 210 140',430),(0,-23,5,'128 174 200',240)]
         spots=[((0,11.8,6.60),(0,12,0),'165 219 231',1400),((0,20.8,6.60),(0,20,0),'174 214 225',1250),((0,3.2,6.60),(0,2,0),'252 204 132',1250),((-13,3,6.4),(-12,.3,3),'133 208 200',1000),((14,-3,5.1),(14,-3.9,0),'122 220 201',1150),((-4,-15,5.5),(-4,-15,0),'255 203 125',1200)]
         for i,(origin,target,color,power) in enumerate(spots):
             name='shift_spot_'+str(i)

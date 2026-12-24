@@ -43,9 +43,12 @@ struct ChapterLamp{bool present=false;float origin[3]={};float radius=0;unsigned
 ChapterLamp chapterLamps[8];float chapterLightLastReport=-100;
 bool arrivalLookMode=false,arrivalLookEnabled=false;float arrivalLookAfter=0;
 float lastLabTelemetry=-1;
+float cameraReportTime=-100;
+bool storyThirdPerson=false;
+float localActorPos[3]={},localActorYaw=0,localActorSpeed=0,localActorPhase=0,cameraDistance=0;
 float labFrameMs[120]={};int labFrameCount=0;
 float labEye[3]={},labAngles[3]={};
-constexpr int kMaxAtriumPuffs=18;
+constexpr int kMaxAtriumPuffs=36;
 struct AtriumPuff { float born=-100,life=0,origin[3]={},vel[3]={},scale=1; };
 AtriumPuff puffs[kMaxAtriumPuffs];
 cl_entity_t puffEntities[kMaxAtriumPuffs]={};
@@ -93,6 +96,7 @@ template<class... A> void hiveTelemetry(const char* format,A... args){
 #endif
 }
 
+void cameraMode(){if(!labEnabled||gEngfuncs.Cmd_Argc()!=2)return;storyThirdPerson=std::strcmp(arg(1),"1")==0;}
 void ping(){gEngfuncs.Con_Printf("HIVE_RENDER_BRIDGE_V1\n");}
 void begin(){staged=Frame();collecting=true;}
 void actorTo(bool persistent){
@@ -298,22 +302,23 @@ void drawArrakisDust(){
     const float now=gEngfuncs.GetClientTime();int submitted=0;
     bool hasWorm=false;
     for(int i=16;i<32;i++)if(active.actors[i].present&&!std::strncmp(active.actors[i].model,"models/hive/arrakis_worm_",25)){hasWorm=true;break;}
-    if(!hasWorm){for(auto &p:puffs)p=AtriumPuff();return;}
-    if(!steamAttempted){steamAttempted=true;steamModel=gEngfuncs.CL_LoadModel("sprites/hive/atrium_steam.spr",&steamIndex);if(!steamModel&&IEngineStudio.Mod_ForName)steamModel=IEngineStudio.Mod_ForName("sprites/hive/atrium_steam.spr",0);}
+    if(!steamAttempted&&hasWorm){steamAttempted=true;steamModel=gEngfuncs.CL_LoadModel("sprites/hive/atrium_steam.spr",&steamIndex);if(!steamModel&&IEngineStudio.Mod_ForName)steamModel=IEngineStudio.Mod_ForName("sprites/hive/atrium_steam.spr",0);}
     if(!steamModel)return;
-    if(now-fxLastDust>=.20f){fxLastDust=now;
+    // High-volume ground-hugging clouds and rising wakes stay in the far
+    // field; native transparent entities expand and dissipate, never block.
+    if(hasWorm&&now-fxLastDust>=.12f){fxLastDust=now;
       int spawned=0;
-      for(int i=16;i<32&&spawned<3;i++){
-        const auto &a=active.actors[i];if(!a.present||std::strncmp(a.model,"models/hive/arrakis_worm_",25)||a.position[2]>330)continue;
-        for(auto &p:puffs){if(now<p.born+p.life)continue;p.born=now;p.life=3.2f;p.scale=2.2f;
-          p.origin[0]=a.position[0]+gEngfuncs.pfnRandomFloat(-75,75);p.origin[1]=a.position[1]+gEngfuncs.pfnRandomFloat(-55,55);p.origin[2]=std::max(90.f,a.position[2]-65.f);
-          p.vel[0]=gEngfuncs.pfnRandomFloat(-12,26);p.vel[1]=gEngfuncs.pfnRandomFloat(-10,10);p.vel[2]=27;spawned++;break;}
+      for(int i=16;i<32&&spawned<5;i++){
+        const auto &a=active.actors[i];if(!a.present||std::strncmp(a.model,"models/hive/arrakis_worm_",25)||a.position[2]>410)continue;
+        for(auto &p:puffs){if(now<p.born+p.life)continue;p.born=now;p.life=gEngfuncs.pfnRandomFloat(3.0f,4.7f);p.scale=gEngfuncs.pfnRandomFloat(5.5f,9.2f);
+          p.origin[0]=a.position[0]+gEngfuncs.pfnRandomFloat(-120,120);p.origin[1]=a.position[1]+gEngfuncs.pfnRandomFloat(-95,95);p.origin[2]=std::max(110.f,a.position[2]-105.f);
+          p.vel[0]=gEngfuncs.pfnRandomFloat(-42,58);p.vel[1]=gEngfuncs.pfnRandomFloat(-35,20);p.vel[2]=gEngfuncs.pfnRandomFloat(24,68);spawned++;break;}
       }
     }
     for(int i=0;i<kMaxAtriumPuffs;i++){const auto &p=puffs[i];const float age=now-p.born;if(age<0||age>=p.life)continue;const float u=age/p.life;
       auto &e=puffEntities[i];e=cl_entity_t{};e.model=steamModel;e.index=1200+i;e.curstate.modelindex=steamIndex;e.curstate.rendermode=kRenderTransTexture;
-      e.curstate.renderamt=static_cast<int>(150*std::min(1.f,u*6.f)*(1-u));e.curstate.rendercolor.r=210;e.curstate.rendercolor.g=154;e.curstate.rendercolor.b=94;e.curstate.scale=p.scale+4.4f*u;e.curstate.frame=0;e.curstate.framerate=0;
-      for(int k=0;k<3;k++){e.origin[k]=p.origin[k]+p.vel[k]*age;e.curstate.origin[k]=e.origin[k];}gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e);submitted++;
+      e.curstate.renderamt=static_cast<int>(245*std::min(1.f,u*9.f)*(1-u)*(1-u*.45f));e.curstate.rendercolor.r=218;e.curstate.rendercolor.g=166;e.curstate.rendercolor.b=111;e.curstate.scale=p.scale+6.8f*u;e.curstate.frame=0;e.curstate.framerate=0;
+      for(int k=0;k<3;k++){e.origin[k]=p.origin[k]+p.vel[k]*age;e.curstate.origin[k]=e.origin[k];}if(gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e))submitted++;
     }
     if(submitted&&now-fxLastReport>1.f){fxLastReport=now;hiveTelemetry("HIVE_ARRAKIS_DUST %d\n",submitted);}
 }
@@ -406,6 +411,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_camera",camera);
     gEngfuncs.pfnAddCommand("hive_commit",commit);
     gEngfuncs.pfnAddCommand("hive_native_commit",nativeCommit);
+    gEngfuncs.pfnAddCommand("hive_camera_mode",cameraMode);
     gEngfuncs.pfnAddCommand("hive_arrival_gate",arrivalGate);
     gEngfuncs.pfnAddCommand("hive_arrival_permit",inspectArrivalPermit);
     gEngfuncs.pfnAddCommand("hive_arrival_look",arrivalLook);
@@ -432,9 +438,32 @@ void Hive_ApplyCamera(ref_params_s *params){
     // View originates from the confirmed MMO position, not the local HL spawn.
     for(int i=0;i<3;i++){params->vieworg[i]=active.origin[i];params->viewangles[i]=active.angles[i];}
 }
+void Hive_ApplyThirdPerson(ref_params_s *params){
+    if(!labEnabled||enabled||!storyThirdPerson||!params){cameraDistance=0;return;}
+    constexpr float rad=3.14159265358979323846f/180.f;
+    const float yaw=params->cl_viewangles[1]*rad,pitch=params->cl_viewangles[0]*rad;
+    const float start[3]={params->vieworg[0],params->vieworg[1],params->vieworg[2]};
+    float end[3]={start[0]-88.f*std::cos(pitch)*std::cos(yaw),start[1]-88.f*std::cos(pitch)*std::sin(yaw),start[2]+88.f*std::sin(pitch)+12.f};
+    // Point trace against native world collision, with a small clearance from walls.
+    float origin[3]={start[0],start[1],start[2]};
+    const auto *hit=gEngfuncs.PM_TraceLine(origin,end,PM_TRACELINE_PHYSENTSONLY,2,-1);
+    const float d=std::sqrt(distanceSquared(origin,end));
+    float fraction=1.f;if(hit)fraction=hit->startsolid||hit->allsolid?0.f:std::max(0.f,std::min(1.f,hit->fraction-(hit->fraction<1.f?6.f/std::max(1.f,d):0.f)));
+    for(int k=0;k<3;k++)params->vieworg[k]=origin[k]+(end[k]-origin[k])*fraction;
+    cameraDistance=d*fraction;
+    // Look along the original view direction and slightly down toward the
+    // player; traces remain from the native eye rather than the render origin.
+    params->viewangles[0]+=std::atan2(12.f,88.f)/rad;
+    const float now=gEngfuncs.GetClientTime();
+    if(now-cameraReportTime>.3f||now<cameraReportTime){cameraReportTime=now;hiveTelemetry("HIVE_CAMERA_NATIVE %.2f %.2f\n",d,cameraDistance);}
+}
 void Hive_LabTelemetry(ref_params_s *params){
     if(!labEnabled||!params)return;
     for(int i=0;i<3;i++){labEye[i]=params->simorg[i]+params->viewheight[i];labAngles[i]=params->cl_viewangles[i];}
+    for(int i=0;i<3;i++)localActorPos[i]=params->simorg[i];localActorPos[2]-=36.f;
+    localActorSpeed=std::hypot(params->simvel[0],params->simvel[1]);localActorYaw=localActorSpeed>5.f?std::atan2(params->simvel[1],params->simvel[0])*180.f/3.14159265358979323846f:params->cl_viewangles[1];
+    if(params->frametime>0&&params->frametime<.3f)localActorPhase=std::fmod(localActorPhase+params->frametime*(localActorSpeed>5.f?localActorSpeed/(36.f*.8f):.5f),1.f);
+
     if(params->frametime>0&&params->frametime<2){
         labFrameMs[labFrameCount++]=params->frametime*1000;
         if(labFrameCount==120){
@@ -458,7 +487,9 @@ void Hive_DrawActors(){
     drawAtmosphere();
     int loadedThisFrame=0;
     for(int i=0;i<kSlots;i++){
-        const Actor &a=i<kDynamic?active.actors[i]:staticActors[i-kDynamic];if(!a.present)continue;
+        Actor player;
+        if(i==47&&storyThirdPerson&&!enabled&&cameraDistance>32.f){player.present=true;std::snprintf(player.model,sizeof(player.model),"models/hive/hive_player.mdl");for(int k=0;k<3;k++)player.position[k]=localActorPos[k];player.yaw=localActorYaw-90.f;player.sequence=localActorSpeed>5.f?1:0;player.phase=localActorPhase;player.sampleTime=gEngfuncs.GetClientTime();}
+        const Actor &a=player.present?player:i<kDynamic?active.actors[i]:staticActors[i-kDynamic];if(!a.present)continue;
         if(i>=kDynamic){
           const float* eye=renderEye();
           if(distanceSquared(a.position,eye)>1600*1600)continue;

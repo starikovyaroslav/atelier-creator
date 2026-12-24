@@ -10,3 +10,6 @@ void Hive_LabTelemetry(ref_params_s *params);
 
 // Native story mouse gate; legacy modes remain enabled.
 bool Hive_ArrivalLookAllowed();
+
+// Third-person story view based on native predicted player coordinates.
+void Hive_ApplyThirdPerson(ref_params_s *params);

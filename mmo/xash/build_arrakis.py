@@ -11,10 +11,10 @@ from build_material_lab import miptex
 ROOT=Path(__file__).resolve().parent
 MATS={'AR_SAND':(181,132,81),'AR_ROCK':(118,91,67),'AR_PLASTER':(176,154,115),'AR_COPPER':(97,72,49),'AR_DARK':(48,58,63),'SKY':(176,173,155)}
 def material(name,base,n=512):
-    if name=='AR_ROCK':
+    if name in ('AR_ROCK','AR_SAND'):
         # Original generated source. Derive a bounded height proxy from
         # fine-scale luminance only; this is not a measured PBR scan.
-        source=ROOT/'art-source'/'arrakis-sandstone.png'
+        source=ROOT/'art-source'/('arrakis-sandstone.png' if name=='AR_ROCK' else 'arrakis-sand-ripples.jpg')
         a=Image.open(source).convert('RGB').resize((n,n),Image.Resampling.LANCZOS)
         lum=a.convert('L');lo=lum.filter(ImageFilter.GaussianBlur(9));v=lum.load();b=lo.load()
         h=[[max(-20,min(20,v[x,y]-b[x,y])) for x in range(n)] for y in range(n)]
@@ -69,10 +69,13 @@ def main(out,tools):
         im=Image.new('RGB',(256,256));d=ImageDraw.Draw(im)
         for y in range(256):
             a=y/255 if side not in ('up','dn') else (0 if side=='up' else 1)
-            c=tuple(round(v+(u-v)*a) for v,u in zip((104,156,184),(231,194,142)))
+            c=tuple(round(v+(u-v)*a) for v,u in zip((137,153,155),(227,191,144)))
             d.line((0,y,255,y),fill=c)
         if side=='ft':
-            d.ellipse((164,38,206,80),fill=(252,230,169))
+            for r in range(43,15,-1):
+                a=(43-r)/28
+                c=tuple(round(v+(u-v)*a) for v,u in zip((165,166,156),(248,224,173)))
+                d.ellipse((184-r,58-r,184+r,58+r),fill=c)
         im.save(sky/('arrakis'+side+'.tga'))
     world=['{','"classname" "worldspawn"','"mapversion" "100"','"wad" "arrakis.wad"','"skyname" "arrakis"','"message" "ARRAKIS BASIN"']
     def B(x,z,y,m,scale=1):

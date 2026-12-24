@@ -1,11 +1,12 @@
+import {nativeCamera} from './native-camera.mjs';
 import {readSettings,writeSettings} from './campaign-settings.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 export function nativeStorySettings(engine){
- const settings=readSettings();
+ const settings=readSettings(),camera=nativeCamera(engine,settings);
  const apply=()=>{for(const [name,value] of [['sensitivity',settings.sensitivity*2],['default_fov',settings.fov],['m_pitch',settings.invertY?-.022:.022]])engine.em.command(name+' '+Number(value).toFixed(3));writeSettings(settings);document.body.classList.toggle('camp-reduce-motion',settings.reduceMotion);};
  apply();
  const panel=()=>{
-  const form=el('div','arrival-settings');
+  const form=el('div','arrival-settings');form.append(camera.control());
   const add=(name,key,type,min,max,step)=>{const row=el('label','arrival-setting'),input=el('input');input.type=type;row.append(el('span','',name),input);
    if(type==='checkbox')input.checked=settings[key];else{input.min=min;input.max=max;input.step=step;input.value=settings[key];}
    input.oninput=()=>{settings[key]=type==='checkbox'?input.checked:Number(input.value);apply();};form.append(row);};
@@ -15,5 +16,5 @@ export function nativeStorySettings(engine){
   return form;
  };
  const fullscreen=()=>{const b=el('button','arrival-option',document.fullscreenElement?'Выйти из полного экрана':'На весь экран');b.type='button';b.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();b.textContent=document.fullscreenElement?'Выйти из полного экрана':'На весь экран';}catch{b.textContent='Полноэкранный режим недоступен';}};return b;};
- return{settings,panel,fullscreen};
+ return{settings,panel,fullscreen,camera};
 }

@@ -112,7 +112,14 @@ if(campaignRequested){menu=setupCampaignMenu(settings,resume=>{resumeMode=resume
 if(bridgeRequested)mappings['cl_dlls/client_emscripten_wasm32.wasm']='hive_client.wasm';
 if(storyRequested||chapterRequested)mappings['dlls/hl_emscripten_wasm32.wasm']='hive_arrival_server.wasm';
 function append(s){const log=$('log');log.textContent=(log.textContent+'\n'+s).slice(-180000);log.scrollTop=log.scrollHeight;}
-async function bytes(url){const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(90000):undefined});if(!r.ok)throw Error('HTTP '+r.status+' '+url);return new Uint8Array(await r.arrayBuffer());}
+// Story launch progress represents stages and completed transfers, never an invented percentage.
+let loadPanel=null,loadLabel=null,loadBytes=null,received=0,loadStarted=0;
+function beginLoad(){if(!storyRequested&&!chapterRequested)return;received=0;loadStarted=performance.now();loadPanel=document.createElement('div');loadPanel.className='story-load';loadPanel.setAttribute('role','status');loadLabel=document.createElement('strong');loadBytes=document.createElement('small');const track=document.createElement('progress');track.setAttribute('aria-label','Подготовка игры');loadPanel.append(loadLabel,track,loadBytes);$('demo').after(loadPanel);loadPhase(1,'Карта и базовые данные');}
+function loadPhase(stage,label){if(!loadPanel)return;document.body.dataset.loadPhase=String(stage);loadLabel.textContent=stage+' / 4 · '+label;}
+function finishLoad(){if(!loadPanel)return;loadPanel.remove();loadPanel=null;document.body.dataset.loadPhase='ready';document.body.dataset.loadMs=String(Math.round(performance.now()-loadStarted));$('launch').hidden=true;}
+function failLoad(){if(loadPanel){loadPanel.remove();loadPanel=null;}document.body.dataset.loadPhase='error';$('launch').hidden=false;}
+async function bytes(url){const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(90000):undefined});if(!r.ok)throw Error('HTTP '+r.status+' '+url);const data=new Uint8Array(await r.arrayBuffer());if(loadPanel){received+=data.length;loadBytes.textContent=(received/1048576).toFixed(1)+' МБ получено · подготовка ресурсов';}return data;}
+async function batches(entries,fn,limit=4){for(let i=0;i<entries.length;i+=limit){await Promise.all(entries.slice(i,i+limit).map(fn));}}
 function write(fs,path,data){fs.mkdirTree(path.slice(0,path.lastIndexOf('/')));fs.writeFile(path,data);}
 function clean(name){const p=name.replaceAll('\\','/').replace(/^\.\//,'');if(p.startsWith('/')||p.split('/').includes('..'))throw Error('Недопустимый путь в ZIP');return p;}
 function busy(on){if(menu)menu.setBusy(on);$('demo').disabled=on;$('game').disabled=on;$('start').disabled=on||!$('game').files.length;if(!menu)$('demo').textContent=on?'Загрузка…':soloRequested?'Играть':onlineRequested?'Войти в сектор':'Запустить карту';}
@@ -131,6 +138,7 @@ async function loadDemo(){
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('');
   if(hash!==model.sha)throw Error('Неверная контрольная сумма модели игрока');
   files['valve/models/player.mdl']=asPlayerModel(raw);
+  files['valve/models/hive/hive_player.mdl']=raw;
   files['valve/gfx.wad']=await bytes('/xash/bootstrap/gfx.wad');
   files['valve/gfx/conchars.lmp']=await bytes('/xash/bootstrap/conchars.lmp');
   files['valve/sprites/hud.txt']=await bytes('/xash/bootstrap/hud.txt');
@@ -148,7 +156,7 @@ async function loadDemo(){
  }
 }
 async function start(load){
- if(reloadRequired){location.reload();return;}if(starting||engine)return;starting=true;busy(true);$('error').textContent='';status.textContent='Загрузка карты и движка…';
+ if(reloadRequired){location.reload();return;}if(starting||engine)return;starting=true;busy(true);beginLoad();$('error').textContent='';status.textContent='Загрузка карты и движка…';
  try{
   if(onlineRequested)await authorize();
   if(campaignRequested||spaceRequested){
@@ -170,13 +178,14 @@ async function start(load){
   if(zip.length>256*1024*1024)throw Error('Слишком большой архив');let total=0;
   const files=unzipSync(zip,{filter(entry){const p=clean(entry.name);if(!p.startsWith('valve/')||p.endsWith('/'))return false;total+=entry.originalSize;if(total>512*1024*1024)throw Error('Слишком большие ресурсы');return true;}});
   if(!Object.keys(files).length)throw Error('В ZIP нужна папка valve/');
+  loadPhase(2,'Запуск Xash3D / WebAssembly');
   engine=new Xash3D({canvas,renderer:'gles3compat',module:{
    arguments:['-windowed','-ref','webgl2','-width',String(Math.max(320,Math.round(Math.min(innerWidth,spaceRequested?2560:1920)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-height',String(Math.max(240,Math.round(Math.min(innerHeight,spaceRequested?1440:1080)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-console','-dev',(storyRequested||chapterRequested)?'2':(campaignRequested||spaceRequested)&&params.get('debug')!=='1'?'0':'2',...(playerModel?['+model','hive']:[]),...(chapterRequested||storyRequested&&params.get('standalone')!=='0'?['+mp_footsteps','0','+hud_draw','0']:[]),...(spaceRequested?['+host_allow_materials',params.get('materials')==='0'?'0':'2']:[]),'+map',mapName],
    locateFile:p=>runtime(mappings[p]??p),
    print:s=>{append(s);if(s.includes('HIVE_ARRIVAL_GATE_NATIVE'))document.body.dataset.arrivalGateNative='true';storyRuntime?.onEngineLine(s);
     if(arrivalLift?.observe(s)){const l=arrivalLift.telemetry();Object.assign(document.body.dataset,{arrivalLiftStatus:l.status,arrivalLiftDelta:String(l.delta),arrivalLiftSamples:String(l.count),arrivalLiftMoving:String(l.movingObserved),arrivalLiftStarted:String(l.started)});}
-    if(spaceRequested){const pose=s.match(/HIVE_LAB_POSE ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) (-?\d+)/);if(pose)document.body.dataset.labPose=pose.slice(1).join(',');const light=s.match(/HIVE_LAB_LIGHT (\d)/);if(light)document.body.dataset.labLight=light[1];const trace=s.match(/HIVE_LAB_TRACE ([^\n]+)/);if(trace){document.body.dataset.labTrace=trace[1].replace(/\s+/g,',');document.body.dataset.labTraceSeq=String(Number(document.body.dataset.labTraceSeq||0)+1);}const native=s.match(/HIVE_NATIVE_POSE ([^\n]+)/);if(native)document.body.dataset.nativePose=native[1].replace(/\s+/g,',');const perf=s.match(/HIVE_ENGINE_PERF ([^\n]+)/);if(perf)document.body.dataset.enginePerf=perf[1].replace(/\s+/g,',');const fx=s.match(/HIVE_ATRIUM_FX ([^\n]+)/);if(fx)document.body.dataset.atriumFx=fx[1].replace(/\s+/g,',');const sprite=s.match(/HIVE_ATRIUM_STEAM_MODEL (0|1)/);if(sprite)document.body.dataset.atriumSteamModel=sprite[1];const permit=s.match(/HIVE_ARRIVAL_PERMIT_RENDER (0|1)/);if(permit)document.body.dataset.arrivalPermitRender=permit[1];const pm=s.match(/HIVE_ARRIVAL_PERMIT_MODEL (0|1)/);if(pm)document.body.dataset.arrivalPermitModel=pm[1];}
-    if(/Can't initialize any renderer/i.test(s)){reloadRequired=true;$('status').textContent='Графический движок не запустился';$('error').textContent='Нет подходящего графического контекста WebGL. Попробуйте открыть игру в Chrome или Edge на компьютере с включённым аппаратным ускорением.';menu?.setBusy(false);$('demo').disabled=false;$('demo').textContent='Попробовать снова';}if(/client connected at/i.test(s)){document.body.dataset.running='true';$('launch').hidden=!gameRequested;status.textContent=soloRequested?'Карта отправлена в одиночный режим…':onlineRequested?'Карта загружена. Подключаемся к серверу…':'Карта загружена. Нажмите на игровую область.';queueMicrotask(()=>{try{for(const cmd of ['con_notifytime -1','scr_drawversion 0',...((storyRequested||chapterRequested)&&params.get('debug')!=='1'?['developer 0']:[]),...(playerModel&&!bridgeRequested?['thirdperson','cam_idealyaw 0','cam_idealpitch 10','cam_idealdist 96','cam_snapto 1']:[])])engine.em.command(cmd);}catch{/* optional */}
+    if(spaceRequested){const pose=s.match(/HIVE_LAB_POSE ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) ([\d.\-]+) (-?\d+)/);if(pose)document.body.dataset.labPose=pose.slice(1).join(',');const light=s.match(/HIVE_LAB_LIGHT (\d)/);if(light)document.body.dataset.labLight=light[1];const trace=s.match(/HIVE_LAB_TRACE ([^\n]+)/);if(trace){document.body.dataset.labTrace=trace[1].replace(/\s+/g,',');document.body.dataset.labTraceSeq=String(Number(document.body.dataset.labTraceSeq||0)+1);}const native=s.match(/HIVE_NATIVE_POSE ([^\n]+)/);if(native)document.body.dataset.nativePose=native[1].replace(/\s+/g,',');const camera=s.match(/HIVE_CAMERA_NATIVE ([^\n]+)/);if(camera)document.body.dataset.nativeCamera=camera[1].replace(/\s+/g,',');const perf=s.match(/HIVE_ENGINE_PERF ([^\n]+)/);if(perf)document.body.dataset.enginePerf=perf[1].replace(/\s+/g,',');const fx=s.match(/HIVE_ATRIUM_FX ([^\n]+)/);if(fx)document.body.dataset.atriumFx=fx[1].replace(/\s+/g,',');const sprite=s.match(/HIVE_ATRIUM_STEAM_MODEL (0|1)/);if(sprite)document.body.dataset.atriumSteamModel=sprite[1];const permit=s.match(/HIVE_ARRIVAL_PERMIT_RENDER (0|1)/);if(permit)document.body.dataset.arrivalPermitRender=permit[1];const pm=s.match(/HIVE_ARRIVAL_PERMIT_MODEL (0|1)/);if(pm)document.body.dataset.arrivalPermitModel=pm[1];}
+    if(/Can't initialize any renderer/i.test(s)){reloadRequired=true;failLoad();$('status').textContent='Графический движок не запустился';$('error').textContent='Нет подходящего графического контекста WebGL. Попробуйте открыть игру в Chrome или Edge на компьютере с включённым аппаратным ускорением.';menu?.setBusy(false);$('demo').disabled=false;$('demo').textContent='Попробовать снова';}if(/client connected at/i.test(s)){document.body.dataset.running='true';$('launch').hidden=!gameRequested&&!storyRequested&&!chapterRequested;status.textContent=soloRequested?'Карта отправлена в одиночный режим…':onlineRequested?'Карта загружена. Подключаемся к серверу…':'Карта загружена. Нажмите на игровую область.';queueMicrotask(()=>{try{for(const cmd of ['con_notifytime -1','scr_drawversion 0',...((storyRequested||chapterRequested)&&params.get('debug')!=='1'?['developer 0']:[]),...(playerModel&&!bridgeRequested?['thirdperson','cam_idealyaw 0','cam_idealpitch 10','cam_idealdist 96','cam_snapto 1']:[])])engine.em.command(cmd);}catch{/* optional */}
     if(gameRequested){
       engine.em.command('hive_ping');
       createOnlineGame(engine,appearance,canvas,art,{solo:soloRequested,campaign:campaignRequested,resume:resumeMode,settings,audio,applyAppearance:params.get('appearanceEdited')==='1'}).then(game=>{onlineGame=game;game.join();}).catch(e=>{$('error').textContent='Не удалось запустить игру: '+e.message;append(String(e));reloadRequired=true;menu?.setBusy(false);$('demo').disabled=false;status.textContent='Ошибка запуска. Попробуйте войти заново.';});
@@ -191,8 +200,8 @@ async function start(load){
       engine.em.command('bind e +use');engine.em.command('bind l hive_lab_light');engine.em.command('bind t hive_lab_trace');engine.em.command('bind LEFTARROW +left');engine.em.command('bind RIGHTARROW +right');
       for(const cmd of ['unbind MOUSE1','unbind MOUSE2','hud_draw 0','default_fov 90','sensitivity 2','cl_forwardspeed 120','cl_backspeed 120','cl_sidespeed 120'])engine.em.command(cmd);
       document.body.dataset.labReady='true';
-      if(storyRequested){engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,origin:storyOrigin,audio,settings,liftMotion:arrivalLift,onJoin:()=>{if(resetCampaignOnJoin){localStorage.removeItem(HIVE_CAMPAIGN_KEY);resetCampaignOnJoin=false;}}}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
-      else if(chapterRequested){engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';(arrakisRequested?createArrakisRuntime(engine,canvas,chapterSave,localStorage,{fresh:arrakisFresh}):createHiveChapterRuntime(engine,canvas,chapterLayout,chapterSave)).then(runtime=>{storyRuntime=runtime;storyStarting=false;}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить главу: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
+      if(storyRequested){loadPhase(4,'Подготовка жителей и истории');engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,origin:storyOrigin,audio,settings,liftMotion:arrivalLift,onJoin:()=>{finishLoad();if(resetCampaignOnJoin){localStorage.removeItem(HIVE_CAMPAIGN_KEY);resetCampaignOnJoin=false;}}}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{failLoad();append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
+      else if(chapterRequested){loadPhase(4,'Подготовка жителей и истории');engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';(arrakisRequested?createArrakisRuntime(engine,canvas,chapterSave,localStorage,{fresh:arrakisFresh,onLoaded:finishLoad}):createHiveChapterRuntime(engine,canvas,chapterLayout,chapterSave,localStorage,{onLoaded:finishLoad})).then(runtime=>{storyRuntime=runtime;storyStarting=false;}).catch(e=>{failLoad();append(String(e));$('error').textContent='Не удалось запустить главу: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
       else $('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
     }else if(bridgeRequested){
       engine.em.command('hive_ping');engine.em.command('hive_begin');
@@ -204,25 +213,25 @@ async function start(load){
    printErr:s=>append('! '+s)
   }});
   await engine.init();
+  loadPhase(3,'Материалы, модели и освещение');
   const fs=engine.em.FS;fs.mkdirTree('/rodir/valve');
   for(const [name,data] of Object.entries(files))write(fs,'/rodir/'+clean(name),data);
   if(appearance){const player=asPlayerModel(appearance.bytes);write(fs,'/rodir/valve/models/player.mdl',player);write(fs,'/rodir/valve/models/player/hive/hive.mdl',player);if(bridgeRequested)write(fs,'/rodir/valve/models/hive/local.mdl',appearance.bytes);document.body.dataset.avatar=appearance.state.head;}
   if(spaceRequested&&params.get('materials')!=='0'){
    const materials=arrakisRequested?['AR_SAND','AR_ROCK','AR_PLASTER','AR_COPPER','AR_DARK']:labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL'];
-   for(const name of materials)for(const suffix of (name==='LAB_SIGNAL'||name==='AT_LIGHT'||name==='AT_COOL')?['','_normal','_luma']:['','_normal']){
-    if(suffix==='_normal'&&params.get('normals')==='0')continue;
-    const file=name+suffix+'.tga';const data=await bytes(new URL(arrakisRequested?'../worlds/arrakis/basin/materials/'+file:'../'+(labRequested?'lab':'atrium')+'/materials/'+file,import.meta.url));
+   const textures=materials.flatMap(name=>((name==='LAB_SIGNAL'||name==='AT_LIGHT'||name==='AT_COOL')?['','_normal','_luma']:['','_normal']).filter(suffix=>suffix!=='_normal'||params.get('normals')!=='0').map(suffix=>name+suffix+'.tga'));
+   await batches(textures,async file=>{const data=await bytes(new URL(arrakisRequested?'../worlds/arrakis/basin/materials/'+file:'../'+(labRequested?'lab':'atrium')+'/materials/'+file,import.meta.url));
     if(data.length>4*1024*1024)throw Error('Слишком большая текстура '+file);
     write(fs,'/rodir/valve/materials/maps/'+mapName+'.bsp/'+file,data);
-   }
+   });
   }
-  if(arrakisRequested){for(const face of ['bk','dn','ft','lf','rt','up'])write(fs,'/rodir/valve/gfx/env/arrakis'+face+'.tga',await bytes('/xash/worlds/arrakis/basin/sky/arrakis'+face+'.tga'));await loadArrakisWorm(fs);await loadAtriumFx(fs);chapterHero=await loadChapterHero(fs,chapterLayout);}
+  if(arrakisRequested){await batches(['bk','dn','ft','lf','rt','up'],async face=>write(fs,'/rodir/valve/gfx/env/arrakis'+face+'.tga',await bytes('/xash/worlds/arrakis/basin/sky/arrakis'+face+'.tga')));await loadArrakisWorm(fs);await loadAtriumFx(fs);chapterHero=await loadChapterHero(fs,chapterLayout);}
   else if(chapterRequested){chapterHero=await loadChapterHero(fs,chapterLayout);await loadAtriumDecor(fs);}
   if(atriumRequested){atriumHero=await loadAtriumHero(fs);await loadAtriumFx(fs);atriumDecor=await loadAtriumDecor(fs);if(storyRequested)await loadArrivalPermit(fs);}
   write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);document.body.dataset.hiveMap=mapName;
   write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'+(spaceRequested?'bind e +use\nbind l hive_lab_light\n':'')));
   fs.chdir('/rodir');engine.main();
- }catch(error){append(String(error));$('error').textContent='Не удалось запустить: '+error.message;status.textContent='Ошибка запуска';if(campaignRequested&&!/WebGL|графическ/i.test(error.message))menu?.showRecovery();if(engine)reloadRequired=true;engine=undefined;}
+ }catch(error){failLoad();append(String(error));$('error').textContent='Не удалось запустить: '+error.message;status.textContent='Ошибка запуска';if(campaignRequested&&!/WebGL|графическ/i.test(error.message))menu?.showRecovery();if(engine)reloadRequired=true;engine=undefined;}
  finally{starting=false;if(!engine)busy(false);}
 }
 if(spaceRequested){const release=()=>{if(engine&&document.body.dataset.labReady==='true')for(const cmd of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])engine.em.command(cmd);};window.addEventListener('blur',release);document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==canvas)release();});}

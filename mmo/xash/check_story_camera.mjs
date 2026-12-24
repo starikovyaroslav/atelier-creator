@@ -1,0 +1,17 @@
+// Actual native first/third-person toggle, movement and pause settings.
+import assert from 'node:assert/strict';
+import {chromium} from '@playwright/test';
+import {mkdir,writeFile} from 'node:fs/promises';
+const base=process.env.HIVE_SOLO_URL||'http://127.0.0.1:18828/',out=process.env.HIVE_ARRIVAL_ARTIFACTS||'mmo/xash/.build/story-camera';await mkdir(out,{recursive:true});
+const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+const p=await b.newPage({viewport:{width:960,height:600}}),errors=[];p.on('pageerror',e=>errors.push(e.message));const snap=n=>p.screenshot({path:out+'/'+n+'.png',timeout:60000});
+const pose=()=>p.evaluate(()=>document.body.dataset.labPose.split(',').map(Number));
+async function grab(){if(!await p.evaluate(()=>document.pointerLockElement===document.querySelector('canvas')))await p.locator('.fps-capture').click();await p.waitForFunction(()=>document.pointerLockElement===document.querySelector('canvas'),{},{timeout:15000});}
+try{
+ await p.goto(base);await p.getByRole('link',{name:'Начать или продолжить историю'}).click();const start=Date.now();await p.locator('#demo').click();await p.locator('.story-load').waitFor();await snap('loading');await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});const introMs=Date.now()-start,loadMs=Number(await p.locator('body').getAttribute('data-load-ms'));assert(loadMs>0);await p.locator('.arrival-skip').click({force:true});
+ await p.waitForFunction(()=>document.body.dataset.arrivalReady==='true'&&document.body.dataset.nativePose&&document.body.dataset.arrivalLiftStatus==='landed',{},{timeout:120000});await grab();await snap('first');await p.keyboard.press('v');
+ await p.waitForFunction(()=>document.body.dataset.nativeCamera&&document.body.dataset.cameraMode==='third',{},{timeout:20000});await p.waitForFunction(()=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/hive_player.mdl'),{},{timeout:20000});await snap('third');
+ const distance=await p.locator('body').getAttribute('data-native-camera'),startPose=await pose();await p.keyboard.down('w');try{await p.waitForFunction(()=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_CLOCK 47 1 '),{},{timeout:15000});await snap('third-walk');}finally{await p.keyboard.up('w');}await p.waitForTimeout(250);const endPose=await pose(),walk=Math.hypot(endPose[0]-startPose[0],endPose[1]-startPose[1]);assert(walk>10);
+ await p.keyboard.press('v');await p.waitForFunction(()=>document.body.dataset.cameraMode==='first');await p.waitForTimeout(300);await snap('first-return');await p.keyboard.press('Escape');await p.locator('.arrival-pause:not([hidden])').waitFor();const select=p.getByLabel('Вид камеры (V)');await select.selectOption('third');assert.equal(await p.locator('body').getAttribute('data-camera-mode'),'third');await snap('settings');await select.selectOption('first');assert.equal(await p.locator('body').getAttribute('data-camera-mode'),'first');assert.deepEqual(errors,[]);
+ await writeFile(out+'/report.json',JSON.stringify({status:'pass',camera:'native traced displacement + native actor animation',distance,walk,loadMs,introMs,errors},null,2));
+}catch(e){await snap('failure').catch(()=>{});await writeFile(out+'/failure.json',JSON.stringify({error:String(e),errors},null,2));throw e;}finally{await b.close();}

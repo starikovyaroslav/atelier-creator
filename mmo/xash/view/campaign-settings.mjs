@@ -1,7 +1,7 @@
 const KEY='hive.campaign.settings.v1';
-export const DEFAULT_SETTINGS={quality:0.85,volume:0.55,muted:false,sensitivity:1,fov:90,invertY:false,subtitles:true,reduceMotion:false,atriumEffects:true};
+export const DEFAULT_SETTINGS={quality:0.85,volume:0.55,muted:false,sensitivity:1,fov:90,invertY:false,subtitles:true,reduceMotion:false,atriumEffects:true,camera:'first'};
 export function readSettings(){
- try{const p=JSON.parse(localStorage.getItem(KEY)||'{}');return {quality:[.6,.85,1].includes(p.quality)?p.quality:.85,volume:Number.isFinite(p.volume)?Math.max(0,Math.min(1,p.volume)):.55,muted:p.muted===true,sensitivity:Number.isFinite(p.sensitivity)?Math.max(.4,Math.min(2,p.sensitivity)):1,fov:Number.isFinite(p.fov)?Math.max(75,Math.min(110,Math.round(p.fov))):90,invertY:p.invertY===true,subtitles:p.subtitles!==false,reduceMotion:p.reduceMotion===true,atriumEffects:p.atriumEffects!==false};}
+ try{const p=JSON.parse(localStorage.getItem(KEY)||'{}');return {quality:[.6,.85,1].includes(p.quality)?p.quality:.85,volume:Number.isFinite(p.volume)?Math.max(0,Math.min(1,p.volume)):.55,muted:p.muted===true,sensitivity:Number.isFinite(p.sensitivity)?Math.max(.4,Math.min(2,p.sensitivity)):1,fov:Number.isFinite(p.fov)?Math.max(75,Math.min(110,Math.round(p.fov))):90,invertY:p.invertY===true,subtitles:p.subtitles!==false,reduceMotion:p.reduceMotion===true,atriumEffects:p.atriumEffects!==false,camera:p.camera==='third'?'third':'first'};}
  catch{return {...DEFAULT_SETTINGS};}
 }
 export function writeSettings(settings){try{localStorage.setItem(KEY,JSON.stringify(settings));}catch{/* browser storage disabled */}}

@@ -240,3 +240,13 @@ body.atrium-preview[data-lab-ready="true"] .bottom details{display:none}
 .chapter-map-tabs .arrival-option{width:auto;padding:6px 10px;font-size:12px}
 .chapter-map-tabs [aria-pressed=true]{background:#b79b67;color:#1a1d1b}
 .arrakis-story .chapter-map svg{border-color:#b79b67}
+/* Story loader: actual phase and successful-transfer byte count. */
+.story-load{display:grid;gap:11px;margin:8px 0 12px;padding:13px 14px;background:#0d1516;border:1px solid #90764d;color:#ecd6a6}
+.story-load strong{font-weight:600;font-size:13px;letter-spacing:.045em}.story-load small{font-size:12px;color:#b9b4a5}.story-load progress{width:100%;height:6px;accent-color:#d4b278}
+/* Affordance is below eye-line, never over a character's face. */
+body.arrival-story .fps-use{top:auto;bottom:calc(21% + 16px);left:50%;transform:translateX(-50%);font-size:14px;max-width:min(90vw,430px);white-space:normal;text-align:center}
+/* Arrakis observes the real world in-camera: remove the ordinary quest HUD,
+   keep captions and an explicit Skip, without replacing the 3D view. */
+body.arrakis-cinematic .arrakis-hud,body.arrakis-cinematic header{visibility:hidden}
+body.arrakis-cinematic::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 35px 45px -28px #161009c9,inset 0 -40px 48px -30px #161009d9}
+body.arrakis-cinematic .arrival-intro-caption{background:#150f0beb;border-color:#b59762}

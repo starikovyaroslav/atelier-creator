@@ -1132,3 +1132,14 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   both-world content/states were proven; no claim of v24 test success
   before results. Save a new private Site version only after this fix is
   actually verified. v14 remains archived, not live.
+- v24 default real desktop test proved the fix: native lift telemetry
+  landed 162 units, 23 samples, 18 camera samples, original bootstrap,
+  no external requests or errors. It exposed a separate UX issue:
+  clicking the top header after a forced cinematic-skip click could be
+  intercepted by the native captured canvas. v25 adds explicit fullscreen
+  buttons within all pause menus and forces mouse release on scene return;
+  desktop test now enters fullscreen from the clearly visible launcher,
+  confirms actual first-person movement and exits via pause button.
+  v24 full native witness/technique regressions continue; v25 follows
+  with targeted default desktop and scene resume checks. No placeholder
+  UI success or publishing of untested saved v14.

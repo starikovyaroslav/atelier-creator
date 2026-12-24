@@ -14,5 +14,6 @@ export function nativeStorySettings(engine){
   for(const [v,name] of [[.6,'60%'],[.85,'85%'],[1,'100%']]){const opt=el('option','',name);opt.value=v;quality.append(opt);}quality.value=settings.quality;quality.onchange=()=>{settings.quality=Number(quality.value);writeSettings(settings);};form.append(row);
   return form;
  };
- return{settings,panel};
+ const fullscreen=()=>{const b=el('button','arrival-option',document.fullscreenElement?'Выйти из полного экрана':'На весь экран');b.type='button';b.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();b.textContent=document.fullscreenElement?'Выйти из полного экрана':'На весь экран';}catch{b.textContent='Полноэкранный режим недоступен';}};return b;};
+ return{settings,panel,fullscreen};
 }

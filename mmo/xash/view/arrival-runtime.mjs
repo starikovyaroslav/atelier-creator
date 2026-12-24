@@ -170,6 +170,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,origin,au
    for(const [value,name] of [[.6,'60%'],[.85,'85%'],[1,'100%']]){const opt=el('option','',name);opt.value=value;quality.append(opt);}
    quality.value=settings.quality;quality.addEventListener('change',()=>{settings.quality=Number(quality.value);writeSettings(settings);});form.append(row);choices.append(form);
   }
+  const full=el('button','arrival-option',document.fullscreenElement?'Выйти из полного экрана':'На весь экран');full.type='button';full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();full.textContent=document.fullscreenElement?'Выйти из полного экрана':'На весь экран';}catch{feedback.textContent='Полноэкранный режим недоступен в этом браузере.';}};choices.append(full);
   const main=el('a','arrival-return','Сохранить и выйти в главное меню');main.href='/';choices.append(main);
   layer.hidden=false;close.focus();updateHUD();
  }
@@ -217,7 +218,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,origin,au
   }).then(result=>{body.dataset.arrivalIntroResult=result;});
   drawActors();caption.remove();skip.remove();body.classList.remove('arrival-intro-active');body.dataset.arrivalIntro='complete';
  }else{body.dataset.arrivalIntro='skipped-continue';startLift();}
- ready=true;applySettings();wasLocked=document.pointerLockElement===canvas;engine.em.command('hive_arrival_look '+(wasLocked?'1':'0'));ambientFrame=requestAnimationFrame(animateAmbient);updateHUD();focusCapture();$('status').textContent='Атриум VII · E — действие · I — журнал · Esc — пауза';
+ release();ready=true;applySettings();wasLocked=document.pointerLockElement===canvas;engine.em.command('hive_arrival_look '+(wasLocked?'1':'0'));ambientFrame=requestAnimationFrame(animateAmbient);updateHUD();focusCapture();$('status').textContent='Атриум VII · E — действие · I — журнал · Esc — пауза';
  document.addEventListener('pointerlockchange',()=>{
   const locked=document.pointerLockElement===canvas;
   engine.em.command('hive_arrival_look '+(locked&&!menuVisible()?'1':'0'));

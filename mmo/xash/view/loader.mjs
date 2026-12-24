@@ -1,5 +1,6 @@
 import {activateChapterLights} from './hive-chapter-lights.mjs';
 import {activateChapterDecor} from './hive-chapter-decor.mjs';
+import shiftLayout from './shift-vii-layout.json' with {type:'json'};
 import arrakisLayout from './arrakis-layout.json' with {type:'json'};
 import {readArrakis,writeArrakis,newArrakis} from './arrakis-state.mjs';
 import {createArrakisRuntime,loadArrakisWorm} from './arrakis-runtime.mjs';
@@ -34,9 +35,14 @@ const mappings={
  'dlls/hl_emscripten_wasm32.wasm':'hl_emscripten_wasm32.wasm',
  'cl_dlls/client_emscripten_wasm32.wasm':'client_emscripten_wasm32.wasm'
 };
-let engine,starting=false,onlineGame,reloadRequired=false,atriumHero=[],atriumDecor=[],chapterHero=[];const params=new URLSearchParams(location.search),avatarRequested=params.get('avatar')==='1',onlineRequested=params.get('online')==='1',soloRequested=params.get('solo')==='1',campaignRequested=soloRequested&&params.get('campaign')==='1',labRequested=!soloRequested&&!onlineRequested&&params.get('lab')==='1',arrakisRequested=params.get('world')==='arrakis'&&!soloRequested&&!onlineRequested&&!labRequested,chapterId=arrakisRequested?'basin':params.get('chapter'),chapterLayout=arrakisRequested?arrakisLayout:Object.hasOwn(NATIVE_HIVE_LAYOUTS,chapterId)?NATIVE_HIVE_LAYOUTS[chapterId]:null,chapterRequested=Boolean(chapterLayout)&&!soloRequested&&!onlineRequested&&!labRequested,atriumRequested=!chapterRequested&&!soloRequested&&!onlineRequested&&!labRequested&&params.get('atrium')==='1',storyRequested=atriumRequested&&params.get('story')==='1',spaceRequested=labRequested||atriumRequested||chapterRequested,gameRequested=onlineRequested||soloRequested,bridgeRequested=params.get('bridge')==='1'||gameRequested||spaceRequested;let playerModel=false,storyRuntime=null,storyResume=false,storyStarting=false,resetCampaignOnJoin=false,arrakisFresh=false;
+let engine,starting=false,onlineGame,reloadRequired=false,atriumHero=[],atriumDecor=[],chapterHero=[];const params=new URLSearchParams(location.search),avatarRequested=params.get('avatar')==='1',onlineRequested=params.get('online')==='1',soloRequested=params.get('solo')==='1',campaignRequested=soloRequested&&params.get('campaign')==='1',shiftRequested=!soloRequested&&!onlineRequested&&params.get('shift-graybox')==='1',labRequested=!shiftRequested&&!soloRequested&&!onlineRequested&&params.get('lab')==='1',arrakisRequested=!shiftRequested&&params.get('world')==='arrakis'&&!soloRequested&&!onlineRequested&&!labRequested,chapterId=arrakisRequested?'basin':params.get('chapter'),chapterLayout=arrakisRequested?arrakisLayout:Object.hasOwn(NATIVE_HIVE_LAYOUTS,chapterId)?NATIVE_HIVE_LAYOUTS[chapterId]:null,chapterRequested=!shiftRequested&&Boolean(chapterLayout)&&!soloRequested&&!onlineRequested&&!labRequested,atriumRequested=!shiftRequested&&!chapterRequested&&!soloRequested&&!onlineRequested&&!labRequested&&params.get('atrium')==='1',storyRequested=atriumRequested&&params.get('story')==='1',spaceRequested=shiftRequested||labRequested||atriumRequested||chapterRequested,gameRequested=onlineRequested||soloRequested,bridgeRequested=params.get('bridge')==='1'||gameRequested||spaceRequested;let playerModel=false,storyRuntime=null,storyResume=false,storyStarting=false,resetCampaignOnJoin=false,arrakisFresh=false;
 if(onlineRequested){document.querySelector('header .mode').textContent='НИЖНИЙ УЛЕЙ · СЕТЕВАЯ ИГРА';document.querySelector('header a').href='/atelier/v10/?game=1&online=1';$('join-fields').hidden=false;$('demo').textContent='Войти в сектор';document.querySelector('.panel h1').textContent='УЛЕЙ · Сетевой эксперимент';document.querySelector('.panel p').textContent='Подключение к оригинальному серверу Hive через новый визуализатор Xash3D. Эксперимент: проверяем движение, персонажей и поручения.';}
 if(soloRequested){document.title='УЛЕЙ · Одиночная игра';document.querySelector('header .mode').textContent='СЕКТОР VII · ОДИНОЧНАЯ ИГРА';document.querySelector('header a').href='/atelier/v10/?game=1&solo=1';document.querySelector('header a[href="/original/"]').hidden=true;document.querySelector('#online-panel strong').textContent='СЕКТОР VII · ОДИНОЧНАЯ ИГРА';$('join-fields').hidden=false;$('access').hidden=true;document.querySelector('label[for=access]').hidden=true;$('demo').textContent='Играть';document.querySelector('.panel small').textContent='НИЖНИЙ УЛЕЙ · СЕКТОР VII';document.querySelector('.panel h1').textContent='УЛЕЙ';document.querySelector('.panel p').textContent='Исследуйте сектор, разговаривайте с жителями и выполняйте поручения префекта. Одиночная игра без сервера и регистрации.';$('status').textContent='Сектор готов к запуску';document.querySelector('.keys').textContent='WASD — движение · мышь — обзор · пробел — прыжок · F — действие · J — журнал';}
+if(shiftRequested){
+ document.body.classList.add('material-lab','atrium-preview');$('game').closest('details').hidden=true;
+ document.title='СМЕНА VII · R1 greybox lab';document.querySelector('header .mode').textContent='R1 · СМЕНА VII · GREYBOX';document.querySelector('header a').hidden=true;document.querySelector('header a[href="/original/"]').hidden=true;
+ document.querySelector('.panel h1').textContent='Смена VII';document.querySelector('.panel small').textContent='ВНУТРЕННЯЯ ПРОВЕРКА КАРТЫ';document.querySelector('.panel p').textContent='Новый нативный грейбокс. Проверяем физические маршруты и устройство пространства, без заданий и финального арта.';$('demo').textContent='Исследовать карту';document.querySelector('.keys').textContent='WASD · движение · E · тестовая дверь · мышь · обзор';
+}
 if(labRequested){
  document.body.classList.add('material-lab');document.title='УЛЕЙ · P1 Material & Space Lab';
  document.querySelector('header .mode').textContent='P1 · МАТЕРИАЛЫ И ПРОСТРАНСТВО';
@@ -110,7 +116,7 @@ if(spaceRequested&&params.get('perf')==='1'){
 let menu=null,resumeMode=false;
 if(campaignRequested){menu=setupCampaignMenu(settings,resume=>{resumeMode=resume;audio.init();if(reloadRequired){location.reload();return;}if(onlineGame)onlineGame.join();else start(loadDemo);});}
 if(bridgeRequested)mappings['cl_dlls/client_emscripten_wasm32.wasm']='hive_client.wasm';
-if(storyRequested||chapterRequested)mappings['dlls/hl_emscripten_wasm32.wasm']='hive_arrival_server.wasm';
+if(shiftRequested||storyRequested||chapterRequested)mappings['dlls/hl_emscripten_wasm32.wasm']='hive_arrival_server.wasm';
 function append(s){const log=$('log');log.textContent=(log.textContent+'\n'+s).slice(-180000);log.scrollTop=log.scrollHeight;}
 // Story launch progress represents stages and completed transfers, never an invented percentage.
 let loadPanel=null,loadLabel=null,loadBytes=null,received=0,loadStarted=0;
@@ -128,9 +134,9 @@ async function authorize(){
  if(!r.ok)throw Error(r.status===401?'Неверный код сектора':r.status===429?'Слишком много попыток. Повторите через минуту.':'Не удалось получить доступ к сектору');
 }
 async function loadDemo(){
- if(chapterRequested||storyRequested&&params.get('standalone')!=='0'){
+ if(shiftRequested||chapterRequested||storyRequested&&params.get('standalone')!=='0'){
   status.textContent='Загрузка автономного прототипа Улья…';
-  const files=standaloneConfig(chapterRequested?chapterLayout.map:undefined);
+  const files=standaloneConfig(shiftRequested?shiftLayout.map:chapterRequested?chapterLayout.map:undefined);
   const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет модели игрока');return r.json();});
   const model=manifest.find(m=>m.style==='default');
   if(!model||!/^a_[a-f0-9]{20}\.mdl$/.test(model.file))throw Error('Неверная модель игрока');
@@ -164,9 +170,9 @@ async function start(load){
     if(!gl)throw Error('WebGL 2 недоступен. Откройте игру в Chrome или Edge на компьютере с аппаратным ускорением.');
     gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
-  let [zip,extra,map,appearance]=await Promise.all([load(),bytes(runtime('extras.pk3')),bytes(chapterRequested?new URL('../worlds/'+chapterLayout.worldId+'/'+chapterId+'/'+chapterLayout.map+'.bsp',import.meta.url):labRequested?new URL('../lab/hive_material_lab.bsp',import.meta.url):atriumRequested?new URL('../atrium/hive_atrium_vii.bsp',import.meta.url):mapUrl),avatarRequested?getAppearance():Promise.resolve(null)]);
+  let [zip,extra,map,appearance]=await Promise.all([load(),bytes(runtime('extras.pk3')),bytes(shiftRequested?new URL('../shift/'+shiftLayout.map+'.bsp',import.meta.url):chapterRequested?new URL('../worlds/'+chapterLayout.worldId+'/'+chapterId+'/'+chapterLayout.map+'.bsp',import.meta.url):labRequested?new URL('../lab/hive_material_lab.bsp',import.meta.url):atriumRequested?new URL('../atrium/hive_atrium_vii.bsp',import.meta.url):mapUrl),avatarRequested?getAppearance():Promise.resolve(null)]);
   if(avatarRequested&&!appearance)throw Error('Сначала подготовьте образ в редакторе');playerModel=!!appearance;
-  let mapName=chapterRequested?chapterLayout.map:labRequested?'hive_material_lab':atriumRequested?'hive_atrium_vii':'hive_sector_07',art=[];
+  let mapName=shiftRequested?shiftLayout.map:chapterRequested?chapterLayout.map:labRequested?'hive_material_lab':atriumRequested?'hive_atrium_vii':'hive_sector_07',art=[];
   if(gameRequested&&params.get('art')!=='0'){
     try{
       const assets=await fetch(new URL('../art/manifest.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('art manifest unavailable');return r.json();});
@@ -180,7 +186,7 @@ async function start(load){
   if(!Object.keys(files).length)throw Error('В ZIP нужна папка valve/');
   loadPhase(2,'Запуск Xash3D / WebAssembly');
   engine=new Xash3D({canvas,renderer:'gles3compat',module:{
-   arguments:['-windowed','-ref','webgl2','-width',String(Math.max(320,Math.round(Math.min(innerWidth,spaceRequested?2560:1920)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-height',String(Math.max(240,Math.round(Math.min(innerHeight,spaceRequested?1440:1080)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-console','-dev',(storyRequested||chapterRequested)?'2':(campaignRequested||spaceRequested)&&params.get('debug')!=='1'?'0':'2',...(playerModel?['+model','hive']:[]),...(chapterRequested||storyRequested&&params.get('standalone')!=='0'?['+mp_footsteps','0','+hud_draw','0']:[]),...(spaceRequested?['+host_allow_materials',params.get('materials')==='0'?'0':'2']:[]),'+map',mapName],
+   arguments:['-windowed','-ref','webgl2','-width',String(Math.max(320,Math.round(Math.min(innerWidth,spaceRequested?2560:1920)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-height',String(Math.max(240,Math.round(Math.min(innerHeight,spaceRequested?1440:1080)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-console','-dev',(shiftRequested||storyRequested||chapterRequested)?'2':(campaignRequested||spaceRequested)&&params.get('debug')!=='1'?'0':'2',...(playerModel?['+model','hive']:[]),...(shiftRequested||chapterRequested||storyRequested&&params.get('standalone')!=='0'?['+mp_footsteps','0','+hud_draw','0']:[]),...(spaceRequested?['+host_allow_materials',params.get('materials')==='0'?'0':'2']:[]),'+map',mapName],
    locateFile:p=>runtime(mappings[p]??p),
    print:s=>{append(s);if(s.includes('HIVE_ARRIVAL_GATE_NATIVE'))document.body.dataset.arrivalGateNative='true';storyRuntime?.onEngineLine(s);
     if(arrivalLift?.observe(s)){const l=arrivalLift.telemetry();Object.assign(document.body.dataset,{arrivalLiftStatus:l.status,arrivalLiftDelta:String(l.delta),arrivalLiftSamples:String(l.count),arrivalLiftMoving:String(l.movingObserved),arrivalLiftStarted:String(l.started)});}
@@ -190,7 +196,7 @@ async function start(load){
       engine.em.command('hive_ping');
       createOnlineGame(engine,appearance,canvas,art,{solo:soloRequested,campaign:campaignRequested,resume:resumeMode,settings,audio,applyAppearance:params.get('appearanceEdited')==='1'}).then(game=>{onlineGame=game;game.join();}).catch(e=>{$('error').textContent='Не удалось запустить игру: '+e.message;append(String(e));reloadRequired=true;menu?.setBusy(false);$('demo').disabled=false;status.textContent='Ошибка запуска. Попробуйте войти заново.';});
     }else if(spaceRequested){
-      engine.em.command(chapterRequested?'hive_chapter_enable':labRequested?'hive_lab_enable':'hive_space_enable');
+      engine.em.command((shiftRequested||chapterRequested)?'hive_chapter_enable':labRequested?'hive_lab_enable':'hive_space_enable');
       if(chapterRequested){activateChapterLights(engine,chapterLayout.zoneId);activateChapterHero(engine,chapterHero,arrakisRequested?null:readHiveCampaign(localStorage).state);if(!arrakisRequested)activateChapterDecor(engine,chapterLayout);}
       if(atriumRequested){activateAtriumHero(engine,atriumHero);activateAtriumDecor(engine,atriumDecor);if(params.get('effects')==='0'||storyRequested&&settings.atriumEffects===false)engine.em.command('hive_atrium_fx 0');if(params.get('debug')==='1'){engine.em.command('bind F7 hive_atrium_fx_toggle');engine.em.command('bind F8 hive_atrium_particles_toggle');}}
       if(labRequested&&params.get('materialview')==='1'){
@@ -202,6 +208,7 @@ async function start(load){
       document.body.dataset.labReady='true';
       if(storyRequested){loadPhase(4,'Подготовка жителей и истории');engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,origin:storyOrigin,audio,settings,liftMotion:arrivalLift,onJoin:()=>{finishLoad();if(resetCampaignOnJoin){localStorage.removeItem(HIVE_CAMPAIGN_KEY);resetCampaignOnJoin=false;}}}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{failLoad();append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
       else if(chapterRequested){loadPhase(4,'Подготовка жителей и истории');engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';(arrakisRequested?createArrakisRuntime(engine,canvas,chapterSave,localStorage,{fresh:arrakisFresh,onLoaded:finishLoad}):createHiveChapterRuntime(engine,canvas,chapterLayout,chapterSave,localStorage,{onLoaded:finishLoad})).then(runtime=>{storyRuntime=runtime;storyStarting=false;}).catch(e=>{failLoad();append(String(e));$('error').textContent='Не удалось запустить главу: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
+      else if(shiftRequested){document.body.dataset.shiftGreyboxReady='true';$('status').textContent='Смена VII · грейбокс · дверь управления E';}
       else $('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
     }else if(bridgeRequested){
       engine.em.command('hive_ping');engine.em.command('hive_begin');

@@ -1,0 +1,44 @@
+{
+ "version":1,"worldId":"hive","zoneId":"shift-vii","map":"hive_shift_vii_r1","unitsPerMeter":36,
+ "bounds":{"x":[-18,18],"y":[0,16],"z":[-28,28]},"spawn":[0,1.1,24],
+ "decks":[{"id":"main","level":0,"name":"Площадь смены","label":"0 м"},{"id":"archive","level":3,"name":"Публичный архив","label":"+3 м"}],
+ "zones":[
+  {"id":"entry","level":0,"x":[-6.8,6.8],"z":[15,27]},
+  {"id":"plaza","level":0,"x":[-6.8,6.8],"z":[-7.5,15]},
+  {"id":"public-gallery","level":0,"x":[-17.8,-7.2],"z":[-7.5,24]},
+  {"id":"service-gallery","level":0,"x":[7.2,17.8],"z":[-7.5,24]},
+  {"id":"public-archive","level":3,"x":[-17.8,-7.2],"z":[-6.8,2]},
+  {"id":"ration","level":0,"x":[-17.8,17.8],"z":[-27.8,-8.5]}
+ ],
+ "stair":{"x":[-16.4,-13.4],"zStart":8,"zEnd":2,"rise":3,"base":0,"steps":12},
+ "route":{"entry":[0,0,24],"plaza":[0,0,12],"clerk":[0,0,2],"left-opening":[-7,0,9],"left-return":[-7,0,-3.5],"stair-base":[-15,0,9],"stair-top":[-15,3,1.3],"archive":[-12,3,-1],"right-opening":[7,0,9],"right-return":[7,0,-3.5],"service-panel":[14,0,-3.9],"gate-approach":[0,0,-6],"ration":[-4,0,-15],"exit":[0,0,-25]},
+ "interactions":[
+  {"id":"clerk","position":[0,0,2],"area":"plaza"},
+  {"id":"worker","position":[-4.8,0,9],"area":"plaza"},
+  {"id":"queue-witness","position":[-9.8,0,9],"area":"public-gallery"},
+  {"id":"engineer","position":[11.5,0,7],"area":"service-gallery"},
+  {"id":"service-panel","position":[14,0,-3.9],"area":"service-gallery","prop":"panel"},
+  {"id":"public-regulation","position":[-10.3,0,13],"area":"public-gallery","prop":"regulation"},
+  {"id":"public-registry","position":[-10.3,0,3.8],"area":"public-gallery","prop":"registry"},
+  {"id":"public-archive","position":[-12,3,-1],"area":"public-archive","prop":"archive"},
+  {"id":"ration","position":[-4,0,-15],"area":"ration","prop":"ration"},
+  {"id":"exit","position":[0,0,-25],"area":"ration"}
+ ],
+ "heroProps":{
+  "panel":{"anchor":[14,0,-5.0],"foundation":{"x":[12.7,15.3],"z":[-5.7,-4.7],"y":[0,1.1]}},
+  "regulation":{"anchor":[-11.3,0,13],"foundation":{"x":[-12.5,-11.0],"z":[12.1,13.9],"y":[0,1.1]}},
+  "registry":{"anchor":[-11.3,0,3.8],"foundation":{"x":[-12.5,-11.0],"z":[2.9,4.7],"y":[0,1.1]}},
+  "archive":{"anchor":[-12,3,-2],"foundation":{"x":[-13.2,-10.8],"z":[-2.8,-1.8],"y":[3,4.1]}},
+  "ration":{"anchor":[-4,0,-16],"foundation":{"x":[-5.2,-2.8],"z":[-16.7,-15.8],"y":[0,1.1]}}
+ },
+ "actors":[
+   {"id":"clerk","style":"prefect","target":"clerk","yaw":0},
+   {"id":"worker","style":"worker","target":"worker","yaw":90},
+   {"id":"queue-witness","style":"merchant","target":"queue-witness","yaw":90},
+   {"id":"engineer","style":"enginseer","target":"engineer","yaw":0},
+   {"id":"guard","style":"guard","position":[3.7,0,-5.8],"yaw":0},
+   {"id":"queue-resident","style":"worker","position":[-2.8,0,7.8],"yaw":180},
+   {"id":"ration-keeper","style":"merchant","target":"ration","yaw":180}
+ ],
+ "devGate":{"target":"hive_shift_graybox_gate","button":[3.2,0,-6.5],"onlyInLab":true}
+}

@@ -51,8 +51,10 @@ async function face(id){
 }
 async function talk(id,button){
  const t=T[id];await walkTo(t.x*36,-(t.z+1.7)*36,18);await face(id);
- await p.keyboard.press('e');
- await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:30000});
+ // Software renderer/input may miss a short key event under frame stalls.
+ const dialog=p.locator('.arrival-dialog-layer:not([hidden])');
+ for(let attempt=0;attempt<4;attempt++){await p.keyboard.press('e',{delay:65});if(await dialog.waitFor({timeout:1800}).then(()=>true,()=>false))break;}
+ await dialog.waitFor({timeout:30000});
  console.log('INTERACTION',id,await p.locator('.arrival-dialog-title').textContent(),await pose());
  if(button){const before=await pose();await p.getByRole('button',{name:new RegExp(button)}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();await p.waitForTimeout(250);const after=await pose();const d=(a,b)=>Math.abs(((a-b+540)%360)-180);assert(d(before[3],after[3])<1.2&&d(before[4],after[4])<1.2,'dialog recapture drift');}
 }

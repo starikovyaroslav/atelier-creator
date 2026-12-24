@@ -6,21 +6,26 @@ import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT} from './native-movement-profile.mjs';
 import layout from './shift-vii-layout.json' with {type:'json'};
 const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
 const fmt=n=>Number(n).toFixed(3);
-export async function playShiftIntro(engine,canvas,{reduced=false,artCast=false}={}){
+export async function playShiftIntro(engine,canvas,{reduced=false,resume=false,artCast=false,readBytes=null}={}){
  const body=document.body,command=c=>engine.em.command(c),castStyles={clerk:'shift-clerk',worker:'shift-ivo','queue-witness':'shift-witness',engineer:'shift-rem',guard:'shift-guard','queue-resident':'shift-resident','ration-keeper':'shift-ration'},roster=actorRoster(layout).map(a=>artCast?[castStyles[a[5]],...a.slice(1)]:a),models=new Map(),clocks=new Map(),strides=new Map(),lastYaws=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';
  const release=()=>{command('hive_arrival_look 0');for(const c of RELEASE_NATIVE_MOVEMENT)command(c);if(document.pointerLockElement)document.exitPointerLock();};
  release();
  const base=artCast?'/xash/shift/cast/':'/xash/avatars/';
- const manifest=await fetch(base+'manifest.json').then(r=>{if(!r.ok)throw Error('Нет моделей жителей');return r.json();});
+ const manifest=readBytes?JSON.parse(new TextDecoder().decode(await readBytes(base+'manifest.json'))):await fetch(base+'manifest.json').then(r=>{if(!r.ok)throw Error('Нет моделей жителей');return r.json();});
  fs.mkdirTree(dir);
- for(const style of new Set(roster.map(a=>a[0]))){
-  const item=manifest.find(m=>m.style===style&&/^[a-f0-9]{20}$/.test(m.hash)&&m.file==='a_'+m.hash+'.mdl');
-  if(!item)throw Error('Нет модели '+style);
-  const raw=await fetch(base+item.file).then(r=>{if(!r.ok)throw Error('Нет модели '+style);return r.arrayBuffer();});
-  const bytes=new Uint8Array(raw),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
-  if(bytes.length>2**21||hash!==item.sha||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');
-  fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);if(artCast){const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),h=(d.getFloat32(108,true)-d.getFloat32(96,true))/36;strides.set(style,Math.max(.65,Math.min(.96,.8*h/1.8)));}
+ const styles=[...new Set(roster.map(a=>a[0]))];
+ for(let offset=0;offset<styles.length;offset+=4){
+  const loaded=await Promise.all(styles.slice(offset,offset+4).map(async style=>{
+   const item=manifest.find(m=>m.style===style&&/^[a-f0-9]{20}$/.test(m.hash)&&m.file==='a_'+m.hash+'.mdl');
+   if(!item)throw Error('Нет модели '+style);
+   const bytes=readBytes?await readBytes(base+item.file):new Uint8Array(await fetch(base+item.file).then(r=>{if(!r.ok)throw Error('Нет модели '+style);return r.arrayBuffer();}));
+   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+   if(bytes.length>2**21||hash!==item.sha||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');
+   return{style,item,bytes};
+  }));
+  for(const {style,item,bytes} of loaded){fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);if(artCast){const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),h=(d.getFloat32(108,true)-d.getFloat32(96,true))/36;strides.set(style,Math.max(.65,Math.min(.96,.8*h/1.8)));}}
  }
+
  function draw(sample,t){
   command('hive_begin');
   for(const [slot,[style,,,,,id]] of roster.entries()){
@@ -39,10 +44,11 @@ export async function playShiftIntro(engine,canvas,{reduced=false,artCast=false}
  canvas.addEventListener('mousedown',mouseGate,true);
  const keepUnlocked=()=>{if(document.pointerLockElement)document.exitPointerLock();};document.addEventListener('pointerlockchange',keepUnlocked);
  body.classList.add('arrival-intro-active');
- if(!reduced){body.append(overlay);overlay.showModal();keepUnlocked();skip.focus();}
- let outcome=reduced?'reduced':'complete';
+ const skipIntro=reduced||resume;
+ if(!skipIntro){body.append(overlay);overlay.showModal();keepUnlocked();skip.focus();}
+ let outcome=resume?'resumed':reduced?'reduced':'complete';
  try{
-  if(!reduced)outcome=await new Promise(resolve=>{function frame(now){
+  if(!skipIntro)outcome=await new Promise(resolve=>{function frame(now){
    if(start===null)start=now;const t=now-start;
    if(cancelled||document.hidden||t>=SHIFT_INTRO_DURATION){resolve(cancelled?'skipped':document.hidden?'interrupted':'complete');return;}
    const sample=shiftIntroSample(t);caption.textContent=sample.caption;

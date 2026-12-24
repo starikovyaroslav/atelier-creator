@@ -1089,3 +1089,12 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   saved state. Exact v23 candidate unchanged. Test is now specifically
   real save/resume + remaining chapters, not an uninterrupted run. P5
   accidental owner checkbox was restored to in-progress; no approval gate.
+- P10 candidate saved privately as **Site v14**, source commit
+  `8a4edc5bed5afde12b4fa994b8ecd322cf791614`, exact staged source
+  v23 package e190b91... with 324 manifest files. Deployment tar.gz
+  44,004,624 bytes SHA256
+  `bc047f74aababfed26c77d36db688d7408a66acca8547a06e989ba7cc833f21f`,
+  every contained asset hash verified plus hosting metadata. Site saved
+  artifact has no deployment yet; v13 remains the existing live
+  publication and rollback. Audience verified one owner, zero external
+  visitors. Do not deploy until exact candidate QA is satisfactory.

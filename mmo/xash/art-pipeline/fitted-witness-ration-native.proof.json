@@ -1,0 +1,53 @@
+{
+  "scope": "Exact native fixture; only spawn entity changed, no art signoff",
+  "roles": [
+    {
+      "role": "queue-witness",
+      "modelSha256": "22f2f5d65aa11765fa1dcf38b6519c732cca54405104f7fe7bf9f5b3af0a9a46",
+      "reportSha256": "938686ab447d131307571ba54684b0a18365a366db81431a36c739be55bf28df",
+      "fixtureSha256": "21a80f61f0e21d782e64b7a4af731d4fa5854c0f7233e892a220087e0edbfbe2",
+      "positions": [
+        2.1111184210399756,
+        2.1111184210399756,
+        2.1111184210399756
+      ],
+      "sequences": [
+        0,
+        0,
+        0
+      ],
+      "shots": {
+        "frame-2.png": "51cbdc7ac59c7c8fd0856886eba9340b543a6e5dde675d6689c4fb4eabf19f56",
+        "frame-1.png": "09c3befbd2df570f8952223497cc8f957827a8fc0f5f6441026b60aca838ff5c",
+        "frame-0.png": "cca0749761947bf49f92ce41eab99d30a205d7be0619b51932780f2a400bf56b"
+      },
+      "nativeStatus": "pass",
+      "visualStatus": "fail",
+      "finding": "severe visible coat and upper arm clipping at idle; fail"
+    },
+    {
+      "role": "ration-keeper",
+      "modelSha256": "bd116ed4f380c01cb951e5579c282d0e77b36d335f278dfee395932f76aeea43",
+      "reportSha256": "58cd9eb068ebb43fdeac420dc9194b7d8d47fee85fd0422f730ab52a52e7a410",
+      "fixtureSha256": "b37f3039f86681c63cd74701c4a02ad6f631f4daf47fe2572c24256e29f296d8",
+      "positions": [
+        2.5,
+        2.5,
+        2.5
+      ],
+      "sequences": [
+        11,
+        11,
+        11
+      ],
+      "shots": {
+        "frame-2.png": "5b977fc74c2a9f53e5904428e82fe198d62de7eae45932e136ac5fc730f53a45",
+        "frame-1.png": "51978831e063a2f470e0e3d4a11cc592634917b3c0929858dc273edb66389101",
+        "frame-0.png": "22ee42935be17d90580db951bfaf4b06215ac30ff40e59cf915d4fd10d6b1dba"
+      },
+      "nativeStatus": "pass",
+      "visualStatus": "fail",
+      "finding": "back of coat mostly coherent in photographed work sequence, but leg stance and hand pose unnatural; fail"
+    }
+  ]
+}

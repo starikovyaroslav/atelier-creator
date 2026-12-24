@@ -131,6 +131,63 @@ def generate(out,materials,story=False,art=False):
                 x=side*5.95
                 B([x-.18,x+.18],[z-.32,z+.32],[4.5,4.78],'AT_IRON')
                 B([x-.07,x+.07],[z-.10,z+.10],[4.76,7.3],'AT_RAIL')
+        # R3.08a reference v3: a suspended industrial transfer gantry, a
+        # one-sided processing bay, deep steel wall reveals and more human
+        # scale lamps. This is real native geometry, not a texture overlay.
+        # Keep every low piece wall-flush and all plaza overhead structure
+        # >=4.4m (well above classic GoldSrc jump/hull clearance).
+        # The solid dark gantry lets the bright rear altar read as a focus.
+        for x in (-5.0,5.0):
+            B([x-.25,x+.25],[10.1,11.35],[4.4,8.15],'AT_IRON')
+            B([x-.38,x+.38],[10.05,11.40],[4.42,4.72],'AT_STEEL')
+        B([-5.35,5.35],[10.12,11.31],[6.02,6.39],'AT_IRON')
+        B([-5.35,5.35],[10.08,10.33],[5.76,6.43],'AT_STEEL')
+        B([-5.35,5.35],[11.12,11.37],[5.76,6.43],'AT_RIB')
+        for x in (-4.2,-2.8,-1.4,0,1.4,2.8,4.2):
+            B([x-.08,x+.08],[10.0,10.32],[6.34,7.32],'AT_RAIL')
+            B([x-.08,x+.08],[11.12,11.43],[6.34,7.32],'AT_RAIL')
+        for z in (10.06,11.37):
+            B([-5.25,5.25],[z-.075,z+.075],[7.23,7.38],'AT_RAIL')
+        for x,y in [(-3.9,5.6),(-2.15,4.95),(2.35,5.24),(4.25,5.55)]:
+            B([x-.095,x+.095],[10.71,10.9],[y,6.0],'AT_IRON')
+            B([x-.16,x+.16],[10.62,10.99],[y-.17,y+.05],'AT_STEEL')
+        for x in (-3.3,3.3):
+            B([x-.41,x+.41],[10.18,11.18],[5.54,5.82],'AT_IRON')
+            B([x-.27,x+.27],[10.4,10.98],[5.48,5.55],'AT_LIGHT')
+        # One-sided vaults: contrasting processing bank on east side and
+        # darker civic record reveals west. Near-eye walls are no longer
+        # identical repeated stone planes.
+        for side in (-1,1):
+            def xx(a,b):return [a,b] if side>0 else [-b,-a]
+            for z in (-.05,3.35,15.12,22.20):
+                B(xx(6.40,6.68),[z-.94,z+.94],[3.22,5.1],'AT_IRON')
+                for dz in (-.94,.94):
+                    B(xx(6.27,6.66),[z+dz-.12,z+dz+.12],[3.18,5.24],'AT_STEEL')
+                B(xx(6.27,6.68),[z-.98,z+.98],[5.10,5.29],'AT_RIB')
+                B(xx(6.27,6.68),[z-.98,z+.98],[3.12,3.28],'AT_BRASS')
+                if side>0:
+                    for y in (3.65,3.93,4.21,4.49,4.77):
+                        B(xx(6.22,6.43),[z-.80,z+.80],[y,y+.09],'AT_RAIL')
+                    B(xx(6.18,6.30),[z+.57,z+.67],[3.52,4.94],'AT_COOL')
+                else:
+                    for dz in (-.62,-.21,.21,.62):
+                        B(xx(6.22,6.45),[z+dz-.06,z+dz+.06],[3.35,5.02],'AT_RAIL')
+                    B(xx(6.18,6.30),[z-.69,z+.69],[4.93,5.04],'AT_LIGHT')
+        # Moving the second visual layer closer to the registration creates
+        # depth, without obscuring the physical approach to the clerk.
+        for z in (-2.60,):
+            detail.extend(arch(z,[(-6.16,5.6),(-5.1,8.8),(-2.6,11.3),(0,13.45),(2.6,11.3),(5.1,8.8),(6.16,5.6)],.66,.5,'AT_IRON'))
+            detail.extend(arch(z+.39,[(-6.09,5.61),(-5.04,8.79),(-2.54,11.32),(0,13.39),(2.54,11.32),(5.04,8.79),(6.09,5.61)],.16,.20,'AT_BRASS'))
+        # Side gallery overhead cable trays (no stairs/deck collision).
+        for x in (-15.8,15.8):
+            for y,d in ((7.5,.16),(7.96,.25)):
+                B([x-d,x+d],[-6.8,21.8],[y,y+d],'AT_IRON')
+            for z in (-4.0,2.0,7.8,13.3,19.5):
+                B([x-.6,x+.6],[z-.09,z+.09],[7.38,7.58],'AT_STEEL')
+                B([x-.08,x+.08],[z-.09,z+.09],[7.55,11.4],'AT_RAIL')
+        for z in (13.0,4.0,-3.0):
+            B([15.7,16.12],[z-.40,z+.4],[6.82,7.37],'AT_STEEL')
+            B([15.68,16.05],[z-.28,z+.28],[6.74,6.86],'AT_COOL')
         # Flanking warning bands remain almost flush (one GoldSrc unit).
         for x in (-5.45,5.45):
             for za,zb in [(10.8,17.0),(-5.5,-2.0)]:
@@ -212,7 +269,7 @@ def generate(out,materials,story=False,art=False):
     if art:
         # Restrained fill plus real spotlights from visible fixtures. The
         # same world collision and target locations are maintained.
-        lights=[(0,21,5,'91 113 119',200),(0,12,8,'94 116 122',145),(0,2,5.8,'147 129 99',235),(-2.4,1.7,3.4,'249 194 112',390),(2.4,1.7,3.4,'249 194 112',390),(-5,4,5.3,'182 139 91',120),(5,4,5.3,'168 139 104',120),(-13,13,4,'133 198 200',290),(-13,3,6.8,'132 198 183',325),(-13,-3,6.8,'107 168 164',290),(12,12,4.4,'132 185 211',240),(14,-3,3.8,'116 204 171',440),(0,-6,5.4,'222 160 81',245),(0,-6.8,10.6,'115 175 195',360),(0,-12,6,'138 153 142',210),(-4,-15,4,'252 210 140',430),(0,-23,5,'128 174 200',240)]
+        lights=[(0,21,5,'91 113 119',130),(0,12,8,'94 116 122',82),(0,2,5.8,'147 129 99',175),(-2.4,1.7,3.4,'249 194 112',390),(2.4,1.7,3.4,'249 194 112',390),(-5,4,5.3,'182 139 91',120),(5,4,5.3,'168 139 104',120),(-3.3,10.6,5.30,'240 170 94',145),(3.3,10.6,5.30,'242 184 112',150),(-13,13,4,'133 198 200',290),(-13,3,6.8,'132 198 183',325),(-13,-3,6.8,'107 168 164',290),(12,12,4.4,'132 185 211',240),(14,-3,3.8,'116 204 171',440),(0,-6,5.4,'222 160 81',245),(0,-6.8,10.6,'115 175 195',360),(0,-12,6,'138 153 142',210),(-4,-15,4,'252 210 140',430),(0,-23,5,'128 174 200',240)]
         spots=[((0,11.8,6.60),(0,12,0),'165 219 231',1400),((0,20.8,6.60),(0,20,0),'174 214 225',1250),((0,3.2,6.60),(0,2,0),'252 204 132',1250),((-13,3,6.4),(-12,.3,3),'133 208 200',1000),((14,-3,5.1),(14,-3.9,0),'122 220 201',1150),((-4,-15,5.5),(-4,-15,0),'255 203 125',1200)]
         for i,(origin,target,color,power) in enumerate(spots):
             name='shift_spot_'+str(i)

@@ -122,3 +122,13 @@ ventilation machinery and tiny worker only for scale, cold shafts/warm
 service lights; no external franchise logos, images or recordings. Use
 only on the title overlay, never as a screenshot or substitute for
 native reference gate / GPU benchmark.
+
+### Reference v3 candidate
+Native geometry iteration: suspended transfer gantry and asymmetric west
+records/east industrial wall reveals, hanging cable ends, nested dark/brass
+arch at registration, paired warmer practical lamps, side-gallery overhead
+trays and lowered central fill. Retain all previously validated clear
+walking lanes and existing interaction anchors. Same original 16 materials
+and native binaries; no borrowed franchise assets. Compiled via pinned
+VHLT, screenshot/route comparison is the acceptance gate, not a promise of
+modern physically based lighting. Reference v2 remains untouched.

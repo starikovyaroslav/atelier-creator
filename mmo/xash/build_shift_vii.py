@@ -12,7 +12,10 @@ from build_material_lab import miptex
 ROOT=Path(__file__).resolve().parent
 LAYOUT=ROOT/'view/shift-vii-layout.json'
 MATS=('AT_STONE','AT_STEEL','AT_FLOOR','AT_PAINT','AT_BRASS','AT_LIGHT','AT_COOL','AT_RAIL')
-def generate(out,materials,story=False,art=False,reconstruction=False,industrial=False,shrine=False,gallery=False):
+def generate(out,materials,story=False,art=False,reconstruction=False,industrial=False,shrine=False,gallery=False,atmosphere=False):
+    if atmosphere:
+        if not gallery:raise ValueError("Intake requires gallery art")
+        import shift_atmosphere
     if gallery and not shrine:raise ValueError("Gallery art requires shrine reconstruction")
     if shrine and not industrial:raise ValueError("Shrine art requires industrial reconstruction")
     if industrial and not reconstruction:raise ValueError('Industrial props require reconstruction')
@@ -25,6 +28,12 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
         p=materials/(name+'.tga');raw=p.read_bytes()
         if hashlib.sha256(raw).hexdigest()!=hashes[p.name]:raise ValueError('Unverified material '+name)
         data=miptex(name,Image.open(p).convert('RGB'));chunks.append(data);entries.append(pack('<iiiBBH16s',pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
+    if atmosphere:
+        for name,image in shift_atmosphere.materials().items():
+            data=shift_atmosphere.wad_texture(name,image)
+            chunks.append(data)
+            entries.append(pack('<iiiBBH16s',pos,len(data),len(data),67,0,0,name.encode()))
+            pos+=len(data)
     (out/'shift-vii.wad').write_bytes(pack('<4sii',b'WAD3',len(entries),pos)+b''.join(chunks)+b''.join(entries))
     world=['{','"classname" "worldspawn"','"mapversion" "100"','"wad" "shift-vii.wad"','"message" "SHIFT VII - R1 GREYBOX LAB"']
     def B(x,z,y,mat='AT_STONE'):world.append(brush(x,z,y,mat))
@@ -35,7 +44,9 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
             if shrine and material=='AT_GRATE':
                 # Coplanar procession mosaic and flanking industrial deck;
                 # no lip, collision protrusion, or fake overlay.
-                for a,b in [(-29,.25),(6.3,29)]:B([lo,hi],[a,b],[-1,0],material)
+                B([lo,hi],[-29,.25],[-1,0],material)
+                if atmosphere:shift_atmosphere.inlay(world)
+                else:B([lo,hi],[6.3,29],[-1,0],material)
                 for a,b,mat in [(lo,-2.4,material),(-2.4,2.4,'AT_MOSAIC'),(2.4,hi,material)]:B([a,b],[.25,6.3],[-1,0],mat)
             else:B([lo,hi],[-29,29],[-1,0],material)
     else:B([-19,19],[-29,29],[-1,0],'AT_FLOOR')
@@ -465,8 +476,13 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
                         B([-7.66,-6.74],[-16.65,-15.95],[0,.22],'AT_STEEL')
                         B([-7.58,-6.87],[-16.52,-16.08],[.22,.88],'CLIP')
 
+    intake_detail=[]
+    if atmosphere:shift_atmosphere.intake(intake_detail)
     world.append('}')
     if detail:world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"',*detail,'}']
+    # Art-only desk signage and fittings must not narrow the existing player/NPC hulls.
+    # VHLT merges these into the world model and skips their generated clipping hulls.
+    if intake_detail:world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"','"zhlt_noclip" "1"',*intake_detail,'}']
     # One development gate only; replacing the button with verified narrative
     # release is R1.04/R1.09. The production Site never serves this lab candidate.
     gate="hive_shift_story_gate" if (story or art) else l['devGate']['target'];world+=['{','"classname" "func_door"','"targetname" "'+gate+'"','"angle" "-1"','"speed" "96"','"wait" "-1"','"lip" "0"',brush([-2.1,2.1],[-8.5,-7.9],[0,3.1],'AT_STEEL'),'}']
@@ -517,6 +533,7 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
             if gallery:
                 lights += [(9.2,5.6,2.65,'220 150 85',140),(-15.9,11.9,2.55,'178 208 220',180),(-6.8,-15.3,2.3,'242 196 112',160)]
                 spots += [((7.75,5.1,3.04),(8.35,5.1,1.0),'255 184 84',1000),((7.75,.5,3.04),(9.0,.5,.3),'165 212 238',880)]
+        if atmosphere:shift_atmosphere.lighting(lights,spots)
         for i,(origin,target,color,power) in enumerate(spots):
             name='shift_spot_'+str(i)
             world.append(entity('info_target',targetname=name,origin=' '.join(map(str,point(*target)))))
@@ -541,4 +558,7 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
 def compile_map(out,tools,story=False,art=False):
     for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_art.map' if art else 'hive_shift_vii_story.map' if story else 'hive_shift_vii_r1.map'],cwd=out,check=True)
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');ap.add_argument('--reconstruction',action='store_true');ap.add_argument('--industrial',action='store_true');ap.add_argument('--shrine',action='store_true');ap.add_argument('--gallery',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art,a.reconstruction,a.industrial,a.shrine,a.gallery);compile_map(a.output,a.tools,a.story,a.art)
+    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');ap.add_argument('--reconstruction',action='store_true');ap.add_argument('--industrial',action='store_true');ap.add_argument('--shrine',action='store_true');ap.add_argument('--gallery',action='store_true');ap.add_argument('--atmosphere',action='store_true')
+    a=ap.parse_args()
+    generate(a.output,a.materials,a.story,a.art,a.reconstruction,a.industrial,a.shrine,a.gallery,a.atmosphere)
+    compile_map(a.output,a.tools,a.story,a.art)

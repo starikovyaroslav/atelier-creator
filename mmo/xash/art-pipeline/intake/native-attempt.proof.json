@@ -1,0 +1,118 @@
+{
+  "status": "native-route-pass-action-failed",
+  "map": "hive_shift_vii_art",
+  "query": "?shift-story=1&art-pass=1&cast=1&npc=1&npcProbe=1&quality=.6&debug=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1",
+  "viewport": {
+    "width": 1152,
+    "height": 648
+  },
+  "bspSha": "174873c2fc655328bc040bcf2aaf92f59bfa0ddadac172f44cbb3c12d43d3230",
+  "castManifestSha": "0c2e697ad32892d67ad14ba39e7fa9bdf641089893e1da4834974bfeca74ef97",
+  "loadedCast": [
+    "a_160e5e608a23da5af7ae.mdl",
+    "a_72e9a608a2be099e525c.mdl",
+    "a_ed9a30ffff29643ace28.mdl",
+    "a_079e37cb77c2b10fc3f5.mdl",
+    "a_a24465170a0a4b2956fd.mdl",
+    "a_61e575f24e9929a25cbe.mdl",
+    "a_785bc2cf5fc7d2124927.mdl"
+  ],
+  "requests": [
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": "11451"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "size": "2738420"
+    },
+    {
+      "path": "/xash/shift/cast/a_a971bf7f7681c0d04648.mdl",
+      "status": 200,
+      "size": "920856"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": "11451"
+    },
+    {
+      "path": "/xash/shift/cast/a_160e5e608a23da5af7ae.mdl",
+      "status": 200,
+      "size": "1678932"
+    },
+    {
+      "path": "/xash/shift/cast/a_72e9a608a2be099e525c.mdl",
+      "status": 200,
+      "size": "1442408"
+    },
+    {
+      "path": "/xash/shift/cast/a_ed9a30ffff29643ace28.mdl",
+      "status": 200,
+      "size": "1601832"
+    },
+    {
+      "path": "/xash/shift/cast/a_079e37cb77c2b10fc3f5.mdl",
+      "status": 200,
+      "size": "2076120"
+    },
+    {
+      "path": "/xash/shift/cast/a_a24465170a0a4b2956fd.mdl",
+      "status": 200,
+      "size": "1160204"
+    },
+    {
+      "path": "/xash/shift/cast/a_61e575f24e9929a25cbe.mdl",
+      "status": 200,
+      "size": "1539208"
+    },
+    {
+      "path": "/xash/shift/cast/a_785bc2cf5fc7d2124927.mdl",
+      "status": 200,
+      "size": "963476"
+    }
+  ],
+  "frames": {
+    "entry": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "crossing": [
+      0,
+      -547.16,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "counter": [
+      0,
+      -133.84,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ]
+  },
+  "screenshots": {
+    "entry": "0e8987f51d73ad3c68ecf2ba981f28a6553ee1f82e288324dc645104ee7ff54b",
+    "crossing": "62db61c8f31705e13906ca795387e07fafa7fefa792834e966d3251453394489",
+    "counter": "bedd4aff3e042731bd61b5ae98fbf41ed4c96b03207e51f4cd264f59b839483b"
+  },
+  "errors": [
+    "ReferenceError: Cannot access 'clerk' before initialization"
+  ],
+  "renderWarnings": 1,
+  "pointerRecoveries": 0,
+  "routeComplete": true,
+  "accepted": false
+}

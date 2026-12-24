@@ -68,6 +68,6 @@ Run from repository root with HIVE_SHIFT_CAST=1, HIVE_AVATAR_OUTPUT set to a
 fresh directory, HIVE_ASSET_URL set to the local /xash/?solo=1&campaign=1,
 and CHROMIUM_PATH pointing at the installed headless browser:
 node mmo/xash/build_campaign_avatars.mjs
-The output includes seven Studio v10 MDLs and manifest (hashes checked at
+The output includes the player and seven NPC Studio v10 MDLs and manifest (hashes checked at
 runtime). Pass --art --cast-dir <output> to build_shift_lab.py. Test using
 ?shift-story=1&art-pass=1&cast=1&npc=1, not a published entry point.

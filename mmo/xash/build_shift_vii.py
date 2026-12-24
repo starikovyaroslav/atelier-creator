@@ -17,7 +17,7 @@ def generate(out,materials,story=False,art=False):
     l=json.loads(LAYOUT.read_text());map_name="hive_shift_vii_art" if art else "hive_shift_vii_story" if story else l["map"];out.mkdir(parents=True,exist_ok=True)
     declared=json.loads((materials/'manifest.json').read_text());hashes={f['name']:f['sha256'] for entry in declared for f in entry['files']}
     chunks=[];entries=[];pos=12
-    for name in (MATS+('AT_RIB','AT_ARCHIVE','AT_SERVICE','AT_MARK') if art else MATS):
+    for name in (MATS+('AT_RIB','AT_ARCHIVE','AT_SERVICE','AT_MARK','AT_FABRIC') if art else MATS):
         p=materials/(name+'.tga');raw=p.read_bytes()
         if hashlib.sha256(raw).hexdigest()!=hashes[p.name]:raise ValueError('Unverified material '+name)
         data=miptex(name,Image.open(p).convert('RGB'));chunks.append(data);entries.append(pack('<iiiBBH16s',pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
@@ -83,6 +83,23 @@ def generate(out,materials,story=False,art=False):
         for z in (-4.5,6.1,13.9):
             detail.extend(arch(z+.53,[(-6.25,6.2),(-5.35,9.35),(-2.75,12.15),(0,14.25),(2.75,12.15),(5.35,9.35),(6.25,6.2)],.62,.34,'AT_RIB'))
         for x in (-3.8,3.8):B([x-.16,x+.16],[-5.0,20],[11.6,12.0],'AT_RIB')
+        # Visible overhead luminaires and dark cloth panels create actual
+        # alternating pools of light. Every new fixture is overhead or flush
+        # with a wall (not a navigable-lane obstacle).
+        for z in (3.2,11.8,20.8):
+            B([-.12,.12],[z-.12,z+.12],[7.25,12.0],'AT_RAIL')
+            B([-.62,.62],[z-.62,z+.62],[7.0,7.25],'AT_STEEL')
+            B([-.48,.48],[z-.48,z+.48],[6.83,7.02],'AT_LIGHT')
+            for x in (-.51,.51):B([x-.08,x+.08],[z-.54,z+.54],[6.75,7.0],'AT_BRASS')
+        for side in (-1,1):
+            def xx(a,b):return [a,b] if side>0 else [-b,-a]
+            for z in (3.55,14.65,22.85):
+                B(xx(6.61,6.79),[z-.74,z+.74],[2.9,5.18],'AT_FABRIC')
+                B(xx(6.48,6.79),[z-.83,z+.83],[5.08,5.22],'AT_STEEL')
+                B(xx(6.52,6.79),[z-.70,z+.70],[2.90,3.0],'AT_BRASS')
+            for z in (2.1,12.6,21.7):
+                B(xx(6.08,6.34),[z-.21,z+.21],[3.7,4.65],'AT_STEEL')
+                B(xx(5.98,6.08),[z-.15,z+.15],[3.86,4.46],'AT_LIGHT')
         # Public archive: coppergrey rail accents, upper inset records bays and
         # repeatable storage alcoves along the outer wall, never across stairs.
         for z in (-5.8,-3.8,-1.8,4.6,10.8,15.0,20.5):
@@ -125,7 +142,7 @@ def generate(out,materials,story=False,art=False):
     if not (story or art):world+=['{','"classname" "func_button"','"target" "'+gate+'"','"spawnflags" "1"','"wait" "-1"',brush([2.9,3.5],[-7.85,-7.5],[1.1,2.0],'AT_LIGHT'),'}']
     x,y,z=l['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
     lights=[(0,21,6,'240 194 129',600),(0,10,10,'255 192 120',730),(0,0,10,'242 200 138',740),(-13,13,4,'181 222 222',430),(-13,3,7,'150 205 228',450),(-12,-3,7,'150 202 230',420),(12,12,5,'255 180 105',430),(14,-3,4,'155 218 196',420),(0,-12,6,'233 190 119',540),(0,-23,5,'157 207 225',510),(-4,-15,4,'238 192 116',320)]
-    if art:lights=[(0,21,5,'217 202 159',650),(0,12,9,'222 209 181',650),(0,2,5.8,'255 203 131',920),(-2.4,1.7,3.4,'249 194 112',420),(2.4,1.7,3.4,'249 194 112',420),(-5,4,5.3,'226 176 106',440),(5,4,5.3,'220 177 112',420),(-13,13,4,'164 209 205',540),(-13,3,7,'151 208 194',660),(-13,-3,7,'170 217 204',560),(12,12,4.4,'147 206 218',580),(14,-3,3.8,'139 214 195',710),(0,-6,5.4,'220 174 102',450),(0,-12,6,'218 187 146',520),(-4,-15,4,'252 210 140',760),(0,-23,5,'151 193 202',430)]
+    if art:lights=[(0,20.8,6.65,'217 202 159',650),(0,11.8,6.65,'222 209 181',650),(0,3.2,6.65,'255 203 131',920),(-2.4,1.7,3.4,'249 194 112',420),(2.4,1.7,3.4,'249 194 112',420),(-5,4,5.3,'226 176 106',440),(5,4,5.3,'220 177 112',420),(-13,13,4,'164 209 205',540),(-13,3,7,'151 208 194',660),(-13,-3,7,'170 217 204',560),(12,12,4.4,'147 206 218',580),(14,-3,3.8,'139 214 195',710),(0,-6,5.4,'220 174 102',450),(0,-12,6,'218 187 146',520),(-4,-15,4,'252 210 140',760),(0,-23,5,'151 193 202',430)]
     for x,z,y,c,p in lights:
         world.append(entity('light',origin=' '.join(map(str,point(x,z,y))),_light=f'{c} {p}'))
     (out/(map_name+'.map')).write_text('\n'.join(world)+'\n',encoding='ascii');(out/'shift-vii-layout.json').write_text(json.dumps(l,indent=2,ensure_ascii=False)+'\n')

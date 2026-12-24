@@ -14,7 +14,7 @@ const page=await browser.newPage({viewport:{width:640,height:480}});
 const manifest=[],shiftCast=process.env.HIVE_SHIFT_CAST==='1',textureSize=shiftCast?256:128,targetTriangles=shiftCast?8000:4000;
 try{
  await page.goto(url);
- for(const style of (process.env.HIVE_AVATAR_STYLES?.split(',')??(shiftCast?['shift-clerk','shift-ivo','shift-witness','shift-rem','shift-guard','shift-resident','shift-ration']:['default','prefect','merchant','guard','enginseer','felinid','worker','arrakis-guide','arrakis-waterkeeper','arrakis-surveyor']))){
+ for(const style of (process.env.HIVE_AVATAR_STYLES?.split(',')??(shiftCast?['default','shift-clerk','shift-ivo','shift-witness','shift-rem','shift-guard','shift-resident','shift-ration']:['default','prefect','merchant','guard','enginseer','felinid','worker','arrakis-guide','arrakis-waterkeeper','arrakis-surveyor']))){
   const result=await page.evaluate(async ({style,defaultAppearance,shiftCast,textureSize,targetTriangles,rigRev})=>{
    const [THREE,{CharacterScene},{gameAppearance},{captureGoldSrcSnapshot},{encodeGoldSrcModel},{npcAppearance},{equipNPCCostume}]=await Promise.all([
     import('/atelier/v10/src/vendor/three.module.js'),import('/atelier/v10/src/scene.mjs'),import('/atelier/v10/src/state.mjs'),import('/atelier/v10/src/goldsrc/snapshot.mjs'),import('/xash/runtime/model-export.js'),import('/assets/v10/npc-appearance.js'),import('/assets/v10/npc-costumes.js')

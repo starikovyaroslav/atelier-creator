@@ -13,13 +13,19 @@ export const SHIFT_NPCS=Object.freeze([
  {id:'ration-keeper',start:'ration-desk',speed:.93,plan:schedule([0,'ration-desk','work'],[40,'ration','inspect'],[60,'ration-desk','work'],[90,'exit','patrol'],[110,'ration-desk','work'])}
 ]);
 export const SHIFT_ART_NPCS=Object.freeze(SHIFT_NPCS.map(s=>s.id==='queue-resident'?{...s,plan:s.plan.map(p=>p.state==='rest'?{...p,node:'bench-seat'}:p)}:s));
+// Art-only stationary headings in authored brain convention: native render
+// uses +Y model forward correction. Station gaze follows architecture,
+// while a conversation eases toward the visitor without sliding the hull.
+const stationYaw={clerk:Math.PI/2,worker:Math.PI*.65,queue:Math.PI*1.4,'west-wait':Math.PI*.3,engineer:Math.PI*1.5,'guard-post':Math.PI/2,'ration-desk':Math.PI*1.5,'bench-seat':Math.PI,regulation:0,registry:0,panel:Math.PI};
+const face=(from,to)=>Math.atan2(-(to.z-from.z),to.x-from.x)+Math.PI;
+const approachYaw=(current,target,dt)=>current+Math.max(-dt*2.4,Math.min(dt*2.4,Math.atan2(Math.sin(target-current),Math.cos(target-current))));
 const link=(a,b)=>[a,b].sort().join(':');
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 export class ShiftNpcBrain{
- constructor(specs=SHIFT_NPCS){this.time=0;this.gateOpen=false;this.decision=null;this.memory={};this.rationGranted=false;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:0,speed:0,position:{...shiftNode(s.start)}}));}
+ constructor(specs=SHIFT_NPCS){this.art=specs===SHIFT_ART_NPCS;this.time=0;this.gateOpen=false;this.decision=null;this.memory={};this.rationGranted=false;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:this.art?(stationYaw[s.start]??0):0,speed:0,position:{...shiftNode(s.start)}}));}
  setDecision(decision,gateOpen){this.decision=['legal','witness'].includes(decision)?decision:null;this.gateOpen=Boolean(gateOpen);}
  setSocial(memory,rationGranted=false){this.memory=memory??{};this.rationGranted=Boolean(rationGranted);}
- freeze(id,value=true,look=null){const actor=this.actors.find(a=>a.id===id);if(actor){actor.frozen=value;if(value&&look&&Math.hypot(look.x-actor.position.x,look.z-actor.position.z)>.01)actor.yaw=Math.atan2(-(look.z-actor.position.z),look.x-actor.position.x)+Math.PI;}}
+ freeze(id,value=true,look=null){const actor=this.actors.find(a=>a.id===id);if(actor){actor.frozen=value;if(value&&look&&Math.hypot(look.x-actor.position.x,look.z-actor.position.z)>.01){const yaw=face(actor.position,look);if(this.art)actor.lookYaw=yaw;else actor.yaw=yaw;}else if(!value)actor.lookYaw=null;}}
  target(a){if(a.id==='worker'&&this.decision==='witness'&&this.gateOpen)return{node:'ration',state:this.rationGranted?'served':'admitted'};if(a.id==='worker'&&this.decision==='legal')return{node:'worker',state:'waiting-denied'};if(a.id==='guard'&&this.gateOpen)return{node:'guard-post',state:this.memory.guard?.suspicion>0?'watching':'guard-open'};if(a.id==='queue-resident'&&this.memory[a.id]?.events?.some(e=>e.action==='legal'||e.action==='witness'))return{node:'queue',state:this.memory[a.id].trust>0?'relieved':'waiting-denied'};if(a.id==='ration-keeper'&&this.gateOpen)return{node:'ration-desk',state:this.rationGranted?'serve':'work'};const t=this.time%120;return a.spec.plan.filter(x=>x.at<=t).at(-1)??a.spec.plan[0];}
  occupied(id,self){return this.actors.filter(a=>a!==self&&(a.node===id||a.next===id)).length;}
  edgeUsed(from,to,self){return this.actors.some(a=>a!==self&&a.next&&link(a.node,a.next)===link(from,to));}
@@ -27,11 +33,11 @@ export class ShiftNpcBrain{
   if(paused||!Number.isFinite(dt)||dt<=0)return this.snapshot();
   dt=Math.min(.25,dt);this.time+=dt;
   for(const a of this.actors){
-   if(a.frozen){a.state='talk';a.speed=0;continue;}
+   if(a.frozen){a.state='talk';a.speed=0;if(this.art&&Number.isFinite(a.lookYaw))a.yaw=approachYaw(a.yaw,a.lookYaw,dt);continue;}
    const desired=this.target(a);
-   if(a.node==='bench-seat'&&!a.next){if(desired.state==='rest'){if(a.state!=='rest'&&a.state!=='sit-down'){a.state='sit-down';a.transitionUntil=this.time+.8;}if(a.state==='sit-down'&&this.time>=a.transitionUntil)a.state='rest';a.speed=0;continue;}if(a.state==='rest'||a.state==='sit-down'){a.state='rise';a.transitionUntil=this.time+.8;}if(a.state==='rise'&&this.time<a.transitionUntil){a.speed=0;continue;}}
+   if(a.node==='bench-seat'&&!a.next){if(desired.state==='rest'){if(a.state!=='rest'&&a.state!=='sit-down'){a.state='sit-down';a.transitionUntil=this.time+.8;}if(a.state==='sit-down'&&this.time>=a.transitionUntil)a.state='rest';if(this.art)a.yaw=approachYaw(a.yaw,stationYaw['bench-seat'],dt);a.speed=0;continue;}if(a.state==='rest'||a.state==='sit-down'){a.state='rise';a.transitionUntil=this.time+.8;}if(a.state==='rise'&&this.time<a.transitionUntil){a.speed=0;continue;}}
    if(!a.next){
-    if(a.node===desired.node){a.state=desired.state;a.speed=0;continue;}
+    if(a.node===desired.node){a.state=desired.state;a.speed=0;if(this.art&&Number.isFinite(stationYaw[a.node]))a.yaw=approachYaw(a.yaw,stationYaw[a.node],dt);continue;}
     const blocked=this.actors.filter(b=>b!==a&&b.node!==a.node&&this.occupied(b.node,a)>=shiftNode(b.node).capacity).map(b=>b.node);
     const route=findShiftPath(a.node,desired.node,{gateOpen:this.gateOpen,blocked});
     const to=route?.[1];if(!to||this.occupied(to,a)>=shiftNode(to).capacity||this.edgeUsed(a.node,to,a)){a.state='wait-safe';a.speed=0;continue;}

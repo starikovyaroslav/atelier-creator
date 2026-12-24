@@ -61,8 +61,8 @@ def build(release, output, tools, native_sdk_build=None, art=False, cast_dir=Non
             shutil.copytree(hero,dest/'hero')
             if cast_dir:
                 cast=json.loads((cast_dir/'manifest.json').read_text())
-                expected={'shift-clerk','shift-ivo','shift-witness','shift-rem','shift-guard','shift-resident','shift-ration'}
-                if {m['style'] for m in cast}!=expected or len(cast)!=7:raise ValueError('Invalid Shift cast roster')
+                expected={'default','shift-clerk','shift-ivo','shift-witness','shift-rem','shift-guard','shift-resident','shift-ration'}
+                if {m['style'] for m in cast}!=expected or len(cast)!=8:raise ValueError('Invalid Shift cast roster')
                 for m in cast:
                     name=m['file'];p=cast_dir/name
                     if name!='a_'+m['hash']+'.mdl' or Path(name).name!=name or not p.is_file() or p.stat().st_size>2**21 or p.read_bytes()[:8]!=b'IDST\x0a\x00\x00\x00' or digest(p)!=m['sha']:raise ValueError('Invalid Shift cast '+name)
@@ -98,6 +98,6 @@ if __name__=='__main__':
     p.add_argument('--tools',required=True,type=Path)
     p.add_argument('--art',action='store_true',help='Include isolated R3 art-pass materials and BSP')
     p.add_argument('--native-sdk-build',type=Path,help='Pinned SDK build directory with the compiled Shift gate adapter')
-    p.add_argument('--cast-dir',type=Path,help='Verified prebaked seven-role Shift art cast')
+    p.add_argument('--cast-dir',type=Path,help='Verified prebaked Shift player and seven-role cast')
     a=p.parse_args()
     print(json.dumps(build(a.release,a.output,a.tools,a.native_sdk_build,a.art,a.cast_dir),indent=2))

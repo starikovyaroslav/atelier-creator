@@ -1,5 +1,20 @@
 [
   {
+    "style": "default",
+    "hash": "c46ee020b32a10ea293a",
+    "file": "a_c46ee020b32a10ea293a.mdl",
+    "sha": "a6566694904f16e9e6c59638b36f6362ed826c3850d8fbf0adbbdf244a1a31de",
+    "stats": {
+      "triangles": 8029,
+      "parts": 4,
+      "vertices": 5879,
+      "textures": 8,
+      "bones": 17,
+      "sequences": 17
+    },
+    "bytes": 920440
+  },
+  {
     "style": "shift-clerk",
     "hash": "1fcebc3894e9cd4f01d0",
     "file": "a_1fcebc3894e9cd4f01d0.mdl",

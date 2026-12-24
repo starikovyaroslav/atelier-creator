@@ -158,12 +158,13 @@ async function loadDemo(){
  if(shiftRequested||chapterRequested||storyRequested&&params.get('standalone')!=='0'){
   status.textContent='Загрузка автономного прототипа Улья…';
   const files=standaloneConfig(shiftRequested?(movementLab?'hive_movement_lab':shiftArtRequested?'hive_shift_vii_art':shiftStoryRequested?'hive_shift_vii_story':shiftLayout.map):chapterRequested?chapterLayout.map:undefined);
-  const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет модели игрока');return r.json();});
+  const playerBase=shiftArtRequested&&params.get('cast')==='1'?'/xash/shift/cast/':'/xash/avatars/';
+  const manifest=await fetch(playerBase+'manifest.json').then(r=>{if(!r.ok)throw Error('Нет модели игрока');return r.json();});
   const model=manifest.find(m=>m.style==='default');
   if(!model||!/^a_[a-f0-9]{20}\.mdl$/.test(model.file))throw Error('Неверная модель игрока');
-  const raw=await bytes('/xash/avatars/'+model.file);
+  const raw=await bytes(playerBase+model.file);
   const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),v=>v.toString(16).padStart(2,'0')).join('');
-  if(hash!==model.sha)throw Error('Неверная контрольная сумма модели игрока');
+  if(raw.length>2**21||String.fromCharCode(...raw.slice(0,4))!=='IDST'||hash!==model.sha)throw Error('Неверная контрольная сумма модели игрока');
   files['valve/models/player.mdl']=asPlayerModel(raw);
   files['valve/models/hive/hive_player.mdl']=raw;
   files['valve/gfx.wad']=await bytes('/xash/bootstrap/gfx.wad');
@@ -245,7 +246,7 @@ async function start(load){
   loadPhase(3,'Материалы, модели и освещение');
   const fs=engine.em.FS;fs.mkdirTree('/rodir/valve');
   for(const [name,data] of Object.entries(files))write(fs,'/rodir/'+clean(name),data);
-  if(appearance){const player=asPlayerModel(appearance.bytes);write(fs,'/rodir/valve/models/player.mdl',player);write(fs,'/rodir/valve/models/player/hive/hive.mdl',player);if(bridgeRequested)write(fs,'/rodir/valve/models/hive/local.mdl',appearance.bytes);document.body.dataset.avatar=appearance.state.head;}
+  if(appearance){const player=asPlayerModel(appearance.bytes);write(fs,'/rodir/valve/models/player.mdl',player);write(fs,'/rodir/valve/models/player/hive/hive.mdl',player);if(bridgeRequested)write(fs,'/rodir/valve/models/hive/local.mdl',appearance.bytes);if(shiftArtRequested)write(fs,'/rodir/valve/models/hive/hive_player.mdl',appearance.bytes);document.body.dataset.avatar=appearance.state.head;}
   if(spaceRequested&&params.get('materials')!=='0'){
    const materials=shiftArtRequested?['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL','AT_RIB','AT_ARCHIVE','AT_SERVICE','AT_MARK']:arrakisRequested?['AR_SAND','AR_ROCK','AR_PLASTER','AR_COPPER','AR_DARK']:labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL'];
    const textures=materials.flatMap(name=>((name==='LAB_SIGNAL'||name==='AT_LIGHT'||name==='AT_COOL')?['','_normal','_luma']:['','_normal']).filter(suffix=>suffix!=='_normal'||params.get('normals')!=='0').map(suffix=>name+suffix+'.tga'));

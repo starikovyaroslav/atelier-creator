@@ -1,0 +1,21 @@
+// Journal projection derived only from replayed accepted actions. Facts and
+// independent sources are distinguishable; unfinished inference is not proof.
+const SOURCES=Object.freeze([
+ {action:'accept',id:'order',source:'Регистратор',title:'Временный наряд',record:'VII-042 · бригада 07',claims:['identity']},
+ {action:'listen',id:'ivo',source:'Иво',title:'Показание',record:'Прибыл до сигнала; отметка исчезла.',claims:['arrival-statement']},
+ {action:'worker-copy',id:'worker-copy',source:'Копия Иво',title:'Наряд работника',record:'VII-042 · печать B · 06:40',claims:['identity','original-stamp']},
+ {action:'read-rule',id:'rule',source:'Публичный регламент',title:'Правило выдачи',record:'Действительная печать + независимая отметка счётчика.',claims:['rule']},
+ {action:'inspect-seal',id:'registry',source:'Лист реестра',title:'Осмотр печати',record:'VII-042 · B · 06:40; правка 06:57.',claims:['identity','original-stamp','late-edit']},
+ {action:'archive-copy',id:'archive',source:'Публичный архив',title:'Независимая копия',record:'VII-042 · B · 06:40',claims:['identity','independent-counter']},
+ {action:'confirm-witness',id:'witness',source:'Свидетель очереди',title:'Вторая копия',record:'Независимое подтверждение присутствия.',claims:['independent-counter','arrival-corroborated']},
+ {action:'record-signal',id:'signal',source:'Сигнальный узел',title:'Замер канала',record:'Запись счётчика подтверждена.',claims:['counter-observed']},
+ {action:'print-counter-copy',id:'print',source:'Распечатка узла',title:'Распечатка счётчика',record:'Независимая отметка и печать.',claims:['independent-counter','original-stamp']}
+]);
+export function shiftEvidence(state){
+ const records=SOURCES.filter(s=>state.used[s.action]).map(s=>({...s,claims:[...s.claims]}));
+ const sourcesFor=key=>records.filter(r=>r.claims.includes(key)).map(r=>r.id);
+ const stamp=sourcesFor('original-stamp'),counter=sourcesFor('independent-counter'),identity=sourcesFor('identity');
+ // Independent counter and identity cannot be two claims from a single prop.
+ const corroborated=stamp.length>0&&identity.some(s=>counter.some(c=>c!==s));
+ return {records,identity,stamp,counter,corroborated,missing:[...(!identity.length?['Номер наряда']:[]),...(!stamp.length?['Исходная печать']:[]),...(!counter.length?['Независимая отметка']:[])],canSubmitLegal:state.facts.includes('entrySlip')&&corroborated,canSubmitWitness:state.facts.includes('testimony')&&counter.length>0};
+}

@@ -268,3 +268,10 @@ body.shift-intro-loading .arrival-skip{pointer-events:auto;z-index:100}
 .shift-object-field.observed{outline:2px solid #4c6550;background:#cdd6ad}
 .shift-object-controls{display:flex;flex-wrap:wrap;gap:8px}
 .shift-object-feedback{font-size:14px;line-height:1.4;min-height:2em;margin:0;color:#d6ba82}
+.shift-evidence-records{display:grid;gap:10px;max-height:38vh;overflow:auto}
+.shift-evidence-record{padding:10px;border:1px solid #726347;background:#1d292d}
+.shift-evidence-record h3{font-size:16px;margin:4px 0}
+.shift-evidence-record p{font-size:14px;margin:4px 0;line-height:1.4}
+.shift-evidence-source{color:#dfc98e;font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.shift-evidence-status{color:#dfc98e;margin:12px 0 0;line-height:1.5;font-size:14px}
+.shift-evidence-notes summary{cursor:pointer;color:#e0ca93;padding:8px 0}

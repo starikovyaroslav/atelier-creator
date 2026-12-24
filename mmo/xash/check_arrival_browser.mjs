@@ -159,7 +159,7 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
   await p.getByRole('button',{name:'Вчерашняя отозванная печать'}).click();
   assert.match(await p.locator('.arrival-feedback').textContent(),/дату/);
   await p.getByRole('button',{name:'Сегодняшний наряд VII–17'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
- }else if(approach==='legal')await talk('terminal','VII–17 / действительна');else await talk('worker','Записать свидетельство');
+ }else if(approach==='legal'){await alignYaw(90);await walkTo(-360,-257,14);await talk('terminal','VII–17 / действительна');}else await talk('worker','Записать свидетельство');
  // Before either choice, audit the independent upper service node.
  await talk('clerk',null);assert(await p.getByRole('button',{name:approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво'}).isDisabled());await p.getByRole('button',{name:'Закрыть'}).click();await grab();
  async function alignYaw(degrees){

@@ -38,6 +38,7 @@ bool enabled=false,collecting=false,nativeActors=false;
 bool atmosphere=false,sectorPower=false,ambientParticles=false;
 float lastSteam=0;
 bool labEnabled=false,labLightRight=false,labMaterialLighting=false,atriumLighting=false;
+bool chapterMode=false;
 bool arrivalLookMode=false,arrivalLookEnabled=false;float arrivalLookAfter=0;
 float lastLabTelemetry=-1;
 float labFrameMs[120]={};int labFrameCount=0;
@@ -109,7 +110,7 @@ void commit(){if(!collecting)return;active=staged;collecting=false;enabled=true;
 void nativeCommit(){if(!collecting||!labEnabled)return;active=staged;collecting=false;enabled=false;nativeActors=true;}
 void arrivalGate(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("hive_arrival_gate_open");}
 void arrivalLook(){
-    if(!labEnabled||!atriumLighting||gEngfuncs.Cmd_Argc()!=2)return;
+    if(!labEnabled||(!atriumLighting&&!chapterMode)||gEngfuncs.Cmd_Argc()!=2)return;
     float value;if(!number(arg(1),value)||(value!=0&&value!=1))return;
     arrivalLookMode=true;arrivalLookEnabled=value==1;
     arrivalLookAfter=arrivalLookEnabled?gEngfuncs.GetClientTime()+.15f:0;
@@ -160,8 +161,9 @@ void drawAtmosphere(){
        p->color=gEngfuncs.pEfxAPI->R_LookupColor(132,143,140);gEngfuncs.pEfxAPI->R_GetPackedColor(&p->packedColor,p->color);p->die=now+1.7f;
     }
 }
-void labEnable(){labEnabled=true;labMaterialLighting=true;atriumLighting=false;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
-void spaceEnable(){labEnabled=true;labMaterialLighting=false;atriumLighting=true;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
+void labEnable(){chapterMode=false;labEnabled=true;labMaterialLighting=true;atriumLighting=false;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
+void spaceEnable(){chapterMode=false;labEnabled=true;labMaterialLighting=false;atriumLighting=true;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
+void chapterEnable(){chapterMode=true;labEnabled=true;labMaterialLighting=false;atriumLighting=false;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_CHAPTER_ENABLED\n");}
 pmtrace_t traceNativeTo(float *end){
     pmtrace_t trace={};
     auto *ev=gEngfuncs.pEventAPI;
@@ -328,7 +330,7 @@ void drawArrivalPermit(){
     }
     if(gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e)&&!permitRendered&&intro>=.85f){permitRendered=true;gEngfuncs.Con_Printf("HIVE_ARRIVAL_PERMIT_RENDER 1\n");}
 }
-void clear(){resetAtriumFx();resetPermit();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
+void clear(){chapterMode=false;resetAtriumFx();resetPermit();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
 
 void Hive_Init(){
@@ -352,6 +354,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_atrium_particles_toggle",toggleAtriumParticles);
     gEngfuncs.pfnAddCommand("hive_lab_enable",labEnable);
     gEngfuncs.pfnAddCommand("hive_space_enable",spaceEnable);
+    gEngfuncs.pfnAddCommand("hive_chapter_enable",chapterEnable);
     gEngfuncs.pfnAddCommand("hive_lab_light",labLight);
     gEngfuncs.pfnAddCommand("hive_lab_trace",labTrace);
     gEngfuncs.pfnAddCommand("hive_native_trace",nativeTraceTarget);

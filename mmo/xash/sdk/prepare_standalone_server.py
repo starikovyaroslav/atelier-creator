@@ -16,6 +16,9 @@ if __name__=='__main__':
     marker='// HIVE_ORIGINAL_BOOTSTRAP_V1'
     if marker in txt and 'CVAR_SET_FLOAT("sv_footsteps",0);' in txt:
         p.write_text(txt.replace('CVAR_SET_FLOAT("sv_footsteps",0);','CVAR_SET_FLOAT("mp_footsteps",0);'))
+    if marker in txt:
+        txt=p.read_text().replace('FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii");','(FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii") || FStrEq(STRING(gpGlobals->mapname),"hive_tithe"));')
+        p.write_text(txt)
     if marker not in txt:
         original=txt[start:end]
         update='''// HIVE_ORIGINAL_BOOTSTRAP_V1
@@ -23,7 +26,7 @@ if __name__=='__main__':
     void *hiveMarker=LOAD_FILE_FOR_ME("hive_bootstrap.tag",&hiveMarkerSize);
     const bool hiveOriginal=hiveMarker && hiveMarkerSize>0 &&
         gpGlobals->maxClients==1 && !g_pGameRules->IsMultiplayer() &&
-        FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii");
+        (FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii") || FStrEq(STRING(gpGlobals->mapname),"hive_tithe"));
     if(hiveMarker)FREE_FILE(hiveMarker);
     if(hiveOriginal){
         // No combat or borrowed resources on this map. The only required
@@ -34,4 +37,4 @@ if __name__=='__main__':
     }else{
 ''' + original + '\n    }\n'
         p.write_text(txt[:start]+update+txt[end:])
-    print('Original-data initialization enabled for marked single-player Atrium only.')
+    print('Original-data initialization enabled for marked authored single-player maps only.')

@@ -223,3 +223,4 @@ body.atrium-preview[data-lab-ready="true"] .bottom details{display:none}
 .arrival-skill-name{font-size:13px;color:#f0e9d9}
 .arrival-skill-name small{display:block;color:#acb4ae;font-size:11px;line-height:1.4}
 .arrival-train{background:#57482c;color:#f6e8c7;border:1px solid #b6975d;border-radius:3px;padding:5px 8px;font:inherit;font-size:12px;cursor:pointer}
+.hive-next-chapter{position:fixed;z-index:30;left:50%;top:42%;transform:translate(-50%,-50%);border:1px solid #d7b77d;background:#282a23;color:#f4dfab;padding:16px 28px;font-weight:650;box-shadow:0 12px 46px #000a;cursor:pointer}

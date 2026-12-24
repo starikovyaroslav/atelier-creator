@@ -26,9 +26,9 @@ const tables={usercmd_t:usercmd,entity_state_t:entity,entity_state_player_t:enti
 export function standaloneDelta(){
  return Object.entries(tables).map(([name,entries])=>name+' none\n{\n'+entries.map(({name,kind,bits,multiplier})=>' DEFINE_DELTA( '+name+', '+kind+', '+bits+', '+multiplier+' )').join(',\n')+'\n}\n').join('\n');
 }
-export const standaloneConfig=()=>({
+export const standaloneConfig=(map='hive_atrium_vii')=>({
  'valve/hive_bootstrap.tag':utf8.encode('HIVE_ORIGINAL_BOOTSTRAP_V1\n'),
- 'valve/gameinfo.txt':utf8.encode('title "HIVE"\nstartmap "hive_atrium_vii"\ntype "Single"\ngamedll "dlls/hl.dll"\ngamedll_linux "dlls/hl.so"\n'),
+ 'valve/gameinfo.txt':utf8.encode('title "HIVE"\nstartmap "'+map+'"\ntype "Single"\ngamedll "dlls/hl.dll"\ngamedll_linux "dlls/hl.so"\n'),
  'valve/default.cfg':utf8.encode('bind "w" "+forward"\nbind "a" "+moveleft"\nbind "s" "+back"\nbind "d" "+moveright"\nbind "SPACE" "+jump"\nbind "e" "+use"\n'),
  'valve/valve.rc':utf8.encode('exec default.cfg\nstuffcmds\n'),
  'valve/delta.lst':utf8.encode(standaloneDelta()),

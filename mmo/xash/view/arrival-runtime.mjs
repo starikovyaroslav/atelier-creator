@@ -1,3 +1,4 @@
+import {enterCampaign,continuation} from './hive-chapter-launch.mjs';
 import layout from './atrium-layout.json' with {type:'json'};
 import {actorRoster as authoredRoster} from './zone-contract.mjs';
 import {activateRationStatus} from './atrium-hero.mjs';
@@ -181,6 +182,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,origin,au
  const chapter=new ArrivalChapter(packet=>{
   if(packet.type==='arrival-state'){
    const prior=state;state=packet;body.dataset.arrivalOrigin=packet.persona?.origin??'';body.dataset.arrivalSkillPoints=String(packet.persona?.points??0);if(inventory)renderPersona();if(!prior&&resume&&packet.flags.workerAdmitted)workerRestored=true;if(packet.flags.workerAdmitted&&!workerRestored&&gateAcknowledged&&workerDepartureAt===null)workerDepartureAt=performance.now();body.dataset.arrivalStage=packet.stage;body.dataset.arrivalDecision=packet.decision??'';body.dataset.arrivalPermit=String(packet.flags.permit);body.dataset.arrivalAuditReady=String(packet.flags.auditReady);body.dataset.arrivalRationReady=String(packet.flags.rationReady);if(packet.flags.permit&&packet.decision&&prior?.decision!==packet.decision)activateRationStatus(engine,packet.decision);
+   if(packet.stage==='complete'&&continuation().status==='ready'&&!document.getElementById('hive-next-chapter')){const next=el('button','primary hive-next-chapter','Продолжить · Десятина');next.id='hive-next-chapter';next.type='button';release();next.addEventListener('click',()=>{const url=enterCampaign();if(url)location.assign(url);else next.textContent='Не удалось сохранить переход · повторите';});body.append(next);}
    if(packet.flags.permit){controls.textContent='WASD · движение   E · действие   I · журнал   P · пропуск   Esc · меню';}if(packet.stage==='permit'&&prior?.stage==='investigate'){audio?.notify?.('success');engine.em.command('hive_arrival_permit 1');}if(packet.flags.auditReady&&!prior?.flags.auditReady&&prior)audio?.notify?.('archiveSigned');if(packet.flags.rationReady&&!prior?.flags.rationReady&&prior)audio?.notify?.('archiveSigned');goal.textContent=currentGoal(packet);save.textContent=packet.saveStatus==='saved'?'Сохранено':'Сохранение недоступно';drawActors();updateHUD();
   }
   if(packet.type==='arrival-modal'){

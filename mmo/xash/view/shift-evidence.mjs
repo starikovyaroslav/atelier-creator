@@ -3,11 +3,15 @@
 const SOURCES=Object.freeze([
  {action:'accept',id:'order',source:'Регистратор',title:'Временный наряд',record:'VII-042 · бригада 07',claims:['identity']},
  {action:'listen',id:'ivo',source:'Иво',title:'Показание',record:'Прибыл до сигнала; отметка исчезла.',claims:['arrival-statement']},
+ {action:'skill-trust-copy',id:'worker-copy',source:'Доверенная копия Иво',title:'Наряд работника',record:'VII-042 · печать B · 06:40',claims:['identity','original-stamp']},
  {action:'worker-copy',id:'worker-copy',source:'Копия Иво',title:'Наряд работника',record:'VII-042 · печать B · 06:40',claims:['identity','original-stamp']},
  {action:'read-rule',id:'rule',source:'Публичный регламент',title:'Правило выдачи',record:'Действительная печать + независимая отметка счётчика.',claims:['rule']},
+ {action:'skill-regulation',id:'registry',source:'Заверенная протокольная копия',title:'Наряд и порядок выдачи',record:'VII-042 · B · 06:40; независимая отметка обязательна.',claims:['identity','original-stamp','rule']},
+ {action:'skill-observe-seal',id:'registry',source:'Осмотр реестра',title:'Исходная печать',record:'VII-042 · B · 06:40; правка 06:57.',claims:['identity','original-stamp','late-edit']},
  {action:'inspect-seal',id:'registry',source:'Лист реестра',title:'Осмотр печати',record:'VII-042 · B · 06:40; правка 06:57.',claims:['identity','original-stamp','late-edit']},
  {action:'archive-copy',id:'archive',source:'Публичный архив',title:'Независимая копия',record:'VII-042 · B · 06:40',claims:['identity','independent-counter']},
  {action:'confirm-witness',id:'witness',source:'Свидетель очереди',title:'Вторая копия',record:'Независимое подтверждение присутствия.',claims:['independent-counter','arrival-corroborated']},
+ {action:'skill-selftest',id:'signal',source:'Диагностика узла',title:'Замер канала',record:'Запись счётчика подтверждена.',claims:['counter-observed']},
  {action:'record-signal',id:'signal',source:'Сигнальный узел',title:'Замер канала',record:'Запись счётчика подтверждена.',claims:['counter-observed']},
  {action:'print-counter-copy',id:'print',source:'Распечатка узла',title:'Распечатка счётчика',record:'Независимая отметка и печать.',claims:['independent-counter','original-stamp']}
 ]);

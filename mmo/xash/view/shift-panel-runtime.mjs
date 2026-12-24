@@ -17,7 +17,7 @@ export async function loadShiftPanel(engine){
  let current=null;
  return{show(mode){if(!modes.includes(mode)||mode===current)return;current=mode;engine.em.command('hive_static 0 shift_panel_'+mode+' '+[anchor[0]*36,-anchor[2]*36,anchor[1]*36,0,0].map(n=>n.toFixed(3)).join(' '));document.body.dataset.shiftPanelMode=mode;}};
 }
-export function createPanelUI(onCommit,onMode){
+export function createPanelUI(onCommit,onMode,{assisted=false}={}){
  const session=new PanelSession(),root=el('section','shift-panel-workbench'),title=el('h3','shift-object-title','Сигнальный узел VII'),channels=el('div','shift-panel-channels'),turns=el('div','shift-panel-multipliers'),display=el('div','shift-panel-reading'),feedback=el('p','shift-object-feedback'),confirm=el('button','arrival-option','Сверить показания');
  feedback.setAttribute('aria-live','polite');confirm.type='button';confirm.dataset.panelConfirm='true';
  const choose=(label,key,value,change)=>{const b=el('button','arrival-option',label);b.type='button';b.dataset[key]=String(value);b.onclick=()=>{change(value);onMode('idle');render();feedback.textContent='Настройка изменена. Сверьте показания.';};return b;};
@@ -25,5 +25,6 @@ export function createPanelUI(onCommit,onMode){
  for(const v of [1,2,3,4])turns.append(choose('×'+v,'panelMultiplier',v,v=>session.turn(v)));
  function render(){const row=session.reading;display.textContent='Импульсы: '+row.pulses+' / расчёт: '+row.measured.toFixed(1)+' / ожидаемая отметка: '+row.expected;for(const b of channels.children)b.setAttribute('aria-pressed',String(b.dataset.panelChannel===session.channel));for(const b of turns.children)b.setAttribute('aria-pressed',String(Number(b.dataset.panelMultiplier)===session.multiplier));}
  confirm.onclick=()=>{const ok=session.confirm();onMode(session.result);feedback.textContent=ok?'Отметка подтверждена.':'Сигнал не совпал. Проверьте сектор и кратность; можно повторить.';if(ok&&!onCommit(session.proof()))feedback.textContent='Не удалось сохранить. Повторите сверку.';};
+ if(assisted){const diagnose=el('button','arrival-option','Самодиагностика линии VII');diagnose.type='button';diagnose.onclick=()=>{session.select('B');session.turn(2);render();feedback.textContent='Диагностика настроила линию и делитель. Проверьте показания и подтвердите.';};root.append(diagnose);}
  root.append(title,el('p','','Выберите линию нужного сектора и делитель импульсов, при котором расчёт совпадёт с контрольной отметкой.'),el('small','','Линия сигнала'),channels,el('small','','Делитель импульсов'),turns,display,feedback,confirm);render();onMode('idle');return{element:root,close:()=>session.close()};
 }

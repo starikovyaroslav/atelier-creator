@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "outcome": "witness",
+  "nativeBspSha256": "2e5f0e75d92d852e5b39287a627436b4eb121265198490e6b589e1e776c5ffd9",
+  "nativeRuntimeSha256": "0e0db44f333f30a59f9970758fe6473bb46aa75357e0b09e0613544632e169c2",
+  "nativeCastManifestSha256": "450ff398d0d34edcb0728827b92ae0fb0f472e906e3de6214ef8036cd494d964",
+  "reportSha256": "880f54d0b0f4e3dcb8784c6240f3bc4a74f1472dfc32ac96df4cee9a150ed99d",
+  "historyEvents": 7,
+  "scenes": [
+    {
+      "kind": "witness",
+      "mode": "complete",
+      "before": [
+        0.03,
+        -120.53,
+        36.03,
+        0,
+        83.91,
+        28,
+        1
+      ],
+      "after": [
+        0.03,
+        -120.53,
+        36.03,
+        0,
+        83.91,
+        28,
+        1
+      ],
+      "events": 5
+    },
+    {
+      "kind": "ration",
+      "mode": "complete",
+      "before": [
+        -124.34,
+        502.62,
+        36.03,
+        0,
+        123.49,
+        28,
+        1
+      ],
+      "after": [
+        -124.34,
+        502.62,
+        36.03,
+        0,
+        123.49,
+        28,
+        1
+      ],
+      "events": 6
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "quick": {
+    "id": "clerk",
+    "line": "Я запомнил отклонение от обычного порядка."
+  },
+  "captureHashes": {
+    "quick-clerk.png": "94244e21da4a5a7e00de978600c4412d72566a61069ca6502f6e9f1467b98406",
+    "scene-witness-second.png": "b4cec4672edb24d10bcf0ce18d6c53c9c3dadcea634141016dea81290c5ebc42",
+    "scene-ration-second.png": "ee3930747fe106bb4a7ac2d59536d453c6a948332e3b81a931029bf0917cdeb9",
+    "decision-reaction.png": "4768791faea7e90ee16b1688cf7a56b8099c65b3ec94b4617c76f831fd19b788",
+    "dialogue-worker.png": "4e2c29041ebb2b459c1d3b5cdb08ef3b6a8fb87d3b06788f74ad58de2c67b54b",
+    "restored-consequence.png": "197a9a7915b5cad9504332f05e1f649cd42268345e89b515d5579e9c27d8ce44",
+    "scene-witness-start.png": "03aa695620fbe4c05416720d321727c6cf591d8ddb03dcaa4e0264a2a9b7fc68",
+    "dialogue-clerk.png": "a1c91573716037e981faaa6b37a915726deb21a6ce9f385cf5dddc8d2b15423e",
+    "scene-ration-start.png": "d80bfd13590b3f4169ef289d039df8c051d14e342b8062f7e8fa13c676d98808",
+    "ration-consequence.png": "dee193849175b16be6f0987c32bfd7bc1e163628827d80a9be3fc11a25731ad6"
+  },
+  "scope": "Native full witness ending including decisions, actual route, two actual cinematics, ration, exit, restored memory. Software renderer only. Test targets moving actor through actual in-game prompts; no teleport."
+}

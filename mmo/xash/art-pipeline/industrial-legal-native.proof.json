@@ -1,0 +1,76 @@
+{
+  "status": "pass",
+  "outcome": "legal",
+  "nativeBspSha256": "2e5f0e75d92d852e5b39287a627436b4eb121265198490e6b589e1e776c5ffd9",
+  "nativeRuntimeSha256": "0e0db44f333f30a59f9970758fe6473bb46aa75357e0b09e0613544632e169c2",
+  "nativeCastManifestSha256": "450ff398d0d34edcb0728827b92ae0fb0f472e906e3de6214ef8036cd494d964",
+  "reportSha256": "ebfac02ec7c50bd388501140f8a3cbd0a5352af4dc7a5186e97947d81e867bc4",
+  "historyEvents": 7,
+  "scenes": [
+    {
+      "kind": "legal",
+      "mode": "skipped",
+      "before": [
+        -3,
+        -127.16,
+        36.03,
+        0,
+        83.66,
+        28,
+        1
+      ],
+      "after": [
+        -3,
+        -127.16,
+        36.03,
+        0,
+        83.66,
+        28,
+        1
+      ],
+      "events": 5
+    },
+    {
+      "kind": "ration",
+      "mode": "complete",
+      "before": [
+        -131.56,
+        472.75,
+        36.03,
+        0,
+        96.98,
+        28,
+        1
+      ],
+      "after": [
+        -131.56,
+        472.75,
+        36.03,
+        0,
+        96.98,
+        28,
+        1
+      ],
+      "events": 6
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "quick": {
+    "id": "clerk",
+    "line": "Вы соблюли порядок. Я это запомнил."
+  },
+  "captureHashes": {
+    "quick-clerk.png": "9bc66ce478b2d331a467684918ddc8ae8a701ac55ad02cc1e11169d716d13c35",
+    "scene-ration-second.png": "ee3930747fe106bb4a7ac2d59536d453c6a948332e3b81a931029bf0917cdeb9",
+    "decision-reaction.png": "0d00f12995c4c8a7be2b08827809c6daf99354c0ac5e256244434e4b18e80e7c",
+    "restored-consequence.png": "ad7a76a968dd073b7d8e60242f9593fdd6359865f8d934f66a3b07a15e768aa5",
+    "dialogue-engineer.png": "0ca91da799ebce8450724eb27bf8a927548c505af121db8414158aadd4171f5e",
+    "scene-legal-start.png": "a6b1b732066f89cbf08b48b364bc1d623822f72cf6307272d4668c4b188d2140",
+    "dialogue-clerk.png": "46c4d2a4d11d03e0826030d16c9671f6ab53d272afb30ad9fefe145777809fc1",
+    "scene-ration-start.png": "3a7e46389e83961dbf5018fb28e51a0fd82e5db547846c98d84d526cf3ee50d5",
+    "ration-consequence.png": "842214ae0328112351bcb53ebb8416f5220e9b63e368f09e99ba3aae79bfd724"
+  },
+  "scope": "Native full legal ending including service panel, decisions, actual route, consequence skip and full ration cinematic, exit, restored memory. Software renderer only. No teleport."
+}

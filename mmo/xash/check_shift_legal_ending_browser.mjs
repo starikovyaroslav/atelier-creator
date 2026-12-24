@@ -17,7 +17,7 @@ async function act(id,action){
 }
 
 try{
- await p.goto(new URL('/xash/?shift-story=1&quality=0.6&debug=1'+(process.env.HIVE_SHIFT_ART==='1'?'&art-pass=1&cast=1':'&materials=0')+(process.env.HIVE_SHIFT_RECONSTRUCTION==='1'?'&readyProps=1&reconstruction=1&reconstructionFx=1':''),base).href);await p.locator('#shift-origin').selectOption('mechanic');await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true',{},{timeout:120000});
+ await p.goto(new URL('/xash/?shift-story=1&quality=0.6&debug=1'+(process.env.HIVE_SHIFT_ART==='1'?'&art-pass=1&cast=1':'&materials=0')+(process.env.HIVE_SHIFT_RECONSTRUCTION==='1'?'&readyProps=1&reconstruction=1&reconstructionFx=1':'')+(process.env.HIVE_SHIFT_INDUSTRIAL==='1'?'&industrialProps=1':''),base).href);await p.locator('#shift-origin').selectOption('mechanic');await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true',{},{timeout:120000});
  await grab();await walk(0,4);await face(0,2);await act('clerk','accept');
  await walk(0,9);await walk(11.5,9);await face(11.5,7);await act('engineer','service-access');
  await walk(11.5,-3.9);await walk(14,-3.0);await face(14,-3.9);

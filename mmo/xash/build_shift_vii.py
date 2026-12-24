@@ -12,7 +12,8 @@ from build_material_lab import miptex
 ROOT=Path(__file__).resolve().parent
 LAYOUT=ROOT/'view/shift-vii-layout.json'
 MATS=('AT_STONE','AT_STEEL','AT_FLOOR','AT_PAINT','AT_BRASS','AT_LIGHT','AT_COOL','AT_RAIL')
-def generate(out,materials,story=False,art=False,reconstruction=False):
+def generate(out,materials,story=False,art=False,reconstruction=False,industrial=False):
+    if industrial and not reconstruction:raise ValueError('Industrial props require reconstruction')
     if reconstruction and not art:raise ValueError("Reconstruction requires art")
     subprocess.run(['node',str(ROOT/'validate_zone.mjs'),str(LAYOUT)],check=True)
     l=json.loads(LAYOUT.read_text());map_name="hive_shift_vii_art" if art else "hive_shift_vii_story" if story else l["map"];out.mkdir(parents=True,exist_ok=True)
@@ -376,7 +377,8 @@ def generate(out,materials,story=False,art=False,reconstruction=False):
                     B([x-.055,x+.055],[z1,z2],[y,y+.085],'AT_RIB')
             # Covered cargo inspection alcove and physical crate foundation.
             B([3.80,6.26],[20.25,22.85],[0,.22],'AT_STEEL')
-            B([4.26,6.10],[20.44,22.66],[.22,1.96],'CLIP')
+            if industrial:B([4.40,5.92],[21.01,22.09],[.22,1.58],'CLIP')
+            else:B([4.26,6.10],[20.44,22.66],[.22,1.96],'CLIP')
             B([3.75,6.55],[20.16,22.94],[3.25,3.52],'AT_STEEL')
             B([3.75,3.93],[20.16,20.37],[0,3.25],'AT_RIB')
             B([3.75,3.93],[22.72,22.94],[0,3.25],'AT_RIB')
@@ -394,12 +396,26 @@ def generate(out,materials,story=False,art=False,reconstruction=False):
             # clear of the ration desk and native gate-to-exit route.
             for z in (-11.9,-20.3):
                 B([12.8,16.4],[z-.95,z+.95],[0,.15],'AT_STEEL')
-                B([13.71,15.59],[z-1.10,z+1.10],[.15,1.90],'CLIP')
+                if industrial:B([13.89,15.41],[z-.53,z+.53],[.15,1.53],'CLIP')
+                else:B([13.71,15.59],[z-1.10,z+1.10],[.15,1.90],'CLIP')
                 B([12.8,16.45],[z-.95,z+.95],[.15,.23],'AT_BRASS')
                 for x in (13.0,14.6,16.2):
                     B([x-.10,x+.10],[z-.92,z-.74],[1.27,3.65],'AT_RIB')
                 B([12.85,16.45],[z-.95,z-.68],[3.6,3.77],'AT_STEEL')
                 B([12.95,16.35],[z-.66,z-.55],[3.52,3.65],'AT_LIGHT')
+            if industrial:
+                # Real CC0 Gothic sculpture, physically supported inside
+                # the shrine bay, clear of both native side routes.
+                B([-5.67,-3.85],[-7.54,-5.73],[0,.69],'AT_RIB')
+                B([-5.76,-3.76],[-7.62,-5.64],[.69,.82],'AT_BRASS')
+                B([-5.53,-3.99],[-7.43,-5.92],[.82,2.50],'CLIP')
+                B([-5.47,-4.04],[-7.56,-7.38],[2.54,2.66],'AT_LIGHT')
+                # Service cart, metal drums and smaller actual cargo; no
+                # decorative mesh can become a pass-through collision trap.
+                B([15.51,17.09],[10.24,11.30],[0,1.38],'CLIP')
+                for x,z in ((16.85,12.25),(6.02,22.35),(16.0,-11.9),(16.0,-20.3)):
+                    B([x-.305,x+.305],[z-.305,z+.305],[0,.93],'CLIP')
+
     world.append('}')
     if detail:world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"',*detail,'}']
     # One development gate only; replacing the button with verified narrative
@@ -464,4 +480,4 @@ def generate(out,materials,story=False,art=False,reconstruction=False):
 def compile_map(out,tools,story=False,art=False):
     for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_art.map' if art else 'hive_shift_vii_story.map' if story else 'hive_shift_vii_r1.map'],cwd=out,check=True)
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');ap.add_argument('--reconstruction',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art,a.reconstruction);compile_map(a.output,a.tools,a.story,a.art)
+    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');ap.add_argument('--reconstruction',action='store_true');ap.add_argument('--industrial',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art,a.reconstruction,a.industrial);compile_map(a.output,a.tools,a.story,a.art)

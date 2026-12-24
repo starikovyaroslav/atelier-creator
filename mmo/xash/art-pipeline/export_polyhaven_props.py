@@ -12,6 +12,12 @@ PARTS=[
  ('ph_pipe','modular_industrial_pipes_01',['modular_industrial_pipes_01_pipe02'],850,True),
  ('ph_valve','modular_industrial_pipes_01',['modular_industrial_pipes_01_pipe08'],2000,True),
 ]
+if '--extra' in sys.argv:
+ PARTS=[
+  ('ph_saint','gothic_statue',None,6500,False),
+  ('ph_cart','industrial_storage_cart',None,4000,False),
+  ('ph_barrel','barrel_03',None,2300,False),
+ ]
 rows=[]
 for id,asset,names,budget,recenter in PARTS:
  bpy.ops.wm.read_factory_settings(use_empty=True)

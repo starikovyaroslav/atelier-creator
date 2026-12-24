@@ -30,7 +30,8 @@ export async function loadShiftLore(fs){
   fs.writeFile('/rodir/valve/models/hive/'+e.file,b);
  }
 }
-export function activateShiftLore(engine){
- SHIFT_LORE_PLACEMENTS.forEach(([id,x,y,z,yaw],i)=>engine.em.command('hive_static '+[i+24,id,x*36,-z*36,y*36,yaw,0].join(' ')));
- document.body.dataset.shiftLoreCount=String(SHIFT_LORE_PLACEMENTS.length);
+export function activateShiftLore(engine,industrial=false){
+ const placements=industrial?SHIFT_LORE_PLACEMENTS.slice(0,11):SHIFT_LORE_PLACEMENTS;
+ placements.forEach(([id,x,y,z,yaw],i)=>engine.em.command('hive_static '+[i+24,id,x*36,-z*36,y*36,yaw,0].join(' ')));
+ document.body.dataset.shiftLoreCount=String(placements.length);
 }

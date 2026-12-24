@@ -1,0 +1,13 @@
+{
+  "scope": "Native isolated industrial reconstruction. Compiled and actual browser smoke; full ending route pending.",
+  "bspSha256": "2e5f0e75d92d852e5b39287a627436b4eb121265198490e6b589e1e776c5ffd9",
+  "runtimeSha256": "0e0db44f333f30a59f9970758fe6473bb46aa75357e0b09e0613544632e169c2",
+  "nativeSmokeSha256": "a9861e4f21c5941f00e3e0357db3d4a9a3c4b277090c7d78f929fd40cf925c37",
+  "guardNativeQaSha256": "906ff622a3f1d431f68fb4bb26df55bb3aa32956c1a3ebc9e0c9ebe0183d809b",
+  "actualShotSha256": {
+    "plaza.png": "7489c77669975e74a7adadf92e06686dad2e78477ab4fa64fee5c30124234f54",
+    "shrine-close.png": "7743c202697805bcd2c783cfae77e29a8941f6b32690342b0bd861160d51be0b",
+    "entry.png": "0a8ceb41c10234bc2278997268cab71dd1074c7b941e5aa2ef97a0eb9ed2fffb"
+  },
+  "currentCastSha256": "450ff398d0d34edcb0728827b92ae0fb0f472e906e3de6214ef8036cd494d964"
+}

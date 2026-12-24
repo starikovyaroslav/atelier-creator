@@ -1,0 +1,227 @@
+[
+  {
+    "id": "ph_saint",
+    "asset": "gothic_statue",
+    "source": "https://polyhaven.com/a/gothic_statue",
+    "license": "CC0",
+    "sourceFiles": [
+      {
+        "file": "gothic_statue_1k.gltf",
+        "bytes": 2900,
+        "sha256": "eecbc67793a1e1efa1359d57fa497cb267fc7a4039823d3feecb6d0fcd2ad2db",
+        "md5": "4fb49ae8f4278a0f5f1c7ca89a416f69",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/gothic_statue/gothic_statue_1k.gltf"
+      },
+      {
+        "file": "textures/gothic_statue_nor_gl_1k.jpg",
+        "bytes": 1064867,
+        "sha256": "f0d1de09cb49f38ea5de9fb3b0af80834837616188d0504f07ee0cfc39a1ca91",
+        "md5": "ecba6e86dc6dd8195710765f4889c895",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/gothic_statue/gothic_statue_nor_gl_1k.jpg"
+      },
+      {
+        "file": "textures/gothic_statue_diff_1k.jpg",
+        "bytes": 1037433,
+        "sha256": "7c74e5a4e5af689d5c7556bb8b0bd60c8cc6c0cac9d8445fbd9f153abd1eddf1",
+        "md5": "a8110eba7602d4d3ff00b05abf25397e",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/gothic_statue/gothic_statue_diff_1k.jpg"
+      },
+      {
+        "file": "textures/gothic_statue_arm_1k.jpg",
+        "bytes": 960949,
+        "sha256": "fbe7cec4c4745fb796c98a03209b6d664fca81b8b20d155e39509f85daa61fbb",
+        "md5": "0403abefbd62dfc03eb6b237d6d82119",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/gothic_statue/gothic_statue_arm_1k.jpg"
+      },
+      {
+        "file": "gothic_statue.bin",
+        "bytes": 912484,
+        "sha256": "8608701ecff6b56e9fd9cddd130541f831ff8131a7758d54e7964af3d0152b9c",
+        "md5": "64ff6a07591c56042e01c780dce7685b",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/gothic_statue/gothic_statue.bin"
+      }
+    ],
+    "vertices": 8888,
+    "triangles": 6500,
+    "sourceTriangles": 27739,
+    "boundsBlenderMeters": [
+      [
+        -0.7802038192749023,
+        -0.3743695020675659,
+        -0.02016220986843109
+      ],
+      [
+        0.6953283548355103,
+        1.189391016960144,
+        1.723833441734314
+      ]
+    ],
+    "selectedNodes": null,
+    "bytes": 487732,
+    "sha256": "c4975426ff7a9a9c68deb9200411ff199231617f9c77ebf394db39017de47c39",
+    "nativeVertices": 7254,
+    "nativeBounds": [
+      [
+        -28.086999893188477,
+        -0.7250000238418579,
+        -42.81800079345703
+      ],
+      [
+        25.0310001373291,
+        62.05799865722656,
+        13.47700023651123
+      ]
+    ],
+    "file": "ph_saint.mdl"
+  },
+  {
+    "id": "ph_cart",
+    "asset": "industrial_storage_cart",
+    "source": "https://polyhaven.com/a/industrial_storage_cart",
+    "license": "CC0",
+    "sourceFiles": [
+      {
+        "file": "industrial_storage_cart_1k.gltf",
+        "bytes": 2878,
+        "sha256": "f420b66b2e56513542b9598f038eb5f5ce120746735997807e58552049884043",
+        "md5": "00a94d9dff97c2c18c7c37764f812d6c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_storage_cart/industrial_storage_cart_1k.gltf"
+      },
+      {
+        "file": "textures/industrial_storage_cart_nor_gl_1k.jpg",
+        "bytes": 567119,
+        "sha256": "a4fcd4309516e6005b5f3636399bd801df72fc75986831fad9cc5c31b737070a",
+        "md5": "818d963a7e4ca6a0d7b0309f80ffa745",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_nor_gl_1k.jpg"
+      },
+      {
+        "file": "textures/industrial_storage_cart_diff_1k.jpg",
+        "bytes": 553691,
+        "sha256": "7e779d7f7385307ebb332aec41bafff10c21972aaf92382f30cacb16957e7d37",
+        "md5": "ed9ac3076458572e50418a76b8742e9f",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_diff_1k.jpg"
+      },
+      {
+        "file": "textures/industrial_storage_cart_arm_1k.jpg",
+        "bytes": 849352,
+        "sha256": "956ee8d02021aba0b5fdbf393029b0aaabd7d29076caa3a5678e394f79adcca1",
+        "md5": "89546cd4242734559608d0ce8584bd46",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_storage_cart/industrial_storage_cart_arm_1k.jpg"
+      },
+      {
+        "file": "industrial_storage_cart.bin",
+        "bytes": 664580,
+        "sha256": "ae46bc3aceda8234515054b3b4595db14e7eb72148100b5c2cafe1de7393410c",
+        "md5": "22c80526ee820188a193b4ea0b91fc2f",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/industrial_storage_cart/industrial_storage_cart.bin"
+      }
+    ],
+    "vertices": 5721,
+    "triangles": 4000,
+    "sourceTriangles": 18902,
+    "boundsBlenderMeters": [
+      [
+        -0.804408609867096,
+        -0.5541069507598877,
+        0.00015703200187999755
+      ],
+      [
+        0.804408609867096,
+        0.5541069507598877,
+        1.3809605836868286
+      ]
+    ],
+    "selectedNodes": null,
+    "bytes": 390608,
+    "sha256": "d86eb1915c64cab495a6bba787d3d6f690a29012249cf004d484c1a7158d69a3",
+    "nativeVertices": 4332,
+    "nativeBounds": [
+      [
+        -28.95800018310547,
+        0.004999999888241291,
+        -19.94700050354004
+      ],
+      [
+        28.95800018310547,
+        49.7140007019043,
+        19.94700050354004
+      ]
+    ],
+    "file": "ph_cart.mdl"
+  },
+  {
+    "id": "ph_barrel",
+    "asset": "barrel_03",
+    "source": "https://polyhaven.com/a/barrel_03",
+    "license": "CC0",
+    "sourceFiles": [
+      {
+        "file": "barrel_03_1k.gltf",
+        "bytes": 2638,
+        "sha256": "80e2faf48b7423bb522b573e459d99c5656a16763285ec8268e957fc7d41f9b8",
+        "md5": "204eec2159a38a1dc4b826ef255f9468",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/barrel_03/barrel_03_1k.gltf"
+      },
+      {
+        "file": "textures/barrel_03_diff_1k.jpg",
+        "bytes": 149997,
+        "sha256": "62feb27dfa9a0daf3f323fdc1ddc2d8e4a5996cf2c72fe50197b55c2b9cba7f3",
+        "md5": "6e77dc1af60c48787fd80dbbcf125040",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_diff_1k.jpg"
+      },
+      {
+        "file": "barrel_03.bin",
+        "bytes": 44872,
+        "sha256": "10f3202e9ac9acf8dd896f1562c64db58311ffef89efb402d8433e03ad486427",
+        "md5": "6993587e3ef8e0603334e615ab292288",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/barrel_03/barrel_03.bin"
+      },
+      {
+        "file": "textures/barrel_03_nor_gl_1k.jpg",
+        "bytes": 126707,
+        "sha256": "ade97c52985047858a4f38226a9b8a888e3a766ba0434700b4618fb25424c4b6",
+        "md5": "fd181365eb7397d55773987d145f0420",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_nor_gl_1k.jpg"
+      },
+      {
+        "file": "textures/barrel_03_arm_1k.jpg",
+        "bytes": 249922,
+        "sha256": "2cec2338b36d7322bef55e6a1d0884b223c5ed383cf986a58bfa461478c64c7e",
+        "md5": "3520338e30b4d257745db34848098688",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/barrel_03/barrel_03_arm_1k.jpg"
+      }
+    ],
+    "vertices": 1126,
+    "triangles": 1473,
+    "sourceTriangles": 1473,
+    "boundsBlenderMeters": [
+      [
+        -0.31697171926498413,
+        -0.3193000555038452,
+        -1.1793932941372987e-07
+      ],
+      [
+        0.3169717788696289,
+        0.31929945945739746,
+        0.9304735064506531
+      ]
+    ],
+    "selectedNodes": null,
+    "bytes": 291808,
+    "sha256": "635298b279e676d3f94c2031ac5606434ecb4874d8e9b956f98b08ef943626d9",
+    "nativeVertices": 749,
+    "nativeBounds": [
+      [
+        -11.40999984741211,
+        0.0,
+        -11.494000434875488
+      ],
+      [
+        11.40999984741211,
+        33.49700164794922,
+        11.494000434875488
+      ]
+    ],
+    "file": "ph_barrel.mdl"
+  }
+]

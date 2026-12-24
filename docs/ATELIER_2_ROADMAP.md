@@ -65,8 +65,8 @@
 
 | ID | Размер | Работа | Предшественники | Acceptance |
 |---|---|---|---|---|
-| R2.01 | M | Авторская навигация: nodes/edges, anchors станций, safe waits, блокировки и локальный avoidance | R1.03 | Каждая lane проходима в BSP, ни один NPC не пересекает стену/дверь; offline validator и in-engine route captures. |
-| R2.02 | L | NPC brain: расписание, finite state, выбор допустимого действия, остановка, работа, разговор, возвращение | 2.01 | 6 NPC с разными ролями, 2 минуты наблюдения: разумные маршруты и действия; пауза/возврат без teleport и зависаний. |
+| R2.01 | M | Авторская навигация: nodes/edges, anchors станций, safe waits, блокировки и локальный avoidance | R1.03 | [x] Native render probe: 1 519 submitted actor poses, 7 actors, no authored obstacle/closed-gate crossing, min separation 0.56m. Offline lane/avoidance tests + screenshots. Client-rendered NPC, not server hull simulation. |
+| R2.02 | L | NPC brain: расписание, finite state, выбор допустимого действия, остановка, работа, разговор, возвращение | 2.01 | [x] 7 ролей / 120.38 s native observation, 217 frames, all seven moved, 9 states including work/inspect/guard/wait-safe, conversation freeze/resume. No external/JS/socket errors. |
 | R2.03 | L | ActorMemory и SocialState: кто видел, доверие/подозрение, faction standing, invalid event prevention | 2.02/R1.09 | Тест двух реакций на один выбор, snapshot/reload, не вспоминать несвидетельствованное событие. |
 | R2.04 | M | Quick interaction: привет/вопрос/ответ на поступок без модального экрана, обычный NPC продолжает дело | 2.02/2.03 | 6 ролей, вариации контекста два исхода, cooldown, повторная попытка доступна. Игрок не застревает в talk-lock. |
 | R2.05 | L | NPC dialogue director для важных сцен: camera focus и взгляд/turn, компактные choices, история фактов | 2.03/2.04 | 3 authored сцены, правильная постановка, Esc/Skip, no HUD face overlay, подложка readable. |

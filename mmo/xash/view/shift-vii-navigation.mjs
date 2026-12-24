@@ -61,3 +61,4 @@ export function shiftSightClear(a,b,{gateOpen=false}={}){
  return true;
 }
 const dist2=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+export function shiftWalkPointClear(p,r=.18){return !!p&&[p.x,p.y,p.z].every(Number.isFinite)&&Math.abs(p.x)<=18-r&&Math.abs(p.z)<=28-r&&!collision(p.x,p.y,p.z,r);}

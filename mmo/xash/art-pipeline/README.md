@@ -30,3 +30,30 @@ files; overlay_polyhaven_materials.py --macro builds the approved
 structural/detail mix for isolated comparison. Use build_shift_vii.py
 --art and the supplied manifest. V1 physical scan repeats failed visual
 readability, V2 blend preserved panel framing. Neither is released.
+
+## Real captured slow walking: candidate, not release
+
+The CMU Graphics Lab take **07_04** is a recorded human slow walk
+(120Hz); original dataset: https://mocap.cs.cmu.edu/search.php?subjectnumber=7.
+The Motionbuilder-compatible BVH conversion by Bruce Hahne is available
+from https://sites.google.com/a/cgspeed.com/cgspeed/motion-capture/the-motionbuilder-friendly-bvh-conversion-release-of-cmus-motion-capture-database
+and mirrored at https://github.com/una-dinosauria/cmu-mocap/blob/master/data/007/07_04.bvh.
+Verify SHA256 `320fceb9f8269b8d44f5142385e98e236eccc24cee3728d8227a4933abb82564`.
+The data used in this project was obtained from mocap.cs.cmu.edu.
+The database was created with NSF funding EIA-0196217.
+CMU permits product use but not direct resale of the motion data.
+
+On a copy of the shader-themed Rocketbox candidate:
+`blender -b -t 2 --python-exit-code 1 --python mmo/xash/art-pipeline/retarget_rocketbox_cmu_walk.py -- /path/candidate /path/07_04.bvh /path/retarget_bake`
+then run the existing `compile_worker_weighted.py` with `--parts`.
+This replaces only the walk clip, retaining the exact 17-sequence ABI,
+all other clip GLBs, body parts and native texture pixels.
+Stage separately using `stage_rocketbox_fixture.py`; test with
+`check_role_walk_native.mjs`, not the live campaign.
+
+Compared to authored UAL: peak knee flexion 87° to 66.5°, actual
+skinned sole heights across 36 frames −1.87…+2.17 cm, identical loop
+endpoint bone positions. Xash scheduled walking sample passed, 4.31 m,
+15 nearby actual native sequence submissions, no JavaScript or offsite
+errors. Residual stance slip still needs improvement and turn was not
+observed. See the four `rocketbox-cmu-walk*.proof.json` reports.

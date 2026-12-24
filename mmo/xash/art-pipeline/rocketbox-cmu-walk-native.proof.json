@@ -1,0 +1,932 @@
+{
+  "role": "engineer",
+  "slot": "3",
+  "model": "a_cd7fa21a9bb067003e5a",
+  "errors": [],
+  "offsite": [],
+  "frames": [
+    {
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "time": 14.75,
+      "actors": [
+        {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 1.5707963267948966,
+          "state": "work",
+          "sequence": 3,
+          "speed": 0
+        },
+        {
+          "id": "worker",
+          "node": "worker",
+          "next": null,
+          "x": -4.8,
+          "y": 0,
+          "z": 9,
+          "yaw": 2.0420352248333655,
+          "state": "wait",
+          "sequence": 0,
+          "speed": 0
+        },
+        {
+          "id": "queue-witness",
+          "node": "west-wait",
+          "next": null,
+          "x": -9.8,
+          "y": 0,
+          "z": 9,
+          "yaw": 0.9424777960769379,
+          "state": "wait",
+          "sequence": 0,
+          "speed": 0
+        },
+        {
+          "id": "engineer",
+          "node": "engineer",
+          "next": "service-corner",
+          "x": 11.5,
+          "y": 0,
+          "z": 5.75,
+          "yaw": 4.71238898038469,
+          "state": "walk",
+          "sequence": 1,
+          "speed": 1.25
+        },
+        {
+          "id": "guard",
+          "node": "guard-post",
+          "next": null,
+          "x": 3.7,
+          "y": 0,
+          "z": -5.8,
+          "yaw": 1.5707963267948966,
+          "state": "guard",
+          "sequence": 0,
+          "speed": 0
+        },
+        {
+          "id": "queue-resident",
+          "node": "queue",
+          "next": null,
+          "x": -2.8,
+          "y": 0,
+          "z": 7.8,
+          "yaw": 4.39822971502571,
+          "state": "wait",
+          "sequence": 0,
+          "speed": 0
+        },
+        {
+          "id": "ration-keeper",
+          "node": "ration-desk",
+          "next": null,
+          "x": -4,
+          "y": 0,
+          "z": -15,
+          "yaw": 4.71238898038469,
+          "state": "work",
+          "sequence": 3,
+          "speed": 0
+        }
+      ],
+      "native": {
+        "0": {
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "sequence": 11,
+          "submitted": 1,
+          "at": 66842.69999999995
+        },
+        "1": {
+          "x": -4.800000000000001,
+          "y": 0,
+          "z": 9,
+          "sequence": 0,
+          "submitted": 1,
+          "at": 66843.19999999995
+        },
+        "2": {
+          "x": -9.8,
+          "y": 0,
+          "z": 9,
+          "sequence": 0,
+          "submitted": 1,
+          "at": 66843.5
+        },
+        "3": {
+          "x": 11.5,
+          "y": 0,
+          "z": 6.4188888888888895,
+          "sequence": 1,
+          "submitted": 1,
+          "at": 66844
+        },
+        "4": {
+          "x": 3.6999999999999997,
+          "y": 0,
+          "z": -5.800000000000001,
+          "sequence": 0,
+          "submitted": 1,
+          "at": 66844.19999999995
+        },
+        "5": {
+          "x": -2.8,
+          "y": 0,
+          "z": 7.800000000000001,
+          "sequence": 0,
+          "submitted": 1,
+          "at": 66844.5
+        },
+        "6": {
+          "x": -4,
+          "y": 0,
+          "z": -15,
+          "sequence": 11,
+          "submitted": 1,
+          "at": 66844.90000000002
+        }
+      }
+    },
+    {
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "time": 17.45,
+      "actors": [
+        {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 1.5707963267948966,
+          "state": "work",
+          "sequence": 3,
+          "speed": 0
+        },
+        {
+          "id": "worker",
+          "node": "worker",
+          "next": null,
+          "x": -4.8,
+          "y": 0,
+          "z": 9,
+          "yaw": 2.0420352248333655,
+          "state": "wait",
+          "sequence": 0,
+          "speed": 0
+        },
+        {
+          "id": "queue-witness",
+          "node": "west-wait",
+          "next": null,
+          "x": -9.8,
+          "y": 0,
+          "z": 9,
+          "yaw": 0.9424777960769379,
+          "state": "wait",
+          "sequence": 0,
+          "speed": 0
+        },
+        {
+          "id": "engineer",
+          "node": "engineer",
+          "next": "service-corner",
+          "x": 11.5,
+          "y": 0,
+          "z": 2.3748749999999923,
+          "yaw": 4.71238898038469,
+          "state": "walk",
+          "sequence": 1,
+          "speed": 1.25
+        },
+        {
+          "id": "guard",
+          "node": "guard-post",
+          "next": null,
+          "x": 3.7,
+          "y": 0,
+          "z": -5.8,
+          "yaw": 1.5707963267948966,
+          "state": "guard",
+          "sequence": 0,
+          "speed": 0
+        },
+        {
+          "id": "queue-resident",
+          "node": "queue",
+          "next": "plaza",
+          "x": -2.8,
+          "y": 0,
+          "z": 7.8,
+          "yaw": 2.435694085154494,
+          "state": "turning",
+          "sequence": 0,
+          "speed": 0,
+          "turn": {
+            "phase": 0.2632394888522164,
+            "direction": -1
+          }
+        },
+        {
+          "id": "ration-keeper",
+          "node": "ration-desk",
+          "next": null,
+          "x": -4,
+          "y": 0,
+          "z": -15,
+          "yaw": 4.71238898038469,
+          "state": "work",
+          "sequence": 3,
+          "speed": 0
+        }
+      ],
+      "native": {
+        "0": {
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "sequence": 11,
+          "submitted": 1,
+          "at": 75677.90000000002
+        },
+        "1": {
+          "x": -4.800000000000001,
+          "y": 0,
+          "z": 9,
+          "sequence": 0,
+          "submitted": 1,
+          "at": 75678.19999999995
+        },
+        "2": {
+          "x": -9.8,
+          "y": 0,
+          "z": 9,
+          "sequence": 0,
+          "submitted": 1,
+          "at": 75678.40000000002
+        },
+        "3": {
+          "x": 11.5,
+          "y": 0,
+          "z": 3.2944444444444443,
+          "sequence": 1,
+          "submitted": 1,
+          "at": 75678.80000000005
+        },
+        "4": {
+          "x": 3.6999999999999997,
+          "y": 0,
+          "z": -5.800000000000001,
+          "sequence": 0,
+          "submitted": 1,
+          "at": 75679
+        },
+        "5": {
+          "x": -2.8,
+          "y": 0,
+          "z": 7.800000000000001,
+          "sequence": 13,
+          "submitted": 1,
+          "at": 75679.09999999998
+        },
+        "6": {
+          "x": -4,
+          "y": 0,
+          "z": -15,
+          "sequence": 11,
+          "submitted": 1,
+          "at": 75679.30000000005
+        }
+      }
+    },
+    {
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "time": 20.2,
+      "actors": [
+        {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 1.5707963267948966,
+          "state": "work",
+          "sequence": 3,
+          "speed": 0
+        },
+        {
+          "id": "worker",
+          "node": "worker",
+          "next": null,
+          "x": -4.8,
+          "y": 0,
+          "z": 9,
+          "yaw": 2.0420352248333655,
+          "state": "wait",
+          "sequence": 0,
+          "speed": 0
+        },
+        {
+          "id": "queue-witness",
+          "node": "west-wait",
+          "next": "regulation",
+          "x": -10.004657312072196,
+          "y": 0,
+          "z": 10.637258496577552,
+          "yaw": 1.4464413322481349,
+          "state": "walk",
+          "sequence": 1,
+          "speed": 1.1
+        },
+        {
+          "id": "engineer",
+          "node": "engineer",
+          "next": "service-corner",
+          "x": 11.5,
+          "y": 0,
+          "z": -1.0626250000000077,
+          "yaw": 4.71238898038469,
+          "state": "walk",
+          "sequence": 1,
+          "speed": 1.25
+        },
+        {
+          "id": "guard",
+          "node": "guard-post",
+          "next": null,
+          "x": 3.7,
+          "y": 0,
+          "z": -5.8,
+          "yaw": 1.5707963267948966,
+          "state": "guard",
+          "sequence": 0,
+          "speed": 0
+        },
+        {
+          "id": "queue-resident",
+          "node": "queue",
+          "next": "plaza",
+          "x": -1.601847576153505,
+          "y": 0,
+          "z": 9.597228635769742,
+          "yaw": 2.158798930342464,
+          "state": "walk",
+          "sequence": 1,
+          "speed": 1.08
+        },
+        {
+          "id": "ration-keeper",
+          "node": "ration-desk",
+          "next": null,
+          "x": -4,
+          "y": 0,
+          "z": -15,
+          "yaw": 4.71238898038469,
+          "state": "work",
+          "sequence": 3,
+          "speed": 0
+        }
+      ],
+      "native": {
+        "0": {
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "sequence": 11,
+          "submitted": 1,
+          "at": 84348.5
+        },
+        "1": {
+          "x": -4.800000000000001,
+          "y": 0,
+          "z": 9,
+          "sequence": 0,
+          "submitted": 1,
+          "at": 84349.30000000005
+        },
+        "2": {
+          "x": -9.965833333333332,
+          "y": 0,
+          "z": 10.325555555555557,
+          "sequence": 1,
+          "submitted": 1,
+          "at": 84349.59999999998
+        },
+        "3": {
+          "x": 11.5,
+          "y": 0,
+          "z": -0.7055555555555555,
+          "sequence": 1,
+          "submitted": 1,
+          "at": 84349.80000000005
+        },
+        "4": {
+          "x": 3.6999999999999997,
+          "y": 0,
+          "z": -5.800000000000001,
+          "sequence": 0,
+          "submitted": 1,
+          "at": 84350.30000000005
+        },
+        "5": {
+          "x": -1.7727777777777778,
+          "y": 0,
+          "z": 9.340555555555556,
+          "sequence": 1,
+          "submitted": 1,
+          "at": 84352.09999999998
+        },
+        "6": {
+          "x": -4,
+          "y": 0,
+          "z": -15,
+          "sequence": 11,
+          "submitted": 1,
+          "at": 84352.30000000005
+        }
+      }
+    }
+  ],
+  "console": [
+    "HIVE_NPC_RENDER 1 -172.80 -324.00 0.00 0 1",
+    "HIVE_NPC_RENDER 2 -358.77 -371.72 0.00 1 1",
+    "HIVE_NPC_RENDER 3 414.00 25.40 0.00 1 1",
+    "HIVE_NPC_RENDER 4 133.20 208.80 0.00 0 1",
+    "HIVE_ACTOR_CLOCK 5 1 233.83",
+    "HIVE_NPC_RENDER 5 -63.82 -336.26 0.00 1 1",
+    "HIVE_NPC_RENDER 6 -144.00 540.00 0.00 11 1",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "HIVE_NPC_RENDER 0 0.00 -72.00 0.00 11 1",
+    "HIVE_NPC_RENDER 1 -172.80 -324.00 0.00 0 1",
+    "HIVE_ACTOR_CLOCK 2 1 207.10",
+    "HIVE_NPC_RENDER 2 -361.22 -391.37 0.00 1 1",
+    "HIVE_NPC_RENDER 3 414.00 47.90 0.00 1 1",
+    "HIVE_NPC_RENDER 4 133.20 208.80 0.00 0 1",
+    "HIVE_NPC_RENDER 5 -53.04 -352.44 0.00 1 1",
+    "HIVE_NPC_RENDER 6 -144.00 540.00 0.00 11 1",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "HIVE_CHAPTER_LIGHTS 1",
+    "HIVE_SHIFT_FX 17 3",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "HIVE_SHIFT_SHAFTS 4",
+    "HIVE_NPC_RENDER 0 0.00 -72.00 0.00 11 1",
+    "HIVE_NPC_RENDER 1 -172.80 -324.00 0.00 0 1",
+    "HIVE_NPC_RENDER 2 -363.68 -411.01 0.00 1 1",
+    "HIVE_NPC_RENDER 3 414.00 70.40 0.00 1 1",
+    "HIVE_NPC_RENDER 4 133.20 208.80 0.00 0 1",
+    "HIVE_NPC_RENDER 5 -42.26 -368.61 0.00 1 1",
+    "HIVE_NPC_RENDER 6 -144.00 540.00 0.00 11 1",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "HIVE_NPC_RENDER 0 0.00 -72.00 0.00 11 1",
+    "HIVE_NPC_RENDER 1 -172.80 -324.00 0.00 0 1",
+    "HIVE_NPC_RENDER 2 -366.13 -430.66 0.00 1 1",
+    "HIVE_NPC_RENDER 3 414.00 92.90 0.00 1 1",
+    "HIVE_NPC_RENDER 4 133.20 208.80 0.00 0 1",
+    "HIVE_NPC_RENDER 5 -31.47 -384.79 0.00 1 1",
+    "HIVE_NPC_RENDER 6 -144.00 540.00 0.00 11 1",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "HIVE_CHAPTER_LIGHTS 1",
+    "HIVE_SHIFT_FX 17 3",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "HIVE_SHIFT_SHAFTS 4",
+    "HIVE_NPC_RENDER 0 0.00 -72.00 0.00 11 1",
+    "HIVE_NPC_RENDER 1 -172.80 -324.00 0.00 0 1",
+    "HIVE_NPC_RENDER 2 -368.59 -450.31 0.00 1 1",
+    "HIVE_NPC_RENDER 3 414.00 115.40 0.00 1 1",
+    "HIVE_NPC_RENDER 4 133.20 208.80 0.00 0 1",
+    "HIVE_NPC_RENDER 5 -20.69 -400.96 0.00 1 1",
+    "HIVE_NPC_RENDER 6 -144.00 540.00 0.00 11 1",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "[14:17:08] HIVE_ACTOR_SEQUENCE 1 13",
+    "HIVE_ACTOR_CLOCK 1 13 37.89",
+    "[14:17:08] HIVE_ACTOR_SEQUENCE 3 0",
+    "HIVE_ACTOR_CLOCK 3 0 107.52",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1",
+    "HIVE_NPC_RENDER 0 0.00 -72.00 0.00 11 1",
+    "HIVE_ACTOR_CLOCK 1 13 75.78",
+    "HIVE_NPC_RENDER 1 -172.80 -324.00 0.00 13 1",
+    "[14:17:08] HIVE_ACTOR_SEQUENCE 2 11",
+    "HIVE_ACTOR_CLOCK 2 11 25.60",
+    "HIVE_NPC_RENDER 2 -370.68 -467.02 0.00 11 1",
+    "[14:17:08] HIVE_ACTOR_SEQUENCE 3 1",
+    "HIVE_ACTOR_CLOCK 3 1 78.54",
+    "HIVE_NPC_RENDER 3 423.73 127.39 0.00 1 1",
+    "HIVE_NPC_RENDER 4 133.20 208.80 0.00 0 1",
+    "HIVE_NPC_RENDER 5 -9.91 -417.14 0.00 1 1",
+    "HIVE_NPC_RENDER 6 -144.00 540.00 0.00 11 1",
+    "HIVE_LAB_POSE 508.00 -162.00 36.03 0.00 180.00 1",
+    "HIVE_NATIVE_POSE 508.00 -162.00 36.03 0.00 180.00 28.00 1"
+  ],
+  "crash": false,
+  "gallery": {
+    "count": 6,
+    "loaded": [
+      "ph_toolchest",
+      "ph_commode"
+    ]
+  },
+  "motion": [
+    {
+      "time": 14.5,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 6.0625,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 6.4188888888888895,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 66844
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 3.0429110214674204
+    },
+    {
+      "time": 14.75,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 5.75,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 6.4188888888888895,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 66844
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 2.8948922664872865
+    },
+    {
+      "time": 15,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 5.4375,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 5.794444444444444,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 67581.80000000005
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 2.7743120741127703
+    },
+    {
+      "time": 15.25,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 5.125,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 5.794444444444444,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 67581.80000000005
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 2.6848698729301392
+    },
+    {
+      "time": 15.5,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 4.8125,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 5.169444444444444,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 68335.90000000002
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 2.629744756543475
+    },
+    {
+      "time": 15.75,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 4.5,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 5.169444444444444,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 68335.90000000002
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 2.6111111111111107
+    },
+    {
+      "time": 16,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 4.1875,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 4.544444444444444,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 69082.40000000002
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 2.629744756543475
+    },
+    {
+      "time": 16.25,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 3.875,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 4.544444444444444,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 69082.40000000002
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 2.6848698729301392
+    },
+    {
+      "time": 16.5,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 3.5625,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 3.9194444444444443,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 69763.59999999998
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 2.7743120741127703
+    },
+    {
+      "time": 16.75,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 3.25,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 3.9194444444444443,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 69763.59999999998
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 2.8948922664872865
+    },
+    {
+      "time": 17,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 2.9375,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 3.2944444444444443,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 75678.80000000005
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 3.0429110214674204
+    },
+    {
+      "time": 17.25,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 2.625,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 3.2944444444444443,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 75678.80000000005
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 3.214580257913605
+    },
+    {
+      "time": 17.45,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 2.3748749999999923,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 3.2944444444444443,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 75678.80000000005
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 3.3666091992081486
+    },
+    {
+      "time": 17.7,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 2.0623749999999923,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 2.4116666666666666,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 76599.09999999998
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 3.5721025846401635
+    },
+    {
+      "time": 17.95,
+      "actor": {
+        "id": "engineer",
+        "node": "engineer",
+        "next": "service-corner",
+        "x": 11.5,
+        "y": 0,
+        "z": 1.7498749999999923,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.25
+      },
+      "native": {
+        "x": 11.5,
+        "y": 0,
+        "z": 2.4116666666666666,
+        "sequence": 1,
+        "submitted": 1,
+        "at": 76599.09999999998
+      },
+      "pose": "508.00,-162.00,36.03,0.00,180.00,28.00,1",
+      "distance": 3.792240597614152
+    }
+  ],
+  "turns": [],
+  "walkSpanM": 4.312625000000008,
+  "positions": [
+    2.8948922664872865,
+    3.3666091992081486,
+    6.144973403131456
+  ],
+  "status": "pass"
+}

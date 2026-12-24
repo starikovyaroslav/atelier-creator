@@ -15,8 +15,11 @@ stride=round(statistics.median(samples)*proof['sequences'][1]['duration'],3)
 assert len(samples)>=10 and .5<=stride<=2.4
 src=P/'worker-weighted.mdl';digest=sha(src);assert digest==proof['mdlSha256']
 name='a_'+digest[:20]+'.mdl';shutil.copyfile(src,cast/name)
+walk=(P/'cmu-walk-proof.json');motion='ual-retarget-v1'
+if walk.exists():
+ w=json.loads(walk.read_text());assert w['status']=='pass' and w['source']=='CMU 07_04 slow walk';motion='cmu-07-04-retarget-v1'
 old=next(x for x in rows if x['style']==role)
-rows[rows.index(old)]={'style':role,'hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':'ual-retarget-v1','stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':'cmu-69-17','turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox Fire_Male_04 MIT; original industrial shader candidate' if styled else 'Microsoft Rocketbox Fire_Male_04 MIT; unstyled candidate only'}
+rows[rows.index(old)]={'style':role,'hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':motion,'stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':'cmu-69-17','turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox Fire_Male_04 MIT; original industrial shader candidate' if styled else 'Microsoft Rocketbox Fire_Male_04 MIT; unstyled candidate only'}
 mp.write_text(json.dumps(rows,indent=2)+'\n');(cast/old['file']).unlink()
 invp=C/'shift-lab-manifest.json';inv=json.loads(invp.read_text())
 inv['changedFiles']={k:v for k,v in inv['changedFiles'].items() if (C/k).is_file()}

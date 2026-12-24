@@ -35,9 +35,9 @@ async function greet(id){
 async function directed(id,action,skip=false){
  await approach(id,true);await p.waitForTimeout(180);const before=await pose();
  for(let i=0;i<4;i++){await p.keyboard.press('e',{delay:70});if(await p.locator('.shift-action-dialog').evaluate(n=>n.open))break;await p.waitForTimeout(120);}
- await p.locator('[data-shift-action="'+action+'"]').waitFor({timeout:6000});await p.waitForFunction(()=>document.body.dataset.shiftDialogueFocus==='true',{},{timeout:6000});assert.equal(await p.locator('body').getAttribute('data-shift-dialogue-scene'),'shift-dialogue-'+id);const during=await pose();assert(Math.hypot(before[0]-during[0],before[1]-during[1],before[2]-during[2])<12);
+ await p.locator('[data-shift-action="'+action+'"]').waitFor({timeout:6000});await p.waitForFunction(mode=>document.body.dataset.shiftDialogueFocus===(mode?'false':'true'),reduceMode,{timeout:6000});assert.equal(await p.locator('body').getAttribute('data-shift-dialogue-scene'),'shift-dialogue-'+id);const during=await pose();assert(Math.hypot(before[0]-during[0],before[1]-during[1],before[2]-during[2])<12);
  await shot('dialogue-'+id);
- if(skip){await p.locator('[data-dialogue-skip]').click();await p.waitForFunction(()=>document.body.dataset.shiftDialogueFocus==='false',{},{timeout:6000});assert(await p.locator('.shift-action-dialog').evaluate(n=>n.open));}
+ if(skip&&!reduceMode){await p.locator('[data-dialogue-skip]').click();await p.waitForFunction(()=>document.body.dataset.shiftDialogueFocus==='false',{},{timeout:6000});assert(await p.locator('.shift-action-dialog').evaluate(n=>n.open));}
  await p.locator('[data-shift-action="'+action+'"]').click();await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:6000});await p.waitForFunction(()=>document.body.dataset.shiftDialogueFocus==='false',{},{timeout:6000});
 }
 
@@ -49,7 +49,7 @@ async function crossOpening(x,z,toX){
  for(let i=0;i<50;i++){const yaw=(await pose())[4],d=((desired-yaw+540)%360)-180;if(Math.abs(d)<2.5)break;const k=d>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(k);await p.waitForTimeout(Math.min(110,Math.max(10,Math.abs(d)*2.4)));await p.keyboard.up(k);await p.waitForTimeout(125);}
  await p.keyboard.down('w');try{await p.waitForFunction(({x,toX})=>{const q=Number(document.body.dataset.nativePose.split(',')[0])/36;return toX>x?q>=toX-.4:q<=toX+.4;},{x,toX},{timeout:18000});}finally{await p.keyboard.up('w');}await p.waitForTimeout(200);
 }
-const outcome=process.env.HIVE_SHIFT_OUTCOME||'witness',cinema=process.env.HIVE_SHIFT_CINEMA==='1',scenes=[];
+const outcome=process.env.HIVE_SHIFT_OUTCOME||'witness',cinema=process.env.HIVE_SHIFT_CINEMA==='1',scenes=[];let reduceMode=false;
 async function openTarget(id,action){
  await p.waitForFunction(id=>document.body.dataset.shiftTarget===id,id,{timeout:12000});
  for(let i=0;i<4;i++){await p.keyboard.press('e',{delay:70});if(await p.locator('.shift-action-dialog').evaluate(n=>n.open))break;await p.waitForTimeout(120);}
@@ -65,6 +65,7 @@ async function simple(id,action){await openTarget(id,action);await p.waitForFunc
 const saveNow=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('hive.shift-vii.lab.v1')));
 async function checkScene(kind,skip=false){
  if(!cinema)return;
+ if(reduceMode){await p.waitForFunction(kind=>document.body.dataset.shiftSceneId==='shift-consequence-'+kind&&document.body.dataset.shiftSceneState==='reduced',kind,{timeout:10000});assert.equal(await p.locator('.shift-consequence-overlay').evaluate(n=>n.open),false);const save=await saveNow();await p.waitForTimeout(500);assert.deepEqual(await saveNow(),save);scenes.push({kind,mode:'reduced',events:save.history.length});return;}
  await p.waitForFunction(kind=>document.body.dataset.shiftSceneId==='shift-consequence-'+kind&&document.body.dataset.shiftSceneState==='playing',kind,{timeout:10000});
  const before=await pose(),save=await saveNow();await shot('scene-'+kind+'-start');
  await p.keyboard.down('w');await p.waitForTimeout(180);await p.keyboard.up('w');
@@ -77,6 +78,7 @@ async function checkScene(kind,skip=false){
 try{
  await p.goto(new URL('/xash/?shift-story=1&npc=1&npcProbe=1&quality=0.6&debug=1'+(process.env.HIVE_SHIFT_ART==='1'?'&art-pass=1&cast=1':'&materials=0')+(cinema?'&cinematic=1':''),base).href);await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftNpcSnapshot,{},{timeout:120000});
  await grab();await walk(0,4);await directed('clerk','accept');
+ if(process.env.HIVE_SHIFT_REDUCED==='1'){await grab();await p.keyboard.press('Escape');await p.getByText('Уменьшить движение камеры',{exact:true}).locator('..').locator('input').check();await p.locator('.shift-action-dialog').getByRole('button',{name:'Закрыть',exact:true}).click();reduceMode=true;}
  if(outcome==='witness'){
   await walk(0,9);await directed('worker','listen');await objectAction('worker','worker-copy',[['inspect','number'],['flip','back'],['inspect','stamp'],['take','copy']]);
   await walk(-3.8,9);await crossOpening(-3.8,9,-8.8);await objectAction('queue-witness','confirm-witness',[['inspect','number'],['inspect','witness'],['take','copy']]);
@@ -92,6 +94,6 @@ try{
  await walk(-3.2,2);await walk(-3.2,-2);await walk(0,-6);await walk(0,-10);await walk(-4,-13.3);await face(-4,-15);await simple('ration','ration');await checkScene('ration',false);await p.waitForFunction(mode=>document.body.dataset.shiftRationMode===mode,outcome+'_paid',{},{timeout:5000});await p.waitForFunction(mode=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/shift_ration_'+mode+'.mdl'),outcome+'_paid',{timeout:15000});await shot('ration-consequence');
  await walk(0,-23.2);await face(0,-25);await simple('exit','exit');
  await p.waitForFunction(outcome=>document.body.dataset.shiftIvoState===(outcome==='witness'?'admitted':'waiting'),outcome,{timeout:90000});const finished=await saveNow(),state=shiftState(finished);assert(state.finished);assert.equal(state.decision,outcome);const prior=state.memory;
- await p.reload();await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftGateNative==='true',{},{timeout:120000});assert.deepEqual(shiftState(await saveNow()).memory,prior);assert.equal(await p.locator('body').getAttribute('data-shift-ration-mode'),outcome+'_paid');if(cinema)assert.notEqual(await p.locator('body').getAttribute('data-shift-scene-state'),'playing');await shot('restored-consequence');
+ await p.reload();await p.locator('#demo').click();if(!reduceMode)await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftGateNative==='true',{},{timeout:120000});assert.deepEqual(shiftState(await saveNow()).memory,prior);assert.equal(await p.locator('body').getAttribute('data-shift-ration-mode'),outcome+'_paid');if(cinema)assert.notEqual(await p.locator('body').getAttribute('data-shift-scene-state'),'playing');await shot('restored-consequence');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);await writeFile(out+'/report.json',JSON.stringify({status:'pass',outcome,save:finished,memory:prior,quick,projection:state.projection,scenes,errors,external,sockets},null,2));
 }catch(e){await shot('failure').catch(()=>{});await writeFile(out+'/failure.json',JSON.stringify({error:String(e),errors,external,pose:await pose().catch(()=>null),snapshot:await snapshot().catch(()=>[]),target:await p.locator('body').getAttribute('data-shift-quick-target'),log:(await p.locator('#log').textContent()).slice(-50000)},null,2));throw e;}finally{await b.close();}

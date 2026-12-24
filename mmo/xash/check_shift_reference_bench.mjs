@@ -26,7 +26,7 @@ try{
  await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftNpcNative,{},{timeout:120000});
  await grab();await walk(0,15,8);await faceExact(90);await p.waitForTimeout(500);
  await measure('high-effects');
- await p.keyboard.press('Escape');const check=p.getByText('Динамические свет и эффекты',{exact:true}).locator('..').locator('input');await check.uncheck();await p.locator('.shift-action-dialog .arrival-close').first().click();await grab();await measure('low-effects');
+ await p.keyboard.press('Escape');const check=p.getByText('Динамические свет и эффекты',{exact:true}).locator('..').locator('input');await check.uncheck();await p.locator('.shift-action-dialog').getByRole('button',{name:'Закрыть',exact:true}).click();await grab();await measure('low-effects');
  assert(Math.hypot(...rows[0].pose.slice(0,3).map((v,i)=>v-rows[1].pose[i]))<2);
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);
  const software=renderer?.renderer&&/swiftshader|llvmpipe|software/i.test(renderer.renderer);

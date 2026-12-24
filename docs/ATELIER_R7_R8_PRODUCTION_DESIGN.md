@@ -53,3 +53,17 @@ scale, coherent silhouette, surfacing animation, actual particles; audio
 only original authorized Sound/user files, no fabricated soundscape.
 R8.06 requires two real independent route captures, two resource outcomes,
 completion and Skip, reload, low/high settings, genuine human playtime.
+
+### Preproduction continuation replay experiment
+`design/shift-continuation-contract.mjs` is an isolated candidate shape,
+not imported by gameplay, no storage/advance. It replays completed Shift
+history, retains the exact original save, derives earned items/awards/XP/
+credits/reputation/persona/known facts/optional knowledge and witnessed
+memory into a v2 discriminant. Does not fabricate Arrival v4 facts. A null
+origin remains unspecified persona; old unobserved Shift histories require
+explicit migration policy rather than silently gaining witness credit.
+Observed means consistent recorded observation, not cryptographic proof or
+anti-cheat. Test strict replay with actual independently saved native
+cinematic witness/legal reports; older non-NPC native history is deliberately
+not strict-observed, even if its actual route was valid. Three unit cases plus
+two actual report replays pass. Live continuation design still awaits R6.

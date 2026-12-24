@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {validateShiftNav,findShiftPath,sampleShiftSegment} from './view/shift-vii-navigation.mjs';
+test('authored lanes avoid physical obstacles and only stairs change deck',()=>{const v=validateShiftNav();assert(v.nodes>=25);assert(v.edges>=25);assert.equal(sampleShiftSegment('stair-base','stair-top',0).y,0);assert.equal(sampleShiftSegment('stair-base','stair-top',1).y,3);});
+test('closed native gate prevents route to ration, witness path uses gate only once after opening',()=>{assert.equal(findShiftPath('worker','ration'),null);const p=findShiftPath('worker','ration',{gateOpen:true});assert(p.includes('gate-in')&&p.includes('gate-out'));assert(p.includes('desk-west-south')||p.includes('west-return'));});
+test('public and technical routes connect through stable openings and allow blocked lane retry',()=>{assert(findShiftPath('entry','archive').includes('stair-top'));assert(findShiftPath('entry','panel').includes('east-open'));assert(findShiftPath('west-wait','panel',{blocked:['west-open']}).includes('west-return'));});

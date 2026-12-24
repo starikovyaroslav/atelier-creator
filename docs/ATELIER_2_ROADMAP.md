@@ -50,7 +50,7 @@
 | ID | Размер | Работа | Предшественники | Acceptance |
 |---|---|---|---|---|
 | R1.01 | S | Формализовать gameplay pillars, карту событий, 3 подхода, реестр действия/факта/решения и IDs миграции | Design | [x] `SHIFT_VII_BEATS.md`, 6 проверок, полный baseline graph, stable IDs, два исхода. Не native gameplay. |
-| R1.02 | M | EngineAdapter над существующим native trace/pose/collision, протокол подтверждения действий | 1.01 | Физический ответ, повтор и invalid target не дублируют reward; отсутствие native/visibility блокирует действие; старые главы проходят. |
+| R1.02 | M | EngineAdapter над существующим native trace/pose/collision, протокол подтверждения действий | 1.01 | [x] NativeInteraction: одно подтверждение, invalid/duplicate/stale fail. Unit 16/27/4; native Arrival witness и Титхе полностью пройдены. |
 | R1.03 | L | Новый blockout Atrium: вход, общая площадь, боковая сервисная галерея, архивный этаж/ремзона, очередь, ворота, окно пайка | 1.01 | Три distinct маршрута и понятные ориентиры, нет пустых 30-секундных переходов, 2 разных пути к доступу. BSP map/bounds/target contract и native walk smoke. |
 | R1.04 | M | Переосмыслить начало: видимое происшествие у регистратора, Иво и личная ставка героя; короткий onboarding | 1.01/1.03 | Игрок видит событие и первую цель, первый выбор до 3 минут (цель), Skip/unlock контролируемы. |
 | R1.05 | L | Object interaction system: inspect, manipulate, take/return/application; reusable object verbs и authored anchors | 1.02/1.03 | 3 device/prop сценария, E focus/exit, реальное native distance trace, отказ/retry, одно подтверждение, visual state. |

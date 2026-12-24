@@ -1283,3 +1283,8 @@ R1.02 shared native interaction adapter in `120c3df2df031fba50bc02fc3d876d9880f0
 Unit 16 (including stale/wrong token, duplicate, invalid/blocked), 27 Arrival,
 4 motion tests passed. Tithe native regression complete; Arrival native
 regression run underway. Separate candidate only, not deployed.
+
+
+### R1.02: native regression pass · 24.12.2026 10:17 НСК
+- `120c3df2df031fba50bc02fc3d876d9880f05d1e`: shared NativeInteraction; Tithe route pass (6 signed actions), Arrival witness standalone pass through native floor/upper archive, lift 162, gate, witness walk, ration, exit and reload. Zero external requests, JS errors and sockets. Retry with bounded real key presses required; no teleport or direct state mutation. Reports `hive-r1-adapter-tithe/report.json`, `hive-r1-adapter-arrival-retry2/report.json`.
+- R1.03 candidate BSP separately built and validator passed 2 decks/10 interactions/7 actors; walking test running. R1.04 incident timeline authored with 2 unit tests, still needs visual native acceptance. Production v16 unchanged.

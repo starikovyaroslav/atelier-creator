@@ -1,0 +1,33 @@
+{
+  "errors": [],
+  "external": [],
+  "requests": [
+    {
+      "path": "/xash/shift/gallery/manifest.json",
+      "status": 200
+    },
+    {
+      "path": "/xash/shift/gallery/ph_toolchest.mdl",
+      "status": 200
+    },
+    {
+      "path": "/xash/shift/gallery/ph_commode.mdl",
+      "status": 200
+    }
+  ],
+  "scope": "Entity-only spawn fixture, actual native canvas; not a release or whole-route test",
+  "pose": [
+    346,
+    -184,
+    36.03,
+    0,
+    180,
+    28,
+    1
+  ],
+  "status": "pass",
+  "fixtureBspSha256": "5894ab7f6bfcda7d874c01f949f0ca2ba071675b8f4563465acea9795f98ecfa",
+  "sourceBspSha256": "20f01c7111afd6ff6d22dc9680b5d9e6364a325c250ffd9ca25fb67af0ab4f67",
+  "actualScreenshotSha256": "2c6701eaca2c3e638432952319b487c7943f5066e776f164f28bd772ce4e2775",
+  "visualReview": "Native close-up verifies visible red toolbox, hinges and wear. Service table, surrounding light and wall art remain too plain for final quality."
+}

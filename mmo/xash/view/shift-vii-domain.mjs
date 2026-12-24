@@ -1,6 +1,7 @@
 // Working Shift VII domain for native object interaction. The authored graph
 // defines prerequisites; a runtime session supplies the native confirmation.
 // Isolated story save, never replace legacy Arrival/campaign saves in this lab.
+import {initialActorMemory,rememberShiftEvent,verifyShiftObservation} from './shift-actor-memory.mjs';
 import {freshPersona,canUseSkill,trainSkill,ORIGINS} from './rpg-persona.mjs';
 import {awardOnce} from './campaign-progress.mjs';
 import {shiftEvidence} from './shift-evidence.mjs';
@@ -21,10 +22,10 @@ const availableSkill=s=>s.persona?SKILLS.filter(k=>canUseSkill(s.persona,k)):[];
 const reward=a=>a.decision==='legal'?{credits:20,xp:15,authority:2,residents:-1}:a.decision==='witness'?{credits:10,xp:20,authority:-1,residents:3}:{xp:a.finish?10:5};
 const panelProof=a=>['record-signal','skill-selftest'].includes(a);
 
-function initial(origin=null){const items={},persona=origin?freshPersona(origin):null;const s={chapter:'shift-vii',facts:[],used:{},decision:null,finished:false,skills:[],items,persona,eventCount:0,progress:{items,awards:{},xp:0,credits:0,reputation:{authority:0,residents:0}}};s.skills=availableSkill(s);return s;}
+function initial(origin=null){const items={},persona=origin?freshPersona(origin):null;const s={chapter:'shift-vii',facts:[],used:{},decision:null,finished:false,skills:[],items,persona,memory:initialActorMemory(),eventCount:0,progress:{items,awards:{},xp:0,credits:0,reputation:{authority:0,residents:0}}};s.skills=availableSkill(s);return s;}
 export function shiftAvailable(state,target=null){return state.finished?[]:ACTIONS.filter(a=>(!target||a.target===target)&&!state.used[a.id]&&(!state.decision||['ration','exit'].includes(a.id))&&!equivalents.some(g=>g.includes(a.id)&&g.some(id=>state.used[id]))&&a.requires.every(f=>state.facts.includes(f))&&(!a.skill||state.skills.includes(a.skill))).map(a=>({...a,label:LABELS[a.id]}));}
 function apply(st,e){
- if(!e||st.finished)return false;
+ if(!e||st.finished||e.observation!==undefined&&!verifyShiftObservation(e.target,e.observation))return false;
  if(e.type==='train'){if(!st.persona)return false;const next=trainSkill(st.persona,e.skill,st.progress.xp);if(!next)return false;st.persona=next;st.skills=availableSkill(st);st.eventCount++;return true;}
  if(e.type!=='choice'||e.chapter!=='shift-vii')return false;
  const a=shiftAvailable(st,e.target).find(a=>a.id===e.action);
@@ -33,7 +34,7 @@ function apply(st,e){
  st.used[a.id]=true;st.facts=[...new Set([...st.facts,...a.facts])].sort();
  // Item records derive from single accepted actions; no secondary currency.
  for(const f of a.facts)if(['entrySlip','workerCopy','witnessCounterCopy','archiveCounterCopy','auditReceipt','permit','rationReceipt'].includes(f))st.items[f]=1;
- awardOnce(st.progress,a.id,reward(a));st.decision=a.decision??st.decision;st.finished=a.finish===true;st.eventCount++;
+ rememberShiftEvent(st.memory,e);awardOnce(st.progress,a.id,reward(a));st.decision=a.decision??st.decision;st.finished=a.finish===true;st.eventCount++;
  return true;
 }
 export function shiftState(save){
@@ -42,7 +43,7 @@ export function shiftState(save){
  if(st.facts.some(f=>!FACTS.includes(f))||st.skills.some(s=>!SKILLS.includes(s)))throw Error('Invalid Shift VII state');
  return {...st,projection:st.decision?PROJECTIONS[st.decision]:null};
 }
-export function shiftAppend(save,event){const st=shiftState(save);if(!apply(st,event))return null;const e=event.type==='train'?{type:'train',skill:event.skill}:{type:event.type,chapter:event.chapter,target:event.target,action:event.action,...(requiresObjectProof(event.action)?{proof:event.proof.map(e=>({...e}))}:panelProof(event.action)?{proof:{...event.proof}}:{})};return {...save,history:[...save.history,e]};}
+export function shiftAppend(save,event){const st=shiftState(save);if(!apply(st,event))return null;const e=event.type==='train'?{type:'train',skill:event.skill}:{type:event.type,chapter:event.chapter,target:event.target,action:event.action,...(requiresObjectProof(event.action)?{proof:event.proof.map(e=>({...e}))}:panelProof(event.action)?{proof:{...event.proof}}:{}),...(event.observation!==undefined?{observation:structuredClone(event.observation)}:{})};return {...save,history:[...save.history,e]};}
 export function readShift(storage){try{const raw=storage.getItem(SHIFT_SAVE_KEY);if(!raw)return {status:'empty'};const save=JSON.parse(raw);return{status:'ready',save,state:shiftState(save)};}catch{return {status:'invalid'};}}
 export function writeShift(storage,save){try{shiftState(save);storage.setItem(SHIFT_SAVE_KEY,JSON.stringify(save));return true;}catch{return false;}}
 export const shiftDomain=Object.freeze({train:true,state:shiftState,options:shiftAvailable,all:()=>ACTIONS,append:shiftAppend,write:writeShift});

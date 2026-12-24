@@ -47,3 +47,17 @@ export function sampleShiftSegment(from,to,t){
  if(a.y!==b.y){const s=layout.stair,progress=(s.zStart-z)/(s.zStart-s.zEnd);y=Math.max(0,Math.min(s.rise,Math.ceil(progress*s.steps)*s.rise/s.steps));}
  return{x,y,z,yaw:Math.atan2(-(b.z-a.z),b.x-a.x)+Math.PI};
 }
+
+// Conservative authored sight check for same-deck memory witnesses. Native
+// player interactions still require engine traces; this is NPC perception,
+// not a claim of a native server line-of-sight collision system.
+export function shiftSightClear(a,b,{gateOpen=false}={}){
+ if(!a||!b||![a.x,a.y,a.z,b.x,b.y,b.z].every(Number.isFinite)||Math.abs(a.y-b.y)>.45)return false;
+ const n=Math.max(1,Math.ceil(dist2(a,b)/.12));
+ for(let i=1;i<n;i++){const t=i/n,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t,y=a.y+1.35+(b.y-a.y)*t;
+  if(blocks.some(q=>x>q.x[0]&&x<q.x[1]&&z>q.z[0]&&z<q.z[1]&&y>q.y[0]&&y<q.y[1]))return false;
+  if(z>-8.5&&z<-7.9&&(!gateOpen||Math.abs(x)>2.1))return false;
+ }
+ return true;
+}
+const dist2=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);

@@ -1,5 +1,6 @@
 // Shift VII onboarding: a real native trace opens one grounded conversation
 // or inspection. Only fully implemented verbs are exposed during R1.04/05.
+import {collectShiftObservation,memoryReaction} from './shift-actor-memory.mjs';
 import {ShiftNpcBrain} from './shift-npc-brain.mjs';
 import {nativeStorySettings} from './native-story-settings.mjs';
 import {personaSnapshot} from './rpg-persona.mjs';
@@ -45,6 +46,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
  body.classList.add('arrival-story');body.append(hud,reticle,prompt,capture,dialog);
  const release=()=>{command('hive_arrival_look 0');for(const c of RELEASE_NATIVE_MOVEMENT)command(c);if(document.pointerLockElement)document.exitPointerLock();};
  command('unbind e');
+ function commitAnswer(id,proof){const observation=brain&&chapter.modal?collectShiftObservation(chapter.modal.target,chapter.modal.anchor,brain.snapshot(),gateNative):undefined;return chapter.answer(id,proof,observation??undefined);}
  function update(){
   const locked=document.pointerLockElement===canvas,visible=ready&&!modal;
   reticle.hidden=!visible||!locked;capture.hidden=!visible||locked;
@@ -68,7 +70,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
   if(packet.type==='chapter-modal'){
    modal=!!packet.target;
    if(modal){release();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=packet.target==='clerk'&&chapter.state.used.accept?'Вы можете получить только личный допуск или восстановить запись Иво. Если подтвердите его дело, он тоже получит паёк.':packet.options.some(o=>o.id==='witness-refusal')?'Я не могу подтвердить чужой наряд вслепую. Сначала поговорите с Иво и принесите его копию, затем я дам свою отметку.':content[1];choices.replaceChildren();
-    for(const option of packet.options.filter(o=>o.id!=='witness-refusal')){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(['record-signal','skill-selftest'].includes(option.id)){object?.close();object=createPanelUI(proof=>chapter.answer(option.id,proof),mode=>panel.show(mode),{assisted:option.id==='skill-selftest'});choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>chapter.answer(option.id,proof),chapter.state);choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else chapter.answer(option.id);};choices.append(b);}
+    for(const option of packet.options.filter(o=>o.id!=='witness-refusal')){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(['record-signal','skill-selftest'].includes(option.id)){object?.close();object=createPanelUI(proof=>commitAnswer(option.id,proof),mode=>panel.show(mode),{assisted:option.id==='skill-selftest'});choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>commitAnswer(option.id,proof),chapter.state);choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else commitAnswer(option.id);};choices.append(b);}
     if(!dialog.open)dialog.showModal();choices.querySelector('button')?.focus();
    }else{releaseNpc();object?.close();object=null;panel.show(chapter.state.facts.includes('panelRecordedSignal')?'matched':'idle');if(dialog.open)dialog.close();}
   }else if(packet.type==='chapter-error')text.textContent=packet.message;else if(packet.type==='chapter-state')requestGate();else if(packet.type==='chapter-training'&&journalOpen)renderJournal();

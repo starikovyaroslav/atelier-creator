@@ -5,7 +5,7 @@
 import {readArrivalSave} from './arrival-chapter.mjs';
 import {HIVE_CHAPTER_INDEX,validateHiveChapters} from './hive-chapter-data.mjs';
 import {giveItem,removeItem,awardOnce} from './campaign-progress.mjs';
-import {trainSkill} from './rpg-persona.mjs';
+import {trainSkill,canUseSkill} from './rpg-persona.mjs';
 export const HIVE_CAMPAIGN_KEY='hive.production.v1';
 const copy=x=>JSON.parse(JSON.stringify(x));
 validateHiveChapters();
@@ -30,7 +30,7 @@ export function campaignState(save){
 export function availableActions(state,target=null){
  if(state.finished)return [];
  const chapter=HIVE_CHAPTER_INDEX[state.chapter];
- return chapter.actions.filter(a=>(!target||target===a.target)&&!state.used[a.id]&&a.requires.every(r=>state.used[r])&&(!a.choice||!matches(state.decisions,a.choice))&&(!a.requiresChoice||matches(state.decisions,a.requiresChoice)));
+ return chapter.actions.filter(a=>(!target||target===a.target)&&!state.used[a.id]&&(!a.skill||canUseSkill(state.player.persona,a.skill))&&a.requires.every(r=>state.used[r])&&(!a.choice||!matches(state.decisions,a.choice))&&(!a.requiresChoice||matches(state.decisions,a.requiresChoice)));
 }
 function apply(state,e){
  if(!e||state.finished)return false;
@@ -45,7 +45,7 @@ function apply(state,e){
  state.used[action.id]=true;
  if(action.consume)removeItem(state.progress,action.consume);
  if(action.item)giveItem(state.progress,action.item);
- if(action.choice){state.decisions[action.choice]=action.result;awardOnce(state.progress,action.id,action.award);}
+ if(action.choice)state.decisions[action.choice]=action.result;if(action.award)awardOnce(state.progress,action.id,action.award);
  if(action.next)state.chapter=action.next;
  if(action.finish)state.finished=true;
  return true;

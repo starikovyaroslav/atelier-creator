@@ -1017,3 +1017,34 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
 - Release packer now includes both worlds, verified native MDLs and assets,
   production world selector, GPL/Valve SDK license texts and original
   source/build notices. No public/commercial release rights asserted.
+
+### v22 real regression and v23 finishing candidate · 24 Dec 01:54 UTC
+- v22 full Arrakis shade/community route PASS after original sandstone
+  and worm art pass. Actual screenshot captured native worm clear of the
+  arch, with visual dust; new HUD has no engine text. v21 both routes
+  remain verified. v22 alternate Hive chain confirmed exact Tithe→Vox
+  button, official Tithe report (without Sari), optional-filter omission,
+  real relay stair and Vox→Verdict. The automated Verdict path then hit
+  native pew collision; route corrected via the side aisle. No claim of
+  full v22 alternate chain until final replay.
+- v23 visual improvement: 3 authored head/hood/goggles desert ensembles
+  baked with previous Studio rig, hash-verified MDLs; original Tithe/Vox/
+  Verdict/Epilogue fixtures lifted native lighting anchor so their label
+  faces can sample actual light; up to 4 bounded native accent lights per
+  scene support existing normal shader, camera observation lens and
+  closed worm gullet. Real proof of final v23 assets still underway.
+- v23 adds five optional rank-gated later RPG actions with one-time
+  rewards and safe training through the chapter journal. Ordinary graph
+  and old v1 campaign histories remain valid. Tests pass all 18 endings
+  and new optional unlock/reward test. New Game now replaces relevant
+  save only after successful native startup, never before it; world
+  selector remains separate.
+- Full v23 suite running: Arrakis shade/community with actual settings,
+  map, dust, full scene, reload and two-click independent reset; full Hive
+  chain with alternate choices, later skill/XP training, scene skip and
+  native lights; Arrakis direct/skip. Unit tests: 97 editor tests,
+  27 Arrival tests, 3 rig tests, 11 chapter/Arrakis/scene tests PASS.
+- The remaining release requirement is exact-build native QA, private
+  deploy/verification with archived v13 fallback, delivery to owner.
+  See HIVE_RELEASE_CANDIDATE.md for launch, reproduction and honest scope:
+  no hardware RTX test or human content duration yet. No public release.

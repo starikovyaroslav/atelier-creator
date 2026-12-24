@@ -26,3 +26,12 @@ test('invalid/incomplete and cross-world saves fail, stored history cannot be re
  const m=new Map(),storage={setItem:(k,v)=>m.set(k,v),getItem:k=>m.get(k)};
  assert(writeHiveCampaign(storage,b));assert.equal(readHiveCampaign(storage).state.progress.items.cargoWest,1);assert.equal(m.size,1);assert(m.has(HIVE_CAMPAIGN_KEY));
 });
+test('later skills unlock evidence and bounded optional rewards without blocking ordinary paths',()=>{
+ let s=campaignFromArrival(prologue);s=action(s,'open-tithe','mara');s=action(s,'inspect-west','cargo-west');s=action(s,'inspect-east','cargo-east');
+ const ids=()=>availableActions(campaignState(s)).map(a=>a.id);
+ assert(ids().includes('tithe-weigh'));assert(!ids().includes('tithe-cross-check'));
+ s=action(s,'tithe-weigh','cargo-east');assert.equal(campaignState(s).progress.credits,65);assert.equal(campaignState(s).progress.xp,35);
+ assert.equal(campaignAppend(s,{type:'choice',chapter:'tithe',target:'cargo-east',action:'tithe-weigh'}),null);
+ s=campaignAppend(s,{type:'train',skill:'protocol'});assert(s);assert(ids().includes('tithe-cross-check'));s=action(s,'tithe-cross-check','ledger');assert.equal(campaignState(s).progress.credits,75);
+ s=action(s,'tithe-report','ledger');s=action(s,'tithe-depart','freight-lift');assert.equal(campaignState(s).chapter,'vox');
+});

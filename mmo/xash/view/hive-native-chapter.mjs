@@ -5,7 +5,7 @@ import {NativeMotionSample} from './native-motion.mjs';
 import {validateZone,interactionPositions} from './zone-contract.mjs';
 import {availableActions,campaignAppend,campaignState,writeHiveCampaign} from './hive-campaign-state.mjs';
 import {HIVE_CHAPTER_INDEX} from './hive-chapter-data.mjs';
-const hiveDomain={state:campaignState,options:availableActions,all:state=>HIVE_CHAPTER_INDEX[state.chapter].actions,append:campaignAppend,write:writeHiveCampaign};
+const hiveDomain={train:true,state:campaignState,options:availableActions,all:state=>HIVE_CHAPTER_INDEX[state.chapter].actions,append:campaignAppend,write:writeHiveCampaign};
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 
 export class NativeHiveChapter{
@@ -54,6 +54,7 @@ export class NativeHiveChapter{
   const prev=this.state.chapter;
   return this.#commit({type:'choice',chapter:prev,target:this.modal.target,action});
  }
+ train(skill){if(!this.paused||this.modal||!this.domain.train)return false;const next=this.domain.append(this.save,{type:'train',skill});if(!next)return false;if(this.storage&&!this.domain.write(this.storage,next)){this.emit({type:'chapter-error',message:'Сохранение недоступно'});return false;}this.save=next;this.state=this.domain.state(next);this.emit({type:'chapter-training',state:this.state});return true;}
  completeScene(id,mode){if(!this.domain.scene)return false;return this.#commit({type:'scene-complete',id,mode});}
  #commit(event){
   const prev=this.state.chapter,next=this.domain.append(this.save,event);if(!next)return false;

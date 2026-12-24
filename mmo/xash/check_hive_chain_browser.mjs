@@ -42,7 +42,7 @@ async function start(map,fromTransition=false){
   if(map.zoneId==='vox')await p.locator('.arrival-skip').click();
  }
  await p.waitForFunction(m=>document.body.dataset.chapterReady==='true'&&document.body.dataset.nativePose&&document.body.dataset.hiveMap===m,map.map,{timeout:120000});
- assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');if(process.env.HIVE_FULL_CHAIN==='1'){assert.equal(await p.locator('body').getAttribute('data-chapter-intro'),map.zoneId==='vox'?'skipped':'complete');assert(Math.abs((await pose())[2]-36)<3);}await grab();await shot(map.zoneId+'-entry');console.log('READY',map.zoneId,await pose());
+ assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');if(process.env.HIVE_FULL_CHAIN==='1'){assert.equal(await p.locator('body').getAttribute('data-chapter-intro'),map.zoneId==='vox'?'skipped':'complete');assert(Math.abs((await pose())[2]-36)<3);}await grab();if(process.env.HIVE_LIGHTS_REQUIRED==='1')await p.waitForFunction(()=>/HIVE_CHAPTER_LIGHTS [1-4]/.test(document.querySelector('#log').textContent)&&document.querySelector('#log').textContent.includes('HIVE_NORMAL_SHADER_ACTIVE'),{},{timeout:25000});await shot(map.zoneId+'-entry');console.log('READY',map.zoneId,await pose());
 }
 try{
  // Only previously tested Tithe history is seeded; all later maps execute
@@ -55,8 +55,8 @@ try{
   await use('cargo-west','Сверить А-17: провизия, пломба цела',['Провизия, пломба цела']);
   await walkTo(0,-9*36);await walkTo(12*36,-9*36);
   await use('cargo-east','Сверить Б-04: фильтры, сегодня',['Фильтры, сегодняшняя дата']);
-  await walkTo(0,2*36);await use('ledger','Доложить официально');
-  await p.keyboard.press('i');await p.locator('.chapter-map svg').waitFor();await shot('tithe-native-map');await p.keyboard.press('Escape');await grab();
+  await walkTo(0,2*36);if(process.env.HIVE_LATER_SKILLS==='1')await use('ledger','Знание порядков · Сверить двойную запись',['Сохранить оригинал и подписать корректировку']);await use('ledger','Доложить официально');
+  await p.keyboard.press('i');await p.locator('.chapter-map svg').waitFor();if(process.env.HIVE_LATER_SKILLS==='1'){await p.locator('.arrival-persona summary').click();await p.getByRole('button',{name:'Улучшить Наблюдательность'}).click();assert(await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.production.v1')).history.some(e=>e.type==='train'&&e.skill==='observation')));}await shot('tithe-native-map');await p.keyboard.press('Escape');await grab();
   await walkTo(4*36,8*36);await walkTo(4*36,18*36);
   await use('freight-lift','Перейти к вокс-узлу',[],true);await start(voxLayout,true);
  }else{
@@ -81,9 +81,9 @@ try{
  await use('freight-lift','Войти в зал распределения',[],true);
  await start(verdictLayout,true);
  await use('docket','Изучить последствия трёх решений');
- await walkTo(0,15*-36);await walkTo(-13*36,15*-36);await use('raven','Выслушать префекта');
+ await walkTo(0,15*-36);await walkTo(-11*36,15*-36);await walkTo(-11*36,-3*36);await use('raven','Выслушать префекта');
  await walkTo(-13*36,-8*36);await walkTo(13*36,-8*36);await use('ivo','Выслушать жителей');
- await use('allocation','Сверить остаток провизии',['34']);
+ await use('allocation','Сверить остаток провизии',['34']);if(process.env.HIVE_LATER_SKILLS==='1')await use('allocation','Наблюдательность · Перепроверить скрытый резерв',['34']);
  await walkTo(0,4*36);await use('council',process.env.HIVE_FULL_CHAIN==='1'?'Передать контроль жителям':'Подписать прозрачный компромисс');
  await walkTo(4*36,11*36);await walkTo(4*36,19*36);await use('threshold','Посмотреть, что изменилось',[],true);
  await start(epilogueLayout,true);

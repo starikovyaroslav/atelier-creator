@@ -32,21 +32,33 @@ try{
  await p.goto(new URL('/xash/?world=arrakis',base).href);
  await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrakisReady==='true'&&document.body.dataset.nativePose,{},{timeout:120000});
  assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');assert.equal(await p.locator('body').getAttribute('data-hive-map'),'arrakis_basin');await grab();await shot('arrakis-entry');console.log('ARRAKIS_READY',await pose());
+ if(process.env.ARRAKIS_QA==='1'){
+  await p.keyboard.press('Escape');const fov=p.getByLabel('Угол обзора');await fov.waitFor();const old=Number(await fov.inputValue());await fov.focus();await p.keyboard.press('ArrowRight');assert.equal(Number(await fov.inputValue()),old+1);await p.keyboard.press('ArrowLeft');assert.equal(Number(await fov.inputValue()),old);
+  await shot('arrakis-settings');await p.getByRole('button',{name:'Продолжить',exact:true}).click();await grab();
+  await p.keyboard.press('i');await p.locator('.chapter-map svg').waitFor();assert.equal(await p.locator('[data-native-player=true]').count(),1);await shot('arrakis-map');await p.keyboard.press('Escape');await grab();
+ }
  await walkTo(0,-34*36);await walkTo(-13*36,-34*36);await use('water','Получить две меры воды');
  await walkTo(-13*36,-36*34);await walkTo(-5*36,-36*34);await walkTo(13*36,-36*34);await use('guide','Выслушать проводника');
  await walkTo(0,-36*19);await walkTo(-18*36,-36*17);
  await use('shelter',process.env.ARRAKIS_SKIP==='1'?'Выбрать прямой переход, потратив меру воды':'Идти по камню и выбрать тень');
  await walkTo(-18*36,-15*36);await walkTo(0,-15*36);await walkTo(0,0);await use('lookout','Наблюдать Шай-Хулуда с каменного уступа',[],true);
  await p.waitForFunction(()=>document.body.dataset.arrakisScene==='playing',{},{timeout:20000});
- await p.waitForFunction(()=>Number(document.body.dataset.arrakisWormSegments)>=3&&Number(document.body.dataset.arrakisWormHeight)>=10,{},{timeout:30000});
+ await p.waitForFunction(()=>Number(document.body.dataset.arrakisWormSegments)>=3&&Number(document.body.dataset.arrakisWormHeight)>=15,{},{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/arrakis_worm_head.mdl'),{},{timeout:20000});await shot('shai-hulud');
  if(process.env.ARRAKIS_SKIP==='1')await p.locator('.arrival-skip').click();
  await p.waitForFunction(()=>['complete','skip'].includes(document.body.dataset.arrakisScene),{},{timeout:35000});assert(Number(await p.locator('body').getAttribute('data-arrakis-camera-samples'))>1);
+ const sceneProof=await p.evaluate(()=>({segments:Number(document.body.dataset.arrakisWormSegments),samples:Number(document.body.dataset.arrakisCameraSamples),dust:document.querySelector('#log').textContent.includes('HIVE_ARRAKIS_DUST'),perf:document.body.dataset.enginePerf,canvas:[document.querySelector('canvas').width,document.querySelector('canvas').height]}));
+ assert(sceneProof.segments>=3);if(process.env.ARRAKIS_DUST_REQUIRED==='1')assert(sceneProof.dust,'native dust emission');
+
  await grab();await walkTo(18*36,36*2);await use('station',process.env.ARRAKIS_SKIP==='1'?'Оставить резерв экспедиции':'Передать резерв общине');
  assert.equal(await p.locator('body').getAttribute('data-arrakis-water'),'1');
  await walkTo(18*36,36*6);await walkTo(0,36*6);await walkTo(0,36*16);await walkTo(-30*36,36*16);await use('exit','Покинуть котловину',[],true);await p.getByRole('heading',{name:'Экспедиция завершена'}).waitFor();
  const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem('atelier.arrakis.v1')));assert.equal(stored.history.at(-1).action,'finish');assert.equal(await p.evaluate(()=>localStorage.getItem('hive.production.v1')),'test-sentinel-do-not-touch');
  await p.reload();await p.locator('#arrakis-continue').click();await p.waitForFunction(()=>document.body.dataset.arrakisReady==='true',{},{timeout:120000});await p.getByRole('heading',{name:'Экспедиция завершена'}).waitFor();assert.equal(await p.locator('body').getAttribute('data-arrakis-water'),'1');
+ if(process.env.ARRAKIS_QA==='1'){
+  await p.reload();await p.locator('#demo').click();assert.equal(await p.locator('#demo').textContent(),'Заменить сохранение Арракиса');assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('atelier.arrakis.v1')).history),stored.history);
+  await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrakisReady==='true',{},{timeout:120000});assert.equal(await p.locator('body').getAttribute('data-arrakis-water'),'0');assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('atelier.arrakis.v1')).history.length),0);assert.equal(await p.evaluate(()=>localStorage.getItem('hive.production.v1')),'test-sentinel-do-not-touch');
+ }
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);
- await writeFile(out+'/report.json',JSON.stringify({status:'pass',history:stored.history,errors,external,sockets},null,2));
+ await writeFile(out+'/report.json',JSON.stringify({status:'pass',history:stored.history,sceneProof,errors,external,sockets},null,2));
 }catch(e){await shot('failure').catch(()=>{});await writeFile(out+'/failed.json',JSON.stringify({error:String(e),errors,external,sockets,pose:await pose().catch(()=>null),log:(await p.locator('#log').textContent().catch(()=>'' )).slice(-12000)},null,2));throw e;}finally{await b.close();}

@@ -1,3 +1,4 @@
+import {personaSnapshot} from './rpg-persona.mjs';
 import {nativeStorySettings} from './native-story-settings.mjs';
 import {createZoneJournalMap} from './hive-zone-map.mjs';
 import {CHAPTER_INTROS,chapterSceneSample} from './hive-chapter-scenes.mjs';
@@ -60,7 +61,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
     button('Главное меню',()=>location.assign('/xash/?atrium=1&story=1')); 
    }
    update();
-  }else if(packet.type==='chapter-error'){feedback.textContent=packet.message;saved.textContent='Сохранение недоступно';}
+  }else if(packet.type==='chapter-training'){journal();saved.textContent='Навык улучшен · сохранено';}else if(packet.type==='chapter-error'){feedback.textContent=packet.message;saved.textContent='Сохранение недоступно';}
  }});
  function challenge(action,index){
   const steps=CHAPTER_CHALLENGES[action.id];if(!steps||index>=steps.length){chapter.answer(action.id);return;}
@@ -68,7 +69,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
   for(const [i,label] of step.options.entries())button(label,()=>{if(i!==step.correct){feedback.textContent='Сверьте показание с записью выше.';return;}challenge(action,index+1);});
   (choices.querySelector('button')??close).focus();
  }
- function journal(){const p=chapter.state.progress,pose=chapter.motion.current(),targets=chapter.targets();show('journal','Личное дело',currentGoal());paragraph.textContent+='  •  '+p.credits+' кр.  •  '+p.xp+' ОП';choices.append(createZoneJournalMap(layout,pose,targets));const records=el('div','arrival-archive-ledger');for(const a of HIVE_CHAPTER_INDEX[layout.zoneId].actions.filter(a=>chapter.state.used[a.id]))records.append(el('p','', '✓ '+a.label));choices.append(records);close.focus();}
+ function journal(){const p=chapter.state.progress,pose=chapter.motion.current(),targets=chapter.targets();show('journal','Личное дело',currentGoal());paragraph.textContent+='  •  '+p.credits+' кр.  •  '+p.xp+' ОП';choices.append(createZoneJournalMap(layout,pose,targets));const records=el('div','arrival-archive-ledger');for(const a of HIVE_CHAPTER_INDEX[layout.zoneId].actions.filter(a=>chapter.state.used[a.id]))records.append(el('p','', '✓ '+a.label));choices.append(records);const persona=personaSnapshot(chapter.state.player.persona,p.xp),skills=el('details','arrival-persona'),sum=el('summary','',persona.originName+' · '+persona.points+' очк. навыков');skills.append(sum);for(const sk of persona.skills){const row=el('div','arrival-setting');row.append(el('span','',sk.label+' / '+sk.level+' из 3'));const b=el('button','arrival-option','Улучшить '+sk.label);b.type='button';b.disabled=!sk.canTrain;b.onclick=()=>chapter.train(sk.id);row.append(b);skills.append(row);}choices.append(skills);close.focus();}
  function pause(){show('pause','Пауза','Наряд и решения сохраняются после каждого действия.');button('Продолжить',dismiss);button('Журнал',journal);choices.append(prefs.panel());button('Главное меню',()=>location.assign('/xash/?atrium=1&story=1'));close.focus();}
  const rawRoster=actorRoster(layout),roster=layout.zoneId!=='epilogue'?rawRoster:rawRoster.map(a=>a[5]==='resident-b'&&chapter.state.decisions.verdict==='order'?Object.freeze(['guard',...a.slice(1)]):a),models=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';fs.mkdirTree(dir);
  const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет моделей жителей');return r.json();});

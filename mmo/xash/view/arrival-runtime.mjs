@@ -15,7 +15,7 @@ const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 const fmt=n=>Number(n).toFixed(3);
-export async function createArrivalRuntime(engine,canvas,{resume=false,origin,audio,settings,liftMotion}={}){
+export async function createArrivalRuntime(engine,canvas,{resume=false,origin,audio,settings,liftMotion,onJoin=()=>{}}={}){
  const body=document.body;body.classList.add('arrival-story');let state=null,modal=null,inventory=false,paused=false,ready=false,wasLocked=false,journalMap=null,journalPose=null,personaPanel=null;
  const hud=el('aside','arrival-hud'),title=el('div','arrival-zone','СЕКТОР VII / ПРИБЫТИЕ'),goal=el('div','arrival-goal'),save=el('small','arrival-save');hud.append(title,goal,save);const controls=el('div','arrival-control-hint','WASD · движение   E · действие   I · журнал   Esc · меню');controls.hidden=true;
  const reticle=el('span','fps-reticle');reticle.hidden=true;reticle.setAttribute('aria-hidden','true');
@@ -191,7 +191,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,origin,au
   if(packet.type==='arrival-feedback'){feedback.textContent=packet.message;audio?.notify?.('failure');}
   if(packet.type==='arrival-native-effect'&&packet.id==='hive_arrival_exit'){gateRestored=packet.restore===true;engine.em.command('hive_arrival_gate');}
  });
- if(!chapter.join({resume,origin}))throw Error('Сохранение «Прибытия» недоступно');
+ if(!chapter.join({resume,origin}))throw Error('Сохранение «Прибытия» недоступно');onJoin();
  if(!resume){
   release();body.dataset.arrivalIntro='playing';body.classList.add('arrival-intro-active');
   const caption=el('div','arrival-intro-caption',ARRIVAL_INTRO.cues.waiting);

@@ -92,7 +92,7 @@ if(chapterRequested&&!arrakisRequested){
 }
 if(arrakisRequested){
  document.body.classList.add('material-lab','atrium-preview','arrakis-story');$('game').closest('details').hidden=true;
- document.title='АРРАКИС · Котловина';document.querySelector('header .mode').textContent='АРРАКИС · ЭКСПЕДИЦИЯ';document.querySelector('header a').hidden=true;document.querySelector('header a[href="/original/"]').hidden=true;
+ document.title='АРРАКИС · Котловина';document.querySelector('header b').textContent='АРРАКИС';document.querySelector('header .mode').textContent='ЭКСПЕДИЦИЯ · КОТЛОВИНА';document.querySelector('header a').hidden=true;document.querySelector('header a[href="/original/"]').hidden=true;
  document.querySelector('.panel small').textContent='САМОСТОЯТЕЛЬНЫЙ МИР';document.querySelector('.panel h1').textContent='Арракис';document.querySelector('.panel p').textContent='Вода, путь и Шай-Хулуд. Экспедиция в пустыню с отдельным сохранением.';
  document.querySelector('.keys').textContent='WASD — движение · мышь — обзор · E — действие · I — маршрут · Esc — пауза';
  const saved=readArrakis(localStorage);let confirmed=false;

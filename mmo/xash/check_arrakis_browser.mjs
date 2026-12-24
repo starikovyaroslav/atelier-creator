@@ -36,7 +36,7 @@ try{
  await walkTo(-13*36,-36*34);await walkTo(-5*36,-36*34);await walkTo(13*36,-36*34);await use('guide','Выслушать проводника');
  await walkTo(0,-36*19);await walkTo(-18*36,-36*17);
  await use('shelter','Идти по камню и выбрать тень');
- await walkTo(0,0);await use('lookout','Наблюдать Шай-Хулуда с каменного уступа',[],true);
+ await walkTo(-18*36,-15*36);await walkTo(0,-15*36);await walkTo(0,0);await use('lookout','Наблюдать Шай-Хулуда с каменного уступа',[],true);
  await p.waitForFunction(()=>document.body.dataset.arrakisScene==='playing',{},{timeout:20000});
  await p.waitForFunction(()=>Number(document.body.dataset.arrakisWormSegments)>=3,{},{timeout:30000});
  await p.waitForFunction(()=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/arrakis_worm_head.mdl'),{},{timeout:20000});await shot('shai-hulud');

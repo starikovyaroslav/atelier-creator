@@ -965,3 +965,13 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   Real Arrakis smoke launched; next prove native sand/sky, actual visible
   head/segments, safe scene completion, separate saves, final choices,
   then second route/skip and v19 Hive regression + QA. Site still v13.
+
+- Initial real Arrakis WASM load verified original bootstrap, native BSP,
+  sand/rock textures and sky fetch, three residents, water transaction and
+  guide/shelter dialogue. Actual harness attempts hit physical supports
+  at water and shade shelters; route fixed with visible walk-around
+  waypoints. No geometry removed to make a test pass. v20 candidate adds
+  direct WASM stdout for repeated client telemetry to avoid engine HUD
+  overlay and proper Arrakis header; native SDK compiles, proof in progress.
+  No native worm render claim until captured. The exact v19 candidate
+  remains available locally as fallback if new telemetry transport fails.

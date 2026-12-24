@@ -83,6 +83,14 @@ bool ident(const char *name) {
     return true;
 }
 const char *arg(int n){return gEngfuncs.Cmd_Argv(n);}
+template<class... A> void hiveTelemetry(const char* format,A... args){
+#if defined(__EMSCRIPTEN__)
+    std::printf(format,args...);std::fflush(stdout);
+#else
+    gEngfuncs.Con_Printf(format,args...);
+#endif
+}
+
 void ping(){gEngfuncs.Con_Printf("HIVE_RENDER_BRIDGE_V1\n");}
 void begin(){staged=Frame();collecting=true;}
 void actorTo(bool persistent){
@@ -387,17 +395,17 @@ void Hive_LabTelemetry(ref_params_s *params){
         if(labFrameCount==120){
             float sum=0;for(float v:labFrameMs)sum+=v;
             std::sort(labFrameMs,labFrameMs+120);
-            gEngfuncs.Con_Printf("HIVE_ENGINE_PERF 120 %.2f %.2f\n",sum/120,labFrameMs[113]);
+            hiveTelemetry("HIVE_ENGINE_PERF 120 %.2f %.2f\n",sum/120,labFrameMs[113]);
             labFrameCount=0;
         }
     }
     if(params->time-lastLabTelemetry<.15f)return;
     lastLabTelemetry=params->time;
     // Actual predicted engine position/angles, never invented by JS.
-    gEngfuncs.Con_Printf("HIVE_LAB_POSE %.2f %.2f %.2f %.2f %.2f %d\n",
+    hiveTelemetry("HIVE_LAB_POSE %.2f %.2f %.2f %.2f %.2f %d\n",
         params->simorg[0],params->simorg[1],params->simorg[2],
         params->cl_viewangles[0],params->cl_viewangles[1],params->onground);
-    gEngfuncs.Con_Printf("HIVE_NATIVE_POSE %.2f %.2f %.2f %.2f %.2f %.2f %d\n",params->simorg[0],params->simorg[1],params->simorg[2],params->cl_viewangles[0],params->cl_viewangles[1],params->viewheight[2],params->onground);
+    hiveTelemetry("HIVE_NATIVE_POSE %.2f %.2f %.2f %.2f %.2f %.2f %d\n",params->simorg[0],params->simorg[1],params->simorg[2],params->cl_viewangles[0],params->cl_viewangles[1],params->viewheight[2],params->onground);
 }
 void Hive_DrawActors(){
     drawLabLight();drawAtriumLights();drawAtriumFx();drawArrivalPermit();
@@ -437,7 +445,7 @@ void Hive_DrawActors(){
             const unsigned bit=1u<<std::min(3,static_cast<int>(phase*4.f));
             if(!(actorPhaseMask[i]&bit)){
                 actorPhaseMask[i]|=bit;
-                gEngfuncs.Con_Printf("HIVE_ACTOR_CLOCK %d %d %.2f\n",i,a.sequence,e.curstate.frame);
+                hiveTelemetry("HIVE_ACTOR_CLOCK %d %d %.2f\n",i,a.sequence,e.curstate.frame);
             }
             const float distance=distanceSquared(e.origin,a.position);
             const float blend=fresh||distance>144.f*144.f?1.f:1.f-std::exp(-dt/.048f);

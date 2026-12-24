@@ -1,0 +1,295 @@
+{
+  "scope": "Offline independent retarget of the four noncombat UAL2 Standard v2.2 actions to the restored original worker rig, actual native Studio compiler validation with three explicit overrides. Native pose acceptance and corrected guard/trader role builds remain separate.",
+  "source": "https://quaternius.com/packs/universalanimationlibrary2.html",
+  "edition": "standard-v2.2",
+  "license": "CC0",
+  "clips": [
+    {
+      "source": "UAL2_Idle_FoldArms_Loop",
+      "duration": 2.5,
+      "frames": [
+        0,
+        60
+      ],
+      "fps": 24,
+      "sampleCount": 61,
+      "provenance": {
+        "source": "Quaternius Universal Animation Library 2: Standard",
+        "license": "CC0",
+        "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "edition": "standard-v2.2"
+      },
+      "outputSha256": "fe277ee60f4f43c7da08eac07c52dd8f7dd5475e780a2c35a9fd31234dd71fbb"
+    },
+    {
+      "source": "UAL2_Yes",
+      "duration": 2.5,
+      "frames": [
+        0,
+        60
+      ],
+      "fps": 24,
+      "sampleCount": 61,
+      "provenance": {
+        "source": "Quaternius Universal Animation Library 2: Standard",
+        "license": "CC0",
+        "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "edition": "standard-v2.2"
+      },
+      "outputSha256": "a2391a5284a0e2b0a415e314f4401a929313c9b99fc5863ceb0dfd93476104d1"
+    },
+    {
+      "source": "UAL2_Chest_Open",
+      "duration": 1.375,
+      "frames": [
+        0,
+        33
+      ],
+      "fps": 24,
+      "sampleCount": 34,
+      "provenance": {
+        "source": "Quaternius Universal Animation Library 2: Standard",
+        "license": "CC0",
+        "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "edition": "standard-v2.2"
+      },
+      "outputSha256": "830dd9b5a087389fdd50a8f7697433587739b2711e221ffd2dcaa39a1aa17369"
+    },
+    {
+      "source": "UAL2_Idle_No_Loop",
+      "duration": 2.5,
+      "frames": [
+        0,
+        60
+      ],
+      "fps": 24,
+      "sampleCount": 61,
+      "provenance": {
+        "source": "Quaternius Universal Animation Library 2: Standard",
+        "license": "CC0",
+        "sha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+        "edition": "standard-v2.2"
+      },
+      "outputSha256": "c8133f1a71ae122191d1b805961444f67d044fb766f90cb2f266276d9b418104"
+    }
+  ],
+  "nativeCompile": {
+    "status": "pass",
+    "mdlSha256": "5a7c83cded13551baf576e8581ffb3c7d33b4dd24b3208a10b8fa033b91966bc",
+    "bytes": 1086372,
+    "bones": 53,
+    "sequences": [
+      {
+        "index": 0,
+        "name": "idle",
+        "source": "UAL2_Idle_FoldArms_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 1,
+        "name": "walk",
+        "source": "Walk_Loop",
+        "fps": 24.0,
+        "frames": 33,
+        "duration": 1.3333333333333333
+      },
+      {
+        "index": 2,
+        "name": "run",
+        "source": "Jog_Fwd_Loop",
+        "fps": 24.0,
+        "frames": 23,
+        "duration": 0.9166666666666666
+      },
+      {
+        "index": 3,
+        "name": "gesture",
+        "source": "Idle_Talking_Loop",
+        "fps": 24.0,
+        "frames": 71,
+        "duration": 2.9166666666666665
+      },
+      {
+        "index": 4,
+        "name": "crouch",
+        "source": "Crouch_Fwd_Loop",
+        "fps": 24.0,
+        "frames": 49,
+        "duration": 2.0
+      },
+      {
+        "index": 5,
+        "name": "crouch_idle",
+        "source": "Crouch_Idle_Loop",
+        "fps": 24.0,
+        "frames": 71,
+        "duration": 2.9166666666666665
+      },
+      {
+        "index": 6,
+        "name": "hop",
+        "source": "Jump_Start",
+        "fps": 24.0,
+        "frames": 33,
+        "duration": 1.3333333333333333
+      },
+      {
+        "index": 7,
+        "name": "leap",
+        "source": "Jump_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 8,
+        "name": "fall",
+        "source": "Jump_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 9,
+        "name": "land",
+        "source": "Jump_Land",
+        "fps": 24.0,
+        "frames": 31,
+        "duration": 1.25
+      },
+      {
+        "index": 10,
+        "name": "kneel",
+        "source": "Fixing_Kneeling",
+        "fps": 24.0,
+        "frames": 125,
+        "duration": 5.166666666666667
+      },
+      {
+        "index": 11,
+        "name": "work",
+        "source": "UAL2_Chest_Open",
+        "fps": 24.0,
+        "frames": 34,
+        "duration": 1.375
+      },
+      {
+        "index": 12,
+        "name": "listen",
+        "source": "UAL2_Idle_No_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 13,
+        "name": "turn",
+        "source": "CMU_Turn_90",
+        "fps": 24.0,
+        "frames": 43,
+        "duration": 1.75
+      },
+      {
+        "index": 14,
+        "name": "sit",
+        "source": "Sitting_Idle_Loop",
+        "fps": 24.0,
+        "frames": 41,
+        "duration": 1.6666666666666667
+      },
+      {
+        "index": 15,
+        "name": "rise",
+        "source": "Sitting_Exit",
+        "fps": 24.0,
+        "frames": 25,
+        "duration": 1.0
+      },
+      {
+        "index": 16,
+        "name": "sitdown",
+        "source": "Sitting_Enter",
+        "fps": 24.0,
+        "frames": 32,
+        "duration": 1.2916666666666667
+      }
+    ],
+    "vertices": 6733,
+    "multiweightVertices": 3027,
+    "bodyParts": 8,
+    "compilerSha256": "7c571c144ec66506418db8fa8dcfab92fec6e3e4e12a851264db7e571091d1f1"
+  },
+  "turn": {
+    "status": "pass",
+    "frames": [
+      15,
+      57
+    ],
+    "duration": 1.75,
+    "heading": [
+      0.0,
+      0.37145166252938877,
+      0.8848757567347935,
+      1.5683129223865147,
+      2.2789448559320427,
+      2.930313028132985,
+      3.4426651565970072,
+      4.412847373893849,
+      5.54274300358019,
+      7.223340102106425,
+      9.43398532031597,
+      11.872703476602036,
+      14.709447065112979,
+      17.88041302865391,
+      21.6528123503023,
+      25.713639480423794,
+      30.090059560460084,
+      34.49121837041983,
+      39.232591699270984,
+      43.70168008181912,
+      48.160530297886076,
+      52.89504356800981,
+      57.0453289158829,
+      61.41826829404212,
+      65.43037106037201,
+      69.37807545464445,
+      72.88964838711016,
+      76.38013235674002,
+      80.34161356794507,
+      81.6839863060283,
+      83.73344289858062,
+      85.91247522402199,
+      87.5773965974798,
+      88.90608801171793,
+      90.24122243162874,
+      91.44636239587196,
+      92.64447617874943,
+      93.66254882278855,
+      94.62810412558355,
+      95.17929447814562,
+      96.23652392775031,
+      96.82998286289677,
+      97.30835169035642
+    ],
+    "addon": {
+      "frames": [
+        15,
+        57
+      ],
+      "scale": 1.1290089114607453,
+      "ground_offset": -0.03345139240730477,
+      "bones": 20,
+      "action": "AT_CMU_Turn_90",
+      "root": null,
+      "ik": [
+        "upperleg01.L",
+        "upperarm01.L",
+        "upperleg01.R",
+        "upperarm01.R"
+      ]
+    },
+    "note": "In-place captured turn, heading delegated to native yaw, no authored gait curve"
+  }
+}

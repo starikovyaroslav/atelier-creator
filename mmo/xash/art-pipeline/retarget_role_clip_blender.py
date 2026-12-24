@@ -5,7 +5,14 @@ Usage: blender -b -t 2 --python FILE -- WORKDIR UAL2_GLB ADDON CLIP
 import bpy,sys,json,pathlib,importlib.util,struct,hashlib,math
 P,U,A=map(pathlib.Path,sys.argv[sys.argv.index('--')+1:-1]);clip=sys.argv[-1]
 assert clip in ('Idle_FoldArms_Loop','Yes','Chest_Open','Idle_No_Loop')
-assert hashlib.sha256(U.read_bytes()).hexdigest()=='0815dd05531cae9bc313fc9c0ba81330bc72f8e19ec45f73738e74ddc5796a43','unexpected source edition'
+source_sha=hashlib.sha256(U.read_bytes()).hexdigest()
+source_editions={
+ '0815dd05531cae9bc313fc9c0ba81330bc72f8e19ec45f73738e74ddc5796a43':'original-pinned-OGA',
+ # Author's Standard v2.2 CC0 pack. Only the four explicitly noncombat
+ # clips above are permitted, each still passes duration/retarget QA.
+ '8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8':'standard-v2.2',
+}
+assert source_sha in source_editions,'unexpected source edition'
 bpy.ops.wm.open_mainfile(filepath=str((P/'worker-rig-turn.blend').resolve()))
 t=bpy.data.objects['AtelierWorkerRig'];m=bpy.data.objects['AtelierWorkerWeighted']
 for ob in list(bpy.context.scene.objects):
@@ -51,7 +58,7 @@ dur=max(d['accessors'][z['input']]['max'][0] for z in d['animations'][0]['sample
 assert abs(dur-(hi-lo)/24)<.04,dur
 report=json.loads((P/'clean-report.json').read_text());report['clips']=[x for x in report['clips'] if x['source']!='UAL2_'+clip]
 report['clips'].append(dict(source='UAL2_'+clip,file=p.name,frames=[lo,hi],fps=24,duration=dur,samples=samples,
- provenance=dict(source='Quaternius Universal Animation Library 2: Standard',license='CC0',sha256=hashlib.sha256(U.read_bytes()).hexdigest()),addon=proof))
+ provenance=dict(source='Quaternius Universal Animation Library 2: Standard',license='CC0',sha256=source_sha,edition=source_editions[source_sha]),addon=proof))
 (P/'clean-report.json').write_text(json.dumps(report,indent=2))
 bpy.ops.wm.save_as_mainfile(filepath=str((P/('worker-rig-role-'+clip+'.blend')).resolve()))
 print('ROLE CLIP PASS',clip,dur,proof)

@@ -1,0 +1,17 @@
+{
+  "scope": "Alternative verified free edition; not bit-identical to original OGA GLB and not a completed retarget acceptance. Only four noncombat clips are used.",
+  "author": "Quaternius",
+  "license": "CC0-1.0",
+  "officialSource": "https://quaternius.com/packs/universalanimationlibrary2.html",
+  "officialVersionNotes": "https://quaternius.itch.io/universal-animation-library-2",
+  "downloadMirror": "https://github.com/WaviestSun/atelier-packs/releases/download/packs-2/Universal-Animation-Library-2-Standard.zip",
+  "archiveSha256": "4008ea208a604773a2b2177d965f0f5d3195498b5bf838c3f5785d68e95f2a68",
+  "glbSha256": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+  "sourceAnimationCount": 43,
+  "observedNoncombatClips": {
+    "Chest_Open": {"channels": 195, "durationSeconds": 1.3666666666666667},
+    "Idle_FoldArms_Loop": {"channels": 195, "durationSeconds": 2.5},
+    "Idle_No_Loop": {"channels": 195, "durationSeconds": 2.5},
+    "Yes": {"channels": 195, "durationSeconds": 2.5}
+  }
+}

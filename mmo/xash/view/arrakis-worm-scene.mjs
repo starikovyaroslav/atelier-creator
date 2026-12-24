@@ -4,7 +4,7 @@ function cat(a,b,c,d,t){return b.map((v,i)=>.5*((2*v)+(-a[i]+c[i])*t+(2*a[i]-5*v
 const path=layout.worm.path,table=[{at:0,p:path[0]}];let length=0;
 for(let i=0;i<path.length-1;i++)for(let k=1;k<=40;k++){const p=cat(path[Math.max(0,i-1)],path[i],path[i+1],path[Math.min(path.length-1,i+2)],k/40),prev=table.at(-1).p;length+=Math.hypot(...p.map((v,j)=>v-prev[j]));table.push({at:length,p});}
 function at(distance){if(distance<0||distance>length)return null;let lo=0,hi=table.length-1;while(hi-lo>1){const m=(hi+lo)>>1;if(table[m].at<=distance)lo=m;else hi=m;}const a=table[lo],b=table[hi],f=(distance-a.at)/Math.max(.001,b.at-a.at);return mix(a.p,b.p,f);}
-export const WORM_COUNT=9,WORM_SPACING=5.7,WORM_DURATION=layout.worm.durationMs;
+export const WORM_COUNT=12,WORM_SPACING=4.25,WORM_DURATION=layout.worm.durationMs;
 export function wormSceneSample(ms){
  const time=Math.max(0,Math.min(1,ms/WORM_DURATION)),head=(length+(WORM_COUNT-1)*WORM_SPACING)*time,segments=[];
  for(let slot=0;slot<WORM_COUNT;slot++){

@@ -31,3 +31,33 @@ uses an externally fetched Uplink demo fixture for initialization.
 Do not ship the fixture. Next P3 spike is an original minimal game
 directory and no-combat server/client boot path, with requests and
 precache audited; retain the existing preview until it passes.
+
+## Experimental original-data bootstrap
+
+The isolated `?atrium=1&story=1&standalone=1` branch constructs an
+original game directory from authored engine config/delta definitions,
+small debug glyph bitmap, and the existing original Atelier NPC model
+converted to a player model. It does not use the Uplink archive.
+`sdk/prepare_standalone_server.py` opts out of the stock combat resource
+precaches only on the marked single-player Atrium map; normal server
+initialization is untouched. It adds no combat systems or new audio.
+
+Status: **experimental, not yet a verified startup**. The private
+production v12 candidate still uses its previously tested fallback.
+The direct smoke blocks every non-local URL and expects the native
+marker, arrival ready state, zero page errors and zero external
+requests:
+
+```bash
+node --test mmo/xash/check_standalone_contract.mjs
+python3 mmo/xash/build_bootstrap_font.py DIST/xash/bootstrap
+# Build the pinned custom arrival SDK server after applying both
+# prepare_arrival_server.py and prepare_standalone_server.py.
+HIVE_SOLO_URL=http://127.0.0.1:18797/ node mmo/xash/check_standalone_bootstrap.mjs
+```
+
+Resolve native loader/precache/delta differences from observable logs.
+Do not promote the branch to the default launch or mark P3 autonomous
+startup passed until the original-data smoke and both complete story
+replays pass. SDK license review remains a separate blocker for public
+or commercial distribution.

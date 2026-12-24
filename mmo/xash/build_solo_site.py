@@ -12,11 +12,14 @@ parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--include-lab', action='store_true', help='Add isolated P1 lab, never include external game archive')
 parser.add_argument('--include-atrium', action='store_true', help='Add experimental P2 atrium blockout')
 parser.add_argument('--include-story', action='store_true', help='Adds experimental Atrium native story SDK')
+parser.add_argument('--include-standalone-spike', action='store_true', help='Experimental original-data bootstrap; requires patched story server')
 parser.add_argument('--production-preview', action='store_true', help='Experimental launcher rather than stable game redirect')
 parser.add_argument('--renderer-candidate', type=Path, help='Experimental local WebGL2 WASM for isolated lab builds')
 args = parser.parse_args()
 if args.include_story and not args.include_atrium:
     parser.error('--include-story requires --include-atrium')
+if args.include_standalone_spike and not args.include_story:
+    parser.error('--include-standalone-spike requires --include-story')
 if args.production_preview and not (args.include_lab and args.include_atrium):
     parser.error('--production-preview requires --include-lab and --include-atrium')
 if args.renderer_candidate and not (args.include_lab or args.include_atrium):
@@ -84,6 +87,8 @@ if args.include_atrium:
     if args.include_story:
         subprocess.run(['node',str(XASH/'build_arrival_permit.mjs')],cwd=ROOT,check=True)
         shutil.copytree(XASH/'.build/arrival-permit',out/'xash/atrium/permit')
+if args.include_standalone_spike:
+    subprocess.run(['python3',str(XASH/'build_bootstrap_font.py'),str(out/'xash/bootstrap')],cwd=ROOT,check=True)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
 source_commit = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 manifest = write_manifest(out, source_commit)

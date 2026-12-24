@@ -41,7 +41,7 @@ float lastSteam=0;
 bool labEnabled=false,labLightRight=false,labMaterialLighting=false,atriumLighting=false;
 bool chapterMode=false;
 bool npcProbe=false;float npcProbeAt=-100;
-bool shiftFxMode=false,shiftFxEnabled=false;
+bool shiftFxMode=false,shiftFxEnabled=false,reconstructionFx=false,reconstructionFogActive=false;
 struct ChapterLamp{bool present=false;float origin[3]={};float radius=0;unsigned char rgb[3]={};};
 ChapterLamp chapterLamps[8];float chapterLightLastReport=-100;
 bool arrivalLookMode=false,arrivalLookEnabled=false;float arrivalLookAfter=0;
@@ -195,7 +195,19 @@ void drawAtmosphere(){
 }
 void labEnable(){chapterMode=false;labEnabled=true;labMaterialLighting=true;atriumLighting=false;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
 void spaceEnable(){chapterMode=false;labEnabled=true;labMaterialLighting=false;atriumLighting=true;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
-void chapterEnable(){shiftFxMode=shiftFxEnabled=false;chapterLightLastReport=-100;for(auto &a:chapterLamps)a=ChapterLamp();chapterMode=true;labEnabled=true;labMaterialLighting=false;atriumLighting=false;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_CHAPTER_ENABLED\n");}
+void reconstructionFog(bool active){
+    if(!gEngfuncs.pTriAPI)return;
+    if(!active&&!reconstructionFogActive)return;
+    // Existing Xash TriAPI linear fog (not a CSS filter or generated scene).
+    // The distance starts beyond the near NPC interaction lane.
+    float colour[3]={34.f,45.f,46.f};
+    gEngfuncs.pTriAPI->FogParams(0.f,0);
+    gEngfuncs.pTriAPI->Fog(colour,310.f,1900.f,active?1:0);
+    if(active!=reconstructionFogActive)hiveTelemetry("HIVE_RECONSTRUCTION_FOG %d\n",active?1:0);
+    reconstructionFogActive=active;
+}
+void reconstructionFxControl(){if(!chapterMode||gEngfuncs.Cmd_Argc()!=2)return;float x;if(!number(arg(1),x)||(x!=0&&x!=1))return;reconstructionFx=x!=0;if(!reconstructionFx)reconstructionFog(false);hiveTelemetry("HIVE_RECONSTRUCTION_FX %d\n",reconstructionFx?1:0);}
+void chapterEnable(){reconstructionFog(false);reconstructionFx=false;shiftFxMode=shiftFxEnabled=false;chapterLightLastReport=-100;for(auto &a:chapterLamps)a=ChapterLamp();chapterMode=true;labEnabled=true;labMaterialLighting=false;atriumLighting=false;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_CHAPTER_ENABLED\n");}
 pmtrace_t traceNativeTo(float *end){
     pmtrace_t trace={};
     auto *ev=gEngfuncs.pEventAPI;
@@ -435,7 +447,7 @@ void drawArrivalPermit(){
     }
     if(gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e)&&!permitRendered&&intro>=.85f){permitRendered=true;gEngfuncs.Con_Printf("HIVE_ARRIVAL_PERMIT_RENDER 1\n");}
 }
-void clear(){chapterMode=false;npcProbe=false;shiftFxMode=shiftFxEnabled=false;resetAtriumFx();resetPermit();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
+void clear(){reconstructionFog(false);reconstructionFx=false;chapterMode=false;npcProbe=false;shiftFxMode=shiftFxEnabled=false;resetAtriumFx();resetPermit();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
 
 // Depth-tested world-space light shafts, not screen overlays or a claim
@@ -451,16 +463,27 @@ void Hive_DrawShiftAtmosphere(){
       {{0,-115.2f,237.6f},{0,-72.f,18.f},58.f,.95f,.70f,.36f},
       {{504,108,183.6f},{504,140.4f,18.f},52.f,.38f,.83f,.72f}
     };
+    static const Shaft reconstructed[]={
+      {{0,-687.6f,186.8f},{0,-687.6f,14.f},78.f,.95f,.66f,.30f},
+      {{0,-424.8f,176.4f},{0,-428.4f,14.f},74.f,.49f,.78f,.94f},
+      {{0,-115.2f,199.4f},{0,-75.6f,18.f},70.f,1.f,.74f,.32f},
+      {{504,108,183.6f},{504,140.4f,18.f},52.f,.38f,.83f,.72f}
+    };
     const float *eye=renderEye();int submitted=0;
     tri->RenderMode(kRenderTransAdd);tri->CullFace(TRI_NONE);
-    for(const auto &s:shafts){
+    const Shaft* current=reconstructionFx?reconstructed:shafts;
+    for(int si=0;si<4;si++){const auto &s=current[si];
       if(distanceSquared(s.bottom,eye)>740.f*740.f)continue;
-      for(int axis=0;axis<2;axis++){
+      for(int axis=0;axis<(reconstructionFx?3:2);axis++){
         float a[3]={s.top[0],s.top[1],s.top[2]},b[3]={s.top[0],s.top[1],s.top[2]},c[3]={s.bottom[0],s.bottom[1],s.bottom[2]},d[3]={c[0],c[1],c[2]};
-        a[axis]-=9.f;b[axis]+=9.f;c[axis]+=s.wide;d[axis]-=s.wide;
+        if(reconstructionFx){
+          const float phi=axis*1.04719755f,dx=std::cos(phi),dy=std::sin(phi);
+          a[0]-=9.f*dx;a[1]-=9.f*dy;b[0]+=9.f*dx;b[1]+=9.f*dy;
+          c[0]+=s.wide*dx;c[1]+=s.wide*dy;d[0]-=s.wide*dx;d[1]-=s.wide*dy;
+        }else{a[axis]-=9.f;b[axis]+=9.f;c[axis]+=s.wide;d[axis]-=s.wide;}
         tri->Begin(TRI_QUADS);
-        tri->Color4f(s.r,s.g,s.b,.22f);tri->TexCoord2f(0,0);tri->Vertex3fv(a);tri->TexCoord2f(1,0);tri->Vertex3fv(b);
-        tri->Color4f(s.r,s.g,s.b,.025f);tri->TexCoord2f(1,1);tri->Vertex3fv(c);tri->TexCoord2f(0,1);tri->Vertex3fv(d);tri->End();
+        tri->Color4f(s.r,s.g,s.b,reconstructionFx?.35f:.22f);tri->TexCoord2f(0,0);tri->Vertex3fv(a);tri->TexCoord2f(1,0);tri->Vertex3fv(b);
+        tri->Color4f(s.r,s.g,s.b,reconstructionFx?.045f:.025f);tri->TexCoord2f(1,1);tri->Vertex3fv(c);tri->TexCoord2f(0,1);tri->Vertex3fv(d);tri->End();
       }
       submitted++;
     }
@@ -483,6 +506,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_shift_gate",shiftGate);
     gEngfuncs.pfnAddCommand("hive_npc_probe",npcProbeMode);
     gEngfuncs.pfnAddCommand("hive_shift_fx",shiftFxControl);
+    gEngfuncs.pfnAddCommand("hive_reconstruction_fx",reconstructionFxControl);
     gEngfuncs.pfnAddCommand("hive_arrival_permit",inspectArrivalPermit);
     gEngfuncs.pfnAddCommand("hive_arrival_look",arrivalLook);
     gEngfuncs.pfnAddCommand("hive_arrival_lift_start",arrivalLiftStart);
@@ -529,6 +553,7 @@ void Hive_ApplyThirdPerson(ref_params_s *params){
 }
 void Hive_LabTelemetry(ref_params_s *params){
     if(!labEnabled||!params)return;
+    reconstructionFog(chapterMode&&shiftFxMode&&shiftFxEnabled&&reconstructionFx);
     for(int i=0;i<3;i++){labEye[i]=params->simorg[i]+params->viewheight[i];labAngles[i]=params->cl_viewangles[i];}
     for(int i=0;i<3;i++)localActorPos[i]=params->simorg[i];
     const bool duck=shiftFxMode&&params->viewheight[2]<=14.f,ground=params->onground==1;

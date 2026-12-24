@@ -327,3 +327,23 @@ curve; stationary turn ends before path traversal; old cast and
 non-art behavior remain unchanged. 15 related deterministic route/brain/
 intro/interaction and cast/turn tests pass. Full cast scale-out and
 visual motion signoff remain OPEN.
+
+### Native depth and practical atmosphere probe
+Reconstruction floor BSP SHA 782f606eb8f8ecf5e0828bf92c3f85281335768d45633bd6478ce35ee18ede7f,
+real capture report b8d43a84ea02228478098c11ba50b28f639133fa0b9675e96c54ab41c07d42fe.
+Owner received actual entry and shrine snapshots, explicit WIP. Added
+optional `reconstructionFx=1` using the actual existing Xash TriAPI linear
+fog, plus three crossed depth-tested existing sprite-textured shafts
+located at the source-mounted luminaires, not true volumetric scattering.
+Built existing pinned HLSDK client from source (no upstream engine
+migration), WASM SHA
+0f2d28c85ddf8b76b0bf89de82c825c5d54e47fa2ff54536e43fa9fad425e72c.
+Combined real scene with moving NPCs, layer-corrected recorded-motion
+worker and ready props: native report SHA
+da2b87c11d360993dff3ecb3c7f1b1a2735b694e7bb8e5f4735b2821305d4fd1.
+Actual camera shows a golden shaft over focal shrine and soft depth;
+native markers HIVE_RECONSTRUCTION_FX 1 / HIVE_RECONSTRUCTION_FOG 1
+asserted. Not a modern volumetric renderer, not final art acceptance.
+Layer correction's native walk/turn report
+ccb6cdf863355e53c178af105f0c6a470d237d1010dd88a49526e7257db45cf9.
+Other NPCs still use old cast; do not mark R3 done.

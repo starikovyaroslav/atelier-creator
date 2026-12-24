@@ -67,3 +67,16 @@ anti-cheat. Test strict replay with actual independently saved native
 cinematic witness/legal reports; older non-NPC native history is deliberately
 not strict-observed, even if its actual route was valid. Three unit cases plus
 two actual report replays pass. Live continuation design still awaits R6.
+
+### R8 preproduction resource graph
+`design/arrakis-expedition-contract.mjs` models two distinct route edges
+(shade via rock/condenser vs two exposed crossings via protected island),
+three starting measures, explicit crossing debits only, once-only condenser,
+conserved allocation and protected exit. Before either allocation, edge
+validation preserves the minimum water for a safe return plus one measure
+to allocate. Post-allocation both shelter/exit routes remain free. Can never
+strand the player through a repeated direct crossing; no passive depletion.
+Three unit tests cover four route/outcome combinations, allocation/collection
+idempotence, and reserve-safe repeat attempts. This is a design module, not
+native travel or shipped gameplay. R8 map geometry and audited crossings
+remain implementation work after R6.

@@ -63,3 +63,9 @@ test('art crouch, seated and rising poses keep both actual ankle endpoints and b
   }
  }
 });
+test('art trouser vertices follow leg bones at the knee while retaining pelvis at waistband',()=>{
+ const geometry=[{positions:[-21,0,0,21,0,70,0,8,20],meshNames:['body','body','body']}];
+ const r=createRig(geometry,{extended:true}),base=createRig(geometry);
+ for(const [z,bone] of [[.25,'r_shin'],[.38,'r_thigh'],[.53,'Bip01 Pelvis']])assert.equal(r.bones[r.assign(5,0,z*70,'classicBottom')].name,bone);
+ assert.equal(base.bones[base.assign(5,0,.38*70,'classicBottom')].name,'Bip01 Pelvis');
+});

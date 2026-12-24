@@ -6,7 +6,7 @@ const tau=Math.PI*2;
 const mix=(a,b,u)=>a+(b-a)*u;
 const cycle=x=>((x%1)+1)%1;
 const smoothstep=x=>x*x*(3-2*x);
-export const GOLD_SRC_RIG_REVISION=6;
+export const GOLD_SRC_RIG_REVISION=7;
 // One cycle moves the root this far in world space for a 1.8 m actor.
 // The stance foot moves backwards at constant speed relative to that root.
 export const WALK_STRIDE_METRES=.80;
@@ -48,7 +48,7 @@ export function createRig(parts,{extended=false}={}) {
     const nx=(x-cx)/h,nz=(z-bottom)/h,side=sides[nx<0?-1:1];
     if(meshName==='felinid-tail')return tail>=0?tail:pelvis;
     if(nz>.83||meshName==='eyes'||meshName==='robot-head'||meshName.startsWith('hair-'))return head;
-    if(meshName==='classicBottom'&&nz>.22)return pelvis;
+    if(meshName==='classicBottom'&&nz>(extended?.48:.22))return pelvis;
     if(nz<.48){if(nz<.09)return side.foot;if(nz<.27)return side.shin;return side.thigh;}
     // Outstretched hands and arm vertices in the A-pose.
     if(Math.abs(nx)>.12&&nz>.49&&nz<.81){

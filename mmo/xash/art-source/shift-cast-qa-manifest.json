@@ -1,9 +1,9 @@
 [
   {
     "style": "default",
-    "hash": "c46ee020b32a10ea293a",
-    "file": "a_c46ee020b32a10ea293a.mdl",
-    "sha": "a6566694904f16e9e6c59638b36f6362ed826c3850d8fbf0adbbdf244a1a31de",
+    "hash": "15b7705d4fec170be2b3",
+    "file": "a_15b7705d4fec170be2b3.mdl",
+    "sha": "b0c427b18468ebacb4516cbd45ff9c177c0fa170c46cba07bbaebe6dfacad4b0",
     "stats": {
       "triangles": 8029,
       "parts": 4,
@@ -12,13 +12,13 @@
       "bones": 17,
       "sequences": 17
     },
-    "bytes": 920440
+    "bytes": 920856
   },
   {
     "style": "shift-clerk",
-    "hash": "1fcebc3894e9cd4f01d0",
-    "file": "a_1fcebc3894e9cd4f01d0.mdl",
-    "sha": "eb02346b3c093b68d95b7507f68b48540e7078b1843616bb15b767214c6286e8",
+    "hash": "4c9fef79350aab2137bc",
+    "file": "a_4c9fef79350aab2137bc.mdl",
+    "sha": "6bd4fdff58f52987c32cfb726feb204c2a893ed55b92f841a55d48a4bda7ec94",
     "stats": {
       "triangles": 7988,
       "parts": 4,
@@ -27,13 +27,13 @@
       "bones": 17,
       "sequences": 17
     },
-    "bytes": 938776
+    "bytes": 939192
   },
   {
     "style": "shift-ivo",
-    "hash": "d299ac0ab949eb0fcb77",
-    "file": "a_d299ac0ab949eb0fcb77.mdl",
-    "sha": "99f6a01cbfcec1feee18eaf02af36261f6837671a9fb9d26a5f3f76920dfefb7",
+    "hash": "ce4e0e91305882b8ffa2",
+    "file": "a_ce4e0e91305882b8ffa2.mdl",
+    "sha": "5807780397a970bfcd9a92dcc93ed2e067394189742ca8916e360d3cafbd56ec",
     "stats": {
       "triangles": 8030,
       "parts": 4,
@@ -42,13 +42,13 @@
       "bones": 17,
       "sequences": 17
     },
-    "bytes": 919636
+    "bytes": 920052
   },
   {
     "style": "shift-witness",
-    "hash": "389450c3cfb2595d077e",
-    "file": "a_389450c3cfb2595d077e.mdl",
-    "sha": "05eba7d248f2c10daea743289e680dba2fdc9f3cf4aec82ef011d26b378a9c37",
+    "hash": "7055adfffd44a3e87d59",
+    "file": "a_7055adfffd44a3e87d59.mdl",
+    "sha": "00966452309c36ca5006de648324bffe41d1f327dc95b4fa7b8679b73961077a",
     "stats": {
       "triangles": 8077,
       "parts": 4,
@@ -57,13 +57,13 @@
       "bones": 17,
       "sequences": 17
     },
-    "bytes": 982080
+    "bytes": 982496
   },
   {
     "style": "shift-rem",
-    "hash": "70e84a220e8e349ae550",
-    "file": "a_70e84a220e8e349ae550.mdl",
-    "sha": "b6aedba77d01415e6c9052b7d70af7de291f8876f38768a43e91ebe7181c81f1",
+    "hash": "8cac9ad15bd979a44a33",
+    "file": "a_8cac9ad15bd979a44a33.mdl",
+    "sha": "46743a8894af8d6e5dac8f6d3ffbb08ba2e1fdf1c6cbc3772ce409a7b6b49b8a",
     "stats": {
       "triangles": 8726,
       "parts": 4,
@@ -72,13 +72,13 @@
       "bones": 17,
       "sequences": 17
     },
-    "bytes": 956036
+    "bytes": 956452
   },
   {
     "style": "shift-guard",
-    "hash": "e418ee3b75e39fb73428",
-    "file": "a_e418ee3b75e39fb73428.mdl",
-    "sha": "5071a4f3dcb2044e6a13a2d661dcf15db43be62c38e2a08080feb68870dbdcab",
+    "hash": "e505e766652b374e61bf",
+    "file": "a_e505e766652b374e61bf.mdl",
+    "sha": "3c4dfc304946bde26df7027ede09243487245483f2559a81ddc897b9d2ef199d",
     "stats": {
       "triangles": 7988,
       "parts": 4,
@@ -87,13 +87,13 @@
       "bones": 17,
       "sequences": 17
     },
-    "bytes": 784720
+    "bytes": 785136
   },
   {
     "style": "shift-resident",
-    "hash": "5316e433c3a343bf59c5",
-    "file": "a_5316e433c3a343bf59c5.mdl",
-    "sha": "5ff74d5439a49861c6d7ac4ba141db5eab7aa346dbd7fe44698dd78e869ccb2d",
+    "hash": "e152364218c867699bac",
+    "file": "a_e152364218c867699bac.mdl",
+    "sha": "aa3386a2ef4f8b848cf6fc1da6b8bd8862734d1d7c1f2a7d06382ad8fe2143ec",
     "stats": {
       "triangles": 8021,
       "parts": 4,
@@ -102,13 +102,13 @@
       "bones": 17,
       "sequences": 17
     },
-    "bytes": 910180
+    "bytes": 910596
   },
   {
     "style": "shift-ration",
-    "hash": "8cffa6807e22b18318ab",
-    "file": "a_8cffa6807e22b18318ab.mdl",
-    "sha": "5c13936912b814ad7923be3f553ca7e8510ec34a350b05a732e492a26cc113c5",
+    "hash": "8f822b5e1f4e4b3e1353",
+    "file": "a_8f822b5e1f4e4b3e1353.mdl",
+    "sha": "ab08956dee0bc5799efe9ddc12c3e34d212b6ff9271d0a4339d43f653f7c0595",
     "stats": {
       "triangles": 8089,
       "parts": 4,
@@ -117,6 +117,6 @@
       "bones": 17,
       "sequences": 17
     },
-    "bytes": 992732
+    "bytes": 993148
   }
 ]

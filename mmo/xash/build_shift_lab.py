@@ -1,0 +1,60 @@
+"""Rebuild R1 internal QA from a verified earlier standalone release.
+
+No external game data, no deployment, no new runtime binary. The supplied
+release is never modified. Requires the pinned VHLT tools, original JS glue
+prepared and npm ci, and the release from an authorized local checkout.
+"""
+import argparse
+import json
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+from build_shift_vii import generate, compile_map
+from build_movement_lab import build as movement
+from production_manifest import verify_manifest, digest
+
+ROOT=Path(__file__).resolve().parent
+
+def build(release, output, tools):
+    release=release.resolve()
+    output=output.resolve()
+    tools=tools.resolve()
+    if output.exists() or release==output or release in output.parents:
+        raise ValueError('New independent lab directory required')
+    old=verify_manifest(release)
+    subprocess.run(['node',str(ROOT/'bundle_runtime.mjs')],check=True)
+    # Stage in a sibling directory; no partially generated output on failure.
+    with tempfile.TemporaryDirectory(dir=output.parent,prefix='shift-lab-') as tmp:
+        staging=Path(tmp)/'dist'
+        native=Path(tmp)/'shift'
+        motion=Path(tmp)/'movement'
+        generate(native,release/'xash/atrium/materials')
+        compile_map(native,tools)
+        movement(motion,native/'shift-vii.wad',tools)
+        shutil.copytree(release,staging)
+        # A lab must not carry a stale production manifest.
+        (staging/'hive-build-manifest.json').unlink()
+        dest=staging/'xash/shift'
+        dest.mkdir(exist_ok=True)
+        for p in (native/'hive_shift_vii_r1.bsp',motion/'hive_movement_lab.bsp'):
+            shutil.copy2(p,dest/p.name)
+        for p in (ROOT/'view/runtime/hive.js',ROOT/'view/runtime/model-export.js'):
+            shutil.copy2(p,staging/'xash/runtime'/p.name)
+        for name in ('campaign.css','index.html'):
+            shutil.copy2(ROOT/'view'/name,staging/'xash'/name)
+        files=('xash/shift/hive_shift_vii_r1.bsp','xash/shift/hive_movement_lab.bsp','xash/runtime/hive.js','xash/runtime/model-export.js','xash/campaign.css','xash/index.html')
+        report={'kind':'internal-native-QA-not-production','baseSourceCommit':old['sourceCommit'],
+                'baseManifestSha256':digest(release/'hive-build-manifest.json'),
+                'changedFiles':{p:digest(staging/p) for p in files}}
+        (staging/'shift-lab-manifest.json').write_text(json.dumps(report,indent=2)+'\n')
+        staging.rename(output)
+    return report
+
+if __name__=='__main__':
+    p=argparse.ArgumentParser()
+    p.add_argument('--release',required=True,type=Path)
+    p.add_argument('--output',required=True,type=Path)
+    p.add_argument('--tools',required=True,type=Path)
+    a=p.parse_args()
+    print(json.dumps(build(a.release,a.output,a.tools),indent=2))

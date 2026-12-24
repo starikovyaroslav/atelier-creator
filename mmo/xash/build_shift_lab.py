@@ -16,7 +16,7 @@ from production_manifest import verify_manifest, digest
 
 ROOT=Path(__file__).resolve().parent
 
-def build(release, output, tools):
+def build(release, output, tools, native_sdk_build=None):
     release=release.resolve()
     output=output.resolve()
     tools=tools.resolve()
@@ -48,12 +48,18 @@ def build(release, output, tools):
             shutil.copy2(p,dest/p.name)
         for p in (ROOT/'view/runtime/hive.js',ROOT/'view/runtime/model-export.js'):
             shutil.copy2(p,staging/'xash/runtime'/p.name)
+        if native_sdk_build:
+            for source,name in (('cl_dll/client_emscripten_wasm32.wasm','hive_client.wasm'),('dlls/hl_emscripten_wasm32.wasm','hive_arrival_server.wasm')):
+                binary=native_sdk_build/source
+                if not binary.is_file() or binary.read_bytes()[:4]!=b'\0asm':raise ValueError('Expected compiled native WASM '+source)
+                shutil.copy2(binary,staging/'xash/runtime'/name)
         for name in ('campaign.css','index.html'):
             shutil.copy2(ROOT/'view'/name,staging/'xash'/name)
         files=('xash/shift/hive_shift_vii_r1.bsp','xash/shift/hive_shift_vii_story.bsp','xash/shift/hive_movement_lab.bsp','xash/runtime/hive.js','xash/runtime/model-export.js','xash/campaign.css','xash/index.html')
+        if native_sdk_build:files+=('xash/runtime/hive_client.wasm','xash/runtime/hive_arrival_server.wasm')
         files=files+tuple(p.relative_to(staging).as_posix() for p in sorted((dest/'panel').glob('*')))
         report={'kind':'internal-native-QA-not-production','baseSourceCommit':old['sourceCommit'],
-                'baseManifestSha256':digest(release/'hive-build-manifest.json'),
+                'baseManifestSha256':digest(release/'hive-build-manifest.json'),'nativeGateAdapterCandidate':bool(native_sdk_build),
                 'changedFiles':{p:digest(staging/p) for p in files}}
         (staging/'shift-lab-manifest.json').write_text(json.dumps(report,indent=2)+'\n')
         staging.rename(output)
@@ -64,5 +70,6 @@ if __name__=='__main__':
     p.add_argument('--release',required=True,type=Path)
     p.add_argument('--output',required=True,type=Path)
     p.add_argument('--tools',required=True,type=Path)
+    p.add_argument('--native-sdk-build',type=Path,help='Pinned SDK build directory with the compiled Shift gate adapter')
     a=p.parse_args()
-    print(json.dumps(build(a.release,a.output,a.tools),indent=2))
+    print(json.dumps(build(a.release,a.output,a.tools,a.native_sdk_build),indent=2))

@@ -33,3 +33,28 @@ lab locally and set `HIVE_SOLO_URL`, `CHROMIUM_PATH`, and
 `HIVE_ARRIVAL_ARTIFACTS` for the existing browser test scripts. Run headless
 native tests sequentially. The exact source commit and results belong in the
 progress log; the internal lab inventory is not release certification.
+
+## R1.09 story gate build
+
+The lab-only BSP still has its development button. The separate
+`hive_shift_vii_story.bsp` has no button and uses the named local gate.
+The pinned local SDK needs both native adapter binaries for actual story
+gate tests. Clone the exact HLSDK revision listed above/in the Xash README;
+activate Emscripten 4.0.23. From the Atelier repository:
+
+```sh
+python3 mmo/xash/sdk/prepare_arrival_server.py /hlsdk
+python3 mmo/xash/sdk/prepare_shift_server.py /hlsdk
+python3 mmo/xash/sdk/prepare_client.py /hlsdk
+cd /hlsdk
+emconfigure ./waf configure --emscripten -T release
+emmake ./waf build --targets client,server -j4
+```
+
+Then rebuild the internal candidate from the verified old distribution, with
+`--native-sdk-build /hlsdk/build` added to the lab builder. The exact new
+native gate binaries are built locally from pinned source; neither SDK nor
+generated binaries enter the game GitHub repo. The game remains singleplayer,
+and the native gate command is restricted to the specifically named story map
+and door. Test the gate collision before decision and opening after a durably
+committed domain decision, then traverse and complete the actual route.

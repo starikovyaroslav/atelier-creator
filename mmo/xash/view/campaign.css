@@ -282,3 +282,5 @@ body.shift-intro-loading .arrival-skip{pointer-events:auto;z-index:100}
 .shift-panel-reading{font:15px ui-monospace,monospace;background:#102d29;padding:13px;border:1px solid #7d996b;color:#c1e6c4}
 
 .shift-action-dialog .arrival-choices{max-height:none;overflow:visible}
+.shift-persona-section{display:grid;gap:7px;border-top:1px solid #756544;padding-top:10px}
+.shift-persona-section h3{font-size:16px;margin:0;color:#dfc98e}

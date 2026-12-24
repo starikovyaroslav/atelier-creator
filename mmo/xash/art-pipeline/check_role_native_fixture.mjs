@@ -7,8 +7,8 @@ const p=await b.newPage({viewport:{width:1280,height:720}}),errors=[],offsite=[]
 const snap=()=>p.evaluate(()=>({pose:document.body.dataset.nativePose,time:Number(document.body.dataset.shiftNpcTime),actors:JSON.parse(document.body.dataset.shiftNpcSnapshot||'[]'),native:JSON.parse(document.body.dataset.shiftNpcNative||'{}')}));
 const report={role,slot,model,errors,offsite,frames:[]};
 try{
- await p.goto(new URL('/xash/?shift-story=1&art-pass=1&cast=1&npc=1&npcProbe=1&quality=.75&debug=1&readyProps=1&reconstruction=1&reconstructionFx=1',base).href);
- await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftNpcNative,{},{timeout:120000});
+ await p.goto(new URL('/xash/?shift-story=1&art-pass=1&cast=1&npc=1&npcProbe=1&quality=.75&debug=1&readyProps=1&reconstruction=1&reconstructionFx=1'+(process.env.HIVE_INDUSTRIAL_PROPS==='1'?'&industrialProps=1':'')+(process.env.HIVE_SHRINE_ART==='1'?'&shrineArt=1':''),base).href);
+ await p.locator('#demo').click();await Promise.race([p.locator('.shift-intro-overlay .arrival-skip').click({timeout:120000}).catch(()=>null),p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true',{},{timeout:120000})]);await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftNpcNative,{},{timeout:120000});
  await p.waitForFunction(m=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+m+'.mdl'),model,{timeout:30000});
  await p.locator('.fps-capture').click();await p.waitForFunction(()=>document.pointerLockElement===document.querySelector('canvas'));
  for(let i=0;i<3;i++){await p.waitForTimeout(1200);const frame=await snap();report.frames.push(frame);await p.screenshot({path:out+'/frame-'+i+'.png',timeout:60000});console.log(role,frame.pose,JSON.stringify(frame.native[slot]));}

@@ -87,9 +87,55 @@ if quality:
   unused=[v for v in bm.verts if not v.link_faces]
   if unused:bmesh.ops.delete(bm,geom=unused,context='VERTS')
   bm.to_mesh(inner.data);bm.free();inner.data.update()
+  # Knee pieces are hinged with the actual shin joint, not the thigh.
+  # Identify entire connected plate islands (including UV splits), only those
+  # whose rest centroid and extent straddle the measured knee anchor.
+  if '--guard-knee' in sys.argv:
+   data=outer.data;keys=[tuple(round(x,4) for x in v.co) for v in data.vertices];adj={k:set() for k in keys}
+   for f in data.polygons:
+    ks=[keys[i] for i in f.vertices]
+    for a,b in zip(ks,ks[1:]+ks[:1]):adj[a].add(b);adj[b].add(a)
+   remain=set(adj);chosen=[];keybone={}
+   while remain:
+    k=remain.pop();group={k};stack=[k]
+    while stack:
+     for q in adj[stack.pop()]:
+      if q in remain:remain.remove(q);group.add(q);stack.append(q)
+    center=[sum(v[i] for v in group)/len(group) for i in range(3)];side='L' if center[0]>0 else 'R';bone='lowerleg01.'+side;knee=t.data.bones[bone].head_local.z
+    lo=min(v[2] for v in group);hi=max(v[2] for v in group)
+    if len(group)>35 and abs(center[2]-knee)<.09 and lo<knee<hi and hi-lo<.27:
+     for q in group:keybone[q]=bone
+     chosen.append({'bone':bone,'centerZ':round(center[2],4),'kneeZ':round(knee,4),'vertices':len(group)})
+   assert len(chosen)>=2,chosen
+   for v in data.vertices:
+    dest=keybone.get(keys[v.index]);
+    if dest:
+     for g in list(v.groups):outer.vertex_groups[g.group].remove([v.index])
+     outer.vertex_groups[dest].add([v.index],1,'REPLACE')
+   quality_details['guardKneeBindings']=chosen
+  if '--guard-joint-cloth' in sys.argv:
+   # Undersuit volume at the articulated knee is not the hard armor
+   # envelope. Reduce its radial section towards the measured joint axis
+   # with a smooth falloff; preserve ankle/thigh and visible fabric UVs.
+   counts={}
+   for section in (inner,body):
+    count=0
+    for v in section.data.vertices:
+     side='L' if v.co.x>0 else 'R';k=t.data.bones['lowerleg01.'+side];up=t.data.bones['upperleg01.'+side]
+     delta=v.co.z-k.head_local.z;fall=max(0,1-abs(delta)/.20)
+     if fall<=0:continue
+     bone=up if delta>0 else k;a=bone.head_local;axis=bone.tail_local-a
+     center=a+axis*max(0,min(1,(v.co-a).dot(axis)/max(1.e-9,axis.length_squared)))
+     radial=v.co-center
+     if radial.length>.14 or radial.length<.035:continue
+     amount=min(radial.length*.28,(.027 if section==inner else .030)*fall*fall)
+     v.co-=radial.normalized()*amount;count+=1
+    section.data.update();counts[material_name(section)]=count
+   quality_details['guardJointCloth']={'maxInwardMeters':.027,'falloffMeters':.20,'affectedVertices':counts}
   # Rigid outer plates have a small physical clearance over the undersuit.
-  for v in outer.data.vertices:v.co+=v.normal*.008
+  for v in outer.data.vertices:v.co+=v.normal*(.015 if '--guard-knee' in sys.argv and .42<v.co.z<.65 else .008)
   outer.data.update();quality_details['armorClearanceMeters']=.008
+  if '--guard-knee' in sys.argv:quality_details['kneeClearanceMeters']=.015
  # Actual hiveWorker garment has a distinct inner shirt component and
  # outer overalls/bib and strap components. Preserve UV-tied geometry,
  # detect connected parts across welded UV seams, remove only physically

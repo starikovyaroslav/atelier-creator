@@ -1,0 +1,930 @@
+{
+  "status": "native-v4-pass; v5-offline-only",
+  "currentV4Model": {
+    "status": "pass",
+    "mdlSha256": "618f6c3803269e580de270be4d14c0020f681d0524d6f03fd48acf3bdd00ce48",
+    "bytes": 1687888,
+    "bones": 53,
+    "sequences": [
+      {
+        "index": 0,
+        "name": "idle",
+        "source": "UAL2_Idle_FoldArms_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 1,
+        "name": "walk",
+        "source": "Walk_Loop",
+        "fps": 24.0,
+        "frames": 33,
+        "duration": 1.3333333333333333
+      },
+      {
+        "index": 2,
+        "name": "run",
+        "source": "Jog_Fwd_Loop",
+        "fps": 24.0,
+        "frames": 23,
+        "duration": 0.9166666666666666
+      },
+      {
+        "index": 3,
+        "name": "gesture",
+        "source": "Idle_Talking_Loop",
+        "fps": 24.0,
+        "frames": 71,
+        "duration": 2.9166666666666665
+      },
+      {
+        "index": 4,
+        "name": "crouch",
+        "source": "Crouch_Fwd_Loop",
+        "fps": 24.0,
+        "frames": 49,
+        "duration": 2.0
+      },
+      {
+        "index": 5,
+        "name": "crouch_idle",
+        "source": "Crouch_Idle_Loop",
+        "fps": 24.0,
+        "frames": 71,
+        "duration": 2.9166666666666665
+      },
+      {
+        "index": 6,
+        "name": "hop",
+        "source": "Jump_Start",
+        "fps": 24.0,
+        "frames": 33,
+        "duration": 1.3333333333333333
+      },
+      {
+        "index": 7,
+        "name": "leap",
+        "source": "Jump_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 8,
+        "name": "fall",
+        "source": "Jump_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 9,
+        "name": "land",
+        "source": "Jump_Land",
+        "fps": 24.0,
+        "frames": 31,
+        "duration": 1.25
+      },
+      {
+        "index": 10,
+        "name": "kneel",
+        "source": "Fixing_Kneeling",
+        "fps": 24.0,
+        "frames": 125,
+        "duration": 5.166666666666667
+      },
+      {
+        "index": 11,
+        "name": "work",
+        "source": "Interact",
+        "fps": 24.0,
+        "frames": 49,
+        "duration": 2.0
+      },
+      {
+        "index": 12,
+        "name": "listen",
+        "source": "Idle_Talking_Loop",
+        "fps": 24.0,
+        "frames": 71,
+        "duration": 2.9166666666666665
+      },
+      {
+        "index": 13,
+        "name": "turn",
+        "source": "CMU_Turn_90",
+        "fps": 24.0,
+        "frames": 43,
+        "duration": 1.75
+      },
+      {
+        "index": 14,
+        "name": "sit",
+        "source": "Sitting_Idle_Loop",
+        "fps": 24.0,
+        "frames": 41,
+        "duration": 1.6666666666666667
+      },
+      {
+        "index": 15,
+        "name": "rise",
+        "source": "Sitting_Exit",
+        "fps": 24.0,
+        "frames": 25,
+        "duration": 1.0
+      },
+      {
+        "index": 16,
+        "name": "sitdown",
+        "source": "Sitting_Enter",
+        "fps": 24.0,
+        "frames": 32,
+        "duration": 1.2916666666666667
+      }
+    ],
+    "vertices": 12433,
+    "multiweightVertices": 3965,
+    "flags": "0xc0000000",
+    "bindPelvisUnits": 35.57328430847976,
+    "bodyParts": 6,
+    "textures": [
+      {
+        "name": "atelier_mat_05.tga",
+        "flags": 0,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "atelier_mat_00.tga",
+        "flags": 0,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "name": "atelier_mat_01.tga",
+        "flags": 64,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "atelier_mat_02.tga",
+        "flags": 64,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "atelier_mat_03.tga",
+        "flags": 0,
+        "width": 256,
+        "height": 256
+      },
+      {
+        "name": "atelier_mat_04.tga",
+        "flags": 0,
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "compilerSha256": "7c571c144ec66506418db8fa8dcfab92fec6e3e4e12a851264db7e571091d1f1",
+    "turnDuration": 1.75,
+    "note": "Actual weighted body and source retargeted animations; turn is actual CMU 69_17 quarter-turn"
+  },
+  "v4UV": {
+    "status": "pass",
+    "sourceHash": "10333461b6bd3d91166264960c81ec7b50eda144bf12b6c9ac86eda408326e28",
+    "atlasBefore": "e760f8c4c6afd1ebae0f2e368ac907e3c96420dbe6aab6d0c5e8ed7d9beedda0",
+    "atlasAfter": "3229dde0798288078ca1b1aaf2527f0147a6eaf92d8e71d65d0479d0a60cd8d9",
+    "coveragePixels": 144038,
+    "blackInsideBefore": 11781,
+    "blackInsideAfter": 6955,
+    "seamChanged": 4826,
+    "paddingChanged": 36082,
+    "alphaUnchanged": true,
+    "paintedUnchanged": true
+  },
+  "v4Geometry": {
+    "quality": true,
+    "details": {
+      "removedOccultedBodyFaces": 58,
+      "removedOccludedUndersuitFaces": 263,
+      "guardKneeBindings": [
+        {
+          "bone": "lowerleg01.L",
+          "centerZ": 0.5538,
+          "kneeZ": 0.5339,
+          "vertices": 147
+        },
+        {
+          "bone": "lowerleg01.R",
+          "centerZ": 0.5524,
+          "kneeZ": 0.5339,
+          "vertices": 158
+        },
+        {
+          "bone": "lowerleg01.R",
+          "centerZ": 0.5618,
+          "kneeZ": 0.5339,
+          "vertices": 105
+        },
+        {
+          "bone": "lowerleg01.L",
+          "centerZ": 0.5624,
+          "kneeZ": 0.5339,
+          "vertices": 95
+        }
+      ],
+      "armorClearanceMeters": 0.008,
+      "kneeClearanceMeters": 0.015
+    },
+    "parts": [
+      {
+        "file": "parts/body-0.glb",
+        "material": "atelier_mat_05",
+        "vertices": 7399,
+        "triangles": 2500
+      },
+      {
+        "file": "parts/body-1.glb",
+        "material": "atelier_mat_00",
+        "vertices": 2713,
+        "triangles": 4399
+      },
+      {
+        "file": "parts/body-2.glb",
+        "material": "atelier_mat_01",
+        "vertices": 200,
+        "triangles": 326
+      },
+      {
+        "file": "parts/body-3.glb",
+        "material": "atelier_mat_02",
+        "vertices": 2041,
+        "triangles": 1912
+      },
+      {
+        "file": "parts/body-4.glb",
+        "material": "atelier_mat_03",
+        "vertices": 3122,
+        "triangles": 4200
+      },
+      {
+        "file": "parts/body-5.glb",
+        "material": "atelier_mat_04",
+        "vertices": 3182,
+        "triangles": 4199
+      }
+    ]
+  },
+  "sourcePoseIntersectionPairs": {
+    "v3": {
+      "totalPairs": 164919,
+      "kneePairs": 39321,
+      "clips": [
+        {
+          "clip": "UAL2_Idle_FoldArms_Loop",
+          "samples": [
+            {
+              "frame": 0,
+              "totalPairs": 4574,
+              "kneePairs": 1049
+            },
+            {
+              "frame": 8,
+              "totalPairs": 4585,
+              "kneePairs": 1052
+            },
+            {
+              "frame": 15,
+              "totalPairs": 4596,
+              "kneePairs": 1059
+            },
+            {
+              "frame": 22,
+              "totalPairs": 4638,
+              "kneePairs": 1052
+            },
+            {
+              "frame": 30,
+              "totalPairs": 4589,
+              "kneePairs": 1047
+            },
+            {
+              "frame": 38,
+              "totalPairs": 4589,
+              "kneePairs": 1055
+            },
+            {
+              "frame": 45,
+              "totalPairs": 4596,
+              "kneePairs": 1059
+            },
+            {
+              "frame": 52,
+              "totalPairs": 4618,
+              "kneePairs": 1051
+            },
+            {
+              "frame": 60,
+              "totalPairs": 4572,
+              "kneePairs": 1049
+            }
+          ],
+          "totalPairs": 41357,
+          "kneePairs": 9473
+        },
+        {
+          "clip": "Walk_Loop",
+          "samples": [
+            {
+              "frame": 0,
+              "totalPairs": 4509,
+              "kneePairs": 1050
+            },
+            {
+              "frame": 4,
+              "totalPairs": 4461,
+              "kneePairs": 1038
+            },
+            {
+              "frame": 8,
+              "totalPairs": 4462,
+              "kneePairs": 1070
+            },
+            {
+              "frame": 12,
+              "totalPairs": 4454,
+              "kneePairs": 1036
+            },
+            {
+              "frame": 16,
+              "totalPairs": 4469,
+              "kneePairs": 1025
+            },
+            {
+              "frame": 20,
+              "totalPairs": 4436,
+              "kneePairs": 1032
+            },
+            {
+              "frame": 24,
+              "totalPairs": 4454,
+              "kneePairs": 1045
+            },
+            {
+              "frame": 28,
+              "totalPairs": 4502,
+              "kneePairs": 1072
+            },
+            {
+              "frame": 32,
+              "totalPairs": 4509,
+              "kneePairs": 1050
+            }
+          ],
+          "totalPairs": 40256,
+          "kneePairs": 9418
+        },
+        {
+          "clip": "CMU_Turn_90",
+          "samples": [
+            {
+              "frame": 15,
+              "totalPairs": 4751,
+              "kneePairs": 1039
+            },
+            {
+              "frame": 20,
+              "totalPairs": 4753,
+              "kneePairs": 1033
+            },
+            {
+              "frame": 26,
+              "totalPairs": 4707,
+              "kneePairs": 1053
+            },
+            {
+              "frame": 31,
+              "totalPairs": 4668,
+              "kneePairs": 1064
+            },
+            {
+              "frame": 36,
+              "totalPairs": 4619,
+              "kneePairs": 1060
+            },
+            {
+              "frame": 41,
+              "totalPairs": 4543,
+              "kneePairs": 1068
+            },
+            {
+              "frame": 46,
+              "totalPairs": 4579,
+              "kneePairs": 1085
+            },
+            {
+              "frame": 52,
+              "totalPairs": 4792,
+              "kneePairs": 1098
+            },
+            {
+              "frame": 57,
+              "totalPairs": 4782,
+              "kneePairs": 1046
+            }
+          ],
+          "totalPairs": 42194,
+          "kneePairs": 9546
+        },
+        {
+          "clip": "Fixing_Kneeling",
+          "samples": [
+            {
+              "frame": 0,
+              "totalPairs": 4514,
+              "kneePairs": 1059
+            },
+            {
+              "frame": 16,
+              "totalPairs": 4767,
+              "kneePairs": 1504
+            },
+            {
+              "frame": 31,
+              "totalPairs": 4520,
+              "kneePairs": 1079
+            },
+            {
+              "frame": 46,
+              "totalPairs": 4549,
+              "kneePairs": 1098
+            },
+            {
+              "frame": 62,
+              "totalPairs": 4663,
+              "kneePairs": 1462
+            },
+            {
+              "frame": 78,
+              "totalPairs": 4469,
+              "kneePairs": 1019
+            },
+            {
+              "frame": 93,
+              "totalPairs": 4642,
+              "kneePairs": 1446
+            },
+            {
+              "frame": 108,
+              "totalPairs": 4466,
+              "kneePairs": 1157
+            },
+            {
+              "frame": 124,
+              "totalPairs": 4522,
+              "kneePairs": 1060
+            }
+          ],
+          "totalPairs": 41112,
+          "kneePairs": 10884
+        }
+      ]
+    },
+    "v4": {
+      "totalPairs": 160996,
+      "kneePairs": 35056,
+      "clips": [
+        {
+          "clip": "UAL2_Idle_FoldArms_Loop",
+          "samples": [
+            {
+              "frame": 0,
+              "totalPairs": 4527,
+              "kneePairs": 989
+            },
+            {
+              "frame": 8,
+              "totalPairs": 4536,
+              "kneePairs": 991
+            },
+            {
+              "frame": 15,
+              "totalPairs": 4502,
+              "kneePairs": 955
+            },
+            {
+              "frame": 22,
+              "totalPairs": 4562,
+              "kneePairs": 965
+            },
+            {
+              "frame": 30,
+              "totalPairs": 4550,
+              "kneePairs": 995
+            },
+            {
+              "frame": 38,
+              "totalPairs": 4538,
+              "kneePairs": 991
+            },
+            {
+              "frame": 45,
+              "totalPairs": 4502,
+              "kneePairs": 955
+            },
+            {
+              "frame": 52,
+              "totalPairs": 4558,
+              "kneePairs": 980
+            },
+            {
+              "frame": 60,
+              "totalPairs": 4522,
+              "kneePairs": 986
+            }
+          ],
+          "totalPairs": 40797,
+          "kneePairs": 8807
+        },
+        {
+          "clip": "Walk_Loop",
+          "samples": [
+            {
+              "frame": 0,
+              "totalPairs": 4448,
+              "kneePairs": 977
+            },
+            {
+              "frame": 4,
+              "totalPairs": 4297,
+              "kneePairs": 865
+            },
+            {
+              "frame": 8,
+              "totalPairs": 4258,
+              "kneePairs": 858
+            },
+            {
+              "frame": 12,
+              "totalPairs": 4281,
+              "kneePairs": 855
+            },
+            {
+              "frame": 16,
+              "totalPairs": 4410,
+              "kneePairs": 953
+            },
+            {
+              "frame": 20,
+              "totalPairs": 4239,
+              "kneePairs": 823
+            },
+            {
+              "frame": 24,
+              "totalPairs": 4241,
+              "kneePairs": 820
+            },
+            {
+              "frame": 28,
+              "totalPairs": 4268,
+              "kneePairs": 827
+            },
+            {
+              "frame": 32,
+              "totalPairs": 4448,
+              "kneePairs": 977
+            }
+          ],
+          "totalPairs": 38890,
+          "kneePairs": 7955
+        },
+        {
+          "clip": "CMU_Turn_90",
+          "samples": [
+            {
+              "frame": 15,
+              "totalPairs": 4687,
+              "kneePairs": 965
+            },
+            {
+              "frame": 20,
+              "totalPairs": 4700,
+              "kneePairs": 969
+            },
+            {
+              "frame": 26,
+              "totalPairs": 4631,
+              "kneePairs": 965
+            },
+            {
+              "frame": 31,
+              "totalPairs": 4620,
+              "kneePairs": 1004
+            },
+            {
+              "frame": 36,
+              "totalPairs": 4575,
+              "kneePairs": 1003
+            },
+            {
+              "frame": 41,
+              "totalPairs": 4453,
+              "kneePairs": 969
+            },
+            {
+              "frame": 46,
+              "totalPairs": 4471,
+              "kneePairs": 969
+            },
+            {
+              "frame": 52,
+              "totalPairs": 4732,
+              "kneePairs": 1034
+            },
+            {
+              "frame": 57,
+              "totalPairs": 4798,
+              "kneePairs": 1057
+            }
+          ],
+          "totalPairs": 41667,
+          "kneePairs": 8935
+        },
+        {
+          "clip": "Fixing_Kneeling",
+          "samples": [
+            {
+              "frame": 0,
+              "totalPairs": 4437,
+              "kneePairs": 972
+            },
+            {
+              "frame": 16,
+              "totalPairs": 4569,
+              "kneePairs": 1299
+            },
+            {
+              "frame": 31,
+              "totalPairs": 4379,
+              "kneePairs": 932
+            },
+            {
+              "frame": 46,
+              "totalPairs": 4389,
+              "kneePairs": 932
+            },
+            {
+              "frame": 62,
+              "totalPairs": 4451,
+              "kneePairs": 1245
+            },
+            {
+              "frame": 78,
+              "totalPairs": 4324,
+              "kneePairs": 867
+            },
+            {
+              "frame": 93,
+              "totalPairs": 4416,
+              "kneePairs": 1223
+            },
+            {
+              "frame": 108,
+              "totalPairs": 4233,
+              "kneePairs": 917
+            },
+            {
+              "frame": 124,
+              "totalPairs": 4444,
+              "kneePairs": 972
+            }
+          ],
+          "totalPairs": 39642,
+          "kneePairs": 9359
+        }
+      ]
+    },
+    "v5Offline": {
+      "totalPairs": 155735,
+      "kneePairs": 31376,
+      "clips": [
+        {
+          "clip": "UAL2_Idle_FoldArms_Loop",
+          "samples": [
+            {
+              "frame": 0,
+              "totalPairs": 4418,
+              "kneePairs": 903
+            },
+            {
+              "frame": 8,
+              "totalPairs": 4367,
+              "kneePairs": 851
+            },
+            {
+              "frame": 15,
+              "totalPairs": 4358,
+              "kneePairs": 840
+            },
+            {
+              "frame": 22,
+              "totalPairs": 4432,
+              "kneePairs": 853
+            },
+            {
+              "frame": 30,
+              "totalPairs": 4417,
+              "kneePairs": 881
+            },
+            {
+              "frame": 38,
+              "totalPairs": 4368,
+              "kneePairs": 848
+            },
+            {
+              "frame": 45,
+              "totalPairs": 4362,
+              "kneePairs": 844
+            },
+            {
+              "frame": 52,
+              "totalPairs": 4407,
+              "kneePairs": 856
+            },
+            {
+              "frame": 60,
+              "totalPairs": 4408,
+              "kneePairs": 896
+            }
+          ],
+          "totalPairs": 39537,
+          "kneePairs": 7772
+        },
+        {
+          "clip": "Walk_Loop",
+          "samples": [
+            {
+              "frame": 0,
+              "totalPairs": 4352,
+              "kneePairs": 913
+            },
+            {
+              "frame": 4,
+              "totalPairs": 4123,
+              "kneePairs": 731
+            },
+            {
+              "frame": 8,
+              "totalPairs": 4076,
+              "kneePairs": 727
+            },
+            {
+              "frame": 12,
+              "totalPairs": 4055,
+              "kneePairs": 678
+            },
+            {
+              "frame": 16,
+              "totalPairs": 4278,
+              "kneePairs": 854
+            },
+            {
+              "frame": 20,
+              "totalPairs": 4098,
+              "kneePairs": 739
+            },
+            {
+              "frame": 24,
+              "totalPairs": 4161,
+              "kneePairs": 803
+            },
+            {
+              "frame": 28,
+              "totalPairs": 4152,
+              "kneePairs": 755
+            },
+            {
+              "frame": 32,
+              "totalPairs": 4352,
+              "kneePairs": 913
+            }
+          ],
+          "totalPairs": 37647,
+          "kneePairs": 7113
+        },
+        {
+          "clip": "CMU_Turn_90",
+          "samples": [
+            {
+              "frame": 15,
+              "totalPairs": 4558,
+              "kneePairs": 894
+            },
+            {
+              "frame": 20,
+              "totalPairs": 4561,
+              "kneePairs": 895
+            },
+            {
+              "frame": 26,
+              "totalPairs": 4504,
+              "kneePairs": 887
+            },
+            {
+              "frame": 31,
+              "totalPairs": 4494,
+              "kneePairs": 914
+            },
+            {
+              "frame": 36,
+              "totalPairs": 4449,
+              "kneePairs": 918
+            },
+            {
+              "frame": 41,
+              "totalPairs": 4297,
+              "kneePairs": 875
+            },
+            {
+              "frame": 46,
+              "totalPairs": 4299,
+              "kneePairs": 861
+            },
+            {
+              "frame": 52,
+              "totalPairs": 4515,
+              "kneePairs": 863
+            },
+            {
+              "frame": 57,
+              "totalPairs": 4557,
+              "kneePairs": 867
+            }
+          ],
+          "totalPairs": 40234,
+          "kneePairs": 7974
+        },
+        {
+          "clip": "Fixing_Kneeling",
+          "samples": [
+            {
+              "frame": 0,
+              "totalPairs": 4240,
+              "kneePairs": 830
+            },
+            {
+              "frame": 16,
+              "totalPairs": 4349,
+              "kneePairs": 1139
+            },
+            {
+              "frame": 31,
+              "totalPairs": 4220,
+              "kneePairs": 838
+            },
+            {
+              "frame": 46,
+              "totalPairs": 4259,
+              "kneePairs": 849
+            },
+            {
+              "frame": 62,
+              "totalPairs": 4368,
+              "kneePairs": 1212
+            },
+            {
+              "frame": 78,
+              "totalPairs": 4119,
+              "kneePairs": 716
+            },
+            {
+              "frame": 93,
+              "totalPairs": 4387,
+              "kneePairs": 1250
+            },
+            {
+              "frame": 108,
+              "totalPairs": 4131,
+              "kneePairs": 856
+            },
+            {
+              "frame": 124,
+              "totalPairs": 4244,
+              "kneePairs": 827
+            }
+          ],
+          "totalPairs": 38317,
+          "kneePairs": 8517
+        }
+      ]
+    }
+  },
+  "v4NativeReportSha256": "bc2c57b9f67c853ca4b3bdd8d98ad34da7fded2c1befbac876f5b0cd56b9e1d3",
+  "nativeShots": {
+    "frame-2.png": "b3545b8959491bda43f179e0b95c664298706b0d7d71d826808a8fc2d517655e",
+    "frame-1.png": "2c27044e611ec2193e1f60f89c14324ebea3c40b4faeae93cf36c4d09b4b832b",
+    "frame-0.png": "f6773f749ecff2d57d0a4332a16af9d3adffac50265aa503269e8b926c347589"
+  },
+  "scope": "Native QA near guard passes and source overlap metric improves, visual knee artifacts remain. v5 has no native proof yet; not accepted as final art."
+}

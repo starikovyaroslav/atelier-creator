@@ -975,3 +975,32 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   overlay and proper Arrakis header; native SDK compiles, proof in progress.
   No native worm render claim until captured. The exact v19 candidate
   remains available locally as fallback if new telemetry transport fails.
+
+### P7 native Arrakis first complete route · 24 Dec 01:44 UTC
+- v21 original-data Arrakis **PASS**: actual native walk and trace water
+  grant, guide, shade route, Shai-Hulud camera sampled while native renderer
+  loaded the head/segmented model, station community decision, exit, reload
+  and finished state. Verified separate Hive save sentinel unchanged; no
+  external requests, JS errors, sockets. Report
+  `hive-v21-test-arrakis/report.json`. Screenshot `shai-hulud.png` is actual
+  gameplay renderer (not concept art). The earlier direct paths hit real
+  water/shelter supports and the station foundation; harness now follows
+  authored corridors. A second route/skip test is running.
+- v20 native telemetry via WASM stdout verified: actual screenshot has
+  no debug console/version text while native pose/trace still work.
+- v21 moved the exit arch to the northwest to clear the observation
+  sightline and replaced block dunes by a connected triangular BSP
+  heightfield. Original fixture labels for water/condensator loaded.
+- v22 art pass: generated original sandstone source
+  `mmo/xash/art-source/arrakis-sandstone.png` (SHA256
+  6ff038229c9e33f377ce990952eb4f3d5b8b840f3f0719f2b16df8896c1f04a0);
+  1024 diffuse and derived luminance-based normal proxy (not a measured
+  scan). Larger connected overlapping worm segments, higher arc and bounded
+  native visual dust using the original authored sprite; no new audio.
+  Unified chapter settings, FOV/mouse/quality and reduced camera motion.
+  SDK and BSP compiled; v22 needs exact real browser test/visual check.
+- Remaining P9: v22 real Arrakis both paths/reset/Continue and Hive latest
+  Tithe/chain with updated art, native maps/controls, screenshot proof and
+  alternative choice; realistic desktop GPU still unavailable. Add release
+  package docs/rollback, private candidate publication after verified
+  native paths. Do not report 2–4h duration or AAA from these tests.

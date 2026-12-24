@@ -11,7 +11,8 @@ const signs={
  tithe:{westBox:['А–17','ПРОВИЗИЯ','amber'],eastBox:['Б–04','ФИЛЬТРЫ','mint'],ledger:['РЕЕСТР','ДЕСЯТИНА VII','mint']},
  vox:{diagnostic:['18 / 24 В','ДИАГНОСТИКА','amber'],reserve:['РЕЗЕРВ','МОДУЛЬ 24 В','mint'],filter:['ФИЛЬТР','ВОЗДУХ','mint'],distribution:['ПИТАНИЕ','СТАБИЛИЗАЦИЯ','amber'],relay:['VII–24','ВОКС / СИГНАЛ','mint']},
  verdict:{docket:['ДЕЛО VII','ЛИЧНЫЙ АРХИВ','mint'],stock:['120 / 86 / 34','РЕЗЕРВ ПАЙКОВ','amber'],council:['СОВЕТ','РАСПРЕДЕЛЕНИЕ','amber']},
- epilogue:{notice:['СМЕНА VII','ВЕДОМОСТЬ','mint']}
+ epilogue:{notice:['СМЕНА VII','ВЕДОМОСТЬ','mint']},
+ basin:{waterRack:['ВОДА','ДВЕ МЕРЫ','mint'],station:['РЕЗЕРВ','КОНДЕНСАТОР','amber']}
 };
 const paint=String.raw`
 from PIL import Image,ImageDraw,ImageFont
@@ -33,7 +34,7 @@ sys.stdout.buffer.write(im.tobytes())
 function texture(rgb){const rgba=new Uint8Array(32*32*4);for(let i=0;i<32*32;i++){const x=i%32,y=i>>5,m=(x===0||x===31||y===0||y===31)?-.22:0;for(let c=0;c<3;c++)rgba[i*4+c]=Math.max(0,Math.min(255,rgb[c]+m*rgb[c]));rgba[i*4+3]=255;}return{width:32,height:32,rgba,masked:false};}
 const plate=texture([43,54,55]),brass=texture([162,126,71]),dark=texture([23,29,29]);
 for(const [zone,labels] of Object.entries(signs)){
- const layout=JSON.parse(await readFile(join(root,'mmo/xash/view/'+zone+'-layout.json'),'utf8')),dest=join(out,zone);await mkdir(dest,{recursive:true});const manifest=[];
+ const layout=JSON.parse(await readFile(join(root,'mmo/xash/view/'+(zone==='basin'?'arrakis':zone)+'-layout.json'),'utf8')),dest=join(out,zone);await mkdir(dest,{recursive:true});const manifest=[];
  const variants=zone==='epilogue'?[['notice',['ПОРЯДОК','ВЕДОМСТВО','amber'],'order'],['notice',['ДВЕ ПЕЧАТИ','СОВЕТ И ЖИТЕЛИ','mint'],'compromise'],['notice',['ОБЩИНА','ОТКРЫТЫЙ РЕЗЕРВ','mint'],'residents']]:Object.entries(labels).map(([key,label])=>[key,label,null]);
  for(const [key,label,condition] of variants){
   const f=layout.heroProps[key].foundation,x=(f.x[0]+f.x[1])/2,z=(f.z[0]+f.z[1])/2,y=f.y[0],width=f.x[1]-f.x[0],depth=f.z[1]-f.z[0],height=f.y[1]-y;

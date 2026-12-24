@@ -1,7 +1,7 @@
 // Authored native fixture assets, each anchored to a physical BSP foundation.
 const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
 export async function loadChapterHero(fs,layout){
- const url='/xash/worlds/hive/'+layout.zoneId+'/hero/',m=await fetch(url+'manifest.json').then(r=>{if(!r.ok)throw Error('Отсутствуют объекты главы');return r.json();});
+ const url='/xash/worlds/'+layout.worldId+'/'+layout.zoneId+'/hero/',m=await fetch(url+'manifest.json').then(r=>{if(!r.ok)throw Error('Отсутствуют объекты главы');return r.json();});
  const keys=Object.keys(layout.heroProps),variants=layout.zoneId==='epilogue'?['order','compromise','residents']:null;
  if(m.version!==1||m.zone!==layout.zoneId||!Array.isArray(m.entries)||m.entries.length!==(variants?keys.length*variants.length:keys.length)||new Set(m.entries.map(e=>e.key+':'+e.condition)).size!==m.entries.length)throw Error('Неверный набор объектов главы');
  const dir='/rodir/valve/models/hive';fs.mkdirTree(dir);

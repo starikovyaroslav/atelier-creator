@@ -273,6 +273,30 @@ void spawnAtriumPuff(int id,float now){
         return; // bounded pool, never catch up missed emissions.
     }
 }
+void drawArrakisDust(){
+    if(!chapterMode||!gEngfuncs.pEfxAPI)return;
+    const float now=gEngfuncs.GetClientTime();int submitted=0;
+    bool hasWorm=false;
+    for(int i=16;i<32;i++)if(active.actors[i].present&&!std::strncmp(active.actors[i].model,"models/hive/arrakis_worm_",25)){hasWorm=true;break;}
+    if(!hasWorm){for(auto &p:puffs)p=AtriumPuff();return;}
+    if(!steamAttempted){steamAttempted=true;steamModel=gEngfuncs.CL_LoadModel("sprites/hive/atrium_steam.spr",&steamIndex);if(!steamModel&&IEngineStudio.Mod_ForName)steamModel=IEngineStudio.Mod_ForName("sprites/hive/atrium_steam.spr",0);}
+    if(!steamModel)return;
+    if(now-fxLastDust>=.20f){fxLastDust=now;
+      int spawned=0;
+      for(int i=16;i<32&&spawned<3;i++){
+        const auto &a=active.actors[i];if(!a.present||std::strncmp(a.model,"models/hive/arrakis_worm_",25)||a.position[2]>330)continue;
+        for(auto &p:puffs){if(now<p.born+p.life)continue;p.born=now;p.life=3.2f;p.scale=2.2f;
+          p.origin[0]=a.position[0]+gEngfuncs.pfnRandomFloat(-75,75);p.origin[1]=a.position[1]+gEngfuncs.pfnRandomFloat(-55,55);p.origin[2]=std::max(90.f,a.position[2]-65.f);
+          p.vel[0]=gEngfuncs.pfnRandomFloat(-12,26);p.vel[1]=gEngfuncs.pfnRandomFloat(-10,10);p.vel[2]=27;spawned++;break;}
+      }
+    }
+    for(int i=0;i<kMaxAtriumPuffs;i++){const auto &p=puffs[i];const float age=now-p.born;if(age<0||age>=p.life)continue;const float u=age/p.life;
+      auto &e=puffEntities[i];e=cl_entity_t{};e.model=steamModel;e.index=1200+i;e.curstate.modelindex=steamIndex;e.curstate.rendermode=kRenderTransTexture;
+      e.curstate.renderamt=static_cast<int>(150*std::min(1.f,u*6.f)*(1-u));e.curstate.rendercolor.r=210;e.curstate.rendercolor.g=154;e.curstate.rendercolor.b=94;e.curstate.scale=p.scale+4.4f*u;e.curstate.frame=0;e.curstate.framerate=0;
+      for(int k=0;k<3;k++){e.origin[k]=p.origin[k]+p.vel[k]*age;e.curstate.origin[k]=e.origin[k];}gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e);submitted++;
+    }
+    if(submitted&&now-fxLastReport>1.f){fxLastReport=now;hiveTelemetry("HIVE_ARRAKIS_DUST %d\n",submitted);}
+}
 void drawAtriumFx(){
     if(!labEnabled||!atriumLighting||!gEngfuncs.pEfxAPI)return;
     const float now=gEngfuncs.GetClientTime();const float* eye=renderEye();
@@ -408,7 +432,7 @@ void Hive_LabTelemetry(ref_params_s *params){
     hiveTelemetry("HIVE_NATIVE_POSE %.2f %.2f %.2f %.2f %.2f %.2f %d\n",params->simorg[0],params->simorg[1],params->simorg[2],params->cl_viewangles[0],params->cl_viewangles[1],params->viewheight[2],params->onground);
 }
 void Hive_DrawActors(){
-    drawLabLight();drawAtriumLights();drawAtriumFx();drawArrivalPermit();
+    drawLabLight();drawAtriumLights();drawAtriumFx();drawArrakisDust();drawArrivalPermit();
     if(!enabled&&!nativeActors)return;
     drawAtmosphere();
     int loadedThisFrame=0;

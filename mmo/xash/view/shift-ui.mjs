@@ -6,17 +6,20 @@ import {movementSettingsControls} from './native-movement-profile.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 export function shiftGoal(state,options,gateNative){
  const used=state.used??{},ids=new Set(options.map(o=>o.id));
- if(state.finished)return 'Смена закрыта. Решение сохранено.';
- if(state.decision)return used.ration?'Пройдите к выходу из сектора.':gateNative?'Через ворота к окну пайка.':'Ожидайте открытия прохода.';
+ if(state.finished)return 'Смена завершена. Ваши решения сохранены.';
+ if(state.decision)return used.ration?'Пройдите к выходу из сектора.':gateNative?'Пройдите через ворота к окну пайка.':'Ожидайте открытия прохода.';
  if(!used.accept)return 'Получите временный наряд у регистратора.';
- if(ids.has('legal')||ids.has('witness'))return 'Предъявите собранные сведения регистратору.';
- if(used.listen&&ids.has('worker-copy'))return 'Изучите копию наряда Иво.';
- if(ids.has('confirm-witness'))return 'Найдите свидетеля и сопоставьте копии.';
- if(ids.has('record-signal'))return 'Осмотрите сигнальный узел в служебной галерее.';
+ if(ids.has('legal')||ids.has('witness'))return 'Предъявите собранные сведения регистратору. Можно продолжить сверку перед решением.';
+ if(ids.has('confirm-witness'))return 'Найдите свидетеля очереди и сопоставьте копии.';
+ if(used.listen&&(ids.has('worker-copy')||ids.has('skill-trust-copy')))return 'Изучите копию наряда Иво.';
  if(ids.has('print-counter-copy'))return 'Возьмите независимую распечатку счётчика.';
+ if(ids.has('record-signal')||ids.has('skill-selftest'))return 'Осмотрите сигнальный узел в служебной галерее.';
  if(ids.has('archive-copy'))return 'Сопоставьте записи в публичном архиве, выше по лестнице.';
  if(ids.has('inspect-seal'))return 'Изучите печать в публичном реестре.';
- return 'Выберите путь: Иво, техник или открытый регламент.';
+ if(ids.has('listen')||ids.has('service-access')||ids.has('read-rule')||ids.has('skill-regulation')||ids.has('skill-observe-seal'))return 'Выберите источник: Иво, техник или открытый регламент.';
+ // A fail-visible guard, not a fictional objective. The exhaustive runtime
+ // graph asserts no valid undecided save reaches this branch.
+ return 'Не найден следующий сюжетный шаг. Откройте личное дело.';
 }
 export function setupShiftPresentation({saved,settings,demo,originLabel,onFresh=()=>{},onSettings=()=>{}}){
  const body=document.body,panel=document.querySelector('#launch .panel');body.classList.add('shift-production');

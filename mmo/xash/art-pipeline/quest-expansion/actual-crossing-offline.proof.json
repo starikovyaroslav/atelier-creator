@@ -1,0 +1,1069 @@
+{
+  "status": "pass",
+  "scope": "Offline deterministic replay of seven actual failure snapshot positions, exact weighted native cast turn curves; not a new game/browser proof.",
+  "failureSha256": "821538296ff253d3a5830edd778bcf0764ce4b161fb66f612b7ebf0bcc82c274",
+  "castManifestSha256": "4fc2181a690c413a3ceae41c85c5f4af8d681a95bbe018830db39a0430b8807f",
+  "initialPair": [
+    {
+      "id": "worker",
+      "node": "desk-west-south",
+      "next": "south",
+      "x": -0.805165242166404,
+      "y": 0,
+      "z": -3.1225787927344983,
+      "yaw": 3.579929213447751,
+      "state": "wait-safe",
+      "sequence": 0,
+      "speed": 0
+    },
+    {
+      "id": "queue-resident",
+      "node": "south",
+      "next": "west-return",
+      "x": -0.3960360000000126,
+      "y": 0,
+      "z": -3.5,
+      "yaw": 0,
+      "state": "wait-safe",
+      "sequence": 0,
+      "speed": 0
+    }
+  ],
+  "servedSeconds": 15.5,
+  "maxPhysicalStepM": 0.125,
+  "minPairSeparationM": 0.5566268988194828,
+  "trace": [
+    {
+      "seconds": 0.1,
+      "worker": {
+        "id": "worker",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.8051652421664044,
+        "y": 0,
+        "z": -3.1225787927344983,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "west-return",
+        "next": "south",
+        "x": -0.3960360000000126,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0.022192886507193924,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.038461538461538464,
+          "direction": 1
+        }
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 0.6,
+      "worker": {
+        "id": "worker",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.8051652421664044,
+        "y": 0,
+        "z": -3.1225787927344983,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "west-return",
+        "next": "south",
+        "x": -0.3960360000000126,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0.2826152207014058,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.23076923076923075,
+          "direction": 1
+        }
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 1.1,
+      "worker": {
+        "id": "worker",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.8051652421664044,
+        "y": 0,
+        "z": -3.1225787927344983,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "west-return",
+        "next": "south",
+        "x": -0.3960360000000126,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 1.2312960830343473,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.423076923076923,
+          "direction": 1
+        }
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 1.6,
+      "worker": {
+        "id": "worker",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.8051652421664044,
+        "y": 0,
+        "z": -3.1225787927344983,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "west-return",
+        "next": "south",
+        "x": -0.3960360000000126,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 2.3357947191677177,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.6153846153846155,
+          "direction": 1
+        }
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 2.1,
+      "worker": {
+        "id": "worker",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.8051652421664044,
+        "y": 0,
+        "z": -3.1225787927344983,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "west-return",
+        "next": "south",
+        "x": -0.3960360000000126,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 2.9101141903155896,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.8076923076923078,
+          "direction": 1
+        }
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 2.6,
+      "worker": {
+        "id": "worker",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.8051652421664044,
+        "y": 0,
+        "z": -3.1225787927344983,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "west-return",
+        "next": "south",
+        "x": -0.3960360000000126,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 1,
+          "direction": 1
+        }
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 3.1,
+      "worker": {
+        "id": "worker",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.5969096868958643,
+        "y": 0,
+        "z": -3.2201985842675636,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 0.10800000000000001,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 3.6,
+      "worker": {
+        "id": "worker",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.07627079871951414,
+        "y": 0,
+        "z": -3.4642480631002277,
+        "yaw": 3.579929213447751,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 0.6480000000000001,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 4.1,
+      "worker": {
+        "id": "worker",
+        "node": "south",
+        "next": "gate-in",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.86107237810635,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.34455860804100946,
+          "direction": 1
+        }
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 1.1880000000000002,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 4.6,
+      "worker": {
+        "id": "worker",
+        "node": "south",
+        "next": "gate-in",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 4.608747453208906,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.7752568680922711,
+          "direction": 1
+        }
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 1.7280000000000002,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 5.1,
+      "worker": {
+        "id": "worker",
+        "node": "south",
+        "next": "gate-in",
+        "x": 0,
+        "y": 0,
+        "z": -3.73,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 2.268000000000001,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 5.6,
+      "worker": {
+        "id": "worker",
+        "node": "south",
+        "next": "gate-in",
+        "x": 0,
+        "y": 0,
+        "z": -4.305,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 2.8080000000000025,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 6.1,
+      "worker": {
+        "id": "worker",
+        "node": "south",
+        "next": "gate-in",
+        "x": 0,
+        "y": 0,
+        "z": -4.88,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 3.3480000000000034,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 6.6,
+      "worker": {
+        "id": "worker",
+        "node": "south",
+        "next": "gate-in",
+        "x": 0,
+        "y": 0,
+        "z": -5.455,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 3.8880000000000043,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 7.1,
+      "worker": {
+        "id": "worker",
+        "node": "gate-in",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -6,
+        "yaw": 4.71238898038469,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 4.428000000000005,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 7.6,
+      "worker": {
+        "id": "worker",
+        "node": "gate-in",
+        "next": "gate-out",
+        "x": 0,
+        "y": 0,
+        "z": -6.575,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 4.968000000000006,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 8.1,
+      "worker": {
+        "id": "worker",
+        "node": "gate-in",
+        "next": "gate-out",
+        "x": 0,
+        "y": 0,
+        "z": -7.15,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 5.508000000000007,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 8.6,
+      "worker": {
+        "id": "worker",
+        "node": "gate-in",
+        "next": "gate-out",
+        "x": 0,
+        "y": 0,
+        "z": -7.725,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 6.048000000000009,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 9.1,
+      "worker": {
+        "id": "worker",
+        "node": "gate-in",
+        "next": "gate-out",
+        "x": 0,
+        "y": 0,
+        "z": -8.3,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "east-return",
+        "x": 6.58800000000001,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.141592653589793,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": {
+        "priority": "worker",
+        "home": "south",
+        "to": "east-return"
+      }
+    },
+    {
+      "seconds": 9.6,
+      "worker": {
+        "id": "worker",
+        "node": "gate-in",
+        "next": "gate-out",
+        "x": 0,
+        "y": 0,
+        "z": -8.875,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 7,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.114357377194705,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.9615384615384616,
+          "direction": -1
+        }
+      },
+      "yield": null
+    },
+    {
+      "seconds": 10.1,
+      "worker": {
+        "id": "worker",
+        "node": "gate-in",
+        "next": "gate-out",
+        "x": 0,
+        "y": 0,
+        "z": -9.450000000000003,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 7,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 2.8406277301862533,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.7692307692307693,
+          "direction": -1
+        }
+      },
+      "yield": null
+    },
+    {
+      "seconds": 10.6,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -10,
+        "yaw": 4.71238898038469,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 7,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 2.1418257137712877,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.576923076923077,
+          "direction": -1
+        }
+      },
+      "yield": null
+    },
+    {
+      "seconds": 11.1,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": "ration",
+        "x": 0,
+        "y": 0,
+        "z": -10,
+        "yaw": 5.307672463062113,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.688301394377206,
+          "direction": 1
+        }
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 7,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0.9933153141660398,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.38461538461538447,
+          "direction": -1
+        }
+      },
+      "yield": null
+    },
+    {
+      "seconds": 11.6,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": "ration",
+        "x": -0.14968201589487276,
+        "y": 0,
+        "z": -10.174629018544017,
+        "yaw": 5.42101525251236,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 7,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0.18312061452678785,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.19230769230769218,
+          "direction": -1
+        }
+      },
+      "yield": null
+    },
+    {
+      "seconds": 12.1,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": "ration",
+        "x": -0.5238870556320546,
+        "y": 0,
+        "z": -10.611201564904064,
+        "yaw": 5.42101525251236,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 7,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0,
+          "direction": -1
+        }
+      },
+      "yield": null
+    },
+    {
+      "seconds": 12.6,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": "ration",
+        "x": -0.8980920953692366,
+        "y": 0,
+        "z": -11.04777411126411,
+        "yaw": 5.42101525251236,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 6.46,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": null
+    },
+    {
+      "seconds": 13.1,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": "ration",
+        "x": -1.2722971351064185,
+        "y": 0,
+        "z": -11.484346657624155,
+        "yaw": 5.42101525251236,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 5.92,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": null
+    },
+    {
+      "seconds": 13.6,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": "ration",
+        "x": -1.6465021748436004,
+        "y": 0,
+        "z": -11.9209192039842,
+        "yaw": 5.42101525251236,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 5.38,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": null
+    },
+    {
+      "seconds": 14.1,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": "ration",
+        "x": -2.020707214580783,
+        "y": 0,
+        "z": -12.357491750344247,
+        "yaw": 5.42101525251236,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 4.839999999999999,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": null
+    },
+    {
+      "seconds": 14.6,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": "ration",
+        "x": -2.3949122543179655,
+        "y": 0,
+        "z": -12.794064296704294,
+        "yaw": 5.42101525251236,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 4.299999999999998,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": null
+    },
+    {
+      "seconds": 15.1,
+      "worker": {
+        "id": "worker",
+        "node": "gate-out",
+        "next": "ration",
+        "x": -2.7691172940551483,
+        "y": 0,
+        "z": -13.230636843064339,
+        "yaw": 5.42101525251236,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 3.759999999999997,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": null
+    },
+    {
+      "seconds": 15.5,
+      "worker": {
+        "id": "worker",
+        "node": "ration",
+        "next": null,
+        "x": -3,
+        "y": 0,
+        "z": -13.5,
+        "yaw": 5.42101525251236,
+        "state": "served",
+        "sequence": 3,
+        "speed": 0
+      },
+      "resident": {
+        "id": "queue-resident",
+        "node": "east-return",
+        "next": "south",
+        "x": 3.327999999999996,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "yield": null
+    }
+  ]
+}

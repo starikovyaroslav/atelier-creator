@@ -359,3 +359,16 @@ body.shift-player-launch .bottom>div{display:none}
 body.shift-player-launch #launch .panel{padding:24px}
 body.shift-player-launch #launch .panel .shift-launch-keys{font-size:12px;line-height:1.55;color:#c5c6bf;margin:5px 0 0;overflow-wrap:anywhere}
 @media(max-height:500px){body.shift-player-launch #launch .panel{padding:18px 22px}body.shift-player-launch #launch .panel h1{margin-top:4px;margin-bottom:8px}body.shift-player-launch #launch .panel p{margin-block:8px}body.shift-player-launch #launch .panel .primary{margin-block:8px}}
+
+/* The playable Shift journal includes the discovered-area map and optional hints. */
+.shift-action-dialog.shift-journal-open{box-sizing:border-box;width:min(64rem,94vw);max-height:90vh;overflow:auto}
+.shift-journal-open .shift-evidence-journal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:'records map' 'status map' 'hints hints';gap:12px;align-items:start}
+.shift-journal-open .shift-evidence-records{grid-area:records;max-height:46vh}
+.shift-journal-open .shift-evidence-journal>.shift-evidence-status{grid-area:status;margin:0}
+.shift-journal-open .shift-map-panel{grid-area:map;margin:0;min-width:0}
+.shift-journal-open .shift-map-panel svg{width:100%;height:clamp(210px,42vh,410px);box-sizing:border-box}
+.shift-map-current{margin:8px 0 0;color:#e7d19c;font-size:13px;font-weight:600;line-height:1.35}
+.shift-journal-open .shift-evidence-notes{grid-area:hints}
+.shift-journal-open>.arrival-close{position:sticky;bottom:0;background:#1d292d;box-shadow:0 -4px 8px #111b20bb}
+@media(max-height:620px){.shift-journal-open{padding:14px}.shift-journal-open .arrival-dialog-title{margin:0 0 4px}.shift-journal-open .arrival-dialog-text{margin:4px 0 8px}.shift-journal-open .shift-evidence-records{max-height:35vh}.shift-journal-open .shift-map-panel svg{height:clamp(190px,42vh,260px)}}
+@media(max-width:580px){.shift-journal-open .shift-evidence-journal{grid-template-columns:1fr;grid-template-areas:'map' 'records' 'status' 'hints';gap:9px}.shift-journal-open .shift-evidence-records{max-height:28vh}.shift-journal-open .shift-map-panel svg{height:clamp(210px,42vh,320px)}}

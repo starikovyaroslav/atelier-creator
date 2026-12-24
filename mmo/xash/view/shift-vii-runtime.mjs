@@ -20,16 +20,11 @@ import {evidenceUI} from './shift-evidence-ui.mjs';
 import {requiresObjectProof} from './shift-object-contract.mjs';
 import {createObjectUI} from './shift-object-ui.mjs';
 import {NativeHiveChapter} from './hive-native-chapter.mjs';
-import {shiftDomain,readShift,newShiftSave,shiftAvailable,writeShift} from './shift-vii-domain.mjs';
+import {readShift,newShiftSave,writeShift} from './shift-vii-domain.mjs';
+import {createShiftPlayableDomain} from './shift-playable-domain.mjs';
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT} from './native-movement-profile.mjs';
 import layout from './shift-vii-layout.json' with {type:'json'};
 
-const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy','record-signal','print-counter-copy','confirm-witness','skill-trust-copy','skill-selftest','skill-regulation','skill-observe-seal','legal','witness','ration','exit',...Object.keys(SHIFT_SIDE_SCENES)]);
-const domain={...shiftDomain,options:(s,t)=>{
- const options=shiftAvailable(s,t).filter(a=>allowed.has(a.id));
- if((!t||t==='queue-witness')&&s.used.accept&&!s.used['confirm-witness']&&!s.decision&&(!s.used.listen||!s.facts.includes('workerCopy')))options.push({id:'witness-refusal',target:'queue-witness',label:'Спросить свидетеля'});
- return options;
-},append:(s,e)=>e.type==='train'||allowed.has(e.action)?shiftDomain.append(s,e):null};
 const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
 const fmt=n=>Number(n).toFixed(3);
 const lines={
@@ -43,7 +38,7 @@ const lines={
  'public-regulation':['Регламент смены','Пайковая ведомость принимается только с действительной печатью и независимой отметкой счётчика. Публичная копия хранится в архиве.']
 };
 export async function createShiftRuntime(engine,canvas,{storage=localStorage,slot=null,presenter=null,origin=null,npc=false,npcProbe=false,art=false,cinematic=false,fresh=false,presentation=false}={}){
- const activeDomain={...domain,options:(s,t)=>domain.options(s,t).filter(a=>presentation||!a.optional)};
+ const activeDomain=createShiftPlayableDomain();
  const body=document.body,command=c=>engine.em.command(c),saved=fresh?{status:'empty'}:readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
  const soundSettings=readSettings(),sound=createShiftAudio(soundSettings),panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine,{soundAvailable:presentation?sound.available:null,onApply:s=>{Object.assign(soundSettings,s);sound.apply();if(art)engine.em.command('hive_shift_fx '+(s.atriumEffects?'1':'0'));}}),brain=npc&&presenter?new ShiftNpcBrain(presenter.artCast?SHIFT_ART_NPCS:undefined,{turnPolicies:presenter.turnPolicies,durations:presenter.durations}):null;const activeBindings=normalizeStoryBindings(prefs.settings.bindings);let frozenNpc=null,frozenAt=0,dialogueFocus=null;const visitedAreas=new Set();const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
@@ -81,19 +76,19 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
   reticle.hidden=!visible||!locked;capture.hidden=!visible||locked;
   const target=visible&&locked?chapter.candidate():null,q=visible&&locked&&quickTrace?quickTrace.candidate(quickTargets()):null;prompt.hidden=!target&&!q;prompt.textContent=[target?keyLabel(activeBindings.interact)+' · '+target.description:'',q?keyLabel(activeBindings.talk)+' · обратиться':''].filter(Boolean).join('  /  ');body.dataset.shiftTarget=target?.id??'';body.dataset.shiftQuickTarget=q?.id??'';
   const state=chapter.state;const position=chapter.motion.current(performance.now());const area=shiftAreaAt(position);if(area)visitedAreas.add(area);
-  goal.textContent=presentation?shiftGoal(state,activeDomain.options(state),gateNative):state.finished?'Смена завершена. Ваши решения сохранены.':state.decision?(state.used.ration?'Пройдите к выходу из сектора.':gateNative?'Пройдите через ворота к окну пайка.':'Открывается проход к окну пайка.') : !state.used.accept?'Подойдите к регистратору и получите временный наряд.':!state.used.listen&&!state.used['service-access']&&!state.used['read-rule']?'Выберите подход: поговорить с Иво, найти техника или прочитать регламент.':activeDomain.options(state).length?'Исследуйте оставшиеся источники или продолжите выбранный путь.':'Источники найдены. Следующие предметные действия находятся в разработке.';
+  goal.textContent=shiftGoal(state,activeDomain.options(state),gateNative);
   journal.textContent='Наряд: '+(state.items.entrySlip?'получен':'ожидается')+' · факты '+state.facts.length+' · '+state.progress.credits+' кр. · '+state.progress.xp+' ОП · I — дело';
   if(presentation)journal.textContent=(state.items.entrySlip?'НАРЯД · ПОЛУЧЕН':'НАРЯД · ОЖИДАЕТСЯ')+'   /   '+state.progress.credits+' КР.   ·   '+keyLabel(activeBindings.journal)+' — ДЕЛО';
   body.dataset.shiftEventCount=String(state.eventCount);body.dataset.shiftDecision=state.decision??'';body.dataset.shiftOutcome=state.projection?.ivo??'';
  }
  function releaseNpc(){if(brain&&frozenNpc){brain.freeze(frozenNpc,false);frozenNpc=null;}}
- function dismiss(){if(scene){finishScene('skipped');return;}if(journalOpen||pauseOpen){journalOpen=false;pauseOpen=false;modal=false;chapter.pause(false);if(dialog.open)dialog.close();update();}else chapter.close();}
+ function dismiss(){if(scene){finishScene('skipped');return;}if(journalOpen||pauseOpen){journalOpen=false;pauseOpen=false;modal=false;dialog.classList.remove('shift-journal-open');chapter.pause(false);if(dialog.open)dialog.close();update();}else chapter.close();}
  function renderJournal(){
-   const state=chapter.state,p=state.progress;choices.replaceChildren(evidenceUI(state,{presentation,visited:[...visitedAreas],position:chapter.motion.current(performance.now())}),el('p','shift-evidence-status','Кредиты: '+p.credits+' · ОП: '+p.xp+' · ведомство '+p.reputation.authority+' / жители '+p.reputation.residents));
+   const state=chapter.state,p=state.progress;choices.replaceChildren(evidenceUI(state,{navigation:true,visited:[...visitedAreas],position:chapter.motion.current(performance.now())}),el('p','shift-evidence-status','Кредиты: '+p.credits+' · ОП: '+p.xp+' · ведомство '+p.reputation.authority+' / жители '+p.reputation.residents));
    if(state.persona){const profile=personaSnapshot(state.persona,p.xp),section=el('section','shift-persona-section');section.append(el('h3','',profile.originName+' · очки навыков: '+profile.points));for(const skill of profile.skills){const b=el('button','arrival-option',skill.label+' '+skill.level+'/3 · развить');b.type='button';b.disabled=!skill.canTrain;b.dataset.shiftTrain=skill.id;b.onclick=()=>chapter.train(skill.id);section.append(b);}choices.append(section);}
  }
  function openPause(){if(modal)return;pauseOpen=true;modal=true;chapter.pause(true);release();title.textContent='Пауза';text.textContent=storyBindingLegend(activeBindings);choices.replaceChildren(prefs.panel(),prefs.fullscreen());if(slot!==null){const checkpoint=el('button','arrival-option','Сохранить текущую смену · слот '+slot);checkpoint.type='button';checkpoint.onclick=()=>{checkpoint.textContent=writeShift(storage,chapter.save)?'Контрольная запись сохранена':'Не удалось сохранить';};choices.append(checkpoint);}dialog.showModal();close.focus({preventScroll:true});update();}
- function openJournal(){if(modal)return;journalOpen=true;modal=true;chapter.pause(true);release();title.textContent='Личное дело';text.textContent='Собранные материалы и источник каждого наблюдения.';renderJournal();dialog.showModal();close.focus({preventScroll:true});update();}
+ function openJournal(){if(modal)return;journalOpen=true;modal=true;dialog.classList.add('shift-journal-open');chapter.pause(true);release();title.textContent='Личное дело';text.textContent='Собранные материалы и источник каждого наблюдения.';renderJournal();dialog.showModal();close.focus({preventScroll:true});update();}
  close.onclick=dismiss;
  dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
  chapter=new NativeHiveChapter(layout,saved.save??newShiftSave(origin),{storage,domain:activeDomain,emit:packet=>{

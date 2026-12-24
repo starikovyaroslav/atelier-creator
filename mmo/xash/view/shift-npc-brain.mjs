@@ -1,7 +1,7 @@
 // Deterministic local NPC simulation. Authored lanes are exclusive while
 // traversed; endpoint capacity is reserved before departure. No teleport on
 // schedule changes, a closed gate or a blocked player.
-import {shiftNode,findShiftPath,sampleShiftSegment} from './shift-vii-navigation.mjs';
+import {SHIFT_EDGES,shiftNode,findShiftPath,sampleShiftSegment} from './shift-vii-navigation.mjs';
 import {advanceRecordedTurn,angleDelta} from './shift-turn-motion.mjs';
 const schedule=(...entries)=>entries.map(([at,node,state])=>({at,node,state}));
 export const SHIFT_NPCS=Object.freeze([
@@ -29,9 +29,36 @@ export class ShiftNpcBrain{
  setCaseReady(value){this.caseReady=!!value;}
  setSocial(memory,rationGranted=false){this.memory=memory??{};this.rationGranted=Boolean(rationGranted);}
  freeze(id,value=true,look=null){const actor=this.actors.find(a=>a.id===id);if(actor){actor.frozen=value;if(value&&look&&Math.hypot(look.x-actor.position.x,look.z-actor.position.z)>.01){const yaw=face(actor.position,look);if(this.art)actor.lookYaw=yaw;else actor.yaw=yaw;}else if(!value)actor.lookYaw=null;}}
- target(a){if(a.id==='clerk'&&this.caseReady)return{node:'clerk',state:'work'};if(a.id==='worker'&&this.decision==='witness'&&this.gateOpen)return{node:'ration',state:this.rationGranted?'served':'admitted'};if(a.id==='worker'&&this.decision==='legal')return{node:'worker',state:'waiting-denied'};if(a.id==='guard'&&this.gateOpen)return{node:'guard-post',state:this.memory.guard?.suspicion>0?'watching':'guard-open'};if(a.id==='queue-resident'&&this.memory[a.id]?.events?.some(e=>e.action==='legal'||e.action==='witness'))return{node:'queue',state:this.memory[a.id].trust>0?'relieved':'waiting-denied'};if(a.id==='ration-keeper'&&this.gateOpen)return{node:'ration-desk',state:this.rationGranted?'serve':'work'};const t=this.time%120;return a.spec.plan.filter(x=>x.at<=t).at(-1)??a.spec.plan[0];}
+ // The gate-open witness owes a real journey to his ration. A crossing
+ // resident may temporarily yield on authored walk lanes, without changing
+ // the resident's story, decision, position, or destination permanently.
+ target(a){if(a.yield){
+  const priority=this.actors.find(b=>b.id===a.yield.priority);
+  if(!priority||this.decision!=='witness'||!this.gateOpen||(a.node===a.yield.to&&!a.next&&priority.node!==a.yield.home&&priority.next!==a.yield.home&&dist(priority.position,shiftNode(a.yield.home))>1.8)){a.yield=null;}
+  else return{node:a.yield.to,state:'wait-safe'};
+ }if(a.id==='clerk'&&this.caseReady)return{node:'clerk',state:'work'};if(a.id==='worker'&&this.decision==='witness'&&this.gateOpen)return{node:'ration',state:this.rationGranted?'served':'admitted'};if(a.id==='worker'&&this.decision==='legal')return{node:'worker',state:'waiting-denied'};if(a.id==='guard'&&this.gateOpen)return{node:'guard-post',state:this.memory.guard?.suspicion>0?'watching':'guard-open'};if(a.id==='queue-resident'&&this.memory[a.id]?.events?.some(e=>e.action==='legal'||e.action==='witness'))return{node:'queue',state:this.memory[a.id].trust>0?'relieved':'waiting-denied'};if(a.id==='ration-keeper'&&this.gateOpen)return{node:'ration-desk',state:this.rationGranted?'serve':'work'};const t=this.time%120;return a.spec.plan.filter(x=>x.at<=t).at(-1)??a.spec.plan[0];}
  occupied(id,self){return this.actors.filter(a=>a!==self&&(a.node===id||a.next===id)).length;}
  edgeUsed(from,to,self){return this.actors.some(a=>a!==self&&a.next&&link(a.node,a.next)===link(from,to));}
+ // Select an actual free neighboring lane for the lower-priority actor.
+ // Retreat only if the existing physical edge opens separation. Preserve
+ // interpolation exactly when reversing, and turn before moving backwards.
+ requestYield(blocker,priority){
+  if(!blocker||blocker.frozen||blocker.yield||blocker.id==='worker'||priority.id!=='worker'||this.decision!=='witness'||!this.gateOpen)return false;
+  const home=blocker.node,homePos=shiftNode(home),oldDest=blocker.next;
+  if(blocker.next&&this.occupied(home,blocker)>=homePos.capacity)return false;
+  const reverse=blocker.next?sampleShiftSegment(blocker.next,home,Math.min(1,1-blocker.u+.04)):blocker.position;
+  if(dist(reverse,priority.position)<dist(blocker.position,priority.position)-.015)return false;
+  const journey=new Set(findShiftPath(priority.node,'ration',{gateOpen:true})??[priority.node,priority.next]);
+  const candidates=SHIFT_EDGES.filter(e=>e.type==='walk'&&(e.from===home||e.to===home)).map(e=>e.from===home?e.to:e.from)
+   .filter(id=>id!==oldDest&&id!==priority.node&&id!==priority.next&&!journey.has(id)&&this.occupied(id,blocker)<shiftNode(id).capacity&&!this.edgeUsed(home,id,blocker))
+   .filter(id=>dist(sampleShiftSegment(home,id,.08),priority.position)>dist(homePos,priority.position)-.015)
+   .sort((a,b)=>dist(shiftNode(b),priority.position)-dist(shiftNode(a),priority.position)||a.localeCompare(b));
+  if(!candidates.length)return false;
+  blocker.yield={priority:priority.id,home,to:candidates[0]};
+  if(blocker.next){const old=blocker.node;blocker.node=blocker.next;blocker.next=old;blocker.u=1-blocker.u;blocker.recordedTurn=null;blocker.yieldTurn=true;}
+  blocker.speed=0;blocker.state='wait-safe';
+  return true;
+ }
  tick(dt,{paused=false,player=null}={}){
   if(paused||!Number.isFinite(dt)||dt<=0)return this.snapshot();
   dt=Math.min(.25,dt);this.time+=dt;
@@ -56,6 +83,11 @@ export class ShiftNpcBrain{
     const to=route?.[1];if(!to||this.occupied(to,a)>=shiftNode(to).capacity||this.edgeUsed(a.node,to,a)){a.state='wait-safe';a.speed=0;continue;}
     a.next=to;a.u=0;
    }
+   if(a.yieldTurn){
+    const heading=sampleShiftSegment(a.node,a.next,0).yaw;
+    if(a.recordedTurn||Math.abs(angleDelta(heading,a.yaw))>=.18){a.speed=0;a.state='turning';this.orient(a,heading,dt);continue;}
+    a.yieldTurn=false;
+   }
    if(this.art&&this.turnPolicies[a.id]&&a.u<.0001){
     const heading=sampleShiftSegment(a.node,a.next,0).yaw;
     if(a.recordedTurn||Math.abs(angleDelta(heading,a.yaw))>=.32){a.speed=0;a.state='turning';this.orient(a,heading,dt);continue;}
@@ -63,8 +95,8 @@ export class ShiftNpcBrain{
    a.recordedTurn=null;
    const from=shiftNode(a.node),to=shiftNode(a.next),delta=dt*a.spec.speed/Math.max(.01,dist(from,to)),next=Math.min(1,a.u+delta),p=sampleShiftSegment(a.node,a.next,next);
    const blockedByPlayer=player&&Math.abs(player.y-p.y)<.55&&Math.hypot(player.x-p.x,player.z-p.z)<.7;
-   const blockedByActor=this.actors.some(b=>b!==a&&Math.abs(b.position.y-p.y)<.55&&Math.hypot(b.position.x-p.x,b.position.z-p.z)<.55);
-   if(blockedByPlayer||blockedByActor){a.state='wait-safe';a.speed=0;continue;}
+   const blockedByActor=this.actors.find(b=>b!==a&&Math.abs(b.position.y-p.y)<.55&&Math.hypot(b.position.x-p.x,b.position.z-p.z)<.55);
+   if(blockedByPlayer||blockedByActor){if(!blockedByPlayer&&blockedByActor)this.requestYield(blockedByActor,a);a.state='wait-safe';a.speed=0;continue;}
    a.u=next;a.position={x:p.x,y:p.y,z:p.z};a.yaw=p.yaw;a.state='walk';a.speed=a.spec.speed;
    if(a.u>=1){a.node=a.next;a.next=null;a.u=0;a.position={...to};a.state=desired.node===a.node&&a.node!=='bench-seat'?desired.state:'wait-safe';a.speed=0;}
   }

@@ -143,7 +143,7 @@ async function authorize(){
 async function loadDemo(){
  if(shiftRequested||chapterRequested||storyRequested&&params.get('standalone')!=='0'){
   status.textContent='Загрузка автономного прототипа Улья…';
-  const files=standaloneConfig(shiftRequested?(movementLab?'hive_movement_lab':shiftLayout.map):chapterRequested?chapterLayout.map:undefined);
+  const files=standaloneConfig(shiftRequested?(movementLab?'hive_movement_lab':shiftStoryRequested?'hive_shift_vii_story':shiftLayout.map):chapterRequested?chapterLayout.map:undefined);
   const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет модели игрока');return r.json();});
   const model=manifest.find(m=>m.style==='default');
   if(!model||!/^a_[a-f0-9]{20}\.mdl$/.test(model.file))throw Error('Неверная модель игрока');
@@ -177,9 +177,9 @@ async function start(load){
     if(!gl)throw Error('WebGL 2 недоступен. Откройте игру в Chrome или Edge на компьютере с аппаратным ускорением.');
     gl.getExtension('WEBGL_lose_context')?.loseContext();
   }
-  let [zip,extra,map,appearance]=await Promise.all([load(),bytes(runtime('extras.pk3')),bytes(shiftRequested?new URL('../shift/'+(movementLab?'hive_movement_lab':shiftLayout.map)+'.bsp',import.meta.url):chapterRequested?new URL('../worlds/'+chapterLayout.worldId+'/'+chapterId+'/'+chapterLayout.map+'.bsp',import.meta.url):labRequested?new URL('../lab/hive_material_lab.bsp',import.meta.url):atriumRequested?new URL('../atrium/hive_atrium_vii.bsp',import.meta.url):mapUrl),avatarRequested?getAppearance():Promise.resolve(null)]);
+  let [zip,extra,map,appearance]=await Promise.all([load(),bytes(runtime('extras.pk3')),bytes(shiftRequested?new URL('../shift/'+(movementLab?'hive_movement_lab':shiftStoryRequested?'hive_shift_vii_story':shiftLayout.map)+'.bsp',import.meta.url):chapterRequested?new URL('../worlds/'+chapterLayout.worldId+'/'+chapterId+'/'+chapterLayout.map+'.bsp',import.meta.url):labRequested?new URL('../lab/hive_material_lab.bsp',import.meta.url):atriumRequested?new URL('../atrium/hive_atrium_vii.bsp',import.meta.url):mapUrl),avatarRequested?getAppearance():Promise.resolve(null)]);
   if(avatarRequested&&!appearance)throw Error('Сначала подготовьте образ в редакторе');playerModel=!!appearance;
-  let mapName=shiftRequested?(movementLab?'hive_movement_lab':shiftLayout.map):chapterRequested?chapterLayout.map:labRequested?'hive_material_lab':atriumRequested?'hive_atrium_vii':'hive_sector_07',art=[];
+  let mapName=shiftRequested?(movementLab?'hive_movement_lab':shiftStoryRequested?'hive_shift_vii_story':shiftLayout.map):chapterRequested?chapterLayout.map:labRequested?'hive_material_lab':atriumRequested?'hive_atrium_vii':'hive_sector_07',art=[];
   if(gameRequested&&params.get('art')!=='0'){
     try{
       const assets=await fetch(new URL('../art/manifest.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('art manifest unavailable');return r.json();});
@@ -215,7 +215,7 @@ async function start(load){
       document.body.dataset.labReady='true';
       if(storyRequested){loadPhase(4,'Подготовка жителей и истории');engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,origin:storyOrigin,audio,settings,liftMotion:arrivalLift,onJoin:()=>{finishLoad();if(resetCampaignOnJoin){localStorage.removeItem(HIVE_CAMPAIGN_KEY);resetCampaignOnJoin=false;}}}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{failLoad();append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
       else if(chapterRequested){loadPhase(4,'Подготовка жителей и истории');engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';(arrakisRequested?createArrakisRuntime(engine,canvas,chapterSave,localStorage,{fresh:arrakisFresh,onLoaded:finishLoad}):createHiveChapterRuntime(engine,canvas,chapterLayout,chapterSave,localStorage,{onLoaded:finishLoad})).then(runtime=>{storyRuntime=runtime;storyStarting=false;}).catch(e=>{failLoad();append(String(e));$('error').textContent='Не удалось запустить главу: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
-      else if(shiftIntroRequested){playShiftIntro(engine,canvas,{reduced:settings.reduceMotion}).then(async()=>{if(shiftStoryRequested)storyRuntime=await createShiftRuntime(engine,canvas);document.body.dataset.shiftGreyboxReady='true';document.body.classList.remove('shift-intro-loading');}).catch(e=>{document.body.classList.remove('shift-intro-loading');$('error').textContent='Не удалось загрузить сцену: '+e.message;append(String(e));});}
+      else if(shiftIntroRequested){playShiftIntro(engine,canvas,{reduced:settings.reduceMotion}).then(async(presenter)=>{if(shiftStoryRequested)storyRuntime=await createShiftRuntime(engine,canvas,{presenter});document.body.dataset.shiftGreyboxReady='true';document.body.classList.remove('shift-intro-loading');}).catch(e=>{document.body.classList.remove('shift-intro-loading');$('error').textContent='Не удалось загрузить сцену: '+e.message;append(String(e));});}
       else if(shiftRequested){document.body.dataset.shiftGreyboxReady='true';$('status').textContent=movementLab?'Физика GoldSrc · Space прыжок · Ctrl/C присед · Shift ходьба':'Смена VII · грейбокс · дверь управления E';}
       else $('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
     }else if(bridgeRequested){

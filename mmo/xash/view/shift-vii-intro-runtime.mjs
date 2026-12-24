@@ -54,5 +54,5 @@ export async function playShiftIntro(engine,canvas,{reduced=false}={}){
   canvas.removeEventListener('mousedown',mouseGate,true);document.removeEventListener('pointerlockchange',keepUnlocked);if(overlay.open)overlay.close();overlay.remove();body.classList.remove('arrival-intro-active');
   body.dataset.shiftIntro=outcome;body.dataset.shiftIntroGoal=final.goal;document.getElementById('status').textContent=final.goal;
  }
- return outcome;
+ return {outcome,draw};
 }

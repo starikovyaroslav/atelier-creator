@@ -29,9 +29,12 @@ def build(release, output, tools):
         staging=Path(tmp)/'dist'
         native=Path(tmp)/'shift'
         motion=Path(tmp)/'movement'
+        story=Path(tmp)/'story'
         panel=Path(tmp)/'panel'
         generate(native,release/'xash/atrium/materials')
         compile_map(native,tools)
+        generate(story,release/'xash/atrium/materials',True)
+        compile_map(story,tools,True)
         movement(motion,native/'shift-vii.wad',tools)
         import os
         subprocess.run(['node',str(ROOT/'build_shift_panel.mjs')],cwd=ROOT.parent.parent,env={**os.environ,'HIVE_SHIFT_PANEL_OUT':str(panel)},check=True)
@@ -41,13 +44,13 @@ def build(release, output, tools):
         dest=staging/'xash/shift'
         dest.mkdir(exist_ok=True)
         shutil.copytree(panel,dest/'panel')
-        for p in (native/'hive_shift_vii_r1.bsp',motion/'hive_movement_lab.bsp'):
+        for p in (native/'hive_shift_vii_r1.bsp',story/'hive_shift_vii_story.bsp',motion/'hive_movement_lab.bsp'):
             shutil.copy2(p,dest/p.name)
         for p in (ROOT/'view/runtime/hive.js',ROOT/'view/runtime/model-export.js'):
             shutil.copy2(p,staging/'xash/runtime'/p.name)
         for name in ('campaign.css','index.html'):
             shutil.copy2(ROOT/'view'/name,staging/'xash'/name)
-        files=('xash/shift/hive_shift_vii_r1.bsp','xash/shift/hive_movement_lab.bsp','xash/runtime/hive.js','xash/runtime/model-export.js','xash/campaign.css','xash/index.html')
+        files=('xash/shift/hive_shift_vii_r1.bsp','xash/shift/hive_shift_vii_story.bsp','xash/shift/hive_movement_lab.bsp','xash/runtime/hive.js','xash/runtime/model-export.js','xash/campaign.css','xash/index.html')
         files=files+tuple(p.relative_to(staging).as_posix() for p in sorted((dest/'panel').glob('*')))
         report={'kind':'internal-native-QA-not-production','baseSourceCommit':old['sourceCommit'],
                 'baseManifestSha256':digest(release/'hive-build-manifest.json'),

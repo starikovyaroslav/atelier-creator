@@ -1,5 +1,6 @@
 // Shift VII onboarding: a real native trace opens one grounded conversation
 // or inspection. Only fully implemented verbs are exposed during R1.04/05.
+import {SHIFT_INTRO_DURATION,shiftIntroSample} from './shift-vii-intro.mjs';
 import {loadShiftPanel,createPanelUI} from './shift-panel-runtime.mjs';
 import {evidenceUI} from './shift-evidence-ui.mjs';
 import {requiresObjectProof} from './shift-object-contract.mjs';
@@ -9,10 +10,10 @@ import {shiftDomain,readShift,newShiftSave,shiftAvailable} from './shift-vii-dom
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT} from './native-movement-profile.mjs';
 import layout from './shift-vii-layout.json' with {type:'json'};
 
-const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy','record-signal','print-counter-copy','confirm-witness']);
+const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy','record-signal','print-counter-copy','confirm-witness','legal','witness','ration','exit']);
 const domain={...shiftDomain,options:(s,t)=>{
  const options=shiftAvailable(s,t).filter(a=>allowed.has(a.id));
- if((!t||t==='queue-witness')&&s.used.accept&&!s.used['confirm-witness']&&(!s.used.listen||!s.used['worker-copy']))options.push({id:'witness-refusal',target:'queue-witness',label:'Спросить свидетеля'});
+ if((!t||t==='queue-witness')&&s.used.accept&&!s.used['confirm-witness','legal','witness','ration','exit']&&(!s.used.listen||!s.used['worker-copy']))options.push({id:'witness-refusal',target:'queue-witness',label:'Спросить свидетеля'});
  return options;
 },append:(s,e)=>allowed.has(e.action)?shiftDomain.append(s,e):null};
 const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
@@ -24,13 +25,14 @@ const lines={
  engineer:['Рем','Смотрите на сигнальный узел. Сначала допуск к панели, затем проверка независимой отметки.'],
  'service-panel':['Сигнальный узел','Проверьте независимую отметку счётчика по линии своей смены.'],
  'public-registry':['Реестр смены','Сравните номер, печать и след последующей правки.'], 'public-archive':['Публичный архив','Найдите независимую архивную запись.'],
+ ration:['Окно пайка','Наряд принят. Получите паёк согласно решению регистратора.'],exit:['Выход из сектора','Смена закрыта. Ваше решение сохранится.'],
  'public-regulation':['Регламент смены','Пайковая ведомость принимается только с действительной печатью и независимой отметкой счётчика. Публичная копия хранится в архиве.']
 };
-export async function createShiftRuntime(engine,canvas,{storage=localStorage}={}){
+export async function createShiftRuntime(engine,canvas,{storage=localStorage,presenter=null}={}){
  const body=document.body,command=c=>engine.em.command(c),saved=readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
  const panel=await loadShiftPanel(engine);
- let chapter,object=null,modal=false,journalOpen=false,ready=true;
+ let chapter,object=null,modal=false,journalOpen=false,ready=true,gateRequested=false,gateNative=false;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');
  hud.append(zone,goal,journal);
  const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Кликните для управления');
@@ -45,9 +47,9 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage}={}
   reticle.hidden=!visible||!locked;capture.hidden=!visible||locked;
   const target=visible&&locked?chapter.candidate():null;prompt.hidden=!target;prompt.textContent=target?'E · '+target.description:'';body.dataset.shiftTarget=target?.id??'';
   const state=chapter.state;
-  goal.textContent=!state.used.accept?'Подойдите к регистратору и получите временный наряд.':!state.used.listen&&!state.used['service-access']&&!state.used['read-rule']?'Выберите подход: поговорить с Иво, найти техника или прочитать регламент.':domain.options(state).length?'Исследуйте оставшиеся источники или продолжите выбранный путь.':'Источники найдены. Следующие предметные действия находятся в разработке.';
+  goal.textContent=state.finished?'Смена завершена. Ваши решения сохранены.':state.decision?(state.used.ration?'Пройдите к выходу из сектора.':gateNative?'Пройдите через ворота к окну пайка.':'Открывается проход к окну пайка.') : !state.used.accept?'Подойдите к регистратору и получите временный наряд.':!state.used.listen&&!state.used['service-access']&&!state.used['read-rule']?'Выберите подход: поговорить с Иво, найти техника или прочитать регламент.':domain.options(state).length?'Исследуйте оставшиеся источники или продолжите выбранный путь.':'Источники найдены. Следующие предметные действия находятся в разработке.';
   journal.textContent='Наряд: '+(state.items.entrySlip?'получен':'ожидается')+' · факты '+state.facts.length+' · I — дело';
-  body.dataset.shiftEventCount=String(state.eventCount);
+  body.dataset.shiftEventCount=String(state.eventCount);body.dataset.shiftDecision=state.decision??'';body.dataset.shiftOutcome=state.projection?.ivo??'';
  }
  function dismiss(){if(journalOpen){journalOpen=false;modal=false;chapter.pause(false);if(dialog.open)dialog.close();update();}else chapter.close();}
  function openJournal(){if(modal)return;journalOpen=true;modal=true;chapter.pause(true);release();title.textContent='Личное дело';text.textContent='Собранные материалы и источник каждого наблюдения.';choices.replaceChildren(evidenceUI(chapter.state));dialog.showModal();close.focus({preventScroll:true});update();}
@@ -56,19 +58,27 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage}={}
  chapter=new NativeHiveChapter(layout,saved.save??newShiftSave(),{storage,domain,emit:packet=>{
   if(packet.type==='chapter-modal'){
    modal=!!packet.target;
-   if(modal){release();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=packet.options.some(o=>o.id==='witness-refusal')?'Я не могу подтвердить чужой наряд вслепую. Сначала поговорите с Иво и принесите его копию, затем я дам свою отметку.':content[1];choices.replaceChildren();
+   if(modal){release();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=packet.target==='clerk'&&chapter.state.used.accept?'Вы можете получить только личный допуск или восстановить запись Иво. Если подтвердите его дело, он тоже получит паёк.':packet.options.some(o=>o.id==='witness-refusal')?'Я не могу подтвердить чужой наряд вслепую. Сначала поговорите с Иво и принесите его копию, затем я дам свою отметку.':content[1];choices.replaceChildren();
     for(const option of packet.options.filter(o=>o.id!=='witness-refusal')){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(option.id==='record-signal'){object?.close();object=createPanelUI(proof=>chapter.answer(option.id,proof),mode=>panel.show(mode));choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>chapter.answer(option.id,proof),chapter.state);choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else chapter.answer(option.id);};choices.append(b);}
     if(!dialog.open)dialog.showModal();choices.querySelector('button')?.focus();
    }else{object?.close();object=null;panel.show(chapter.state.used['record-signal']?'matched':'idle');if(dialog.open)dialog.close();}
-  }else if(packet.type==='chapter-error')text.textContent=packet.message;
+  }else if(packet.type==='chapter-error')text.textContent=packet.message;else if(packet.type==='chapter-state')requestGate();
   update();
  }});
  capture.onclick=()=>{if(!modal){canvas.focus();canvas.requestPointerLock()?.catch?.(()=>{capture.textContent='Нажмите снова для обзора';});}};
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;if(modal&&locked){document.exitPointerLock();return;}command('hive_arrival_look '+(locked&&!modal?'1':'0'));if(!locked)for(const c of RELEASE_NATIVE_MOVEMENT)command(c);update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){release();dismiss();}});
- panel.show(chapter.state.used['record-signal']?'matched':'idle');update();
+ function requestGate(){if(chapter.state.decision&&!gateRequested){gateRequested=true;command('hive_shift_gate');}}
+ function presentIvo(){
+  if(chapter.state.decision!=='witness'||!presenter){body.dataset.shiftIvoState='waiting';return;}
+  const points=[[-4.8,9],[-3.2,6],[-3.2,-2],[-1,-6],[-1,-10],[-2.8,-13.5]],lengths=points.slice(1).map((v,i)=>Math.hypot(v[0]-points[i][0],v[1]-points[i][1])),total=lengths.reduce((a,b)=>a+b,0),from=performance.now();
+  const resumed=!!saved.state?.decision;let last=-Infinity;body.dataset.shiftIvoState=resumed?'admitted':'walking';
+  function frame(now){if(now-last>=125){last=now;let d=resumed?total:Math.min(total,(now-from)/1000*1.35),i=0;while(i<lengths.length-1&&d>lengths[i]){d-=lengths[i];i++;}const a=points[i],b=points[i+1],u=Math.min(1,d/lengths[i]),done=resumed||i===lengths.length-1&&u>=1,sample=shiftIntroSample(SHIFT_INTRO_DURATION,{skip:true});sample.actors.worker={...sample.actors.worker,x:a[0]+(b[0]-a[0])*u,z:a[1]+(b[1]-a[1])*u,yaw:Math.atan2(-(b[1]-a[1]),b[0]-a[0])+Math.PI,sequence:done?0:1,speed:done?0:1.35};presenter.draw(sample,now);if(done){body.dataset.shiftIvoState='admitted';return;}}requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);
+ }
+ panel.show(chapter.state.used['record-signal']?'matched':'idle');update();setTimeout(requestGate,0);
  body.dataset.shiftStoryReady='true';
- return {onEngineLine(line){if(chapter.observe(line))update();},handleKey(e){
+ return {onEngineLine(line){if(line.includes('HIVE_SHIFT_GATE_NATIVE')&&gateRequested&&!gateNative){gateNative=true;body.dataset.shiftGateNative='true';presentIvo();update();}if(chapter.observe(line))update();},handleKey(e){
    const code=e.code;if(e.type!=='keydown'||e.repeat)return false;
    if(modal){if(code==='Escape'||journalOpen&&code==='KeyI'){dismiss();return true;}return MOVE_KEYS.includes(code)&&!(code==='Space'&&e.target.closest?.('button,summary'))||code==='KeyE';}
    if(code==='KeyI'||code==='KeyJ'){openJournal();return true;}

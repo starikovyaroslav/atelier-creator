@@ -12,9 +12,9 @@ from build_material_lab import miptex
 ROOT=Path(__file__).resolve().parent
 LAYOUT=ROOT/'view/shift-vii-layout.json'
 MATS=('AT_STONE','AT_STEEL','AT_FLOOR','AT_PAINT','AT_BRASS','AT_LIGHT','AT_COOL','AT_RAIL')
-def generate(out,materials):
+def generate(out,materials,story=False):
     subprocess.run(['node',str(ROOT/'validate_zone.mjs'),str(LAYOUT)],check=True)
-    l=json.loads(LAYOUT.read_text());out.mkdir(parents=True,exist_ok=True)
+    l=json.loads(LAYOUT.read_text());map_name="hive_shift_vii_story" if story else l["map"];out.mkdir(parents=True,exist_ok=True)
     declared=json.loads((materials/'manifest.json').read_text());hashes={f['name']:f['sha256'] for entry in declared for f in entry['files']}
     chunks=[];entries=[];pos=12
     for name in MATS:
@@ -64,13 +64,13 @@ def generate(out,materials):
     world.append('}')
     # One development gate only; replacing the button with verified narrative
     # release is R1.04/R1.09. The production Site never serves this lab candidate.
-    gate=l['devGate']['target'];world+=['{','"classname" "func_door"','"targetname" "'+gate+'"','"angle" "-1"','"speed" "96"','"wait" "-1"','"lip" "0"',brush([-2.1,2.1],[-8.5,-7.9],[0,3.1],'AT_STEEL'),'}']
-    world+=['{','"classname" "func_button"','"target" "'+gate+'"','"spawnflags" "1"','"wait" "-1"',brush([2.9,3.5],[-7.85,-7.5],[1.1,2.0],'AT_LIGHT'),'}']
+    gate="hive_shift_story_gate" if story else l['devGate']['target'];world+=['{','"classname" "func_door"','"targetname" "'+gate+'"','"angle" "-1"','"speed" "96"','"wait" "-1"','"lip" "0"',brush([-2.1,2.1],[-8.5,-7.9],[0,3.1],'AT_STEEL'),'}']
+    if not story:world+=['{','"classname" "func_button"','"target" "'+gate+'"','"spawnflags" "1"','"wait" "-1"',brush([2.9,3.5],[-7.85,-7.5],[1.1,2.0],'AT_LIGHT'),'}']
     x,y,z=l['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
     for x,z,y,c,p in [(0,21,6,'240 194 129',600),(0,10,10,'255 192 120',730),(0,0,10,'242 200 138',740),(-13,13,4,'181 222 222',430),(-13,3,7,'150 205 228',450),(-12,-3,7,'150 202 230',420),(12,12,5,'255 180 105',430),(14,-3,4,'155 218 196',420),(0,-12,6,'233 190 119',540),(0,-23,5,'157 207 225',510),(-4,-15,4,'238 192 116',320)]:
         world.append(entity('light',origin=' '.join(map(str,point(x,z,y))),_light=f'{c} {p}'))
-    (out/(l['map']+'.map')).write_text('\n'.join(world)+'\n',encoding='ascii');(out/'shift-vii-layout.json').write_text(json.dumps(l,indent=2,ensure_ascii=False)+'\n')
-def compile_map(out,tools):
-    for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_r1.map'],cwd=out,check=True)
+    (out/(map_name+'.map')).write_text('\n'.join(world)+'\n',encoding='ascii');(out/'shift-vii-layout.json').write_text(json.dumps(l,indent=2,ensure_ascii=False)+'\n')
+def compile_map(out,tools,story=False):
+    for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_story.map' if story else 'hive_shift_vii_r1.map'],cwd=out,check=True)
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);a=ap.parse_args();generate(a.output,a.materials);compile_map(a.output,a.tools)
+    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story);compile_map(a.output,a.tools,a.story)

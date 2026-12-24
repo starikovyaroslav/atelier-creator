@@ -134,6 +134,7 @@ void camera(){
 }
 void commit(){if(!collecting)return;active=staged;collecting=false;enabled=true;nativeActors=false;}
 void nativeCommit(){if(!collecting||!labEnabled)return;active=staged;collecting=false;enabled=false;nativeActors=true;}
+void shiftGate(){if(labEnabled&&chapterMode)gEngfuncs.pfnServerCmd("hive_shift_gate_open");}
 void arrivalGate(){if(labEnabled&&atriumLighting)gEngfuncs.pfnServerCmd("hive_arrival_gate_open");}
 void arrivalLook(){
     if(!labEnabled||(!atriumLighting&&!chapterMode)||gEngfuncs.Cmd_Argc()!=2)return;
@@ -413,6 +414,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_native_commit",nativeCommit);
     gEngfuncs.pfnAddCommand("hive_camera_mode",cameraMode);
     gEngfuncs.pfnAddCommand("hive_arrival_gate",arrivalGate);
+    gEngfuncs.pfnAddCommand("hive_shift_gate",shiftGate);
     gEngfuncs.pfnAddCommand("hive_arrival_permit",inspectArrivalPermit);
     gEngfuncs.pfnAddCommand("hive_arrival_look",arrivalLook);
     gEngfuncs.pfnAddCommand("hive_arrival_lift_start",arrivalLiftStart);

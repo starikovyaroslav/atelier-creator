@@ -15,6 +15,7 @@ stable deployment until its release gate passes.
    `make -j4 hlcsg hlbsp hlvis hlrad`.
 3. Prepare pinned WebXash JS glue. The three open-source JS files, SHA-256
    pins and explicit command bridge patch are in `mmo/xash/prepare_runtime.mjs`.
+   Run `node mmo/xash/prepare_runtime.mjs --glue-only` for authorized-release QA.
    Reuse the recovered native binaries, not a new native build. Do not pass
    `--demo`. No external music or protected game content is needed.
 4. Verify the release and build a fresh lab path:

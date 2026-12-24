@@ -24,7 +24,9 @@ const paths=[
 const demo=['hl/uplink.zip','demo.zip','3ac735117a99b9a17d3d3a133b86a9f7b48b5ca82ff96ad6f7f764fa327d1088'];
 if(process.argv.includes('--demo')) paths.push(demo);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-for(const [remote,local,expected] of paths){
+// Internal QA reuses the authorized release binaries; rebuild only open-source JS glue.
+if(process.argv.includes('--glue-only')&&process.argv.includes('--demo'))throw Error('Choose glue-only without demo');
+for(const [remote,local,expected] of paths.filter(([,local])=>!process.argv.includes('--glue-only')||local.startsWith('upstream/'))){
  const file=join(runtime,local);await mkdir(dirname(file),{recursive:true});
  try{if(sha(await readFile(file))===expected){console.log('verified',local);continue;}}catch{/* download */}
  const tmp=file+'.download';

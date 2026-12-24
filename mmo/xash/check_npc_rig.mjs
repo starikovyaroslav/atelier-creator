@@ -48,3 +48,18 @@ test('art cast maintains legacy ABI and authored work/listen/turn/sit transition
   assert(Math.abs(rise[0]-sit)<=1);assert(Math.abs(rise.at(-1)-idle)<=1);assert(Math.abs(down[0]-idle)<=1);assert(Math.abs(down.at(-1)-sit)<=1);
  }
 });
+test('art crouch, seated and rising poses keep both actual ankle endpoints and boot pitch on floor',()=>{
+ const r=createRig([{positions:[-21,0,0,21,0,70,0,8,20],meshNames:['body','body','body']}],{extended:true});
+ const pelvis=r.bones.findIndex(b=>b.name==='Bip01 Pelvis');
+ for(const [id,step] of [[4,true],[5,false],[14,false],[15,false],[16,false]])for(let f=0;f<25;f++){
+  const seq=r.sequences[id],hip=seq.channels(pelvis,f);
+  for(const side of ['l','r']){
+   const [th,sh,ft]=['thigh','shin','foot'].map(n=>r.bones.findIndex(b=>b.name===side+'_'+n));
+   const a=seq.channels(th,f)[3],b=seq.channels(sh,f)[3],c=seq.channels(ft,f)[3],s=r.bones[sh].local,t=r.bones[ft].local;
+   const z=hip[2]+s[1]*Math.sin(a)+s[2]*Math.cos(a)+t[1]*Math.sin(a+b)+t[2]*Math.cos(a+b);
+   const rest=s[2]+t[2],phase=((f/24+(side==='r'?.5:0))%1+1)%1,contact=step?walkFoot(phase,false):{lift:0,planted:true};
+   assert(Math.abs(z-rest-contact.lift*70*.55)<.07,'ankle height '+seq.name+' '+side+' '+f);
+   assert(Math.abs(a+b+c)<.001,'boot pitch '+seq.name);
+  }
+ }
+});

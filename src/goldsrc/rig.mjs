@@ -6,7 +6,7 @@ const tau=Math.PI*2;
 const mix=(a,b,u)=>a+(b-a)*u;
 const cycle=x=>((x%1)+1)%1;
 const smoothstep=x=>x*x*(3-2*x);
-export const GOLD_SRC_RIG_REVISION=5;
+export const GOLD_SRC_RIG_REVISION=6;
 // One cycle moves the root this far in world space for a 1.8 m actor.
 // The stance foot moves backwards at constant speed relative to that root.
 export const WALK_STRIDE_METRES=.80;
@@ -160,9 +160,32 @@ export function createRig(parts,{extended=false}={}) {
     function work(bone,frame){const v=idleChannels(bone,frame),t=frame/24*tau,phase=(1-Math.cos(t))*.5,r=sides[1],l=sides[-1];if(bone===chest)v[3]=-.07-.025*phase;if(bone===head)v[3]=.12+.035*Math.sin(t);if(bone===r.upper){v[3]=.37+.08*phase;v[4]=.54;}if(bone===r.fore)v[3]=.68+.14*Math.sin(t);if(bone===l.upper){v[3]=.24;v[4]=-.58;}if(bone===l.fore)v[3]=.52;return v;}
     function listen(bone,frame){const v=idleChannels(bone,frame),t=frame/24*tau;if(bone===head){v[3]=.045-.055*Math.cos(t);v[5]=.018*Math.sin(t);}if(bone===chest)v[3]=.025*Math.sin(t);return v;}
     function turn(bone,frame){const v=idleChannels(bone,frame),t=frame/24*tau;for(const sign of [-1,1]){const s=sides[sign],lift=Math.max(0,sign*Math.sin(t))*.025*h,leg=legPose(s,0,lift,.006*h);if(bone===s.thigh)v[3]=leg.thigh;if(bone===s.shin)v[3]=leg.shin;if(bone===s.foot)v[3]=leg.foot;}return v;}
-    function sit(bone,frame){const v=idleChannels(bone,frame),phase=(1-Math.cos(frame/24*Math.PI*2))*.5;if(bone===pelvis)v[2]=-h*(.22+.006*phase);if(bone===chest)v[3]=-.08;for(const sign of [-1,1]){const s=sides[sign];if(bone===s.thigh)v[3]=1.13;if(bone===s.shin)v[3]=-1.12;if(bone===s.foot)v[3]=-.011;if(bone===s.upper)v[3]=.32;if(bone===s.fore)v[3]=.42;}return v;}
-    function rise(bone,frame){const a=sit(bone,0),b=idleChannels(bone,0),u=smoothstep(frame/24);return a.map((x,i)=>mix(x,b[i],u));}
-    function sitDown(bone,frame){const a=idleChannels(bone,0),b=sit(bone,0),u=smoothstep(frame/24);return a.map((x,i)=>mix(x,b[i],u));}
+    // Art-only crouch and seats use a planted ankle solution rather than
+    // translating a legacy kneel below the floor. Seat pelvis travels back
+    // toward the physical bench; ankle world coordinates stay planted.
+    function lowPose(bone,frame,{drop,back=0,forward=0,lift=0,step=false,seat=false,blend=1}){
+      const v=idleChannels(bone,frame);
+      if(bone===pelvis){v[2]=-drop;v[1]=-back;}
+      if(bone===chest)v[3]=-.12*blend;
+      for(const sign of [-1,1]){
+        const s=sides[sign],phase=cycle(frame/24+(sign>0?.5:0)),contact=step?walkFoot(phase,false):null;
+        const leg=legPose(s,back+forward+(contact?contact.forward*h*.50:0),lift+(contact?contact.lift*h*.55:0),drop);
+        if(bone===s.thigh)v[3]=leg.thigh;
+        if(bone===s.shin)v[3]=leg.shin;
+        if(bone===s.foot)v[3]=leg.foot;
+        if(bone===s.upper){v[3]=mix(v[3],seat?.22:-.08,blend);v[4]=mix(v[4],sign*.81,blend);}
+        if(bone===s.fore)v[3]=.15+(seat?.30:.16)*blend;
+      }
+      return v;
+    }
+    function crouchIdle(bone,frame){return lowPose(bone,frame,{drop:h*.19});}
+    function crouchWalk(bone,frame){return lowPose(bone,frame,{drop:h*(.17-.005*Math.cos(frame/24*tau*2)),step:true});}
+    function sitAt(bone,frame,u){return lowPose(bone,frame,{drop:h*(.006+.184*u),back:h*.16*u,seat:true,blend:u});}
+    function sit(bone,frame){return sitAt(bone,frame,1);}
+    function rise(bone,frame){return sitAt(bone,frame,1-smoothstep(frame/24));}
+    function sitDown(bone,frame){return sitAt(bone,frame,smoothstep(frame/24));}
+    sequences[4]={...sequences[4],channels:crouchWalk};
+    sequences[5]={...sequences[5],channels:crouchIdle};
     sequences.push({...idle,name:'work',channels:work},{...idle,name:'listen',channels:listen},{...idle,name:'turn',channels:turn},{...idle,name:'sit',channels:sit},{...idle,name:'rise',channels:rise},{...idle,name:'sit_down',channels:sitDown});
   }
   function localVertex(position,bone){return position.map((v,k)=>v-bones[bone].world[k]);}

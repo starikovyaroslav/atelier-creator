@@ -114,3 +114,19 @@ target crashed before its scheduled turn/walk could be measured. No
 full native acceptance is claimed for Ivo; Chef and Security have not yet
 been rendered in native WASM. Full combined fixture and both story routes
 must pass before any public release or stable cast replacement.
+
+### Four-role native schedule acceptance
+
+The earlier two-role browser crash was a failed attempt, not a pass. A
+subsequent combined four-role fixture run with `check_four_role_schedule_native.mjs`
+loaded all seven exact weighted model IDs and stride markers without
+accelerating the actual simulation. At game 44.78s all four new characters
+had more than three actual native walk and turn sequence submissions,
+observed angle/phase progress and zero stationary turn-position drift.
+Ivo walked 1.44m, engineer 10.26m, guard 3.25m and ration worker .93m in
+the observed schedules. No browser crash, JavaScript or offsite errors.
+The subset of actual walk/turn records is in
+`rocketbox-four-role-native-schedule.proof.json`, with SHA of the full
+652-observation report. This closes the isolated native behavior gate;
+separate closeup visual review of guard/ration worker and full witness/legal
+campaign regression on the original spawn remain open.

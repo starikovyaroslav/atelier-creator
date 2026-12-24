@@ -49,20 +49,33 @@ replacement='''	entvars_t *pev = &pEntity->v;
 		return;
 	}
 	if( FStrEq( pcmd, "say" ) )'''
+# Server ALERT(at_console) is suppressed when the player-facing runtime
+# disables the developer console. Stream only the three authored native
+# diagnostics through WASM stdout; native desktop keeps normal ALERT.
+previous_full=replacement
+for line in (
+    'ALERT( at_console, "HIVE_ARRIVAL_LIFT_START_NATIVE\\n" );',
+    'ALERT( at_console, "HIVE_ARRIVAL_LIFT_NATIVE %.2f %.2f %.2f\\n",\n\t\t\t\t\tlift->pev->origin.z, lift->pev->velocity.z, lift->pev->absmin.z );',
+    'ALERT( at_console, "HIVE_ARRIVAL_GATE_NATIVE\\n" );',
+):
+    if line not in replacement:raise ValueError('Unexpected native telemetry literal')
+    args=line.removeprefix('ALERT( at_console, ').removesuffix(' );')
+    replacement=replacement.replace(line,'#if defined(__EMSCRIPTEN__)\n                printf('+args+'); fflush(stdout);\n#else\n                '+line+'\n#endif')
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('sdk',type=Path);args=ap.parse_args()
     root=args.sdk.resolve()
     if subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()!=PIN:raise ValueError('Unexpected SDK revision')
     path=root/'dlls/client.cpp';text=path.read_text()
     if replacement not in text:
-        if text.count(needle)==1:path.write_text(text.replace(needle,replacement))
+        if previous_full in text:path.write_text(text.replace(previous_full,replacement))
+        elif text.count(needle)==1:path.write_text(text.replace(needle,replacement))
         else:
             original=subprocess.check_output(['git','-C',str(root),'show',PIN+':dlls/client.cpp'],text=True)
             if original.count(needle)!=1:raise ValueError('Unexpected pinned ClientCommand source')
             # Only accept a known earlier gate-only patch, not arbitrary local edits.
-            lift_begin=replacement.index('\t// Native freight lift:')
-            lift_end=replacement.index('\tif( FStrEq( pcmd, "hive_arrival_gate_open" ) )')
-            previous=replacement[:lift_begin]+replacement[lift_end:]
+            lift_begin=previous_full.index('\t// Native freight lift:')
+            lift_end=previous_full.index('\tif( FStrEq( pcmd, "hive_arrival_gate_open" ) )')
+            previous=previous_full[:lift_begin]+previous_full[lift_end:]
             if text!=original.replace(needle,previous):raise ValueError('Unexpected ClientCommand source')
             path.write_text(original.replace(needle,replacement))
     print('Local singleplayer Atrium gate and lift adapter installed.')

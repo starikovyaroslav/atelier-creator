@@ -1114,3 +1114,21 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   compromise alternative and v17 complete legal and witness migration
   are prior verified routes. Latest v23 direct/skip Arrakis and the
   final desktop/Arrival regression are still queued.
+- v23 direct/expedition/Skip Arrakis route **PASS**. `sceneProof` 7 visible
+  native segments, 249 camera samples, native dust true, 19.58 ms mean /
+  36 ms p95 software at 720×480; separate save and reload verified, zero
+  JS errors/external requests/sockets.
+- **Real release blocker found** in default desktop launch (v23): physical
+  lift landed (native hull z=198), intro ready, but no
+  `arrivalLiftStatus` because Xash's server ALERT(at_console) discards
+  messages when developer=0. Default UI had disabled console after
+  connection. The 1280×720 native browser test correctly timed out waiting
+  for measured landing; do not deploy saved v14. Fix the three authored
+  server lift/gate diagnostics to WASM stdout, preserving native desktop
+  ALERT and all real brush movements, local map restrictions and rewards.
+  SDK rebuild succeeded; **v24 differs only in patched server WASM** from
+  v23 (apart from the provenance manifest). Desktop direct-default,
+  witness, legal/technique native replay initiated on v24. Earlier v23
+  both-world content/states were proven; no claim of v24 test success
+  before results. Save a new private Site version only after this fix is
+  actually verified. v14 remains archived, not live.

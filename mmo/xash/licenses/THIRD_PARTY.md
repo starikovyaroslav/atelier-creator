@@ -28,3 +28,36 @@ do not represent a trademark or content licence.
   map is a luminance height proxy. Existing original models, textures
   and authored content are built by the repository asset pipeline.
   No new soundtrack, external tracks or copied game audio added.
+
+## Shift VII native cast and art candidate
+
+- Microsoft Rocketbox, MIT (copyright (c) 2020 Microsoft): pinned source
+  https://github.com/microsoft/Microsoft-Rocketbox/tree/0943055db6ec570bcef9f2c8b41c9e5467c808f9.
+  The four retargeted and recolored roles are Fire_Male_04 (Rem),
+  Construction_Male_04 (Ivo), Security_Male_01 (gate steward) and
+  Chef_Female_01 (ration worker). Full original permission and copyright
+  notice is in ROCKETBOX-MIT.txt. Exact source records and derived model
+  hashes are in mmo/xash/art-pipeline/rocketbox-worker.provenance.json and
+  rocketbox-distinct-role-candidates.proof.json; the packaged cast manifest
+  records the exact native model bytes and source role.
+- The data used in this project was obtained from mocap.cs.cmu.edu.
+  The database was created with NSF funding EIA-0196217. The recorded
+  human walk take 07_04 and turn take 69_17 are retargeted in-game clips;
+  the original recording data is not redistributed. The source permits
+  use in products but not direct resale of motion data:
+  https://mocap.cs.cmu.edu/; https://mocap.cs.cmu.edu/search.php?subjectnumber=7;
+  https://mocap.cs.cmu.edu/search.php?subjectnumber=69.
+  MotionBuilder BVH conversion by Bruce Hahne, mirrored in
+  https://github.com/una-dinosauria/cmu-mocap/tree/master/data.
+  Source BVH SHA-256: 07_04
+  320fceb9f8269b8d44f5142385e98e236eccc24cee3728d8227a4933abb82564;
+  69_17 0e95314b76aa94fdb56e600995b19b84572820f55485ddae03221bf828897ee0.
+- Quaternius Universal Animation Library Standard (CC0), noncombat clips
+  retargeted to resident rigs; https://quaternius.com/packs/universalanimationlibrary.html.
+  Original source and hashes are in docs/ATELIER_R3_ASSET_PIPELINE.md and
+  mmo/xash/art-pipeline/rocketbox-native-motion.proof.json.
+- Poly Haven (CC0), industrial materials and gallery/shrine prop sources:
+  https://polyhaven.com/license. Pinned exact source-file hashes are in
+  mmo/xash/art-pipeline/polyhaven-*.provenance.json; derived native models
+  and textures are inventoried in this distribution. Source conversion
+  tools are not shipped with the game.

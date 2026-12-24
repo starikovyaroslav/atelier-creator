@@ -164,3 +164,32 @@ reload, performs the restored-state read atomically with bounded slow-
 software timeout, and persists the final report before the last screenshot.
 See `rocketbox-four-role-route-attempt.proof.json`. Both complete fresh
 runs remain required.
+
+### Both full native routes and standalone packaging
+
+The original verified art BSP (SHA-256 `20f01c7111afd6ff6d22dc9680b5d9e6364a325c250ffd9ca25fb67af0ab4f67`)
+with all four role replacements has now passed both fresh-spawn native
+witness and legal routes, **including reload**. Each actual seven-choice
+history, exact seven weighted model files/stride markers, consequence
+scene events, restored `*_paid` ration and native gate, and zero
+JavaScript/offsite/socket errors are recorded in the two
+`rocketbox-four-role-*-route.proof.json` files. The legal cinematic skip
+and witness complete paths both preserve player location. Apron geometry
+clipping during walk/kneel remains known. No hardware FPS claim.
+
+From the preserved exact QA directory, use
+`python mmo/xash/package_checked_shift.py /path/checked-fixture /new/dist --source-commit <immutable-git-sha>`.
+This adds the main player CTA and original required notices, checks all
+input bytes against the original inventory, re-stamps the lab inventory,
+and verifies the production manifest and nested asset declarations. The
+main playable URL omits only developer NPC probes/debug and the software
+renderer quality override; the actual cast/scene/gallery flags match
+QA. Original BSP, native runtime and cast stay byte-identical.
+
+An independently tested art overlay requires explicit `--art-bsp <file>
+--art-bsp-sha <sha256>` and/or `--art-css <file> --art-css-sha <sha256>`.
+The script creates a distinct new directory and marks that package as
+not yet full-route-regressed; changing BSP requires separate fresh native
+legal/witness gameplay and restore against that exact BSP before release.
+A visually improved still is not proof of full story regression.
+No automatic publication or overwrite of the stable private Site.

@@ -34,6 +34,20 @@ class ManifestTests(unittest.TestCase):
         (self.root/'link').symlink_to(self.model)
         with self.assertRaisesRegex(ValueError,'Symlink forbidden'):
             self.create()
+    def test_lore_provenance_validates_original_packaged_bytes(self):
+        source=self.root/'xash/art/art_25.mdl'
+        source.parent.mkdir(parents=True)
+        source.write_bytes(b'original-art')
+        derived=self.root/'xash/shift/lore/hive_aquila_large.mdl'
+        derived.parent.mkdir(parents=True)
+        derived.write_bytes(source.read_bytes())
+        (derived.parent/'manifest.json').write_text(json.dumps({'entries':[{
+            'file':derived.name,'sha256':digest(derived),'source':{
+                'kind':'original-native-art','file':source.name,'sha256':digest(source)}}]}))
+        self.assertEqual(self.create()['declaredAssetHashesVerified'],3)
+        source.write_bytes(b'altered-art')
+        with self.assertRaisesRegex(ValueError,'xash/art/art_25.mdl'):
+            self.create()
     def test_declared_traversal_fails(self):
         self.manifest.write_text(json.dumps([{'file':'../test.mdl','sha':digest(self.model)}]))
         with self.assertRaisesRegex(ValueError,'Invalid asset path'):

@@ -53,7 +53,15 @@ def validate_nested(root, by_path):
                 if not isinstance(sha, str) or not HEX.fullmatch(sha):
                     raise ValueError(f'Invalid declared hash in {parent}')
                 file = safe_entry(value.get('file', value.get('name')))
-                target = str(parent / file)
+                # Lore source provenance refers to the original packaged native
+                # art directory, not the derived copy next to the manifest.
+                # Still verify exact source bytes; never exempt a nested hash.
+                if parent == PurePosixPath('xash/shift/lore') and value.get('kind') == 'original-native-art':
+                    if not re.fullmatch(r'art_[0-9]{2}\.mdl', str(file)):
+                        raise ValueError(f'Invalid native art provenance: {file}')
+                    target = str(PurePosixPath('xash/art') / file)
+                else:
+                    target = str(parent / file)
                 record = by_path.get(target)
                 if not record or record['sha256'] != sha:
                     raise ValueError(f'Asset manifest mismatch: {target}')

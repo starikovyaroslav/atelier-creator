@@ -311,3 +311,4 @@ body.shift-production .arrival-save{font-size:10px;letter-spacing:.09em;color:#a
 body.shift-production .fps-use{border:0;border-bottom:1px solid #c8af75;background:#0b131bdc;letter-spacing:.04em;padding:8px 12px}
 body.shift-production .shift-quick-toast{border-radius:0;bottom:14%}
 @media(max-width:720px){body.shift-production #launch{padding:18px;justify-content:center}body.shift-production .arrival-hud{max-width:75vw;top:56px}.shift-title-sub{margin:6px 0 12px}}
+.shift-title-keys{font:11px/1.6 system-ui;color:#a3b5b1;border-top:1px solid #59645e;margin:12px 0 0;padding-top:10px}

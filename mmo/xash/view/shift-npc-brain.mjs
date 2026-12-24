@@ -15,10 +15,11 @@ export const SHIFT_NPCS=Object.freeze([
 const link=(a,b)=>[a,b].sort().join(':');
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 export class ShiftNpcBrain{
- constructor(specs=SHIFT_NPCS){this.time=0;this.gateOpen=false;this.decision=null;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:0,speed:0,position:{...shiftNode(s.start)}}));}
+ constructor(specs=SHIFT_NPCS){this.time=0;this.gateOpen=false;this.decision=null;this.memory={};this.rationGranted=false;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:0,speed:0,position:{...shiftNode(s.start)}}));}
  setDecision(decision,gateOpen){this.decision=['legal','witness'].includes(decision)?decision:null;this.gateOpen=Boolean(gateOpen);}
+ setSocial(memory,rationGranted=false){this.memory=memory??{};this.rationGranted=Boolean(rationGranted);}
  freeze(id,value=true,look=null){const actor=this.actors.find(a=>a.id===id);if(actor){actor.frozen=value;if(value&&look&&Math.hypot(look.x-actor.position.x,look.z-actor.position.z)>.01)actor.yaw=Math.atan2(-(look.z-actor.position.z),look.x-actor.position.x)+Math.PI;}}
- target(a){if(a.id==='worker'&&this.decision==='witness'&&this.gateOpen)return{node:'ration',state:'admitted'};if(a.id==='worker'&&this.decision==='legal')return{node:'worker',state:'waiting-denied'};const t=this.time%120;return a.spec.plan.filter(x=>x.at<=t).at(-1)??a.spec.plan[0];}
+ target(a){if(a.id==='worker'&&this.decision==='witness'&&this.gateOpen)return{node:'ration',state:this.rationGranted?'served':'admitted'};if(a.id==='worker'&&this.decision==='legal')return{node:'worker',state:'waiting-denied'};if(a.id==='guard'&&this.gateOpen)return{node:'guard-post',state:this.memory.guard?.suspicion>0?'watching':'guard-open'};if(a.id==='queue-resident'&&this.memory[a.id]?.events?.some(e=>e.action==='legal'||e.action==='witness'))return{node:'queue',state:this.memory[a.id].trust>0?'relieved':'waiting-denied'};if(a.id==='ration-keeper'&&this.gateOpen)return{node:'ration-desk',state:this.rationGranted?'serve':'work'};const t=this.time%120;return a.spec.plan.filter(x=>x.at<=t).at(-1)??a.spec.plan[0];}
  occupied(id,self){return this.actors.filter(a=>a!==self&&(a.node===id||a.next===id)).length;}
  edgeUsed(from,to,self){return this.actors.some(a=>a!==self&&a.next&&link(a.node,a.next)===link(from,to));}
  tick(dt,{paused=false,player=null}={}){
@@ -43,5 +44,5 @@ export class ShiftNpcBrain{
   }
   return this.snapshot();
  }
- snapshot(){return this.actors.map(a=>({id:a.id,node:a.node,next:a.next,x:a.position.x,y:a.position.y,z:a.position.z,yaw:a.yaw,state:a.state,sequence:a.speed>0?1:a.state==='talk'||a.state==='work'||a.state==='inspect'?3:0,speed:a.speed}));}
+ snapshot(){return this.actors.map(a=>({id:a.id,node:a.node,next:a.next,x:a.position.x,y:a.position.y,z:a.position.z,yaw:a.yaw,state:a.state,sequence:a.speed>0?1:['talk','work','inspect','relieved','serve','served'].includes(a.state)?3:0,speed:a.speed}));}
 }

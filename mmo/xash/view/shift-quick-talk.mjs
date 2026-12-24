@@ -1,0 +1,23 @@
+import {memoryReaction} from './shift-actor-memory.mjs';
+const lines={
+ clerk:['Следующий наряд. Не стойте у окна.','Ваши записи в порядке.'],worker:['Держат без пайка третью смену.','Спасибо, что выслушали.'],
+ 'queue-witness':['Очередь двигалась до сигнала.','Теперь есть кому верить.'],engineer:['Не трогайте узел без наряда.','Верные данные облегчают смену.'],
+ guard:['Не перекрывайте проход.','Проход по утверждённой ведомости.'],'queue-resident':['Каждая смена как предыдущая.','Иногда кто-то решается помочь.'],
+ 'ration-keeper':['Пайки только по ведомости.','Очередь сегодня движется.']
+};
+export function quickTalkLine(id,memory){
+ const role=lines[id];if(!role)return null;
+ const reaction=memoryReaction(memory,id),event=memory[id]?.events?.find(e=>e.action==='legal'||e.action==='witness');
+ if(event?.action==='witness'&&['worker','queue-witness','queue-resident','ration-keeper'].includes(id))return 'Я видел, как вы восстановили запись Иво. Это важно.';
+ if(event?.action==='legal'&&['worker','queue-witness','queue-resident','ration-keeper'].includes(id))return 'Я видел, что вы выбрали личный допуск. Остальные всё ещё ждут.';
+ if(event?.action==='witness'&&reaction==='suspicious')return 'Я запомнил отклонение от обычного порядка.';
+ if(event?.action==='legal'&&reaction==='trusting')return 'Вы соблюли порядок. Я это запомнил.';
+ return reaction==='trusting'?role[1]:reaction==='suspicious'?'Я пока не уверен в ваших намерениях.':role[0];
+}
+export class QuickTalk{
+ constructor({cooldown=4500,duration=2400}={}){this.cooldown=cooldown;this.duration=duration;this.until=new Map();this.active=null;}
+ ready(id,now){return !!lines[id]&&Number.isFinite(now)&&now>=(this.until.get(id)??-Infinity)&&(!this.active||now>=this.active.end);}
+ start(id,memory,now){if(!this.ready(id,now))return null;const line=quickTalkLine(id,memory);this.until.set(id,now+this.cooldown);return this.active={id,line,end:now+this.duration};}
+ tick(now){if(this.active&&now>=this.active.end){const ended=this.active.id;this.active=null;return ended;}return null;}
+ cancel(){const ended=this.active?.id??null;this.active=null;return ended;}
+}

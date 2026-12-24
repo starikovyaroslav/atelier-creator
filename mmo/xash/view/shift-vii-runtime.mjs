@@ -1,5 +1,7 @@
 // Shift VII onboarding: a real native trace opens one grounded conversation
 // or inspection. Only fully implemented verbs are exposed during R1.04/05.
+import {NativeInteraction} from './native-interaction.mjs';
+import {QuickTalk} from './shift-quick-talk.mjs';
 import {collectShiftObservation,memoryReaction} from './shift-actor-memory.mjs';
 import {ShiftNpcBrain} from './shift-npc-brain.mjs';
 import {nativeStorySettings} from './native-story-settings.mjs';
@@ -35,7 +37,7 @@ const lines={
 export async function createShiftRuntime(engine,canvas,{storage=localStorage,presenter=null,origin=null,npc=false,npcProbe=false}={}){
  const body=document.body,command=c=>engine.em.command(c),saved=readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
- const panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine),brain=npc&&presenter?new ShiftNpcBrain():null;let frozenNpc=null,frozenAt=0;const nativeNpc={};
+ const panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine),brain=npc&&presenter?new ShiftNpcBrain():null;let frozenNpc=null,frozenAt=0;const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
  let chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');
  hud.append(zone,goal,journal);
@@ -43,14 +45,15 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
  capture.type='button';
  const dialog=el('dialog','shift-action-dialog'),title=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),close=el('button','arrival-close','Закрыть');
  dialog.setAttribute('aria-label','Взаимодействие');close.type='button';dialog.append(title,text,choices,close);
- body.classList.add('arrival-story');body.append(hud,reticle,prompt,capture,dialog);
+ body.classList.add('arrival-story');body.append(hud,reticle,prompt,capture,dialog);const quickToast=el('div','shift-quick-toast');quickToast.hidden=true;quickToast.setAttribute('aria-live','polite');body.append(quickToast);
  const release=()=>{command('hive_arrival_look 0');for(const c of RELEASE_NATIVE_MOVEMENT)command(c);if(document.pointerLockElement)document.exitPointerLock();};
  command('unbind e');
  function commitAnswer(id,proof){const observation=brain&&chapter.modal?collectShiftObservation(chapter.modal.target,chapter.modal.anchor,brain.snapshot(),gateNative):undefined;return chapter.answer(id,proof,observation??undefined);}
+ function quickTargets(){return brain?brain.snapshot().map(a=>({id:a.id,x:a.x,y:a.y,z:a.z,eye:1.35,range:2.8})):[];}
  function update(){
   const locked=document.pointerLockElement===canvas,visible=ready&&!modal;
   reticle.hidden=!visible||!locked;capture.hidden=!visible||locked;
-  const target=visible&&locked?chapter.candidate():null;prompt.hidden=!target;prompt.textContent=target?'E · '+target.description:'';body.dataset.shiftTarget=target?.id??'';
+  const target=visible&&locked?chapter.candidate():null,q=visible&&locked&&quickTrace?quickTrace.candidate(quickTargets()):null;prompt.hidden=!target&&!q;prompt.textContent=[target?'E · '+target.description:'',q?'F · обратиться':''].filter(Boolean).join('  /  ');body.dataset.shiftTarget=target?.id??'';body.dataset.shiftQuickTarget=q?.id??'';
   const state=chapter.state;
   goal.textContent=state.finished?'Смена завершена. Ваши решения сохранены.':state.decision?(state.used.ration?'Пройдите к выходу из сектора.':gateNative?'Пройдите через ворота к окну пайка.':'Открывается проход к окну пайка.') : !state.used.accept?'Подойдите к регистратору и получите временный наряд.':!state.used.listen&&!state.used['service-access']&&!state.used['read-rule']?'Выберите подход: поговорить с Иво, найти техника или прочитать регламент.':domain.options(state).length?'Исследуйте оставшиеся источники или продолжите выбранный путь.':'Источники найдены. Следующие предметные действия находятся в разработке.';
   journal.textContent='Наряд: '+(state.items.entrySlip?'получен':'ожидается')+' · факты '+state.facts.length+' · '+state.progress.credits+' кр. · '+state.progress.xp+' ОП · I — дело';
@@ -90,12 +93,14 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
  }
  function startBrain(){
   if(!brain)return;
+  quickTrace.motion=chapter.motion;
   if(npcProbe)command('hive_npc_probe 1');
   let last=performance.now(),rendered=0;
   const frame=now=>{
    if(now-last>=120){
     const dt=(now-last)/1000;last=now;
-    if(frozenNpc&&!modal&&(!chapter.pending||now-frozenAt>550))releaseNpc();
+    const ended=quickTalk.tick(now);if(ended){brain.freeze(ended,false);quickToast.hidden=true;}if(quickTrace.pending&&now-quickTrace.pending.at>550){quickTrace.cancel();if(!quickTalk.active)releaseNpc();}
+    if(frozenNpc&&!modal&&!quickTalk.active&&!quickTrace.pending&&(!chapter.pending||now-frozenAt>550))releaseNpc();
     const sample=shiftIntroSample(SHIFT_INTRO_DURATION,{skip:true}),player=chapter.motion.current(now);
     const actors=brain.tick(dt,{paused:document.hidden||journalOpen||pauseOpen,player});
     for(const a of actors){
@@ -118,12 +123,13 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
  }
  panel.show(chapter.state.facts.includes('panelRecordedSignal')?'matched':'idle');prefs.camera.resume();update();setTimeout(requestGate,0);
  body.dataset.shiftStoryReady='true';startBrain();
- return {onEngineLine(line){const m=npcProbe&&/HIVE_NPC_RENDER (\d+) ([^\n]+)/.exec(line);if(m){const a=m[2].trim().split(/\s+/).map(Number);if(a.length===5&&a.every(Number.isFinite)){nativeNpc[m[1]]={x:a[0]/36,y:a[2]/36,z:-a[1]/36,sequence:a[3],submitted:a[4],at:performance.now()};body.dataset.shiftNpcNative=JSON.stringify(nativeNpc);}}if(line.includes('HIVE_SHIFT_GATE_NATIVE')&&gateRequested&&!gateNative){gateNative=true;body.dataset.shiftGateNative='true';presentIvo();update();}if(chapter.observe(line))update();},handleKey(e){
+ return {onEngineLine(line){const m=npcProbe&&/HIVE_NPC_RENDER (\d+) ([^\n]+)/.exec(line);if(m){const a=m[2].trim().split(/\s+/).map(Number);if(a.length===5&&a.every(Number.isFinite)){nativeNpc[m[1]]={x:a[0]/36,y:a[2]/36,z:-a[1]/36,sequence:a[3],submitted:a[4],at:performance.now()};body.dataset.shiftNpcNative=JSON.stringify(nativeNpc);}}if(line.includes('HIVE_SHIFT_GATE_NATIVE')&&gateRequested&&!gateNative){gateNative=true;body.dataset.shiftGateNative='true';presentIvo();update();}if(chapter.observe(line))update();if(quickTrace){const r=quickTrace.resolve(line,quickTargets());if(r.status==='accepted'){const speech=quickTalk.start(r.target.id,chapter.state.memory,performance.now());if(speech){brain.freeze(speech.id,true,r.pose);quickToast.textContent=speech.line;quickToast.hidden=false;body.dataset.shiftQuickSpoken=speech.id;body.dataset.shiftQuickCount=String(Number(body.dataset.shiftQuickCount||0)+1);}else releaseNpc();}else if(r.status==='rejected')releaseNpc();}},handleKey(e){
    const code=e.code;if(e.type!=='keydown'||e.repeat)return false;
-   if(modal){if(code==='Escape'||journalOpen&&code==='KeyI'){dismiss();return true;}return MOVE_KEYS.includes(code)&&!(code==='Space'&&e.target.closest?.('button,summary'))||code==='KeyE';}
+   if(modal){if(code==='KeyF')return true;if(code==='Escape'||journalOpen&&code==='KeyI'){dismiss();return true;}return MOVE_KEYS.includes(code)&&!(code==='Space'&&e.target.closest?.('button,summary'))||code==='KeyE';}
    if(code==='KeyI'||code==='KeyJ'){openJournal();return true;}if(code==='Escape'){openPause();return true;}if(code==='KeyV'){prefs.camera.toggle();return true;}
    if(document.pointerLockElement!==canvas)return [...MOVE_KEYS,'KeyE'].includes(code)&&!(code==='Space'&&e.target===capture);
-   if(code==='KeyE'){const r=chapter.request();if(r){if(brain){releaseNpc();const id=chapter.pending?.target.id;if(brain.actors.some(a=>a.id===id)){frozenNpc=id;frozenAt=performance.now();brain.freeze(id);}}command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));}return true;}
+   if(code==='KeyF'&&quickTrace){if(chapter.pending||quickTrace.pending||quickTalk.active)return true;const r=quickTrace.request(quickTargets());if(r){const id=quickTrace.pending.target.id;if(!quickTalk.ready(id,performance.now())){quickTrace.cancel();return true;}releaseNpc();frozenNpc=id;frozenAt=performance.now();brain.freeze(id,true,quickTrace.pending.anchor);command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));}return true;}
+   if(code==='KeyE'){if(chapter.pending&&performance.now()-chapter.pending.at<500)return true;if(chapter.pending)chapter.interaction.cancel();if(quickTrace?.pending)quickTrace.cancel();if(quickTalk?.active){quickTalk.cancel();quickToast.hidden=true;}releaseNpc();const r=chapter.request();if(r){if(brain){releaseNpc();const id=chapter.pending?.target.id;if(brain.actors.some(a=>a.id===id)){frozenNpc=id;frozenAt=performance.now();brain.freeze(id,true,chapter.pending.anchor);}}command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));}return true;}
    return false;
  }};
 }

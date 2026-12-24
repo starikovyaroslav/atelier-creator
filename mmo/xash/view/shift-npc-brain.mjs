@@ -17,7 +17,7 @@ const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 export class ShiftNpcBrain{
  constructor(specs=SHIFT_NPCS){this.time=0;this.gateOpen=false;this.decision=null;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:0,speed:0,position:{...shiftNode(s.start)}}));}
  setDecision(decision,gateOpen){this.decision=['legal','witness'].includes(decision)?decision:null;this.gateOpen=Boolean(gateOpen);}
- freeze(id,value=true){const actor=this.actors.find(a=>a.id===id);if(actor)actor.frozen=value;}
+ freeze(id,value=true,look=null){const actor=this.actors.find(a=>a.id===id);if(actor){actor.frozen=value;if(value&&look&&Math.hypot(look.x-actor.position.x,look.z-actor.position.z)>.01)actor.yaw=Math.atan2(-(look.z-actor.position.z),look.x-actor.position.x)+Math.PI;}}
  target(a){if(a.id==='worker'&&this.decision==='witness'&&this.gateOpen)return{node:'ration',state:'admitted'};if(a.id==='worker'&&this.decision==='legal')return{node:'worker',state:'waiting-denied'};const t=this.time%120;return a.spec.plan.filter(x=>x.at<=t).at(-1)??a.spec.plan[0];}
  occupied(id,self){return this.actors.filter(a=>a!==self&&(a.node===id||a.next===id)).length;}
  edgeUsed(from,to,self){return this.actors.some(a=>a!==self&&a.next&&link(a.node,a.next)===link(from,to));}

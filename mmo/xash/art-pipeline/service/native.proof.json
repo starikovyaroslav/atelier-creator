@@ -1,0 +1,218 @@
+{
+  "status": "native-visual-route-pass-renderer-warning",
+  "failure": null,
+  "nativeMap": "hive_shift_vii_art",
+  "bspSha": "a269810c47be0e77412e39621e95bcbd3e71b89f0bd972469daca5507f3558e5",
+  "castManifestSha": "0c2e697ad32892d67ad14ba39e7fa9bdf641089893e1da4834974bfeca74ef97",
+  "loadedCast": [
+    "a_160e5e608a23da5af7ae.mdl",
+    "a_72e9a608a2be099e525c.mdl",
+    "a_ed9a30ffff29643ace28.mdl",
+    "a_079e37cb77c2b10fc3f5.mdl",
+    "a_a24465170a0a4b2956fd.mdl",
+    "a_61e575f24e9929a25cbe.mdl",
+    "a_785bc2cf5fc7d2124927.mdl"
+  ],
+  "query": "?shift-story=1&art-pass=1&cast=1&npc=1&npcProbe=1&quality=.6&debug=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1",
+  "viewport": {
+    "width": 1152,
+    "height": 648
+  },
+  "requests": [
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": "11451"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "size": "2998904"
+    },
+    {
+      "path": "/xash/shift/cast/a_a971bf7f7681c0d04648.mdl",
+      "status": 200,
+      "size": "920856"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": "11451"
+    },
+    {
+      "path": "/xash/shift/cast/a_72e9a608a2be099e525c.mdl",
+      "status": 200,
+      "size": "1442408"
+    },
+    {
+      "path": "/xash/shift/cast/a_160e5e608a23da5af7ae.mdl",
+      "status": 200,
+      "size": "1678932"
+    },
+    {
+      "path": "/xash/shift/cast/a_079e37cb77c2b10fc3f5.mdl",
+      "status": 200,
+      "size": "2076120"
+    },
+    {
+      "path": "/xash/shift/cast/a_ed9a30ffff29643ace28.mdl",
+      "status": 200,
+      "size": "1601832"
+    },
+    {
+      "path": "/xash/shift/cast/a_785bc2cf5fc7d2124927.mdl",
+      "status": 200,
+      "size": "963476"
+    },
+    {
+      "path": "/xash/shift/cast/a_a24465170a0a4b2956fd.mdl",
+      "status": 200,
+      "size": "1160204"
+    },
+    {
+      "path": "/xash/shift/cast/a_61e575f24e9929a25cbe.mdl",
+      "status": 200,
+      "size": "1539208"
+    }
+  ],
+  "frames": {
+    "spawn": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "service-wide": [
+      374.16,
+      -153.22,
+      36.03,
+      0,
+      76.21,
+      28,
+      1
+    ],
+    "service-material": [
+      435.53,
+      96.78,
+      36.03,
+      0,
+      76.21,
+      28,
+      1
+    ],
+    "service-steam": [
+      511.88,
+      78.03,
+      36.03,
+      0,
+      29.69,
+      28,
+      1
+    ]
+  },
+  "screenshots": {
+    "service-wide": "7248c0fd086bea03eecaec731d189bd2f45fcb59f38378dcd6b1581a7d3edae6",
+    "service-material": "5a7826f7c55101ec86c8136e26a6620199d7481cd7a81021a4b53d0e42022915",
+    "service-steam": "dcd224ca46ce53da290f1dd7fd5949fd468ee443b3c8891b62ba54f5aaeecd56"
+  },
+  "vfx": {
+    "service-wide": {
+      "puffs": [
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          16,
+          3
+        ],
+        [
+          17,
+          3
+        ]
+      ],
+      "shafts": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "fog": [
+        1
+      ]
+    },
+    "service-material": {
+      "puffs": [
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          3
+        ],
+        [
+          17,
+          3
+        ],
+        [
+          18,
+          3
+        ]
+      ],
+      "shafts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "fog": [
+        1
+      ]
+    },
+    "service-steam": {
+      "puffs": [
+        [
+          15,
+          2
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          9,
+          2
+        ],
+        [
+          11,
+          2
+        ]
+      ],
+      "shafts": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "fog": [
+        1
+      ]
+    }
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "renderWarnings": 1,
+  "warnings": [
+    "[16:22:57] OpenGL Error: GL_INVALID_ENUM while uploading *default [2D]"
+  ],
+  "pointerRecoveries": 0
+}

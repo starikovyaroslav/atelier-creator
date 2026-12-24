@@ -1,0 +1,28 @@
+{
+  "scope": "source-only draft, not compiled or native-tested",
+  "baseMapSha256": "e6b2a2ae158ae210b379fbda4c33cd1de64d20e3223483c741d8911d6d828e4e",
+  "draftMapSha256": "77eaf837d4a34c6fe33d92fba10545cd93d543c44075104e4c83522f5f6ecd8b",
+  "worldAndSolidDetailExact": true,
+  "originalArtDetailRetained": true,
+  "allNewBrushesNoClipGroup": true,
+  "doorAndSpawnExact": true,
+  "lightsBefore": 67,
+  "lightsDraft": 72,
+  "newPrintTextures": [
+    [
+      "VII_SVC_SIGN",
+      384,
+      128
+    ],
+    [
+      "VII_SVC_DIAL",
+      192,
+      192
+    ],
+    [
+      "VII_SVC_TAG",
+      160,
+      192
+    ]
+  ]
+}

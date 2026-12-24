@@ -1,0 +1,216 @@
+{
+  "method": "BSP face texture names and baked RGB lightmap sample summaries; not display luminance or native visual proof",
+  "intake": {
+    "VII_INLAY": {
+      "faces": 46,
+      "luxelSamples": 2290,
+      "meanRGB": [
+        161.0,
+        156.2,
+        136.8
+      ],
+      "minRGB": [
+        74,
+        81,
+        72
+      ],
+      "maxRGB": [
+        188,
+        188,
+        188
+      ]
+    },
+    "VII_SLIPS": {
+      "faces": 2,
+      "luxelSamples": 280,
+      "meanRGB": [
+        188,
+        168.0,
+        130.4
+      ],
+      "minRGB": [
+        188,
+        167,
+        129
+      ],
+      "maxRGB": [
+        188,
+        169,
+        132
+      ]
+    },
+    "VII_LINE": {
+      "faces": 4,
+      "luxelSamples": 217,
+      "meanRGB": [
+        122.6,
+        182.0,
+        183.8
+      ],
+      "minRGB": [
+        86,
+        173,
+        138
+      ],
+      "maxRGB": [
+        188,
+        188,
+        188
+      ]
+    },
+    "VII_STACK": {
+      "faces": 4,
+      "luxelSamples": 217,
+      "meanRGB": [
+        188,
+        135.8,
+        87.8
+      ],
+      "minRGB": [
+        188,
+        122,
+        69
+      ],
+      "maxRGB": [
+        188,
+        176,
+        141
+      ]
+    }
+  },
+  "service": {
+    "VII_SVC_DIAL": {
+      "faces": 3,
+      "luxelSamples": 420,
+      "meanRGB": [
+        112.8,
+        169.1,
+        187.8
+      ],
+      "minRGB": [
+        111,
+        168,
+        167
+      ],
+      "maxRGB": [
+        128,
+        188,
+        188
+      ]
+    },
+    "VII_SVC_TAG": {
+      "faces": 3,
+      "luxelSamples": 183,
+      "meanRGB": [
+        187.8,
+        157.2,
+        110.2
+      ],
+      "minRGB": [
+        156,
+        147,
+        96
+      ],
+      "maxRGB": [
+        188,
+        188,
+        161
+      ]
+    },
+    "VII_SVC_SIGN": {
+      "faces": 2,
+      "luxelSamples": 280,
+      "meanRGB": [
+        170.4,
+        178.2,
+        151.6
+      ],
+      "minRGB": [
+        131,
+        161,
+        115
+      ],
+      "maxRGB": [
+        188,
+        188,
+        175
+      ]
+    },
+    "VII_INLAY": {
+      "faces": 46,
+      "luxelSamples": 2290,
+      "meanRGB": [
+        161.1,
+        156.3,
+        136.8
+      ],
+      "minRGB": [
+        75,
+        81,
+        72
+      ],
+      "maxRGB": [
+        188,
+        188,
+        188
+      ]
+    },
+    "VII_SLIPS": {
+      "faces": 2,
+      "luxelSamples": 280,
+      "meanRGB": [
+        188,
+        168.0,
+        130.4
+      ],
+      "minRGB": [
+        188,
+        167,
+        129
+      ],
+      "maxRGB": [
+        188,
+        169,
+        132
+      ]
+    },
+    "VII_LINE": {
+      "faces": 4,
+      "luxelSamples": 217,
+      "meanRGB": [
+        121.6,
+        181.8,
+        184.1
+      ],
+      "minRGB": [
+        85,
+        173,
+        139
+      ],
+      "maxRGB": [
+        188,
+        188,
+        188
+      ]
+    },
+    "VII_STACK": {
+      "faces": 5,
+      "luxelSamples": 233,
+      "meanRGB": [
+        188.0,
+        135.8,
+        87.9
+      ],
+      "minRGB": [
+        185,
+        122,
+        69
+      ],
+      "maxRGB": [
+        188,
+        176,
+        141
+      ]
+    }
+  }
+}

@@ -12,14 +12,15 @@ from build_material_lab import miptex
 ROOT=Path(__file__).resolve().parent
 LAYOUT=ROOT/'view/shift-vii-layout.json'
 MATS=('AT_STONE','AT_STEEL','AT_FLOOR','AT_PAINT','AT_BRASS','AT_LIGHT','AT_COOL','AT_RAIL')
-def generate(out,materials,story=False,art=False,reconstruction=False,industrial=False):
+def generate(out,materials,story=False,art=False,reconstruction=False,industrial=False,shrine=False):
+    if shrine and not industrial:raise ValueError("Shrine art requires industrial reconstruction")
     if industrial and not reconstruction:raise ValueError('Industrial props require reconstruction')
     if reconstruction and not art:raise ValueError("Reconstruction requires art")
     subprocess.run(['node',str(ROOT/'validate_zone.mjs'),str(LAYOUT)],check=True)
     l=json.loads(LAYOUT.read_text());map_name="hive_shift_vii_art" if art else "hive_shift_vii_story" if story else l["map"];out.mkdir(parents=True,exist_ok=True)
     declared=json.loads((materials/'manifest.json').read_text());hashes={f['name']:f['sha256'] for entry in declared for f in entry['files']}
     chunks=[];entries=[];pos=12
-    for name in (MATS+('AT_RIB','AT_ARCHIVE','AT_SERVICE','AT_MARK','AT_FABRIC','AT_GRATE','AT_IRON') if art else MATS):
+    for name in ((MATS+('AT_RIB','AT_ARCHIVE','AT_SERVICE','AT_MARK','AT_FABRIC','AT_GRATE','AT_IRON') if art else MATS)+ (('AT_MARBLE','AT_MOSAIC','AT_MEDIEVAL') if shrine else ())):
         p=materials/(name+'.tga');raw=p.read_bytes()
         if hashlib.sha256(raw).hexdigest()!=hashes[p.name]:raise ValueError('Unverified material '+name)
         data=miptex(name,Image.open(p).convert('RGB'));chunks.append(data);entries.append(pack('<iiiBBH16s',pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
@@ -29,7 +30,13 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
     # Sealed space with one continuous ground floor; landmark arch and
     # side galleries at different heights. Real native hulls, no teleport.
     if art:
-        for lo,hi,material in [(-19,-6.2,'AT_FLOOR'),(-6.2,6.2,'AT_GRATE'),(6.2,19,'AT_FLOOR')]:B([lo,hi],[-29,29],[-1,0],material)
+        for lo,hi,material in [(-19,-6.2,'AT_FLOOR'),(-6.2,6.2,'AT_GRATE'),(6.2,19,'AT_FLOOR')]:
+            if shrine and material=='AT_GRATE':
+                # Coplanar procession mosaic and flanking industrial deck;
+                # no lip, collision protrusion, or fake overlay.
+                for a,b in [(-29,.25),(6.3,29)]:B([lo,hi],[a,b],[-1,0],material)
+                for a,b,mat in [(lo,-2.4,material),(-2.4,2.4,'AT_MOSAIC'),(2.4,hi,material)]:B([a,b],[.25,6.3],[-1,0],mat)
+            else:B([lo,hi],[-29,29],[-1,0],material)
     else:B([-19,19],[-29,29],[-1,0],'AT_FLOOR')
     B([-19,19],[-29,29],[16,17],'AT_STEEL')
     for x in ([-19,-18],[18,19]):B(x,[-29,29],[0,16])
@@ -406,7 +413,7 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
             if industrial:
                 # Real CC0 Gothic sculpture, physically supported inside
                 # the shrine bay, clear of both native side routes.
-                B([-5.67,-3.85],[-7.54,-5.73],[0,.69],'AT_RIB')
+                B([-5.67,-3.85],[-7.54,-5.73],[0,.69],'AT_MARBLE' if shrine else 'AT_RIB')
                 B([-5.76,-3.76],[-7.62,-5.64],[.69,.82],'AT_BRASS')
                 B([-5.53,-3.99],[-7.43,-5.92],[.82,2.50],'CLIP')
                 B([-5.47,-4.04],[-7.56,-7.38],[2.54,2.66],'AT_LIGHT')
@@ -415,6 +422,30 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
                 B([15.51,17.09],[10.24,11.30],[0,1.38],'CLIP')
                 for x,z in ((16.85,12.25),(6.02,22.35),(16.0,-11.9),(16.0,-20.3)):
                     B([x-.305,x+.305],[z-.305,z+.305],[0,.93],'CLIP')
+                if shrine:
+                    # High masonry tracery and real raised, layered plinths in
+                    # the sealed bulkhead above/behind the existing landmarks.
+                    # Nothing projects into the ground navigation crossings.
+                    for x in (-4.88,4.88):
+                        B([x-1.36,x+1.36],[-7.86,-7.66],[7.32,11.15],'AT_MEDIEVAL')
+                        for sign in (-1,1):
+                            col=x+sign*1.20
+                            B([col-.095,col+.095],[-7.70,-7.44],[7.34,9.38],'AT_MARBLE')
+                            B([col-.16,col+.16],[-7.65,-7.38],[7.34,7.52],'AT_BRASS')
+                        detail.extend(arch(-7.52,[(x-1.20,9.28),(x-.83,9.98),(x,10.93),(x+.83,9.98),(x+1.20,9.28)],.14,.19,'AT_MARBLE'))
+                        B([x-.06,x+.06],[-7.64,-7.44],[7.5,10.33],'AT_BRASS')
+                    for x in (-3.04,3.04):
+                        B([x-.11,x+.11],[-7.65,-7.30],[4.36,8.45],'AT_MARBLE')
+                        for y in (4.36,5.20,7.27,8.30):B([x-.19,x+.19],[-7.62,-7.27],[y,y+.14],'AT_BRASS')
+                    # Beveled dark masonry backdrop immediately behind the
+                    # narrow Gothic statue without covering the model.
+                    B([-5.62,-3.92],[-7.74,-7.64],[.84,3.20],'AT_MEDIEVAL')
+                    detail.extend(arch(-7.50,[(-5.60,2.25),(-5.33,2.82),(-4.77,3.33),(-4.22,2.82),(-3.94,2.25)],.10,.1,'AT_MARBLE'))
+                    # Lamps under the pillars, placed above player height.
+                    for side,z in ((-1,3.40),(1,4.25),(-1,10.95),(1,11.45)):
+                        x=side*6.45
+                        B([x-.13,x+.13],[z-.35,z+.35],[2.9,3.08],'AT_STEEL')
+                        B([x-.095,x+.095],[z-.26,z+.26],[2.92,3.0],'AT_LIGHT')
 
     world.append('}')
     if detail:world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"',*detail,'}']
@@ -456,6 +487,15 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
               ((-13,3,6.4),(-12,.3,3),'130 195 195',1000),
               ((14,-3,5.1),(14,-3.9,0),'122 220 201',1150),
               ((-4,-15,5.5),(-4,-15,0),'255 203 125',1200)]
+        if shrine:
+            # Practicals set a deliberately warm shrine against cool work
+            # galleries: small visible fixtures, not globally lifting grey.
+            lights=[(x,z,y,c,round(p*.72) if -8<z<14 and abs(x)<6 else p) for x,z,y,c,p in lights]
+            spots += [((-4.7,-4.3,4.1),(-4.75,-6.4,1.55),'255 197 112',2850),
+                      ((-3.9,-3.7,5.4),(-4.8,-7.55,9.45),'236 172 89',1850),
+                      ((4.3,-3.6,5.4),(4.8,-7.55,9.45),'158 206 242',1400),
+                      ((-5.95,3.4,2.88),(-4.8,3.4,.05),'255 187 87',700),
+                      ((5.95,4.25,2.88),(4.8,4.25,.05),'187 222 248',640)]
         for i,(origin,target,color,power) in enumerate(spots):
             name='shift_spot_'+str(i)
             world.append(entity('info_target',targetname=name,origin=' '.join(map(str,point(*target)))))
@@ -480,4 +520,4 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
 def compile_map(out,tools,story=False,art=False):
     for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_art.map' if art else 'hive_shift_vii_story.map' if story else 'hive_shift_vii_r1.map'],cwd=out,check=True)
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');ap.add_argument('--reconstruction',action='store_true');ap.add_argument('--industrial',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art,a.reconstruction,a.industrial);compile_map(a.output,a.tools,a.story,a.art)
+    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');ap.add_argument('--reconstruction',action='store_true');ap.add_argument('--industrial',action='store_true');ap.add_argument('--shrine',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art,a.reconstruction,a.industrial,a.shrine);compile_map(a.output,a.tools,a.story,a.art)

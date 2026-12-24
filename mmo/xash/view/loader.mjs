@@ -259,11 +259,11 @@ async function start(load){
   for(const [name,data] of Object.entries(files))write(fs,'/rodir/'+clean(name),data);
   if(appearance){const player=asPlayerModel(appearance.bytes);write(fs,'/rodir/valve/models/player.mdl',player);write(fs,'/rodir/valve/models/player/hive/hive.mdl',player);if(bridgeRequested)write(fs,'/rodir/valve/models/hive/local.mdl',appearance.bytes);if(shiftArtRequested)write(fs,'/rodir/valve/models/hive/hive_player.mdl',appearance.bytes);document.body.dataset.avatar=appearance.state.head;}
   if(spaceRequested&&params.get('materials')!=='0'){loadMark('textures-start');
-   const materials=shiftArtRequested?SHIFT_MATERIALS:arrakisRequested?['AR_SAND','AR_ROCK','AR_PLASTER','AR_COPPER','AR_DARK']:labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL'];
+   const materials=shiftArtRequested?(params.get('shrineArt')==='1'?[...SHIFT_MATERIALS,'AT_MARBLE','AT_MOSAIC','AT_MEDIEVAL']:SHIFT_MATERIALS):arrakisRequested?['AR_SAND','AR_ROCK','AR_PLASTER','AR_COPPER','AR_DARK']:labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL'];
    const textures=materials.flatMap(name=>((name==='LAB_SIGNAL'||name==='AT_LIGHT'||name==='AT_COOL')?['','_normal','_luma']:['','_normal']).filter(suffix=>suffix!=='_normal'||params.get('normals')!=='0').map(suffix=>name+suffix+'.tga'));
    const packed=shiftArtRequested&&assetGate&&params.get('pack')==='1'&&params.get('normals')!=='0'?await loadShiftMaterialPack(assetGate,bytes):null;
    document.body.dataset.materialTransport=packed?'verified-pack':'individual';
-   await batches(textures,async file=>{const data=packed?packed[file]:await bytes(new URL(shiftArtRequested?'../shift/materials/'+file:arrakisRequested?'../worlds/arrakis/basin/materials/'+file:'../'+(labRequested?'lab':'atrium')+'/materials/'+file,import.meta.url));
+   await batches(textures,async file=>{const data=packed?.[file]??await bytes(new URL(shiftArtRequested?'../shift/materials/'+file:arrakisRequested?'../worlds/arrakis/basin/materials/'+file:'../'+(labRequested?'lab':'atrium')+'/materials/'+file,import.meta.url));
     if(data.length>4*1024*1024)throw Error('Слишком большая текстура '+file);
     write(fs,'/rodir/valve/materials/maps/'+mapName+'.bsp/'+file,data);
    });

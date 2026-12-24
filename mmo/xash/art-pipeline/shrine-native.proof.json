@@ -1,0 +1,195 @@
+{
+  "status": "pass",
+  "scope": "Real native shrine materials and lamp/geometry, not final artistic acceptance. Route retest of this particular variant still pending.",
+  "bspSha256": "00a33ea7b7014c81d702ecb8eab2487d6dd6caa347573db14f67a543f4f735ae",
+  "runtimeSha256": "1bf25d551ad438d738dcdbe55697170b92eadf950501a8d687ab1d7f8f4d8f68",
+  "reportSha256": "46da2050bd5a0799f9ba580b4218114fa89000893cfa9bad798e7f89d03661d5",
+  "camera": [
+    0,
+    -579,
+    36.03,
+    0,
+    90,
+    28,
+    1
+  ],
+  "requests": [
+    {
+      "url": "/xash/shift/materials/AT_STONE.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_STONE_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_STEEL.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_STEEL_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_PAINT.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_PAINT_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_BRASS_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_BRASS.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_FLOOR.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_FLOOR_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_RAIL.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_RAIL_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_GLASS.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_GLASS_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_FABRIC.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_FABRIC_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_LIGHT_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_LIGHT.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_COOL.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_LIGHT_luma.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_COOL_luma.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_RIB.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_COOL_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_RIB_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_ARCHIVE.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_ARCHIVE_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_SERVICE.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_SERVICE_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_MARK_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_MARK.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_GRATE.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_GRATE_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_IRON_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_IRON.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_MARBLE_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_MARBLE.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_MOSAIC_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_MEDIEVAL.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_MEDIEVAL_normal.tga",
+      "status": 200
+    },
+    {
+      "url": "/xash/shift/materials/AT_MOSAIC.tga",
+      "status": 200
+    }
+  ],
+  "normalLoadEvents": [
+    "[08:05:40] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MARBLE_normal.tga",
+    "[08:05:40] Looking for maps/hive_shift_vii_art.bsp:AT_MARBLE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MARBLE.tga)",
+    "[08:05:40] Looking for maps/hive_shift_vii_art.bsp:AT_MARBLE_luma tex replacement...MISS (not found)",
+    "[08:05:40] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MEDIEVAL_normal.tga",
+    "[08:05:40] Looking for maps/hive_shift_vii_art.bsp:AT_MEDIEVAL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MEDIEVAL.tga)",
+    "[08:05:40] Looking for maps/hive_shift_vii_art.bsp:AT_MEDIEVAL_luma tex replacement...MISS (not found)",
+    "[08:05:40] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MOSAIC_normal.tga",
+    "[08:05:40] Looking for maps/hive_shift_vii_art.bsp:AT_MOSAIC tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MOSAIC.tga)",
+    "[08:05:40] Looking for maps/hive_shift_vii_art.bsp:AT_MOSAIC_luma tex replacement...MISS (not found)"
+  ],
+  "shots": {
+    "plaza.png": "8a2e8e4cda4976d4e88bcbe543e6511c9c7ca71918d83072dd2736e01e5fa4d8",
+    "shrine-close.png": "f102214cf980972730e817aea7ee603f94f3718b15a385ad6e4aa1740bd7e251",
+    "entry.png": "6b17bc3b9d2c0506e05c54e4cba58032d98a949f27cc637ddaecc89ad5d5dbdc"
+  },
+  "errors": []
+}

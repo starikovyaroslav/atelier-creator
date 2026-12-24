@@ -1048,3 +1048,21 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   deploy/verification with archived v13 fallback, delivery to owner.
   See HIVE_RELEASE_CANDIDATE.md for launch, reproduction and honest scope:
   no hardware RTX test or human content duration yet. No public release.
+
+### Final v23 exact native Arrakis QA · 24 Dec 01:56 UTC
+- **PASS** `hive-v23-test-arrakis/report.json`, candidate runtime source
+  `e190b91e2f3e80b9111f2e07961ea38f2f9975d3`: full shade/community route,
+  native scene with all 9 segments and 813 camera updates, native visual
+  dust confirmed, updated original sandstone and distinct desert NPCs,
+  actual settings/FOV input, journal with native hull marker, finish/
+  Continue, explicit two-click new expedition reset without modifying
+  Hive save, no JS errors/external requests/sockets. Software engine
+  sample 17.99 ms mean / 32.00 ms p95 at 720×480; not an RTX result.
+- Manifest 324 files, 111318034 bytes, 72 nested hashes verified, SHA256
+  `7d2112fc851465506dfa1fe7cf9374562e2cd004e93d0c66adf10a65d632c74c`.
+  New package verifier checks all 6 actual BSPs and lumps, WASM signatures,
+  both launch links, 10 native avatar styles, normals, sky, worm and
+  licence notices. Exact package staged locally in Site checkout without
+  publishing; active owner-only Site still v13, archived rollback
+  version verified. Wait for current v23 Hive chain & direct/skip replay;
+  correct any reproducible issue, use current exact package only.

@@ -1,11 +1,11 @@
 // Actual weighted-format fixture native render through existing Xash WASM.
 // No animation quality acceptance; the original worker motion is unchanged.
 import {chromium} from '@playwright/test';import assert from 'node:assert/strict';import {mkdir,writeFile} from 'node:fs/promises';
-const base=process.env.HIVE_SOLO_URL,out=process.env.HIVE_ARRIVAL_ARTIFACTS,model='a_23e7918a1cfb9f19d5ef';await mkdir(out,{recursive:true});
-const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});const p=await b.newPage({viewport:{width:1280,height:720}}),errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():(external.push(r.request().url()),r.abort()));
+const base=process.env.HIVE_SOLO_URL,out=process.env.HIVE_ARRIVAL_ARTIFACTS,model=process.env.HIVE_CAST_MODEL||'a_23e7918a1cfb9f19d5ef';await mkdir(out,{recursive:true});
+const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});const p=await b.newPage({viewport:{width:Number(process.env.HIVE_WIDTH||1280),height:Number(process.env.HIVE_HEIGHT||720)}}),errors=[],external=[];p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():(external.push(r.request().url()),r.abort()));
 const pose=()=>p.evaluate(()=>document.body.dataset.nativePose.split(',').map(Number));
 try{
- await p.goto(new URL('/xash/?shift-story=1&art-pass=1&cast=1&npc=1&npcProbe=1&quality=0.6&debug=1',base).href);await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true',{},{timeout:120000});
+ await p.goto(new URL('/xash/?shift-story=1&art-pass=1&cast=1&npc=1&npcProbe=1&quality='+Number(process.env.HIVE_QUALITY||.6)+'&debug=1',base).href);await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true',{},{timeout:120000});
  await p.waitForFunction(m=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+m+'.mdl'),model,{timeout:15000});await p.locator('.fps-capture').click();await p.waitForFunction(()=>document.pointerLockElement===document.querySelector('canvas'));
  // Approach stationary/queue worker using actual native keys. The renderer
  // logs per-actor successful submission, not just a model load.

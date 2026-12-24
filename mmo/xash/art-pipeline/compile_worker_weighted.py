@@ -1,0 +1,43 @@
+"""Prepare exact source QC for pinned upstream pxstudiomdl and validate its
+weighted v10 output. Uses existing tool, not another model binary encoder."""
+import argparse,json,pathlib,subprocess,struct,hashlib
+MAPPING=[('idle','Idle_Loop',1),('walk','Walk_Loop',1),('run','Jog_Fwd_Loop',1),('gesture','Idle_Talking_Loop',1),('crouch','Crouch_Fwd_Loop',1),('crouch_idle','Crouch_Idle_Loop',1),('hop','Jump_Start',0),('leap','Jump_Loop',1),('fall','Jump_Loop',1),('land','Jump_Land',0),('kneel','Fixing_Kneeling',1),('work','Interact',1),('listen','Idle_Talking_Loop',1),('turn','Idle_Loop',1),('sit','Sitting_Idle_Loop',1),('rise','Sitting_Exit',0),('sitdown','Sitting_Enter',0)]
+def sh(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def compile(root,compiler,parts=False):
+ root=root.resolve();r=json.loads((root/'clean-report.json').read_text())
+ clips={a['source']:a for a in r['clips']};assert r['status']=='pass'
+ fps=int(clips['Walk_Loop']['fps'])
+ qc=['$modelname "worker-weighted.mdl"','$cd "."','$cdtexture "."','$scale 36.0','$origin 0 0 0 90','$boneweights','$bbox -18 -18 0 18 18 66','$cbox -28 -28 0 28 28 72','$eyeposition 0 0 60']
+ if parts:
+  for j,part in enumerate(json.loads((root/'parts-report.json').read_text())):qc.append(f'$body "part{j}" "{part["file"]}"')
+ else:qc.append('$body "worker" "worker-reference.glb"')
+ for name,clip,loop in MAPPING:
+  a=clips[clip];assert a['fps']==fps
+  qc.append(f'$sequence "{name}" "clean/{a["file"]}" fps {fps}'+(' loop' if loop else ''))
+ (root/'worker-weighted.qc').write_text('\n'.join(qc)+'\n')
+ result=subprocess.run([str(compiler.resolve()),'worker-weighted.qc'],cwd=root,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+ (root/'compile.log').write_bytes(result.stdout);result.check_returncode()
+ p=root/'worker-weighted.mdl';b=p.read_bytes();i=lambda o:struct.unpack_from('<i',b,o)[0]
+ assert b[:4]==b'IDST' and i(4)==10 and i(72)==len(b)
+ assert i(136)&0xC0000000==0xC0000000 and 1<i(140)<128 and i(164)==17 and i(172)==1
+ seq=[]
+ for k,(name,clip,loop) in enumerate(MAPPING):
+  o=i(168)+k*176;n=b[o:o+32].split(b'\0')[0].decode()
+  f=struct.unpack_from('<f',b,o+32)[0];frames=i(o+56);duration=(frames-1)/f
+  expected=clips[clip]['duration']
+  assert n==name and abs(duration-expected)<=.1,(n,duration,expected)
+  seq.append({'index':k,'name':n,'source':clip,'fps':f,'frames':frames,'duration':duration})
+ weighted=0;total=0;pbase=i(208)
+ for k in range(i(204)):
+  bp=pbase+k*76
+  for j in range(i(bp+64)):
+   m=i(bp+72)+j*112;n=i(m+80);w=i(m+104)
+   assert w>0 and n<=16384
+   for v in range(n):
+    r=struct.unpack_from('<4B4b',b,w+v*8);assert 253<=sum(r[:4])<=257 and all(-1<=x<i(140) for x in r[4:]);assert all((x==-1 and weight==0) or x>=0 for x,weight in zip(r[4:],r[:4]))
+    weighted+=sum(x>=0 for x in r[4:])>1;total+=1
+ assert weighted>total*.1
+ result={'status':'pass','mdlSha256':sh(p),'bytes':len(b),'bones':i(140),'sequences':seq,'vertices':total,'multiweightVertices':weighted,'flags':hex(i(136)&0xffffffff),'bodyParts':i(204),'compilerSha256':sh(compiler),'note':'Actual weighted body and source retargeted animations; turn still fallback idle until real turn clip.'}
+ (root/'compile-report.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('root',type=pathlib.Path);p.add_argument('compiler',type=pathlib.Path);p.add_argument('--parts',action='store_true');a=p.parse_args();compile(a.root,a.compiler,a.parts)

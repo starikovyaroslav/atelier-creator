@@ -152,3 +152,34 @@ positions and source weight sets, barycentric clothing reference
 transfer, stock Blender decimation and GLTF exporter, one weighted skin.
 53 bones, no physics alteration. Retarget/clip cleanup/native proof
 underway; don't claim visual quality yet.
+
+### Real MakeHuman skin and imported UAL native candidate
+The actual authorized worker was captured with original wardrobe/source
+references. Official MakeHuman CC0 default rig and weight data, pinned blobs
+b02cbecae00143856410d7561adf006d83bf9b3e and
+66185806afacf87749be8e5cf6dbf66496b2a6b0, were used in Blender 4.3.2.
+Retained 53-bone skeleton, original source skin/garment transfer, established
+Retarget Bake addon (garedfrost/blender-retarget-bake, pin
+9c9ae414ae9896dfc08c564ae6bdfb14e36f324e), professionally authored UAL
+actions. 14 actual source clips produce 17 Studio ABI sequences; exact
+SCENE export preserves clip duration (walk 33 frames / 24 FPS / 1.333s).
+Measured gait stride 1.42m per cycle. Turn is explicitly still an idle
+fallback, not accepted. Close-up Blender review identified hand posing
+as another quality risk, to be corrected before signoff.
+
+Built established PrimeXT pxstudiomdl compiler from pinned
+a17cb63cd8e7d77af941fe4650f9a1c10e9f5c45 (GPL tool, offline only),
+cgltf 360db1a95480fe102ae9c69b27c5d101167ff5ba, miniz
+293d4db1b7d0ffee9756d035b9ac6f7431ef8492. Initial one-body 2.93MB
+candidate ca4d4fc5b6994c42e11e42e602910838de7b1e7e986251559c76d9ac966e6d57
+failed native browser startup at 1080p and 720p. Use actual Blender
+per-material body parts and 256px texture limits for compatibility;
+8 body parts, 6,733 Studio vertices, 3,027 with blended weights,
+53 bones, 17 sequences, 1,099,948 bytes, native flags 0xc0000000.
+Bounded candidate SHA256
+a3b5eedaccc5d028b93550a3ea4bdfeb8ca4eabbd3111cd7fd244a89114b6426.
+Actual native log records this exact model load AND successful worker render
+submissions in the existing WASM world. This is not yet appearance or
+locomotion signoff: the full screenshot and playback gates are separate.
+The opt-in loader validates larger weighted format metadata; all original
+cast assets and stable release remain unchanged.

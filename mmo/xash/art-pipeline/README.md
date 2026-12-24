@@ -19,3 +19,8 @@ from CC0 UAL, not new procedural curves. Capture original worker
 source from the authorized Atelier site with capture_worker_source.mjs,
 then produce Blender rig/GLB clips with rig_worker_blender.py and
 export_worker_active_clips.py. Inspect clip duration after export.
+
+For the bounded native candidate (tested with the original WASM):
+`blender -b -t 3 --python mmo/xash/art-pipeline/export_worker_parts.py -- /path/retarget`
+`python mmo/xash/art-pipeline/compile_worker_weighted.py /path/retarget /path/pxstudiomdl --parts`
+Do not publish this candidate before the actual native visual/animation gates.

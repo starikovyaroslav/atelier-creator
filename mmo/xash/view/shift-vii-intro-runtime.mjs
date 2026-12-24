@@ -2,6 +2,7 @@
 import {SHIFT_INTRO_DURATION,shiftIntroSample} from './shift-vii-intro.mjs';
 import {actorRoster} from './zone-contract.mjs';
 import {actorAnimation} from './arrival-ambient.mjs';
+import {validateCastBytes} from './shift-cast-policy.mjs';
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT} from './native-movement-profile.mjs';
 import layout from './shift-vii-layout.json' with {type:'json'};
 const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
@@ -20,10 +21,11 @@ export async function playShiftIntro(engine,canvas,{reduced=false,resume=false,a
    if(!item)throw Error('Нет модели '+style);
    const bytes=readBytes?await readBytes(base+item.file):new Uint8Array(await fetch(base+item.file).then(r=>{if(!r.ok)throw Error('Нет модели '+style);return r.arrayBuffer();}));
    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
-   if(bytes.length>2**21||hash!==item.sha||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');
-   return{style,item,bytes};
+   if(hash!==item.sha)throw Error('Модель не прошла контроль');
+   const policy=validateCastBytes(item,bytes,{artCast});
+   return{style,item,bytes,policy};
   }));
-  for(const {style,item,bytes} of loaded){fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);if(artCast){const d=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),h=(d.getFloat32(108,true)-d.getFloat32(96,true))/36;strides.set(style,Math.max(.65,Math.min(.96,.8*h/1.8)));}}
+  for(const {style,item,bytes,policy} of loaded){fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);if(artCast){strides.set(style,policy.stride);if(policy.weighted)body.dataset.shiftWeightedCast=(body.dataset.shiftWeightedCast||'')+style+':'+policy.stride+';';}}
  }
 
  function draw(sample,t){

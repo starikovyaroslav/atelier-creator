@@ -312,3 +312,7 @@ body.shift-production .fps-use{border:0;border-bottom:1px solid #c8af75;backgrou
 body.shift-production .shift-quick-toast{border-radius:0;bottom:14%}
 @media(max-width:720px){body.shift-production #launch{padding:18px;justify-content:center}body.shift-production .arrival-hud{max-width:75vw;top:56px}.shift-title-sub{margin:6px 0 12px}}
 .shift-title-keys{font:11px/1.6 system-ui;color:#a3b5b1;border-top:1px solid #59645e;margin:12px 0 0;padding-top:10px}
+.shift-map-panel{padding:12px;border:1px solid #5e6e69;background:#151f24;margin-top:10px}
+.shift-map-panel h3{margin:0 0 8px;font-size:15px;color:#dec994}
+.shift-map-panel svg{display:block;width:min(100%,240px);height:250px;margin:auto;background:#0c161c;border:1px solid #42534f}
+.shift-map-note{font-size:12px;line-height:1.45;color:#b6c7c1;margin:8px 0 0}

@@ -1,5 +1,6 @@
 // Shift VII onboarding: a real native trace opens one grounded conversation
 // or inspection. Only fully implemented verbs are exposed during R1.04/05.
+import {shiftAreaAt} from './shift-map.mjs';
 import {shiftGoal} from './shift-ui.mjs';
 import {createShiftScene} from './shift-scene-director.mjs';
 import {dialoguePlan,createDialogueFocus} from './shift-dialogue-director.mjs';
@@ -40,7 +41,7 @@ const lines={
 export async function createShiftRuntime(engine,canvas,{storage=localStorage,presenter=null,origin=null,npc=false,npcProbe=false,art=false,cinematic=false,fresh=false,presentation=false}={}){
  const body=document.body,command=c=>engine.em.command(c),saved=fresh?{status:'empty'}:readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
- const panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine,{onApply:s=>{if(art)engine.em.command('hive_shift_fx '+(s.atriumEffects?'1':'0'));}}),brain=npc&&presenter?new ShiftNpcBrain(presenter.artCast?SHIFT_ART_NPCS:undefined):null;let frozenNpc=null,frozenAt=0,dialogueFocus=null;const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
+ const panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine,{onApply:s=>{if(art)engine.em.command('hive_shift_fx '+(s.atriumEffects?'1':'0'));}}),brain=npc&&presenter?new ShiftNpcBrain(presenter.artCast?SHIFT_ART_NPCS:undefined):null;let frozenNpc=null,frozenAt=0,dialogueFocus=null;const visitedAreas=new Set();const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
  const rationIndicator=brain?await loadShiftRation(engine):null;
  let chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false,scene=null,rationPresented=!!saved.state?.used.ration;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');
@@ -74,7 +75,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
   const locked=document.pointerLockElement===canvas,visible=ready&&!modal;
   reticle.hidden=!visible||!locked;capture.hidden=!visible||locked;
   const target=visible&&locked?chapter.candidate():null,q=visible&&locked&&quickTrace?quickTrace.candidate(quickTargets()):null;prompt.hidden=!target&&!q;prompt.textContent=[target?'E · '+target.description:'',q?'F · обратиться':''].filter(Boolean).join('  /  ');body.dataset.shiftTarget=target?.id??'';body.dataset.shiftQuickTarget=q?.id??'';
-  const state=chapter.state;
+  const state=chapter.state;const position=chapter.motion.current(performance.now());const area=shiftAreaAt(position);if(area)visitedAreas.add(area);
   goal.textContent=presentation?shiftGoal(state,domain.options(state),gateNative):state.finished?'Смена завершена. Ваши решения сохранены.':state.decision?(state.used.ration?'Пройдите к выходу из сектора.':gateNative?'Пройдите через ворота к окну пайка.':'Открывается проход к окну пайка.') : !state.used.accept?'Подойдите к регистратору и получите временный наряд.':!state.used.listen&&!state.used['service-access']&&!state.used['read-rule']?'Выберите подход: поговорить с Иво, найти техника или прочитать регламент.':domain.options(state).length?'Исследуйте оставшиеся источники или продолжите выбранный путь.':'Источники найдены. Следующие предметные действия находятся в разработке.';
   journal.textContent='Наряд: '+(state.items.entrySlip?'получен':'ожидается')+' · факты '+state.facts.length+' · '+state.progress.credits+' кр. · '+state.progress.xp+' ОП · I — дело';
   if(presentation)journal.textContent=(state.items.entrySlip?'НАРЯД · ПОЛУЧЕН':'НАРЯД · ОЖИДАЕТСЯ')+'   /   '+state.progress.credits+' КР.   ·   I — ДЕЛО';
@@ -83,7 +84,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
  function releaseNpc(){if(brain&&frozenNpc){brain.freeze(frozenNpc,false);frozenNpc=null;}}
  function dismiss(){if(scene){finishScene('skipped');return;}if(journalOpen||pauseOpen){journalOpen=false;pauseOpen=false;modal=false;chapter.pause(false);if(dialog.open)dialog.close();update();}else chapter.close();}
  function renderJournal(){
-   const state=chapter.state,p=state.progress;choices.replaceChildren(evidenceUI(state),el('p','shift-evidence-status','Кредиты: '+p.credits+' · ОП: '+p.xp+' · ведомство '+p.reputation.authority+' / жители '+p.reputation.residents));
+   const state=chapter.state,p=state.progress;choices.replaceChildren(evidenceUI(state,{presentation,visited:[...visitedAreas],position:chapter.motion.current(performance.now())}),el('p','shift-evidence-status','Кредиты: '+p.credits+' · ОП: '+p.xp+' · ведомство '+p.reputation.authority+' / жители '+p.reputation.residents));
    if(state.persona){const profile=personaSnapshot(state.persona,p.xp),section=el('section','shift-persona-section');section.append(el('h3','',profile.originName+' · очки навыков: '+profile.points));for(const skill of profile.skills){const b=el('button','arrival-option',skill.label+' '+skill.level+'/3 · развить');b.type='button';b.disabled=!skill.canTrain;b.dataset.shiftTrain=skill.id;b.onclick=()=>chapter.train(skill.id);section.append(b);}choices.append(section);}
  }
  function openPause(){if(modal)return;pauseOpen=true;modal=true;chapter.pause(true);release();title.textContent='Пауза';text.textContent='WASD · Space — прыжок · Ctrl/C — присед · Shift — медленно · V — камера · I — дело';choices.replaceChildren(prefs.panel(),prefs.fullscreen());dialog.showModal();close.focus({preventScroll:true});update();}

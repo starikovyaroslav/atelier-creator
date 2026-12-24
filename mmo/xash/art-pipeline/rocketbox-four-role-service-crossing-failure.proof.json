@@ -1,0 +1,110 @@
+{
+  "error": "TimeoutError: page.waitForFunction: Timeout 18000ms exceeded.",
+  "viewport": {
+    "width": 640,
+    "height": 480
+  },
+  "errors": [],
+  "external": [],
+  "pose": [
+    -236.03,
+    -268.03,
+    36.03,
+    0,
+    10.52,
+    28,
+    1
+  ],
+  "snapshot": [
+    {
+      "id": "clerk",
+      "node": "clerk",
+      "next": null,
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "yaw": 1.5707963267948966,
+      "state": "work",
+      "sequence": 3,
+      "speed": 0
+    },
+    {
+      "id": "worker",
+      "node": "queue",
+      "next": null,
+      "x": -2.8,
+      "y": 0,
+      "z": 7.8,
+      "yaw": 4.39822971502571,
+      "state": "wait-safe",
+      "sequence": 0,
+      "speed": 0
+    },
+    {
+      "id": "queue-witness",
+      "node": "registry",
+      "next": null,
+      "x": -10.3,
+      "y": 0,
+      "z": 3.8,
+      "yaw": 6.283185307179586,
+      "state": "inspect",
+      "sequence": 3,
+      "speed": 0
+    },
+    {
+      "id": "engineer",
+      "node": "east-wait",
+      "next": null,
+      "x": 11.5,
+      "y": 0,
+      "z": 9,
+      "yaw": 1.5707963267948966,
+      "state": "wait",
+      "sequence": 0,
+      "speed": 0
+    },
+    {
+      "id": "guard",
+      "node": "gate-in",
+      "next": "guard-post",
+      "x": 1.7741200423548975,
+      "y": 0,
+      "z": -5.904101619332168,
+      "yaw": 3.087591153213825,
+      "state": "walk",
+      "sequence": 1,
+      "speed": 1.3
+    },
+    {
+      "id": "queue-resident",
+      "node": "worker",
+      "next": "queue",
+      "x": -3.272132824852184,
+      "y": 0,
+      "z": 8.08327969491131,
+      "yaw": 3.682012153860377,
+      "state": "wait-safe",
+      "sequence": 0,
+      "speed": 0
+    },
+    {
+      "id": "ration-keeper",
+      "node": "ration-desk",
+      "next": null,
+      "x": -4,
+      "y": 0,
+      "z": -15,
+      "yaw": 4.71238898038469,
+      "state": "work",
+      "sequence": 3,
+      "speed": 0
+    }
+  ],
+  "target": "",
+  "status": "failed-physical-opening-alignment",
+  "rawFailureSha256": "13bcfc5e900da7a9e9348827ff818a486ee82f93b653f547062bf9a36625b94c",
+  "nativeFixtureBspSha256": "a269810c47be0e77412e39621e95bcbd3e71b89f0bd972469daca5507f3558e5",
+  "nativeFixturePreviousBspSha256": "174873c2fc655328bc040bcf2aaf92f59bfa0ddadac172f44cbb3c12d43d3230",
+  "scope": "Actual first witness attempt from fresh spawn failed at opening. Native position x -6.556m z 7.445m yaw 10.52deg. Separate 165000-point native hull comparison found no differences; z9 clear on both maps. Revised real keyboard centerline feedback was independently retried to complete both full routes."
+}

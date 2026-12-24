@@ -62,13 +62,42 @@ async function directed(id,action,skip=false){
  await p.locator('[data-shift-action="'+action+'"]').click();await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:6000});await p.waitForFunction(()=>document.body.dataset.shiftDialogueFocus==='false',{},{timeout:6000});
 }
 
+// Real native keyboard crossing with physical pose feedback. The previous
+// unbounded yaw pulses silently accepted a 10.5deg error and walked off the
+// narrow opening centerline. Never teleport or change NPC/story state.
 async function crossOpening(x,z,toX){
  await walk(x,z,9);await p.waitForTimeout(300);
- // Align perpendicular to the wall using native turn keys, not lateral
- // pulses, which overshoot the narrow opening at long distances.
- const desired=toX>x?0:180;
- for(let i=0;i<50;i++){const yaw=(await pose())[4],d=((desired-yaw+540)%360)-180;if(Math.abs(d)<2.5)break;const k=d>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(k);await p.waitForTimeout(Math.min(110,Math.max(10,Math.abs(d)*2.4)));await p.keyboard.up(k);await p.waitForTimeout(125);}
- await p.keyboard.down('w');try{await p.waitForFunction(({x,toX})=>{const q=Number(document.body.dataset.nativePose.split(',')[0])/36;return toX>x?q>=toX-.4:q<=toX+.4;},{x,toX},{timeout:18000});}finally{await p.keyboard.up('w');}await p.waitForTimeout(200);
+ const dir=toX>x?1:-1,desired=dir>0?0:180;
+ const reached=q=>dir*(q[0]/36-toX)>=-.4;
+ for(let attempt=0;attempt<3;attempt++){
+  await grab();let q=await pose();if(reached(q))return;
+  // Recenter physically along the wall before each fresh attempt. No
+  // relocation: ordinary WASD on the current hull with measured pose.
+  if(Math.abs(-q[1]/36-z)>.20)await walk(q[0]/36,z,9);
+  for(let i=0;i<38;i++){
+   if(i%6===0)await grab();q=await pose();const d=((desired-q[4]+540)%360)-180;
+   if(Math.abs(d)<4.5)break;const k=d>0?'ArrowLeft':'ArrowRight';
+   await p.keyboard.down(k);await p.waitForTimeout(Math.min(110,Math.max(30,Math.abs(d)*2.1)));await p.keyboard.up(k);await p.waitForTimeout(125);
+  }
+  q=await pose();const angle=Math.abs(((desired-q[4]+540)%360)-180);
+  console.log('native crossing alignment',{attempt,x,z,toX,pose:q,angle});
+  // A bounded 10deg residual is workable only with lateral feedback;
+  // grossly wrong yaw must not be sent forward into a wall.
+  if(angle>12)continue;
+  let stagnant=0;
+  for(let i=0;i<55;i++){
+   await grab();const before=await pose();if(reached(before)){await p.waitForTimeout(150);return;}
+   const dx=dir*Math.min(Math.abs(toX*36-before[0]),43.2),dy=(-z*36-before[1]),a=before[4]*Math.PI/180;
+   const fore=dx*Math.cos(a)+dy*Math.sin(a),right=dx*Math.sin(a)-dy*Math.cos(a);
+   const keys=[fore>=0?'w':'s'];if(Math.abs(right)>12)keys.push(right>0?'d':'a');
+   for(const k of keys)await p.keyboard.down(k);await p.waitForTimeout(170);for(const k of keys)await p.keyboard.up(k);await p.waitForTimeout(120);
+   const after=await pose();if(reached(after)){await p.waitForTimeout(150);return;}
+   if(Math.hypot(after[0]-before[0],after[1]-before[1])<2)stagnant++;else stagnant=0;
+   if(i%10===9)console.log('native crossing progress',{attempt,i,pose:after,stagnant});
+   if(stagnant>=5||Math.abs(-after[1]/36-z)>.45)break;
+  }
+ }
+ throw Error('Blocked actual opening '+JSON.stringify({x,z,toX,actual:await pose(),actors:await snapshot()}));
 }
 const outcome=process.env.HIVE_SHIFT_OUTCOME||'witness',cinema=process.env.HIVE_SHIFT_CINEMA==='1',scenes=[];let reduceMode=false;
 const castWitness=[];const expectedCast=process.env.HIVE_CAST_MANIFEST?JSON.parse(await readFile(process.env.HIVE_CAST_MANIFEST,'utf8')).filter(x=>x.style!=='default').map(x=>({file:x.file,marker:x.style+':'+x.stride+';'})):null;
@@ -127,4 +156,4 @@ try{
  const restored=await p.evaluate(()=>({save:JSON.parse(localStorage.getItem('hive.shift-vii.lab.v1')),rationMode:document.body.dataset.shiftRationMode,sceneState:document.body.dataset.shiftSceneState??null,gate:document.body.dataset.shiftGateNative}));
  assert.deepEqual(shiftState(restored.save).memory,prior);assert.equal(restored.rationMode,outcome+'_paid');assert.equal(restored.gate,'true');if(cinema)assert.notEqual(restored.sceneState,'playing');
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);await writeFile(out+'/report.json',JSON.stringify({status:'pass',outcome,viewport,save:finished,memory:prior,quick,projection:state.projection,scenes,castWitness,restored:{rationMode:restored.rationMode,sceneState:restored.sceneState,gate:restored.gate},errors,external,sockets},null,2));await shot('restored-consequence').catch(()=>{});
-}catch(e){await shot('failure').catch(()=>{});await writeFile(out+'/failure.json',JSON.stringify({error:String(e),viewport,errors,external,pose:await pose().catch(()=>null),snapshot:await snapshot().catch(()=>[]),target:await p.locator('body').getAttribute('data-shift-quick-target',{timeout:3000}).catch(()=>null),log:((await p.locator('#log').textContent({timeout:3000}).catch(()=>''))||'').slice(-50000)},null,2));throw e;}finally{await b.close();}
+}catch(e){await shot('failure').catch(()=>{});await writeFile(out+'/failure.json',JSON.stringify({error:String(e),viewport,errors,external,pose:await pose().catch(()=>null),snapshot:await snapshot().catch(()=>[]),save:await saveNow().catch(()=>null),pointerLocked:await p.evaluate(()=>document.pointerLockElement===document.querySelector('canvas')).catch(()=>null),target:await p.locator('body').getAttribute('data-shift-quick-target',{timeout:3000}).catch(()=>null),log:((await p.locator('#log').textContent({timeout:3000}).catch(()=>''))||'').slice(-50000)},null,2));throw e;}finally{await b.close();}

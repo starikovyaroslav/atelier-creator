@@ -1,0 +1,433 @@
+{
+  "status": "pass",
+  "outcome": "witness",
+  "viewport": {
+    "width": 640,
+    "height": 480
+  },
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 0,
+            "y": 0.0008333333333333649,
+            "z": 3.6597222222222223
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "listen",
+        "observation": {
+          "player": {
+            "x": -1.205,
+            "y": 0.0008333333333333649,
+            "z": 7.17
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 9.989134999999989
+              }
+            },
+            {
+              "id": "queue-resident",
+              "pos": {
+                "x": -2.4261388430467696,
+                "y": 0,
+                "z": 8.360791735429846
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -2.8,
+                "y": 0,
+                "z": 7.8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "worker-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "flip",
+            "field": "back"
+          },
+          {
+            "verb": "inspect",
+            "field": "stamp"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -1.205,
+            "y": 0.0008333333333333649,
+            "z": 7.17
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-resident",
+              "pos": {
+                "x": -2.4261388430467696,
+                "y": 0,
+                "z": 8.360791735429846
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -2.8,
+                "y": 0,
+                "z": 7.8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "queue-witness",
+        "action": "confirm-witness",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "inspect",
+            "field": "witness"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -9.918333333333333,
+            "y": 0.0008333333333333649,
+            "z": 5.511388888888889
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-witness",
+              "pos": {
+                "x": -10.3,
+                "y": 0,
+                "z": 3.8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "witness",
+        "observation": {
+          "player": {
+            "x": -0.4469444444444444,
+            "y": 0.0008333333333333649,
+            "z": 3.375
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "ration",
+        "action": "ration",
+        "observation": {
+          "player": {
+            "x": -3.6225,
+            "y": 0.0008333333333333649,
+            "z": -13.795
+          },
+          "gateOpen": true,
+          "witnesses": [
+            {
+              "id": "ration-keeper",
+              "pos": {
+                "x": -4,
+                "y": 0,
+                "z": -15
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -3,
+                "y": 0,
+                "z": -13.5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "exit",
+        "action": "exit",
+        "observation": {
+          "player": {
+            "x": 0.1788888888888889,
+            "y": 0.0008333333333333649,
+            "z": -23.56
+          },
+          "gateOpen": true,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "memory": {
+    "clerk": {
+      "trust": 0,
+      "suspicion": 1,
+      "events": [
+        {
+          "action": "accept",
+          "trust": 0,
+          "suspicion": 0
+        },
+        {
+          "action": "listen",
+          "trust": 0,
+          "suspicion": 0
+        },
+        {
+          "action": "witness",
+          "trust": 0,
+          "suspicion": 1
+        }
+      ]
+    },
+    "worker": {
+      "trust": 2,
+      "suspicion": 0,
+      "events": [
+        {
+          "action": "listen",
+          "trust": 1,
+          "suspicion": 0
+        },
+        {
+          "action": "worker-copy",
+          "trust": 1,
+          "suspicion": 0
+        },
+        {
+          "action": "ration",
+          "trust": 0,
+          "suspicion": 0
+        }
+      ]
+    },
+    "queue-witness": {
+      "trust": 1,
+      "suspicion": 0,
+      "events": [
+        {
+          "action": "confirm-witness",
+          "trust": 1,
+          "suspicion": 0
+        }
+      ]
+    },
+    "engineer": {
+      "trust": 0,
+      "suspicion": 0,
+      "events": []
+    },
+    "guard": {
+      "trust": 0,
+      "suspicion": 0,
+      "events": []
+    },
+    "queue-resident": {
+      "trust": 0,
+      "suspicion": 0,
+      "events": [
+        {
+          "action": "listen",
+          "trust": 0,
+          "suspicion": 0
+        },
+        {
+          "action": "worker-copy",
+          "trust": 0,
+          "suspicion": 0
+        }
+      ]
+    },
+    "ration-keeper": {
+      "trust": 0,
+      "suspicion": 0,
+      "events": [
+        {
+          "action": "ration",
+          "trust": 0,
+          "suspicion": 0
+        }
+      ]
+    }
+  },
+  "quick": {
+    "id": "clerk",
+    "line": "\u042f \u0437\u0430\u043f\u043e\u043c\u043d\u0438\u043b \u043e\u0442\u043a\u043b\u043e\u043d\u0435\u043d\u0438\u0435 \u043e\u0442 \u043e\u0431\u044b\u0447\u043d\u043e\u0433\u043e \u043f\u043e\u0440\u044f\u0434\u043a\u0430."
+  },
+  "projection": {
+    "gate": "player-and-ivo-admitted",
+    "ivo": "admitted",
+    "ration": "player-and-ivo",
+    "social": "resident-trust"
+  },
+  "scenes": [
+    {
+      "kind": "witness",
+      "mode": "complete",
+      "before": [
+        -16.09,
+        -121.5,
+        36.03,
+        0,
+        73.71,
+        28,
+        1
+      ],
+      "after": [
+        -16.09,
+        -121.5,
+        36.03,
+        0,
+        73.71,
+        28,
+        1
+      ],
+      "events": 5
+    },
+    {
+      "kind": "ration",
+      "mode": "complete",
+      "before": [
+        -130.41,
+        496.62,
+        36.03,
+        0,
+        101.73,
+        28,
+        1
+      ],
+      "after": [
+        -130.41,
+        496.62,
+        36.03,
+        0,
+        101.73,
+        28,
+        1
+      ],
+      "events": 6
+    }
+  ],
+  "castWitness": [
+    {
+      "stage": "initial",
+      "weighted": "shift-clerk:1.48;shift-ivo:1.321;shift-witness:1.358;shift-rem:1.32;shift-guard:1.32;shift-resident:1.298;shift-ration:1.355;",
+      "loaded": [
+        "a_160e5e608a23da5af7ae.mdl",
+        "a_72e9a608a2be099e525c.mdl",
+        "a_ed9a30ffff29643ace28.mdl",
+        "a_079e37cb77c2b10fc3f5.mdl",
+        "a_a24465170a0a4b2956fd.mdl",
+        "a_61e575f24e9929a25cbe.mdl",
+        "a_785bc2cf5fc7d2124927.mdl"
+      ]
+    },
+    {
+      "stage": "restored",
+      "weighted": "shift-clerk:1.48;shift-ivo:1.321;shift-witness:1.358;shift-rem:1.32;shift-guard:1.32;shift-resident:1.298;shift-ration:1.355;",
+      "loaded": [
+        "a_160e5e608a23da5af7ae.mdl",
+        "a_72e9a608a2be099e525c.mdl",
+        "a_ed9a30ffff29643ace28.mdl",
+        "a_079e37cb77c2b10fc3f5.mdl",
+        "a_a24465170a0a4b2956fd.mdl",
+        "a_61e575f24e9929a25cbe.mdl",
+        "a_785bc2cf5fc7d2124927.mdl"
+      ]
+    }
+  ],
+  "restored": {
+    "rationMode": "witness_paid",
+    "sceneState": null,
+    "gate": "true"
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "nativeFixtureHashes": {
+    "xash/shift/hive_shift_vii_art.bsp": "a269810c47be0e77412e39621e95bcbd3e71b89f0bd972469daca5507f3558e5",
+    "xash/campaign.css": "28ab732e9f00617dd66632b87dc5145186d4e2c324b61c71e51a78afbf05c573",
+    "xash/shift/cast/manifest.json": "0c2e697ad32892d67ad14ba39e7fa9bdf641089893e1da4834974bfeca74ef97",
+    "xash/runtime/hive.js": "5db0116543be41afab85c3c3a493d883023572466b5b792fbd89bea33db969f3"
+  },
+  "rawNativeReportSha256": "dd131c37430d26794b4990c5a6d67ea158eb423a1b69484a49d724bd389905d8",
+  "nativeFixtureInventorySha256": "bf51f2a510a1ba07ae7d7da86f576a9d6bb05d23d0c4978b9f418e9a40f9a12c",
+  "nativeRouteHarnessSha256": "cdf2f4f80e07439c14b25f32346099a46a654ebf5f9b9a867c0841e6fb14c278"
+}

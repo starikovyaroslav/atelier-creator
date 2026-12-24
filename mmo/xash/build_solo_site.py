@@ -3,6 +3,7 @@ import argparse
 import shutil
 import subprocess
 from pathlib import Path
+from production_manifest import write_manifest, verify_manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 XASH = ROOT / 'mmo' / 'xash'
@@ -84,4 +85,7 @@ if args.include_atrium:
         subprocess.run(['node',str(XASH/'build_arrival_permit.mjs')],cwd=ROOT,check=True)
         shutil.copytree(XASH/'.build/arrival-permit',out/'xash/atrium/permit')
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
-print('Solo site prepared:', out)
+source_commit = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+manifest = write_manifest(out, source_commit)
+verify_manifest(out)
+print('Solo site prepared:', out, manifest['fileCount'], 'files;', manifest['declaredAssetHashesVerified'], 'declared asset hashes verified')

@@ -1004,3 +1004,16 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   alternative choice; realistic desktop GPU still unavailable. Add release
   package docs/rollback, private candidate publication after verified
   native paths. Do not report 2–4h duration or AAA from these tests.
+- v21 second native route **PASS**: direct route water expenditure, observed
+  worm then explicit Skip, expedition reserve decision, exit and reload,
+  separate Hive save unchanged. `hive-v21-test-arrakis-skip/report.json`
+  confirms zero external requests/errors/sockets. Thus both route/decision
+  endpoints and safe scene Skip were tested in native original-data WASM.
+- P9 candidate v22 suite launched: exact upgraded art and settings Arrakis,
+  full alternative Hive native chain (Tithe→Vox→Verdict→Epilogue, no Sari or
+  filter, alternate decisions, native camera/skip, journal and reload),
+  then second Arrakis route. The prior version v21 is a tested fallback,
+  but not the requested final release.
+- Release packer now includes both worlds, verified native MDLs and assets,
+  production world selector, GPL/Valve SDK license texts and original
+  source/build notices. No public/commercial release rights asserted.

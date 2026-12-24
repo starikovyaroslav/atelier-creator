@@ -13,9 +13,12 @@ parser.add_argument('--include-lab', action='store_true', help='Add isolated P1 
 parser.add_argument('--include-atrium', action='store_true', help='Add experimental P2 atrium blockout')
 parser.add_argument('--include-story', action='store_true', help='Adds experimental Atrium native story SDK')
 parser.add_argument('--include-standalone-spike', action='store_true', help='Compatibility alias; now included with every story build')
+parser.add_argument('--include-campaign-worlds', action='store_true', help='Include tested original Hive/Arrakis zones and separate world launcher')
 parser.add_argument('--production-preview', action='store_true', help='Experimental launcher rather than stable game redirect')
 parser.add_argument('--renderer-candidate', type=Path, help='Experimental local WebGL2 WASM for isolated lab builds')
 args = parser.parse_args()
+if args.include_campaign_worlds and not args.include_story:
+    parser.error('--include-campaign-worlds requires --include-story')
 if args.include_story and not args.include_atrium:
     parser.error('--include-story requires --include-atrium')
 if args.include_standalone_spike and not args.include_story:
@@ -91,6 +94,28 @@ if args.include_atrium:
         shutil.copytree(XASH/'.build/arrival-permit',out/'xash/atrium/permit')
 if args.include_story:
     subprocess.run(['python3',str(XASH/'build_bootstrap_font.py'),str(out/'xash/bootstrap')],cwd=ROOT,check=True)
+if args.include_campaign_worlds:
+    put(XASH/'view/production-index.html','index.html')
+    for zone in ('tithe','vox','verdict','epilogue'):
+        bsp=XASH/'.build/tithe/hive_tithe.bsp' if zone=='tithe' else XASH/'.build/chapters'/zone/('hive_'+zone+'.bsp')
+        dest='xash/worlds/hive/'+zone
+        put(bsp,dest+'/'+bsp.name)
+        hero=XASH/'.build/chapter-hero'/zone
+        import json
+        m=json.loads((hero/'manifest.json').read_text())
+        put(hero/'manifest.json',dest+'/hero/manifest.json')
+        for entry in m['entries']:put(hero/entry['file'],dest+'/hero/'+entry['file'])
+    arr=XASH/'.build/arrakis-textured'
+    put(arr/'arrakis_basin.bsp','xash/worlds/arrakis/basin/arrakis_basin.bsp')
+    for d in ('materials','sky'):
+        for f in sorted((arr/d).iterdir()):
+            if f.suffix in ('.tga','.json'):put(f,'xash/worlds/arrakis/basin/'+d+'/'+f.name)
+    for d,source in [('worm',XASH/'.build/arrakis/worm'),('hero',XASH/'.build/chapter-hero/basin')]:
+        m=json.loads((source/'manifest.json').read_text())
+        put(source/'manifest.json','xash/worlds/arrakis/basin/'+d+'/manifest.json')
+        for entry in m['models'] if d=='worm' else m['entries']:put(source/entry['file'],'xash/worlds/arrakis/basin/'+d+'/'+entry['file'])
+    for f in sorted((XASH/'licenses').iterdir()):
+        if f.is_file():put(f,'licenses/'+f.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
 source_commit = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 manifest = write_manifest(out, source_commit)

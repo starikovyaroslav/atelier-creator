@@ -5,6 +5,7 @@ import {chromium} from '@playwright/test';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {CAMPAIGN_DEFAULT} from './view/campaign-content.mjs';
 import {freshPersona} from './view/rpg-persona.mjs';
+import titheLayout from './view/tithe-layout.json' with {type:'json'};
 import voxLayout from './view/vox-layout.json' with {type:'json'};
 import verdictLayout from './view/verdict-layout.json' with {type:'json'};
 import epilogueLayout from './view/epilogue-layout.json' with {type:'json'};
@@ -35,15 +36,34 @@ async function start(map,fromTransition=false){
  layout=map;targets=Object.fromEntries(layout.interactions.map(t=>[t.id,t.position]));
  if(fromTransition){await p.getByRole('button',{name:'Следующая глава'}).click();await p.waitForURL('**/xash/?chapter='+map.zoneId);}
  else{await p.goto(new URL('/xash/?chapter='+map.zoneId,base).href);}
- await p.locator('#demo').click();await p.waitForFunction(m=>document.body.dataset.chapterReady==='true'&&document.body.dataset.nativePose&&document.body.dataset.hiveMap===m,map.map,{timeout:120000});
- assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');await grab();await shot(map.zoneId+'-entry');console.log('READY',map.zoneId,await pose());
+ await p.locator('#demo').click();
+ if(process.env.HIVE_FULL_CHAIN==='1'){
+  await p.waitForFunction(()=>document.body.dataset.chapterIntro==='playing',{},{timeout:120000});await shot(map.zoneId+'-intro');
+  if(map.zoneId==='vox')await p.locator('.arrival-skip').click();
+ }
+ await p.waitForFunction(m=>document.body.dataset.chapterReady==='true'&&document.body.dataset.nativePose&&document.body.dataset.hiveMap===m,map.map,{timeout:120000});
+ assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');if(process.env.HIVE_FULL_CHAIN==='1'){assert.equal(await p.locator('body').getAttribute('data-chapter-intro'),map.zoneId==='vox'?'skipped':'complete');assert(Math.abs((await pose())[2]-36)<3);}await grab();await shot(map.zoneId+'-entry');console.log('READY',map.zoneId,await pose());
 }
 try{
  // Only previously tested Tithe history is seeded; all later maps execute
  // real engine movement, native trace, challenge input and save transition.
- const report=JSON.parse(await readFile(process.env.HIVE_TITHE_REPORT,'utf8'));assert.equal(report.status,'pass');
- await p.addInitScript(s=>{if(!localStorage.getItem('hive.production.v1'))localStorage.setItem('hive.production.v1',JSON.stringify(s));},{version:1,worldId:'hive',prologue:fixture,history:report.history});
- await start(voxLayout);
+ if(process.env.HIVE_FULL_CHAIN==='1'){
+  await p.goto(new URL('/xash/?atrium=1&story=1',base).href);await p.locator('#hive-campaign-continue').click();await p.waitForURL('**/xash/?chapter=tithe');
+  await start(titheLayout);
+  await p.keyboard.press('Escape');await p.getByText('Чувствительность мыши',{exact:true}).waitFor();await shot('desktop-settings');await p.getByRole('button',{name:'Продолжить',exact:true}).click();await grab();
+  await use('mara','Взять накладную');
+  await use('cargo-west','Сверить А-17: провизия, пломба цела',['Провизия, пломба цела']);
+  await walkTo(0,-9*36);await walkTo(12*36,-9*36);
+  await use('cargo-east','Сверить Б-04: фильтры, сегодня',['Фильтры, сегодняшняя дата']);
+  await walkTo(0,2*36);await use('ledger','Доложить официально');
+  await p.keyboard.press('i');await p.locator('.chapter-map svg').waitFor();await shot('tithe-native-map');await p.keyboard.press('Escape');await grab();
+  await walkTo(4*36,8*36);await walkTo(4*36,18*36);
+  await use('freight-lift','Перейти к вокс-узлу',[],true);await start(voxLayout,true);
+ }else{
+  const report=JSON.parse(await readFile(process.env.HIVE_TITHE_REPORT,'utf8'));assert.equal(report.status,'pass');
+  await p.addInitScript(s=>{if(!localStorage.getItem('hive.production.v1'))localStorage.setItem('hive.production.v1',JSON.stringify(s));},{version:1,worldId:'hive',prologue:fixture,history:report.history});
+  await start(voxLayout);
+ }
  await use('sigma','Взять журнал узла');
  await use('diagnostic','Проверить цепь сигнала',['Цепь питания']);
  await walkTo(-10*36,-18*36);await walkTo(10*36,-18*36);
@@ -56,7 +76,7 @@ try{
  assert(Math.abs((await pose())[2]-144)<10,'native Vox upper deck');
  await use('relay','Проверить контрольный ответ',['VII-24']);
  await walkTo(0,13*36,14);await walkTo(0,4*36,14);assert(Math.abs((await pose())[2]-36)<10,'native Vox lower deck');
- await use('report','Дополнить доклад показаниями');
+ await use('report',process.env.HIVE_FULL_CHAIN==='1'?'Передать официальный доклад':'Дополнить доклад показаниями');
  await walkTo(16*36,4*36);await walkTo(16*36,14*36);
  await use('freight-lift','Войти в зал распределения',[],true);
  await start(verdictLayout,true);
@@ -64,7 +84,7 @@ try{
  await walkTo(0,15*-36);await walkTo(-13*36,15*-36);await use('raven','Выслушать префекта');
  await walkTo(-13*36,-8*36);await walkTo(13*36,-8*36);await use('ivo','Выслушать жителей');
  await use('allocation','Сверить остаток провизии',['34']);
- await walkTo(0,4*36);await use('council','Подписать прозрачный компромисс');
+ await walkTo(0,4*36);await use('council',process.env.HIVE_FULL_CHAIN==='1'?'Передать контроль жителям':'Подписать прозрачный компромисс');
  await walkTo(4*36,11*36);await walkTo(4*36,19*36);await use('threshold','Посмотреть, что изменилось',[],true);
  await start(epilogueLayout,true);
  await use('square','Осмотреть изменившийся район');
@@ -72,7 +92,9 @@ try{
  await walkTo(-10*36,8*36);await walkTo(0,8*36);await use('vista','Завершить историю',[],true);
  await p.getByRole('heading',{name:'История завершена'}).waitFor();
  const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.production.v1')));
- assert.equal(stored.history.at(-1).action,'finish');assert(!stored.history.some(e=>e.action==='take-filter'));
+ assert.equal(stored.history.at(-1).action,'finish');assert(!stored.history.some(e=>e.action==='take-filter'));if(process.env.HIVE_FULL_CHAIN==='1'){assert(stored.history.some(e=>e.action==='tithe-report'));assert(!stored.history.some(e=>e.action==='hear-sari'));assert(stored.history.some(e=>e.action==='verdict-residents'));}
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);
- await writeFile(out+'/report.json',JSON.stringify({status:'pass',history:stored.history,errors,external,sockets},null,2));
+ const performance=await p.evaluate(()=>({native:document.body.dataset.enginePerf,canvas:[document.querySelector('canvas').width,document.querySelector('canvas').height]}));
+ await p.reload();await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.chapterReady==='true',{},{timeout:120000});await p.getByRole('heading',{name:'История завершена'}).waitFor();assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.production.v1')).history),stored.history);
+ await writeFile(out+'/report.json',JSON.stringify({status:'pass',history:stored.history,performance,errors,external,sockets},null,2));
 }catch(e){await shot('failure').catch(()=>{});await writeFile(out+'/failed.json',JSON.stringify({error:String(e),errors,external,sockets,pose:await pose().catch(()=>null),log:(await p.locator('#log').textContent().catch(()=>'' )).slice(-12000)},null,2));throw e;}finally{await b.close();}

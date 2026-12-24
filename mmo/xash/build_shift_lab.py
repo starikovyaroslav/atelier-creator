@@ -52,6 +52,7 @@ def build(release, output, tools, native_sdk_build=None):
             for source,name in (('cl_dll/client_emscripten_wasm32.wasm','hive_client.wasm'),('dlls/hl_emscripten_wasm32.wasm','hive_arrival_server.wasm')):
                 binary=native_sdk_build/source
                 if not binary.is_file() or binary.read_bytes()[:4]!=b'\0asm':raise ValueError('Expected compiled native WASM '+source)
+                if name=='hive_arrival_server.wasm' and any(marker not in binary.read_bytes() for marker in (b'HIVE_ORIGINAL_BOOTSTRAP_NATIVE',b'HIVE_SHIFT_GATE_NATIVE')):raise ValueError('Server missing authored original-data or Shift gate adapter')
                 shutil.copy2(binary,staging/'xash/runtime'/name)
         for name in ('campaign.css','index.html'):
             shutil.copy2(ROOT/'view'/name,staging/'xash'/name)

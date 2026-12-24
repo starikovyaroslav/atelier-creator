@@ -45,6 +45,7 @@ activate Emscripten 4.0.23. From the Atelier repository:
 ```sh
 python3 mmo/xash/sdk/prepare_arrival_server.py /hlsdk
 python3 mmo/xash/sdk/prepare_shift_server.py /hlsdk
+python3 mmo/xash/sdk/prepare_standalone_server.py /hlsdk
 python3 mmo/xash/sdk/prepare_client.py /hlsdk
 cd /hlsdk
 emconfigure ./waf configure --emscripten -T release

@@ -80,3 +80,13 @@ Three unit tests cover four route/outcome combinations, allocation/collection
 idempotence, and reserve-safe repeat attempts. This is a design module, not
 native travel or shipped gameplay. R8 map geometry and audited crossings
 remain implementation work after R6.
+
+### R7 dependency graph preproduction
+`design/hive-expansion-contract.mjs` gives independent chapter decisions
+(three freight outcomes, two relay solutions, three council outcomes),
+upstream Shift consequence retained, epilogue requires three observations
+and an eligible physical passage before departure. Pure design replay tests
+all 36 combinations including both Shift endings, rejects early exits,
+alternative/duplicate decisions and incomplete relay checks. This has no
+runtime/storage integration or reward assignment; the future implementation
+must attach actual physical object proofs and visible world consequences.

@@ -24,3 +24,9 @@ For the bounded native candidate (tested with the original WASM):
 `blender -b -t 3 --python mmo/xash/art-pipeline/export_worker_parts.py -- /path/retarget`
 `python mmo/xash/art-pipeline/compile_worker_weighted.py /path/retarget /path/pxstudiomdl --parts`
 Do not publish this candidate before the actual native visual/animation gates.
+
+Measured material path: fetch_polyhaven_pack.py downloads official CC0
+files; overlay_polyhaven_materials.py --macro builds the approved
+structural/detail mix for isolated comparison. Use build_shift_vii.py
+--art and the supplied manifest. V1 physical scan repeats failed visual
+readability, V2 blend preserved panel framing. Neither is released.

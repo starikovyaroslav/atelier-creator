@@ -2,7 +2,7 @@
 assets: use the verified Atrium material palette as blockout orientation.
 The lab-only gate button is physically used in the engine, not quest reward.
 """
-import argparse,hashlib,json,subprocess,math
+import argparse,hashlib,json,subprocess,math,re
 from pathlib import Path
 from struct import pack
 from PIL import Image
@@ -313,7 +313,17 @@ def generate(out,materials,story=False,art=False):
             world.append(entity('light_spot',origin=' '.join(map(str,point(*origin))),target=name,_light=f'{color} {power}',_cone='24',_cone2='43'))
     for x,z,y,c,p in lights:
         world.append(entity('light',origin=' '.join(map(str,point(x,z,y))),_light=f'{c} {p}'))
-    (out/(map_name+'.map')).write_text('\n'.join(world)+'\n',encoding='ascii');(out/'shift-vii-layout.json').write_text(json.dumps(l,indent=2,ensure_ascii=False)+'\n')
+    # Optional measured texture physical repeat, per manifest; original
+    # blockout palettes retain their exact coordinates and size.
+    # 128px WAD miptex, 36 units/metre; coordinates affect baked lightmap
+    # subdivisions as well as high-res runtime companion textures.
+    scales={r['material']:float(r['textureScale']) for r in declared if 'textureScale' in r}
+    text='\n'.join(world)+'\n'
+    if scales:
+        for material,scale in scales.items():
+            if not .05<=scale<=2:raise ValueError('Invalid material scale '+material)
+            text=re.sub(r'(?m)( '+re.escape(material)+r' 0 0 0 )1 1$',lambda m:m.group(1)+f'{scale:.6f} {scale:.6f}',text)
+    (out/(map_name+'.map')).write_text(text,encoding='ascii');(out/'shift-vii-layout.json').write_text(json.dumps(l,indent=2,ensure_ascii=False)+'\n')
 def compile_map(out,tools,story=False,art=False):
     for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_art.map' if art else 'hive_shift_vii_story.map' if story else 'hive_shift_vii_r1.map'],cwd=out,check=True)
 if __name__=='__main__':

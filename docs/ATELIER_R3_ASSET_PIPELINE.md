@@ -222,3 +222,24 @@ licensing: industrial_caged_sconce, caged_hanging_light, GothicCabinet_01,
 modular_industrial_pipes_01, large_iron_gate. Original assets from
 https://polyhaven.com/license ; actual Blender import and native conversion
 are separate gates.
+
+Native measured-material v1 test passed request and actual BSP gameplay
+loading; visual acceptance FAILED. Physical 0.5m repeat at 128px produced
+flat, nearly featureless deck at normal distance; it lost the older macro
+panel framing. The owner wants Darktide atmosphere, not a plain concrete
+hall. The second candidate overlays real scanned detail on *existing*
+original structural material pattern, preserves macro panel/groove geometry
+and uses normalized blend of measured and authored tangent normals, explicitly
+not pure scans. Native material V2 candidate compilation running, compare
+same camera before considering release. V1 is not published.
+Actual corrected worker native report SHA256
+a56f919a4794843a72afd8391475fdadb5389e215c16ece3612c1a1b1c024cdd,
+six fixed-camera frames, actual schedule movement; old unit-bug model not
+accepted. Screenshot of corrected proportions delivered, costume still WIP.
+
+V2 native BSP SHA dc898b4175d175e6f3b5ea51d443dad13e52d9ae781302cda270496fda5db495,
+~2MB, HLRAD 7.75s; browser material request/physical movement pass and
+actual plaza screenshot shows the floor panels again (report SHA
+80f34a149654cdb70c8bc4ae8ba10fae55a4aba1f732906c7affc8612e28f499).
+Still not final Darktide-level visual acceptance: considerable lighting,
+silhouette, material and environmental storytelling work remains.

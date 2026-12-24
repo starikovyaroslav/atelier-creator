@@ -1,0 +1,198 @@
+[
+  {
+    "asset": "concrete_block_wall_03",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/concrete_block_wall_03",
+    "files": [
+      {
+        "map": "diff",
+        "file": "diff.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_block_wall_03/concrete_block_wall_03_diff_1k.jpg",
+        "bytes": 700516,
+        "sha256": "2e2c2d93d466d7d7e54972dd786a291094e6eaf3de5df1d751887191dcfeaa19",
+        "md5": "3935b1600391a5f4259f6d5d30533a9d"
+      },
+      {
+        "map": "normal",
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_block_wall_03/concrete_block_wall_03_nor_gl_1k.jpg",
+        "bytes": 804761,
+        "sha256": "06672e9dde49b15a88dafa8dfe133d11050265d858bc1d094c9838d0cad29084",
+        "md5": "bfd61f5b2a64c965807e4c39fd0b36cf"
+      },
+      {
+        "map": "rough",
+        "file": "rough.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_block_wall_03/concrete_block_wall_03_rough_1k.jpg",
+        "bytes": 186737,
+        "sha256": "5f0c6ef4dda599a857f4ed5f347de9836c1d294dd5cbe5200ae6b403a9c4dc7c",
+        "md5": "aa17c3c6aa40bed48c256278fd9bb7c1"
+      },
+      {
+        "map": "ao",
+        "file": "ao.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_block_wall_03/concrete_block_wall_03_ao_1k.jpg",
+        "bytes": 550725,
+        "sha256": "d03624673572fe840933c34ccea6a29a5dcadedd4035c42411008423c175dab1",
+        "md5": "a586e996b59a09ac0d98ca874de60fa8"
+      },
+      {
+        "map": "disp",
+        "file": "disp.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_block_wall_03/concrete_block_wall_03_disp_1k.jpg",
+        "bytes": 282914,
+        "sha256": "7e8f7dba1a2b4ad8852ef301d779f55809991a77083d0a9620b880c02480cf64",
+        "md5": "83e26bcd35f327461f6c7db9c7c2babb"
+      }
+    ]
+  },
+  {
+    "asset": "green_metal_rust",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/green_metal_rust",
+    "files": [
+      {
+        "map": "diff",
+        "file": "diff.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_diff_1k.jpg",
+        "bytes": 212088,
+        "sha256": "4509ab0cb1cf6bf9b9f970450a41f83ebd9bff178006deae568ff34b404856fc",
+        "md5": "f69d8c507961f0629019652162090917"
+      },
+      {
+        "map": "normal",
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_nor_gl_1k.jpg",
+        "bytes": 121379,
+        "sha256": "8ecb28b0ea4026b740ce492e3f606f61a76bdce1f78cb2e29287bf9a56c54a80",
+        "md5": "a6cefc436aa41f73f15347dcf7a791d0"
+      },
+      {
+        "map": "rough",
+        "file": "rough.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_rough_1k.jpg",
+        "bytes": 124360,
+        "sha256": "f214f22608dd75aa3e7b4da8bffac97c344cbacbc50f49ba0beb0236701a622c",
+        "md5": "22cb8ebbd84cd90667a2734114fc4732"
+      },
+      {
+        "map": "ao",
+        "file": "ao.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_ao_1k.jpg",
+        "bytes": 354331,
+        "sha256": "3a6becabbe4b66c169e1a7216234b30bb561c011d24f2ed93529bb712fbfbdcc",
+        "md5": "6860f420ea18e8f89e9d34b8b2897574"
+      },
+      {
+        "map": "disp",
+        "file": "disp.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_disp_1k.jpg",
+        "bytes": 355245,
+        "sha256": "8c75e78199967caeee3ec3e7343e7146d596f143436cbee9f24143d7337c2cf3",
+        "md5": "c8703bb4c927c6ce75b0a1e85dd56498"
+      }
+    ]
+  },
+  {
+    "asset": "metal_grate_rusty",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/metal_grate_rusty",
+    "files": [
+      {
+        "map": "diff",
+        "file": "diff.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_grate_rusty/metal_grate_rusty_diff_1k.jpg",
+        "bytes": 929481,
+        "sha256": "dc24176c7cdc8f526611fca206e852179b5fe2be157eea8a180ddd8985347df8",
+        "md5": "96ca939eb6dd637959ee64d1a03bb2ab"
+      },
+      {
+        "map": "normal",
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_grate_rusty/metal_grate_rusty_nor_gl_1k.jpg",
+        "bytes": 878053,
+        "sha256": "3bb15a5408a33b6291a7d6ded358c1426d4d3d166bd0ff43c14c4102e1638483",
+        "md5": "54183a92d9fa896d15042a7b30ba5e7f"
+      },
+      {
+        "map": "rough",
+        "file": "rough.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_grate_rusty/metal_grate_rusty_rough_1k.jpg",
+        "bytes": 847824,
+        "sha256": "5784f8e8e8d309382b343b17344ec7a9902ec84b737a6be5f9a4b36195715a8b",
+        "md5": "5e0e02466a962b25f5b40de7297442d9"
+      },
+      {
+        "map": "metal",
+        "file": "metal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_grate_rusty/metal_grate_rusty_metal_1k.jpg",
+        "bytes": 883507,
+        "sha256": "95be3c731680ce48dc2264cba41ae661355f616337684ca15ae8d63956094dfe",
+        "md5": "62ef3cdce6c0f157b7521f3fb821479a"
+      },
+      {
+        "map": "ao",
+        "file": "ao.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_grate_rusty/metal_grate_rusty_ao_1k.jpg",
+        "bytes": 303046,
+        "sha256": "f836917f48726621ef025e69f6f1235287f6776d4208f589960b17ba16265a56",
+        "md5": "e274f3a28ca3d38e34d749706ed71eb1"
+      },
+      {
+        "map": "disp",
+        "file": "disp.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_grate_rusty/metal_grate_rusty_disp_1k.jpg",
+        "bytes": 169669,
+        "sha256": "d64faee24558215582793387b742a2239d148e1a81f82754771a72dbee27ad81",
+        "md5": "78a3649540788ee0dd09641c88d7fa25"
+      }
+    ]
+  },
+  {
+    "asset": "rusty_metal_sheet",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/rusty_metal_sheet",
+    "files": [
+      {
+        "map": "diff",
+        "file": "diff.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_sheet/rusty_metal_sheet_diff_1k.jpg",
+        "bytes": 793031,
+        "sha256": "ecfacdea466b43162b63867b419576b7d35d34ea37c96969cf05e5a07faeb705",
+        "md5": "ccbfebdd62b6d021d1b3f890ab0e5a6d"
+      },
+      {
+        "map": "normal",
+        "file": "normal.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_sheet/rusty_metal_sheet_nor_gl_1k.jpg",
+        "bytes": 409291,
+        "sha256": "473e8ec4079a8be8c9bef59df8d95f61fd43f9961f4ec42421f21dee07713a5d",
+        "md5": "ace5dbc3f612ed8f46e70a0bef3c162e"
+      },
+      {
+        "map": "rough",
+        "file": "rough.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_sheet/rusty_metal_sheet_rough_1k.jpg",
+        "bytes": 626838,
+        "sha256": "8d40e8422a234ecc036ad17be6669f9544e66c9a80816e159b9a5a7ac06a4a65",
+        "md5": "91bd71b5e125d6a1a0143ed84bb7acb6"
+      },
+      {
+        "map": "ao",
+        "file": "ao.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_sheet/rusty_metal_sheet_ao_1k.jpg",
+        "bytes": 400098,
+        "sha256": "7a0a32e9e2631722a788acfd9fa996f7b036e0b37581c61a269f20b6a63437ab",
+        "md5": "6c4ecb383783f974e6bb970ca6e70320"
+      },
+      {
+        "map": "disp",
+        "file": "disp.jpg",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_metal_sheet/rusty_metal_sheet_disp_1k.jpg",
+        "bytes": 436101,
+        "sha256": "f38f2169b3ab24901c7707e88cc4180aa888faa22fd706876807fbd89d53e5c5",
+        "md5": "2eb31693dbdf5bd364a43c8a410c9b21"
+      }
+    ]
+  }
+]

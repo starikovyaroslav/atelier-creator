@@ -285,3 +285,8 @@ body.shift-intro-loading .arrival-skip{pointer-events:auto;z-index:100}
 .shift-persona-section{display:grid;gap:7px;border-top:1px solid #756544;padding-top:10px}
 .shift-persona-section h3{font-size:16px;margin:0;color:#dfc98e}
 .shift-quick-toast{position:fixed;left:50%;bottom:17%;transform:translateX(-50%);max-width:min(660px,86vw);background:#132023de;color:#f0ddae;border:1px solid #8e7851;padding:10px 16px;z-index:15;font-size:15px;line-height:1.4;pointer-events:none}
+.shift-cinematic-dialog{position:fixed;top:auto;bottom:18px;left:50%;transform:translateX(-50%);margin:0;max-width:min(720px,92vw);width:100%;max-height:43vh;padding:18px;background:linear-gradient(160deg,#121b22f5,#1d2929f0);border-color:#927b52}
+.shift-cinematic-dialog::backdrop{background:linear-gradient(transparent 40%,#04070955)}
+.shift-cinematic-dialog .arrival-dialog-title{font-size:20px;margin:4px 0 8px}
+.shift-cinematic-dialog .arrival-dialog-text{font-size:15px;line-height:1.5;margin:0 0 12px}
+.shift-action-dialog:has(.shift-object-workbench),.shift-action-dialog:has(.shift-panel-workbench){max-height:85vh;bottom:auto;top:50%;transform:translate(-50%,-50%)}

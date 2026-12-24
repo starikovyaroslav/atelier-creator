@@ -1,5 +1,6 @@
 // Shift VII onboarding: a real native trace opens one grounded conversation
 // or inspection. Only fully implemented verbs are exposed during R1.04/05.
+import {dialoguePlan,createDialogueFocus} from './shift-dialogue-director.mjs';
 import {NativeInteraction} from './native-interaction.mjs';
 import {QuickTalk} from './shift-quick-talk.mjs';
 import {collectShiftObservation,memoryReaction} from './shift-actor-memory.mjs';
@@ -37,7 +38,7 @@ const lines={
 export async function createShiftRuntime(engine,canvas,{storage=localStorage,presenter=null,origin=null,npc=false,npcProbe=false}={}){
  const body=document.body,command=c=>engine.em.command(c),saved=readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
- const panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine),brain=npc&&presenter?new ShiftNpcBrain():null;let frozenNpc=null,frozenAt=0;const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
+ const panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine),brain=npc&&presenter?new ShiftNpcBrain():null;let frozenNpc=null,frozenAt=0,dialogueFocus=null;const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
  let chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');
  hud.append(zone,goal,journal);
@@ -74,8 +75,9 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
    modal=!!packet.target;
    if(modal){release();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=packet.target==='clerk'&&chapter.state.used.accept?'Вы можете получить только личный допуск или восстановить запись Иво. Если подтвердите его дело, он тоже получит паёк.':packet.options.some(o=>o.id==='witness-refusal')?'Я не могу подтвердить чужой наряд вслепую. Сначала поговорите с Иво и принесите его копию, затем я дам свою отметку.':content[1];choices.replaceChildren();
     for(const option of packet.options.filter(o=>o.id!=='witness-refusal')){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(['record-signal','skill-selftest'].includes(option.id)){object?.close();object=createPanelUI(proof=>commitAnswer(option.id,proof),mode=>panel.show(mode),{assisted:option.id==='skill-selftest'});choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>commitAnswer(option.id,proof),chapter.state);choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else commitAnswer(option.id);};choices.append(b);}
-    if(!dialog.open)dialog.showModal();choices.querySelector('button')?.focus();
-   }else{releaseNpc();object?.close();object=null;panel.show(chapter.state.facts.includes('panelRecordedSignal')?'matched':'idle');if(dialog.open)dialog.close();}
+    if(brain){const actor=brain.snapshot().find(a=>a.id===packet.target),plan=dialoguePlan(packet.target,chapter.state,{refusal:packet.options.some(o=>o.id==='witness-refusal')});if(actor&&plan){title.textContent=plan.title;text.textContent=plan.text;dialog.classList.add('shift-cinematic-dialog');body.dataset.shiftDialogueScene=plan.id;dialogueFocus=createDialogueFocus(chapter.modal.anchor,actor,performance.now(),{reduced:prefs.settings.reduceMotion});if(dialogueFocus){prefs.camera.suspend();const skipFocus=el('button','arrival-close','Без фокусировки');skipFocus.type='button';skipFocus.dataset.dialogueSkip='true';skipFocus.onclick=()=>{dialogueFocus=null;prefs.camera.resume();skipFocus.remove();};choices.append(skipFocus);}}}
+    if(!dialog.open)dialog.showModal();choices.querySelector('button')?.focus({preventScroll:true});
+   }else{if(dialogueFocus){dialogueFocus=null;prefs.camera.resume();}dialog.classList.remove('shift-cinematic-dialog');body.dataset.shiftDialogueScene='';releaseNpc();object?.close();object=null;panel.show(chapter.state.facts.includes('panelRecordedSignal')?'matched':'idle');if(dialog.open)dialog.close();}
   }else if(packet.type==='chapter-error')text.textContent=packet.message;else if(packet.type==='chapter-state')requestGate();else if(packet.type==='chapter-training'&&journalOpen)renderJournal();
   update();
  }});
@@ -110,6 +112,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
      // prop anchors (including the ration window) remain independent.
      if(Object.hasOwn(chapter.positions,a.id))chapter.positions[a.id]={x:a.x,y:a.y,z:a.z};
     }
+    if(dialogueFocus){sample.view=dialogueFocus.sample(now);body.dataset.shiftDialogueFocus='true';}else body.dataset.shiftDialogueFocus='false';
     presenter.draw(sample,now);
     body.dataset.shiftNpcTime=brain.time.toFixed(2);
     body.dataset.shiftNpcSnapshot=JSON.stringify(actors);

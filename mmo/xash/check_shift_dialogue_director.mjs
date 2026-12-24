@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {dialoguePlan,createDialogueFocus} from './view/shift-dialogue-director.mjs';
+import {initialActorMemory} from './view/shift-actor-memory.mjs';
+test('three authored role scenes and refusal distinguish initial and final decisions',()=>{const s={used:{},memory:initialActorMemory()};for(const id of ['clerk','worker','engineer'])assert(dialoguePlan(id,s));assert.notEqual(dialoguePlan('clerk',s).text,dialoguePlan('clerk',{...s,used:{accept:true}}).text);assert.match(dialoguePlan('queue-witness',s,{refusal:true}).text,/Сначала/);});
+test('native focus never changes eye position, eases only view angles and respects reduce motion',()=>{const p={x:0,z:4,eyeY:1.78,yaw:Math.PI,pitch:0},a={x:1,y:0,z:2};const v=createDialogueFocus(p,a,100);assert.deepEqual(v.sample(100).slice(0,3),v.sample(500).slice(0,3));assert.deepEqual(v.sample(100).slice(0,3),[0,-144,1.78*36]);assert.notEqual(v.sample(100)[4],v.sample(500)[4]);assert.equal(createDialogueFocus(p,a,100,{reduced:true}),null);});

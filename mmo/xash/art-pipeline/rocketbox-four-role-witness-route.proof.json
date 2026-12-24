@@ -1,0 +1,398 @@
+{
+  "status": "pass",
+  "outcome": "witness",
+  "viewport": {
+    "width": 640,
+    "height": 480
+  },
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 0,
+            "y": 0.0008333333333333649,
+            "z": 3.7030555555555558
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "listen",
+        "observation": {
+          "player": {
+            "x": -3.086666666666667,
+            "y": 0.0008333333333333649,
+            "z": 7.775277777777778
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-resident",
+              "pos": {
+                "x": -2.8,
+                "y": 0,
+                "z": 7.8
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -4.8,
+                "y": 0,
+                "z": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "worker-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "flip",
+            "field": "back"
+          },
+          {
+            "verb": "inspect",
+            "field": "stamp"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -3.086666666666667,
+            "y": 0.0008333333333333649,
+            "z": 7.775277777777778
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "worker",
+              "pos": {
+                "x": -4.8,
+                "y": 0,
+                "z": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "queue-witness",
+        "action": "confirm-witness",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "inspect",
+            "field": "witness"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -9.315,
+            "y": 0.0008333333333333649,
+            "z": 4.527777777777778
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-witness",
+              "pos": {
+                "x": -10.3,
+                "y": 0,
+                "z": 3.8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "witness",
+        "observation": {
+          "player": {
+            "x": -0.3161111111111111,
+            "y": 0.0008333333333333649,
+            "z": 3.623333333333333
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "ration",
+        "action": "ration",
+        "observation": {
+          "player": {
+            "x": -4.27,
+            "y": 0.0008333333333333649,
+            "z": -13.279444444444444
+          },
+          "gateOpen": true,
+          "witnesses": [
+            {
+              "id": "ration-keeper",
+              "pos": {
+                "x": -4,
+                "y": 0,
+                "z": -15
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -3,
+                "y": 0,
+                "z": -13.5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "exit",
+        "action": "exit",
+        "observation": {
+          "player": {
+            "x": 0.1961111111111111,
+            "y": 0.0008333333333333649,
+            "z": -23.46777777777778
+          },
+          "gateOpen": true,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "memory": {
+    "clerk": {
+      "trust": 0,
+      "suspicion": 1,
+      "events": [
+        {
+          "action": "accept",
+          "trust": 0,
+          "suspicion": 0
+        },
+        {
+          "action": "witness",
+          "trust": 0,
+          "suspicion": 1
+        }
+      ]
+    },
+    "worker": {
+      "trust": 2,
+      "suspicion": 0,
+      "events": [
+        {
+          "action": "listen",
+          "trust": 1,
+          "suspicion": 0
+        },
+        {
+          "action": "worker-copy",
+          "trust": 1,
+          "suspicion": 0
+        },
+        {
+          "action": "ration",
+          "trust": 0,
+          "suspicion": 0
+        }
+      ]
+    },
+    "queue-witness": {
+      "trust": 1,
+      "suspicion": 0,
+      "events": [
+        {
+          "action": "confirm-witness",
+          "trust": 1,
+          "suspicion": 0
+        }
+      ]
+    },
+    "engineer": {
+      "trust": 0,
+      "suspicion": 0,
+      "events": []
+    },
+    "guard": {
+      "trust": 0,
+      "suspicion": 0,
+      "events": []
+    },
+    "queue-resident": {
+      "trust": 0,
+      "suspicion": 0,
+      "events": [
+        {
+          "action": "listen",
+          "trust": 0,
+          "suspicion": 0
+        }
+      ]
+    },
+    "ration-keeper": {
+      "trust": 0,
+      "suspicion": 0,
+      "events": [
+        {
+          "action": "ration",
+          "trust": 0,
+          "suspicion": 0
+        }
+      ]
+    }
+  },
+  "quick": {
+    "id": "clerk",
+    "line": "Я запомнил отклонение от обычного порядка."
+  },
+  "projection": {
+    "gate": "player-and-ivo-admitted",
+    "ivo": "admitted",
+    "ration": "player-and-ivo",
+    "social": "resident-trust"
+  },
+  "scenes": [
+    {
+      "kind": "witness",
+      "mode": "complete",
+      "before": [
+        -11.38,
+        -130.44,
+        36.03,
+        0,
+        79.95,
+        28,
+        1
+      ],
+      "after": [
+        -11.38,
+        -130.44,
+        36.03,
+        0,
+        79.95,
+        28,
+        1
+      ],
+      "events": 5
+    },
+    {
+      "kind": "ration",
+      "mode": "complete",
+      "before": [
+        -153.72,
+        478.06,
+        36.03,
+        0,
+        79.95,
+        28,
+        1
+      ],
+      "after": [
+        -153.72,
+        478.06,
+        36.03,
+        0,
+        79.95,
+        28,
+        1
+      ],
+      "events": 6
+    }
+  ],
+  "castWitness": [
+    {
+      "stage": "initial",
+      "weighted": "shift-clerk:1.48;shift-ivo:1.321;shift-witness:1.358;shift-rem:1.32;shift-guard:1.32;shift-resident:1.298;shift-ration:1.355;",
+      "loaded": [
+        "a_160e5e608a23da5af7ae.mdl",
+        "a_72e9a608a2be099e525c.mdl",
+        "a_ed9a30ffff29643ace28.mdl",
+        "a_079e37cb77c2b10fc3f5.mdl",
+        "a_a24465170a0a4b2956fd.mdl",
+        "a_61e575f24e9929a25cbe.mdl",
+        "a_785bc2cf5fc7d2124927.mdl"
+      ]
+    },
+    {
+      "stage": "restored",
+      "weighted": "shift-clerk:1.48;shift-ivo:1.321;shift-witness:1.358;shift-rem:1.32;shift-guard:1.32;shift-resident:1.298;shift-ration:1.355;",
+      "loaded": [
+        "a_160e5e608a23da5af7ae.mdl",
+        "a_72e9a608a2be099e525c.mdl",
+        "a_ed9a30ffff29643ace28.mdl",
+        "a_079e37cb77c2b10fc3f5.mdl",
+        "a_a24465170a0a4b2956fd.mdl",
+        "a_61e575f24e9929a25cbe.mdl",
+        "a_785bc2cf5fc7d2124927.mdl"
+      ]
+    }
+  ],
+  "restored": {
+    "rationMode": "witness_paid",
+    "sceneState": null,
+    "gate": "true"
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

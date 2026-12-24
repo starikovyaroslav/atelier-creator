@@ -1222,3 +1222,64 @@ actual 2–4 h / 45–90 min content duration and three human playtests, RTX /
 desktop hardware, browser compatibility beyond software Chromium, and
 new sound/voice/music (audio generator not available). This is a playable
 noncommercial prototype release, not AAA or a final public product.
+
+### Atelier 2.0 · R0 owner feedback and v16 release — 24 Dec 03:09 UTC
+
+Owner approved Studio Review → `ATELIER_2_DESIGN.md` → 67-packages
+`ATELIER_2_ROADMAP.md` at 09:59 Nsk. New scope: non-combat desktop-first
+social immersive RPG; no engine migration until E1 agreement, no new worlds
+before the vertical-slice playtest gate. Production docs in separate commits:
+README `5095772f93a0f5b6c261919b5088bcbea666ab18`, audit
+`e7693ff3f2bf190f8cb2546dd77d7e78b322d423`, design
+`baeea7e4a5e0904f27f8315a86428e48fea3ddbc`, roadmap
+`8d0aca044d41bb8be6262db0981e552d868b53a4`.
+
+R0 released owner-only Site **v16** at
+https://hive-production-lab.notablehawthorn128.chatgpt.site. Version
+`appgprj_6b2bf18d76b08191804c73ad6d0a7788~appgver_2be9f25d59508191acb13e8824743574`;
+deployment `appgdep_6b2c8cd21fa48191b5fa259aed7667b5` succeeded at 03:09:20 UTC.
+Site commit `df1df6b1ecc428ae98c4bcf845a8d9bc8f7d6759`, exact game source
+`297fc86de3dcd20cdf92a6d835c59a480b8ede5e`, 324 files, 112302637 bytes,
+72 nested hashes; manifest sha256
+`203adb854420d71f912541cb4a3f591932f8a47876a7c3759c3e0d8c0327d9f8`.
+All 325 candidate files checked byte-for-byte against the packaged tar
+(plus hosting manifest); local archive SHA256
+`ccd77d14a248322959a56df1e4b1bfe9317b64d8790bd15911a8fd6eaf3c5ece`,
+stored content hash `sha256:d2b600172e33b83caf1da8147314b1004fd6808473bcaee79a83064174070f5f`.
+Audience unchanged, one owner and no external visitors. v15 remains saved
+for rollback. Do not alter other Site.
+
+- User-facing improvements: original new hide and sand ripples, normal proxy,
+  new organic geometry/maw, tighter 12-segment path and native expanded dust,
+  remove ordinary HUD during creature scene, lower E prompt, native V / pause
+  settings camera with render-side trace and native animated avatar. First
+  gallery capture revealed transparent internal mouth winding, then overly
+  visible end-caps and mouth obstruction. Iterated v26–v30; real v30 capture
+  shows dark recessed maw and visible dust. Remaining art/level/animation
+  limitations still require R3/R8; do not present this as AAA/full final art.
+- v27 camera native proof: 88.81 units camera displacement, walking 267.47
+  units, native actor sequence 1, toggle both ways and pause control; zero JS
+  page errors. Loaded in 9853 ms, first scene 10010 ms at software Chromium
+  960×600. Baseline local cold 10.734s /31.9MB. No real RTX or live-network
+  conclusion; warm and constrained network metrics belong to R5.
+- Actual v26 full shade/community native route + complete scene: 9 segments,
+  544 camera samples, native dust, software 720×480 p95 51 ms; v27 native
+  direct/expedition full route+Skip: 7 visible segments, 228 samples, native
+  dust, p95 25 ms; completed save/reload with zero external requests, sockets,
+  errors. v30 model/scene update (same native movement, quest, map/runtime
+  camera) focused native walk and trace to lookout from previously earned
+  route prefix: 12 segments, 516 samples, full scene and dust, zero JS errors,
+  external requests or sockets. Native close and crest screenshots inspected.
+  This is targeted art proof, not a claim of brand-new v30 full route.
+- Processing tests: 97 editor unit, lint, Arrival 27, native motion 4,
+  selected Arrival/Hive/Arrakis regression and worm geometry route passed.
+  The R1.02 adapter is not in published v16.
+
+R1.01 design contract additionally committed `58b24f6490723feb6a25d6984fae66b627028d53`:
+`docs/SHIFT_VII_BEATS.md`, `design/shift-vii-contract.mjs`, 6 authoring tests,
+no reachable baseline hardlock, three routes to choice and both endings,
+stable legacy IDs. Not a native playable implementation yet.
+R1.02 shared native interaction adapter in `120c3df2df031fba50bc02fc3d876d9880f05d1e`.
+Unit 16 (including stale/wrong token, duplicate, invalid/blocked), 27 Arrival,
+4 motion tests passed. Tithe native regression complete; Arrival native
+regression run underway. Separate candidate only, not deployed.

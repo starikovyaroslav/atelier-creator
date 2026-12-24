@@ -98,7 +98,7 @@ function splitParts(meshes) {
   if(!parts.length)throw new Error('После упрощения нет треугольников');
   return{parts,triangles:n};
 }
-export async function encodeGoldSrcModel(snapshot,{targetTriangles=6000,animated=true}={}) {
+export async function encodeGoldSrcModel(snapshot,{targetTriangles=6000,animated=true,extendedAnimations=false}={}) {
   validateSnapshot(snapshot);
   if(!Number.isInteger(targetTriangles)||targetTriangles<100||targetTriangles>LIMITS.triangles)throw new Error('Некорректный бюджет полигонов');
   const textures=snapshot.textures.map(quantizeTexture);
@@ -108,7 +108,7 @@ export async function encodeGoldSrcModel(snapshot,{targetTriangles=6000,animated
   const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
   for(const p of parts)for(let i=0;i<p.positions.length;i++){const k=i%3;lo[k]=Math.min(lo[k],p.positions[i]);hi[k]=Math.max(hi[k],p.positions[i]);}
   w.vec(76,[0,0,hi[2]*.9]);w.vec(88,lo);w.vec(100,hi);w.vec(112,lo);w.vec(124,hi);
-  const rig=animated?createRig(parts):null;
+  const rig=animated?createRig(parts,{extended:extendedAnimations}):null;
   const bones=rig?.bones??[{name:'root',parent:-1,local:[0,0,0],world:[0,0,0],scale:[.01,.01,.01,.001,.001,.001]}];
   const sequences=rig?.sequences??[{name:'idle',fps:1,frames:2,activity:1}];
   const bone=w.reserve(bones.length*112);w.i(140,bones.length);w.i(144,bone);

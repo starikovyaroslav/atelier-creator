@@ -40,6 +40,7 @@ float lastSteam=0;
 bool labEnabled=false,labLightRight=false,labMaterialLighting=false,atriumLighting=false;
 bool chapterMode=false;
 bool npcProbe=false;float npcProbeAt=-100;
+bool shiftFxMode=false,shiftFxEnabled=false;
 struct ChapterLamp{bool present=false;float origin[3]={};float radius=0;unsigned char rgb[3]={};};
 ChapterLamp chapterLamps[8];float chapterLightLastReport=-100;
 bool arrivalLookMode=false,arrivalLookEnabled=false;float arrivalLookAfter=0;
@@ -106,7 +107,7 @@ void actorTo(bool persistent){
     float rawSlot,x,y,z,yaw,sequence;
     if(!number(arg(1),rawSlot)||!ident(arg(2))||!number(arg(3),x)||!number(arg(4),y)||!number(arg(5),z)||!number(arg(6),yaw)||!number(arg(7),sequence))return;
     const int slot=static_cast<int>(rawSlot),seq=static_cast<int>(sequence);
-    if(slot<0||slot>=(persistent?kSlots-kDynamic:kDynamic)||rawSlot!=slot||seq<0||seq>10||sequence!=seq)return;
+    if(slot<0||slot>=(persistent?kSlots-kDynamic:kDynamic)||rawSlot!=slot||seq<0||seq>16||sequence!=seq)return;
     float phase=-1,rate=0;
     if(argc==10&&(!number(arg(8),phase)||!number(arg(9),rate)||phase<0||phase>1||rate<0||rate>4))return;
     Actor &a=persistent?staticActors[slot]:staged.actors[slot];a.present=true;
@@ -192,7 +193,7 @@ void drawAtmosphere(){
 }
 void labEnable(){chapterMode=false;labEnabled=true;labMaterialLighting=true;atriumLighting=false;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
 void spaceEnable(){chapterMode=false;labEnabled=true;labMaterialLighting=false;atriumLighting=true;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
-void chapterEnable(){chapterLightLastReport=-100;for(auto &a:chapterLamps)a=ChapterLamp();chapterMode=true;labEnabled=true;labMaterialLighting=false;atriumLighting=false;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_CHAPTER_ENABLED\n");}
+void chapterEnable(){shiftFxMode=shiftFxEnabled=false;chapterLightLastReport=-100;for(auto &a:chapterLamps)a=ChapterLamp();chapterMode=true;labEnabled=true;labMaterialLighting=false;atriumLighting=false;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_CHAPTER_ENABLED\n");}
 pmtrace_t traceNativeTo(float *end){
     pmtrace_t trace={};
     auto *ev=gEngfuncs.pEventAPI;
@@ -258,7 +259,7 @@ void chapterLight(){
     auto &a=chapterLamps[slot];a.present=true;a.radius=v[7];for(int i=0;i<3;i++){a.origin[i]=v[i+1];a.rgb[i]=static_cast<unsigned char>(v[i+4]);}
 }
 void drawChapterLights(){
-    if(!chapterMode||!gEngfuncs.pEfxAPI)return;
+    if(!chapterMode||!gEngfuncs.pEfxAPI||(shiftFxMode&&!shiftFxEnabled))return;
     const float now=gEngfuncs.GetClientTime();const float* eye=renderEye();
     int activeLights=0;bool chosen[8]={};for(int n=0;n<4;n++){int closest=-1;float best=1000.f*1000.f;
       for(int i=0;i<8;i++){const auto &a=chapterLamps[i];if(chosen[i]||!a.present)continue;const float d=distanceSquared(a.origin,eye),range=a.radius+250;if(d<best&&d<range*range){best=d;closest=i;}}
@@ -305,6 +306,7 @@ void drawArrakisDust(){
     const float now=gEngfuncs.GetClientTime();int submitted=0;
     bool hasWorm=false;
     for(int i=16;i<32;i++)if(active.actors[i].present&&!std::strncmp(active.actors[i].model,"models/hive/arrakis_worm_",25)){hasWorm=true;break;}
+    if(!hasWorm)return;
     if(!steamAttempted&&hasWorm){steamAttempted=true;steamModel=gEngfuncs.CL_LoadModel("sprites/hive/atrium_steam.spr",&steamIndex);if(!steamModel&&IEngineStudio.Mod_ForName)steamModel=IEngineStudio.Mod_ForName("sprites/hive/atrium_steam.spr",0);}
     if(!steamModel)return;
     // High-volume ground-hugging clouds and rising wakes stay in the far
@@ -324,6 +326,35 @@ void drawArrakisDust(){
       for(int k=0;k<3;k++){e.origin[k]=p.origin[k]+p.vel[k]*age;e.curstate.origin[k]=e.origin[k];}if(gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e))submitted++;
     }
     if(submitted&&now-fxLastReport>1.f){fxLastReport=now;hiveTelemetry("HIVE_ARRAKIS_DUST %d\n",submitted);}
+}
+// Bounded native client-rendered atmosphere for Shift VII art pass only.
+// Original sprite is mounted locally; no simulated server objects or sounds.
+constexpr int kShiftPuffs=18;
+struct ShiftPuff{float born=-100,life=0,scale=0,origin[3]={},velocity[3]={};bool dust=false;};
+ShiftPuff shiftPuffs[kShiftPuffs];cl_entity_t shiftPuffEntities[kShiftPuffs];
+float shiftEmitAt[4]={-100,-100,-100,-100},shiftFxClock=-100,shiftFxReport=-100;
+void shiftFxControl(){if(!chapterMode||gEngfuncs.Cmd_Argc()!=2)return;float x;if(!number(arg(1),x)||(x!=0&&x!=1))return;shiftFxMode=true;shiftFxEnabled=x!=0;if(!shiftFxEnabled)for(auto &p:shiftPuffs)p=ShiftPuff();hiveTelemetry("HIVE_SHIFT_FX_MODE %d\n",shiftFxEnabled?1:0);}
+void drawShiftFx(){
+    if(!chapterMode||!shiftFxMode||!shiftFxEnabled||!gEngfuncs.pEfxAPI)return;
+    const float now=gEngfuncs.GetClientTime();const float* eye=renderEye();
+    if(now<shiftFxClock){for(auto &p:shiftPuffs)p=ShiftPuff();for(float &t:shiftEmitAt)t=-100;shiftFxReport=-100;}
+    shiftFxClock=now;
+    if(!steamAttempted){steamAttempted=true;steamModel=gEngfuncs.CL_LoadModel("sprites/hive/atrium_steam.spr",&steamIndex);if(!steamModel&&IEngineStudio.Mod_ForName)steamModel=IEngineStudio.Mod_ForName("sprites/hive/atrium_steam.spr",0);}
+    if(!steamModel)return;
+    // Service vent, upper archive duct, ration wall vent, and tiny plaza dust.
+    constexpr float emitters[4][3]={{599,126,42},{-603,-36,132},{-604,684,45},{0,-375,158}};
+    int active=0,submitted=0;
+    for(int i=0;i<4;i++){
+      if(distanceSquared(emitters[i],eye)>650*650)continue;active++;
+      if(now-shiftEmitAt[i]<(i==3?.42f:.65f))continue;shiftEmitAt[i]=now;
+      for(auto &p:shiftPuffs){if(now<p.born+p.life)continue;p.born=now;p.dust=i==3;p.life=p.dust?3.6f:2.5f;p.scale=p.dust?.045f:.55f;
+       for(int k=0;k<3;k++){p.origin[k]=emitters[i][k]+gEngfuncs.pfnRandomFloat(p.dust?-70.f:-5.f,p.dust?70.f:5.f);p.velocity[k]=gEngfuncs.pfnRandomFloat(-5,5);}
+       p.velocity[2]+=p.dust?-2.f:28.f;break;}
+    }
+    for(int i=0;i<kShiftPuffs;i++){const auto &p=shiftPuffs[i];float age=now-p.born;if(age<0||age>=p.life)continue;float u=age/p.life;auto &e=shiftPuffEntities[i];e=cl_entity_t{};e.model=steamModel;e.index=1450+i;e.curstate.modelindex=steamIndex;e.curstate.rendermode=kRenderTransTexture;e.curstate.renderamt=static_cast<int>((p.dust?95.f:155.f)*std::min(1.f,u*7.f)*(1-u)*(1-u));e.curstate.rendercolor.r=174;e.curstate.rendercolor.g=192;e.curstate.rendercolor.b=183;e.curstate.scale=p.scale+(p.dust?.025f:1.25f)*u;e.curstate.frame=0;e.curstate.framerate=0;
+      for(int k=0;k<3;k++){e.origin[k]=p.origin[k]+p.velocity[k]*age;e.curstate.origin[k]=e.origin[k];}if(gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e))submitted++;
+    }
+    if(now-shiftFxReport>=1.f){shiftFxReport=now;hiveTelemetry("HIVE_SHIFT_FX %d %d\n",submitted,active);}
 }
 void drawAtriumFx(){
     if(!labEnabled||!atriumLighting||!gEngfuncs.pEfxAPI)return;
@@ -402,7 +433,7 @@ void drawArrivalPermit(){
     }
     if(gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e)&&!permitRendered&&intro>=.85f){permitRendered=true;gEngfuncs.Con_Printf("HIVE_ARRIVAL_PERMIT_RENDER 1\n");}
 }
-void clear(){chapterMode=false;npcProbe=false;resetAtriumFx();resetPermit();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
+void clear(){chapterMode=false;npcProbe=false;shiftFxMode=shiftFxEnabled=false;resetAtriumFx();resetPermit();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
 
 void Hive_Init(){
@@ -418,6 +449,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_arrival_gate",arrivalGate);
     gEngfuncs.pfnAddCommand("hive_shift_gate",shiftGate);
     gEngfuncs.pfnAddCommand("hive_npc_probe",npcProbeMode);
+    gEngfuncs.pfnAddCommand("hive_shift_fx",shiftFxControl);
     gEngfuncs.pfnAddCommand("hive_arrival_permit",inspectArrivalPermit);
     gEngfuncs.pfnAddCommand("hive_arrival_look",arrivalLook);
     gEngfuncs.pfnAddCommand("hive_arrival_lift_start",arrivalLiftStart);
@@ -487,7 +519,7 @@ void Hive_LabTelemetry(ref_params_s *params){
     hiveTelemetry("HIVE_NATIVE_POSE %.2f %.2f %.2f %.2f %.2f %.2f %d\n",params->simorg[0],params->simorg[1],params->simorg[2],params->cl_viewangles[0],params->cl_viewangles[1],params->viewheight[2],params->onground);
 }
 void Hive_DrawActors(){
-    drawLabLight();drawChapterLights();drawAtriumLights();drawAtriumFx();drawArrakisDust();drawArrivalPermit();
+    drawLabLight();drawChapterLights();drawAtriumLights();drawAtriumFx();drawArrakisDust();drawShiftFx();drawArrivalPermit();
     if(!enabled&&!nativeActors)return;
     drawAtmosphere();
     int loadedThisFrame=0;

@@ -4,7 +4,7 @@ import {dialoguePlan,createDialogueFocus} from './shift-dialogue-director.mjs';
 import {NativeInteraction} from './native-interaction.mjs';
 import {QuickTalk} from './shift-quick-talk.mjs';
 import {collectShiftObservation,memoryReaction} from './shift-actor-memory.mjs';
-import {ShiftNpcBrain} from './shift-npc-brain.mjs';
+import {ShiftNpcBrain,SHIFT_ART_NPCS} from './shift-npc-brain.mjs';
 import {nativeStorySettings} from './native-story-settings.mjs';
 import {personaSnapshot} from './rpg-persona.mjs';
 import {SHIFT_INTRO_DURATION,shiftIntroSample} from './shift-vii-intro.mjs';
@@ -35,10 +35,10 @@ const lines={
  ration:['Окно пайка','Наряд принят. Получите паёк согласно решению регистратора.'],exit:['Выход из сектора','Смена закрыта. Ваше решение сохранится.'],
  'public-regulation':['Регламент смены','Пайковая ведомость принимается только с действительной печатью и независимой отметкой счётчика. Публичная копия хранится в архиве.']
 };
-export async function createShiftRuntime(engine,canvas,{storage=localStorage,presenter=null,origin=null,npc=false,npcProbe=false}={}){
+export async function createShiftRuntime(engine,canvas,{storage=localStorage,presenter=null,origin=null,npc=false,npcProbe=false,art=false}={}){
  const body=document.body,command=c=>engine.em.command(c),saved=readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
- const panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine),brain=npc&&presenter?new ShiftNpcBrain():null;let frozenNpc=null,frozenAt=0,dialogueFocus=null;const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
+ const panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine,{onApply:s=>{if(art)engine.em.command('hive_shift_fx '+(s.atriumEffects?'1':'0'));}}),brain=npc&&presenter?new ShiftNpcBrain(presenter.artCast?SHIFT_ART_NPCS:undefined):null;let frozenNpc=null,frozenAt=0,dialogueFocus=null;const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
  const rationIndicator=brain?await loadShiftRation(engine):null;
  let chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');

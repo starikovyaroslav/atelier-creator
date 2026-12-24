@@ -44,10 +44,10 @@ sys.stdout.buffer.write(ImageOps.colorize(im,lo,hi).convert('RGBA').tobytes())
 const tex=(lo,hi)=>({width:128,height:128,rgba:new Uint8Array(execFileSync('python3',['-c',material,'mmo/xash/art-source/shift-steel-v2.jpg',lo,hi],{maxBuffer:65536*2})),masked:false});
 const entries=[];
 for(const [key,f,title,sub,scheme] of props){
- const width=f.x[1]-f.x[0],depth=f.z[1]-f.z[0],height=f.y[1]-f.y[0],anchor=[(f.x[0]+f.x[1])/2,f.y[0],(f.z[0]+f.z[1])/2];
+ const width=f.x[1]-f.x[0],depth=f.z[1]-f.z[0],height=f.y[1]-f.y[0],anchor=[(f.x[0]+f.x[1])/2,f.y[1]+.15,(f.z[0]+f.z[1])/2];
  const textures=[tex('28,36,39','108,126,126'),tex('47,32,19','157,121,69'),tex('15,20,22','65,77,75'),{width:256,height:128,rgba:new Uint8Array(execFileSync('python3',['-c',paint,title,sub,scheme],{maxBuffer:262144})),masked:false,fullbright:true}];
  const meshes=[];
- function add(name,g,p,texture){g.translate(...p);const a=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,position=[],normal=[],uv=[];for(let i=0;i<a.count;i++){position.push(a.getX(i)*36,-a.getZ(i)*36,a.getY(i)*36);normal.push(n.getX(i),-n.getZ(i),n.getY(i));uv.push(t.getX(i),t.getY(i));}meshes.push({name,position:Float32Array.from(position),normal:Float32Array.from(normal),uv:Float32Array.from(uv),indices:g.index?Uint32Array.from(g.index.array):Uint32Array.from({length:a.count},(_,i)=>i),texture});g.dispose();}
+ function add(name,g,p,texture){g.translate(p[0],p[1]-height-.15,p[2]);const a=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,position=[],normal=[],uv=[];for(let i=0;i<a.count;i++){position.push(a.getX(i)*36,-a.getZ(i)*36,a.getY(i)*36);normal.push(n.getX(i),-n.getZ(i),n.getY(i));uv.push(t.getX(i),t.getY(i));}meshes.push({name,position:Float32Array.from(position),normal:Float32Array.from(normal),uv:Float32Array.from(uv),indices:g.index?Uint32Array.from(g.index.array):Uint32Array.from({length:a.count},(_,i)=>i),texture});g.dispose();}
  const box=(name,w,h,d,p,t)=>add(name,new THREE.BoxGeometry(w,h,d),p,t),front=depth/2;
  // Original beveled structural impression with nested stepped bands, all
  // outside the solid foundation by no more than 8cm.
@@ -63,7 +63,7 @@ for(const [key,f,title,sub,scheme] of props){
  box('bezel',w+.05,h+.05,.025,[0,height*.58,front+.058],1);
  add('sign',new THREE.PlaneGeometry(w,h),[0,height*.58,front+.075],3);
  for(let i=0;i<5;i++)box('vent',w*.56,.035,.035,[0,.24+i*.045,front+.025],2);
- if(key==='clerk'||key==='ration'){box('counter-rim',width-.08,.055,depth-.04,[0,height+.035,0],1);for(const x of [-width*.34,width*.34])for(let i=0;i<3;i++)box('record-stack',.22,.035,.19,[x,height+.07+i*.035,-depth*.15],2);}
+ if(key==='clerk'||key==='ration'){const signWidth=key==='clerk'?2.7:1.9,signY=key==='clerk'?3.05:2.65;box('upper-sign-frame',signWidth+.17,.76,.12,[0,signY,front+.02],1);box('upper-sign-back',signWidth+.08,.67,.035,[0,signY,front+.084],2);add('upper-inscription',new THREE.PlaneGeometry(signWidth,.61),[0,signY,front+.11],3);box('counter-rim',width-.08,.055,depth-.04,[0,height+.035,0],1);for(const x of [-width*.34,width*.34])for(let i=0;i<3;i++)box('record-stack',.22,.035,.19,[x,height+.07+i*.035,-depth*.15],2);}
  const model=await encodeGoldSrcModel({version:1,meshes,textures},{animated:false,targetTriangles:1600});
  const id='shift_hero_'+key,file=id+'.mdl';await writeFile(join(out,file),model.bytes);entries.push({id,key,file,anchor,bytes:model.bytes.length,triangles:model.stats.triangles,sha256:createHash('sha256').update(model.bytes).digest('hex')});
 }

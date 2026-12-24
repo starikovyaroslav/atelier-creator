@@ -12,6 +12,7 @@ export const SHIFT_NPCS=Object.freeze([
  {id:'queue-resident',start:'queue',speed:1.08,plan:schedule([0,'queue','wait'],[16,'plaza','walk'],[32,'queue','talk'],[58,'west-wait','wait'],[85,'queue','rest'])},
  {id:'ration-keeper',start:'ration-desk',speed:.93,plan:schedule([0,'ration-desk','work'],[40,'ration','inspect'],[60,'ration-desk','work'],[90,'exit','patrol'],[110,'ration-desk','work'])}
 ]);
+export const SHIFT_ART_NPCS=Object.freeze(SHIFT_NPCS.map(s=>s.id==='queue-resident'?{...s,plan:s.plan.map(p=>p.state==='rest'?{...p,node:'bench-seat'}:p)}:s));
 const link=(a,b)=>[a,b].sort().join(':');
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 export class ShiftNpcBrain{
@@ -28,6 +29,7 @@ export class ShiftNpcBrain{
   for(const a of this.actors){
    if(a.frozen){a.state='talk';a.speed=0;continue;}
    const desired=this.target(a);
+   if(a.node==='bench-seat'&&!a.next){if(desired.state==='rest'){if(a.state!=='rest'&&a.state!=='sit-down'){a.state='sit-down';a.transitionUntil=this.time+.8;}if(a.state==='sit-down'&&this.time>=a.transitionUntil)a.state='rest';a.speed=0;continue;}if(a.state==='rest'||a.state==='sit-down'){a.state='rise';a.transitionUntil=this.time+.8;}if(a.state==='rise'&&this.time<a.transitionUntil){a.speed=0;continue;}}
    if(!a.next){
     if(a.node===desired.node){a.state=desired.state;a.speed=0;continue;}
     const blocked=this.actors.filter(b=>b!==a&&b.node!==a.node&&this.occupied(b.node,a)>=shiftNode(b.node).capacity).map(b=>b.node);
@@ -40,7 +42,7 @@ export class ShiftNpcBrain{
    const blockedByActor=this.actors.some(b=>b!==a&&Math.abs(b.position.y-p.y)<.55&&Math.hypot(b.position.x-p.x,b.position.z-p.z)<.55);
    if(blockedByPlayer||blockedByActor){a.state='wait-safe';a.speed=0;continue;}
    a.u=next;a.position={x:p.x,y:p.y,z:p.z};a.yaw=p.yaw;a.state='walk';a.speed=a.spec.speed;
-   if(a.u>=1){a.node=a.next;a.next=null;a.u=0;a.position={...to};a.state=desired.node===a.node?desired.state:'wait-safe';a.speed=0;}
+   if(a.u>=1){a.node=a.next;a.next=null;a.u=0;a.position={...to};a.state=desired.node===a.node&&a.node!=='bench-seat'?desired.state:'wait-safe';a.speed=0;}
   }
   return this.snapshot();
  }

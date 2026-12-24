@@ -6,7 +6,7 @@ const tau=Math.PI*2;
 const mix=(a,b,u)=>a+(b-a)*u;
 const cycle=x=>((x%1)+1)%1;
 const smoothstep=x=>x*x*(3-2*x);
-export const GOLD_SRC_RIG_REVISION=4;
+export const GOLD_SRC_RIG_REVISION=5;
 // One cycle moves the root this far in world space for a 1.8 m actor.
 // The stance foot moves backwards at constant speed relative to that root.
 export const WALK_STRIDE_METRES=.80;
@@ -26,7 +26,7 @@ export function solveLeg(y,z,thighLength,shinLength,shinRest=0){
   const shin=bend-shinRest;
   return {thigh,shin,foot:-thigh-shin};
 }
-export function createRig(parts) {
+export function createRig(parts,{extended=false}={}) {
   const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
   for(const p of parts)for(let i=0;i<p.positions.length;i++){if(p.meshNames[Math.floor(i/3)]==='felinid-tail')continue;const k=i%3;lo[k]=Math.min(lo[k],p.positions[i]);hi[k]=Math.max(hi[k],p.positions[i]);}
   const h=hi[2]-lo[2],cx=(lo[0]+hi[0])/2,cy=(lo[1]+hi[1])/2;
@@ -153,6 +153,18 @@ export function createRig(parts) {
     {...idle,name:'fall',activity:9,channels:air},
     {...idle,name:'land',activity:10},
     {...idle,name:'kneel',activity:18,channels:kneel}];
+  if(extended){
+    // Additional noncombat station actions. Historical indices 0–10 stay
+    // unchanged and all cyclic endpoints coincide; seated poses are used
+    // only with an authored seat anchor, never in empty space.
+    function work(bone,frame){const v=idleChannels(bone,frame),t=frame/24*tau,phase=(1-Math.cos(t))*.5,r=sides[1],l=sides[-1];if(bone===chest)v[3]=-.07-.025*phase;if(bone===head)v[3]=.12+.035*Math.sin(t);if(bone===r.upper){v[3]=.37+.08*phase;v[4]=.54;}if(bone===r.fore)v[3]=.68+.14*Math.sin(t);if(bone===l.upper){v[3]=.24;v[4]=-.58;}if(bone===l.fore)v[3]=.52;return v;}
+    function listen(bone,frame){const v=idleChannels(bone,frame),t=frame/24*tau;if(bone===head){v[3]=.045-.055*Math.cos(t);v[5]=.018*Math.sin(t);}if(bone===chest)v[3]=.025*Math.sin(t);return v;}
+    function turn(bone,frame){const v=idleChannels(bone,frame),t=frame/24*tau;for(const sign of [-1,1]){const s=sides[sign],lift=Math.max(0,sign*Math.sin(t))*.025*h,leg=legPose(s,0,lift,.006*h);if(bone===s.thigh)v[3]=leg.thigh;if(bone===s.shin)v[3]=leg.shin;if(bone===s.foot)v[3]=leg.foot;}return v;}
+    function sit(bone,frame){const v=idleChannels(bone,frame),phase=(1-Math.cos(frame/24*Math.PI*2))*.5;if(bone===pelvis)v[2]=-h*(.22+.006*phase);if(bone===chest)v[3]=-.08;for(const sign of [-1,1]){const s=sides[sign];if(bone===s.thigh)v[3]=1.13;if(bone===s.shin)v[3]=-1.12;if(bone===s.foot)v[3]=-.011;if(bone===s.upper)v[3]=.32;if(bone===s.fore)v[3]=.42;}return v;}
+    function rise(bone,frame){const a=sit(bone,0),b=idleChannels(bone,0),u=smoothstep(frame/24);return a.map((x,i)=>mix(x,b[i],u));}
+    function sitDown(bone,frame){const a=idleChannels(bone,0),b=sit(bone,0),u=smoothstep(frame/24);return a.map((x,i)=>mix(x,b[i],u));}
+    sequences.push({...idle,name:'work',channels:work},{...idle,name:'listen',channels:listen},{...idle,name:'turn',channels:turn},{...idle,name:'sit',channels:sit},{...idle,name:'rise',channels:rise},{...idle,name:'sit_down',channels:sitDown});
+  }
   function localVertex(position,bone){return position.map((v,k)=>v-bones[bone].world[k]);}
   function encodedChannel(seq,bone,channel) {
     const scale=bones[bone].scale[channel];return Array.from({length:seq.frames},(_,f)=>clamp(Math.round(seq.channels(bone,f)[channel]/scale),-32768,32767));

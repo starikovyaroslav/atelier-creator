@@ -290,3 +290,7 @@ body.shift-intro-loading .arrival-skip{pointer-events:auto;z-index:100}
 .shift-cinematic-dialog .arrival-dialog-title{font-size:20px;margin:4px 0 8px}
 .shift-cinematic-dialog .arrival-dialog-text{font-size:15px;line-height:1.5;margin:0 0 12px}
 .shift-action-dialog:has(.shift-object-workbench),.shift-action-dialog:has(.shift-panel-workbench){max-height:85vh;bottom:auto;top:50%;transform:translate(-50%,-50%)}
+.shift-consequence-overlay{position:fixed;inset:auto 0 0;width:min(920px,94vw);max-width:none;margin:0 auto 24px;padding:16px 24px;border:1px solid #a48b5d;background:#10191dea;color:#fff2ce;box-shadow:0 8px 36px #0008}
+.shift-consequence-overlay::backdrop{background:linear-gradient(transparent 60%,#05080c70)}
+.shift-consequence-overlay .arrival-intro-caption{position:static;transform:none;margin:0 0 10px;text-align:center;font-size:clamp(16px,1.2vw,22px);line-height:1.45}
+.shift-consequence-overlay .arrival-skip{position:static;display:block;margin-left:auto}

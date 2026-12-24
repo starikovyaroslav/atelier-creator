@@ -1098,3 +1098,19 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   artifact has no deployment yet; v13 remains the existing live
   publication and rollback. Audience verified one owner, zero external
   visitors. Do not deploy until exact candidate QA is satisfactory.
+- **PASS** v23 alternative Hive campaign through real native checkpoint/
+  resume: `hive-v23-test-chain/report.json` has all actual history, Tithe
+  protocol bonus, Observation training, official ledger (no Sari),
+  Vox repair/check/report (no filter), Verdict evidence and newly trained
+  Observation bonus, resident ending, epilogue and reload preserving
+  the history. Zero JS errors/external requests/sockets. Native light/
+  normal shader verified in each scene; full intro/skip and actual
+  relay level transition. Software render sample 38.28 ms mean / 99 ms
+  p95 at 720×480 on epilogue; not hardware GPU performance. First
+  segment of this test recorded the native Vox repair checkpoint, then
+  the real saved history was resumed after the harness hit a solid
+  tower. This is a complete exact-build route with verified checkpoint,
+  not an uninterrupted single run. The original v16 bargain/truth/
+  compromise alternative and v17 complete legal and witness migration
+  are prior verified routes. Latest v23 direct/skip Arrakis and the
+  final desktop/Arrival regression are still queued.

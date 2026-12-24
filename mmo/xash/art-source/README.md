@@ -29,3 +29,8 @@ Dune game or film. `build_arrakis_worm.mjs` maps hide, derives darker maw/lip
 and ivory colour variants, encodes the bounded native studio meshes;
 `build_arrakis.py` derives the normal proxy and WAD/TGA for the sand. These
 are artist-designed albedo and approximate normals, not material scans.
+
+## R3 Shift VII material direction
+`shift-basalt-v2.jpg`: original square flat albedo generated with the built-in image generator, soot-aged charcoal basalt, muted olive mineral undertone, fine pores and controlled chips, even diffuse lighting, no joints, text, perspective or franchise imagery.
+`shift-steel-v2.jpg`: original square flat albedo generated with the built-in image generator, blackened graphite rolled steel, restrained teal patina and oxidation, fine grain, uniform diffuse light, no bolts, seams or symbols.
+Converted from original generated images to 1024px JPEG quality 91 as asset inputs. The game will author tile seams, trim and height normals separately. See docs/SHIFT_VII_ART_BIBLE.md. No third-party textures or protected recordings.

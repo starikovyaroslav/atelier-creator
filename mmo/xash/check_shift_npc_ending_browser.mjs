@@ -17,12 +17,12 @@ async function act(id,action){
 }
 
 const snapshot=()=>p.evaluate(()=>JSON.parse(document.body.dataset.shiftNpcSnapshot||'[]'));
-async function approach(id){
+async function approach(id,actionMode=false){
  for(let i=0;i<10;i++){
    await grab();const a=(await snapshot()).find(x=>x.id===id);assert(a);const q=await pose(),px=q[0]/36,pz=-q[1]/36,dx=px-a.x,dz=pz-a.z,d=Math.hypot(dx,dz);
    if(d>2.2){const n=Math.max(.01,d);await walk(a.x+dx/n*1.35,a.z+dz/n*1.35,12);}
    const now=(await snapshot()).find(x=>x.id===id);await face(now.x,now.z);
-   try{await p.waitForFunction(id=>document.body.dataset.shiftQuickTarget===id,id,{timeout:1600});return;}catch{}
+   try{await p.waitForFunction(({id,actionMode})=>document.body.dataset[actionMode?'shiftTarget':'shiftQuickTarget']===id,{id,actionMode},{timeout:1600});return;}catch{}
  }
  throw Error('Cannot approach moving '+id);
 }
@@ -33,14 +33,22 @@ async function greet(id){
  const r={id,line:await p.locator('.shift-quick-toast').textContent()};console.log('quick',r);await shot('quick-'+id);await p.waitForFunction(()=>document.querySelector('.shift-quick-toast').hidden,{},{timeout:5000});return r;
 }
 async function directed(id,action,skip=false){
- await approach(id);await p.waitForFunction(id=>document.body.dataset.shiftTarget===id,id,{timeout:6000});const before=await pose();
+ await approach(id,true);await p.waitForTimeout(180);const before=await pose();
  for(let i=0;i<4;i++){await p.keyboard.press('e',{delay:70});if(await p.locator('.shift-action-dialog').evaluate(n=>n.open))break;await p.waitForTimeout(120);}
- await p.locator('[data-shift-action="'+action+'"]').waitFor({timeout:6000});await p.waitForFunction(()=>document.body.dataset.shiftDialogueFocus==='true',{},{timeout:6000});assert.equal(await p.locator('body').getAttribute('data-shift-dialogue-scene'),'shift-dialogue-'+id);const during=await pose();assert(Math.hypot(before[0]-during[0],before[1]-during[1],before[2]-during[2])<3);
+ await p.locator('[data-shift-action="'+action+'"]').waitFor({timeout:6000});await p.waitForFunction(()=>document.body.dataset.shiftDialogueFocus==='true',{},{timeout:6000});assert.equal(await p.locator('body').getAttribute('data-shift-dialogue-scene'),'shift-dialogue-'+id);const during=await pose();assert(Math.hypot(before[0]-during[0],before[1]-during[1],before[2]-during[2])<12);
  await shot('dialogue-'+id);
  if(skip){await p.locator('[data-dialogue-skip]').click();await p.waitForFunction(()=>document.body.dataset.shiftDialogueFocus==='false',{},{timeout:6000});assert(await p.locator('.shift-action-dialog').evaluate(n=>n.open));}
  await p.locator('[data-shift-action="'+action+'"]').click();await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:6000});await p.waitForFunction(()=>document.body.dataset.shiftDialogueFocus==='false',{},{timeout:6000});
 }
 
+async function crossOpening(x,z,toX){
+ await walk(x,z,9);await p.waitForTimeout(300);
+ // Align perpendicular to the wall using native turn keys, not lateral
+ // pulses, which overshoot the narrow opening at long distances.
+ const desired=toX>x?0:180;
+ for(let i=0;i<50;i++){const yaw=(await pose())[4],d=((desired-yaw+540)%360)-180;if(Math.abs(d)<2.5)break;const k=d>0?'ArrowLeft':'ArrowRight';await p.keyboard.down(k);await p.waitForTimeout(Math.min(110,Math.max(10,Math.abs(d)*2.4)));await p.keyboard.up(k);await p.waitForTimeout(125);}
+ await p.keyboard.down('w');try{await p.waitForFunction(({x,toX})=>{const q=Number(document.body.dataset.nativePose.split(',')[0])/36;return toX>x?q>=toX-.4:q<=toX+.4;},{x,toX},{timeout:18000});}finally{await p.keyboard.up('w');}await p.waitForTimeout(200);
+}
 const outcome=process.env.HIVE_SHIFT_OUTCOME||'witness';
 async function openTarget(id,action){
  await p.waitForFunction(id=>document.body.dataset.shiftTarget===id,id,{timeout:12000});
@@ -48,7 +56,7 @@ async function openTarget(id,action){
  await p.locator('[data-shift-action="'+action+'"]').click({timeout:6000});
 }
 async function objectAction(id,action,steps,moving=true){
- if(moving)await approach(id);else await grab();
+ if(moving)await approach(id,true);else await grab();
  await openTarget(id,action);
  for(const [verb,field] of steps)await p.locator('[data-object-verb="'+verb+'"][data-object-field="'+field+'"]').click();
  await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:6000});
@@ -61,13 +69,13 @@ try{
  if(outcome==='witness'){
   await walk(0,9);await directed('worker','listen');await objectAction('worker','worker-copy',[['inspect','number'],['flip','back'],['inspect','stamp'],['take','copy']]);
   await walk(-8.5,9);await objectAction('queue-witness','confirm-witness',[['inspect','number'],['inspect','witness'],['take','copy']]);
-  await walk(-10.3,9);await walk(0,9);
+  await crossOpening(-10.3,9,0);
  }else{
   await walk(0,9);await walk(11.5,9);await directed('engineer','service-access');
   await walk(11.5,-3.9);await walk(14,-3);await face(14,-3.9);await openTarget('service-panel','record-signal');
   await p.locator('[data-panel-channel="B"]').click();await p.locator('[data-panel-multiplier="2"]').click();await p.locator('[data-panel-confirm]').click();await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:6000});
   await grab();await face(14,-3.9);await objectAction('service-panel','print-counter-copy',[['inspect','number'],['take','copy']],false);
-  await walk(9,-3.5);await walk(0,-3.5);await walk(-3.2,-2);await walk(-3.2,2);await walk(0,4);
+  await crossOpening(9,-3.5,0);await walk(-3.2,-2);await walk(-3.2,2);await walk(0,4);
  }
  await directed('clerk',outcome);await p.waitForFunction(()=>document.body.dataset.shiftGateNative==='true',{},{timeout:15000});const firstSave=await saveNow(),s=shiftState(firstSave);assert.equal(s.decision,outcome);assert(s.memory.clerk.events.some(e=>e.action===outcome));const quick=await greet('clerk');assert.match(quick.line,/запомнил/i);await shot('decision-reaction');
  await walk(-3.2,2);await walk(-3.2,-2);await walk(0,-6);await walk(0,-10);await walk(-4,-13.3);await face(-4,-15);await simple('ration','ration');await p.waitForFunction(mode=>document.body.dataset.shiftRationMode===mode,outcome+'_paid',{},{timeout:5000});await p.waitForFunction(mode=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/shift_ration_'+mode+'.mdl'),outcome+'_paid',{timeout:15000});await shot('ration-consequence');

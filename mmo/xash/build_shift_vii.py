@@ -12,7 +12,8 @@ from build_material_lab import miptex
 ROOT=Path(__file__).resolve().parent
 LAYOUT=ROOT/'view/shift-vii-layout.json'
 MATS=('AT_STONE','AT_STEEL','AT_FLOOR','AT_PAINT','AT_BRASS','AT_LIGHT','AT_COOL','AT_RAIL')
-def generate(out,materials,story=False,art=False):
+def generate(out,materials,story=False,art=False,reconstruction=False):
+    if reconstruction and not art:raise ValueError("Reconstruction requires art")
     subprocess.run(['node',str(ROOT/'validate_zone.mjs'),str(LAYOUT)],check=True)
     l=json.loads(LAYOUT.read_text());map_name="hive_shift_vii_art" if art else "hive_shift_vii_story" if story else l["map"];out.mkdir(parents=True,exist_ok=True)
     declared=json.loads((materials/'manifest.json').read_text());hashes={f['name']:f['sha256'] for entry in declared for f in entry['files']}
@@ -89,7 +90,7 @@ def generate(out,materials,story=False,art=False):
         # Visible overhead luminaires and dark cloth panels create actual
         # alternating pools of light. Every new fixture is overhead or flush
         # with a wall (not a navigable-lane obstacle).
-        for z in (3.2,11.8,20.8):
+        for z in (() if reconstruction else (3.2,11.8,20.8)):
             B([-.12,.12],[z-.12,z+.12],[7.25,12.0],'AT_RAIL')
             B([-.62,.62],[z-.62,z+.62],[7.0,7.25],'AT_STEEL')
             B([-.48,.48],[z-.48,z+.48],[6.83,7.02],'AT_LIGHT')
@@ -294,6 +295,46 @@ def generate(out,materials,story=False,art=False):
             B([17.3,17.8],[z-.55,z+.55],[0,7.5],'AT_RIB')
             B([-17.8,17.8],[z-.24,z+.24],[7.5,8.05],'AT_STEEL')
         for x in (-4.2,4.2):B([x-.25,x+.25],[-27.0,-26.7],[0,5.8],'AT_RIB')
+        if reconstruction:
+            # The same original circulation, re-dressed as a lit civic
+            # shrine rather than a generic factory hall. All artwork rests
+            # on actual wall or overhead architecture, no floor-blocking
+            # collision in the validated main aisle. Ready source cage
+            # lights mount beneath these physical stems and emitting bulbs.
+            for z,top in [(19.1,5.95),(11.8,5.65),(3.2,6.30)]:
+                B([-.073,.073],[z-.073,z+.073],[top,9.40],'AT_IRON')
+                B([-.13,.13],[z-.13,z+.13],[top,top+.15],'AT_BRASS')
+                # Actual source lamp is approx .75m tall and 1.16m wide.
+                B([-.43,.43],[z-.10,z+.10],[top-.76,top-.71],'AT_LIGHT')
+            # Actual wall armature for original monumental cast Aquila.
+            B([-2.70,2.70],[-7.78,-7.30],[5.22,7.26],'AT_IRON')
+            B([-2.80,-2.62],[-7.64,-7.25],[5.2,7.29],'AT_BRASS')
+            B([2.62,2.80],[-7.64,-7.25],[5.2,7.29],'AT_BRASS')
+            B([-2.8,2.8],[-7.64,-7.25],[7.12,7.29],'AT_BRASS')
+            B([-2.8,2.8],[-7.64,-7.25],[5.16,5.30],'AT_BRASS')
+            B([-2.78,2.78],[-7.65,-7.27],[4.42,5.26],'AT_IRON')
+            # Two original flag mounts, tall cloth trims; lower ready
+            # wrought-iron gate ornaments sit on the actual wall.
+            for x in (-4.85,4.85):
+                B([x-.96,x+.96],[-7.64,-7.21],[7.10,7.28],'AT_BRASS')
+                B([x-.91,x-.83],[-7.55,-7.27],[3.38,7.12],'AT_IRON')
+                B([x+.83,x+.91],[-7.55,-7.27],[3.38,7.12],'AT_IRON')
+            # Close focal identity, an embossed bronze plaque physically
+            # fastened to the existing transfer gantry, clear below 5m.
+            B([-2.16,2.16],[11.28,11.48],[5.38,6.93],'AT_IRON')
+            B([-2.23,2.23],[11.45,11.57],[5.32,5.49],'AT_BRASS')
+            B([-2.23,2.23],[11.45,11.57],[6.79,6.96],'AT_BRASS')
+            for x in (-2.18,2.18):B([x-.10,x+.10],[11.44,11.57],[5.32,6.96],'AT_BRASS')
+            # Side-mounted original cloth artwork, bracket above it.
+            for side in (-1,1):
+                def xx(a,b):return [a,b] if side>0 else [-b,-a]
+                B(xx(6.15,6.58),[13.65,15.65],[5.25,5.42],'AT_BRASS')
+                # Sacred reliquary wall plinth, reachable but not in path.
+                B(xx(6.33,6.62),[16.12,17.24],[.95,1.16],'AT_BRASS')
+            # Original cargo and generator have actual bounded physical
+            # bases in the outer gallery, outside the tested route.
+            B([-16.9,-15.1],[17.0,18.5],[0,1.36],'AT_STEEL')
+            B([16.3,17.8],[13.65,15.2],[0,2.65],'AT_SERVICE')
     world.append('}')
     if detail:world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"',*detail,'}']
     # One development gate only; replacing the button with verified narrative
@@ -307,6 +348,29 @@ def generate(out,materials,story=False,art=False):
         # same world collision and target locations are maintained.
         lights=[(0,21,5,'91 113 119',130),(0,12,8,'94 116 122',82),(0,2,5.8,'147 129 99',175),(-2.4,1.7,3.4,'249 194 112',390),(2.4,1.7,3.4,'249 194 112',390),(-5,4,5.3,'182 139 91',120),(5,4,5.3,'168 139 104',120),(-3.3,10.6,5.30,'240 170 94',145),(3.3,10.6,5.30,'242 184 112',150),(-13,13,4,'133 198 200',290),(-13,3,6.8,'132 198 183',325),(-13,-3,6.8,'107 168 164',290),(-12.3,-5.8,5.9,'230 185 121',135),(14.1,-6.4,4.7,'128 206 183',155),(12,12,4.4,'132 185 211',240),(14,-3,3.8,'116 204 171',440),(0,-6,5.4,'222 160 81',245),(0,-6.8,10.6,'115 175 195',360),(0,-12,6,'138 153 142',210),(-4,-15,4,'252 210 140',430),(0,-23,5,'128 174 200',240)]
         spots=[((0,11.8,6.60),(0,12,0),'165 219 231',1400),((0,20.8,6.60),(0,20,0),'174 214 225',1250),((0,3.2,6.60),(0,2,0),'252 204 132',1250),((-13,3,6.4),(-12,.3,3),'133 208 200',1000),((14,-3,5.1),(14,-3.9,0),'122 220 201',1150),((-4,-15,5.5),(-4,-15,0),'255 203 125',1200)]
+        if reconstruction:
+            # One coherent colour story: cool shadowed industrial bays,
+            # warm practicals and increasingly golden sacred focal planes.
+            # Leave task approach lighting readable in side galleries.
+            lights=[(0,23,4.6,'102 133 153',95),(0,17.75,4.8,'233 175 93',115),
+              (0,11.6,4.65,'225 166 95',175),(0,3.2,5.20,'247 187 100',370),
+              (-4.9,3.2,3.2,'163 110 70',135),(4.9,3.2,3.2,'138 160 168',100),
+              (-2.1,-5.75,6.0,'255 185 86',230),(2.1,-5.75,6.0,'255 185 86',230),
+              (-4.9,-5.6,5.0,'247 147 69',165),(4.9,-5.6,5.0,'247 147 69',165),
+              (-13,13,4,'112 170 187',245),(-13,3,6.8,'121 180 185',305),(-13,-3,6.8,'105 153 163',270),
+              (12,12,4.4,'117 182 205',260),(14,-3,3.8,'107 200 162',410),
+              (0,-6.8,10.6,'109 159 185',270),(0,-12,6,'136 143 130',210),
+              (-4,-15,4,'250 204 132',430),(0,-23,5,'128 174 200',240)]
+            spots=[((0,19.1,5.10),(0,19.1,0),'255 191 104',2350),
+              ((0,11.8,4.80),(0,11.9,0),'177 214 229',1950),
+              ((0,3.2,5.45),(0,2.1,0),'255 196 107',2500),
+              ((-3.9,-3.0,5.1),(-.7,-7.4,6.1),'255 196 105',2000),
+              ((3.9,-3.0,5.1),(.7,-7.4,6.1),'255 196 105',2000),
+              ((-4.5,12.8,4.6),(-6.2,14.65,3.7),'255 184 91',1050),
+              ((4.5,12.8,4.6),(6.2,14.65,3.7),'255 184 91',1050),
+              ((-13,3,6.4),(-12,.3,3),'130 195 195',1000),
+              ((14,-3,5.1),(14,-3.9,0),'122 220 201',1150),
+              ((-4,-15,5.5),(-4,-15,0),'255 203 125',1200)]
         for i,(origin,target,color,power) in enumerate(spots):
             name='shift_spot_'+str(i)
             world.append(entity('info_target',targetname=name,origin=' '.join(map(str,point(*target)))))
@@ -318,6 +382,10 @@ def generate(out,materials,story=False,art=False):
     # 128px WAD miptex, 36 units/metre; coordinates affect baked lightmap
     # subdivisions as well as high-res runtime companion textures.
     scales={r['material']:float(r['textureScale']) for r in declared if 'textureScale' in r}
+    if reconstruction:
+        # Subdivide the long native lightmapped deck into a tighter repeat.
+        # Keep the authored macro panel pattern, unlike the flat v1 scan-only pass.
+        scales.update(AT_GRATE=.45,AT_FLOOR=.65)
     text='\n'.join(world)+'\n'
     if scales:
         for material,scale in scales.items():
@@ -327,4 +395,4 @@ def generate(out,materials,story=False,art=False):
 def compile_map(out,tools,story=False,art=False):
     for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_art.map' if art else 'hive_shift_vii_story.map' if story else 'hive_shift_vii_r1.map'],cwd=out,check=True)
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art);compile_map(a.output,a.tools,a.story,a.art)
+    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');ap.add_argument('--reconstruction',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art,a.reconstruction);compile_map(a.output,a.tools,a.story,a.art)

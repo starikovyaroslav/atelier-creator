@@ -260,3 +260,28 @@ actual native browser report SHA
 Gates, lamps and cabinets now render with real color textures, no magenta.
 Not accepted visually: dark fixture readability, composition, black entry
 floor wedge and lore-specific landmarks remain work items. No release.
+
+### Reconstruction: real setting-specific art and native floor correction
+Primary reference: Fatshark's [level design article](https://www.playdarktide.com/news/dev-blog-level-design)
+and Games Workshop's [Hive City](https://www.warhammer-community.com/en-gb/articles/4jhmfKVD/apocrypha-necromundus-hive-city/).
+The civic shrine uses the project's existing cast Aquila, reliquary,
+cargo and generator meshes rather than copied game screenshots or
+third-party Warhammer assets. Original heraldry and fabric make
+administrative banners and decree plaques. Original CC0 cage lamp models
+are now physically supported and accompanied by real warm/cool baked
+lights and limited dynamic accents. Added backdrop panels, brackets and
+outer-gallery fixture bases, all outside the authored validated main aisle.
+Only activated with explicit opt-in native QA reconstruction, not release.
+
+Actual camera isolation of the entry floor artifact: identical pixels
+with all props, no prop placements, the hanging lamp alone, and gate alone;
+r_shadows confirmed 0. The wedge was also present in the previous V2
+material-only entry screenshot, and persisted with normals disabled and
+all high-res materials disabled. This excludes the CC0 props, shadows and
+normal-map shader. Changing physical repeats for the main floor to .45
+and side floor to .65 makes native BSP lightmapped surfaces smaller.
+Actual unchanged camera [0,-864,36.03,0,90,28,1] now shows a continuous
+deck with no wedge and visible panel structure. Verified three native
+screenshots (entry, plaza, shrine) and physical approach via keyboard;
+original source texture is unchanged. Art quality remains OPEN despite
+meaningful lore and material improvements. No release.

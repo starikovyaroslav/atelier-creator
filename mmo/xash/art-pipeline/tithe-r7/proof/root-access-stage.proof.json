@@ -1,0 +1,17 @@
+{
+  "status": "root-access-candidate-static-pass",
+  "rootAccessQa": "pending",
+  "fileCount": 443,
+  "changed": [
+    "hive-build-manifest.json",
+    "index.html",
+    "licenses/THIRD_PARTY.md",
+    "shift-lab-manifest.json"
+  ],
+  "added": [
+    "licenses/DEJAVU-LICENSE.txt"
+  ],
+  "manifestSha256": "a7376e1886cefc39b878346cfd56a8f5c89427eb98bb783ec74cac7b94dbbeed",
+  "indexSha256": "29df2f552794a53a16fe8523835e8ff99092341e5ef15e616874e15455bd6867",
+  "candidateManifestSha256": "b7e1ac7ba01c92211e0f975e089e71a07be3c5d0717555e21012a96ef7a005da"
+}

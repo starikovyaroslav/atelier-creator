@@ -1,0 +1,29 @@
+{
+  "status": "static-candidate-pass",
+  "nativeQa": "pending",
+  "fileCount": 442,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/campaign.css",
+    "xash/runtime/hive.js"
+  ],
+  "added": [
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_negotiated.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_pending.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_redistribute.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_report.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_idle.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_negotiated.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_reading.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_recorded.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_redistribute.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_report.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_zeroed.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/manifest.json"
+  ],
+  "manifestSha256": "b7e1ac7ba01c92211e0f975e089e71a07be3c5d0717555e21012a96ef7a005da",
+  "runtimeSha256": "c030acff5c84a2c09a50c0761693ae2d6c21667032a6195d567e0fcffd5078c9",
+  "bspSha256": "053297cb1b937e1ef0214000285c2c61a8e40f84d9cc27cdfceccf1ca44e77d9",
+  "artSha256": "504a7aa4439d11466068a10b6740050694636e0e4d8b7f730643f743e74b4e95"
+}

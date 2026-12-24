@@ -1,0 +1,739 @@
+{
+  "status": "pass",
+  "scope": "actual native physical actions and observed previous Shift receipt",
+  "choice": "negotiated",
+  "upstream": "witness",
+  "save": {
+    "version": 2,
+    "worldId": "hive",
+    "chapter": "tithe",
+    "source": {
+      "kind": "shift-vii",
+      "version": 1,
+      "save": {
+        "version": 1,
+        "worldId": "hive",
+        "zoneId": "shift-vii",
+        "origin": "mechanic",
+        "history": [
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "clerk",
+            "action": "accept",
+            "observation": {
+              "player": {
+                "x": 0,
+                "y": 0.0008333333333333649,
+                "z": 4.105
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "clerk",
+                  "pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "worker",
+            "action": "listen",
+            "observation": {
+              "player": {
+                "x": -1.3558333333333334,
+                "y": 0.0008333333333333649,
+                "z": 6.951388888888889
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "clerk",
+                  "pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 10.195
+                  }
+                },
+                {
+                  "id": "queue-resident",
+                  "pos": {
+                    "x": -2.4560926536429237,
+                    "y": 0,
+                    "z": 8.315861019535614
+                  }
+                },
+                {
+                  "id": "worker",
+                  "pos": {
+                    "x": -2.8,
+                    "y": 0,
+                    "z": 7.8
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "worker",
+            "action": "worker-copy",
+            "proof": [
+              {
+                "verb": "inspect",
+                "field": "number"
+              },
+              {
+                "verb": "flip",
+                "field": "back"
+              },
+              {
+                "verb": "inspect",
+                "field": "stamp"
+              },
+              {
+                "verb": "take",
+                "field": "copy"
+              }
+            ],
+            "observation": {
+              "player": {
+                "x": -1.3558333333333334,
+                "y": 0.0008333333333333649,
+                "z": 6.951388888888889
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "queue-resident",
+                  "pos": {
+                    "x": -2.4560926536429237,
+                    "y": 0,
+                    "z": 8.315861019535614
+                  }
+                },
+                {
+                  "id": "worker",
+                  "pos": {
+                    "x": -2.8,
+                    "y": 0,
+                    "z": 7.8
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "queue-witness",
+            "action": "confirm-witness",
+            "proof": [
+              {
+                "verb": "inspect",
+                "field": "number"
+              },
+              {
+                "verb": "inspect",
+                "field": "witness"
+              },
+              {
+                "verb": "take",
+                "field": "copy"
+              }
+            ],
+            "observation": {
+              "player": {
+                "x": -9.864444444444445,
+                "y": 0.0008333333333333649,
+                "z": 5.322777777777778
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "queue-witness",
+                  "pos": {
+                    "x": -10.3,
+                    "y": 0,
+                    "z": 3.8
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "clerk",
+            "action": "witness",
+            "observation": {
+              "player": {
+                "x": -1.2447222222222223,
+                "y": 0.0008333333333333649,
+                "z": 2.8680555555555554
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "clerk",
+                  "pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "ration",
+            "action": "ration",
+            "observation": {
+              "player": {
+                "x": -4.135555555555555,
+                "y": 0.0008333333333333649,
+                "z": -12.979166666666666
+              },
+              "gateOpen": true,
+              "witnesses": [
+                {
+                  "id": "ration-keeper",
+                  "pos": {
+                    "x": -4,
+                    "y": 0,
+                    "z": -15
+                  }
+                },
+                {
+                  "id": "worker",
+                  "pos": {
+                    "x": -3,
+                    "y": 0,
+                    "z": -13.5
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "exit",
+            "action": "exit",
+            "observation": {
+              "player": {
+                "x": 0.10166666666666667,
+                "y": 0.0008333333333333649,
+                "z": -23.049444444444443
+              },
+              "gateOpen": true,
+              "witnesses": []
+            }
+          }
+        ]
+      },
+      "observed": true
+    },
+    "seed": {
+      "identity": {
+        "kind": "earned-persona",
+        "persona": {
+          "origin": "mechanic",
+          "levels": {
+            "technique": 2,
+            "communication": 1,
+            "observation": 1,
+            "protocol": 1
+          }
+        }
+      },
+      "progress": {
+        "items": {
+          "entrySlip": 1,
+          "workerCopy": 1,
+          "witnessCounterCopy": 1,
+          "auditReceipt": 1,
+          "permit": 1,
+          "rationReceipt": 1
+        },
+        "awards": {
+          "accept": true,
+          "listen": true,
+          "worker-copy": true,
+          "confirm-witness": true,
+          "witness": true,
+          "ration": true,
+          "exit": true
+        },
+        "xp": 55,
+        "credits": 10,
+        "reputation": {
+          "authority": -1,
+          "residents": 3
+        }
+      },
+      "decision": "witness",
+      "projection": {
+        "gate": "player-and-ivo-admitted",
+        "ivo": "admitted",
+        "ration": "player-and-ivo",
+        "social": "resident-trust"
+      },
+      "memory": {
+        "clerk": {
+          "trust": 0,
+          "suspicion": 1,
+          "events": [
+            {
+              "action": "accept",
+              "trust": 0,
+              "suspicion": 0
+            },
+            {
+              "action": "listen",
+              "trust": 0,
+              "suspicion": 0
+            },
+            {
+              "action": "witness",
+              "trust": 0,
+              "suspicion": 1
+            }
+          ]
+        },
+        "worker": {
+          "trust": 2,
+          "suspicion": 0,
+          "events": [
+            {
+              "action": "listen",
+              "trust": 1,
+              "suspicion": 0
+            },
+            {
+              "action": "worker-copy",
+              "trust": 1,
+              "suspicion": 0
+            },
+            {
+              "action": "ration",
+              "trust": 0,
+              "suspicion": 0
+            }
+          ]
+        },
+        "queue-witness": {
+          "trust": 1,
+          "suspicion": 0,
+          "events": [
+            {
+              "action": "confirm-witness",
+              "trust": 1,
+              "suspicion": 0
+            }
+          ]
+        },
+        "engineer": {
+          "trust": 0,
+          "suspicion": 0,
+          "events": []
+        },
+        "guard": {
+          "trust": 0,
+          "suspicion": 0,
+          "events": []
+        },
+        "queue-resident": {
+          "trust": 0,
+          "suspicion": 0,
+          "events": [
+            {
+              "action": "listen",
+              "trust": 0,
+              "suspicion": 0
+            },
+            {
+              "action": "worker-copy",
+              "trust": 0,
+              "suspicion": 0
+            }
+          ]
+        },
+        "ration-keeper": {
+          "trust": 0,
+          "suspicion": 0,
+          "events": [
+            {
+              "action": "ration",
+              "trust": 0,
+              "suspicion": 0
+            }
+          ]
+        }
+      },
+      "knownFacts": [
+        "auditReceipt",
+        "entrySlip",
+        "permit",
+        "rationReceipt",
+        "sealEvidence",
+        "testimony",
+        "witnessCounterCopy",
+        "workerCopy"
+      ],
+      "optionalKnowledge": []
+    },
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "mara",
+        "action": "tithe-open",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "invoice"
+            },
+            {
+              "verb": "take",
+              "field": "invoice"
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "cargo-west",
+        "action": "tithe-inspect-west",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "lot"
+            },
+            {
+              "verb": "inspect",
+              "field": "contents"
+            },
+            {
+              "verb": "inspect",
+              "field": "seal"
+            },
+            {
+              "verb": "record",
+              "field": "cargo-a17"
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "cargo-west",
+        "action": "tithe-measure",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "zero-reference"
+            },
+            {
+              "verb": "select",
+              "field": "a17"
+            },
+            {
+              "verb": "measure",
+              "field": "a17"
+            },
+            {
+              "verb": "inspect",
+              "field": "reading-one"
+            },
+            {
+              "verb": "record",
+              "field": "measurement"
+            }
+          ],
+          "reading": {
+            "lot": "A-17",
+            "lotCount": 1,
+            "relativeMass": 1,
+            "calibrated": true
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "sari",
+        "action": "tithe-witness"
+      },
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "cargo-east",
+        "action": "tithe-inspect-east",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "lot"
+            },
+            {
+              "verb": "inspect",
+              "field": "contents"
+            },
+            {
+              "verb": "inspect",
+              "field": "seal"
+            },
+            {
+              "verb": "record",
+              "field": "cargo-b04"
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "ledger",
+        "action": "tithe-reconcile",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "invoice"
+            },
+            {
+              "verb": "inspect",
+              "field": "a17-reference"
+            },
+            {
+              "verb": "inspect",
+              "field": "b04-reference"
+            },
+            {
+              "verb": "mark",
+              "field": "a17-duplicate"
+            },
+            {
+              "verb": "confirm",
+              "field": "corrected-ledger"
+            }
+          ],
+          "reading": {
+            "duplicate": "A-17",
+            "recordedLots": 2,
+            "verifiedLots": 1,
+            "independentLot": "Б-04"
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "ledger",
+        "action": "tithe-negotiate"
+      },
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "ledger",
+        "action": "tithe-observe-allocation",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "allocation-indicator"
+            },
+            {
+              "verb": "record",
+              "field": "outcome"
+            }
+          ],
+          "reading": {
+            "a17": "joint-approved",
+            "lotCount": 1,
+            "b04": "filters-reserved"
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "cargo-west",
+        "action": "tithe-observe-stock",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "stock-indicator"
+            },
+            {
+              "verb": "record",
+              "field": "cargo-outcome"
+            }
+          ],
+          "reading": {
+            "a17": "joint-approved",
+            "lotCount": 1,
+            "b04": "filters-reserved"
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "tithe",
+        "target": "freight-lift",
+        "action": "tithe-exit"
+      }
+    ]
+  },
+  "visits": [
+    {
+      "action": "tithe-open",
+      "target": "mara",
+      "pose": [
+        -349.78,
+        -373.94,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-inspect-west",
+      "target": "cargo-west",
+      "pose": [
+        -428.88,
+        -109.69,
+        36.03,
+        0,
+        95.97,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-measure",
+      "target": "cargo-west",
+      "pose": [
+        -428.88,
+        -109.69,
+        36.03,
+        0,
+        95.97,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-witness",
+      "target": "sari",
+      "pose": [
+        342.09,
+        -417.03,
+        36.03,
+        0,
+        80.32,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-inspect-east",
+      "target": "cargo-east",
+      "pose": [
+        417.28,
+        -116.38,
+        36.03,
+        0,
+        80.32,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-reconcile",
+      "target": "ledger",
+      "pose": [
+        0,
+        278.03,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-negotiate",
+      "target": "ledger",
+      "pose": [
+        0,
+        278.03,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-observe-allocation",
+      "target": "ledger",
+      "pose": [
+        0,
+        278.03,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-observe-stock",
+      "target": "cargo-west",
+      "pose": [
+        -425.94,
+        -126.72,
+        36.03,
+        0,
+        94.71,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-exit",
+      "target": "freight-lift",
+      "pose": [
+        2.06,
+        636.03,
+        36.03,
+        0,
+        94.71,
+        28,
+        1
+      ]
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

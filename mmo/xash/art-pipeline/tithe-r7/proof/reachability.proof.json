@@ -1,0 +1,176 @@
+{
+  "status": "pass",
+  "scope": "Actual typed replay domain and exact five genuine prior native completed receipts, both Shift outcomes and both authored origin/no-origin classes. Tests all available choice orders and proof transitions; training variants separately tested. No actual Tithe map, prop, measurement or browser gameplay claim.",
+  "targets": [
+    "mara",
+    "cargo-west",
+    "cargo-east",
+    "sari",
+    "ledger",
+    "freight-lift"
+  ],
+  "rows": [
+    {
+      "source": "./art-pipeline/quest-expansion/shift-quest-expansion-witness-route.proof.json",
+      "sourceSha256": "3460a61628df636a25c866489dace9f0a0e3138c7871f970bb4e4889b6faa7d6",
+      "upstream": "witness",
+      "origin": null,
+      "states": 52,
+      "transitions": 71,
+      "duplicates": 20,
+      "roundtrips": 4,
+      "terminalOutcomes": {
+        "report": 4,
+        "redistribute": 2,
+        "negotiated": 1
+      },
+      "dead": [],
+      "invalid": [],
+      "trapped": [],
+      "actions": {
+        "tithe-open": 1,
+        "tithe-inspect-west": 4,
+        "tithe-inspect-east": 6,
+        "tithe-witness": 8,
+        "tithe-measure": 6,
+        "tithe-reconcile": 4,
+        "tithe-report": 4,
+        "tithe-redistribute": 2,
+        "tithe-observe-stock": 14,
+        "tithe-observe-allocation": 14,
+        "tithe-negotiate": 1,
+        "tithe-exit": 7
+      }
+    },
+    {
+      "source": "./art-pipeline/quest-expansion/shift-quest-expansion-legal-route.proof.json",
+      "sourceSha256": "78c35bd1410a2b14873e3858a95a266973803986e3e632bb868081db7794029d",
+      "upstream": "legal",
+      "origin": null,
+      "states": 52,
+      "transitions": 71,
+      "duplicates": 20,
+      "roundtrips": 4,
+      "terminalOutcomes": {
+        "report": 4,
+        "redistribute": 2,
+        "negotiated": 1
+      },
+      "dead": [],
+      "invalid": [],
+      "trapped": [],
+      "actions": {
+        "tithe-open": 1,
+        "tithe-inspect-west": 4,
+        "tithe-inspect-east": 6,
+        "tithe-witness": 8,
+        "tithe-measure": 6,
+        "tithe-reconcile": 4,
+        "tithe-report": 4,
+        "tithe-redistribute": 2,
+        "tithe-observe-stock": 14,
+        "tithe-observe-allocation": 14,
+        "tithe-negotiate": 1,
+        "tithe-exit": 7
+      }
+    },
+    {
+      "source": "./art-pipeline/quest-expansion/shift-quest-expansion-mixed-route.proof.json",
+      "sourceSha256": "9ce8a9f6a63c4fd01da808bfb46340b7b916e0d483afe52d4e63ab3be4975bac",
+      "upstream": "witness",
+      "origin": null,
+      "states": 52,
+      "transitions": 71,
+      "duplicates": 20,
+      "roundtrips": 4,
+      "terminalOutcomes": {
+        "report": 4,
+        "redistribute": 2,
+        "negotiated": 1
+      },
+      "dead": [],
+      "invalid": [],
+      "trapped": [],
+      "actions": {
+        "tithe-open": 1,
+        "tithe-inspect-west": 4,
+        "tithe-inspect-east": 6,
+        "tithe-witness": 8,
+        "tithe-measure": 6,
+        "tithe-reconcile": 4,
+        "tithe-report": 4,
+        "tithe-redistribute": 2,
+        "tithe-observe-stock": 14,
+        "tithe-observe-allocation": 14,
+        "tithe-negotiate": 1,
+        "tithe-exit": 7
+      }
+    },
+    {
+      "source": "./art-pipeline/replay/normal-witness-route.proof.json",
+      "sourceSha256": "fdb784556fe4b092f61f8715286e0c9f3fb28e0f53a40574510ffa08218621d1",
+      "upstream": "witness",
+      "origin": "mechanic",
+      "states": 83,
+      "transitions": 114,
+      "duplicates": 32,
+      "roundtrips": 5,
+      "terminalOutcomes": {
+        "report": 6,
+        "redistribute": 4,
+        "negotiated": 2
+      },
+      "dead": [],
+      "invalid": [],
+      "trapped": [],
+      "actions": {
+        "tithe-open": 1,
+        "tithe-inspect-west": 4,
+        "tithe-inspect-east": 8,
+        "tithe-witness": 11,
+        "tithe-measure": 6,
+        "tithe-measure-assisted": 6,
+        "tithe-reconcile": 6,
+        "tithe-report": 6,
+        "tithe-redistribute": 4,
+        "tithe-observe-stock": 24,
+        "tithe-observe-allocation": 24,
+        "tithe-negotiate": 2,
+        "tithe-exit": 12
+      }
+    },
+    {
+      "source": "./art-pipeline/replay/normal-legal-route.proof.json",
+      "sourceSha256": "0b969c0d1d5ba7ba9012f50d295a3b77e67915ef5593e9913bfc8cf9c231dc25",
+      "upstream": "legal",
+      "origin": "mechanic",
+      "states": 83,
+      "transitions": 114,
+      "duplicates": 32,
+      "roundtrips": 5,
+      "terminalOutcomes": {
+        "report": 6,
+        "redistribute": 4,
+        "negotiated": 2
+      },
+      "dead": [],
+      "invalid": [],
+      "trapped": [],
+      "actions": {
+        "tithe-open": 1,
+        "tithe-inspect-west": 4,
+        "tithe-inspect-east": 8,
+        "tithe-witness": 11,
+        "tithe-measure": 6,
+        "tithe-measure-assisted": 6,
+        "tithe-reconcile": 6,
+        "tithe-report": 6,
+        "tithe-redistribute": 4,
+        "tithe-observe-stock": 24,
+        "tithe-observe-allocation": 24,
+        "tithe-negotiate": 2,
+        "tithe-exit": 12
+      }
+    }
+  ]
+}

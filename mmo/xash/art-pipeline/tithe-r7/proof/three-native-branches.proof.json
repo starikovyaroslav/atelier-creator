@@ -1,0 +1,85 @@
+{
+  "status": "pass",
+  "scope": "Three exact R2 actual native branch receipts, 27 grounded physical actions; historical upstream observations, mid/final reload, distinct outcome screenshots. All six upstream/outcome combinations tested separately in domain, not all physically played. Existing Tithe warehouse graybox and legacy actors remain unrefined.",
+  "candidateManifestSha256": "b7e1ac7ba01c92211e0f975e089e71a07be3c5d0717555e21012a96ef7a005da",
+  "proof": [
+    {
+      "choice": "negotiated",
+      "upstream": "witness",
+      "actions": 10,
+      "reportSha256": "6fe9b76b68e7310a34c52144e3e8373fa40d09f8cd1e65054bea4e2f0aceaa0b",
+      "preReloadLogSha256": "b72ca78a1e507bebb3ef6d7d1436b7e89e1d5d72d83122d8eb010ce4092a64bd",
+      "ledgerNativeScreenshotSha256": "75e01f9854421f6fad4faa1779a7d7a63baee6eba4d24ff7aceaa347cff12785",
+      "stockNativeScreenshotSha256": "6e6207e6b0736cb5d7f64c828572c99492069bf766de3f96ddac9e9e961a1daa",
+      "finishedReloadScreenshotSha256": "70b3d51ebeb0581cba642a430c91543efba8ac39df614db7b7c50f3658ae807c",
+      "reward": {
+        "credits": 80,
+        "xp": 45
+      },
+      "stock": {
+        "a17": {
+          "kind": "provisions",
+          "physicalLots": 1,
+          "destination": "joint-approved"
+        },
+        "b04": {
+          "kind": "filters",
+          "physicalLots": 1,
+          "destination": "filters-reserved"
+        }
+      }
+    },
+    {
+      "choice": "report",
+      "upstream": "legal",
+      "actions": 8,
+      "reportSha256": "55899f7ef2b294ca52a2f374b961b62b6a2ee6bc03a2092c510837f20c7727f4",
+      "preReloadLogSha256": "9ef9971903e145109bdffdb6b070e61c6fc0fe6ad6121d648e848e171c64f672",
+      "ledgerNativeScreenshotSha256": "d10876618510b7387910969411b11c26c313576ecfb825c61f9c4888432281ba",
+      "stockNativeScreenshotSha256": "c3223e0d9278136d2a5791fc7e40d96584ff0850475c52253d90bc8afbb1f0d4",
+      "finishedReloadScreenshotSha256": "a90f8e790df91e2db4252fecafa7ac315a827b1ec7af53a1d463426a7eec0a9d",
+      "reward": {
+        "credits": 95,
+        "xp": 45
+      },
+      "stock": {
+        "a17": {
+          "kind": "provisions",
+          "physicalLots": 1,
+          "destination": "authority-hold"
+        },
+        "b04": {
+          "kind": "filters",
+          "physicalLots": 1,
+          "destination": "filters-reserved"
+        }
+      }
+    },
+    {
+      "choice": "redistribute",
+      "upstream": "witness",
+      "actions": 9,
+      "reportSha256": "ebac18da998b8f84990db22ae9afc229df29c73d664d0d8af1a914e6861b691c",
+      "preReloadLogSha256": "8dfb4e5f38d6aa03a1c153006c33613f0deff6a9afc6ec517d132a0cf41a5ac5",
+      "ledgerNativeScreenshotSha256": "df96789abc1df83c8a108ea940abff0589deda81aa58e5275d6f602aae6d9411",
+      "stockNativeScreenshotSha256": "85edde162f00e571c9029ed9518f9f70ee66e66a240821ce3fb39eaa6f8f9018",
+      "finishedReloadScreenshotSha256": "9ad47abfc576cca9defb81abe59d115f0930bb92d1c14f786a86ea411392d6c6",
+      "reward": {
+        "credits": 55,
+        "xp": 45
+      },
+      "stock": {
+        "a17": {
+          "kind": "provisions",
+          "physicalLots": 1,
+          "destination": "resident-delivery"
+        },
+        "b04": {
+          "kind": "filters",
+          "physicalLots": 1,
+          "destination": "filters-reserved"
+        }
+      }
+    }
+  ]
+}

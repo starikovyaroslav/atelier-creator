@@ -389,3 +389,13 @@ body.shift-player-launch #launch .panel{max-height:calc(100vh - 24px);overflow:a
 body.shift-player-launch #launch .panel .shift-replay-summary{font-size:12px;line-height:1.35;color:#e3c88f;border-top:1px solid #61706b;padding-top:6px;margin:6px 0 2px}
 .shift-skill-row:focus-visible{outline:2px solid #d2b579;outline-offset:3px}
 .shift-training-confirmed{margin:4px 6px;color:#edce90;font-size:13px;font-weight:600;line-height:1.45}
+
+/* R7 freight workbench: native modal must remain inside the actual viewport.
+   Unlike the cinematic dialog this uses the UA-centered fixed dialog box,
+   not a translate() on an implicit horizontal position. Shift VII is untouched. */
+.shift-action-dialog:has(.tithe-freight-workbench){position:fixed;inset:0;transform:none;margin:auto;box-sizing:border-box;width:min(42rem,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+.tithe-freight-workbench .shift-object-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:8px}
+.tithe-freight-workbench .shift-object-field{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.tithe-freight-workbench p{margin:0;line-height:1.45}
+.tithe-freight-workbench .shift-object-field[aria-pressed=true]{background:#cdd6ad;outline:2px solid #4c6550}
+@media(max-height:620px){.shift-action-dialog:has(.tithe-freight-workbench){padding:12px}.shift-action-dialog:has(.tithe-freight-workbench)>.arrival-dialog-title{font-size:18px;margin:0 0 6px}.shift-action-dialog:has(.tithe-freight-workbench)>.arrival-dialog-text{font-size:13px;margin:0 0 8px;line-height:1.4}.tithe-freight-workbench{gap:8px}.tithe-freight-workbench .shift-object-title{font-size:16px}.tithe-freight-workbench .shift-object-paper{padding:10px;gap:4px}.tithe-freight-workbench .shift-object-field{padding:7px;font-size:14px}.tithe-freight-workbench .shift-object-feedback{min-height:1em}}

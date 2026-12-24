@@ -49,8 +49,9 @@ const arrivalLift=storyRequested?new ArrivalLiftMotion():null;
 let storyOrigin=DEFAULT_ORIGIN;
 if(storyRequested)installArrivalLookGate(canvas);
 if(storyRequested){
+ if(params.get('standalone')!=='0')$('game').closest('details').hidden=true;
  document.title='УЛЕЙ · Прибытие';document.querySelector('header .mode').textContent='СЕКТОР VII · ПРИБЫТИЕ';
- document.querySelector('.panel h1').textContent='Прибытие';document.querySelector('.panel small').textContent='ОПЫТНЫЙ СЮЖЕТНЫЙ СРЕЗ';
+ document.querySelector('.panel h1').textContent='Прибытие';document.querySelector('.panel small').textContent='ГЛАВА I · УЛЕЙ';
  document.querySelector('.panel p').textContent='Получите пропуск. У каждого здесь своя цена ошибки. Первая сюжетная ситуация на новом нативном уровне.';
  $('demo').textContent='Новая игра';const saved=readArrivalSave();let confirmNew=false;
  const originLabel=document.createElement('label');originLabel.className='arrival-origin-label';originLabel.textContent='Предыстория героя';

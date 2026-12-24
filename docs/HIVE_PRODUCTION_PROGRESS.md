@@ -866,3 +866,14 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   Test native traversal and outcomes; proceed to all remaining chapters
   and Arrakis after proven integration. Owner has deferred all personal
   feedback to P10, do not block on intermediate approvals.
+- P4 three targeted original-data native evidence checks all PASS
+  01:13 UTC: protocol (clerk, sealed evidence), observation (terminal,
+  rejected wrong date then accepted current seal), communication (Ivo,
+  gives real testimony and sealed evidence), zero external requests,
+  JS errors or sockets. Reports in `hive-v14-test-{protocol,observation,communication}`.
+  After inspecting actual launcher screenshot, hide the obsolete
+  Half-Life ZIP selector in default original story and explain locked
+  skill check via rank requirement; same underlying path and save logic.
+  Rebuild v14 candidate JS from current source, preserve exact native
+  assets and manifest. Mechanic full route and migrated save still need
+  native verification before v14 promotion.

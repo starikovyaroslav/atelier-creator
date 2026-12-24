@@ -67,7 +67,7 @@ export class ArrivalChapter{
   const p=this.progress;
   return {type:'arrival-state',...ARRIVAL_WORLD,stage:p.stage,items:Object.entries(p.items).map(([id,quantity])=>({id,quantity,...ITEM[id]})),reputation:{...p.reputation},credits:p.credits,xp:p.xp,persona:personaSnapshot(this.player.persona,p.xp),skillUses:{...p.skillUses},decision:p.decision,flags:{permit:!!p.items.permit,rationReady:!!(p.items.rationReceipt||p.legacyRation),workerAdmitted:p.decision==='witness',auditReady:!!p.items.auditReceipt,hasEvidence:!!(p.items.testimony||p.items.sealEvidence)},completed:p.completed,checkpoint:p.checkpoint,message,saveStatus:this.saveStatus,targets:this.targets()};
  }
- skillOption(id){const a=SKILL_ACTIONS[id];return {id,label:a.label,disabled:!canUseSkill(this.player.persona,a.skill)||!!this.progress.skillUses[id]};}
+ skillOption(id){const a=SKILL_ACTIONS[id],available=canUseSkill(this.player.persona,a.skill),used=!!this.progress.skillUses[id];return {id,label:a.label,disabled:!available||used,detail:used?'Уже проверено':!available?'Требуется ранг 2 соответствующего навыка.':''};}
  useSkill(id){const a=SKILL_ACTIONS[id];if(!a||this.progress.skillUses[id]||!canUseSkill(this.player.persona,a.skill))return false;for(const item of a.evidence)giveItem(this.progress,item);this.progress.skillUses[id]=true;return true;}
  train(id){if(!this.player||!this.paused)return false;const next=trainSkill(this.player.persona,id,this.progress.xp);if(!next)return false;this.player.persona=next;this.save();this.changed('Навык улучшен.');return true;}
  changed(message){const p=this.snapshot(message);this.emit(p);return p;}

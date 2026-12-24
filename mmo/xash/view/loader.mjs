@@ -1,3 +1,4 @@
+import {activateChapterDecor} from './hive-chapter-decor.mjs';
 import arrakisLayout from './arrakis-layout.json' with {type:'json'};
 import {readArrakis,writeArrakis,newArrakis} from './arrakis-state.mjs';
 import {createArrakisRuntime,loadArrakisWorm} from './arrakis-runtime.mjs';
@@ -180,7 +181,7 @@ async function start(load){
       createOnlineGame(engine,appearance,canvas,art,{solo:soloRequested,campaign:campaignRequested,resume:resumeMode,settings,audio,applyAppearance:params.get('appearanceEdited')==='1'}).then(game=>{onlineGame=game;game.join();}).catch(e=>{$('error').textContent='Не удалось запустить игру: '+e.message;append(String(e));reloadRequired=true;menu?.setBusy(false);$('demo').disabled=false;status.textContent='Ошибка запуска. Попробуйте войти заново.';});
     }else if(spaceRequested){
       engine.em.command(chapterRequested?'hive_chapter_enable':labRequested?'hive_lab_enable':'hive_space_enable');
-      if(chapterRequested&&!arrakisRequested)activateChapterHero(engine,chapterHero);
+      if(chapterRequested&&!arrakisRequested){activateChapterHero(engine,chapterHero,readHiveCampaign(localStorage).state);activateChapterDecor(engine,chapterLayout);}
       if(atriumRequested){activateAtriumHero(engine,atriumHero);activateAtriumDecor(engine,atriumDecor);if(params.get('effects')==='0'||storyRequested&&settings.atriumEffects===false)engine.em.command('hive_atrium_fx 0');if(params.get('debug')==='1'){engine.em.command('bind F7 hive_atrium_fx_toggle');engine.em.command('bind F8 hive_atrium_particles_toggle');}}
       if(labRequested&&params.get('materialview')==='1'){
        // Fixed camera ONLY for reproducible lab image comparisons, never campaign movement.
@@ -215,7 +216,7 @@ async function start(load){
    }
   }
   if(arrakisRequested){for(const face of ['bk','dn','ft','lf','rt','up'])write(fs,'/rodir/valve/gfx/env/arrakis'+face+'.tga',await bytes('/xash/worlds/arrakis/basin/sky/arrakis'+face+'.tga'));await loadArrakisWorm(fs);}
-  else if(chapterRequested)chapterHero=await loadChapterHero(fs,chapterLayout);
+  else if(chapterRequested){chapterHero=await loadChapterHero(fs,chapterLayout);await loadAtriumDecor(fs);}
   if(atriumRequested){atriumHero=await loadAtriumHero(fs);await loadAtriumFx(fs);atriumDecor=await loadAtriumDecor(fs);if(storyRequested)await loadArrivalPermit(fs);}
   write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);document.body.dataset.hiveMap=mapName;
   write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'+(spaceRequested?'bind e +use\nbind l hive_lab_light\n':'')));

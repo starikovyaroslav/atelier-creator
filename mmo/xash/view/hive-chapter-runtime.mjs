@@ -1,3 +1,4 @@
+import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT} from './native-movement-profile.mjs';
 import {personaSnapshot} from './rpg-persona.mjs';
 import {nativeStorySettings} from './native-story-settings.mjs';
 import {createZoneJournalMap} from './hive-zone-map.mjs';
@@ -22,7 +23,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');panel.append(heading,paragraph,choices,feedback,close);layer.append(panel);
  for(const n of [reticle,prompt,capture,layer,controls])n.hidden=true;body.append(hud,reticle,prompt,capture,layer,controls);
  const command=c=>engine.em.command(c);
- const release=()=>{command('hive_arrival_look 0');for(const c of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])command(c);if(document.pointerLockElement===canvas)document.exitPointerLock();};
+ const release=()=>{command('hive_arrival_look 0');for(const c of RELEASE_NATIVE_MOVEMENT)command(c);if(document.pointerLockElement===canvas)document.exitPointerLock();};
  capture.addEventListener('click',()=>{if(!ready||menu||modal)return;canvas.focus();canvas.requestPointerLock()?.catch?.(()=>{capture.textContent='Нажмите снова для обзора';});});
  const button=(label,fn)=>{const b=el('button','arrival-option',label);b.type='button';b.addEventListener('click',fn);choices.append(b);return b;};
  function currentGoal(){
@@ -103,5 +104,5 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;command('hive_arrival_look '+(locked&&!menu&&!modal?'1':'0'));if(lockedBefore&&!locked&&!menu&&!modal)pause();lockedBefore=locked;update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
  release();ready=true;prefs.camera.resume();body.dataset.chapterHistory=String(save.history.length);body.dataset.chapterReady='true';command('hive_arrival_look 0');update();requestAnimationFrame(tick);if(chapter.state.finished){show('transition','История завершена','Личное дело сохранено.');close.hidden=true;button('Главное меню',()=>location.assign('/'));}
- return {onEngineLine(line){if(chapter.observe(line))update();},handleKey(e){if(!ready||e.type!=='keydown'||e.repeat)return false;const code=e.code,keys=['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];if(code==='Escape'){if(menu||modal)dismiss();else pause();return true;}if(menu||modal){if(code==='Tab')return cycleMenuFocus(panel,e.shiftKey);if(code==='KeyI'&&menu==='journal'){dismiss();return true;}if(e.target instanceof HTMLElement&&e.target.closest('button,input,select'))return false;return keys.includes(code);}if(code==='KeyI'||code==='KeyJ'){journal();return true;}if(code==='KeyV'){prefs.camera.toggle();return true;}if(document.pointerLockElement!==canvas)return keys.includes(code)&&!(e.target===capture&&code==='Space');if(code==='KeyE'){const r=chapter.request();if(r)command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));return true;}return false;}};
+ return {onEngineLine(line){if(chapter.observe(line))update();},handleKey(e){if(!ready||e.type!=='keydown'||e.repeat)return false;const code=e.code,keys=[...MOVE_KEYS,'KeyE'];if(code==='Escape'){if(menu||modal)dismiss();else pause();return true;}if(menu||modal){if(code==='Tab')return cycleMenuFocus(panel,e.shiftKey);if(code==='KeyI'&&menu==='journal'){dismiss();return true;}if(e.target instanceof HTMLElement&&e.target.closest('button,input,select'))return false;return keys.includes(code);}if(code==='KeyI'||code==='KeyJ'){journal();return true;}if(code==='KeyV'){prefs.camera.toggle();return true;}if(document.pointerLockElement!==canvas)return keys.includes(code)&&!(e.target===capture&&code==='Space');if(code==='KeyE'){const r=chapter.request();if(r)command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));return true;}return false;}};
 }

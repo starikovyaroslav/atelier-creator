@@ -1,3 +1,4 @@
+import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT,movementSettingsControls} from './native-movement-profile.mjs';
 import {enterCampaign,continuation} from './hive-chapter-launch.mjs';
 import layout from './atrium-layout.json' with {type:'json'};
 import {actorRoster as authoredRoster} from './zone-contract.mjs';
@@ -25,7 +26,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,origin,au
  const layer=el('section','arrival-dialog-layer');layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-modal','true');layer.setAttribute('aria-label','Диалог');
  const panel=el('div','arrival-dialog'),heading=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),feedback=el('p','arrival-feedback');
  const close=el('button','arrival-close','Закрыть');close.type='button';panel.append(heading,text,choices,feedback,close);layer.append(panel);body.append(hud,reticle,prompt,capture,layer,controls);
- const release=()=>{engine.em.command('hive_arrival_permit 0');engine.em.command('hive_arrival_look 0');for(const cmd of ['-forward','-back','-moveleft','-moveright','-jump','-duck','-use'])engine.em.command(cmd);if(document.pointerLockElement===canvas)document.exitPointerLock();};
+ const release=()=>{engine.em.command('hive_arrival_permit 0');engine.em.command('hive_arrival_look 0');for(const cmd of RELEASE_NATIVE_MOVEMENT)engine.em.command(cmd);if(document.pointerLockElement===canvas)document.exitPointerLock();};
  const grab=()=>{if(!ready||modal||inventory||paused)return;canvas.focus();try{canvas.requestPointerLock()?.catch?.(()=>{capture.textContent='Нажмите снова для обзора';});}catch{capture.textContent='Захват мыши недоступен';}};
  capture.addEventListener('click',grab);
  const actorRoster=authoredRoster(layout);
@@ -154,9 +155,9 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,origin,au
   layer.classList.add('arrival-pause');layer.setAttribute('aria-label','Пауза и настройки');heading.textContent='Смена приостановлена';
   text.textContent='Сектор VII · '+(currentGoal());
   choices.replaceChildren();feedback.textContent='';close.textContent='Вернуться в игру';
-  choices.append(el('div','arrival-control-legend','WASD · движение   /   E · действие   /   I · журнал   /   V · камера   /   Esc · пауза'));
+  choices.append(el('div','arrival-control-legend','WASD · движение / Space · прыжок / Ctrl/C · присед / Shift · медленно / E · действие   /   I · журнал   /   V · камера   /   Esc · пауза'));
   if(settings){
-   const form=el('div','arrival-settings');form.append(camera.control());
+   const form=el('div','arrival-settings');form.append(camera.control(),movementSettingsControls(settings,writeSettings));
    const control=(name,key,min,max,step,type='range')=>{
     const row=el('label','arrival-setting'),input=el('input');input.type=type;
     row.append(el('span','',name),input);if(type==='checkbox')input.checked=settings[key];
@@ -246,13 +247,13 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,origin,au
    // Native defaults on a focused UI control remain available, including
    // checkbox Space/Enter and arrows on settings; SDL is blocked by loader.
    if(control)return false;
-   return ['KeyW','KeyA','KeyS','KeyD','Space','KeyE','KeyP','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyI','KeyJ'].includes(code);
+   return [...MOVE_KEYS,'KeyE','KeyP','KeyI','KeyJ'].includes(code);
   }
   if(code==='KeyI'||code==='KeyJ'){inventoryShow();return true;}
   if(code==='KeyV'){camera.toggle();return true;}
   if(document.pointerLockElement!==canvas){
    if(event.target===capture&&['Enter','Space'].includes(code))return false;
-   return ['KeyW','KeyA','KeyS','KeyD','Space','ShiftLeft','KeyE','KeyP','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(code);
+   return [...MOVE_KEYS,'KeyE','KeyP'].includes(code);
   }
   if(code==='KeyP'){if(state?.flags.permit)engine.em.command('hive_arrival_permit 1');return true;}
   if(code==='KeyE'){

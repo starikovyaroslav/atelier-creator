@@ -1,0 +1,549 @@
+{
+  "status": "native-art-pass",
+  "bspSha": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+  "castSha": "4fc2181a690c413a3ceae41c85c5f4af8d681a95bbe018830db39a0430b8807f",
+  "viewport": {
+    "width": 720,
+    "height": 480
+  },
+  "outcome": "witness",
+  "artFrames": {
+    "ration-counter": {
+      "pose": [
+        -138.19,
+        440.53,
+        36.03,
+        0,
+        90.09,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        -4,
+        -12.1
+      ],
+      "lookTarget": [
+        -4,
+        -16.25
+      ],
+      "cameraIntent": "R1 matched physical viewpoint",
+      "sha256": "1c2780b803e53b4a5f1de6e50e70914fea829839fcde043797f0123cda416a05"
+    },
+    "ration-counter-wide": {
+      "pose": [
+        -138.03,
+        345.31,
+        36.03,
+        0,
+        90.09,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        -4,
+        -9.6
+      ],
+      "lookTarget": [
+        -4,
+        -16.25
+      ],
+      "cameraIntent": "natural standing eye-level wide view",
+      "sha256": "030d20218f0c6be3cc95ce812aea22013d3b9dc4e54e8d5c597deaa5e3a126c1"
+    },
+    "ration-receive-wide": {
+      "pose": [
+        380.97,
+        373.38,
+        36.03,
+        0,
+        26.96,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        10.5,
+        -10.35
+      ],
+      "lookTarget": [
+        14.65,
+        -12.45
+      ],
+      "cameraIntent": "natural standing eye-level wide view",
+      "sha256": "c770b9ec2bc332a29983076c6bcb2d766b969e784bef4b0b12c87910edee0b3c"
+    },
+    "ration-receive": {
+      "pose": [
+        497.72,
+        356.84,
+        36.03,
+        0,
+        78.38,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        13.5,
+        -10.1
+      ],
+      "lookTarget": [
+        14.65,
+        -12.45
+      ],
+      "cameraIntent": "R1 matched physical viewpoint",
+      "sha256": "28b5c62b8e7d5d01fc95e21a485b5bb9c644aea2799cc670bee465349c5504ca"
+    },
+    "ration-return-wide": {
+      "pose": [
+        413.47,
+        544.25,
+        36.03,
+        0,
+        56.32,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        11.3,
+        -15
+      ],
+      "lookTarget": [
+        14.65,
+        -20.85
+      ],
+      "cameraIntent": "natural standing eye-level wide view",
+      "sha256": "60ee4abdba99c5af4bada81c0349b18e03983632c3bfcbc5aa51048dd523d954"
+    },
+    "ration-return": {
+      "pose": [
+        483.22,
+        662.16,
+        36.03,
+        0,
+        58.84,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        13.6,
+        -18.5
+      ],
+      "lookTarget": [
+        14.65,
+        -20.85
+      ],
+      "cameraIntent": "R1 matched physical viewpoint",
+      "sha256": "a314a30d5924c84528bb248b6fedf18da81a31ad8d2cce9713338b4c022f529c"
+    },
+    "ration-vent-wide": {
+      "pose": [
+        -411.34,
+        676.09,
+        36.03,
+        0,
+        184.15,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        -11.6,
+        -19
+      ],
+      "lookTarget": [
+        -16.78,
+        -19
+      ],
+      "cameraIntent": "natural standing eye-level wide view",
+      "sha256": "1db9d5268a70fa2178312250aa5ef0bfc38c8300c5f6b52fffae6c4632454614"
+    },
+    "ration-vent": {
+      "pose": [
+        -527.03,
+        680.72,
+        36.03,
+        0,
+        184.15,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        -14.2,
+        -18.8
+      ],
+      "lookTarget": [
+        -16.78,
+        -19
+      ],
+      "cameraIntent": "R1 matched physical viewpoint",
+      "sha256": "cdc8c3c7f0af0b58073b4c439dd10a557d362fabe73dbe4c5fa098ba29053325"
+    },
+    "ration-exit-wide": {
+      "pose": [
+        4.81,
+        707.5,
+        36.03,
+        0,
+        91.41,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        0,
+        -19.3
+      ],
+      "lookTarget": [
+        0,
+        -27
+      ],
+      "cameraIntent": "natural standing eye-level wide view",
+      "sha256": "a6558ba2fd4ed457d38a3b972e9de955f577ae9346b46602aa0c64c2eceee184"
+    },
+    "ration-exit": {
+      "pose": [
+        1.81,
+        829.47,
+        36.03,
+        0,
+        91.41,
+        28,
+        1
+      ],
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "requestedStand": [
+        0,
+        -23.2
+      ],
+      "lookTarget": [
+        0,
+        -27
+      ],
+      "cameraIntent": "R1 matched physical viewpoint",
+      "sha256": "4e3accde83dc0baf928a5b19fdd4669874766b7b83b3e8269a1ca34fb6a65046"
+    }
+  },
+  "artVfx": {
+    "ration-counter": {
+      "puffs": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "shafts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "fog": []
+    },
+    "ration-counter-wide": {
+      "puffs": [
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          9,
+          2
+        ]
+      ],
+      "shafts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "fog": []
+    },
+    "ration-receive-wide": {
+      "puffs": [
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "shafts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "fog": []
+    },
+    "ration-receive": {
+      "puffs": [
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "shafts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "fog": []
+    },
+    "ration-return-wide": {
+      "puffs": [
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "shafts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "fog": []
+    },
+    "ration-return": {
+      "puffs": [
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "shafts": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "fog": []
+    },
+    "ration-vent-wide": {
+      "puffs": [
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "shafts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog": []
+    },
+    "ration-vent": {
+      "puffs": [
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "shafts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog": []
+    },
+    "ration-exit-wide": {
+      "puffs": [
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "shafts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog": []
+    },
+    "ration-exit": {
+      "puffs": [
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "shafts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fog": []
+    }
+  },
+  "nativeMapRequests": [
+    {
+      "status": 200,
+      "size": "4157856"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "renderWarnings": [
+    "[18:44:06] OpenGL Error: GL_INVALID_ENUM while uploading *default [2D]"
+  ],
+  "artReview": {
+    "status": "narrow-art-gate-pass",
+    "reviewedAllFrames": {
+      "ration-counter": "PASS: existing native actor, paid state, frame and readable actual action preserved.",
+      "ration-counter-wide": "PASS: pointed canopy reads above functional counter; ambient hall remains sparse.",
+      "ration-receive-wide": "PASS: new supports make continuous physical connection to original plinth.",
+      "ration-receive": "PASS: grounded foot, lower register and distinct fixed relief details visible.",
+      "ration-return-wide": "PASS: no floating lower cage, cool facility distinct from receive.",
+      "ration-return": "PASS: different lower register and grille forms visible; original turntable/cart art not upgraded.",
+      "ration-vent-wide": "PASS: existing R2 wall-scale heat exchanger and physical nozzle retained.",
+      "ration-vent": "PASS within scope: real steam visible; inherited 64 px sprite still stepped.",
+      "ration-exit-wide": "PASS: sign readable, fixed to left leaf; center seam clear, shield reduces glare.",
+      "ration-exit": "PASS: actual E exit prompt, readable exit sign and two mechanically separate leaves."
+    },
+    "scope": "R3 localized ration hall correction, not AAA or final world art",
+    "remaining": [
+      "Inherited low-resolution stepped steam sprite",
+      "Existing cart/barrel material fidelity",
+      "Sparse surrounding hall walls/floor/ceiling composition",
+      "Renderer/software screenshots 720x480, not target GPU"
+    ]
+  },
+  "witnessRecoveryLibraryId": "libfile_fde3_f-ad01ec58672081919f90ea94757ca3b2_55419fb92fec81918e928ce5a72101fb"
+}

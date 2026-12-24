@@ -1,0 +1,927 @@
+{
+  "status": "static-pass",
+  "sourceManifestKind": "ration-hall-r2-plus-normalized-cast-QA-not-production",
+  "sourceManifestSha256": "5e035e32b0c977862427a605b32a216538f9556bdd6ea281df516ed560b187cd",
+  "sourceFilesVerified": 427,
+  "changedOnly": [
+    "xash/shift/hive_shift_vii_art.bsp"
+  ],
+  "oldMap": {
+    "path": "xash/shift/hive_shift_vii_art.bsp",
+    "bytes": 4013464,
+    "sha256": "89b54154fa632e89bd87912aab1ff5effbe4e686b4b664be5e5a664f060c5989"
+  },
+  "newMap": {
+    "path": "xash/shift/hive_shift_vii_art.bsp",
+    "sha256": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+    "bytes": 4157856
+  },
+  "hulls": {
+    "archive": {
+      "method": "BSP v30 static clipnode sampling, not continuous/native-movement proof",
+      "before": "e8332cdc0bcb36a2770d0158477765fb11913ea25bef41fcf2afd9b677b621d9",
+      "after": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+      "grid": [
+        {
+          "hull": 1,
+          "height": 18,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 35,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 36,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 37,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 48,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 72,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 108,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 144,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 180,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 216,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 18,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 35,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 36,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 37,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 48,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 72,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 108,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 144,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 180,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 216,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 18,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 35,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 36,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 37,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 48,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 72,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 108,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 144,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 180,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 216,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        }
+      ],
+      "corridors": [
+        {
+          "name": "entry-to-clerk",
+          "hull": 1,
+          "samples": 794,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "archive-opening",
+          "hull": 1,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "panel-opening",
+          "hull": 1,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "entry-to-clerk",
+          "hull": 3,
+          "samples": 794,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "archive-opening",
+          "hull": 3,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "panel-opening",
+          "hull": 3,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        }
+      ],
+      "models": [
+        {
+          "model": 1,
+          "hull": 1,
+          "samples": 2223,
+          "differences": 0
+        },
+        {
+          "model": 1,
+          "hull": 2,
+          "samples": 2223,
+          "differences": 0
+        },
+        {
+          "model": 1,
+          "hull": 3,
+          "samples": 2223,
+          "differences": 0
+        }
+      ],
+      "pointSamples": 562799,
+      "pass": true
+    },
+    "original": {
+      "method": "BSP v30 static clipnode sampling, not continuous/native-movement proof",
+      "before": "20f01c7111afd6ff6d22dc9680b5d9e6364a325c250ffd9ca25fb67af0ab4f67",
+      "after": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+      "grid": [
+        {
+          "hull": 1,
+          "height": 18,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 35,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 36,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 37,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 48,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 72,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 108,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 144,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 180,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 216,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 18,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 35,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 36,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 37,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 48,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 72,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 108,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 144,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 180,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 216,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 18,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 35,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 36,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 37,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 48,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 72,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 108,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 144,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 180,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 216,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        }
+      ],
+      "corridors": [
+        {
+          "name": "entry-to-clerk",
+          "hull": 1,
+          "samples": 794,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "archive-opening",
+          "hull": 1,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "panel-opening",
+          "hull": 1,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "entry-to-clerk",
+          "hull": 3,
+          "samples": 794,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "archive-opening",
+          "hull": 3,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "panel-opening",
+          "hull": 3,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        }
+      ],
+      "models": [
+        {
+          "model": 1,
+          "hull": 1,
+          "samples": 2223,
+          "differences": 0
+        },
+        {
+          "model": 1,
+          "hull": 2,
+          "samples": 2223,
+          "differences": 0
+        },
+        {
+          "model": 1,
+          "hull": 3,
+          "samples": 2223,
+          "differences": 0
+        }
+      ],
+      "pointSamples": 562799,
+      "pass": true
+    },
+    "r2": {
+      "method": "BSP v30 static clipnode sampling, not continuous/native-movement proof",
+      "before": "89b54154fa632e89bd87912aab1ff5effbe4e686b4b664be5e5a664f060c5989",
+      "after": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+      "grid": [
+        {
+          "hull": 1,
+          "height": 18,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 35,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 36,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 37,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 48,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 72,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 108,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 144,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 180,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 1,
+          "height": 216,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 18,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 35,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 36,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 37,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 48,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 72,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 108,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 144,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 180,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 2,
+          "height": 216,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 18,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 35,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 36,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 37,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 48,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 72,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 108,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 144,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 180,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        },
+        {
+          "hull": 3,
+          "height": 216,
+          "samples": 18421,
+          "differences": {},
+          "examples": []
+        }
+      ],
+      "corridors": [
+        {
+          "name": "entry-to-clerk",
+          "hull": 1,
+          "samples": 794,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "archive-opening",
+          "hull": 1,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "panel-opening",
+          "hull": 1,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "entry-to-clerk",
+          "hull": 3,
+          "samples": 794,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "archive-opening",
+          "hull": 3,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        },
+        {
+          "name": "panel-opening",
+          "hull": 3,
+          "samples": 478,
+          "differences": 0,
+          "examples": []
+        }
+      ],
+      "models": [
+        {
+          "model": 1,
+          "hull": 1,
+          "samples": 2223,
+          "differences": 0
+        },
+        {
+          "model": 1,
+          "hull": 2,
+          "samples": 2223,
+          "differences": 0
+        },
+        {
+          "model": 1,
+          "hull": 3,
+          "samples": 2223,
+          "differences": 0
+        }
+      ],
+      "pointSamples": 562799,
+      "pass": true
+    }
+  },
+  "rationPrints": {
+    "VII_RAT_BOXA": [
+      256,
+      192
+    ],
+    "VII_RAT_BOXB": [
+      256,
+      192
+    ],
+    "VII_RAT_DOCK": [
+      160,
+      192
+    ],
+    "VII_RAT_DOOR": [
+      256,
+      384
+    ],
+    "VII_RAT_EXIT": [
+      320,
+      96
+    ],
+    "VII_RAT_HEAT": [
+      256,
+      128
+    ],
+    "VII_RAT_IN": [
+      384,
+      96
+    ],
+    "VII_RAT_LOWA": [
+      256,
+      128
+    ],
+    "VII_RAT_LOWB": [
+      256,
+      128
+    ],
+    "VII_RAT_OUT": [
+      384,
+      96
+    ]
+  },
+  "rationStateModelHashes": {
+    "wait": "9b3c1dd5e645d1e9ff70a95b55fcfd8c78b7db88e5150f6f9bd74b6874058711",
+    "legal": "96824fa224033eaf18db052052d7850c5a332f55746dea6ad0094011348901a6",
+    "witness": "5fb73ed6621ee25d4e8974de6926e973fef45a3e57fbefbf3a602c0f353dd09a",
+    "legal_paid": "df775a85307d2ab50e794150e25ec5ad6ab6e81acad4eeee0f1bc1e0eb90039e",
+    "witness_paid": "933c112d479ef2d4ed0521f5d4bc2aa6eeab8d0d88a2df88670db2c7ddeb65ae"
+  },
+  "castManifestSha256": "4fc2181a690c413a3ceae41c85c5f4af8d681a95bbe018830db39a0430b8807f",
+  "spawnAndGateExact": true,
+  "faces": 16820,
+  "lightmapBytes": 777978,
+  "lightCounts": {
+    "light_spot": 35,
+    "light": 58
+  }
+}

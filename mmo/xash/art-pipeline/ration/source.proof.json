@@ -1,0 +1,12 @@
+{
+  "scope": "R3 support and door art only, no gameplay/runtime changes",
+  "baseMapSha256": "fb41fa116f64a96e03a1b1a800e55b7eaa25d4e6648fd15ce15ee0a9f1a26a78",
+  "r2MapSha256": "00e1e4acdb627f0b4a67143f33740e682d8733533d4858dab49ee97a1e48e8c4",
+  "draftMapSha256": "5b6d7980da5ccd575c2ef3a4c70b6108cb50128e8e1fdbc9c9a9750551678f6e",
+  "worldAndSolidDetailExact": true,
+  "previousArchiveServiceIntakeDetailRetained": true,
+  "r2LightsAndTargetsExact": true,
+  "allR3BrushesNoClipGroup": true,
+  "doorAndSpawnExact": true,
+  "lightsDraft": 93
+}

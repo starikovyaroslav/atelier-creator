@@ -1,0 +1,36 @@
+{
+  "status": "geometry-identical-moving-target-distance",
+  "R2": "89b54154fa632e89bd87912aab1ff5effbe4e686b4b664be5e5a664f060c5989",
+  "R3": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+  "area": {
+    "nativeX": [
+      -432,
+      -270
+    ],
+    "nativeY": [
+      -360,
+      -144
+    ],
+    "standingZ": 36.03
+  },
+  "samples": 35371,
+  "differences": 0,
+  "R2Contents": {
+    "-1": 32437,
+    "-2": 2934
+  },
+  "R3Contents": {
+    "-1": 32437,
+    "-2": 2934
+  },
+  "failurePlayerNativeXY": [
+    -363.81,
+    -191.28
+  ],
+  "finalActorNativeXY": [
+    -352.8,
+    -324
+  ],
+  "separationMeters": 3.699330363577831,
+  "scope": "static world hull only; actual failure actor snapshot and save preserved separately"
+}

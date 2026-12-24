@@ -1,0 +1,1455 @@
+{
+  "status": "static-pass",
+  "beforeSha256": "89b54154fa632e89bd87912aab1ff5effbe4e686b4b664be5e5a664f060c5989",
+  "afterSha256": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+  "method": "native BSP30 world standing hull #1 at native z=36.03, <=1 native unit path intervals, lateral \u00b13/\u00b16 native units; not browser, NPC or door proof",
+  "samples": 15095,
+  "failures": [],
+  "rows": [
+    {
+      "segment": [
+        [
+          -4,
+          -12.1
+        ],
+        [
+          -4,
+          -9.6
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 91,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -4,
+          -12.1
+        ],
+        [
+          -4,
+          -9.6
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 91,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -4,
+          -12.1
+        ],
+        [
+          -4,
+          -9.6
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 91,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -4,
+          -12.1
+        ],
+        [
+          -4,
+          -9.6
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 91,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -4,
+          -12.1
+        ],
+        [
+          -4,
+          -9.6
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 91,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -4,
+          -9.6
+        ],
+        [
+          0,
+          -11
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 154,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -4,
+          -9.6
+        ],
+        [
+          0,
+          -11
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 154,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -4,
+          -9.6
+        ],
+        [
+          0,
+          -11
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 154,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -4,
+          -9.6
+        ],
+        [
+          0,
+          -11
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 154,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -4,
+          -9.6
+        ],
+        [
+          0,
+          -11
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 154,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -11
+        ],
+        [
+          10.5,
+          -10.35
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 380,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -11
+        ],
+        [
+          10.5,
+          -10.35
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 380,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -11
+        ],
+        [
+          10.5,
+          -10.35
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 380,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -11
+        ],
+        [
+          10.5,
+          -10.35
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 380,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -11
+        ],
+        [
+          10.5,
+          -10.35
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 380,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10.5,
+          -10.35
+        ],
+        [
+          12,
+          -10.2
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10.5,
+          -10.35
+        ],
+        [
+          12,
+          -10.2
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10.5,
+          -10.35
+        ],
+        [
+          12,
+          -10.2
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10.5,
+          -10.35
+        ],
+        [
+          12,
+          -10.2
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10.5,
+          -10.35
+        ],
+        [
+          12,
+          -10.2
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          12,
+          -10.2
+        ],
+        [
+          13.5,
+          -10.1
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          12,
+          -10.2
+        ],
+        [
+          13.5,
+          -10.1
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          12,
+          -10.2
+        ],
+        [
+          13.5,
+          -10.1
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          12,
+          -10.2
+        ],
+        [
+          13.5,
+          -10.1
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          12,
+          -10.2
+        ],
+        [
+          13.5,
+          -10.1
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 56,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.5,
+          -10.1
+        ],
+        [
+          11.3,
+          -10.1
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 81,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.5,
+          -10.1
+        ],
+        [
+          11.3,
+          -10.1
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 81,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.5,
+          -10.1
+        ],
+        [
+          11.3,
+          -10.1
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 81,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.5,
+          -10.1
+        ],
+        [
+          11.3,
+          -10.1
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 81,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.5,
+          -10.1
+        ],
+        [
+          11.3,
+          -10.1
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 81,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -10.1
+        ],
+        [
+          11.3,
+          -15
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 178,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -10.1
+        ],
+        [
+          11.3,
+          -15
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 178,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -10.1
+        ],
+        [
+          11.3,
+          -15
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 178,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -10.1
+        ],
+        [
+          11.3,
+          -15
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 178,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -10.1
+        ],
+        [
+          11.3,
+          -15
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 178,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -15
+        ],
+        [
+          13.6,
+          -18.5
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 152,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -15
+        ],
+        [
+          13.6,
+          -18.5
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 152,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -15
+        ],
+        [
+          13.6,
+          -18.5
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 152,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -15
+        ],
+        [
+          13.6,
+          -18.5
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 152,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          11.3,
+          -15
+        ],
+        [
+          13.6,
+          -18.5
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 152,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.6,
+          -18.5
+        ],
+        [
+          10,
+          -17
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.6,
+          -18.5
+        ],
+        [
+          10,
+          -17
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.6,
+          -18.5
+        ],
+        [
+          10,
+          -17
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.6,
+          -18.5
+        ],
+        [
+          10,
+          -17
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          13.6,
+          -18.5
+        ],
+        [
+          10,
+          -17
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10,
+          -17
+        ],
+        [
+          0,
+          -18
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 363,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10,
+          -17
+        ],
+        [
+          0,
+          -18
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 363,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10,
+          -17
+        ],
+        [
+          0,
+          -18
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 363,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10,
+          -17
+        ],
+        [
+          0,
+          -18
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 363,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          10,
+          -17
+        ],
+        [
+          0,
+          -18
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 363,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -18
+        ],
+        [
+          -11.6,
+          -19
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 421,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -18
+        ],
+        [
+          -11.6,
+          -19
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 421,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -18
+        ],
+        [
+          -11.6,
+          -19
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 421,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -18
+        ],
+        [
+          -11.6,
+          -19
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 421,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -18
+        ],
+        [
+          -11.6,
+          -19
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 421,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11.6,
+          -19
+        ],
+        [
+          -12.2,
+          -19
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 23,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11.6,
+          -19
+        ],
+        [
+          -12.2,
+          -19
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 23,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11.6,
+          -19
+        ],
+        [
+          -12.2,
+          -19
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 23,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11.6,
+          -19
+        ],
+        [
+          -12.2,
+          -19
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 23,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11.6,
+          -19
+        ],
+        [
+          -12.2,
+          -19
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 23,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -12.2,
+          -19
+        ],
+        [
+          -14.2,
+          -18.8
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 74,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -12.2,
+          -19
+        ],
+        [
+          -14.2,
+          -18.8
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 74,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -12.2,
+          -19
+        ],
+        [
+          -14.2,
+          -18.8
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 74,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -12.2,
+          -19
+        ],
+        [
+          -14.2,
+          -18.8
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 74,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -12.2,
+          -19
+        ],
+        [
+          -14.2,
+          -18.8
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 74,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -14.2,
+          -18.8
+        ],
+        [
+          -11,
+          -22
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 164,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -14.2,
+          -18.8
+        ],
+        [
+          -11,
+          -22
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 164,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -14.2,
+          -18.8
+        ],
+        [
+          -11,
+          -22
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 164,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -14.2,
+          -18.8
+        ],
+        [
+          -11,
+          -22
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 164,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -14.2,
+          -18.8
+        ],
+        [
+          -11,
+          -22
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 164,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11,
+          -22
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 400,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11,
+          -22
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 400,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11,
+          -22
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 400,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11,
+          -22
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 400,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          -11,
+          -22
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 400,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -23.2
+        ],
+        [
+          0,
+          -19.3
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -23.2
+        ],
+        [
+          0,
+          -19.3
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -23.2
+        ],
+        [
+          0,
+          -19.3
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -23.2
+        ],
+        [
+          0,
+          -19.3
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -23.2
+        ],
+        [
+          0,
+          -19.3
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -19.3
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": 0,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -19.3
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": -3,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -19.3
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": 3,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -19.3
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": -6,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    },
+    {
+      "segment": [
+        [
+          0,
+          -19.3
+        ],
+        [
+          0,
+          -23.2
+        ]
+      ],
+      "offsetUnits": 6,
+      "samples": 142,
+      "beforeNonempty": 0,
+      "afterNonempty": 0,
+      "differences": 0
+    }
+  ]
+}

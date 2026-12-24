@@ -100,3 +100,24 @@ animation/asset production claim. Exact source SHA
 fixture SHA 6e82e3179b4fe5bfc2da1cd5b17dcc26044f6ccdf14b37ecb663a9b5c0d26e45.
 Actual native browser test pending. Full-weighted real asset and established
 retarget are next, not this probe.
+
+### Actual WASM compatibility result
+Native browser worker weighted fixture PASS, report SHA256
+8c68e44e2040625f43e9e13ffd5444a515d4c94a5bba1c1dc7db92974b39c12e:
+49 successful native worker render submissions, no JS/external errors;
+actual model visible in native screenshot. Exact extended-format bits and
+weights as above, source renderer code inspected for pinned commit. This is
+not a completed weighted production model, but confirms the format works
+in the existing browser build and native physics can remain. Next use
+MakeHuman CC0 default_weights.mhw (pinned blob
+66185806afacf87749be8e5cf6dbf66496b2a6b0; 139 bones/57,107 weight pairs),
+existing retargetClip/Blender workflow and actual clothing weight transfer.
+
+### Actual material acquisition
+Official Poly Haven metal_plate CC0 material file metadata via
+https://api.polyhaven.com/files/metal_plate . Downloaded and verified
+original 1K diffuse, normal GL, roughness, metallic and AO JPEG byte sizes
+and MD5s, computed SHA256 (see mmo/xash/art-pipeline/polyhaven-metal-plate.provenance.json).
+These are retrieved photogrammetry, not hand-authored approximations.
+No integration into actual native lighting claimed yet; preserve source
+and test albedo/normal work, roughness/metal only if renderer supports it.

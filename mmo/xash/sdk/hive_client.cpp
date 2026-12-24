@@ -48,6 +48,7 @@ float lastLabTelemetry=-1;
 float cameraReportTime=-100;
 bool storyThirdPerson=false;
 float localActorPos[3]={},localActorYaw=0,localActorSpeed=0,localActorPhase=0,cameraDistance=0;
+int localActorSequence=0;bool localActorGround=true;float localActorLandAt=-100.f;
 float labFrameMs[120]={};int labFrameCount=0;
 float labEye[3]={},labAngles[3]={};
 constexpr int kMaxAtriumPuffs=36;
@@ -497,8 +498,21 @@ void Hive_ApplyThirdPerson(ref_params_s *params){
 void Hive_LabTelemetry(ref_params_s *params){
     if(!labEnabled||!params)return;
     for(int i=0;i<3;i++){labEye[i]=params->simorg[i]+params->viewheight[i];labAngles[i]=params->cl_viewangles[i];}
-    for(int i=0;i<3;i++)localActorPos[i]=params->simorg[i];localActorPos[2]-=36.f;
+    for(int i=0;i<3;i++)localActorPos[i]=params->simorg[i];
+    const bool duck=shiftFxMode&&params->viewheight[2]<=14.f,ground=params->onground==1;
+    localActorPos[2]-=duck?18.f:36.f;
     localActorSpeed=std::hypot(params->simvel[0],params->simvel[1]);localActorYaw=localActorSpeed>5.f?std::atan2(params->simvel[1],params->simvel[0])*180.f/3.14159265358979323846f:params->cl_viewangles[1];
+    const float now=gEngfuncs.GetClientTime();
+    if(ground&&!localActorGround)localActorLandAt=now;
+    localActorGround=ground;
+    int sequence=localActorSpeed>5.f?1:0;
+    if(shiftFxMode){
+        if(!ground)sequence=params->simvel[2]>0.f?(localActorSpeed>80.f?7:6):8;
+        else if(duck)sequence=localActorSpeed>5.f?4:5;
+        else if(now-localActorLandAt<.16f)sequence=9;
+        else if(localActorSpeed>165.f)sequence=2;
+    }
+    if(sequence!=localActorSequence){localActorSequence=sequence;localActorPhase=0;if(shiftFxMode&&storyThirdPerson)hiveTelemetry("HIVE_PLAYER_ANIM %d %.2f %d\n",sequence,localActorPos[2],ground?1:0);}
     if(params->frametime>0&&params->frametime<.3f)localActorPhase=std::fmod(localActorPhase+params->frametime*(localActorSpeed>5.f?localActorSpeed/(36.f*.8f):.5f),1.f);
 
     if(params->frametime>0&&params->frametime<2){
@@ -527,7 +541,7 @@ void Hive_DrawActors(){
     if(reportNpc)npcProbeAt=gEngfuncs.GetClientTime();
     for(int i=0;i<kSlots;i++){
         Actor player;
-        if(i==47&&storyThirdPerson&&!enabled&&cameraDistance>32.f){player.present=true;std::snprintf(player.model,sizeof(player.model),"models/hive/hive_player.mdl");for(int k=0;k<3;k++)player.position[k]=localActorPos[k];player.yaw=localActorYaw-90.f;player.sequence=localActorSpeed>5.f?1:0;player.phase=localActorPhase;player.sampleTime=gEngfuncs.GetClientTime();}
+        if(i==47&&storyThirdPerson&&!enabled&&cameraDistance>32.f){player.present=true;std::snprintf(player.model,sizeof(player.model),"models/hive/hive_player.mdl");for(int k=0;k<3;k++)player.position[k]=localActorPos[k];player.yaw=localActorYaw-90.f;player.sequence=localActorSequence;player.phase=localActorPhase;player.sampleTime=gEngfuncs.GetClientTime();}
         const Actor &a=player.present?player:i<kDynamic?active.actors[i]:staticActors[i-kDynamic];if(!a.present)continue;
         if(i>=kDynamic){
           const float* eye=renderEye();

@@ -76,7 +76,7 @@ async function authorize(){
  if(!r.ok)throw Error(r.status===401?'Неверный код сектора':r.status===429?'Слишком много попыток. Повторите через минуту.':'Не удалось получить доступ к сектору');
 }
 async function loadDemo(){
- if(storyRequested&&params.get('standalone')==='1'){
+ if(storyRequested&&params.get('standalone')!=='0'){
   status.textContent='Загрузка автономного прототипа Улья…';
   const files=standaloneConfig();
   const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет модели игрока');return r.json();});
@@ -88,6 +88,8 @@ async function loadDemo(){
   files['valve/models/player.mdl']=asPlayerModel(raw);
   files['valve/gfx.wad']=await bytes('/xash/bootstrap/gfx.wad');
   files['valve/gfx/conchars.lmp']=await bytes('/xash/bootstrap/conchars.lmp');
+  files['valve/sprites/hud.txt']=await bytes('/xash/bootstrap/hud.txt');
+  files['valve/sprites/hive_hud.spr']=await bytes('/xash/bootstrap/hive_hud.spr');
   document.body.dataset.bootstrap='original';
   return zipSync(files,{level:0});
  }
@@ -124,7 +126,7 @@ async function start(load){
   const files=unzipSync(zip,{filter(entry){const p=clean(entry.name);if(!p.startsWith('valve/')||p.endsWith('/'))return false;total+=entry.originalSize;if(total>512*1024*1024)throw Error('Слишком большие ресурсы');return true;}});
   if(!Object.keys(files).length)throw Error('В ZIP нужна папка valve/');
   engine=new Xash3D({canvas,renderer:'gles3compat',module:{
-   arguments:['-windowed','-ref','webgl2','-width',String(Math.max(320,Math.round(Math.min(innerWidth,spaceRequested?2560:1920)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-height',String(Math.max(240,Math.round(Math.min(innerHeight,spaceRequested?1440:1080)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-console','-dev',(campaignRequested||spaceRequested)&&params.get('debug')!=='1'?'0':'2',...(playerModel?['+model','hive']:[]),...(storyRequested&&params.get('standalone')==='1'?['+sv_footsteps','0']:[]),...(spaceRequested?['+host_allow_materials',params.get('materials')==='0'?'0':'2']:[]),'+map',mapName],
+   arguments:['-windowed','-ref','webgl2','-width',String(Math.max(320,Math.round(Math.min(innerWidth,spaceRequested?2560:1920)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-height',String(Math.max(240,Math.round(Math.min(innerHeight,spaceRequested?1440:1080)*(campaignRequested?settings.quality:spaceRequested?spaceScale:1)))),'-console','-dev',(campaignRequested||spaceRequested)&&params.get('debug')!=='1'?'0':'2',...(playerModel?['+model','hive']:[]),...(storyRequested&&params.get('standalone')!=='0'?['+mp_footsteps','0','+hud_draw','0']:[]),...(spaceRequested?['+host_allow_materials',params.get('materials')==='0'?'0':'2']:[]),'+map',mapName],
    locateFile:p=>runtime(mappings[p]??p),
    print:s=>{append(s);if(s.includes('HIVE_ARRIVAL_GATE_NATIVE'))document.body.dataset.arrivalGateNative='true';storyRuntime?.onEngineLine(s);
     if(arrivalLift?.observe(s)){const l=arrivalLift.telemetry();Object.assign(document.body.dataset,{arrivalLiftStatus:l.status,arrivalLiftDelta:String(l.delta),arrivalLiftSamples:String(l.count),arrivalLiftMoving:String(l.movingObserved),arrivalLiftStarted:String(l.started)});}

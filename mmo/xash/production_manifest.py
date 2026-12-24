@@ -104,7 +104,7 @@ def inventory(root, source_commit, *, required=REQUIRED):
             'files':records,'fileCount':len(records),
             'totalBytes':sum(r['bytes'] for r in records),
             'declaredAssetHashesVerified':validated,
-            'bootstrap':'external-demo-not-packaged',
+            'bootstrap':('original-story-data; legacy-demo-not-packaged' if 'xash/bootstrap/hive_hud.spr' in by_path else 'external-demo-not-packaged'),
             'hashDefinition':'sha256 of exact distribution bytes; manifest excludes itself'}
 
 def write_manifest(root, source_commit):

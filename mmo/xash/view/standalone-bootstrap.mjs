@@ -34,5 +34,4 @@ export const standaloneConfig=()=>({
  'valve/delta.lst':utf8.encode(standaloneDelta()),
  'valve/sound/sentences.txt':utf8.encode('// No sentence audio in the standalone experiment.\n'),
  'valve/sound/materials.txt':utf8.encode('// Default concrete surface.\n'),
- 'valve/sprites/hud.txt':utf8.encode('0\n'),
 });

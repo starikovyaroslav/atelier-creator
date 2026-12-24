@@ -12,7 +12,7 @@ parser.add_argument('--output', required=True, type=Path)
 parser.add_argument('--include-lab', action='store_true', help='Add isolated P1 lab, never include external game archive')
 parser.add_argument('--include-atrium', action='store_true', help='Add experimental P2 atrium blockout')
 parser.add_argument('--include-story', action='store_true', help='Adds experimental Atrium native story SDK')
-parser.add_argument('--include-standalone-spike', action='store_true', help='Experimental original-data bootstrap; requires patched story server')
+parser.add_argument('--include-standalone-spike', action='store_true', help='Compatibility alias; now included with every story build')
 parser.add_argument('--production-preview', action='store_true', help='Experimental launcher rather than stable game redirect')
 parser.add_argument('--renderer-candidate', type=Path, help='Experimental local WebGL2 WASM for isolated lab builds')
 args = parser.parse_args()
@@ -57,7 +57,9 @@ if (XASH / '.build/avatars/manifest.json').is_file():
 for name in ('hive.js','model-export.js','hive_client.wasm','xash.wasm','filesystem_stdio.wasm','libref_webgl2.wasm','libmenu.wasm','hl_emscripten_wasm32.wasm','extras.pk3'):
     put(candidate if args.renderer_candidate and name == 'libref_webgl2.wasm' else XASH / 'view/runtime' / name, 'xash/runtime/' + name)
 if args.include_story:
-    put(XASH / 'view/runtime/hive_arrival_server.wasm','xash/runtime/hive_arrival_server.wasm')
+    server=XASH / 'view/runtime/hive_arrival_server.wasm'
+    if b'HIVE_ORIGINAL_BOOTSTRAP_NATIVE' not in server.read_bytes():raise SystemExit('Build patched original-data story server first')
+    put(server,'xash/runtime/hive_arrival_server.wasm')
     if args.production_preview:
         entry = out/'index.html'
         entry.write_text(entry.read_text().replace(
@@ -87,7 +89,7 @@ if args.include_atrium:
     if args.include_story:
         subprocess.run(['node',str(XASH/'build_arrival_permit.mjs')],cwd=ROOT,check=True)
         shutil.copytree(XASH/'.build/arrival-permit',out/'xash/atrium/permit')
-if args.include_standalone_spike:
+if args.include_story:
     subprocess.run(['python3',str(XASH/'build_bootstrap_font.py'),str(out/'xash/bootstrap')],cwd=ROOT,check=True)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
 source_commit = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()

@@ -5,8 +5,9 @@ import {chromium} from '@playwright/test';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {ARRIVAL_TARGETS as T} from './view/arrival-content.mjs';
-const fixture=await readFile(process.env.HIVE_UPLINK_FIXTURE);
-assert.equal(createHash('sha256').update(fixture).digest('hex'),'3ac735117a99b9a17d3d3a133b86a9f7b48b5ca82ff96ad6f7f764fa327d1088');
+const standalone=process.env.HIVE_STANDALONE==='1',external=[];
+const fixture=standalone?null:await readFile(process.env.HIVE_UPLINK_FIXTURE);
+if(fixture)assert.equal(createHash('sha256').update(fixture).digest('hex'),'3ac735117a99b9a17d3d3a133b86a9f7b48b5ca82ff96ad6f7f764fa327d1088');
 const approach=process.env.HIVE_ARRIVAL_APPROACH||'legal';const rationRequired=process.env.HIVE_RATION_REQUIRED!=='0';
 const base=process.env.HIVE_SOLO_URL||'http://127.0.0.1:18771/';
 const out=process.env.HIVE_ARRIVAL_ARTIFACTS||'mmo/xash/.build/arrival-'+approach;
@@ -14,7 +15,8 @@ await mkdir(out,{recursive:true});
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
 const p=await browser.newPage({viewport:{width:720,height:480}}),errors=[];let sockets=0;
 p.on('pageerror',e=>errors.push(e.message));p.on('websocket',()=>sockets++);
-await p.route('https://raw.githubusercontent.com/x8BitRain/webXash/c8ad29e278d18572d24f56aebd51259423180962/hl/uplink.zip',r=>r.fulfill({body:fixture,contentType:'application/zip',headers:{'access-control-allow-origin':'*'}}));
+if(standalone)await p.route('**/*',r=>{const url=r.request().url();if(new URL(url).origin===new URL(base).origin)return r.continue();external.push(url);return r.abort();});
+else await p.route('https://raw.githubusercontent.com/x8BitRain/webXash/c8ad29e278d18572d24f56aebd51259423180962/hl/uplink.zip',r=>r.fulfill({body:fixture,contentType:'application/zip',headers:{'access-control-allow-origin':'*'}}));
 const pose=async()=>p.evaluate(()=>document.body.dataset.labPose.split(',').map(Number));
 const stage=()=>p.locator('body').getAttribute('data-arrival-stage');
 async function ready(expected){
@@ -54,7 +56,7 @@ async function talk(id,button){
  if(button){const before=await pose();await p.getByRole('button',{name:new RegExp(button)}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();await p.waitForTimeout(250);const after=await pose();const d=(a,b)=>Math.abs(((a-b+540)%360)-180);assert(d(before[3],after[3])<1.2&&d(before[4],after[4])<1.2,'dialog recapture drift');}
 }
 try{
- await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1',base).href);await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness'&&await p.locator('.arrival-skip').isVisible())await p.locator('.arrival-skip').click({force:true,timeout:8000}).catch(async e=>{if(await p.locator('body').getAttribute('data-arrival-intro')!=='complete')throw e;});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');
+ await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1'+(standalone?'':'&standalone=0'),base).href);await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness'&&await p.locator('.arrival-skip').isVisible())await p.locator('.arrival-skip').click({force:true,timeout:8000}).catch(async e=>{if(await p.locator('body').getAttribute('data-arrival-intro')!=='complete')throw e;});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');
  const introResult=await p.locator('body').getAttribute('data-arrival-intro-result');
  if(approach==='legal'){
   assert.equal(introResult,'landed','cinematic must wait for actual native docking');
@@ -241,6 +243,7 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await talk('exit',null);if(approach==='witness'){await p.waitForFunction(()=>document.body.dataset.arrivalWorkerArrived==='true'&&document.body.dataset.arrivalWorkerGesture==='3',{},{timeout:30000});assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),-6.4);console.log('WITNESS_WALK_FINISH',await p.locator('body').getAttribute('data-arrival-worker-z'));}await p.getByRole('button',{name:'Продолжить'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});assert.equal(await stage(),'complete');
  await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
- assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);if(rationRequired)assert.equal(await p.locator('body').getAttribute('data-arrival-ration-ready'),'true');assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);assert.equal(sockets,0);assert.deepEqual(errors,[]);
- await writeFile(out+'/report.json',JSON.stringify({approach,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,nativeAtmosphere:true,rationLedger:rationRequired,nativePermit:rationRequired,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+ assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);if(rationRequired)assert.equal(await p.locator('body').getAttribute('data-arrival-ration-ready'),'true');assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);assert.equal(sockets,0);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
+ if(standalone){assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');assert.match(await p.locator('#log').textContent,/HIVE_ORIGINAL_BOOTSTRAP_NATIVE/);}
+ await writeFile(out+'/report.json',JSON.stringify({approach,standalone,external,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,nativeAtmosphere:true,rationLedger:rationRequired,nativePermit:rationRequired,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

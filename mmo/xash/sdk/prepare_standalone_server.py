@@ -14,6 +14,8 @@ if __name__=='__main__':
     start=txt.index('\tW_Precache();')
     end=txt.index('\n\t//\n\t// Setup light animation tables',start)
     marker='// HIVE_ORIGINAL_BOOTSTRAP_V1'
+    if marker in txt and 'CVAR_SET_FLOAT("sv_footsteps",0);' in txt:
+        p.write_text(txt.replace('CVAR_SET_FLOAT("sv_footsteps",0);','CVAR_SET_FLOAT("mp_footsteps",0);'))
     if marker not in txt:
         original=txt[start:end]
         update='''// HIVE_ORIGINAL_BOOTSTRAP_V1
@@ -27,7 +29,7 @@ if __name__=='__main__':
         // No combat or borrowed resources on this map. The only required
         // Studio model is our authored player, installed before map load.
         PRECACHE_MODEL("models/player.mdl");
-        CVAR_SET_FLOAT("sv_footsteps",0);
+        CVAR_SET_FLOAT("mp_footsteps",0);
         ALERT(at_console,"HIVE_ORIGINAL_BOOTSTRAP_NATIVE\\n");
     }else{
 ''' + original + '\n    }\n'

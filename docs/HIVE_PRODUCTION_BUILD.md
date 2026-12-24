@@ -61,3 +61,22 @@ Do not promote the branch to the default launch or mark P3 autonomous
 startup passed until the original-data smoke and both complete story
 replays pass. SDK license review remains a separate blocker for public
 or commercial distribution.
+
+## Original launch now proven, full replays required
+
+The initial smoke reached the native map/server but the old SDK bailed
+at HUD initialization because its mandatory numeric sprite index was
+empty. The authored tiny debug font now includes a numeric IDSP atlas
+and dormant compatibility entries; they are not a gameplay HUD (the
+web HUD is authoritative). Corrected the footsteps CVar and the
+first-frame cinematic clock initialization. Probe 5 passed native
+startup, nine resident models, moving/landed lift delta 162, 46 camera
+samples, and zero external requests or JS errors. The story is now
+configured to use the original path by default; legacy fallback is
+explicit `standalone=0` only. Full native legal/witness routes with
+all external requests blocked must pass before deployment.
+
+A story package requires the patched original-data server and builds
+the original font atlas automatically. Other isolated legacy lab/solo
+modes may still require the old data path; do not include any game
+archive in hosting.

@@ -1,0 +1,47 @@
+// Deterministic local NPC simulation. Authored lanes are exclusive while
+// traversed; endpoint capacity is reserved before departure. No teleport on
+// schedule changes, a closed gate or a blocked player.
+import {shiftNode,findShiftPath,sampleShiftSegment} from './shift-vii-navigation.mjs';
+const schedule=(...entries)=>entries.map(([at,node,state])=>({at,node,state}));
+export const SHIFT_NPCS=Object.freeze([
+ {id:'clerk',start:'clerk',speed:.95,plan:schedule([0,'clerk','work'],[30,'queue','inspect'],[43,'clerk','work'],[90,'desk-west','wait'],[104,'clerk','work'])},
+ {id:'worker',start:'worker',speed:1.15,plan:schedule([0,'worker','wait'],[22,'queue','talk'],[45,'worker','wait'],[78,'plaza','rest'],[100,'worker','wait'])},
+ {id:'queue-witness',start:'west-wait',speed:1.1,plan:schedule([0,'west-wait','wait'],[18,'regulation','inspect'],[38,'west-wait','wait'],[62,'registry','inspect'],[89,'west-wait','talk'])},
+ {id:'engineer',start:'engineer',speed:1.25,plan:schedule([0,'engineer','work'],[14,'panel','inspect'],[37,'engineer','work'],[70,'east-wait','wait'],[98,'engineer','work'])},
+ {id:'guard',start:'guard-post',speed:1.3,plan:schedule([0,'guard-post','guard'],[28,'south','patrol'],[46,'gate-in','guard'],[73,'guard-post','guard'],[102,'south','patrol'])},
+ {id:'queue-resident',start:'queue',speed:1.08,plan:schedule([0,'queue','wait'],[16,'plaza','walk'],[32,'queue','talk'],[58,'west-wait','wait'],[85,'queue','rest'])},
+ {id:'ration-keeper',start:'ration-desk',speed:.93,plan:schedule([0,'ration-desk','work'],[40,'ration','inspect'],[60,'ration-desk','work'],[90,'exit','patrol'],[110,'ration-desk','work'])}
+]);
+const link=(a,b)=>[a,b].sort().join(':');
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
+export class ShiftNpcBrain{
+ constructor(specs=SHIFT_NPCS){this.time=0;this.gateOpen=false;this.decision=null;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:0,speed:0,position:{...shiftNode(s.start)}}));}
+ setDecision(decision,gateOpen){this.decision=['legal','witness'].includes(decision)?decision:null;this.gateOpen=Boolean(gateOpen);}
+ freeze(id,value=true){const actor=this.actors.find(a=>a.id===id);if(actor)actor.frozen=value;}
+ target(a){if(a.id==='worker'&&this.decision==='witness'&&this.gateOpen)return{node:'ration',state:'admitted'};if(a.id==='worker'&&this.decision==='legal')return{node:'worker',state:'waiting-denied'};const t=this.time%120;return a.spec.plan.filter(x=>x.at<=t).at(-1)??a.spec.plan[0];}
+ occupied(id,self){return this.actors.filter(a=>a!==self&&(a.node===id||a.next===id)).length;}
+ edgeUsed(from,to,self){return this.actors.some(a=>a!==self&&a.next&&link(a.node,a.next)===link(from,to));}
+ tick(dt,{paused=false,player=null}={}){
+  if(paused||!Number.isFinite(dt)||dt<=0)return this.snapshot();
+  dt=Math.min(.25,dt);this.time+=dt;
+  for(const a of this.actors){
+   if(a.frozen){a.state='talk';a.speed=0;continue;}
+   const desired=this.target(a);
+   if(!a.next){
+    if(a.node===desired.node){a.state=desired.state;a.speed=0;continue;}
+    const blocked=this.actors.filter(b=>b!==a&&b.node!==a.node&&this.occupied(b.node,a)>=shiftNode(b.node).capacity).map(b=>b.node);
+    const route=findShiftPath(a.node,desired.node,{gateOpen:this.gateOpen,blocked});
+    const to=route?.[1];if(!to||this.occupied(to,a)>=shiftNode(to).capacity||this.edgeUsed(a.node,to,a)){a.state='wait-safe';a.speed=0;continue;}
+    a.next=to;a.u=0;
+   }
+   const from=shiftNode(a.node),to=shiftNode(a.next),delta=dt*a.spec.speed/Math.max(.01,dist(from,to)),next=Math.min(1,a.u+delta),p=sampleShiftSegment(a.node,a.next,next);
+   const blockedByPlayer=player&&Math.abs(player.y-p.y)<.55&&Math.hypot(player.x-p.x,player.z-p.z)<.7;
+   const blockedByActor=this.actors.some(b=>b!==a&&Math.abs(b.position.y-p.y)<.55&&Math.hypot(b.position.x-p.x,b.position.z-p.z)<.55);
+   if(blockedByPlayer||blockedByActor){a.state='wait-safe';a.speed=0;continue;}
+   a.u=next;a.position={x:p.x,y:p.y,z:p.z};a.yaw=p.yaw;a.state='walk';a.speed=a.spec.speed;
+   if(a.u>=1){a.node=a.next;a.next=null;a.u=0;a.position={...to};a.state=desired.node===a.node?desired.state:'wait-safe';a.speed=0;}
+  }
+  return this.snapshot();
+ }
+ snapshot(){return this.actors.map(a=>({id:a.id,node:a.node,next:a.next,x:a.position.x,y:a.position.y,z:a.position.z,yaw:a.yaw,state:a.state,sequence:a.speed>0?1:a.state==='talk'||a.state==='work'||a.state==='inspect'?3:0,speed:a.speed}));}
+}

@@ -9,13 +9,13 @@ export const SHIFT_NODES=Object.freeze([
  node('stair-base',-15,0,9,'public-gallery',1),node('stair-top',-15,3,.8,'public-archive',1),node('archive',-12,3,.3,'public-archive',1),
  node('west-corner',-10.3,0,-3.5,'public-gallery',1),node('west-return',-7,0,-3.5,'opening',1),
  node('east-open',7,0,9,'opening',1),node('east-wait',11.5,0,9,'service-gallery',2),node('engineer',11.5,0,7,'service-gallery',1),node('service-corner',11.5,0,-3.5,'service-gallery',1),node('panel',14,0,-3.9,'service-gallery',1),node('east-return',7,0,-3.5,'opening',1),
- node('desk-west',-3.2,0,2,'plaza',1),node('desk-west-south',-3.2,0,-2,'plaza',1),node('south',0,0,-3.5,'plaza',2),node('gate-in',0,0,-6,'plaza',1),node('gate-out',0,0,-10,'ration',1),node('ration',-3,0,-13.5,'ration',2),node('exit',0,0,-24,'ration',1)
+ node('desk-west',-3.2,0,2,'plaza',1),node('desk-west-south',-3.2,0,-2,'plaza',1),node('guard-post',3.7,0,-5.8,'plaza',1),node('south',0,0,-3.5,'plaza',2),node('gate-in',0,0,-6,'plaza',1),node('gate-out',0,0,-10,'ration',1),node('ration',-3,0,-13.5,'ration',2),node('ration-desk',-4,0,-15,'ration',1),node('exit',0,0,-24,'ration',1)
 ]);
 const edge=(from,to,type='walk')=>Object.freeze({from,to,type});
 export const SHIFT_EDGES=Object.freeze([
  edge('entry','plaza'),edge('plaza','clerk'),edge('plaza','queue'),edge('queue','worker'),edge('worker','west-open'),edge('west-open','west-wait'),edge('west-wait','regulation'),edge('west-wait','registry'),edge('west-wait','stair-base'),edge('stair-base','stair-top','stairs'),edge('stair-top','archive'),edge('registry','west-corner'),edge('west-corner','west-return'),edge('west-return','south'),
  edge('plaza','east-open'),edge('east-open','east-wait'),edge('east-wait','engineer'),edge('engineer','service-corner'),edge('service-corner','panel'),edge('service-corner','east-return'),edge('east-return','south'),
- edge('queue','desk-west'),edge('desk-west','desk-west-south'),edge('desk-west-south','south'),edge('south','gate-in'),edge('gate-in','gate-out','gate'),edge('gate-out','ration'),edge('ration','exit')
+ edge('queue','desk-west'),edge('desk-west','desk-west-south'),edge('desk-west-south','south'),edge('south','guard-post'),edge('guard-post','gate-in'),edge('south','gate-in'),edge('gate-in','gate-out','gate'),edge('gate-out','ration'),edge('ration','ration-desk'),edge('ration','exit')
 ]);
 const byId=new Map(SHIFT_NODES.map(n=>[n.id,n]));
 export const shiftNode=id=>byId.get(id)??null;

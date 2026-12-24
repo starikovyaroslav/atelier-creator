@@ -243,3 +243,20 @@ actual plaza screenshot shows the floor panels again (report SHA
 80f34a149654cdb70c8bc4ae8ba10fae55a4aba1f732906c7affc8612e28f499).
 Still not final Darktide-level visual acceptance: considerable lighting,
 silhouette, material and environmental storytelling work remains.
+
+### Actual native ready prop pack (opt-in QA, not release)
+Six actual Poly Haven CC0 models were imported with Blender native GLTF,
+decimated without rebuilding their geometry, then compiled by the existing
+PrimeXT tool. Official source files are SHA-pinned in
+`polyhaven-props.provenance.json`. Fourteen wall/ceiling placements are
+activated only for `readyProps=1`. First real screenshot had magenta
+placeholder textures despite the compiler returning success; its log
+explicitly rejected JPEG. Decode source JPEG using existing Pillow and
+encode PNG into GLB bufferViews; guard against compiler error text and
+sub-64px placeholder texture dimensions. The successful six-MDL report
+SHA b9ea89b7e34ce34238508558505aab3b0ca7a50f052cf2eda98008eb125e65dc,
+actual native browser report SHA
+3bd9ee3b7dce3b2d79870581ed4fada0e3f4080e48e2466e985bb310ddc26adf.
+Gates, lamps and cabinets now render with real color textures, no magenta.
+Not accepted visually: dark fixture readability, composition, black entry
+floor wedge and lore-specific landmarks remain work items. No release.

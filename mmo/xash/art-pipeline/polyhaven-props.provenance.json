@@ -1,0 +1,247 @@
+[
+  {
+    "license": "CC0",
+    "asset": "GothicCabinet_01",
+    "source": "https://polyhaven.com/a/GothicCabinet_01",
+    "files": [
+      {
+        "file": "GothicCabinet_01_1k.gltf",
+        "bytes": 8968,
+        "sha256": "1b3506f78e263c66e90d4a84b9efa883fe0bb02a13ff8ead2b3a265024e045ce",
+        "md5": "d6ec468ab981336f76f35f10d566e460",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GothicCabinet_01/GothicCabinet_01_1k.gltf"
+      },
+      {
+        "file": "GothicCabinet_01.bin",
+        "bytes": 486532,
+        "sha256": "f1019b130872cad82d5bf5e27528a980fabbd69a9128340e5eb7530ea2d7c17b",
+        "md5": "4c2f20b4b5fbf8c33b86b04dcf805c5f",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/GothicCabinet_01/GothicCabinet_01.bin"
+      },
+      {
+        "file": "textures/GothicCabinet_01_nor_gl_1k.jpg",
+        "bytes": 169970,
+        "sha256": "8c413ff4acbc3b4c7b58cb08e9a921f1781817a24533e0e9af6880ef40bfd68c",
+        "md5": "a2912d1111ac0a4877af75280e539763",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicCabinet_01/GothicCabinet_01_nor_gl_1k.jpg"
+      },
+      {
+        "file": "textures/GothicCabinet_01_diff_1k.jpg",
+        "bytes": 136344,
+        "sha256": "9b9586d9a840045d3f27ea4237ec56d713212fb877aceb2d0fc1cb75c7d59b98",
+        "md5": "67ce3b2ce0a43cd209114084d49de35c",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicCabinet_01/GothicCabinet_01_diff_1k.jpg"
+      },
+      {
+        "file": "textures/GothicCabinet_01_arm_1k.jpg",
+        "bytes": 213632,
+        "sha256": "46b4a66b23836d37d5771ec024abfdc935c7b2bb17d73e2d802abca37edb6994",
+        "md5": "8f88a6ca9bde9970644ba65086a33f39",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicCabinet_01/GothicCabinet_01_arm_1k.jpg"
+      }
+    ]
+  },
+  {
+    "license": "CC0",
+    "asset": "caged_hanging_light",
+    "source": "https://polyhaven.com/a/caged_hanging_light",
+    "files": [
+      {
+        "file": "caged_hanging_light_1k.gltf",
+        "bytes": 3098,
+        "sha256": "4d809194606f0862a08147df6408f2124ed7a5dbc90e4090c82a332efb3aa50d",
+        "md5": "7d2c05208f5106e55d4110bb703ef54f",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/caged_hanging_light/caged_hanging_light_1k.gltf"
+      },
+      {
+        "file": "textures/caged_hanging_light_emissive_1k.jpg",
+        "bytes": 64111,
+        "sha256": "c5a92e064faaf0af837fc1ff30ccda06f801e763954b06c55c54c2fb609dea86",
+        "md5": "b2dcea07375dc5ace5819e9077e029e4",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/caged_hanging_light/caged_hanging_light_emissive_1k.jpg"
+      },
+      {
+        "file": "textures/caged_hanging_light_nor_gl_1k.jpg",
+        "bytes": 723864,
+        "sha256": "f4dae767633530b6480933907b86bc4b6023c67fdd11e8e1d7f3ff4e81bc5c1b",
+        "md5": "8f07935f84220fc22f97062b31cd7e54",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/caged_hanging_light/caged_hanging_light_nor_gl_1k.jpg"
+      },
+      {
+        "file": "textures/caged_hanging_light_diff_1k.jpg",
+        "bytes": 606043,
+        "sha256": "45fb98ca86eab8bac7cd8a53a29b87c8e2893ed30e95f267ca5ec574cf74c6cb",
+        "md5": "22233dfbdc8339a55c04b230b6cf2668",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/caged_hanging_light/caged_hanging_light_diff_1k.jpg"
+      },
+      {
+        "file": "textures/caged_hanging_light_arm_1k.jpg",
+        "bytes": 958332,
+        "sha256": "130a460656edf97de6250b3758ea1893168d5b5656f2f878bf040814b3847681",
+        "md5": "925175c279b908dfe65e071e0e0adbbb",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/caged_hanging_light/caged_hanging_light_arm_1k.jpg"
+      },
+      {
+        "file": "caged_hanging_light.bin",
+        "bytes": 711056,
+        "sha256": "061a05a47a794fdcb43d032e512291369b5b9cd4db3c4d4975c23431b0c6a0c6",
+        "md5": "73e9a79c4971df680e554bc5aeac30da",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/caged_hanging_light/caged_hanging_light.bin"
+      }
+    ]
+  },
+  {
+    "license": "CC0",
+    "asset": "industrial_caged_sconce",
+    "source": "https://polyhaven.com/a/industrial_caged_sconce",
+    "files": [
+      {
+        "file": "industrial_caged_sconce_1k.gltf",
+        "bytes": 18429,
+        "sha256": "a2fa6163a5eab0e3f00815a39d0be5f75985c899ca2ed60420e8d77f9c5e086b",
+        "md5": "c4358ee53f130fb87a1600a47ad1e039",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/industrial_caged_sconce/industrial_caged_sconce_1k.gltf"
+      },
+      {
+        "file": "textures/industrial_caged_sconce_emissive_1k.jpg",
+        "bytes": 49946,
+        "sha256": "0cedf24e7ca8589b3598101ed571e8db51ae4985b45d46326adc7acd5d3ba82d",
+        "md5": "026950d74053e67bfa01a1a5b1a8a532",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_caged_sconce/industrial_caged_sconce_emissive_1k.jpg"
+      },
+      {
+        "file": "textures/industrial_caged_sconce_nor_gl_1k.jpg",
+        "bytes": 715927,
+        "sha256": "7253ba8d4bcca20479a8bf18e2e2b3fb47b319f5339f40eaffba3677d9886314",
+        "md5": "abd7149e930c3fcfc2aa3e1bfb755256",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_caged_sconce/industrial_caged_sconce_nor_gl_1k.jpg"
+      },
+      {
+        "file": "textures/industrial_caged_sconce_diff_1k.jpg",
+        "bytes": 621431,
+        "sha256": "3f6e0006d15a49e144a98b679d4ba1d0af52bb578f01c5ecd4b663837a4ac08c",
+        "md5": "b6323d927f287b8f1c8f41436f5873b6",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_caged_sconce/industrial_caged_sconce_diff_1k.jpg"
+      },
+      {
+        "file": "textures/industrial_caged_sconce_arm_1k.jpg",
+        "bytes": 770330,
+        "sha256": "e26d1438541367d9899a56d77d5e1852dc3035222abb431bba780b721fbc7cbe",
+        "md5": "9771c281ca915ead29e9893927c10f68",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/industrial_caged_sconce/industrial_caged_sconce_arm_1k.jpg"
+      },
+      {
+        "file": "industrial_caged_sconce.bin",
+        "bytes": 949472,
+        "sha256": "fc14f0b5210c1de70ac25e535b676fb1e74e0c10c1901f09992b038f2139ab2a",
+        "md5": "254aeed8e53de6fa20024b275ee0cc19",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/industrial_caged_sconce/industrial_caged_sconce.bin"
+      }
+    ]
+  },
+  {
+    "license": "CC0",
+    "asset": "large_iron_gate",
+    "source": "https://polyhaven.com/a/large_iron_gate",
+    "files": [
+      {
+        "file": "large_iron_gate_1k.gltf",
+        "bytes": 7101,
+        "sha256": "fd46dd0fc634c0529656dca3d275e4eb81fbfbb5105228dc9d4e215b0b4bec77",
+        "md5": "bb51d8c75ad83e0c54928e88a73ae490",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/large_iron_gate/large_iron_gate_1k.gltf"
+      },
+      {
+        "file": "textures/large_iron_gate_nor_gl_1k.jpg",
+        "bytes": 698636,
+        "sha256": "c46a14086705f0d4bc2858c461aa8dfdd3bf7a09955c370591511612429d60fb",
+        "md5": "1fe340c4402bd9fa9989d85df59f87ea",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/large_iron_gate/large_iron_gate_nor_gl_1k.jpg"
+      },
+      {
+        "file": "textures/large_iron_gate_diff_1k.jpg",
+        "bytes": 610309,
+        "sha256": "422b17616829c7a48805211fcca9699c0aec63dee40a8d851f5ba81fcf329575",
+        "md5": "8e76fe5edca3f7ac2409ebcd2e963d02",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/large_iron_gate/large_iron_gate_diff_1k.jpg"
+      },
+      {
+        "file": "large_iron_gate.bin",
+        "bytes": 971848,
+        "sha256": "973f9f7b7e968a5b22bcf07aac03312af5b74bac125750c887934ee30d986c8f",
+        "md5": "fdd655246ec98282a4d2faafcf0b8317",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/large_iron_gate/large_iron_gate.bin"
+      },
+      {
+        "file": "textures/large_iron_gate_arm_1k.jpg",
+        "bytes": 840287,
+        "sha256": "f528b46396e097324af2c14cc2f15b855b5f9b909bf6a8da9819f528e6ebde4a",
+        "md5": "0713e910c767c79e8d5d048d215a6763",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/large_iron_gate/large_iron_gate_arm_1k.jpg"
+      }
+    ]
+  },
+  {
+    "license": "CC0",
+    "asset": "modular_industrial_pipes_01",
+    "source": "https://polyhaven.com/a/modular_industrial_pipes_01",
+    "files": [
+      {
+        "file": "modular_industrial_pipes_01_1k.gltf",
+        "bytes": 15014,
+        "sha256": "455d3a0fe95b7900a08cbebb23cfb2c341672fcb67ae7355d776e53cfa3d0688",
+        "md5": "cb30fdf4d471374ba439bfd5a0c8105d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_1k.gltf"
+      },
+      {
+        "file": "textures/modular_industrial_pipes_01_group02_arm_1k.jpg",
+        "bytes": 898932,
+        "sha256": "4c65dcb651a3d345517fa93ad7c6e48f2388f4e8bb347446f70317c16049867b",
+        "md5": "088f90ba0d60c13ff0d6fc43cf734372",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_arm_1k.jpg"
+      },
+      {
+        "file": "textures/modular_industrial_pipes_01_group01_diff_1k.jpg",
+        "bytes": 553576,
+        "sha256": "c0233f66b18e3374dfbbb8c8078a41f6571a0809d3eb14dd9d3c332265cfde7b",
+        "md5": "28678434837d64476cb8d75d0314166e",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_diff_1k.jpg"
+      },
+      {
+        "file": "textures/modular_industrial_pipes_01_group02_nor_gl_1k.jpg",
+        "bytes": 725187,
+        "sha256": "84a43ca11a4f1ac84f7fc8336a4e9b7b333d30c13e540f3ff42e662dc6f91b53",
+        "md5": "282735667b3cd6e2d0ef058f2c260740",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_nor_gl_1k.jpg"
+      },
+      {
+        "file": "modular_industrial_pipes_01.bin",
+        "bytes": 515160,
+        "sha256": "2e11e1a7dabd56b1e158364f48b0b388bf316fcab61a01274740db75dbafa448",
+        "md5": "a18d063dc719e19b9c20d2f8c0a8bec4",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modular_industrial_pipes_01/modular_industrial_pipes_01.bin"
+      },
+      {
+        "file": "textures/modular_industrial_pipes_01_group01_nor_gl_1k.jpg",
+        "bytes": 674568,
+        "sha256": "ed4728fde567efe420e3a6e1bdc4238b26c2782218737c7e2de88eeca1e91fb2",
+        "md5": "a5d4deb3ea6772c0af1275edeab7dc94",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_nor_gl_1k.jpg"
+      },
+      {
+        "file": "textures/modular_industrial_pipes_01_group01_arm_1k.jpg",
+        "bytes": 860825,
+        "sha256": "7fff7d4604491eeb7531ad5f7520517015c72ec7316d1e865d62f23f976dfed6",
+        "md5": "2ab8f10dc9ca832af70cd48183281f97",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group01_arm_1k.jpg"
+      },
+      {
+        "file": "textures/modular_industrial_pipes_01_group02_diff_1k.jpg",
+        "bytes": 580676,
+        "sha256": "ef8a75c402a8871903dcaa147b023d57c640d0de4c7a8acdfdee822861656a92",
+        "md5": "d3d951f471cfcd15e89cedcd43d28606",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modular_industrial_pipes_01/modular_industrial_pipes_01_group02_diff_1k.jpg"
+      }
+    ]
+  }
+]

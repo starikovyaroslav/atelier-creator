@@ -58,6 +58,21 @@ async function talk(id,button){
 }
 try{
  await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1'+(standalone?'':'&standalone=0'),base).href);if(skillRoute){await p.locator('#arrival-origin').selectOption(skillOrigin[skillRoute]);await p.screenshot({path:out+'/background.png'});}await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness'&&await p.locator('.arrival-skip').isVisible())await p.locator('.arrival-skip').click({force:true,timeout:8000}).catch(async e=>{if(await p.locator('body').getAttribute('data-arrival-intro')!=='complete')throw e;});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');
+ if(skillRoute&&skillRoute!=='technique'&&process.env.HIVE_SKILL_EVIDENCE_ONLY==='1'){
+  await talk('clerk','Получить временный наряд');
+  if(skillRoute==='communication')await talk('worker','Попросить Иво о копии наряда');
+  if(skillRoute==='protocol')await talk('clerk','Запросить заверенную копию реестра');
+  if(skillRoute==='observation'){
+   await talk('terminal',null);await p.getByRole('button',{name:/Осмотреть следы на восковой печати/}).click();
+   await p.getByRole('button',{name:'Вчерашняя отозванная печать'}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/дату/);
+   await p.getByRole('button',{name:'Сегодняшний наряд VII–17'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
+  }
+  const a=await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.arrival.v1'))),key={communication:'trust-copy',observation:'observe-seal',protocol:'protocol-copy'}[skillRoute];
+  assert.equal(a.version,4);assert.equal(a.player.persona.origin,skillOrigin[skillRoute]);assert.equal(a.progress.skillUses[key],true);assert.equal(a.progress.items.sealEvidence,1);assert.equal(a.progress.items.auditReceipt,undefined);
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);
+  await p.screenshot({path:out+'/evidence.png',timeout:60000});await writeFile(out+'/report.json',JSON.stringify({skillRoute,origin:a.player.persona.origin,skillUses:a.progress.skillUses,items:a.progress.items,external,errors,sockets},null,2));
+  console.log('PASS native skill evidence',skillRoute);await browser.close();process.exit(0);
+ }
  const introResult=await p.locator('body').getAttribute('data-arrival-intro-result');
  if(approach==='legal'){
   assert.equal(introResult,'landed','cinematic must wait for actual native docking');
@@ -145,13 +160,6 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
   assert.match(await p.locator('.arrival-feedback').textContent(),/дату/);
   await p.getByRole('button',{name:'Сегодняшний наряд VII–17'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
  }else if(approach==='legal')await talk('terminal','VII–17 / действительна');else await talk('worker','Записать свидетельство');
- if(skillRoute&&skillRoute!=='technique'&&process.env.HIVE_SKILL_EVIDENCE_ONLY==='1'){
-  const a=await stored(),key={communication:'trust-copy',observation:'observe-seal',protocol:'protocol-copy'}[skillRoute];
-  assert.equal(a.version,4);assert.equal(a.player.persona.origin,skillOrigin[skillRoute]);assert.equal(a.progress.skillUses[key],true);assert.equal(a.progress.items.sealEvidence,1);assert.equal(a.progress.items.auditReceipt,undefined);
-  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);
-  await p.screenshot({path:out+'/evidence.png',timeout:60000});await writeFile(out+'/report.json',JSON.stringify({skillRoute,origin:a.player.persona.origin,skillUses:a.progress.skillUses,items:a.progress.items,external,errors,sockets},null,2));
-  console.log('PASS native skill evidence',skillRoute);await browser.close();process.exit(0);
- }
  // Before either choice, audit the independent upper service node.
  await talk('clerk',null);assert(await p.getByRole('button',{name:approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво'}).isDisabled());await p.getByRole('button',{name:'Закрыть'}).click();await grab();
  async function alignYaw(degrees){
@@ -278,6 +286,6 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);if(rationRequired)assert.equal(await p.locator('body').getAttribute('data-arrival-ration-ready'),'true');assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);assert.equal(sockets,0);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
- if(standalone){assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');assert.match(await p.locator('#log').textContent,/HIVE_ORIGINAL_BOOTSTRAP_NATIVE/);}
+ if(standalone){assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');assert.match(await p.locator('#log').textContent(),/HIVE_ORIGINAL_BOOTSTRAP_NATIVE/);}
  await writeFile(out+'/report.json',JSON.stringify({approach,standalone,external,skillRoute:skillRoute??null,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,nativeAtmosphere:true,rationLedger:rationRequired,nativePermit:rationRequired,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

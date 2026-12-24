@@ -79,7 +79,7 @@ try{
  await grab();await walk(0,4);await directed('clerk','accept');
  if(outcome==='witness'){
   await walk(0,9);await directed('worker','listen');await objectAction('worker','worker-copy',[['inspect','number'],['flip','back'],['inspect','stamp'],['take','copy']]);
-  await walk(-8.5,9);await objectAction('queue-witness','confirm-witness',[['inspect','number'],['inspect','witness'],['take','copy']]);
+  await walk(-3.8,9);await crossOpening(-3.8,9,-8.8);await objectAction('queue-witness','confirm-witness',[['inspect','number'],['inspect','witness'],['take','copy']]);
   await crossOpening(-10.3,9,0);
  }else{
   await walk(0,9);await walk(11.5,9);await directed('engineer','service-access');

@@ -6,7 +6,7 @@ MAPPING=[('idle','Idle_Loop',1),('walk','Walk_Loop',1),('run','Jog_Fwd_Loop',1),
 def sh(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def compile(root,compiler,parts=False):
  root=root.resolve();r=json.loads((root/'clean-report.json').read_text())
- clips={a['source']:a for a in r['clips']};assert r['status']=='pass'
+ clips={a['source']:a for a in r['clips']};assert r['status']=='pass';pelvisBone=r.get('bindPelvisBone','spine05').encode()
  fps=int(clips['Walk_Loop']['fps']);turn='CMU_Turn_90' in clips
  mapping=[(name,'CMU_Turn_90',0) if name=='turn' and turn else (name,clip,loop) for name,clip,loop in MAPPING]
  # Alternate professionally authored actions are explicit and opt-in by
@@ -63,7 +63,7 @@ def compile(root,compiler,parts=False):
   if a.get('fullbright'):assert any(a['name']+'.tga'==t['name'] and t['flags']&4 for t in textures),(a,textures)
  # A human bind pelvis must be roughly 33 units, not 0.93 metres:
  # the latter produced visibly stretched joints in the exact native engine.
- bi=i(144);pelvis=next(bi+j*112 for j in range(i(140)) if b[bi+j*112:bi+j*112+32].split(b'\0')[0]==b'spine05')
+ bi=i(144);pelvis=next(bi+j*112 for j in range(i(140)) if b[bi+j*112:bi+j*112+32].split(b'\0')[0]==pelvisBone)
  bindPelvisDistance=sum(v*v for v in struct.unpack_from('<3f',b,pelvis+64))**.5
  assert 25<bindPelvisDistance<45,bindPelvisDistance
  result={'status':'pass','mdlSha256':sh(p),'bytes':len(b),'bones':i(140),'sequences':seq,'vertices':total,'multiweightVertices':weighted,'flags':hex(i(136)&0xffffffff),'bindPelvisUnits':bindPelvisDistance,'bodyParts':i(204),'textures':textures,'compilerSha256':sh(compiler),'turnDuration':clips['CMU_Turn_90']['duration'] if turn else None,'note':'Actual weighted body and source retargeted animations; turn is actual CMU 69_17 quarter-turn' if turn else 'Actual weighted body and source retargeted animations; turn remains idle fallback'}

@@ -1,0 +1,27 @@
+"""Isolated one-role Rocketbox fixture. Do not publish or overwrite stable cast."""
+import sys,json,pathlib,hashlib,shutil,statistics
+P,C=map(pathlib.Path,sys.argv[1:])
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+cast=C/'xash/shift/cast'; mp=cast/'manifest.json'; rows=json.loads(mp.read_text())
+for row in rows:
+ p=cast/row['file'];assert sha(p)==row['sha'] and p.stat().st_size==row['bytes']
+proof=json.loads((P/'compile-report.json').read_text());turn=json.loads((P/'turn-proof.json').read_text());g=json.loads((P/'gait-samples.json').read_text())
+assert proof['status']==turn['status']=='pass' and len(proof['sequences'])==17
+samples=[]
+for k in ['Bip01 L Toe0','Bip01 R Toe0']:
+ h=min(a[k][2] for a in g)
+ samples.extend((b[k][1]-a[k][1])*24 for a,b in zip(g,g[1:]) if max(a[k][2],b[k][2])<h+.04 and b[k][1]>a[k][1])
+stride=round(statistics.median(samples)*proof['sequences'][1]['duration'],3)
+assert len(samples)>=10 and .5<=stride<=2.4
+src=P/'worker-weighted.mdl';digest=sha(src);assert digest==proof['mdlSha256']
+name='a_'+digest[:20]+'.mdl';shutil.copyfile(src,cast/name)
+old=next(x for x in rows if x['style']=='shift-guard')
+rows[rows.index(old)]={'style':'shift-guard','hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':'ual-retarget-v1','stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':'cmu-69-17','turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox Fire_Male_04 MIT; unstyled candidate only'}
+mp.write_text(json.dumps(rows,indent=2)+'\n');(cast/old['file']).unlink()
+invp=C/'shift-lab-manifest.json';inv=json.loads(invp.read_text())
+inv['changedFiles']={k:v for k,v in inv['changedFiles'].items() if (C/k).is_file()}
+for f in cast.iterdir():
+ if f.is_file():inv['changedFiles'][f.relative_to(C).as_posix()]=sha(f)
+inv['files']=[dict(path=f.relative_to(C).as_posix(),bytes=f.stat().st_size,sha256=sha(f)) for f in sorted(C.rglob('*')) if f.is_file() and f!=invp]
+invp.write_text(json.dumps(inv,indent=2)+'\n')
+print(json.dumps(dict(status='fixture-staged',role='shift-guard',file=name,stride=stride,contactSamples=len(samples),modelSHA=digest,files=len(inv['files']))))

@@ -1,0 +1,41 @@
+{
+  "materials": [
+    {
+      "name": "m135_body",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m135_head",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m135_helmet",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m135_mask",
+      "masked": false,
+      "width": 512,
+      "height": 256
+    },
+    {
+      "name": "m135_flashlight",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m135_opacity",
+      "masked": true,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "bindNormalizationErrorMeters": 4.88126765166966e-07
+}

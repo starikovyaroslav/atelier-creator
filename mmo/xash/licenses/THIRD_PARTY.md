@@ -61,3 +61,22 @@ do not represent a trademark or content licence.
   mmo/xash/art-pipeline/polyhaven-*.provenance.json; derived native models
   and textures are inventoried in this distribution. Source conversion
   tools are not shipped with the game.
+
+## Normalized cast candidate (later release only)
+
+- The ration worker replacement uses the same pinned Microsoft Rocketbox
+  MIT edition, `Medical_Female_01` (source FBX SHA-256
+  `e5aeed027bfc6da910fcc4fc5c3eaabc8881541c60673b9466e908f9513e9618`),
+  with original short tunic/hair/face topology, a new muted workwear
+  material, measured small cloth clearance and corrected Studio weight
+  quantization. The original Chef_Female_01 remains part of previous
+  builds; both source roles are covered by ROCKETBOX-MIT.txt.
+- The ration worker's captured 90 degree turn uses the same MIT source
+  library's female `f_turn_left_90.max.fbx` take, SHA-256
+  `240d68bd4ef3ab65a7307256fb733b16bd66b8e2c0e6a437d412cd157e1096c9`,
+  original 30 FPS recording sampled into 57 native frames at 24 FPS.
+  The source actor remains in-place with native actor yaw; the recorded
+  source head/hand rotation delta is calibrated to its neutral rig.
+  Exact pinned source-file hashes, original MIT notice, measured motion
+  and native visual receipts are in
+  `mmo/xash/art-pipeline/rocketbox-ration-uniform-r2-native.proof.json`.

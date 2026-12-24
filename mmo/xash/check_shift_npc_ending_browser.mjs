@@ -31,12 +31,21 @@ async function act(id,action){
 }
 
 const snapshot=()=>p.evaluate(()=>JSON.parse(document.body.dataset.shiftNpcSnapshot||'[]'));
+// Optional actual gameplay viewpoints before dialogue. Record physical pose
+// and live actor as well as native screenshots; never force animation or target.
+const castCloseups=[],attemptedCloseups=new Set();
+async function captureCastCloseup(id){
+ if(process.env.HIVE_CAPTURE_CAST_BEFORE_DIALOGUE!=='1'||attemptedCloseups.has(id))return;
+ attemptedCloseups.add(id);const actor=(await snapshot()).find(x=>x.id===id);if(!actor)return;
+ const q=await pose(),distance=Math.hypot(q[0]/36-actor.x,-q[1]/36-actor.z);if(distance>2.3)return;
+ const file='native-closeup-'+id;try{await p.screenshot({path:out+'/'+file+'.png',timeout:20000});castCloseups.push({id,file:file+'.png',actor,pose:q,distance});}catch(e){console.log('optional native closeup unavailable',id,String(e));}
+}
 async function approach(id,actionMode=false){
  for(let i=0;i<10;i++){
    await grab();const a=(await snapshot()).find(x=>x.id===id);assert(a);const q=await pose(),px=q[0]/36,pz=-q[1]/36,dx=px-a.x,dz=pz-a.z,d=Math.hypot(dx,dz);
    if(d>2.2){const n=Math.max(.01,d);await walk(a.x+dx/n*1.35,a.z+dz/n*1.35,12,id);}
    const now=(await snapshot()).find(x=>x.id===id);await face(now.x,now.z);
-   try{await p.waitForFunction(({id,actionMode})=>document.body.dataset[actionMode?'shiftTarget':'shiftQuickTarget']===id,{id,actionMode},{timeout:1600});return;}catch{}
+   try{await p.waitForFunction(({id,actionMode})=>document.body.dataset[actionMode?'shiftTarget':'shiftQuickTarget']===id,{id,actionMode},{timeout:1600});if(actionMode)await captureCastCloseup(id);return;}catch{}
  }
  throw Error('Cannot approach moving '+id);
 }
@@ -147,7 +156,7 @@ try{
  await walk(-3.2,2);await walk(-3.2,-2);await walk(0,-6);await walk(0,-10);await walk(-4,-13.3);await face(-4,-15);await simple('ration','ration');await checkScene('ration',false);await p.waitForFunction(mode=>document.body.dataset.shiftRationMode===mode,outcome+'_paid',{},{timeout:5000});await p.waitForFunction(mode=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/shift_ration_'+mode+'.mdl'),outcome+'_paid',{timeout:15000});await shot('ration-consequence');
  await walk(0,-23.2);await face(0,-25);await simple('exit','exit');
  await p.waitForFunction(outcome=>document.body.dataset.shiftIvoState===(outcome==='witness'?'admitted':'waiting'),outcome,{timeout:90000});const finished=await saveNow(),state=shiftState(finished);assert(state.finished);assert.equal(state.decision,outcome);const prior=state.memory;
- await writeFile(out+'/gameplay-before-restore.json',JSON.stringify({status:'gameplay-finished-reload-pending',outcome,viewport,save:finished,memory:prior,quick,projection:state.projection,scenes,castWitness,errors,external,sockets},null,2));
+ await writeFile(out+'/gameplay-before-restore.json',JSON.stringify({status:'gameplay-finished-reload-pending',outcome,viewport,save:finished,memory:prior,quick,projection:state.projection,scenes,castWitness,castCloseups,errors,external,sockets},null,2));
 
  await p.reload();await p.locator('#demo').click();if(!reduceMode)await Promise.race([p.locator('.shift-intro-overlay .arrival-skip').click({timeout:120000}).catch(()=>null),p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true',{},{timeout:120000})]);await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftGateNative==='true',{},{timeout:120000});await verifyActualCast('restored');
  // Read one actual consistent DOM/save snapshot after native gate reopens.
@@ -155,5 +164,5 @@ try{
  await p.waitForFunction(({outcome,cinema})=>document.body.dataset.shiftRationMode===outcome+'_paid'&&(!cinema||document.body.dataset.shiftSceneState!=='playing'),{outcome,cinema},{timeout:process.env.HIVE_SLOW_SOFTWARE==='1'?120000:30000});
  const restored=await p.evaluate(()=>({save:JSON.parse(localStorage.getItem('hive.shift-vii.lab.v1')),rationMode:document.body.dataset.shiftRationMode,sceneState:document.body.dataset.shiftSceneState??null,gate:document.body.dataset.shiftGateNative}));
  assert.deepEqual(shiftState(restored.save).memory,prior);assert.equal(restored.rationMode,outcome+'_paid');assert.equal(restored.gate,'true');if(cinema)assert.notEqual(restored.sceneState,'playing');
- assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);await writeFile(out+'/report.json',JSON.stringify({status:'pass',outcome,viewport,save:finished,memory:prior,quick,projection:state.projection,scenes,castWitness,restored:{rationMode:restored.rationMode,sceneState:restored.sceneState,gate:restored.gate},errors,external,sockets},null,2));await shot('restored-consequence').catch(()=>{});
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);await writeFile(out+'/report.json',JSON.stringify({status:'pass',outcome,viewport,save:finished,memory:prior,quick,projection:state.projection,scenes,castWitness,castCloseups,restored:{rationMode:restored.rationMode,sceneState:restored.sceneState,gate:restored.gate},errors,external,sockets},null,2));await shot('restored-consequence').catch(()=>{});
 }catch(e){await shot('failure').catch(()=>{});await writeFile(out+'/failure.json',JSON.stringify({error:String(e),viewport,errors,external,pose:await pose().catch(()=>null),snapshot:await snapshot().catch(()=>[]),save:await saveNow().catch(()=>null),pointerLocked:await p.evaluate(()=>document.pointerLockElement===document.querySelector('canvas')).catch(()=>null),target:await p.locator('body').getAttribute('data-shift-quick-target',{timeout:3000}).catch(()=>null),log:((await p.locator('#log').textContent({timeout:3000}).catch(()=>''))||'').slice(-50000)},null,2));throw e;}finally{await b.close();}

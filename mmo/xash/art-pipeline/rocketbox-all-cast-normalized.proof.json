@@ -1,0 +1,206 @@
+{
+  "status": "offline-normalized-cast-candidate",
+  "sourceManifestSha256": "99d612b03ff9b0e372ab1f61ab7568166bb8eee0c8fb6cc206485b4ab210faa1",
+  "castManifestSha256": "4fc2181a690c413a3ceae41c85c5f4af8d681a95bbe018830db39a0430b8807f",
+  "bspSha256": "a269810c47be0e77412e39621e95bcbd3e71b89f0bd972469daca5507f3558e5",
+  "runtimeSha256": "965e07ecf3e5e6a591727a5f79cfa872729651b2667d0a47992fea62e3adabbe",
+  "roles": [
+    {
+      "style": "shift-clerk",
+      "file": "a_c21ec3651897707971d5.mdl",
+      "status": "pass",
+      "beforeSHA256": "160e5e608a23da5af7ae31cd7907fdbf79a19dd8e176afefd4b1baf2405e1c31",
+      "afterSHA256": "c21ec3651897707971d59f60542c45f8d81bf8bbb90eb0abedc586c0ce114709",
+      "weightRows": {
+        "vertex": 10007,
+        "normal": 8495
+      },
+      "changedRows": {
+        "vertex": 684,
+        "normal": 761
+      },
+      "priorSums": {
+        "vertex": {
+          "255": 9323,
+          "256": 367,
+          "254": 317
+        },
+        "normal": {
+          "255": 7734,
+          "256": 410,
+          "254": 351
+        }
+      },
+      "maxByteDelta": 1,
+      "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+    },
+    {
+      "style": "shift-ivo",
+      "file": "a_e6b7ad1f7547cb421d01.mdl",
+      "status": "pass",
+      "beforeSHA256": "72e9a608a2be099e525c5322fdfb31098ea534ffbd4244ad89911d0688991e12",
+      "afterSHA256": "e6b7ad1f7547cb421d011f458b5d9ed1a9a7cabb255e626585781980ca50771c",
+      "weightRows": {
+        "vertex": 5069,
+        "normal": 5131
+      },
+      "changedRows": {
+        "vertex": 269,
+        "normal": 287
+      },
+      "priorSums": {
+        "vertex": {
+          "255": 4800,
+          "256": 207,
+          "254": 62
+        },
+        "normal": {
+          "255": 4844,
+          "256": 220,
+          "254": 67
+        }
+      },
+      "maxByteDelta": 1,
+      "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+    },
+    {
+      "style": "shift-witness",
+      "file": "a_3960c1bb6eec088ec020.mdl",
+      "status": "pass",
+      "beforeSHA256": "ed9a30ffff29643ace281f8198e106d0fc4589c576a8d921d87afecc4795782a",
+      "afterSHA256": "3960c1bb6eec088ec02048ed2fd1add3a160835b5f54e2e57b56e5687168bdd0",
+      "weightRows": {
+        "vertex": 7051,
+        "normal": 7111
+      },
+      "changedRows": {
+        "vertex": 701,
+        "normal": 769
+      },
+      "priorSums": {
+        "vertex": {
+          "255": 6350,
+          "256": 379,
+          "254": 322
+        },
+        "normal": {
+          "255": 6342,
+          "256": 416,
+          "254": 353
+        }
+      },
+      "maxByteDelta": 1,
+      "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+    },
+    {
+      "style": "shift-rem",
+      "file": "a_672169c2f14a16993adb.mdl",
+      "status": "pass",
+      "beforeSHA256": "079e37cb77c2b10fc3f530520e3dacc63cc8bc9a08e632f058edcf1306eb3c40",
+      "afterSHA256": "672169c2f14a16993adbd09b99618da2fa6b0b1f83ffc43029ecb5511e028d53",
+      "weightRows": {
+        "vertex": 6680,
+        "normal": 6878
+      },
+      "changedRows": {
+        "vertex": 766,
+        "normal": 916
+      },
+      "priorSums": {
+        "vertex": {
+          "255": 5914,
+          "256": 699,
+          "254": 67
+        },
+        "normal": {
+          "255": 5962,
+          "256": 845,
+          "254": 71
+        }
+      },
+      "maxByteDelta": 1,
+      "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+    },
+    {
+      "style": "shift-guard",
+      "file": "a_a7defc0611ce007e6ec0.mdl",
+      "status": "pass",
+      "beforeSHA256": "a24465170a0a4b2956fd3cba8065b96c3482504fa1eaba37e3975cafac047376",
+      "afterSHA256": "a7defc0611ce007e6ec0e4d719d8c965a37043b010d743889433554e8f71728b",
+      "weightRows": {
+        "vertex": 4866,
+        "normal": 4676
+      },
+      "changedRows": {
+        "vertex": 261,
+        "normal": 277
+      },
+      "priorSums": {
+        "vertex": {
+          "255": 4605,
+          "256": 227,
+          "254": 34
+        },
+        "normal": {
+          "255": 4399,
+          "256": 243,
+          "254": 34
+        }
+      },
+      "maxByteDelta": 1,
+      "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+    },
+    {
+      "style": "shift-resident",
+      "file": "a_7c8e7a5cda05c7bf7b18.mdl",
+      "status": "pass",
+      "beforeSHA256": "61e575f24e9929a25cbef3d5e5e43ff1689a48c2438f8d3b378b47ef3d92876a",
+      "afterSHA256": "7c8e7a5cda05c7bf7b185faeaae3a15e8994daa78cbb5c40adb45a436814d265",
+      "weightRows": {
+        "vertex": 7362,
+        "normal": 7022
+      },
+      "changedRows": {
+        "vertex": 614,
+        "normal": 650
+      },
+      "priorSums": {
+        "vertex": {
+          "255": 6748,
+          "256": 303,
+          "254": 311
+        },
+        "normal": {
+          "255": 6372,
+          "256": 323,
+          "254": 327
+        }
+      },
+      "maxByteDelta": 1,
+      "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+    },
+    {
+      "style": "shift-ration",
+      "file": "a_eb9c2f2c779574e1917d.mdl",
+      "status": "pass",
+      "beforeSHA256": "eb9c2f2c779574e1917da7534d9c5b44255f23a2a22f2503ef563c31c556a33e",
+      "afterSHA256": "eb9c2f2c779574e1917da7534d9c5b44255f23a2a22f2503ef563c31c556a33e",
+      "weightRows": {
+        "vertex": 4228,
+        "normal": 4439
+      },
+      "changedRows": {},
+      "priorSums": {
+        "vertex": {
+          "255": 4228
+        },
+        "normal": {
+          "255": 4439
+        }
+      },
+      "maxByteDelta": 0,
+      "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+    }
+  ],
+  "scope": "New QA only, all 7 weighted roles exact sum255; unweighted default untouched. Full native movement, visual and both ending routes required."
+}

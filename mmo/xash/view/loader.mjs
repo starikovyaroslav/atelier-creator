@@ -1,3 +1,4 @@
+import {createAssetGate,loadAssetInventory} from './asset-gate.mjs';
 import {canonicalStoryCode,normalizeStoryBindings} from './story-bindings.mjs';
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT,nativeMovementCommands} from './native-movement-profile.mjs';
 import {activateChapterLights} from './hive-chapter-lights.mjs';
@@ -37,7 +38,7 @@ import {readSettings,applyPresentationPreferences} from './campaign-settings.mjs
 import {createCampaignAudio} from './campaign-audio.mjs';
 import {Xash3D} from './runtime/upstream/xash3d.js';
 const $=id=>document.getElementById(id), canvas=$('canvas'), status=$('status');
-const runtime=name=>new URL(name,import.meta.url).href;
+let assetGate=null;const runtime=name=>{const url=new URL(name,import.meta.url).href;return assetGate?assetGate.versioned(url):url;};
 const mapUrl=new URL('../hive_sector_07.bsp',import.meta.url);
 const mappings={
  'cl_dlls/menu_emscripten_wasm32.wasm':'libmenu.wasm',
@@ -150,9 +151,9 @@ function append(s){const log=$('log');log.textContent=(log.textContent+'\n'+s).s
 let loadPanel=null,loadLabel=null,loadBytes=null,received=0,loadStarted=0;
 function beginLoad(){if(!storyRequested&&!chapterRequested&&!shiftPresentationRequested)return;received=0;loadStarted=performance.now();loadPanel=document.createElement('div');loadPanel.className='story-load';loadPanel.setAttribute('role','status');loadLabel=document.createElement('strong');loadBytes=document.createElement('small');const track=document.createElement('progress');track.setAttribute('aria-label','Подготовка игры');loadPanel.append(loadLabel,track,loadBytes);$('demo').after(loadPanel);loadPhase(1,'Карта и базовые данные');}
 function loadPhase(stage,label){if(!loadPanel)return;document.body.dataset.loadPhase=String(stage);loadLabel.textContent=stage+' / 4 · '+label;}
-function finishLoad(){if(!loadPanel)return;loadPanel.remove();loadPanel=null;document.body.dataset.loadPhase='ready';document.body.dataset.loadMs=String(Math.round(performance.now()-loadStarted));$('launch').hidden=true;}
+function finishLoad(){if(assetGate)document.body.dataset.integrityStats=JSON.stringify(assetGate.stats);if(!loadPanel)return;loadPanel.remove();loadPanel=null;document.body.dataset.loadPhase='ready';document.body.dataset.loadMs=String(Math.round(performance.now()-loadStarted));$('launch').hidden=true;}
 function failLoad(){if(loadPanel){loadPanel.remove();loadPanel=null;}document.body.dataset.loadPhase='error';$('launch').hidden=false;}
-async function bytes(url){const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(90000):undefined});if(!r.ok)throw Error('HTTP '+r.status+' '+url);const data=new Uint8Array(await r.arrayBuffer());if(loadPanel){received+=data.length;loadBytes.textContent=(received/1048576).toFixed(1)+' МБ получено · подготовка ресурсов';}return data;}
+async function bytes(url){if(assetGate){const data=await assetGate.bytes(url);if(loadPanel){received+=data.length;loadBytes.textContent=(received/1048576).toFixed(1)+' МБ проверено · подготовка ресурсов';}return data;}const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(90000):undefined});if(!r.ok)throw Error('HTTP '+r.status+' '+url);const data=new Uint8Array(await r.arrayBuffer());if(loadPanel){received+=data.length;loadBytes.textContent=(received/1048576).toFixed(1)+' МБ получено · подготовка ресурсов';}return data;}
 async function batches(entries,fn,limit=4){for(let i=0;i<entries.length;i+=limit){await Promise.all(entries.slice(i,i+limit).map(fn));}}
 function write(fs,path,data){fs.mkdirTree(path.slice(0,path.lastIndexOf('/')));fs.writeFile(path,data);}
 function clean(name){const p=name.replaceAll('\\','/').replace(/^\.\//,'');if(p.startsWith('/')||p.split('/').includes('..'))throw Error('Недопустимый путь в ZIP');return p;}
@@ -194,6 +195,7 @@ async function start(load){
  if(reloadRequired){location.reload();return;}if(starting||engine)return;starting=true;activeLaunchBindings=normalizeStoryBindings(settings.bindings);busy(true);beginLoad();$('error').textContent='';status.textContent='Загрузка карты и движка…';
  try{
   if(onlineRequested)await authorize();
+  if(params.get('integrity')==='1'&&shiftStoryRequested){loadPhase(1,'Проверка ресурсов');assetGate=createAssetGate(await loadAssetInventory());document.body.dataset.integrityGate='ready';}
   if(campaignRequested||spaceRequested){
     const probe=document.createElement('canvas');const gl=probe.getContext('webgl2',{failIfMajorPerformanceCaveat:false});
     if(!gl)throw Error('WebGL 2 недоступен. Откройте игру в Chrome или Edge на компьютере с аппаратным ускорением.');
@@ -276,4 +278,5 @@ if(spaceRequested){const release=()=>{if(engine&&document.body.dataset.labReady=
 if(!campaignRequested&&!storyRequested&&!chapterRequested)$('demo').addEventListener('click',()=>{if(reloadRequired){location.reload();return;}if(onlineGame)onlineGame.join();else start(loadDemo);});$('game').addEventListener('change',()=>{$('start').disabled=!$('game').files.length;});$('start').addEventListener('click',()=>{if(campaignRequested)audio.init();start(async()=>new Uint8Array(await $('game').files[0].arrayBuffer()));});
 $('fullscreen').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{status.textContent='Полноэкранный режим недоступен в этом окне. Откройте страницу в браузере.';}});
 document.addEventListener('fullscreenchange',()=>{$('fullscreen').textContent=document.fullscreenElement?'Выйти из полного экрана':'На весь экран';});
+canvas.addEventListener('webglcontextlost',e=>{if(!shiftStoryRequested&&!chapterRequested&&!storyRequested)return;e.preventDefault();reloadRequired=true;try{for(const cmd of RELEASE_NATIVE_MOVEMENT)engine?.em.command(cmd);}catch{}if(document.pointerLockElement)document.exitPointerLock();failLoad();$('launch').hidden=false;$('demo').disabled=false;$('demo').textContent='Восстановить игру';$('error').textContent='Графический контекст потерян. Перезапустите сцену; последняя запись сохранения останется.';document.body.dataset.loadPhase='context-lost';});
 for(const type of ['keydown','keyup','keypress'])window.addEventListener(type,event=>{if((storyRequested||chapterRequested||shiftStoryRequested)&&type==='keyup'&&[...MOVE_KEYS,'KeyE'].includes(canonicalStoryCode(event.code,activeLaunchBindings)))return;if(event.target instanceof HTMLElement&&event.target.closest('button,input,a,summary,select,textarea')&&!(campaignRequested&&event.code==='Escape'))event.stopImmediatePropagation();},true);

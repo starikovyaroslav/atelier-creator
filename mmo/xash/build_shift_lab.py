@@ -87,7 +87,8 @@ def build(release, output, tools, native_sdk_build=None, art=False, cast_dir=Non
         files=files+tuple(p.relative_to(staging).as_posix() for p in sorted(list((dest/'panel').glob('*'))+list((dest/'ration').glob('*'))))
         report={'kind':'internal-native-QA-not-production','baseSourceCommit':old['sourceCommit'],
                 'baseManifestSha256':digest(release/'hive-build-manifest.json'),'nativeGateAdapterCandidate':bool(native_sdk_build),
-                'changedFiles':{p:digest(staging/p) for p in files}}
+                'changedFiles':{p:digest(staging/p) for p in files},
+                'files':[{'path':p.relative_to(staging).as_posix(),'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(staging.rglob('*')) if p.is_file()]}
         (staging/'shift-lab-manifest.json').write_text(json.dumps(report,indent=2)+'\n')
         staging.rename(output)
     return report

@@ -224,6 +224,42 @@ def generate(out,materials,story=False,art=False):
             B([-17.26,-17.15],[z-.45,z+.45],[5.0,5.15],'AT_LIGHT')
             for k in (-.38,-.12,.12,.38):
                 B([-17.22,-17.13],[z+k-.036,z+k+.036],[3.2,4.92],'AT_RAIL')
+        # The archive camera sees the north bulkhead rather than the
+        # outer side wall. Give this facade an actual record repository
+        # behind the deck railing (outside the walkable upper deck).
+        for i,x in enumerate((-16.5,-14.4,-12.3,-10.2,-8.4)):
+            span=.88 if i<4 else .72
+            B([x-span,x+span],[-7.83,-7.30],[3.03,6.45],'AT_IRON')
+            for dx in (-span,span):
+                B([x+dx-.09,x+dx+.09],[-7.33,-7.08],[3.08,6.52],'AT_RIB')
+            for y in (3.18,4.16,5.16,6.42):
+                B([x-span,x+span],[-7.38,-7.04],[y,y+.12],'AT_STEEL')
+            for row,y in enumerate((3.40,4.38,5.38)):
+                for j,dx in enumerate((-.53,-.15,.26,.60)):
+                    if i==4 and abs(dx)>.58:continue
+                    # Vary box height/depth, leave a real shadow gap;
+                    # no text pretending decorative shapes are clickable.
+                    h=.55+.08*((i+j+row)%3);front=-7.15+.045*((i+j)%3)
+                    B([x+dx-.13,x+dx+.13],[-7.42,front],[y,y+h],'AT_ARCHIVE' if (i+j)%3 else 'AT_PAINT')
+                    B([x+dx-.105,x+dx+.105],[front,front+.045],[y+h*.64,y+h*.64+.07],'AT_BRASS')
+            B([x-span+.16,x+span-.16],[-7.11,-7.00],[6.18,6.31],'AT_LIGHT' if i in (0,2,4) else 'AT_COOL')
+        # A service bulkhead has real valve bodies behind the panel, not
+        # uninterrupted concrete. Keep clear of the service return doorway.
+        B([10.9,17.25],[-7.82,-7.38],[.35,6.40],'AT_IRON')
+        for x in (11.25,13.25,15.25,17.0):
+            B([x-.14,x+.14],[-7.45,-7.21],[.5,6.3],'AT_RIB')
+        for x,y,r in ((12.22,4.45,.60),(14.30,4.7,.82),(16.32,3.8,.50)):
+            outer=[(x+math.cos(i*math.tau/10)*r,y+math.sin(i*math.tau/10)*r) for i in range(10)]
+            inner=[(x+math.cos(i*math.tau/10)*(r*.58),y+math.sin(i*math.tau/10)*(r*.58)) for i in range(10)]
+            detail.append(prism(outer,-7.35,-7.00,'AT_STEEL'))
+            detail.append(prism(inner,-7.02,-6.91,'AT_IRON'))
+            B([x-.09,x+.09],[-6.91,-6.83],[y-r*.48,y+r*.48],'AT_BRASS')
+            B([x-r*.48,x+r*.48],[-6.91,-6.83],[y-.09,y+.09],'AT_BRASS')
+            B([x-.11,x+.11],[-7.28,-7.06],[.72,y-r],'AT_RAIL')
+        for y in (1.45,2.82,5.75):
+            B([11.18,17.12],[-7.24,-7.03],[y,y+.14],'AT_RAIL')
+        B([11.50,12.38],[-7.01,-6.86],[5.6,5.76],'AT_COOL')
+        B([15.65,16.63],[-7.01,-6.86],[5.6,5.76],'AT_LIGHT')
         # Public archive: coppergrey rail accents, upper inset records bays and
         # repeatable storage alcoves along the outer wall, never across stairs.
         for z in (-5.8,-3.8,-1.8,4.6,10.8,15.0,20.5):
@@ -269,7 +305,7 @@ def generate(out,materials,story=False,art=False):
     if art:
         # Restrained fill plus real spotlights from visible fixtures. The
         # same world collision and target locations are maintained.
-        lights=[(0,21,5,'91 113 119',130),(0,12,8,'94 116 122',82),(0,2,5.8,'147 129 99',175),(-2.4,1.7,3.4,'249 194 112',390),(2.4,1.7,3.4,'249 194 112',390),(-5,4,5.3,'182 139 91',120),(5,4,5.3,'168 139 104',120),(-3.3,10.6,5.30,'240 170 94',145),(3.3,10.6,5.30,'242 184 112',150),(-13,13,4,'133 198 200',290),(-13,3,6.8,'132 198 183',325),(-13,-3,6.8,'107 168 164',290),(12,12,4.4,'132 185 211',240),(14,-3,3.8,'116 204 171',440),(0,-6,5.4,'222 160 81',245),(0,-6.8,10.6,'115 175 195',360),(0,-12,6,'138 153 142',210),(-4,-15,4,'252 210 140',430),(0,-23,5,'128 174 200',240)]
+        lights=[(0,21,5,'91 113 119',130),(0,12,8,'94 116 122',82),(0,2,5.8,'147 129 99',175),(-2.4,1.7,3.4,'249 194 112',390),(2.4,1.7,3.4,'249 194 112',390),(-5,4,5.3,'182 139 91',120),(5,4,5.3,'168 139 104',120),(-3.3,10.6,5.30,'240 170 94',145),(3.3,10.6,5.30,'242 184 112',150),(-13,13,4,'133 198 200',290),(-13,3,6.8,'132 198 183',325),(-13,-3,6.8,'107 168 164',290),(-12.3,-5.8,5.9,'230 185 121',135),(14.1,-6.4,4.7,'128 206 183',155),(12,12,4.4,'132 185 211',240),(14,-3,3.8,'116 204 171',440),(0,-6,5.4,'222 160 81',245),(0,-6.8,10.6,'115 175 195',360),(0,-12,6,'138 153 142',210),(-4,-15,4,'252 210 140',430),(0,-23,5,'128 174 200',240)]
         spots=[((0,11.8,6.60),(0,12,0),'165 219 231',1400),((0,20.8,6.60),(0,20,0),'174 214 225',1250),((0,3.2,6.60),(0,2,0),'252 204 132',1250),((-13,3,6.4),(-12,.3,3),'133 208 200',1000),((14,-3,5.1),(14,-3.9,0),'122 220 201',1150),((-4,-15,5.5),(-4,-15,0),'255 203 125',1200)]
         for i,(origin,target,color,power) in enumerate(spots):
             name='shift_spot_'+str(i)

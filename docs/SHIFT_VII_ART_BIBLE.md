@@ -132,3 +132,12 @@ walking lanes and existing interaction anchors. Same original 16 materials
 and native binaries; no borrowed franchise assets. Compiled via pinned
 VHLT, screenshot/route comparison is the acceptance gate, not a promise of
 modern physically based lighting. Reference v2 remains untouched.
+
+V3b before native QA: prior upper archive screenshot identified an empty
+north bulkhead behind the rail. Added actual irregular record bays, dark
+recesses, shelf lips and warm/green task accents behind the nonwalkable edge;
+the service bulkhead now has three geometric valve bodies/manifold relief
+behind the existing panel approach. No new fake interactables. VHLT build
+10,379 faces, final candidate BSP SHA256
+1da296f475d7083902af5025832523872bd1b1b4c79ebe50fce22334aa03ff86.
+Native screenshot, hull/routes and measured performance remain acceptance.

@@ -250,3 +250,9 @@ body.arrival-story .fps-use{top:auto;bottom:calc(21% + 16px);left:50%;transform:
 body.arrakis-cinematic .arrakis-hud,body.arrakis-cinematic header{visibility:hidden}
 body.arrakis-cinematic::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:1;box-shadow:inset 0 35px 45px -28px #161009c9,inset 0 -40px 48px -30px #161009d9}
 body.arrakis-cinematic .arrival-intro-caption{background:#150f0beb;border-color:#b59762}
+
+/* Native cutscene owns focus and never lets the canvas eat the skip button. */
+body.shift-intro-loading #canvas{pointer-events:none}
+body.shift-intro-loading .arrival-skip{pointer-events:auto;z-index:100}
+.shift-intro-overlay{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden}
+.shift-intro-overlay::backdrop{background:transparent}

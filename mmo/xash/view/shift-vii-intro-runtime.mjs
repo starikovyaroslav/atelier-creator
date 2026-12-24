@@ -1,0 +1,58 @@
+// R1.04 native visual witness, isolated from campaign state.
+import {SHIFT_INTRO_DURATION,shiftIntroSample} from './shift-vii-intro.mjs';
+import {actorRoster} from './zone-contract.mjs';
+import {actorAnimation} from './arrival-ambient.mjs';
+import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT} from './native-movement-profile.mjs';
+import layout from './shift-vii-layout.json' with {type:'json'};
+const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
+const fmt=n=>Number(n).toFixed(3);
+export async function playShiftIntro(engine,canvas,{reduced=false}={}){
+ const body=document.body,command=c=>engine.em.command(c),roster=actorRoster(layout),models=new Map(),clocks=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';
+ const release=()=>{command('hive_arrival_look 0');for(const c of RELEASE_NATIVE_MOVEMENT)command(c);if(document.pointerLockElement)document.exitPointerLock();};
+ release();
+ const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет моделей жителей');return r.json();});
+ fs.mkdirTree(dir);
+ for(const style of new Set(roster.map(a=>a[0]))){
+  const item=manifest.find(m=>m.style===style&&/^[a-f0-9]{20}$/.test(m.hash)&&m.file==='a_'+m.hash+'.mdl');
+  if(!item)throw Error('Нет модели '+style);
+  const raw=await fetch('/xash/avatars/'+item.file).then(r=>{if(!r.ok)throw Error('Нет модели '+style);return r.arrayBuffer();});
+  const bytes=new Uint8Array(raw),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
+  if(bytes.length>2**21||hash!==item.sha||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');
+  fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);
+ }
+ function draw(sample,t){
+  command('hive_begin');
+  for(const [slot,[style,,,,,id]] of roster.entries()){
+   const a=sample.actors[id],clock=actorAnimation(id,a,t/1000,clocks.get(id));clocks.set(id,clock);
+   command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence,fmt(clock.phase),fmt(clock.rate)].join(' '));
+  }
+  if(sample.view){command('hive_camera '+sample.view.map(fmt).join(' '));command('hive_commit');}else command('hive_native_commit');
+  body.dataset.shiftIntroActors=String(roster.length);
+ }
+ const caption=el('div','arrival-intro-caption'),skip=el('button','arrival-skip','Пропустить вступление'),overlay=el('dialog','shift-intro-overlay');
+ skip.type='button';skip.autofocus=true;overlay.setAttribute('aria-label','Вступление Смены VII');overlay.append(caption,skip);let cancelled=false;skip.onclick=()=>{cancelled=true;};overlay.addEventListener('cancel',e=>{e.preventDefault();cancelled=true;});let start=null,last=-Infinity,count=0;
+ body.dataset.shiftIntro='playing';
+ const gate=e=>{if((MOVE_KEYS.includes(e.code)||e.code==='KeyE')&&!(e.code==='Space'&&e.target===skip)){e.preventDefault();e.stopImmediatePropagation();}};
+ const mouseGate=e=>{if(!e.target.closest?.('.arrival-skip')){e.preventDefault();e.stopImmediatePropagation();}};
+ for(const type of ['keydown','keyup'])window.addEventListener(type,gate,true);
+ canvas.addEventListener('mousedown',mouseGate,true);
+ const keepUnlocked=()=>{if(document.pointerLockElement)document.exitPointerLock();};document.addEventListener('pointerlockchange',keepUnlocked);
+ body.classList.add('arrival-intro-active');
+ if(!reduced){body.append(overlay);overlay.showModal();keepUnlocked();skip.focus();}
+ let outcome=reduced?'reduced':'complete';
+ try{
+  if(!reduced)outcome=await new Promise(resolve=>{function frame(now){
+   if(start===null)start=now;const t=now-start;
+   if(cancelled||document.hidden||t>=SHIFT_INTRO_DURATION){resolve(cancelled?'skipped':document.hidden?'interrupted':'complete');return;}
+   const sample=shiftIntroSample(t);caption.textContent=sample.caption;
+   if(now-last>=125){draw(sample,t);last=now;}else command('hive_arrival_camera '+sample.view.map(fmt).join(' '));
+   body.dataset.shiftIntroSamples=String(++count);requestAnimationFrame(frame);
+  }requestAnimationFrame(frame);});
+ }finally{
+  const final=shiftIntroSample(SHIFT_INTRO_DURATION,{skip:true});draw(final,SHIFT_INTRO_DURATION);release();
+  for(const type of ['keydown','keyup'])window.removeEventListener(type,gate,true);
+  canvas.removeEventListener('mousedown',mouseGate,true);document.removeEventListener('pointerlockchange',keepUnlocked);if(overlay.open)overlay.close();overlay.remove();body.classList.remove('arrival-intro-active');
+  body.dataset.shiftIntro=outcome;body.dataset.shiftIntroGoal=final.goal;document.getElementById('status').textContent=final.goal;
+ }
+ return outcome;
+}

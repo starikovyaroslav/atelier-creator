@@ -59,7 +59,7 @@
 | R1.07 | L | Предметное устройство: панель узла, ручки/отметки/обратная связь, калибровка | 1.05 | [x] Native panel A/B/C + ×1–4; wrong state red model, retry B/2 matched green model, physical print proof, reload restores matched state and journal. |
 | R1.08 | M | Социальная альтернатива: свидетель, разговор, передача копии, проверяемые условия, протокольный путь | 1.06 | [x] Native: witness refuses before Ivo/copy, no reward; return with inspected worker copy, independent witness copy, journal corroborates. Baseline without speciality. |
 | R1.09 | L | Пересобрать progression редьюсера, четыре навыка, стоимость действий, награды и fail-forward | 1.06/1.07/1.08 | [x] Native witness and technical/legal endings: decision drives physical gate, distinct Ivo outcome; technical origin shortcut, trained skill and 8 durable events. Four origins/unique shortcuts, XP costs/duplicate reward and legacy-save preservation unit-tested. Third protocol full route R1.10. |
-| R1.10 | M | Геймплейное QA и playtime инструментальный таймлайн | 1.02–1.09 | Полные native walk/trace двух маршрутов, третий отдельный test; wrong answer/return/restart, movement regression с classic и safe traversal; не использовать teleport. Доказательство baseline. |
+| R1.10 | M | Геймплейное QA и playtime инструментальный таймлайн | 1.02–1.09 | [x] Три полных native маршрута (social/witness, technical/legal, public/legal), обе развязки, wrong answer/reload, native classic jump/crouch и V/pause. Нативные gate/hull, no teleport. Legacy recheck отдельно до release. |
 
 ## R2 — world simulation, NPC и социальная реактивность
 

@@ -1,0 +1,97 @@
+{
+  "status": "pass",
+  "results": {
+    "normalLaunch": {
+      "title": "\u0423\u041b\u0415\u0419 \u00b7 \u0421\u043c\u0435\u043d\u0430 VII",
+      "header": "\u0421\u0415\u041a\u0422\u041e\u0420 VII \u00b7 \u0420\u0410\u0421\u041f\u0420\u0415\u0414\u0415\u041b\u0415\u041d\u0418\u0415",
+      "eyebrow": "\u041d\u0418\u0416\u041d\u0418\u0419 \u0423\u041b\u0415\u0419 \u00b7 \u0421\u0415\u041a\u0422\u041e\u0420 VII",
+      "cta": "\u041d\u0430\u0447\u0430\u0442\u044c \u0441\u043c\u0435\u043d\u0443 VII",
+      "status": "\u0421\u043c\u0435\u043d\u0430 \u0433\u043e\u0442\u043e\u0432\u0430 \u043a \u043d\u0430\u0447\u0430\u043b\u0443",
+      "keys": "WASD \u00b7 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435   Space \u00b7 \u043f\u0440\u044b\u0436\u043e\u043a   Ctrl \u00b7 \u043f\u0440\u0438\u0441\u0435\u0434   E \u00b7 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435   F \u00b7 \u0440\u0430\u0437\u0433\u043e\u0432\u043e\u0440   V \u00b7 \u043a\u0430\u043c\u0435\u0440\u0430   I \u00b7 \u0434\u0435\u043b\u043e \u00b7 \u043c\u044b\u0448\u044c \u2014 \u043e\u0431\u0437\u043e\u0440 \u00b7 Esc \u2014 \u043f\u0430\u0443\u0437\u0430",
+      "panelKeys": "WASD \u00b7 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435   Space \u00b7 \u043f\u0440\u044b\u0436\u043e\u043a   Ctrl \u00b7 \u043f\u0440\u0438\u0441\u0435\u0434   E \u00b7 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435   F \u00b7 \u0440\u0430\u0437\u0433\u043e\u0432\u043e\u0440   V \u00b7 \u043a\u0430\u043c\u0435\u0440\u0430   I \u00b7 \u0434\u0435\u043b\u043e \u00b7 \u043c\u044b\u0448\u044c \u2014 \u043e\u0431\u0437\u043e\u0440 \u00b7 Esc \u2014 \u043f\u0430\u0443\u0437\u0430",
+      "focus": "demo",
+      "logHidden": true,
+      "perf": false
+    },
+    "normalNative": {
+      "before": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "after": [
+        0,
+        -819,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "camera": "88.81,88.81",
+      "loadMs": "27445",
+      "mode": "first"
+    },
+    "normalDiagnosticQuery": {
+      "title": "\u0423\u041b\u0415\u0419 \u00b7 \u0421\u043c\u0435\u043d\u0430 VII",
+      "header": "\u0421\u0415\u041a\u0422\u041e\u0420 VII \u00b7 \u0420\u0410\u0421\u041f\u0420\u0415\u0414\u0415\u041b\u0415\u041d\u0418\u0415",
+      "eyebrow": "\u041d\u0418\u0416\u041d\u0418\u0419 \u0423\u041b\u0415\u0419 \u00b7 \u0421\u0415\u041a\u0422\u041e\u0420 VII",
+      "cta": "\u041d\u0430\u0447\u0430\u0442\u044c \u0441\u043c\u0435\u043d\u0443 VII",
+      "status": "\u0421\u043c\u0435\u043d\u0430 \u0433\u043e\u0442\u043e\u0432\u0430 \u043a \u043d\u0430\u0447\u0430\u043b\u0443",
+      "keys": "WASD \u00b7 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435   Space \u00b7 \u043f\u0440\u044b\u0436\u043e\u043a   Ctrl \u00b7 \u043f\u0440\u0438\u0441\u0435\u0434   E \u00b7 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435   F \u00b7 \u0440\u0430\u0437\u0433\u043e\u0432\u043e\u0440   V \u00b7 \u043a\u0430\u043c\u0435\u0440\u0430   I \u00b7 \u0434\u0435\u043b\u043e \u00b7 \u043c\u044b\u0448\u044c \u2014 \u043e\u0431\u0437\u043e\u0440 \u00b7 Esc \u2014 \u043f\u0430\u0443\u0437\u0430",
+      "panelKeys": "WASD \u00b7 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435   Space \u00b7 \u043f\u0440\u044b\u0436\u043e\u043a   Ctrl \u00b7 \u043f\u0440\u0438\u0441\u0435\u0434   E \u00b7 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435   F \u00b7 \u0440\u0430\u0437\u0433\u043e\u0432\u043e\u0440   V \u00b7 \u043a\u0430\u043c\u0435\u0440\u0430   I \u00b7 \u0434\u0435\u043b\u043e \u00b7 \u043c\u044b\u0448\u044c \u2014 \u043e\u0431\u0437\u043e\u0440 \u00b7 Esc \u2014 \u043f\u0430\u0443\u0437\u0430",
+      "focus": "demo",
+      "logHidden": true,
+      "perf": false
+    },
+    "failedLaunch": {
+      "cta": "\u041d\u0430\u0447\u0430\u0442\u044c \u0441\u043c\u0435\u043d\u0443 VII",
+      "error": "\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0437\u0430\u043f\u0443\u0441\u0442\u0438\u0442\u044c \u0441\u043c\u0435\u043d\u0443. \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0441\u043e\u0435\u0434\u0438\u043d\u0435\u043d\u0438\u0435 \u0438 \u043f\u043e\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0441\u043d\u043e\u0432\u0430.",
+      "focus": "demo"
+    },
+    "debugLaunch": {
+      "title": "\u0423\u041b\u0415\u0419 \u00b7 \u0421\u043c\u0435\u043d\u0430 VII \u00b7 ART PASS",
+      "header": "R3 \u00b7 \u0421\u041c\u0415\u041d\u0410 VII \u00b7 ART PASS",
+      "eyebrow": "\u0412\u041d\u0423\u0422\u0420\u0415\u041d\u041d\u042f\u042f \u041f\u0420\u041e\u0412\u0415\u0420\u041a\u0410 \u041a\u0410\u0420\u0422\u042b",
+      "cta": "\u041d\u0430\u0447\u0430\u0442\u044c \u0441\u043c\u0435\u043d\u0443 VII",
+      "status": "\u0421\u043c\u0435\u043d\u0430 \u0433\u043e\u0442\u043e\u0432\u0430 \u043a \u043d\u0430\u0447\u0430\u043b\u0443",
+      "keys": "WASD \u00b7 \u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435   Space \u00b7 \u043f\u0440\u044b\u0436\u043e\u043a   Ctrl \u00b7 \u043f\u0440\u0438\u0441\u0435\u0434   E \u00b7 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435   F \u00b7 \u0440\u0430\u0437\u0433\u043e\u0432\u043e\u0440   V \u00b7 \u043a\u0430\u043c\u0435\u0440\u0430   I \u00b7 \u0434\u0435\u043b\u043e \u00b7 \u043c\u044b\u0448\u044c \u2014 \u043e\u0431\u0437\u043e\u0440 \u00b7 Esc \u2014 \u043f\u0430\u0443\u0437\u0430",
+      "panelKeys": null,
+      "focus": "",
+      "logHidden": false,
+      "perf": true
+    },
+    "debugNative": {
+      "logVisible": true,
+      "perf": true,
+      "nativePose": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "loadMs": "30130"
+    }
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "uxFixtureHashes": {
+    "xash/runtime/hive.js": "62ab491eb5ae1901343f150dc56f6686ebacae6191f6044c72c2e9b25fef96de",
+    "xash/campaign.css": "e5e9d8dffbf7e823453044e71d246a5e2223a39714abdba67cdd494f625a040a",
+    "xash/index.html": "30b6a13f5b2b6391d0d5517ec293741a0ffabab6e248e0797237979944193b1e",
+    "index.html": "8e99ae9e9e443380a1c4544c50fdb4fedf78081e6ab2c25fce644fbfa3bf0058",
+    "xash/shift/hive_shift_vii_art.bsp": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+    "xash/shift/cast/manifest.json": "4fc2181a690c413a3ceae41c85c5f4af8d681a95bbe018830db39a0430b8807f"
+  },
+  "rawNativeReportSha256": "633bbdbcac230f77e7deb5103dc923d7e1160315e503d8b3b70832d5f199fec0",
+  "nativeFixtureInventorySha256": "2f88a944674a9a078e6908eb00e2402a0e5b0d161ae3a1b63cb78f15f9fc8e55",
+  "nativeRouteHarnessSha256": "dc35dd6829a5e094899b06c54aa5ff779d847ceb5603c9cf595a694ceacb5374"
+}

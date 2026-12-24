@@ -348,3 +348,14 @@ body.shift-consequence-active :is(.arrival-hud,.fps-use,.shift-quick-toast,heade
     & .arrival-save {font-size: 12px; line-height: 1.35; color: #c0d2cf}
   }
 }
+
+/* Shift story diagnostics are opt-in. The normal player never sees the log. */
+body.shift-debug.arrival-story .bottom{display:flex!important;justify-content:flex-end;align-items:flex-end;background:none;padding:8px 14px;z-index:5;pointer-events:none}
+body.shift-debug.arrival-story .bottom>div{display:none}
+body.shift-debug.arrival-story .bottom details{display:block;pointer-events:auto;background:#111719d9;border:1px solid #786f51;padding:5px 8px;max-width:min(620px,90vw)}
+
+/* Keep the actual controls visible in the player launch card, not dimmed below it. */
+body.shift-player-launch .bottom>div{display:none}
+body.shift-player-launch #launch .panel{padding:24px}
+body.shift-player-launch #launch .panel .shift-launch-keys{font-size:12px;line-height:1.55;color:#c5c6bf;margin:5px 0 0;overflow-wrap:anywhere}
+@media(max-height:500px){body.shift-player-launch #launch .panel{padding:18px 22px}body.shift-player-launch #launch .panel h1{margin-top:4px;margin-bottom:8px}body.shift-player-launch #launch .panel p{margin-block:8px}body.shift-player-launch #launch .panel .primary{margin-block:8px}}

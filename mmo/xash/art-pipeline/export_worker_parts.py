@@ -73,6 +73,49 @@ if quality:
  unused=[v for v in bm.verts if not v.link_faces]
  if unused:bmesh.ops.delete(bm,geom=unused,context='VERTS')
  bm.to_mesh(body.data);bm.free();body.data.update()
+ if '--trader-occlusion' in sys.argv and metadata and metadata['style'] in ('shift-witness','shift-ration'):
+  # Source hiveTrader has an explicitly empty bodyMask. In the actual
+  # exported poses its underlying skin crosses the coat. Use the actual
+  # fitted garment envelope, including small outward protrusions, to build
+  # an additional conservative body mask. Preserve collars/cuffs and seams.
+  jacket=next(o for o in clothes if belongs(material_name(o),'hiveTrader'))
+  tree,boundary=body_occluder(jacket);bm=bmesh.new();bm.from_mesh(body.data);bm.normal_update()
+  def cover(v,n):
+   near,norm,face,d=tree.find_nearest(v,.07)
+   return (near is not None and (v-near).dot(norm)<.036 and n.dot(norm)>.25 and boundary.find(near)[2]>.026)
+  covered={v:cover(v.co,v.normal) for v in bm.verts}
+  hide=[f for f in bm.faces if all(covered[v] for v in f.verts) or (sum(covered[v] for v in f.verts)>=2 and cover(f.calc_center_median(),f.normal))]
+  quality_details['traderEmptySourceMaskRepairFaces']=len(hide)
+  if '--trader-occlusion-v2' in sys.argv:
+   # The actual coat closes over torso and long sleeves (source mask
+   # inadvertently empty). Construct a semantic hidden-body core from its
+   # actual vertical extent and the body rig's shoulder/wrist/neck anchors.
+   # Leave collar, cuff, hands and hem transition margins unmasked.
+   lo=min(v.co.z for v in jacket.data.vertices);hi=max(v.co.z for v in jacket.data.vertices)
+   neck=t.data.bones['neck01'].head_local.z
+   upper=min(hi-.08,neck-.035)
+   core=[]
+   for f in bm.faces:
+    c=f.calc_center_median();side='L' if c.x>0 else 'R';shoulder=t.data.bones['upperarm01.'+side];wrist=t.data.bones['wrist.'+side]
+    trunk=lo+.06<c.z<upper and abs(c.x)<abs(shoulder.head_local.x)+.025
+    sleeve=abs(c.x)>abs(shoulder.head_local.x)-.02 and (c-wrist.head_local).length>.095 and lo+.10<c.z<hi-.015
+    # Actual nearest coat required even for anatomy core; preserve
+    # exposed anatomy not in proximity to source jacket.
+    near,norm,index,dist=tree.find_nearest(c,.13)
+    # Preserve any face influenced by fingers, wrist, neck or head.
+    # This prevents removal of actual hand skin beyond the cuff even when
+    # the nearest garment shell is within the envelope radius.
+    deform=bm.verts.layers.deform.active
+    protected=any(any(w>.12 and body.vertex_groups[g].name.startswith(('finger','wrist','neck','head','toe','foot')) for g,w in v[deform].items()) for v in f.verts)
+    # In addition to weights, a sleeve cannot extend past the measured
+    # wrist along the forearm direction in bind pose.
+    fore=t.data.bones['lowerarm01.'+side];along=(c-wrist.head_local).dot((wrist.head_local-fore.head_local).normalized())
+    sleeve=sleeve and along<-.03
+    if not protected and (trunk or sleeve) and near is not None and boundary.find(near)[2]>.009:core.append(f)
+   quality_details['traderClosedCoatCoreFaces']=len(set(core)-set(hide));hide=list(set(hide)|set(core))
+  bmesh.ops.delete(bm,geom=hide,context='FACES');unused=[v for v in bm.verts if not v.link_faces]
+  if unused:bmesh.ops.delete(bm,geom=unused,context='VERTS')
+  bm.to_mesh(body.data);bm.free();body.data.update()
  # Guard armor is a layered shell over a true undersuit. Remove only
  # underlying faces occluded by the original plate surfaces, preserve joints.
  if metadata and metadata['style']=='shift-guard':

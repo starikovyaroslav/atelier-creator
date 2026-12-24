@@ -1,0 +1,155 @@
+{
+  "scope": "Offline real exported posed mesh overlap QA. Structural compile passes. Native individual screenshots of corrected actors pending. Aggressive ration mask trial discarded for lost bones.",
+  "models": {
+    "shift-witness": {
+      "basePairs": 12327,
+      "candidatePairs": 9643,
+      "reductionPct": 21.77,
+      "protectedBoneCount": 53,
+      "modelSha256": "0666d59154bd5505e67c0efd5ee2189b859f66f312fa470d94213bc849da3dbc",
+      "partsQuality": {
+        "quality": true,
+        "details": {
+          "removedOccultedBodyFaces": 2466,
+          "traderEmptySourceMaskRepairFaces": 53,
+          "traderClosedCoatCoreFaces": 837
+        },
+        "parts": [
+          {
+            "file": "parts/body-0.glb",
+            "material": "atelier_mat_08",
+            "vertices": 129,
+            "triangles": 144
+          },
+          {
+            "file": "parts/body-1.glb",
+            "material": "atelier_mat_00",
+            "vertices": 3084,
+            "triangles": 4400
+          },
+          {
+            "file": "parts/body-2.glb",
+            "material": "atelier_mat_01",
+            "vertices": 200,
+            "triangles": 326
+          },
+          {
+            "file": "parts/body-3.glb",
+            "material": "atelier_mat_02",
+            "vertices": 607,
+            "triangles": 546
+          },
+          {
+            "file": "parts/body-4.glb",
+            "material": "atelier_mat_03",
+            "vertices": 2229,
+            "triangles": 3415
+          },
+          {
+            "file": "parts/body-5.glb",
+            "material": "atelier_mat_04",
+            "vertices": 544,
+            "triangles": 890
+          },
+          {
+            "file": "parts/body-6.glb",
+            "material": "atelier_mat_05",
+            "vertices": 811,
+            "triangles": 1331
+          },
+          {
+            "file": "parts/body-7.glb",
+            "material": "atelier_mat_06",
+            "vertices": 540,
+            "triangles": 180
+          },
+          {
+            "file": "parts/body-8.glb",
+            "material": "atelier_mat_07",
+            "vertices": 76,
+            "triangles": 48
+          }
+        ]
+      },
+      "sourceChecks": {
+        "baseline": "0de4d1aec23d0b958df63ee3ee985541d546f861a12c30b5714d8ca91b47a377",
+        "candidate": "bdfd48223ec05cc7d46a6bc4c401a234ce1483c05fcc7dd041f0f81253538713"
+      }
+    },
+    "shift-ration": {
+      "basePairs": 14640,
+      "candidatePairs": 11685,
+      "reductionPct": 20.18,
+      "protectedBoneCount": 53,
+      "modelSha256": "5f16327c111d02898ee03fbe5a2be4449310d56f867f93840fee6f97ba24452d",
+      "partsQuality": {
+        "quality": true,
+        "details": {
+          "removedOccultedBodyFaces": 2400,
+          "traderEmptySourceMaskRepairFaces": 63,
+          "traderClosedCoatCoreFaces": 790
+        },
+        "parts": [
+          {
+            "file": "parts/body-0.glb",
+            "material": "atelier_mat_08",
+            "vertices": 98,
+            "triangles": 144
+          },
+          {
+            "file": "parts/body-1.glb",
+            "material": "atelier_mat_00",
+            "vertices": 2976,
+            "triangles": 4399
+          },
+          {
+            "file": "parts/body-2.glb",
+            "material": "atelier_mat_01",
+            "vertices": 201,
+            "triangles": 326
+          },
+          {
+            "file": "parts/body-3.glb",
+            "material": "atelier_mat_02",
+            "vertices": 2190,
+            "triangles": 2500
+          },
+          {
+            "file": "parts/body-4.glb",
+            "material": "atelier_mat_03",
+            "vertices": 2232,
+            "triangles": 3415
+          },
+          {
+            "file": "parts/body-5.glb",
+            "material": "atelier_mat_04",
+            "vertices": 540,
+            "triangles": 890
+          },
+          {
+            "file": "parts/body-6.glb",
+            "material": "atelier_mat_05",
+            "vertices": 896,
+            "triangles": 1464
+          },
+          {
+            "file": "parts/body-7.glb",
+            "material": "atelier_mat_06",
+            "vertices": 540,
+            "triangles": 180
+          },
+          {
+            "file": "parts/body-8.glb",
+            "material": "atelier_mat_07",
+            "vertices": 76,
+            "triangles": 48
+          }
+        ]
+      },
+      "sourceChecks": {
+        "baseline": "9db47cb35bb0aad6a04dc1cc0889489b23d5740b4d5b2293c8713cdb2010a9c9",
+        "candidate": "46aeb7aa067917428cea8dd84ec7154df96d1a32bda7a94eb9a141882492c7cc"
+      }
+    }
+  }
+}

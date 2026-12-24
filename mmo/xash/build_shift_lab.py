@@ -6,6 +6,7 @@ prepared and npm ci, and the release from an authorized local checkout.
 """
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import tempfile
@@ -38,12 +39,12 @@ def build(release, output, tools, native_sdk_build=None, art=False):
         compile_map(story,tools,True)
         if art:
             from shift_materials import generate as generate_materials
-            art_materials=Path(tmp)/'art-materials';art_bsp=Path(tmp)/'art-bsp'
+            art_materials=Path(tmp)/'art-materials';art_bsp=Path(tmp)/'art-bsp';hero=Path(tmp)/'hero'
             generate_materials(art_materials)
             generate(art_bsp,art_materials,True,True)
             compile_map(art_bsp,tools,True,True)
+            subprocess.run(['node',str(ROOT/'build_shift_hero.mjs')],cwd=ROOT.parent.parent,env={**os.environ,'HIVE_SHIFT_HERO_OUT':str(hero)},check=True)
         movement(motion,native/'shift-vii.wad',tools)
-        import os
         subprocess.run(['node',str(ROOT/'build_shift_panel.mjs')],cwd=ROOT.parent.parent,env={**os.environ,'HIVE_SHIFT_PANEL_OUT':str(panel)},check=True)
         subprocess.run(['node',str(ROOT/'build_shift_ration.mjs')],cwd=ROOT.parent.parent,env={**os.environ,'HIVE_SHIFT_RATION_OUT':str(ration)},check=True)
         shutil.copytree(release,staging)
@@ -56,6 +57,7 @@ def build(release, output, tools, native_sdk_build=None, art=False):
         if art:
             shutil.copy2(art_bsp/'hive_shift_vii_art.bsp',dest/'hive_shift_vii_art.bsp')
             shutil.copytree(art_materials,dest/'materials')
+            shutil.copytree(hero,dest/'hero')
         for p in (native/'hive_shift_vii_r1.bsp',story/'hive_shift_vii_story.bsp',motion/'hive_movement_lab.bsp'):
             shutil.copy2(p,dest/p.name)
         for p in (ROOT/'view/runtime/hive.js',ROOT/'view/runtime/model-export.js'):
@@ -69,7 +71,7 @@ def build(release, output, tools, native_sdk_build=None, art=False):
         for name in ('campaign.css','index.html'):
             shutil.copy2(ROOT/'view'/name,staging/'xash'/name)
         files=('xash/shift/hive_shift_vii_r1.bsp','xash/shift/hive_shift_vii_story.bsp','xash/shift/hive_movement_lab.bsp','xash/runtime/hive.js','xash/runtime/model-export.js','xash/campaign.css','xash/index.html')
-        if art:files+=('xash/shift/hive_shift_vii_art.bsp',)+tuple(p.relative_to(staging).as_posix() for p in sorted((dest/'materials').glob('*')))
+        if art:files+=('xash/shift/hive_shift_vii_art.bsp',)+tuple(p.relative_to(staging).as_posix() for p in sorted(list((dest/'materials').glob('*'))+list((dest/'hero').glob('*'))))
         if native_sdk_build:files+=('xash/runtime/hive_client.wasm','xash/runtime/hive_arrival_server.wasm')
         files=files+tuple(p.relative_to(staging).as_posix() for p in sorted(list((dest/'panel').glob('*'))+list((dest/'ration').glob('*'))))
         report={'kind':'internal-native-QA-not-production','baseSourceCommit':old['sourceCommit'],

@@ -20,7 +20,7 @@ export const ARRIVAL_APPROACHES=Object.freeze([
  {id:'legal',label:'Предъявить подтверждённую печать',detail:'Сдать действительную печать в порядке регламента. Ошибка останется внутренней; допуск получаете только вы.',needs:'sealEvidence',credits:50,xp:25,authority:2,residents:0},
  {id:'witness',label:'Подтвердить сбой вместе с Иво',detail:'Приложить запись узла и показание Иво. Список смены исправят, Иво пройдёт; часть выплаты уйдёт на переоформление.',needs:'testimony',credits:40,xp:25,authority:0,residents:2}
 ]);
-export const ARRIVAL_WORLD=Object.freeze({worldId:'hive',zoneId:'atrium-vii',version:3});
+export const ARRIVAL_WORLD=Object.freeze({worldId:'hive',zoneId:'atrium-vii',version:4});
 
 // Original evidence puzzle: source events, independent policy and the
 // transport delay must be matched before the archive signs a receipt.
@@ -46,3 +46,12 @@ export function rationRecord(decision,name){
   {time:'VII–17',source:'Иво Грант',record:admitted?'Исправлено · паёк выдан':'Опоздание в реестре · паёк удержан'}
  ]};
 }
+
+// Alternate checks are tied to native interactions. Baseline puzzles remain
+// available to every background, and every route still needs the physical audit.
+export const ARRIVAL_SKILL_ACTIONS=Object.freeze({
+ 'trust-copy':{skill:'communication',label:'[Коммуникация] Попросить Иво о копии наряда',evidence:['testimony','sealEvidence']},
+ 'protocol-copy':{skill:'protocol',label:'[Знание порядков] Запросить заверенную копию реестра',evidence:['sealEvidence']},
+ 'observe-seal':{skill:'observation',label:'[Наблюдательность] Осмотреть следы на восковой печати',evidence:['sealEvidence']},
+ 'tech-audit':{skill:'technique',label:'[Техника] Включить самопроверку узла',evidence:['auditReceipt']}
+});

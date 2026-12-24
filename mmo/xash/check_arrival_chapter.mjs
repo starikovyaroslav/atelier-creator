@@ -64,7 +64,7 @@ test('v1 investigation and admitted saves migrate without deleting evidence or d
  const s=storage(),world=new ArrivalChapter(()=>{},{storage:s});world.join({});
  const makeOld=progress=>{const a=JSON.parse(s.getItem(ARRIVAL_SAVE_KEY));a.version=1;a.progress=progress;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(a));};
  makeOld({stage:'investigate',items:{entrySlip:1,testimony:1},reputation:{authority:0,residents:0},awards:{},decision:null,credits:0,xp:0,checkpoint:'arrival-landing',completed:false});
- const i=new ArrivalChapter(()=>{},{storage:s});assert.ok(i.join({resume:true}));assert.equal(i.progress.items.testimony,1);assert.equal(i.progress.legacyPermit,false);assert.equal(i.progress.items.auditReceipt,undefined);assert.equal(JSON.parse(s.getItem(ARRIVAL_SAVE_KEY)).version,3);
+ const i=new ArrivalChapter(()=>{},{storage:s});assert.ok(i.join({resume:true}));assert.equal(i.progress.items.testimony,1);assert.equal(i.progress.legacyPermit,false);assert.equal(i.progress.items.auditReceipt,undefined);assert.equal(JSON.parse(s.getItem(ARRIVAL_SAVE_KEY)).version,4);
  makeOld({stage:'complete',items:{permit:1,sealEvidence:1},reputation:{authority:2,residents:0},awards:{permit:true},decision:'legal',credits:50,xp:25,checkpoint:'service-passage',completed:true});
  const events=[],c=new ArrivalChapter(e=>events.push(e),{storage:s});assert.ok(c.join({resume:true}));assert.equal(c.progress.legacyPermit,true);assert.equal(c.progress.completed,true);assert.equal(c.progress.credits,50);assert.equal(c.progress.items.auditReceipt,undefined);assert.equal(c.progress.legacyRation,true);assert.equal(c.progress.items.rationReceipt,undefined);assert.ok(events.some(e=>e.restore));assert.equal(readArrivalSave(s).status,'ready');
 });
@@ -84,4 +84,30 @@ test('v2 permit migrates with earned rewards intact and completed v2 save does n
  a.progress.stage='complete';a.progress.checkpoint='service-passage';a.progress.completed=true;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(a));
  const complete=new ArrivalChapter(()=>{},{storage:s});assert(complete.join({resume:true}));assert.equal(complete.progress.completed,true);assert.equal(complete.progress.legacyRation,true);assert.equal(complete.progress.credits,40);assert.equal(complete.targets().length,0);
  const forged=JSON.parse(s.getItem(ARRIVAL_SAVE_KEY));forged.progress.legacyRation=false;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(forged));assert.equal(readArrivalSave(s).status,'invalid');
+});
+
+test('all four backgrounds unlock actual traced alternate evidence paths without blocking baseline',()=>{
+ const start=origin=>{const s=storage(),w=new ArrivalChapter(()=>{},{storage:s});w.join({origin});assert(interact(w,'clerk',100));assert(w.answer('accept'));return{w,s};};
+ {
+  const {w}=start('courier');assert(interact(w,'worker',200));assert(w.answer('trust-copy'));assert.equal(w.progress.items.testimony,1);assert.equal(w.progress.items.sealEvidence,1);assert.equal(w.progress.skillUses['trust-copy'],true);assert(interact(w,'worker',300));assert.equal(w.answer('trust-copy'),false);
+ }
+ {
+  const {w}=start('clerk');assert(interact(w,'clerk',200));assert(w.answer('protocol-copy'));assert.equal(w.progress.items.sealEvidence,1);assert.equal(w.progress.skillUses['protocol-copy'],true);assert.equal(w.progress.items.auditReceipt,undefined);
+ }
+ {
+  const {w}=start('scavenger');assert(interact(w,'terminal',200));assert(w.answer('observe-seal'));assert.equal(w.answer('obs-old'),false);assert.equal(w.progress.items.sealEvidence,undefined);assert(w.answer('obs-current'));assert.equal(w.progress.items.sealEvidence,1);assert.equal(w.progress.skillUses['observe-seal'],true);
+ }
+ {
+  const {w,s}=start('mechanic');assert(interact(w,'terminal',200));assert(w.answer('s-valid'));assert(interact(w,'archive',300));assert(w.answer('tech-audit'));assert.equal(w.answer('tech-registry'),false);assert(w.answer('tech-counter'));assert.equal(w.answer('tech-worker'),false);assert(w.answer('tech-delay'));assert.equal(w.progress.items.auditReceipt,1);assert.equal(w.progress.skillUses['tech-audit'],true);
+  assert(interact(w,'clerk',400));assert(w.answer('legal'));assert.equal(w.snapshot().persona.points,1);
+  assert.equal(w.train('communication'),false);w.pause(true);assert(w.train('communication'));assert.equal(w.snapshot().persona.points,0);assert.equal(w.train('observation'),false);assert.equal(w.progress.credits,50);
+  const again=new ArrivalChapter(()=>{},{storage:s});assert(again.join({resume:true}));assert.equal(again.player.persona.levels.communication,2);assert.equal(again.progress.skillUses['tech-audit'],true);assert.equal(again.progress.credits,50);
+ }
+});
+
+test('v3 saves migrate to v4 and impossible skill history fails closed',()=>{
+ const s=storage(),w=new ArrivalChapter(()=>{},{storage:s});w.join({});const a=JSON.parse(s.getItem(ARRIVAL_SAVE_KEY));a.version=3;delete a.player.persona;delete a.progress.skillUses;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(a));
+ const migrated=new ArrivalChapter(()=>{},{storage:s});assert(migrated.join({resume:true}));assert.equal(migrated.player.persona.origin,'mechanic');assert.deepEqual(migrated.progress.skillUses,{});
+ const corrupt=JSON.parse(s.getItem(ARRIVAL_SAVE_KEY));corrupt.player.persona.levels.protocol=3;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(corrupt));assert.equal(readArrivalSave(s).status,'invalid');
+ const {player,progress}=JSON.parse(JSON.stringify(a));a.version=4;player.persona={origin:'mechanic',levels:{technique:2,communication:1,observation:1,protocol:1}};progress.skillUses={'trust-copy':true};a.player=player;a.progress=progress;s.setItem(ARRIVAL_SAVE_KEY,JSON.stringify(a));assert.equal(readArrivalSave(s).status,'invalid');
 });

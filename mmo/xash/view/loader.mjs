@@ -3,6 +3,7 @@ import {loadAtriumDecor,activateAtriumDecor} from './atrium-decor.mjs';
 import {loadAtriumFx} from './atrium-fx.mjs';
 import {unzipSync,zipSync} from 'fflate';
 import {standaloneConfig} from './standalone-bootstrap.mjs';
+import {ORIGINS,DEFAULT_ORIGIN} from './rpg-persona.mjs';
 import {getAppearance,asPlayerModel} from '../../../src/goldsrc/transfer.mjs';
 import {installFPSLookCapture} from './fps-input.mjs';
 import {createOnlineGame} from './online.mjs';
@@ -45,12 +46,20 @@ if(atriumRequested){
 if(campaignRequested&&params.get('fps')==='1'&&!matchMedia('(pointer: coarse)').matches)installFPSLookCapture(canvas);
 const settings=readSettings(),audio=createCampaignAudio(settings);
 const arrivalLift=storyRequested?new ArrivalLiftMotion():null;
+let storyOrigin=DEFAULT_ORIGIN;
 if(storyRequested)installArrivalLookGate(canvas);
 if(storyRequested){
  document.title='УЛЕЙ · Прибытие';document.querySelector('header .mode').textContent='СЕКТОР VII · ПРИБЫТИЕ';
  document.querySelector('.panel h1').textContent='Прибытие';document.querySelector('.panel small').textContent='ОПЫТНЫЙ СЮЖЕТНЫЙ СРЕЗ';
  document.querySelector('.panel p').textContent='Получите пропуск. У каждого здесь своя цена ошибки. Первая сюжетная ситуация на новом нативном уровне.';
  $('demo').textContent='Новая игра';const saved=readArrivalSave();let confirmNew=false;
+ const originLabel=document.createElement('label');originLabel.className='arrival-origin-label';originLabel.textContent='Предыстория героя';
+ const originSelect=document.createElement('select');originSelect.id='arrival-origin';originSelect.setAttribute('aria-label','Предыстория героя');
+ for(const o of ORIGINS){const opt=document.createElement('option');opt.value=o.id;opt.textContent=o.name;originSelect.append(opt);}
+ originSelect.value=storyOrigin;
+ const originDetail=document.createElement('small');originDetail.textContent=ORIGINS.find(o=>o.id===storyOrigin).detail;
+ originSelect.addEventListener('change',()=>{storyOrigin=originSelect.value;originDetail.textContent=ORIGINS.find(o=>o.id===storyOrigin)?.detail??'';});
+ originLabel.append(originSelect,originDetail);$('demo').before(originLabel);
  if(saved.status==='ready'){const next=document.createElement('button');next.type='button';next.id='arrival-continue';next.className='primary';next.textContent='Продолжить';$('demo').before(next);next.addEventListener('click',()=>{storyResume=true;storyStarting=true;audio.init();start(loadDemo);});}
  $('demo').addEventListener('click',()=>{if(saved.status!=='empty'&&!confirmNew){confirmNew=true;$('demo').textContent='Начать заново · заменить сейв';return;}storyResume=false;storyStarting=true;audio.init();start(loadDemo);});
  for(const type of ['keydown','keyup'])window.addEventListener(type,event=>{if(storyRuntime?.handleKey(event)||storyStarting&&!storyRuntime&&['KeyW','KeyA','KeyS','KeyD','Space','KeyE','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(event.code)){event.preventDefault();event.stopImmediatePropagation();}},true);
@@ -145,7 +154,7 @@ async function start(load){
       engine.em.command('bind e +use');engine.em.command('bind l hive_lab_light');engine.em.command('bind t hive_lab_trace');engine.em.command('bind LEFTARROW +left');engine.em.command('bind RIGHTARROW +right');
       for(const cmd of ['unbind MOUSE1','unbind MOUSE2','hud_draw 0','default_fov 90','sensitivity 2','cl_forwardspeed 120','cl_backspeed 120','cl_sidespeed 120'])engine.em.command(cmd);
       document.body.dataset.labReady='true';
-      if(storyRequested){engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,audio,settings,liftMotion:arrivalLift}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
+      if(storyRequested){engine.em.command('hive_arrival_look 0');$('status').textContent='Загрузка жителей…';createArrivalRuntime(engine,canvas,{resume:storyResume,origin:storyOrigin,audio,settings,liftMotion:arrivalLift}).then(runtime=>{storyRuntime=runtime;storyStarting=false;document.body.dataset.arrivalReady='true';}).catch(e=>{append(String(e));$('error').textContent='Не удалось запустить Прибытие: '+e.message;$('launch').hidden=false;$('demo').disabled=false;reloadRequired=true;});}
       else $('status').textContent=atriumRequested?'Атриум VII · кликните для управления':'Лаборатория · кликните в игровую область';
     }else if(bridgeRequested){
       engine.em.command('hive_ping');engine.em.command('hive_begin');

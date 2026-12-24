@@ -7,8 +7,10 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {CAMPAIGN_DEFAULT} from './view/campaign-content.mjs';
 import {ARRIVAL_TARGETS as T} from './view/arrival-content.mjs';
-const fixture=await readFile(process.env.HIVE_UPLINK_FIXTURE);
-assert.equal(createHash('sha256').update(fixture).digest('hex'),'3ac735117a99b9a17d3d3a133b86a9f7b48b5ca82ff96ad6f7f764fa327d1088');
+const standalone=process.env.HIVE_STANDALONE==='1',external=[],expectedVersion=Number(process.env.HIVE_EXPECT_SAVE_VERSION||4);
+const base=process.env.HIVE_SOLO_URL||'http://127.0.0.1:18790/';
+const fixture=standalone?null:await readFile(process.env.HIVE_UPLINK_FIXTURE);
+if(fixture)assert.equal(createHash('sha256').update(fixture).digest('hex'),'3ac735117a99b9a17d3d3a133b86a9f7b48b5ca82ff96ad6f7f764fa327d1088');
 const approach=process.env.HIVE_ARRIVAL_APPROACH||'witness';
 assert(['legal','witness'].includes(approach));
 const witness=approach==='witness',credits=witness?40:50;
@@ -18,7 +20,8 @@ const p=await b.newPage({viewport:{width:960,height:600}}),errors=[];let sockets
 p.on('pageerror',e=>errors.push(e.message));p.on('websocket',()=>sockets++);
 const out=process.env.HIVE_ARRIVAL_ARTIFACTS||'mmo/xash/.build/ration-migration-'+approach;
 await mkdir(out,{recursive:true});
-await p.route('https://raw.githubusercontent.com/x8BitRain/webXash/c8ad29e278d18572d24f56aebd51259423180962/hl/uplink.zip',r=>r.fulfill({body:fixture,contentType:'application/zip',headers:{'access-control-allow-origin':'*'}}));
+if(standalone)await p.route('**/*',r=>{const url=r.request().url();if(new URL(url).origin===new URL(base).origin)return r.continue();external.push(url);return r.abort();});
+else await p.route('https://raw.githubusercontent.com/x8BitRain/webXash/c8ad29e278d18572d24f56aebd51259423180962/hl/uplink.zip',r=>r.fulfill({body:fixture,contentType:'application/zip',headers:{'access-control-allow-origin':'*'}}));
 await p.addInitScript(s=>{if(!localStorage.getItem('hive.arrival.v1'))localStorage.setItem('hive.arrival.v1',JSON.stringify(s));},save);
 const pose=()=>p.evaluate(()=>document.body.dataset.labPose.split(',').map(Number));
 const data=k=>p.locator('body').getAttribute('data-'+k);
@@ -50,9 +53,9 @@ async function face(id){
  await p.waitForFunction(v=>document.body.dataset.arrivalTarget===v,id,{timeout:20000});
 }
 try{
- await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1',process.env.HIVE_SOLO_URL||'http://127.0.0.1:18790/').href);
+ await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1'+(standalone?'':'&standalone=0'),base).href);
  await p.locator('#arrival-continue').click();await p.waitForFunction(()=>document.body.dataset.arrivalReady==='true'&&document.body.dataset.arrivalGateNative==='true'&&document.body.dataset.arrivalStage==='permit'&&document.body.dataset.arrivalLiftStatus==='landed',{},{timeout:120000});
- assert.equal((await stored()).version,3);assert.equal((await stored()).progress.credits,credits);assert.equal((await stored()).progress.legacyRation,false);assert.equal(await data('arrival-ration-ready'),'false');
+ assert.equal((await stored()).version,expectedVersion);assert.equal((await stored()).progress.credits,credits);assert.equal((await stored()).progress.legacyRation,false);assert.equal(await data('arrival-ration-ready'),'false');
  assert.equal(await data('arrival-ration-model'),witness?'atrium_ration_yes':'atrium_ration_no');
  await grab();const before=await pose();await shot('permit-before');await p.keyboard.press('p');
  await p.waitForFunction(()=>document.body.dataset.arrivalPermitModel==='1'&&document.body.dataset.arrivalPermitRender==='1',{},{timeout:25000});await shot('permit-in-hand');
@@ -70,5 +73,5 @@ try{
  const earned=await stored();assert.equal(earned.progress.items.rationReceipt,1);assert.equal(earned.progress.credits,credits);assert.equal(earned.progress.completed,true);
  await p.reload();await p.locator('#arrival-continue').click();await p.waitForFunction(()=>document.body.dataset.arrivalReady==='true'&&document.body.dataset.arrivalStage==='complete',{},{timeout:120000});
  assert.equal((await stored()).progress.credits,credits);assert.equal(await data('arrival-ration-ready'),'true');assert.deepEqual(errors,[]);assert.equal(sockets,0);
- await writeFile(out+'/report.json',JSON.stringify({approach,migratedFrom:2,version:3,credits,permitNative:true,rationTrace:true,rationCollision:true,complete:true,errors,sockets},null,2));console.log('PASS ration migration native',approach);
+ await writeFile(out+'/report.json',JSON.stringify({approach,migratedFrom:2,version:expectedVersion,standalone,external,credits,permitNative:true,rationTrace:true,rationCollision:true,complete:true,errors,sockets},null,2));console.log('PASS ration migration native',approach);
 }catch(e){await shot('failed');const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));await writeFile(out+'/failed.json',JSON.stringify(info,null,2));console.log(info);throw e;}finally{await b.close()}

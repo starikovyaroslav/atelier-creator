@@ -211,3 +211,15 @@ body.atrium-preview[data-lab-ready="true"] .bottom details{display:none}
 .arrival-archive .arrival-option{border-color:#4b6b63;color:#cde4d9;background:#203333}
 .arrival-archive .arrival-option:hover,.arrival-archive .arrival-option:focus-visible{border-color:#9dd6bf;outline-color:#9dd6bf}
 @media(max-height:600px){.arrival-archive .arrival-dialog{padding:13px}.arrival-archive .arrival-dialog-text{margin-bottom:8px;font-size:14px}.arrival-archive .arrival-choices{gap:6px}.arrival-archive .arrival-option{padding:7px 10px}.arrival-archive-table td,.arrival-archive-table th{padding:4px 6px}}
+
+/* PC-first compact background selection and journal training. */
+.arrival-origin-label{display:grid;gap:7px;font-size:14px;margin:14px 0 8px;color:#c7c5bb;text-align:left;width:100%}
+.arrival-origin-label select{background:#152326;color:#f1ebd9;border:1px solid #746344;border-radius:4px;padding:9px 12px;min-height:38px;font:inherit;width:100%}
+.arrival-origin-label small{font-size:12px;line-height:1.4;color:#acb4ae}
+.arrival-persona{margin-top:14px;padding:10px;border:1px solid #536263;background:#152326;border-radius:4px}
+.arrival-persona-summary{cursor:pointer;color:#d9c18b;font-weight:600;font-size:13px}
+.arrival-skill-list{display:grid;gap:8px;margin-top:10px}
+.arrival-skill-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.arrival-skill-name{font-size:13px;color:#f0e9d9}
+.arrival-skill-name small{display:block;color:#acb4ae;font-size:11px;line-height:1.4}
+.arrival-train{background:#57482c;color:#f6e8c7;border:1px solid #b6975d;border-radius:3px;padding:5px 8px;font:inherit;font-size:12px;cursor:pointer}

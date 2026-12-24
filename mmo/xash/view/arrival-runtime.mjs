@@ -14,8 +14,8 @@ const $=id=>document.getElementById(id);
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 const fmt=n=>Number(n).toFixed(3);
-export async function createArrivalRuntime(engine,canvas,{resume=false,audio,settings,liftMotion}={}){
- const body=document.body;body.classList.add('arrival-story');let state=null,modal=null,inventory=false,paused=false,ready=false,wasLocked=false,journalMap=null,journalPose=null;
+export async function createArrivalRuntime(engine,canvas,{resume=false,origin,audio,settings,liftMotion}={}){
+ const body=document.body;body.classList.add('arrival-story');let state=null,modal=null,inventory=false,paused=false,ready=false,wasLocked=false,journalMap=null,journalPose=null,personaPanel=null;
  const hud=el('aside','arrival-hud'),title=el('div','arrival-zone','СЕКТОР VII / ПРИБЫТИЕ'),goal=el('div','arrival-goal'),save=el('small','arrival-save');hud.append(title,goal,save);const controls=el('div','arrival-control-hint','WASD · движение   E · действие   I · журнал   Esc · меню');controls.hidden=true;
  const reticle=el('span','fps-reticle');reticle.hidden=true;reticle.setAttribute('aria-hidden','true');
  const prompt=el('span','fps-use');prompt.hidden=true;
@@ -99,6 +99,19 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
    if(o.detail)b.append(el('small','',o.detail));b.addEventListener('click',()=>{chapter.answer(o.id);});choices.append(b);}
   layer.hidden=false;(choices.querySelector('button:not([disabled])')??close).focus();updateHUD();drawActors();
  }
+ function renderPersona(){
+  if(!personaPanel||!state?.persona)return;
+  const profile=state.persona,wasOpen=personaPanel.open;
+  personaPanel.replaceChildren(el('summary','arrival-persona-summary','Личность · '+profile.originName+' · '+profile.points+' очк.'));
+  const list=el('div','arrival-skill-list');
+  for(const skill of profile.skills){
+   const row=el('div','arrival-skill-row'),label=el('div','arrival-skill-name',skill.label+' · '+skill.level+'/3');
+   label.append(el('small','',skill.description));row.append(label);
+   if(skill.canTrain){const b=el('button','arrival-train','Улучшить');b.type='button';b.setAttribute('aria-label','Улучшить '+skill.label);b.addEventListener('click',()=>{if(chapter.train(skill.id))personaPanel.querySelector('summary')?.focus();});row.append(b);}
+   list.append(row);
+  }
+  personaPanel.append(list);personaPanel.open=wasOpen;
+ }
  function inventoryShow(){
   if(modal||paused||inventory)return;
   // Capture the last fresh native pose before releasing input. Subsequent
@@ -113,6 +126,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   items.append(label,info);
   for(const item of state?.items??[]){const p=el('div','arrival-item',item.name);p.append(el('small','',item.description));items.append(p);}
   if(!(state?.items?.length))items.append(el('p','arrival-journal-empty','Пока нет полученных документов.'));
+  personaPanel=el('details','arrival-persona');items.append(personaPanel);renderPersona();
   choices.append(journalMap.root,items);
   feedback.textContent='';layer.hidden=false;close.focus();updateHUD();
  }
@@ -160,13 +174,13 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  }
  function dismiss(){
   if(paused){paused=false;chapter.pause(false);layer.hidden=true;layer.classList.remove('arrival-pause');updateHUD();focusCapture();return;}
-  if(inventory){inventory=false;journalMap=null;journalPose=null;chapter.pause(false);layer.hidden=true;layer.classList.remove('arrival-journal');updateHUD();focusCapture();return;}
+  if(inventory){inventory=false;journalMap=null;journalPose=null;personaPanel=null;chapter.pause(false);layer.hidden=true;layer.classList.remove('arrival-journal');updateHUD();focusCapture();return;}
   if(modal)chapter.close();
  }
  close.addEventListener('click',dismiss);
  const chapter=new ArrivalChapter(packet=>{
   if(packet.type==='arrival-state'){
-   const prior=state;state=packet;if(!prior&&resume&&packet.flags.workerAdmitted)workerRestored=true;if(packet.flags.workerAdmitted&&!workerRestored&&gateAcknowledged&&workerDepartureAt===null)workerDepartureAt=performance.now();body.dataset.arrivalStage=packet.stage;body.dataset.arrivalDecision=packet.decision??'';body.dataset.arrivalPermit=String(packet.flags.permit);body.dataset.arrivalAuditReady=String(packet.flags.auditReady);body.dataset.arrivalRationReady=String(packet.flags.rationReady);if(packet.flags.permit&&packet.decision&&prior?.decision!==packet.decision)activateRationStatus(engine,packet.decision);
+   const prior=state;state=packet;body.dataset.arrivalOrigin=packet.persona?.origin??'';body.dataset.arrivalSkillPoints=String(packet.persona?.points??0);if(inventory)renderPersona();if(!prior&&resume&&packet.flags.workerAdmitted)workerRestored=true;if(packet.flags.workerAdmitted&&!workerRestored&&gateAcknowledged&&workerDepartureAt===null)workerDepartureAt=performance.now();body.dataset.arrivalStage=packet.stage;body.dataset.arrivalDecision=packet.decision??'';body.dataset.arrivalPermit=String(packet.flags.permit);body.dataset.arrivalAuditReady=String(packet.flags.auditReady);body.dataset.arrivalRationReady=String(packet.flags.rationReady);if(packet.flags.permit&&packet.decision&&prior?.decision!==packet.decision)activateRationStatus(engine,packet.decision);
    if(packet.flags.permit){controls.textContent='WASD · движение   E · действие   I · журнал   P · пропуск   Esc · меню';}if(packet.stage==='permit'&&prior?.stage==='investigate'){audio?.notify?.('success');engine.em.command('hive_arrival_permit 1');}if(packet.flags.auditReady&&!prior?.flags.auditReady&&prior)audio?.notify?.('archiveSigned');if(packet.flags.rationReady&&!prior?.flags.rationReady&&prior)audio?.notify?.('archiveSigned');goal.textContent=currentGoal(packet);save.textContent=packet.saveStatus==='saved'?'Сохранено':'Сохранение недоступно';drawActors();updateHUD();
   }
   if(packet.type==='arrival-modal'){
@@ -175,7 +189,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   if(packet.type==='arrival-feedback'){feedback.textContent=packet.message;audio?.notify?.('failure');}
   if(packet.type==='arrival-native-effect'&&packet.id==='hive_arrival_exit'){gateRestored=packet.restore===true;engine.em.command('hive_arrival_gate');}
  });
- if(!chapter.join({resume}))throw Error('Сохранение «Прибытия» недоступно');
+ if(!chapter.join({resume,origin}))throw Error('Сохранение «Прибытия» недоступно');
  if(!resume){
   release();body.dataset.arrivalIntro='playing';body.classList.add('arrival-intro-active');
   const caption=el('div','arrival-intro-caption',ARRIVAL_INTRO.cues.waiting);

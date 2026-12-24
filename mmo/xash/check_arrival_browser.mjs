@@ -5,7 +5,8 @@ import {chromium} from '@playwright/test';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {ARRIVAL_TARGETS as T} from './view/arrival-content.mjs';
-const standalone=process.env.HIVE_STANDALONE==='1',external=[];
+const standalone=process.env.HIVE_STANDALONE==='1',external=[],skillRoute=process.env.HIVE_SKILL_ROUTE;
+const skillOrigin={technique:'mechanic',communication:'courier',observation:'scavenger',protocol:'clerk'};
 const fixture=standalone?null:await readFile(process.env.HIVE_UPLINK_FIXTURE);
 if(fixture)assert.equal(createHash('sha256').update(fixture).digest('hex'),'3ac735117a99b9a17d3d3a133b86a9f7b48b5ca82ff96ad6f7f764fa327d1088');
 const approach=process.env.HIVE_ARRIVAL_APPROACH||'legal';const rationRequired=process.env.HIVE_RATION_REQUIRED!=='0';
@@ -56,7 +57,7 @@ async function talk(id,button){
  if(button){const before=await pose();await p.getByRole('button',{name:new RegExp(button)}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();await p.waitForTimeout(250);const after=await pose();const d=(a,b)=>Math.abs(((a-b+540)%360)-180);assert(d(before[3],after[3])<1.2&&d(before[4],after[4])<1.2,'dialog recapture drift');}
 }
 try{
- await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1'+(standalone?'':'&standalone=0'),base).href);await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness'&&await p.locator('.arrival-skip').isVisible())await p.locator('.arrival-skip').click({force:true,timeout:8000}).catch(async e=>{if(await p.locator('body').getAttribute('data-arrival-intro')!=='complete')throw e;});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');
+ await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1'+(standalone?'':'&standalone=0'),base).href);if(skillRoute){await p.locator('#arrival-origin').selectOption(skillOrigin[skillRoute]);await p.screenshot({path:out+'/background.png'});}await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.arrivalIntro==='playing',{},{timeout:120000});if(approach==='witness'&&await p.locator('.arrival-skip').isVisible())await p.locator('.arrival-skip').click({force:true,timeout:8000}).catch(async e=>{if(await p.locator('body').getAttribute('data-arrival-intro')!=='complete')throw e;});await ready('arrival');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'complete');
  const introResult=await p.locator('body').getAttribute('data-arrival-intro-result');
  if(approach==='legal'){
   assert.equal(introResult,'landed','cinematic must wait for actual native docking');
@@ -135,7 +136,22 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  assert(Math.hypot(resumeTo[0]-resumeFrom[0],resumeTo[1]-resumeFrom[1])>5,'movement key stuck after journal');
  console.log('ARRIVAL_READY',await pose());
  await talk('clerk','Получить временный наряд');assert.equal(await stage(),'investigate');
- if(approach==='legal')await talk('terminal','VII–17 / действительна');else await talk('worker','Записать свидетельство');
+ const stored=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('hive.arrival.v1')));
+ if(skillRoute==='communication')await talk('worker','Попросить Иво о копии наряда');
+ else if(skillRoute==='protocol')await talk('clerk','Запросить заверенную копию реестра');
+ else if(skillRoute==='observation'){
+  await talk('terminal',null);await p.getByRole('button',{name:/Осмотреть следы на восковой печати/}).click();
+  await p.getByRole('button',{name:'Вчерашняя отозванная печать'}).click();
+  assert.match(await p.locator('.arrival-feedback').textContent(),/дату/);
+  await p.getByRole('button',{name:'Сегодняшний наряд VII–17'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
+ }else if(approach==='legal')await talk('terminal','VII–17 / действительна');else await talk('worker','Записать свидетельство');
+ if(skillRoute&&skillRoute!=='technique'&&process.env.HIVE_SKILL_EVIDENCE_ONLY==='1'){
+  const a=await stored(),key={communication:'trust-copy',observation:'observe-seal',protocol:'protocol-copy'}[skillRoute];
+  assert.equal(a.version,4);assert.equal(a.player.persona.origin,skillOrigin[skillRoute]);assert.equal(a.progress.skillUses[key],true);assert.equal(a.progress.items.sealEvidence,1);assert.equal(a.progress.items.auditReceipt,undefined);
+  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);
+  await p.screenshot({path:out+'/evidence.png',timeout:60000});await writeFile(out+'/report.json',JSON.stringify({skillRoute,origin:a.player.persona.origin,skillUses:a.progress.skillUses,items:a.progress.items,external,errors,sockets},null,2));
+  console.log('PASS native skill evidence',skillRoute);await browser.close();process.exit(0);
+ }
  // Before either choice, audit the independent upper service node.
  await talk('clerk',null);assert(await p.getByRole('button',{name:approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво'}).isDisabled());await p.getByRole('button',{name:'Закрыть'}).click();await grab();
  async function alignYaw(degrees){
@@ -165,6 +181,15 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await walkTo(432,216,12);await face('archive');await p.keyboard.press('e');
  await p.locator('.arrival-archive:not([hidden])').waitFor({timeout:30000});
  assert.equal(await p.locator('.arrival-archive-table tbody tr').count(),3);
+ if(skillRoute==='technique'){
+  await p.getByRole('button',{name:/Включить самопроверку узла/}).click();
+  await p.getByRole('button',{name:'Реестр 06:14'}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/Сопоставьте/);
+  await p.getByRole('button',{name:'Локальный счётчик 06:03'}).click();
+  await p.getByRole('button',{name:'Прибытие рабочего'}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/Сопоставьте/);
+  await p.screenshot({path:out+'/archive-ledger.png',timeout:60000});
+  await p.getByRole('button',{name:'Передача в реестр'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});
+  assert.equal((await stored()).progress.skillUses['tech-audit'],true);
+ }else{
  assert.match(await p.locator('.arrival-archive-status').textContent(),/1\/3/);
  await p.getByRole('button',{name:'06:14 · Приём пакета'}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/прибытие/);
  await p.getByRole('button',{name:'06:03 · Отметка счётчика'}).click();assert.match(await p.locator('.arrival-archive-status').textContent(),/2\/3/);
@@ -173,6 +198,7 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  assert.equal(await p.locator('body').getAttribute('data-arrival-audit-ready'),'false');
  await p.screenshot({path:out+'/archive-ledger.png',timeout:60000});
  await p.getByRole('button',{name:'Задержка передачи · 11 минут'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});
+ }
  assert.equal(await p.locator('body').getAttribute('data-arrival-audit-ready'),'true');
  await p.waitForFunction(()=>document.body.dataset.arrivalAudioSources==='5',{},{timeout:20000});
  await p.screenshot({path:out+'/upper-audit.png',timeout:60000});
@@ -205,6 +231,14 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await talk('clerk',approach==='legal'?'Предъявить подтверждённую печать':'Подтвердить сбой вместе с Иво');
  await p.waitForFunction(()=>document.body.dataset.arrivalStage==='permit'&&document.body.dataset.arrivalGateNative==='true',{},{timeout:30000});
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);
+ if(skillRoute==='technique'){
+  await p.keyboard.press('i');await p.locator('.arrival-persona summary').click();
+  assert.match(await p.locator('.arrival-persona summary').textContent(),/1 очк/);
+  await p.getByRole('button',{name:'Улучшить Коммуникация'}).click();
+  const a=await stored();assert.equal(a.player.persona.levels.communication,2);assert.equal(await p.locator('body').getAttribute('data-arrival-skill-points'),'0');
+  await p.screenshot({path:out+'/trained.png',timeout:60000});
+  await p.keyboard.press('Escape');await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();
+ }
  if(approach==='witness'){
   await p.waitForFunction(()=>{const z=Number(document.body.dataset.arrivalWorkerZ);return z<10.4&&z>-6.3&&document.body.dataset.arrivalWorkerGesture==='1';},{},{timeout:15000});
   const first=Number(await p.locator('body').getAttribute('data-arrival-worker-z'));console.log('WITNESS_WALK_START',first);
@@ -245,5 +279,5 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);if(rationRequired)assert.equal(await p.locator('body').getAttribute('data-arrival-ration-ready'),'true');assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);assert.equal(sockets,0);assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
  if(standalone){assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');assert.match(await p.locator('#log').textContent,/HIVE_ORIGINAL_BOOTSTRAP_NATIVE/);}
- await writeFile(out+'/report.json',JSON.stringify({approach,standalone,external,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,nativeAtmosphere:true,rationLedger:rationRequired,nativePermit:rationRequired,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
+ await writeFile(out+'/report.json',JSON.stringify({approach,standalone,external,skillRoute:skillRoute??null,stage:await stage(),nativeGate:true,ambientWalk:true,pauseSettings:true,nativeLift:true,liftDelta,introResult,upperAudit:true,archiveLedger:true,witnessWalk:approach==='witness',audioSources:5,nativeAtmosphere:true,rationLedger:rationRequired,nativePermit:rationRequired,heroProps:true,heroCollision:true,queueOpening:true,noStuckMovement:true,journalMap:true,noUnlockedLookDrift:true,lookSource,errors,sockets},null,2));console.log('PASS ARRIVAL',approach);
 }catch(e){await p.screenshot({path:out+'/failed.png',timeout:60000});const info=await p.evaluate(()=>({body:{...document.body.dataset},error:document.querySelector('#error')?.textContent,log:document.querySelector('#log')?.textContent?.slice(-4000)}));console.log(info);await writeFile(out+'/failed.json',JSON.stringify(info,null,2));throw e;}finally{await browser.close();}

@@ -1,0 +1,969 @@
+{
+  "scope": "R1 rejected in actual native visual QA despite technical work/turn/walk PASS; exact source and offline measurements retained",
+  "role": "shift-ration",
+  "source": {
+    "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT",
+    "role": "Medical_Female_01",
+    "files": [
+      {
+        "path": "Assets/Avatars/Professions/Medical_Female_01/Export/Medical_Female_01.fbx",
+        "sha256": "e5aeed027bfc6da910fcc4fc5c3eaabc8881541c60673b9466e908f9513e9618",
+        "size": 583200,
+        "gitBlob": "dad7fc77e6c1f33404f0ee0d1dbfb885de88cc35"
+      },
+      {
+        "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_body_color.tga",
+        "sha256": "4a77f4d66a566c535da9c6d10e79057e1a8dab30ff27c88f8613328ef6c323d8",
+        "size": 12582956,
+        "gitBlob": "6eda5f78c726625bad60516b742e524637ee3459"
+      },
+      {
+        "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_head_color.tga",
+        "sha256": "8dd641084b5d856eb38d801c97ebd69d601efdc9a9720ba7f6bd556ddd03d0cc",
+        "size": 12582956,
+        "gitBlob": "13a42d44b341c9f122230bfd16868d7e3dc619d9"
+      },
+      {
+        "path": "Assets/Avatars/Professions/Medical_Female_01/Textures/f152_opacity_color.tga",
+        "sha256": "07d5e246c49b95a15c336e4135d1d9a5cebfe2e3cb68b6041346ddf8c61b12f0",
+        "size": 16777260,
+        "gitBlob": "c2ad85f17b180e2a1da5a08c0b49130222b7af7a"
+      },
+      {
+        "path": "LICENSE.md",
+        "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+        "size": 1066,
+        "gitBlob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+      }
+    ]
+  },
+  "turnSource": {
+    "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT",
+    "clips": [
+      {
+        "path": "Assets/Animations/all_animations_max_motextr_xyz/f_turn_left_90.max.fbx",
+        "sha256": "240d68bd4ef3ab65a7307256fb733b16bd66b8e2c0e6a437d412cd157e1096c9",
+        "gitBlob": "11d36f20f09571a8ed0b31cd7ed7e6303e5c2b54",
+        "bytes": 1299280
+      }
+    ]
+  },
+  "import": {
+    "status": "source-import-pass",
+    "role": "Medical_Female_01",
+    "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "originalTopology": true,
+    "bindWorldMaxErrorMeters": 5.178093481058885e-05,
+    "meshCount": 1,
+    "vertices": 4472,
+    "triangles": 8328,
+    "bones": 80,
+    "skinnedVertices": 4472,
+    "multiweightVertices": 1867,
+    "heightMeters": 1.738794818520546,
+    "materials": [
+      {
+        "name": "f152_body",
+        "source": "f152_body_color.tga",
+        "width": 2048,
+        "height": 2048,
+        "alpha": false
+      },
+      {
+        "name": "f152_head",
+        "source": "f152_head_color.tga",
+        "width": 2048,
+        "height": 2048,
+        "alpha": false
+      },
+      {
+        "name": "f152_opacity",
+        "source": "f152_opacity_color.tga",
+        "width": 2048,
+        "height": 2048,
+        "alpha": true
+      }
+    ],
+    "glbSha256": "5d8624bd077148de5b2a5d556bed6bbc0d012099ce65551240c376f34e996c0f",
+    "nativeStatus": "pending",
+    "visualStatus": "pending"
+  },
+  "material": {
+    "status": "baked-albedo-material-pass",
+    "style": "Ration sanitation keeper: fitted mottled moss work tunic, linen shirt, charcoal trousers, dark service shoes and brass tally tab",
+    "unchanged": [
+      "f152_head",
+      "f152_opacity"
+    ],
+    "license": "MIT source; original new surface material",
+    "materials": [
+      {
+        "material": "f152_body",
+        "source": "f152_body.png",
+        "sourceSHA": "b08306b2bb2fe890e0df2a535036f91a06849ccec117b6e8049ba9e798dfeaf2",
+        "derivedSHA": "9fba88b9b70464b7647b6ad15247bcb547958e1e23b3c8dc64e6e076a4ef659e",
+        "size": [
+          512,
+          512
+        ],
+        "method": "Original UV-detail material graph; skin and facial island preservation"
+      }
+    ]
+  },
+  "materialBind": {
+    "status": "pass",
+    "rows": [
+      {
+        "material": "f152_body",
+        "oldGLBSha": "1c81ebef0d35d51e0a9f9e7cfefe53561d3efc52bf8e279e83c14e601e98ba61",
+        "newGLBSha": "ee2e680210c0ad2157b30eb913161e3e5f0bba96200c2a44417c3ba627a36d25",
+        "unchangedOriginalBinarySha": "ef650f175bba99d99f20bb800b351153f60e247da47fab831cd0c32868777aae",
+        "derivedImageSha": "9fba88b9b70464b7647b6ad15247bcb547958e1e23b3c8dc64e6e076a4ef659e",
+        "accessorCount": 9
+      }
+    ],
+    "scope": "Only new albedo image buffer views; original geometry/skin byte-for-byte retained, animation source untouched"
+  },
+  "walk": {
+    "status": "pass",
+    "source": "CMU 07_04 slow walk",
+    "sourceFrames": [
+      13,
+      48
+    ],
+    "duration": 1.4583333333333335,
+    "stanceContactWindowsZeroBasedUnwrapped": {
+      "L": [
+        2,
+        21
+      ],
+      "R": [
+        19,
+        38
+      ]
+    },
+    "nativeActorStrideM": 1.3553461804986,
+    "prior": {
+      "allSourceContactMedianMps": 0.12023230802133483,
+      "allSourceContactMaxMps": 0.67498477895956,
+      "coreMedianMps": 0.098613396361536,
+      "coreMaxMps": 0.5494679893917229,
+      "anchors": {
+        "L": {
+          "maxM": 0.05176939189943253,
+          "medianM": 0.013156142732024468,
+          "coreMaxM": 0.020665274237238743
+        },
+        "R": {
+          "maxM": 0.05067510334473067,
+          "medianM": 0.014512913427068983,
+          "coreMaxM": 0.03940425585823273
+        }
+      }
+    },
+    "planted": {
+      "allSourceContactMedianMps": 3.7518884772304963e-06,
+      "allSourceContactMaxMps": 0.8423733183524365,
+      "coreMedianMps": 3.040456635325285e-06,
+      "coreMaxMps": 0.0886317781461404,
+      "anchors": {
+        "L": {
+          "maxM": 0.05176962484567382,
+          "medianM": 0.0002743583649705133,
+          "coreMaxM": 0.0023870183652952197
+        },
+        "R": {
+          "maxM": 0.05067506629861665,
+          "medianM": 2.5805436839150485e-07,
+          "coreMaxM": 0.00416642580837034
+        }
+      }
+    },
+    "maxCorrectionM": 0.039404255484094826,
+    "maxReachClampM": 0.009180453701014057,
+    "loopToeAndAnkleEndpointErrorM": 0.0,
+    "skinnedSoleRangeM": [
+      -0.022063514217734337,
+      0.0229056254029274
+    ],
+    "targetKneeDegrees": {
+      "L": {
+        "min": 0.5640593334599941,
+        "median": 24.21796065569795,
+        "max": 65.99682078969693
+      },
+      "R": {
+        "min": 0.5640593334599941,
+        "median": 27.786857440434673,
+        "max": 66.52022501598418
+      }
+    },
+    "maxToeWorldOrientationChangeDeg": 0.0,
+    "scope": "Actual source contact intervals, two-bone IK x/y translation only; captured hip, upper body, roll and other sequences retained. Native witness pending."
+  },
+  "turn": {
+    "status": "pass",
+    "motion": "rocketbox-female-left-90",
+    "duration": 2.3333333333333335,
+    "heading": [
+      0.0,
+      0.0236641600246475,
+      0.03297009597880128,
+      0.05965232621768441,
+      0.10101584432113028,
+      0.16188368935054867,
+      0.2971977328423776,
+      0.49711162182846075,
+      0.8036685501610595,
+      1.3740686911276776,
+      2.349746186973794,
+      3.667579253838986,
+      5.319456386827771,
+      7.329279858507466,
+      9.691944550807307,
+      12.613943947517384,
+      15.671229141146297,
+      18.315369160750052,
+      20.637432643221644,
+      22.720266786633196,
+      24.751516647444117,
+      27.019383860557724,
+      29.28549343009455,
+      31.645432502785628,
+      33.610372129487004,
+      35.50237308967641,
+      37.25428268880107,
+      39.3821514332419,
+      42.16000882764829,
+      44.97921393198946,
+      48.0818187110398,
+      51.821968783100054,
+      55.757588438988435,
+      59.285234031169495,
+      62.93771087555417,
+      66.69491105326617,
+      70.53930211464356,
+      73.98806836835749,
+      76.75373563531777,
+      79.12969058231573,
+      81.46475529122931,
+      83.31482183325086,
+      84.756043450146,
+      85.72488984308865,
+      86.54034224824294,
+      87.19816925219058,
+      87.73145126369282,
+      88.25821009111272,
+      88.71376819681889,
+      89.09973250341132,
+      89.33093663410203,
+      89.47111673342495,
+      89.62230694784803,
+      89.76018222508054,
+      89.87893964209994,
+      89.94099535898708,
+      89.9999966734345
+    ],
+    "sourceSHA": "240d68bd4ef3ab65a7307256fb733b16bd66b8e2c0e6a437d412cd157e1096c9",
+    "frames": [
+      0,
+      56
+    ],
+    "scope": "Native 24 fps resampling of actual official source recorded turn, zero tunic-trouser overlap; actor yaw delegated",
+    "resampleRootCorrectionM": [
+      -6.332993507385254e-08,
+      1.5780329704284668e-05,
+      3.940192982554436e-06,
+      6.58910721540451e-07,
+      1.5692785382270813e-07,
+      -3.11282929033041e-06,
+      -1.0926742106676102e-06,
+      5.904817953705788e-06,
+      7.683411240577698e-08,
+      -1.948443241417408e-06,
+      -3.319699317216873e-06,
+      -2.6122434064745903e-06,
+      1.5599653124809265e-08,
+      0.0001761654857546091,
+      0.0001171616604551673,
+      5.3785392083227634e-05,
+      8.149072527885437e-09,
+      3.0842144042253494e-05,
+      1.0540476068854332e-05,
+      -3.4903641790151596e-06,
+      5.8906152844429016e-08,
+      7.5802672654390335e-06,
+      1.5981262549757957e-05,
+      2.6839319616556168e-05,
+      -2.9802322387695312e-08,
+      -0.00016768230125308037,
+      0.00012133445125073195,
+      -0.00028894352726638317,
+      8.719507604837418e-08,
+      -0.00014458585064858198,
+      0.0011636200360953808,
+      -5.733920261263847e-06,
+      1.0349322110414505e-07,
+      -1.7511192709207535e-05,
+      -9.203795343637466e-07,
+      2.868124283850193e-06,
+      8.381903171539307e-09,
+      4.6032946556806564e-06,
+      -0.013502147048711777,
+      7.677939720451832e-06,
+      1.257285475730896e-07,
+      -1.7157872207462788e-05,
+      -8.589122444391251e-07,
+      1.0438612662255764e-05,
+      -7.2177499532699585e-09,
+      -1.177564263343811e-05,
+      3.10712493956089e-06,
+      1.8666032701730728e-06,
+      1.0523945093154907e-07,
+      3.2456591725349426e-07,
+      -3.273598849773407e-07,
+      1.1192169040441513e-06,
+      9.313225746154785e-09,
+      -1.0548857972025871e-05,
+      2.088397741317749e-05,
+      -5.75091689825058e-07,
+      5.634501576423645e-08
+    ],
+    "samples": [
+      {
+        "frame": 0,
+        "heading": 0.0,
+        "pairs": 0,
+        "soleM": -6.332993507385254e-08,
+        "pelvisM": 0.9230190515518188
+      },
+      {
+        "frame": 1,
+        "heading": 0.0236641600246475,
+        "pairs": 0,
+        "soleM": -7.450580596923828e-08,
+        "pelvisM": 0.9227006435394287
+      },
+      {
+        "frame": 2,
+        "heading": 0.03297009597880128,
+        "pairs": 0,
+        "soleM": 6.28642737865448e-09,
+        "pelvisM": 0.9224931597709656
+      },
+      {
+        "frame": 3,
+        "heading": 0.05965232621768441,
+        "pairs": 0,
+        "soleM": -5.634501576423645e-08,
+        "pelvisM": 0.9223863482475281
+      },
+      {
+        "frame": 4,
+        "heading": 0.10101584432113028,
+        "pairs": 0,
+        "soleM": -8.16071406006813e-08,
+        "pelvisM": 0.9223122596740723
+      },
+      {
+        "frame": 5,
+        "heading": 0.16188368935054867,
+        "pairs": 0,
+        "soleM": -1.3504177331924438e-08,
+        "pelvisM": 0.922245979309082
+      },
+      {
+        "frame": 6,
+        "heading": 0.2971977328423776,
+        "pairs": 0,
+        "soleM": -1.979060471057892e-08,
+        "pelvisM": 0.9221770763397217
+      },
+      {
+        "frame": 7,
+        "heading": 0.49711162182846075,
+        "pairs": 0,
+        "soleM": -5.564652383327484e-08,
+        "pelvisM": 0.9220829606056213
+      },
+      {
+        "frame": 8,
+        "heading": 0.8036685501610595,
+        "pairs": 0,
+        "soleM": 7.683411240577698e-08,
+        "pelvisM": 0.9219122529029846
+      },
+      {
+        "frame": 9,
+        "heading": 1.3740686911276776,
+        "pairs": 0,
+        "soleM": 7.82310962677002e-08,
+        "pelvisM": 0.9216904640197754
+      },
+      {
+        "frame": 10,
+        "heading": 2.349746186973794,
+        "pairs": 0,
+        "soleM": 1.816079020500183e-08,
+        "pelvisM": 0.9214749932289124
+      },
+      {
+        "frame": 11,
+        "heading": 3.667579253838986,
+        "pairs": 0,
+        "soleM": 1.0477378964424133e-08,
+        "pelvisM": 0.9210513830184937
+      },
+      {
+        "frame": 12,
+        "heading": 5.319456386827771,
+        "pairs": 0,
+        "soleM": 1.5599653124809265e-08,
+        "pelvisM": 0.9204807877540588
+      },
+      {
+        "frame": 13,
+        "heading": 7.329279858507466,
+        "pairs": 0,
+        "soleM": -2.584420144557953e-08,
+        "pelvisM": 0.9198793172836304
+      },
+      {
+        "frame": 14,
+        "heading": 9.691944550807307,
+        "pairs": 0,
+        "soleM": -2.10711732506752e-08,
+        "pelvisM": 0.9208563566207886
+      },
+      {
+        "frame": 15,
+        "heading": 12.613943947517384,
+        "pairs": 0,
+        "soleM": 2.1886080503463745e-08,
+        "pelvisM": 0.9226754903793335
+      },
+      {
+        "frame": 16,
+        "heading": 15.671229141146297,
+        "pairs": 0,
+        "soleM": 8.149072527885437e-09,
+        "pelvisM": 0.9223966598510742
+      },
+      {
+        "frame": 17,
+        "heading": 18.315369160750052,
+        "pairs": 0,
+        "soleM": -3.306195139884949e-08,
+        "pelvisM": 0.9192404747009277
+      },
+      {
+        "frame": 18,
+        "heading": 20.637432643221644,
+        "pairs": 0,
+        "soleM": -6.915070116519928e-08,
+        "pelvisM": 0.920336127281189
+      },
+      {
+        "frame": 19,
+        "heading": 22.720266786633196,
+        "pairs": 0,
+        "soleM": 8.591450750827789e-08,
+        "pelvisM": 0.9212766289710999
+      },
+      {
+        "frame": 20,
+        "heading": 24.751516647444117,
+        "pairs": 0,
+        "soleM": -6.030313670635223e-08,
+        "pelvisM": 0.9220560193061829
+      },
+      {
+        "frame": 21,
+        "heading": 27.019383860557724,
+        "pairs": 0,
+        "soleM": -4.912726581096649e-08,
+        "pelvisM": 0.9220566749572754
+      },
+      {
+        "frame": 22,
+        "heading": 29.28549343009455,
+        "pairs": 0,
+        "soleM": 7.2177499532699585e-09,
+        "pelvisM": 0.9214799404144287
+      },
+      {
+        "frame": 23,
+        "heading": 31.645432502785628,
+        "pairs": 0,
+        "soleM": 1.7229467630386353e-08,
+        "pelvisM": 0.9205574989318848
+      },
+      {
+        "frame": 24,
+        "heading": 33.610372129487004,
+        "pairs": 0,
+        "soleM": -2.9802322387695312e-08,
+        "pelvisM": 0.9194055795669556
+      },
+      {
+        "frame": 25,
+        "heading": 35.50237308967641,
+        "pairs": 0,
+        "soleM": -7.392372936010361e-08,
+        "pelvisM": 0.921639621257782
+      },
+      {
+        "frame": 26,
+        "heading": 37.25428268880107,
+        "pairs": 0,
+        "soleM": -2.0489096641540527e-08,
+        "pelvisM": 0.9212031960487366
+      },
+      {
+        "frame": 27,
+        "heading": 39.3821514332419,
+        "pairs": 0,
+        "soleM": 1.9907020032405853e-08,
+        "pelvisM": 0.9194865822792053
+      },
+      {
+        "frame": 28,
+        "heading": 42.16000882764829,
+        "pairs": 0,
+        "soleM": -3.2014213502407074e-08,
+        "pelvisM": 0.9189873337745667
+      },
+      {
+        "frame": 29,
+        "heading": 44.97921393198946,
+        "pairs": 0,
+        "soleM": 1.501757651567459e-08,
+        "pelvisM": 0.9208258390426636
+      },
+      {
+        "frame": 30,
+        "heading": 48.0818187110398,
+        "pairs": 0,
+        "soleM": 1.816079020500183e-08,
+        "pelvisM": 0.9165632128715515
+      },
+      {
+        "frame": 31,
+        "heading": 51.821968783100054,
+        "pairs": 0,
+        "soleM": -1.1874362826347351e-08,
+        "pelvisM": 0.916991651058197
+      },
+      {
+        "frame": 32,
+        "heading": 55.757588438988435,
+        "pairs": 0,
+        "soleM": -1.5599653124809265e-08,
+        "pelvisM": 0.9184938669204712
+      },
+      {
+        "frame": 33,
+        "heading": 59.285234031169495,
+        "pairs": 0,
+        "soleM": -1.0663643479347229e-07,
+        "pelvisM": 0.920091986656189
+      },
+      {
+        "frame": 34,
+        "heading": 62.93771087555417,
+        "pairs": 0,
+        "soleM": 3.329478204250336e-08,
+        "pelvisM": 0.9215003848075867
+      },
+      {
+        "frame": 35,
+        "heading": 66.69491105326617,
+        "pairs": 0,
+        "soleM": 7.101334631443024e-09,
+        "pelvisM": 0.9223463535308838
+      },
+      {
+        "frame": 36,
+        "heading": 70.53930211464356,
+        "pairs": 0,
+        "soleM": 8.381903171539307e-09,
+        "pelvisM": 0.9228358864784241
+      },
+      {
+        "frame": 37,
+        "heading": 73.98806836835749,
+        "pairs": 0,
+        "soleM": -4.586763679981232e-08,
+        "pelvisM": 0.9230564832687378
+      },
+      {
+        "frame": 38,
+        "heading": 76.75373563531777,
+        "pairs": 0,
+        "soleM": -2.9802322387695312e-08,
+        "pelvisM": 0.9366307258605957
+      },
+      {
+        "frame": 39,
+        "heading": 79.12969058231573,
+        "pairs": 0,
+        "soleM": 4.854518920183182e-08,
+        "pelvisM": 0.9231514930725098
+      },
+      {
+        "frame": 40,
+        "heading": 81.46475529122931,
+        "pairs": 0,
+        "soleM": 6.6356733441352844e-09,
+        "pelvisM": 0.9235334992408752
+      },
+      {
+        "frame": 41,
+        "heading": 83.31482183325086,
+        "pairs": 0,
+        "soleM": 8.265487849712372e-09,
+        "pelvisM": 0.9237236976623535
+      },
+      {
+        "frame": 42,
+        "heading": 84.756043450146,
+        "pairs": 0,
+        "soleM": -2.444721758365631e-08,
+        "pelvisM": 0.9236440062522888
+      },
+      {
+        "frame": 43,
+        "heading": 85.72488984308865,
+        "pairs": 0,
+        "soleM": -5.180481821298599e-08,
+        "pelvisM": 0.9235984086990356
+      },
+      {
+        "frame": 44,
+        "heading": 86.54034224824294,
+        "pairs": 0,
+        "soleM": -7.2177499532699585e-09,
+        "pelvisM": 0.9237068295478821
+      },
+      {
+        "frame": 45,
+        "heading": 87.19816925219058,
+        "pairs": 0,
+        "soleM": 2.60770320892334e-08,
+        "pelvisM": 0.9236550331115723
+      },
+      {
+        "frame": 46,
+        "heading": 87.73145126369282,
+        "pairs": 0,
+        "soleM": 7.566995918750763e-09,
+        "pelvisM": 0.9234718680381775
+      },
+      {
+        "frame": 47,
+        "heading": 88.25821009111272,
+        "pairs": 0,
+        "soleM": 7.846392691135406e-08,
+        "pelvisM": 0.9233866333961487
+      },
+      {
+        "frame": 48,
+        "heading": 88.71376819681889,
+        "pairs": 0,
+        "soleM": -1.3969838619232178e-08,
+        "pelvisM": 0.9233022928237915
+      },
+      {
+        "frame": 49,
+        "heading": 89.09973250341132,
+        "pairs": 0,
+        "soleM": -3.329478204250336e-08,
+        "pelvisM": 0.9232808351516724
+      },
+      {
+        "frame": 50,
+        "heading": 89.33093663410203,
+        "pairs": 0,
+        "soleM": -8.89413058757782e-08,
+        "pelvisM": 0.9232814908027649
+      },
+      {
+        "frame": 51,
+        "heading": 89.47111673342495,
+        "pairs": 0,
+        "soleM": -7.28759914636612e-08,
+        "pelvisM": 0.9232322573661804
+      },
+      {
+        "frame": 52,
+        "heading": 89.62230694784803,
+        "pairs": 0,
+        "soleM": 9.313225746154785e-09,
+        "pelvisM": 0.923134446144104
+      },
+      {
+        "frame": 53,
+        "heading": 89.76018222508054,
+        "pairs": 0,
+        "soleM": 6.065238267183304e-08,
+        "pelvisM": 0.9230582118034363
+      },
+      {
+        "frame": 54,
+        "heading": 89.87893964209994,
+        "pairs": 0,
+        "soleM": 2.2351741790771484e-08,
+        "pelvisM": 0.9229829907417297
+      },
+      {
+        "frame": 55,
+        "heading": 89.94099535898708,
+        "pairs": 0,
+        "soleM": 2.0954757928848267e-08,
+        "pelvisM": 0.9229924082756042
+      },
+      {
+        "frame": 56,
+        "heading": 89.9999966734345,
+        "pairs": 0,
+        "soleM": -6.28642737865448e-08,
+        "pelvisM": 0.9230079650878906
+      }
+    ]
+  },
+  "uniformClearance": {
+    "derivativeErrorM": 2.998208754798251e-08,
+    "results": [
+      {
+        "capM": 0.015,
+        "maxAppliedM": 0.014910860165790673,
+        "medianAppliedM": 0.006002652402201014,
+        "constraintsSatisfied": 6653,
+        "totalConstraints": 7075,
+        "RB_CMU_Walk_07_04_Planted": {
+          "maxPairs": 0,
+          "medianPairs": 0.0,
+          "totalPairs": 0
+        },
+        "RB_Interact": {
+          "maxPairs": 0,
+          "medianPairs": 0,
+          "totalPairs": 0
+        },
+        "RB_Fixing_Kneeling": {
+          "maxPairs": 0,
+          "medianPairs": 0,
+          "totalPairs": 0
+        },
+        "RB_Idle_Loop": {
+          "maxPairs": 0,
+          "medianPairs": 0,
+          "totalPairs": 0
+        }
+      }
+    ]
+  },
+  "compile": {
+    "status": "pass",
+    "mdlSha256": "1cdf2db7513c93136ff81cb3efb284a172786af12c410de85d8f3074a068639a",
+    "bytes": 1258920,
+    "bones": 80,
+    "sequences": [
+      {
+        "index": 0,
+        "name": "idle",
+        "source": "Idle_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 1,
+        "name": "walk",
+        "source": "Walk_Loop",
+        "fps": 24.0,
+        "frames": 36,
+        "duration": 1.4583333333333333
+      },
+      {
+        "index": 2,
+        "name": "run",
+        "source": "Jog_Fwd_Loop",
+        "fps": 24.0,
+        "frames": 23,
+        "duration": 0.9166666666666666
+      },
+      {
+        "index": 3,
+        "name": "gesture",
+        "source": "Idle_Talking_Loop",
+        "fps": 24.0,
+        "frames": 71,
+        "duration": 2.9166666666666665
+      },
+      {
+        "index": 4,
+        "name": "crouch",
+        "source": "Crouch_Fwd_Loop",
+        "fps": 24.0,
+        "frames": 49,
+        "duration": 2.0
+      },
+      {
+        "index": 5,
+        "name": "crouch_idle",
+        "source": "Crouch_Idle_Loop",
+        "fps": 24.0,
+        "frames": 71,
+        "duration": 2.9166666666666665
+      },
+      {
+        "index": 6,
+        "name": "hop",
+        "source": "Jump_Start",
+        "fps": 24.0,
+        "frames": 33,
+        "duration": 1.3333333333333333
+      },
+      {
+        "index": 7,
+        "name": "leap",
+        "source": "Jump_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 8,
+        "name": "fall",
+        "source": "Jump_Loop",
+        "fps": 24.0,
+        "frames": 61,
+        "duration": 2.5
+      },
+      {
+        "index": 9,
+        "name": "land",
+        "source": "Jump_Land",
+        "fps": 24.0,
+        "frames": 31,
+        "duration": 1.25
+      },
+      {
+        "index": 10,
+        "name": "kneel",
+        "source": "Fixing_Kneeling",
+        "fps": 24.0,
+        "frames": 125,
+        "duration": 5.166666666666667
+      },
+      {
+        "index": 11,
+        "name": "work",
+        "source": "Interact",
+        "fps": 24.0,
+        "frames": 49,
+        "duration": 2.0
+      },
+      {
+        "index": 12,
+        "name": "listen",
+        "source": "Idle_Talking_Loop",
+        "fps": 24.0,
+        "frames": 71,
+        "duration": 2.9166666666666665
+      },
+      {
+        "index": 13,
+        "name": "turn",
+        "source": "Rocketbox_Female_Turn_90",
+        "fps": 24.0,
+        "frames": 57,
+        "duration": 2.3333333333333335
+      },
+      {
+        "index": 14,
+        "name": "sit",
+        "source": "Sitting_Idle_Loop",
+        "fps": 24.0,
+        "frames": 41,
+        "duration": 1.6666666666666667
+      },
+      {
+        "index": 15,
+        "name": "rise",
+        "source": "Sitting_Exit",
+        "fps": 24.0,
+        "frames": 25,
+        "duration": 1.0
+      },
+      {
+        "index": 16,
+        "name": "sitdown",
+        "source": "Sitting_Enter",
+        "fps": 24.0,
+        "frames": 32,
+        "duration": 1.2916666666666667
+      }
+    ],
+    "vertices": 4228,
+    "multiweightVertices": 1812,
+    "flags": "0xc0000000",
+    "bindPelvisUnits": 33.23844909667969,
+    "bodyParts": 3,
+    "textures": [
+      {
+        "name": "f152_opacity.tga",
+        "flags": 64,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "name": "f152_body.tga",
+        "flags": 0,
+        "width": 512,
+        "height": 512
+      },
+      {
+        "name": "f152_head.tga",
+        "flags": 0,
+        "width": 512,
+        "height": 512
+      }
+    ],
+    "compilerSha256": "7c571c144ec66506418db8fa8dcfab92fec6e3e4e12a851264db7e571091d1f1",
+    "turnDuration": 2.3333333333333335,
+    "note": "Actual weighted body and source retargeted animations; turn source Rocketbox_Female_Turn_90"
+  },
+  "policy": {
+    "status": "pass",
+    "originalSha256": "5db0116543be41afab85c3c3a493d883023572466b5b792fbd89bea33db969f3",
+    "bundleSha256": "965e07ecf3e5e6a591727a5f79cfa872729651b2667d0a47992fea62e3adabbe",
+    "delta": "Only explicit exact recorded female ration turn policy; no native engine change"
+  },
+  "baselineQaMap": "a269810c47be0e77412e39621e95bcbd3e71b89f0bd972469daca5507f3558e5",
+  "castManifestSha256": "32d3bfcfbaa335a42ed1ebc8fcf62e1236cb5910fd3349045e7f8b57f62fa83b",
+  "originalReleasedGuard": "Current v19 old four-role cast unchanged; only isolated candidate now.",
+  "nativeVisualFailure": {
+    "reportSha256": "af48669b5fe306a28e97162109a6e3775c74b050349f0774588cc11264885d94",
+    "archiveSha256": "d4255018998b06eae123c79cba71fbc9e16abbfb25fe5ceecc14d247486be526",
+    "observed": [
+      "jagged face/neck/arm/hand geometry",
+      "head hyperextension at turn"
+    ],
+    "workHeadPitchDeg": [
+      -14.5,
+      -14.0,
+      -14.5
+    ],
+    "directTurnHeadPitchDeg": [
+      68.7,
+      75.2,
+      68.7
+    ]
+  }
+}

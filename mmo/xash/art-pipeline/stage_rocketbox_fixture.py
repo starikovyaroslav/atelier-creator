@@ -23,10 +23,17 @@ if plant.exists():
  q=json.loads(plant.read_text());assert q['status']=='pass' and q['source']=='CMU 07_04 slow walk';motion='cmu-07-04-planted-v1';stride=round(q['nativeActorStrideM'],3)
 roleSource='Fire_Male_04'
 if (P/'source-role.json').exists():
- source=json.loads((P/'source-role.json').read_text());assert source['status']=='source-import-pass';roleSource=source['role'];assert roleSource in ('Construction_Male_04','Chef_Female_01','Security_Male_01')
- expected={'Construction_Male_04':'shift-ivo','Chef_Female_01':'shift-ration','Security_Male_01':'shift-guard'};assert role==expected[roleSource]
+ source=json.loads((P/'source-role.json').read_text());assert source['status']=='source-import-pass';roleSource=source['role'];assert roleSource in ('Construction_Male_04','Chef_Female_01','Security_Male_01','Medical_Female_01')
+ expected={'Construction_Male_04':'shift-ivo','Chef_Female_01':'shift-ration','Security_Male_01':'shift-guard','Medical_Female_01':'shift-ration'};assert role==expected[roleSource]
+turnMotion=turn.get('motion','cmu-69-17')
+if turnMotion=='rocketbox-female-left-90':
+ assert roleSource=='Medical_Female_01' and role=='shift-ration' and turn['sourceSHA']=='240d68bd4ef3ab65a7307256fb733b16bd66b8e2c0e6a437d412cd157e1096c9'
+ assert proof['sequences'][13]['source']=='Rocketbox_Female_Turn_90' and len(turn['heading'])==proof['sequences'][13]['frames']
+ assert all(row['pairs']==0 for row in turn['samples'])
+else:assert turnMotion=='cmu-69-17'
 old=next(x for x in rows if x['style']==role)
-rows[rows.index(old)]={'style':role,'hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':motion,'stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':'cmu-69-17','turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox '+roleSource+' MIT; '+('original industrial shader candidate' if styled else 'unstyled candidate only')}
+rows[rows.index(old)]={'style':role,'hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':motion,'stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':turnMotion,'turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox '+roleSource+' MIT; '+('original industrial shader candidate' if styled else 'unstyled candidate only')}
+if turnMotion=='rocketbox-female-left-90':next(x for x in rows if x['style']==role)['turnSourceSHA']=turn['sourceSHA']
 mp.write_text(json.dumps(rows,indent=2)+'\n');(cast/old['file']).unlink()
 invp=C/'shift-lab-manifest.json';inv=json.loads(invp.read_text())
 inv['changedFiles']={k:v for k,v in inv['changedFiles'].items() if (C/k).is_file()}

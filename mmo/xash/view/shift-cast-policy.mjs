@@ -22,7 +22,9 @@ export function validateCastBytes(item,bytes,{artCast=false}={}){
    return duration;
   });
  }
- if(weighted&&item.turnMotion==='cmu-69-17'){
+ if(weighted&&item.turnMotion&& !['cmu-69-17','rocketbox-female-left-90'].includes(item.turnMotion))throw Error('Неизвестный клип поворота');
+ if(weighted&&item.turnMotion==='rocketbox-female-left-90'&&(item.style!=='shift-ration'||item.turnSourceSHA!=='240d68bd4ef3ab65a7307256fb733b16bd66b8e2c0e6a437d412cd157e1096c9'))throw Error('Неверный источник поворота');
+ if(weighted&&['cmu-69-17','rocketbox-female-left-90'].includes(item.turnMotion)){
   const off=v.getInt32(168,true)+13*176;
   if(off<244||off+176>bytes.length)throw Error('Неверный указатель анимации поворота');
   const name=String.fromCharCode(...bytes.slice(off,off+32)).split('\0')[0];

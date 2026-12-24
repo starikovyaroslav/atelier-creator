@@ -16,3 +16,16 @@ normal vectors from height. 1024px stone/steel, 512px variations, quantized
 source. The approved visual concept is a separate review artifact;
 actual screenshots from the native BSP should be compared against it,
 not substituted by it.
+
+## R0 Arrakis · 24 Dec 2026
+
+`arrakis-worm-hide.jpg` and `arrakis-sand-ripples.jpg` are original generated
+Game material inputs. The former prompt requested orthographic seamless
+leathery chitin plates, dark grooves, grit, and muted warm umber, no creature
+silhouette/scene/text; the latter requested top-down fine wind-rippled beige
+sand without props or perspective. The built-in image generator produced the
+sources; converted to 1024px JPEG for version control. Not copied from a
+Dune game or film. `build_arrakis_worm.mjs` maps hide, derives darker maw/lip
+and ivory colour variants, encodes the bounded native studio meshes;
+`build_arrakis.py` derives the normal proxy and WAD/TGA for the sand. These
+are artist-designed albedo and approximate normals, not material scans.

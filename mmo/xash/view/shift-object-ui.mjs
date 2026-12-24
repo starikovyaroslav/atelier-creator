@@ -1,3 +1,4 @@
+import {evidenceHint} from './shift-evidence.mjs';
 import {evidenceUI} from './shift-evidence-ui.mjs';
 import {ObjectSession} from './shift-object-contract.mjs';
 const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
@@ -16,7 +17,7 @@ export function createObjectUI(action,onCommit,state){
   final.disabled=session.next?.verb!==terminal.verb;controls.append(final);
   card.dataset.objectSide=session.side;root.dataset.objectStep=String(session.history.length);
  }
- if(session.spec.kind==='compare'){feedback.textContent='Сопоставьте архивные записи с собранными источниками.';const details=el('details','shift-evidence-notes'),summary=el('summary','','Сверить с личным делом');details.append(summary,evidenceUI(state));root.append(details);}
+ if(session.spec.kind==='compare'){feedback.textContent='Сопоставьте архивные записи с собранными источниками.';const details=el('details','shift-evidence-notes'),summary=el('summary','','Сверить с личным делом');details.append(summary,evidenceUI(state));const hint=el('button','arrival-option','Подсказка'),hintText=el('p','shift-object-feedback');hint.type='button';hintText.setAttribute('aria-live','polite');let level=0;hint.onclick=()=>{hintText.textContent=evidenceHint(state,level);level++;if(level>=3)hint.disabled=true;};root.append(details,hint,hintText);}
  else feedback.textContent=session.spec.back.length?'Изучите номер документа и отметки на обороте.':'Изучите номер и заберите подтверждённую копию.';
  render();return{element:root,close:()=>session.close()};
 }

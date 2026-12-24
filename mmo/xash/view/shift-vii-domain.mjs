@@ -1,6 +1,7 @@
 // Working Shift VII domain for native object interaction. The authored graph
 // defines prerequisites; a runtime session supplies the native confirmation.
 // Isolated story save, never replace legacy Arrival/campaign saves in this lab.
+import {shiftEvidence} from './shift-evidence.mjs';
 import {verifyPanelProof} from './shift-panel-contract.mjs';
 import {requiresObjectProof,verifyObjectProof} from './shift-object-contract.mjs';
 import {ACTIONS,FACTS,SKILLS,PROJECTIONS} from '../design/shift-vii-contract.mjs';
@@ -19,6 +20,7 @@ function apply(st,e){
  if(e?.type!=='choice'||e.chapter!=='shift-vii')return false;
  const a=shiftAvailable(st,e.target).find(a=>a.id===e.action);
  if(!a||typeof e.target!=='string'||requiresObjectProof(a.id)&&!verifyObjectProof(a.id,e.proof)||a.id==='record-signal'&&!verifyPanelProof(e.proof))return false;
+ if(a.decision){const e=shiftEvidence(st);if(a.decision==='legal'&&!e.canSubmitLegal||a.decision==='witness'&&!e.canSubmitWitness)return false;}
  st.used[a.id]=true;st.facts=[...new Set([...st.facts,...a.facts])].sort();
  // Item records derive from single accepted actions; no secondary currency.
  for(const f of a.facts)if(['entrySlip','workerCopy','witnessCounterCopy','archiveCounterCopy','auditReceipt','permit','rationReceipt'].includes(f))st.items[f]=1;

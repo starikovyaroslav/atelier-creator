@@ -19,3 +19,11 @@ export function shiftEvidence(state){
  const corroborated=stamp.length>0&&identity.some(s=>counter.some(c=>c!==s));
  return {records,identity,stamp,counter,corroborated,missing:[...(!identity.length?['Номер наряда']:[]),...(!stamp.length?['Исходная печать']:[]),...(!counter.length?['Независимая отметка']:[])],canSubmitLegal:state.facts.includes('entrySlip')&&corroborated,canSubmitWitness:state.facts.includes('testimony')&&counter.length>0};
 }
+
+// Hints are explicit requests, not default solution text.
+export function evidenceHint(state,level){
+ const e=shiftEvidence(state);
+ const hints=['Сверьте номер наряда с личным делом.','Найдите исходную печать, а не более позднюю правку.'];
+ if(level===2){const stamp=e.records.find(r=>r.claims.includes('original-stamp'));return stamp?'Исходный источник: '+stamp.record:'Сначала найдите источник исходной печати.';}
+ return hints[Math.max(0,Math.min(1,level))];
+}

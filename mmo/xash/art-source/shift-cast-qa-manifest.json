@@ -1,0 +1,107 @@
+[
+  {
+    "style": "shift-clerk",
+    "hash": "1fcebc3894e9cd4f01d0",
+    "file": "a_1fcebc3894e9cd4f01d0.mdl",
+    "sha": "eb02346b3c093b68d95b7507f68b48540e7078b1843616bb15b767214c6286e8",
+    "stats": {
+      "triangles": 7988,
+      "parts": 4,
+      "vertices": 6625,
+      "textures": 8,
+      "bones": 17,
+      "sequences": 17
+    },
+    "bytes": 938776
+  },
+  {
+    "style": "shift-ivo",
+    "hash": "d299ac0ab949eb0fcb77",
+    "file": "a_d299ac0ab949eb0fcb77.mdl",
+    "sha": "99f6a01cbfcec1feee18eaf02af36261f6837671a9fb9d26a5f3f76920dfefb7",
+    "stats": {
+      "triangles": 8030,
+      "parts": 4,
+      "vertices": 5847,
+      "textures": 8,
+      "bones": 17,
+      "sequences": 17
+    },
+    "bytes": 919636
+  },
+  {
+    "style": "shift-witness",
+    "hash": "389450c3cfb2595d077e",
+    "file": "a_389450c3cfb2595d077e.mdl",
+    "sha": "05eba7d248f2c10daea743289e680dba2fdc9f3cf4aec82ef011d26b378a9c37",
+    "stats": {
+      "triangles": 8077,
+      "parts": 4,
+      "vertices": 5647,
+      "textures": 9,
+      "bones": 17,
+      "sequences": 17
+    },
+    "bytes": 982080
+  },
+  {
+    "style": "shift-rem",
+    "hash": "70e84a220e8e349ae550",
+    "file": "a_70e84a220e8e349ae550.mdl",
+    "sha": "b6aedba77d01415e6c9052b7d70af7de291f8876f38768a43e91ebe7181c81f1",
+    "stats": {
+      "triangles": 8726,
+      "parts": 4,
+      "vertices": 6549,
+      "textures": 8,
+      "bones": 17,
+      "sequences": 17
+    },
+    "bytes": 956036
+  },
+  {
+    "style": "shift-guard",
+    "hash": "e418ee3b75e39fb73428",
+    "file": "a_e418ee3b75e39fb73428.mdl",
+    "sha": "5071a4f3dcb2044e6a13a2d661dcf15db43be62c38e2a08080feb68870dbdcab",
+    "stats": {
+      "triangles": 7988,
+      "parts": 4,
+      "vertices": 5808,
+      "textures": 6,
+      "bones": 17,
+      "sequences": 17
+    },
+    "bytes": 784720
+  },
+  {
+    "style": "shift-resident",
+    "hash": "5316e433c3a343bf59c5",
+    "file": "a_5316e433c3a343bf59c5.mdl",
+    "sha": "5ff74d5439a49861c6d7ac4ba141db5eab7aa346dbd7fe44698dd78e869ccb2d",
+    "stats": {
+      "triangles": 8021,
+      "parts": 4,
+      "vertices": 5492,
+      "textures": 8,
+      "bones": 17,
+      "sequences": 17
+    },
+    "bytes": 910180
+  },
+  {
+    "style": "shift-ration",
+    "hash": "8cffa6807e22b18318ab",
+    "file": "a_8cffa6807e22b18318ab.mdl",
+    "sha": "5c13936912b814ad7923be3f553ca7e8510ec34a350b05a732e492a26cc113c5",
+    "stats": {
+      "triangles": 8089,
+      "parts": 4,
+      "vertices": 6045,
+      "textures": 9,
+      "bones": 17,
+      "sequences": 17
+    },
+    "bytes": 992732
+  }
+]

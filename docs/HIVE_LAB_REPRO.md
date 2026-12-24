@@ -59,3 +59,15 @@ generated binaries enter the game GitHub repo. The game remains singleplayer,
 and the native gate command is restricted to the specifically named story map
 and door. Test the gate collision before decision and opening after a durably
 committed domain decision, then traverse and complete the actual route.
+
+### Optional Shift art cast (internal R3 candidate)
+Serve a verified original Atelier distribution locally (only authorized
+editor assets). Copy the current npc-appearance.js to assets/v10 and freshly
+bundled model-export.js to xash/runtime in this independent bake directory.
+Run from repository root with HIVE_SHIFT_CAST=1, HIVE_AVATAR_OUTPUT set to a
+fresh directory, HIVE_ASSET_URL set to the local /xash/?solo=1&campaign=1,
+and CHROMIUM_PATH pointing at the installed headless browser:
+node mmo/xash/build_campaign_avatars.mjs
+The output includes seven Studio v10 MDLs and manifest (hashes checked at
+runtime). Pass --art --cast-dir <output> to build_shift_lab.py. Test using
+?shift-story=1&art-pass=1&cast=1&npc=1, not a published entry point.

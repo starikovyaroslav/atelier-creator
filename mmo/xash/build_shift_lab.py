@@ -17,12 +17,13 @@ from production_manifest import verify_manifest, digest
 
 ROOT=Path(__file__).resolve().parent
 
-def build(release, output, tools, native_sdk_build=None, art=False):
+def build(release, output, tools, native_sdk_build=None, art=False, cast_dir=None):
     release=release.resolve()
     output=output.resolve()
     tools=tools.resolve()
     if output.exists() or release==output or release in output.parents:
         raise ValueError('New independent lab directory required')
+    if cast_dir and not art:raise ValueError("Cast requires art pass")
     old=verify_manifest(release)
     subprocess.run(['node',str(ROOT/'bundle_runtime.mjs')],check=True)
     # Stage in a sibling directory; no partially generated output on failure.
@@ -58,6 +59,14 @@ def build(release, output, tools, native_sdk_build=None, art=False):
             shutil.copy2(art_bsp/'hive_shift_vii_art.bsp',dest/'hive_shift_vii_art.bsp')
             shutil.copytree(art_materials,dest/'materials')
             shutil.copytree(hero,dest/'hero')
+            if cast_dir:
+                cast=json.loads((cast_dir/'manifest.json').read_text())
+                expected={'shift-clerk','shift-ivo','shift-witness','shift-rem','shift-guard','shift-resident','shift-ration'}
+                if {m['style'] for m in cast}!=expected or len(cast)!=7:raise ValueError('Invalid Shift cast roster')
+                for m in cast:
+                    name=m['file'];p=cast_dir/name
+                    if name!='a_'+m['hash']+'.mdl' or Path(name).name!=name or not p.is_file() or p.stat().st_size>2**21 or p.read_bytes()[:8]!=b'IDST\x0a\x00\x00\x00' or digest(p)!=m['sha']:raise ValueError('Invalid Shift cast '+name)
+                shutil.copytree(cast_dir,dest/'cast')
         for p in (native/'hive_shift_vii_r1.bsp',story/'hive_shift_vii_story.bsp',motion/'hive_movement_lab.bsp'):
             shutil.copy2(p,dest/p.name)
         for p in (ROOT/'view/runtime/hive.js',ROOT/'view/runtime/model-export.js'):
@@ -72,6 +81,7 @@ def build(release, output, tools, native_sdk_build=None, art=False):
             shutil.copy2(ROOT/'view'/name,staging/'xash'/name)
         files=('xash/shift/hive_shift_vii_r1.bsp','xash/shift/hive_shift_vii_story.bsp','xash/shift/hive_movement_lab.bsp','xash/runtime/hive.js','xash/runtime/model-export.js','xash/campaign.css','xash/index.html')
         if art:files+=('xash/shift/hive_shift_vii_art.bsp',)+tuple(p.relative_to(staging).as_posix() for p in sorted(list((dest/'materials').glob('*'))+list((dest/'hero').glob('*'))))
+        if cast_dir:files+=tuple(p.relative_to(staging).as_posix() for p in sorted((dest/'cast').glob('*')))
         if native_sdk_build:files+=('xash/runtime/hive_client.wasm','xash/runtime/hive_arrival_server.wasm')
         files=files+tuple(p.relative_to(staging).as_posix() for p in sorted(list((dest/'panel').glob('*'))+list((dest/'ration').glob('*'))))
         report={'kind':'internal-native-QA-not-production','baseSourceCommit':old['sourceCommit'],
@@ -88,5 +98,6 @@ if __name__=='__main__':
     p.add_argument('--tools',required=True,type=Path)
     p.add_argument('--art',action='store_true',help='Include isolated R3 art-pass materials and BSP')
     p.add_argument('--native-sdk-build',type=Path,help='Pinned SDK build directory with the compiled Shift gate adapter')
+    p.add_argument('--cast-dir',type=Path,help='Verified prebaked seven-role Shift art cast')
     a=p.parse_args()
-    print(json.dumps(build(a.release,a.output,a.tools,a.native_sdk_build,a.art),indent=2))
+    print(json.dumps(build(a.release,a.output,a.tools,a.native_sdk_build,a.art,a.cast_dir),indent=2))

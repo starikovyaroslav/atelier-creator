@@ -37,3 +37,14 @@ test('model rig lowers arms and retains historical stable sequence indices',()=>
   }
  }
 });
+test('art cast maintains legacy ABI and authored work/listen/turn/sit transitions',()=>{
+ const geometry=[{positions:[-21,0,0,21,0,70,0,8,20],meshNames:['body','body','body']}];
+ const base=createRig(geometry),extended=createRig(geometry,{extended:true});
+ assert.deepEqual(extended.sequences.slice(0,11).map(s=>s.name),base.sequences.map(s=>s.name));
+ assert.deepEqual(extended.sequences.slice(11).map(s=>s.name),['work','listen','turn','sit','rise','sit_down']);
+ for(let b=0;b<extended.bones.length;b++)for(let c=0;c<6;c++){
+  for(const seq of extended.sequences.slice(11,15)){const f=extended.encodedChannel(seq,b,c);assert.equal(f.length,25);assert(Math.abs(f[0]-f.at(-1))<=1);assert(f.every(Number.isFinite));}
+  const idle=extended.encodedChannel(extended.sequences[0],b,c)[0],sit=extended.encodedChannel(extended.sequences[14],b,c)[0],rise=extended.encodedChannel(extended.sequences[15],b,c),down=extended.encodedChannel(extended.sequences[16],b,c);
+  assert(Math.abs(rise[0]-sit)<=1);assert(Math.abs(rise.at(-1)-idle)<=1);assert(Math.abs(down[0]-idle)<=1);assert(Math.abs(down.at(-1)-sit)<=1);
+ }
+});

@@ -101,3 +101,24 @@ uniformly bright and stone-dominant. Before final R3 visual acceptance:
   in atmosphere is attainable; AAA asset density/lighting fidelity is not
   guaranteed in Xash. If GPU/visual acceptance fails, compare same scene
   in the agreed alternative engine spike before requesting migration.
+
+### E1 comparable renderer evidence
+Reference scene: actual plaza at ground-player x≈0,z≈15 looking at registry
+(native yaw 90), same 1920×1080 and 2560×1440 buffers, eight-player/cast
+inventory with seven living NPCs, 16 materials, fixtures/haze/shafts. Forty
+seconds: 20s effects on, 20s effects off at unchanged world eye. Record actual
+GPU vendor/renderer, RAF mean/p95/max, frame count and coarse heap. Software
+SwiftShader results are explicitly not desktop GPU evidence. User RTX 4060
+or comparable real GPU required for target p95; rendering details and
+reference density acceptance assessed from actual captures, not a concept.
+
+### Original title-menu illustration
+shift-title-v1.webp is an original generated title illustration (built-in
+image generation, not an engine frame) created after the owner's atmosphere
+references. 1672×941, compressed WebP 177,036 bytes, SHA256
+4ddfd9deda41e7c582bf11b044c8324c30b5220174936d68857858dc622ad380.
+Wide industrial cathedral, dark left reserved for HTML menu, original
+ventilation machinery and tiny worker only for scale, cold shafts/warm
+service lights; no external franchise logos, images or recordings. Use
+only on the title overlay, never as a screenshot or substitute for
+native reference gate / GPU benchmark.

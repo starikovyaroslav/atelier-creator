@@ -53,6 +53,7 @@ def build(release, output, tools, native_sdk_build=None, art=False, cast_dir=Non
         (staging/'hive-build-manifest.json').unlink()
         dest=staging/'xash/shift'
         dest.mkdir(exist_ok=True)
+        shutil.copy2(ROOT/'art-source/shift-title-v1.webp',dest/'shift-title-v1.webp')
         shutil.copytree(panel,dest/'panel')
         shutil.copytree(ration,dest/'ration')
         if art:
@@ -79,7 +80,7 @@ def build(release, output, tools, native_sdk_build=None, art=False, cast_dir=Non
                 shutil.copy2(binary,staging/'xash/runtime'/name)
         for name in ('campaign.css','index.html'):
             shutil.copy2(ROOT/'view'/name,staging/'xash'/name)
-        files=('xash/shift/hive_shift_vii_r1.bsp','xash/shift/hive_shift_vii_story.bsp','xash/shift/hive_movement_lab.bsp','xash/runtime/hive.js','xash/runtime/model-export.js','xash/campaign.css','xash/index.html')
+        files=('xash/shift/shift-title-v1.webp','xash/shift/hive_shift_vii_r1.bsp','xash/shift/hive_shift_vii_story.bsp','xash/shift/hive_movement_lab.bsp','xash/runtime/hive.js','xash/runtime/model-export.js','xash/campaign.css','xash/index.html')
         if art:files+=('xash/shift/hive_shift_vii_art.bsp',)+tuple(p.relative_to(staging).as_posix() for p in sorted(list((dest/'materials').glob('*'))+list((dest/'hero').glob('*'))))
         if cast_dir:files+=tuple(p.relative_to(staging).as_posix() for p in sorted((dest/'cast').glob('*')))
         if native_sdk_build:files+=('xash/runtime/hive_client.wasm','xash/runtime/hive_arrival_server.wasm')

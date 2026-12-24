@@ -295,8 +295,8 @@ body.shift-intro-loading .arrival-skip{pointer-events:auto;z-index:100}
 .shift-consequence-overlay .arrival-intro-caption{position:static;transform:none;margin:0 0 10px;text-align:center;font-size:clamp(16px,1.2vw,22px);line-height:1.45}
 .shift-consequence-overlay .arrival-skip{position:static;display:block;margin-left:auto}
 /* R4.04 opt-in desktop presentation, no mock game view. */
-body.shift-production #launch{background:radial-gradient(ellipse at 73% 25%,#34413f55,transparent 55%),linear-gradient(118deg,#080e12 0%,#111b21 65%,#090d10 100%);justify-content:flex-start;padding:clamp(28px,8vw,120px)}
-body.shift-production #launch .panel{width:min(520px,94vw);max-width:100%;border:0;border-left:2px solid #9b855b;background:#10181ce8;box-shadow:none;border-radius:0;padding:clamp(22px,3vw,42px);max-height:calc(100vh - 48px);overflow:auto}
+body.shift-production #launch{background:linear-gradient(90deg,#080e12dd 0%,#080e12b5 31%,#0a121219 60%,transparent 100%),url('/xash/shift/shift-title-v1.webp') center right/cover no-repeat,#0d1519;justify-content:flex-start;padding:clamp(28px,8vw,120px)}
+body.shift-production #launch .panel{width:min(520px,94vw);max-width:100%;border:0;border-left:2px solid #9b855b;background:#10181cd9;box-shadow:15px 0 60px #080e1260;border-radius:0;padding:clamp(22px,3vw,42px);max-height:calc(100vh - 48px);overflow:auto}
 body.shift-production #launch h1{font:750 clamp(60px,8vw,112px)/.95 system-ui,sans-serif;letter-spacing:.05em;color:#f1dfb8;margin:18px 0 0}
 .shift-title-sub{font:500 clamp(17px,2vw,24px) system-ui;letter-spacing:.22em;color:#bca778;margin:10px 0 22px}
 .shift-title-save{font-size:12px;color:#a9c9c5;border-top:1px solid #786e54;padding-top:10px}

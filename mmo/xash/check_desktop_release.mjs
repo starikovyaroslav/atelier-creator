@@ -18,7 +18,12 @@ try{
  await p.locator('.fps-capture').click();await p.waitForFunction(()=>document.pointerLockElement===document.querySelector('canvas'),{},{timeout:20000});
  const before=await p.evaluate(()=>document.body.dataset.labPose.split(',').map(Number));await p.keyboard.down('w');await p.waitForTimeout(400);await p.keyboard.up('w');await p.waitForTimeout(250);
  const after=await p.evaluate(()=>document.body.dataset.labPose.split(',').map(Number));assert(Math.hypot(after[0]-before[0],after[1]-before[1])>5);
- await shot('first-person-desktop');await p.keyboard.press('i');await p.locator('.arrival-journal:not([hidden])').waitFor();await shot('journal-desktop');await p.keyboard.press('Escape');await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await p.locator('#fullscreen').click();await p.waitForFunction(()=>!document.fullscreenElement,{},{timeout:15000});
+ await shot('first-person-desktop');
+ // Native start yaw faces the checkpoint; take an actual close first-person
+ // resident frame before opening any dialogue, with a bounded key hold.
+ await p.keyboard.down('w');try{await p.waitForFunction(()=>{const a=document.body.dataset.labPose.split(',').map(Number);return a[1]>=-175;},{},{timeout:45000});}finally{await p.keyboard.up('w');}
+ await p.waitForTimeout(300);await p.waitForFunction(()=>document.body.dataset.arrivalTarget==='clerk',{},{timeout:10000});await shot('resident-closeup');
+ await p.keyboard.press('i');await p.locator('.arrival-journal:not([hidden])').waitFor();await shot('journal-desktop');await p.keyboard.press('Escape');await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await p.locator('#fullscreen').click();await p.waitForFunction(()=>!document.fullscreenElement,{},{timeout:15000});
  const rendering=await p.evaluate(()=>({canvas:[document.querySelector('canvas').width,document.querySelector('canvas').height],screen:[innerWidth,innerHeight],native:document.body.dataset.enginePerf,bootstrap:document.body.dataset.bootstrap}));
  assert.equal(rendering.bootstrap,'original');assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);
  await writeFile(out+'/report.json',JSON.stringify({status:'pass',rendering,movement:Math.hypot(after[0]-before[0],after[1]-before[1]),fullscreen:true,errors,external,sockets},null,2));

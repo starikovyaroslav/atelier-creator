@@ -1066,3 +1066,15 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   publishing; active owner-only Site still v13, archived rollback
   version verified. Wait for current v23 Hive chain & direct/skip replay;
   correct any reproducible issue, use current exact package only.
+- v23 alternative-chain first run verified native Tithe protocol bonus,
+  live Observation training, official choice without Sari, real transition
+  to Vox, cinematic skip, dynamic normal-lit scenes, repaired relay, no
+  optional filter, official Vox report and native transition to Verdict.
+  Automated diagonal path hit real pillar/pew (collision correct); revised
+  route via explicit southern gallery corridor and central aisle. Preserve
+  prior native screenshots; replay exact v23, not a changed game. Current
+  tests stage/record actual checkpoint receipts after each interaction.
+- Desktop 1280×720 smoke and full native Arrival witness/legal (mechanic)
+  queued sequentially after current v23 chain/second Arrakis, never in
+  parallel. These are software-rendered checks, not a real desktop GPU
+  performance claim. Candidate game bytes have not changed.

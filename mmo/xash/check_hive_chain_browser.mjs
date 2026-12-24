@@ -30,7 +30,7 @@ async function use(id,label,answers=[],final=false){
  await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:30000});
  console.log('interaction',layout.zoneId,id,await pose());await shot(layout.zoneId+'-'+id);
  await p.getByRole('button',{name:label,exact:true}).click();for(const a of answers)await p.getByRole('button',{name:a,exact:true}).click();
- if(!final){await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();}
+ if(!final){await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();}const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.production.v1')));await writeFile(out+'/checkpoint.json',JSON.stringify(saved,null,2));
 }
 async function start(map,fromTransition=false){
  layout=map;targets=Object.fromEntries(layout.interactions.map(t=>[t.id,t.position]));
@@ -81,8 +81,8 @@ try{
  await use('freight-lift','Войти в зал распределения',[],true);
  await start(verdictLayout,true);
  await use('docket','Изучить последствия трёх решений');
- await walkTo(0,15*-36);await walkTo(-11*36,15*-36);await walkTo(-11*36,-3*36);await use('raven','Выслушать префекта');
- await walkTo(-13*36,-8*36);await walkTo(13*36,-8*36);await use('ivo','Выслушать жителей');
+ await walkTo(0,-18*36);await walkTo(-11*36,-18*36);await walkTo(-11*36,-3*36);await use('raven','Выслушать префекта');
+ await walkTo(-11*36,-3*36);await walkTo(-11*36,2*36);await walkTo(11*36,2*36);await walkTo(11*36,-3*36);await use('ivo','Выслушать жителей');
  await use('allocation','Сверить остаток провизии',['34']);if(process.env.HIVE_LATER_SKILLS==='1')await use('allocation','Наблюдательность · Перепроверить скрытый резерв',['34']);
  await walkTo(0,4*36);await use('council',process.env.HIVE_FULL_CHAIN==='1'?'Передать контроль жителям':'Подписать прозрачный компромисс');
  await walkTo(4*36,11*36);await walkTo(4*36,19*36);await use('threshold','Посмотреть, что изменилось',[],true);

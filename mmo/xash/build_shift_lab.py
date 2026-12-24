@@ -16,7 +16,7 @@ from production_manifest import verify_manifest, digest
 
 ROOT=Path(__file__).resolve().parent
 
-def build(release, output, tools, native_sdk_build=None):
+def build(release, output, tools, native_sdk_build=None, art=False):
     release=release.resolve()
     output=output.resolve()
     tools=tools.resolve()
@@ -36,6 +36,12 @@ def build(release, output, tools, native_sdk_build=None):
         compile_map(native,tools)
         generate(story,release/'xash/atrium/materials',True)
         compile_map(story,tools,True)
+        if art:
+            from shift_materials import generate as generate_materials
+            art_materials=Path(tmp)/'art-materials';art_bsp=Path(tmp)/'art-bsp'
+            generate_materials(art_materials)
+            generate(art_bsp,art_materials,True,True)
+            compile_map(art_bsp,tools,True,True)
         movement(motion,native/'shift-vii.wad',tools)
         import os
         subprocess.run(['node',str(ROOT/'build_shift_panel.mjs')],cwd=ROOT.parent.parent,env={**os.environ,'HIVE_SHIFT_PANEL_OUT':str(panel)},check=True)
@@ -47,6 +53,9 @@ def build(release, output, tools, native_sdk_build=None):
         dest.mkdir(exist_ok=True)
         shutil.copytree(panel,dest/'panel')
         shutil.copytree(ration,dest/'ration')
+        if art:
+            shutil.copy2(art_bsp/'hive_shift_vii_art.bsp',dest/'hive_shift_vii_art.bsp')
+            shutil.copytree(art_materials,dest/'materials')
         for p in (native/'hive_shift_vii_r1.bsp',story/'hive_shift_vii_story.bsp',motion/'hive_movement_lab.bsp'):
             shutil.copy2(p,dest/p.name)
         for p in (ROOT/'view/runtime/hive.js',ROOT/'view/runtime/model-export.js'):
@@ -60,6 +69,7 @@ def build(release, output, tools, native_sdk_build=None):
         for name in ('campaign.css','index.html'):
             shutil.copy2(ROOT/'view'/name,staging/'xash'/name)
         files=('xash/shift/hive_shift_vii_r1.bsp','xash/shift/hive_shift_vii_story.bsp','xash/shift/hive_movement_lab.bsp','xash/runtime/hive.js','xash/runtime/model-export.js','xash/campaign.css','xash/index.html')
+        if art:files+=('xash/shift/hive_shift_vii_art.bsp',)+tuple(p.relative_to(staging).as_posix() for p in sorted((dest/'materials').glob('*')))
         if native_sdk_build:files+=('xash/runtime/hive_client.wasm','xash/runtime/hive_arrival_server.wasm')
         files=files+tuple(p.relative_to(staging).as_posix() for p in sorted(list((dest/'panel').glob('*'))+list((dest/'ration').glob('*'))))
         report={'kind':'internal-native-QA-not-production','baseSourceCommit':old['sourceCommit'],
@@ -74,6 +84,7 @@ if __name__=='__main__':
     p.add_argument('--release',required=True,type=Path)
     p.add_argument('--output',required=True,type=Path)
     p.add_argument('--tools',required=True,type=Path)
+    p.add_argument('--art',action='store_true',help='Include isolated R3 art-pass materials and BSP')
     p.add_argument('--native-sdk-build',type=Path,help='Pinned SDK build directory with the compiled Shift gate adapter')
     a=p.parse_args()
-    print(json.dumps(build(a.release,a.output,a.tools,a.native_sdk_build),indent=2))
+    print(json.dumps(build(a.release,a.output,a.tools,a.native_sdk_build,a.art),indent=2))

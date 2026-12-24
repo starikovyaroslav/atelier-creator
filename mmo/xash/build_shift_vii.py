@@ -12,12 +12,12 @@ from build_material_lab import miptex
 ROOT=Path(__file__).resolve().parent
 LAYOUT=ROOT/'view/shift-vii-layout.json'
 MATS=('AT_STONE','AT_STEEL','AT_FLOOR','AT_PAINT','AT_BRASS','AT_LIGHT','AT_COOL','AT_RAIL')
-def generate(out,materials,story=False):
+def generate(out,materials,story=False,art=False):
     subprocess.run(['node',str(ROOT/'validate_zone.mjs'),str(LAYOUT)],check=True)
-    l=json.loads(LAYOUT.read_text());map_name="hive_shift_vii_story" if story else l["map"];out.mkdir(parents=True,exist_ok=True)
+    l=json.loads(LAYOUT.read_text());map_name="hive_shift_vii_art" if art else "hive_shift_vii_story" if story else l["map"];out.mkdir(parents=True,exist_ok=True)
     declared=json.loads((materials/'manifest.json').read_text());hashes={f['name']:f['sha256'] for entry in declared for f in entry['files']}
     chunks=[];entries=[];pos=12
-    for name in MATS:
+    for name in (MATS+('AT_RIB','AT_ARCHIVE','AT_SERVICE','AT_MARK') if art else MATS):
         p=materials/(name+'.tga');raw=p.read_bytes()
         if hashlib.sha256(raw).hexdigest()!=hashes[p.name]:raise ValueError('Unverified material '+name)
         data=miptex(name,Image.open(p).convert('RGB'));chunks.append(data);entries.append(pack('<iiiBBH16s',pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
@@ -61,16 +61,69 @@ def generate(out,materials,story=False):
     B([-2.45,2.45],[-7.7,-7.4],[3.15,3.5],'AT_LIGHT')
     # End threshold, no misleading route beyond shell.
     B([-3,3],[-27.7,-27.1],[0,5.3],'AT_STEEL');B([-3,3],[-27.1,-26.9],[5.0,5.3],'AT_LIGHT')
+    detail=[]
+    if art:
+        # Detail brushes retain authored physical geometry but do not
+        # split the structural VIS portal tree.
+        def B(x,z,y,mat='AT_STONE'):detail.append(brush(x,z,y,mat))
+        # Outer wall-integrated buttresses, layered trim and high roof ribs.
+        # Preserve the two side openings and every validated floor lane.
+        for side in (-1,1):
+            def xx(a,b):return [a,b] if side>0 else [-b,-a]
+            for z in (-6.6,2.1,4.8,12.6,21.7):
+                B(xx(6.35,6.8),[z-.35,z+.35],[0,8.4],'AT_RIB')
+                B(xx(6.16,6.8),[z-.50,z+.50],[0,.7],'AT_STEEL')
+                B(xx(6.18,6.8),[z-.46,z+.46],[5.7,6.1],'AT_BRASS')
+                B(xx(6.12,6.8),[z-.53,z+.53],[8.1,8.6],'AT_RIB')
+            for za,zb in [(-7.6,-5.4),(-1.5,6.8),(11.3,16.8),(21,23.7)]:
+                B(xx(6.65,6.8),[za,zb],[1.0,1.16],'AT_BRASS')
+                B(xx(6.56,6.8),[za,zb],[5.3,5.45],'AT_RIB')
+            for z in (10,15.5,24):
+                B(xx(6.45,6.8),[z-.25,z+.25],[6.6,10.9],'AT_STEEL')
+        for z in (-4.5,6.1,13.9):
+            detail.extend(arch(z+.53,[(-6.25,6.2),(-5.35,9.35),(-2.75,12.15),(0,14.25),(2.75,12.15),(5.35,9.35),(6.25,6.2)],.62,.34,'AT_RIB'))
+        for x in (-3.8,3.8):B([x-.16,x+.16],[-5.0,20],[11.6,12.0],'AT_RIB')
+        # Public archive: coppergrey rail accents, upper inset records bays and
+        # repeatable storage alcoves along the outer wall, never across stairs.
+        for z in (-5.8,-3.8,-1.8,4.6,10.8,15.0,20.5):
+            B([-17.8,-17.35],[z-.40,z+.40],[0,6.4],'AT_ARCHIVE')
+            B([-17.65,-17.30],[z-.48,z+.48],[3.3,3.53],'AT_BRASS')
+        for za,zb in [(-6.5,-4.5),(-4.1,-2.2)]:
+            B([-17.8,-16.9],[za,zb],[3.02,5.8],'AT_ARCHIVE')
+            for y in (3.45,4.35,5.25):
+                B([-17.8,-16.82],[za,zb],[y,y+.09],'AT_STEEL')
+        # Service aisles: conduit housings and mechanical wall vents.
+        for z in (-5.8,-2.8,3.5,7.8,12,17,22):
+            B([17.4,18],[z-.4,z+.4],[0,6.7],'AT_SERVICE')
+            B([17.22,17.52],[z-.55,z+.55],[2.3,2.55],'AT_MARK')
+        for y in (4.7,5.2,5.75):B([17.18,17.42],[-6.8,23],[y,y+.16],'AT_RAIL')
+        for za,zb in [(-5.9,-3.8),(9.8,13.6),(18.2,22.4)]:
+            B([17.18,17.4],[za,zb],[.65,2.0],'AT_SERVICE')
+        # High frame and lintel over the same physical ration gate.
+        B([-3.05,-2.5],[-7.7,-7.42],[0,5.3],'AT_RIB')
+        B([2.5,3.05],[-7.7,-7.42],[0,5.3],'AT_RIB')
+        B([-3.1,3.1],[-7.7,-7.39],[3.6,4.15],'AT_BRASS')
+        B([-2.8,2.8],[-7.72,-7.38],[4.16,4.44],'AT_RIB')
+        # Occupied ration hall. Wall chambers and overhead beams stay outside
+        # the route and counter clearance, not clutter under the player's feet.
+        for z in (-12.4,-17.2,-22.3):
+            B([-17.8,-17.3],[z-.55,z+.55],[0,7.5],'AT_RIB')
+            B([17.3,17.8],[z-.55,z+.55],[0,7.5],'AT_RIB')
+            B([-17.8,17.8],[z-.24,z+.24],[7.5,8.05],'AT_STEEL')
+        for x in (-4.2,4.2):B([x-.25,x+.25],[-27.0,-26.7],[0,5.8],'AT_RIB')
     world.append('}')
+    if detail:world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"',*detail,'}']
     # One development gate only; replacing the button with verified narrative
     # release is R1.04/R1.09. The production Site never serves this lab candidate.
-    gate="hive_shift_story_gate" if story else l['devGate']['target'];world+=['{','"classname" "func_door"','"targetname" "'+gate+'"','"angle" "-1"','"speed" "96"','"wait" "-1"','"lip" "0"',brush([-2.1,2.1],[-8.5,-7.9],[0,3.1],'AT_STEEL'),'}']
-    if not story:world+=['{','"classname" "func_button"','"target" "'+gate+'"','"spawnflags" "1"','"wait" "-1"',brush([2.9,3.5],[-7.85,-7.5],[1.1,2.0],'AT_LIGHT'),'}']
+    gate="hive_shift_story_gate" if (story or art) else l['devGate']['target'];world+=['{','"classname" "func_door"','"targetname" "'+gate+'"','"angle" "-1"','"speed" "96"','"wait" "-1"','"lip" "0"',brush([-2.1,2.1],[-8.5,-7.9],[0,3.1],'AT_STEEL'),'}']
+    if not (story or art):world+=['{','"classname" "func_button"','"target" "'+gate+'"','"spawnflags" "1"','"wait" "-1"',brush([2.9,3.5],[-7.85,-7.5],[1.1,2.0],'AT_LIGHT'),'}']
     x,y,z=l['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
-    for x,z,y,c,p in [(0,21,6,'240 194 129',600),(0,10,10,'255 192 120',730),(0,0,10,'242 200 138',740),(-13,13,4,'181 222 222',430),(-13,3,7,'150 205 228',450),(-12,-3,7,'150 202 230',420),(12,12,5,'255 180 105',430),(14,-3,4,'155 218 196',420),(0,-12,6,'233 190 119',540),(0,-23,5,'157 207 225',510),(-4,-15,4,'238 192 116',320)]:
+    lights=[(0,21,6,'240 194 129',600),(0,10,10,'255 192 120',730),(0,0,10,'242 200 138',740),(-13,13,4,'181 222 222',430),(-13,3,7,'150 205 228',450),(-12,-3,7,'150 202 230',420),(12,12,5,'255 180 105',430),(14,-3,4,'155 218 196',420),(0,-12,6,'233 190 119',540),(0,-23,5,'157 207 225',510),(-4,-15,4,'238 192 116',320)]
+    if art:lights=[(0,21,5,'217 202 159',650),(0,12,9,'222 209 181',650),(0,2,5.8,'255 203 131',920),(-5,4,5.3,'226 176 106',440),(5,4,5.3,'220 177 112',420),(-13,13,4,'164 209 205',540),(-13,3,7,'151 208 194',660),(-13,-3,7,'170 217 204',560),(12,12,4.4,'147 206 218',580),(14,-3,3.8,'139 214 195',710),(0,-6,5.4,'220 174 102',450),(0,-12,6,'218 187 146',520),(-4,-15,4,'252 210 140',760),(0,-23,5,'151 193 202',430)]
+    for x,z,y,c,p in lights:
         world.append(entity('light',origin=' '.join(map(str,point(x,z,y))),_light=f'{c} {p}'))
     (out/(map_name+'.map')).write_text('\n'.join(world)+'\n',encoding='ascii');(out/'shift-vii-layout.json').write_text(json.dumps(l,indent=2,ensure_ascii=False)+'\n')
-def compile_map(out,tools,story=False):
-    for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_story.map' if story else 'hive_shift_vii_r1.map'],cwd=out,check=True)
+def compile_map(out,tools,story=False,art=False):
+    for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_art.map' if art else 'hive_shift_vii_story.map' if story else 'hive_shift_vii_r1.map'],cwd=out,check=True)
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story);compile_map(a.output,a.tools,a.story)
+    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art);compile_map(a.output,a.tools,a.story,a.art)

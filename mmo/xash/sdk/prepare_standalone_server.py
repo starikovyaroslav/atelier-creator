@@ -46,6 +46,8 @@ if __name__=='__main__':
     if 'FStrEq(STRING(gpGlobals->mapname),"hive_shift_vii_story")' not in txt:
         if txt.count(end)!=1:raise ValueError('Unexpected original-data map allowlist')
         txt=txt.replace(end,'FStrEq(STRING(gpGlobals->mapname),"arrakis_basin") || FStrEq(STRING(gpGlobals->mapname),"hive_shift_vii_r1") || FStrEq(STRING(gpGlobals->mapname),"hive_shift_vii_story") || FStrEq(STRING(gpGlobals->mapname),"hive_movement_lab"));')
+    if 'FStrEq(STRING(gpGlobals->mapname),"hive_shift_vii_art")' not in txt:
+        txt=txt.replace('FStrEq(STRING(gpGlobals->mapname),"hive_shift_vii_story")','FStrEq(STRING(gpGlobals->mapname),"hive_shift_vii_story") || FStrEq(STRING(gpGlobals->mapname),"hive_shift_vii_art")')
     telemetry='ALERT(at_console,"HIVE_ORIGINAL_BOOTSTRAP_NATIVE\\n");'
     if '#if defined(__EMSCRIPTEN__)\n        printf("HIVE_ORIGINAL_BOOTSTRAP_NATIVE' not in txt:
         if txt.count(telemetry)!=1:raise ValueError('Unexpected bootstrap telemetry')

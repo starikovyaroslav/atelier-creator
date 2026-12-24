@@ -13,7 +13,7 @@ BLOCK='''\tif( FStrEq( pcmd, "hive_shift_gate_open" ) )
 \t{
 \t\tif( gpGlobals->maxClients == 1 && g_pGameRules &&
 \t\t\t!g_pGameRules->IsMultiplayer() &&
-\t\t\tFStrEq( STRING( gpGlobals->mapname ), "hive_shift_vii_story" ))
+\t\t\t(FStrEq( STRING( gpGlobals->mapname ), "hive_shift_vii_story" ) || FStrEq( STRING( gpGlobals->mapname ), "hive_shift_vii_art" )))
 \t\t{
 \t\t\tCBaseEntity *gate = UTIL_FindEntityByTargetname( NULL, "hive_shift_story_gate" );
 \t\t\tCBaseEntity *player = CBaseEntity::Instance( pEntity );
@@ -37,6 +37,9 @@ if __name__=='__main__':
     if subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()!=PIN:raise ValueError('Unexpected SDK revision')
     path=root/'dlls/client.cpp';text=path.read_text()
     if BLOCK not in text:
+        legacy=BLOCK.replace('(FStrEq( STRING( gpGlobals->mapname ), "hive_shift_vii_story" ) || FStrEq( STRING( gpGlobals->mapname ), "hive_shift_vii_art" )))','FStrEq( STRING( gpGlobals->mapname ), "hive_shift_vii_story" ))')
+        if legacy in text:
+            path.write_text(text.replace(legacy,BLOCK));print('Updated Shift VII art map whitelist.');raise SystemExit(0)
         if text.count(NEEDLE)!=1:raise ValueError('First install pinned Arrival server adapter')
         path.write_text(text.replace(NEEDLE,BLOCK+NEEDLE))
     print('Local Shift VII named story gate adapter installed.')

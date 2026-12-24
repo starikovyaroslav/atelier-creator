@@ -22,11 +22,12 @@ const approachYaw=(current,target,dt)=>current+Math.max(-dt*2.4,Math.min(dt*2.4,
 const link=(a,b)=>[a,b].sort().join(':');
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 export class ShiftNpcBrain{
- constructor(specs=SHIFT_NPCS){this.art=specs===SHIFT_ART_NPCS;this.time=0;this.gateOpen=false;this.decision=null;this.memory={};this.rationGranted=false;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:this.art?(stationYaw[s.start]??0):0,speed:0,position:{...shiftNode(s.start)}}));}
+ constructor(specs=SHIFT_NPCS){this.art=specs===SHIFT_ART_NPCS;this.time=0;this.gateOpen=false;this.decision=null;this.memory={};this.rationGranted=false;this.caseReady=false;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:this.art?(stationYaw[s.start]??0):0,speed:0,position:{...shiftNode(s.start)}}));}
  setDecision(decision,gateOpen){this.decision=['legal','witness'].includes(decision)?decision:null;this.gateOpen=Boolean(gateOpen);}
+ setCaseReady(value){this.caseReady=!!value;}
  setSocial(memory,rationGranted=false){this.memory=memory??{};this.rationGranted=Boolean(rationGranted);}
  freeze(id,value=true,look=null){const actor=this.actors.find(a=>a.id===id);if(actor){actor.frozen=value;if(value&&look&&Math.hypot(look.x-actor.position.x,look.z-actor.position.z)>.01){const yaw=face(actor.position,look);if(this.art)actor.lookYaw=yaw;else actor.yaw=yaw;}else if(!value)actor.lookYaw=null;}}
- target(a){if(a.id==='worker'&&this.decision==='witness'&&this.gateOpen)return{node:'ration',state:this.rationGranted?'served':'admitted'};if(a.id==='worker'&&this.decision==='legal')return{node:'worker',state:'waiting-denied'};if(a.id==='guard'&&this.gateOpen)return{node:'guard-post',state:this.memory.guard?.suspicion>0?'watching':'guard-open'};if(a.id==='queue-resident'&&this.memory[a.id]?.events?.some(e=>e.action==='legal'||e.action==='witness'))return{node:'queue',state:this.memory[a.id].trust>0?'relieved':'waiting-denied'};if(a.id==='ration-keeper'&&this.gateOpen)return{node:'ration-desk',state:this.rationGranted?'serve':'work'};const t=this.time%120;return a.spec.plan.filter(x=>x.at<=t).at(-1)??a.spec.plan[0];}
+ target(a){if(a.id==='clerk'&&this.caseReady)return{node:'clerk',state:'work'};if(a.id==='worker'&&this.decision==='witness'&&this.gateOpen)return{node:'ration',state:this.rationGranted?'served':'admitted'};if(a.id==='worker'&&this.decision==='legal')return{node:'worker',state:'waiting-denied'};if(a.id==='guard'&&this.gateOpen)return{node:'guard-post',state:this.memory.guard?.suspicion>0?'watching':'guard-open'};if(a.id==='queue-resident'&&this.memory[a.id]?.events?.some(e=>e.action==='legal'||e.action==='witness'))return{node:'queue',state:this.memory[a.id].trust>0?'relieved':'waiting-denied'};if(a.id==='ration-keeper'&&this.gateOpen)return{node:'ration-desk',state:this.rationGranted?'serve':'work'};const t=this.time%120;return a.spec.plan.filter(x=>x.at<=t).at(-1)??a.spec.plan[0];}
  occupied(id,self){return this.actors.filter(a=>a!==self&&(a.node===id||a.next===id)).length;}
  edgeUsed(from,to,self){return this.actors.some(a=>a!==self&&a.next&&link(a.node,a.next)===link(from,to));}
  tick(dt,{paused=false,player=null}={}){
@@ -35,6 +36,15 @@ export class ShiftNpcBrain{
   for(const a of this.actors){
    if(a.frozen){a.state='talk';a.speed=0;if(this.art&&Number.isFinite(a.lookYaw))a.yaw=approachYaw(a.yaw,a.lookYaw,dt);continue;}
    const desired=this.target(a);
+   // When the evidence is complete, the registrar returns to the physical
+   // desk instead of making the player chase a scheduled queue inspection.
+   // Reverse only the already-reserved same-floor edge, preserving the
+   // actual interpolated position and all separation checks.
+   if(a.id==='clerk'&&this.caseReady&&a.next&&shiftNode(a.node).y===shiftNode(a.next).y){
+    const from=shiftNode(a.node),to=shiftNode(a.next),desk=shiftNode('clerk');
+    const towardFrom=dist(from,desk)+a.u*dist(from,to),towardTo=dist(to,desk)+(1-a.u)*dist(from,to);
+    if(towardFrom+.05<towardTo){const old=a.node;a.node=a.next;a.next=old;a.u=1-a.u;}
+   }
    if(a.node==='bench-seat'&&!a.next){if(desired.state==='rest'){if(a.state!=='rest'&&a.state!=='sit-down'){a.state='sit-down';a.transitionUntil=this.time+.8;}if(a.state==='sit-down'&&this.time>=a.transitionUntil)a.state='rest';if(this.art)a.yaw=approachYaw(a.yaw,stationYaw['bench-seat'],dt);a.speed=0;continue;}if(a.state==='rest'||a.state==='sit-down'){a.state='rise';a.transitionUntil=this.time+.8;}if(a.state==='rise'&&this.time<a.transitionUntil){a.speed=0;continue;}}
    if(!a.next){
     if(a.node===desired.node){a.state=desired.state;a.speed=0;if(this.art&&Number.isFinite(stationYaw[a.node]))a.yaw=approachYaw(a.yaw,stationYaw[a.node],dt);continue;}

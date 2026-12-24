@@ -110,7 +110,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
  capture.onclick=()=>{if(!modal){canvas.focus();canvas.requestPointerLock()?.catch?.(()=>{capture.textContent='Нажмите снова для обзора';});}};
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;if(modal&&locked){document.exitPointerLock();return;}command('hive_arrival_look '+(locked&&!modal?'1':'0'));if(!locked)for(const c of RELEASE_NATIVE_MOVEMENT)command(c);const lost=wasLocked&&!locked;wasLocked=locked;if(lost&&!modal)openPause();update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){release();dismiss();}});
- function syncConsequences(){if(!brain)return;brain.setSocial(chapter.state.memory,chapter.state.used.ration);const mode=gateNative&&chapter.state.decision?chapter.state.decision+(chapter.state.used.ration?'_paid':''):'wait';rationIndicator.show(mode);}
+ function syncConsequences(){if(!brain)return;brain.setCaseReady(Boolean(chapter.state.decision)||activeDomain.options(chapter.state).some(a=>a.id==='legal'||a.id==='witness'));brain.setSocial(chapter.state.memory,chapter.state.used.ration);const mode=gateNative&&chapter.state.decision?chapter.state.decision+(chapter.state.used.ration?'_paid':''):'wait';rationIndicator.show(mode);}
  function requestGate(){if(chapter.state.decision&&!gateRequested){gateRequested=true;command('hive_shift_gate');}}
  function presentIvo(){
   if(brain){brain.setDecision(chapter.state.decision,gateNative);syncConsequences();return;}

@@ -32,22 +32,27 @@ async function use(id,label,answers=[],final=false){
  await p.getByRole('button',{name:label,exact:true}).click();for(const a of answers)await p.getByRole('button',{name:a,exact:true}).click();
  if(!final){await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});await grab();}const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.production.v1')));await writeFile(out+'/checkpoint.json',JSON.stringify(saved,null,2));
 }
-async function start(map,fromTransition=false){
+async function start(map,fromTransition=false,resuming=false){
  layout=map;targets=Object.fromEntries(layout.interactions.map(t=>[t.id,t.position]));
  if(fromTransition){await p.getByRole('button',{name:'Следующая глава'}).click();await p.waitForURL('**/xash/?chapter='+map.zoneId);}
  else{await p.goto(new URL('/xash/?chapter='+map.zoneId,base).href);}
  await p.locator('#demo').click();
- if(process.env.HIVE_FULL_CHAIN==='1'){
+ if(process.env.HIVE_FULL_CHAIN==='1'&&!resuming){
   await p.waitForFunction(()=>document.body.dataset.chapterIntro==='playing',{},{timeout:120000});await shot(map.zoneId+'-intro');
   if(map.zoneId==='vox')await p.locator('.arrival-skip').click();
  }
  await p.waitForFunction(m=>document.body.dataset.chapterReady==='true'&&document.body.dataset.nativePose&&document.body.dataset.hiveMap===m,map.map,{timeout:120000});
- assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');if(process.env.HIVE_FULL_CHAIN==='1'){assert.equal(await p.locator('body').getAttribute('data-chapter-intro'),map.zoneId==='vox'?'skipped':'complete');assert(Math.abs((await pose())[2]-36)<3);}await grab();if(process.env.HIVE_LIGHTS_REQUIRED==='1')await p.waitForFunction(()=>/HIVE_CHAPTER_LIGHTS [1-4]/.test(document.querySelector('#log').textContent)&&document.querySelector('#log').textContent.includes('HIVE_NORMAL_SHADER_ACTIVE'),{},{timeout:25000});await shot(map.zoneId+'-entry');console.log('READY',map.zoneId,await pose());
+ assert.equal(await p.locator('body').getAttribute('data-bootstrap'),'original');if(process.env.HIVE_FULL_CHAIN==='1'){assert.equal(await p.locator('body').getAttribute('data-chapter-intro'),resuming?'resume':map.zoneId==='vox'?'skipped':'complete');assert(Math.abs((await pose())[2]-36)<3);}await grab();if(process.env.HIVE_LIGHTS_REQUIRED==='1')await p.waitForFunction(()=>/HIVE_CHAPTER_LIGHTS [1-4]/.test(document.querySelector('#log').textContent)&&document.querySelector('#log').textContent.includes('HIVE_NORMAL_SHADER_ACTIVE'),{},{timeout:25000});await shot(map.zoneId+'-entry');console.log('READY',map.zoneId,await pose());
 }
 try{
  // Only previously tested Tithe history is seeded; all later maps execute
  // real engine movement, native trace, challenge input and save transition.
- if(process.env.HIVE_FULL_CHAIN==='1'){
+ const resumePath=process.env.HIVE_RESUME_CHECKPOINT;
+ if(resumePath){
+  const checkpoint=JSON.parse(await readFile(resumePath,'utf8'));assert.equal(checkpoint.history.at(-1).action,'repair-vox');
+  await p.addInitScript(s=>{if(!localStorage.getItem('hive.production.v1'))localStorage.setItem('hive.production.v1',JSON.stringify(s));},checkpoint);
+  await start(voxLayout,false,true);
+ }else if(process.env.HIVE_FULL_CHAIN==='1'){
   await p.goto(new URL('/xash/?atrium=1&story=1',base).href);await p.locator('#hive-campaign-continue').click();await p.waitForURL('**/xash/?chapter=tithe');
   await start(titheLayout);
   await p.keyboard.press('Escape');await p.getByText('Чувствительность мыши',{exact:true}).waitFor();await shot('desktop-settings');await p.getByRole('button',{name:'Продолжить',exact:true}).click();await grab();
@@ -64,14 +69,15 @@ try{
   await p.addInitScript(s=>{if(!localStorage.getItem('hive.production.v1'))localStorage.setItem('hive.production.v1',JSON.stringify(s));},{version:1,worldId:'hive',prologue:fixture,history:report.history});
   await start(voxLayout);
  }
- await use('sigma','Взять журнал узла');
+ if(!resumePath){await use('sigma','Взять журнал узла');
  await use('diagnostic','Проверить цепь сигнала',['Цепь питания']);
  await walkTo(-10*36,-18*36);await walkTo(10*36,-18*36);
  await use('reserve','Получить резервный модуль');
  // Filter is optional: exercise the branch omitting it.
  await walkTo(10*36,-18*36);await walkTo(-12*36,-18*36);
  await use('distribution','Восстановить питание, стабилизацию и вокс',['Подать питание','Проверить стабилизацию','Запустить вокс-связь']);
- await walkTo(-12*36,-2*36);await walkTo(0,-2*36);
+ await walkTo(-12*36,0);await walkTo(0,0);}
+ else await walkTo(0,0);
  await walkTo(0,4*36,12);await walkTo(0,13*36,14);
  assert(Math.abs((await pose())[2]-144)<10,'native Vox upper deck');
  await use('relay','Проверить контрольный ответ',['VII-24']);
@@ -96,5 +102,5 @@ try{
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);
  const performance=await p.evaluate(()=>({native:document.body.dataset.enginePerf,canvas:[document.querySelector('canvas').width,document.querySelector('canvas').height]}));
  await p.reload();await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.chapterReady==='true',{},{timeout:120000});await p.getByRole('heading',{name:'История завершена'}).waitFor();assert.deepEqual(await p.evaluate(()=>JSON.parse(localStorage.getItem('hive.production.v1')).history),stored.history);
- await writeFile(out+'/report.json',JSON.stringify({status:'pass',history:stored.history,performance,errors,external,sockets},null,2));
+ await writeFile(out+'/report.json',JSON.stringify({status:'pass',resumedFromNativeCheckpoint:Boolean(resumePath),history:stored.history,performance,errors,external,sockets},null,2));
 }catch(e){await shot('failure').catch(()=>{});await writeFile(out+'/failed.json',JSON.stringify({error:String(e),errors,external,sockets,pose:await pose().catch(()=>null),log:(await p.locator('#log').textContent().catch(()=>'' )).slice(-12000)},null,2));throw e;}finally{await b.close();}

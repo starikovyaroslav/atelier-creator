@@ -1078,3 +1078,14 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   queued sequentially after current v23 chain/second Arrakis, never in
   parallel. These are software-rendered checks, not a real desktop GPU
   performance claim. Candidate game bytes have not changed.
+- v23 repeated alternate chain recorded native checkpoint after repair at
+  Vox. Actual history: open-tithe, inspect-west/east, protocol cross-check,
+  official report, Observation train, Tithe depart, Vox open, diagnose,
+  module and repair. All were earned from real UI/trace; JSON captured by
+  harness after each action. Direct route from power rack to relay crossed
+  a real transmission tower collision at z≈3, so resumed from **that
+  recorded native save**, using open central aisle (no artificial rewards,
+  no altered game). The continued browser already booted Vox with native
+  saved state. Exact v23 candidate unchanged. Test is now specifically
+  real save/resume + remaining chapters, not an uninterrupted run. P5
+  accidental owner checkbox was restored to in-progress; no approval gate.

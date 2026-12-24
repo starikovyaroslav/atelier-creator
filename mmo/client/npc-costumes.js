@@ -401,7 +401,7 @@ function kitBuilder(model){
  }
  return {f,add,sphere,disc,torus,pipe,sweep,sheet,band,profile,poly3,box,bodyPath,button,buckle,belt,pouch,strap,jacket,sleeveCuff,coat,badge,neckBand,cap,hood,goggles,helmet,pauldron,armArmor,legGuard,finish}
 }
-const styles=new Set(['prefect','merchant','guard','enginseer','worker']);
+const styles=new Set(['prefect','merchant','guard','enginseer','worker','desert']);
 export function equipNPCCostume(model,style,_rig){
  if(!model?.character||!model.height||!styles.has(style))return {meshes:[],dispose(){}};
  const K=kitBuilder(model),f=K.f;
@@ -424,6 +424,11 @@ export function equipNPCCostume(model,style,_rig){
    const z=f.surface(0,.754)+.009;
    K.disc('chest','metal',0x979385,0,.754,z,.020,.008);
    K.torus('chest','metal',0x4c4942,0,.754,z+.007,.018);
+ }else if(style==='desert'){
+   K.hood(0x806847,0xbda578);
+   K.neckBand(0x574b39,0xc6ae86,.83);
+   K.goggles(0x504b3d,0x597f82,.030);
+   K.pouch('pelvis',f.hi.w*.8,.52,f.surface(f.hi.w*.8,.52)+.015,.045,.068,.035,0x66533a);
  }else if(style==='worker'){
    if(model.currentState?.head!=='felinid') K.goggles(0x594a32,0x657668,.038);
  }else if(style==='merchant'){

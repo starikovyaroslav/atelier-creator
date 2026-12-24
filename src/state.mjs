@@ -108,7 +108,7 @@ export const WARDROBE = {
   footwear: {label: 'Обувь', color: 'footwearColor', items: [['none', 'Без обуви'], ['leatherShoes', 'Туфли'], ['boots', 'Ботинки']]},
 };
 export const BODY_TYPES = [['female', 'Женское'], ['male', 'Мужское']];
-export const KITS = [['none','Без снаряжения'],['prefect','Префект'],['merchant','Торговец'],['guard','Страж'],['enginseer','Техноадепт'],['worker','Рабочий']];
+export const KITS = [['none','Без снаряжения'],['prefect','Префект'],['merchant','Торговец'],['guard','Страж'],['enginseer','Техноадепт'],['worker','Рабочий'],['desert','Пустынный проводник']];
 export const GARMENTS = {
   hiveOfficerMale: {slot:'kit',texture:'hiveOfficerMale',normal:'hiveOfficerMale-normal'},
   hiveOfficerFemale: {slot:'kit',texture:'hiveOfficerFemale',normal:'hiveOfficerFemale-normal'},

@@ -11,7 +11,7 @@
  {"id":"lookout","position":[0,0,-7],"area":"terrace"},
  {"id":"station","position":[18,0,-12],"area":"terrace","prop":"station"},
  {"id":"exit","position":[-30,0,-24],"area":"terrace"}],
- "actors":[{"id":"guide","style":"worker","target":"guide","yaw":0},{"id":"waterkeeper","style":"merchant","position":[-16,0,27],"yaw":0},{"id":"surveyor","style":"default","position":[20,0,-10],"yaw":15}],
+ "actors":[{"id":"guide","style":"arrakis-guide","target":"guide","yaw":0},{"id":"waterkeeper","style":"arrakis-waterkeeper","position":[-16,0,27],"yaw":0},{"id":"surveyor","style":"arrakis-surveyor","position":[20,0,-10],"yaw":15}],
  "heroProps":{
  "waterRack":{"anchor":[-13,0.8,24.6],"foundation":{"x":[-14.5,-11.5],"z":[23.8,25.3],"y":[0,1.35]}},
  "station":{"anchor":[18,0.8,-13.4],"foundation":{"x":[16.5,19.5],"z":[-14.3,-12.7],"y":[0,1.35]}}

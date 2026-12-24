@@ -41,6 +41,9 @@ export const NPC_APPEARANCES=Object.freeze({
    top:'casualTop',bottom:'casualBottom',footwear:'boots',kit:'merchant',
    topColor:'#82977a',bottomColor:'#657075',footwearColor:'#657075'
  }),
+ 'arrakis-guide':Object.freeze({bodyType:'male',head:'human',height:177,weight:-8,muscle:18,shoulders:18,skin:'#aa7956',eyes:'#72adb7',hair:'#332a22',hairstyle:'short01',top:'maleCoatTop',bottom:'maleCoatBottom',footwear:'boots',kit:'desert',topColor:'#8a7250',bottomColor:'#6b6251',footwearColor:'#39332c'}),
+ 'arrakis-waterkeeper':Object.freeze({bodyType:'female',head:'human',height:169,weight:2,muscle:8,skin:'#b38663',eyes:'#75a7b2',hair:'#32291f',hairstyle:'bob01',top:'classicTop',bottom:'casualBottom',footwear:'boots',kit:'desert',topColor:'#c2a378',bottomColor:'#8c7862',footwearColor:'#40372b'}),
+ 'arrakis-surveyor':Object.freeze({bodyType:'male',head:'human',height:183,weight:-13,muscle:12,skin:'#bba187',eyes:'#7eaaae',hair:'#41382f',hairstyle:'short01',top:'maleCoatTop',bottom:'maleCoatBottom',footwear:'boots',kit:'desert',topColor:'#66716a',bottomColor:'#857258',footwearColor:'#453d33'}),
  worker:Object.freeze({
    bodyType:'male',head:'human',height:169,weight:20,muscle:30,shoulders:26,chest:-27,waist:13,hips:-15,
    headWidth:-11,headHeight:-14,jaw:22,chinProjection:8,cheekHollow:30,foreheadSlope:-21,

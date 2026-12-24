@@ -39,6 +39,8 @@ bool atmosphere=false,sectorPower=false,ambientParticles=false;
 float lastSteam=0;
 bool labEnabled=false,labLightRight=false,labMaterialLighting=false,atriumLighting=false;
 bool chapterMode=false;
+struct ChapterLamp{bool present=false;float origin[3]={};float radius=0;unsigned char rgb[3]={};};
+ChapterLamp chapterLamps[8];float chapterLightLastReport=-100;
 bool arrivalLookMode=false,arrivalLookEnabled=false;float arrivalLookAfter=0;
 float lastLabTelemetry=-1;
 float labFrameMs[120]={};int labFrameCount=0;
@@ -183,7 +185,7 @@ void drawAtmosphere(){
 }
 void labEnable(){chapterMode=false;labEnabled=true;labMaterialLighting=true;atriumLighting=false;lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_LAB_ENABLED\n");}
 void spaceEnable(){chapterMode=false;labEnabled=true;labMaterialLighting=false;atriumLighting=true;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_SPACE_ENABLED\n");}
-void chapterEnable(){chapterMode=true;labEnabled=true;labMaterialLighting=false;atriumLighting=false;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_CHAPTER_ENABLED\n");}
+void chapterEnable(){chapterLightLastReport=-100;for(auto &a:chapterLamps)a=ChapterLamp();chapterMode=true;labEnabled=true;labMaterialLighting=false;atriumLighting=false;resetAtriumFx();resetPermit();lastLabTelemetry=-1;labFrameCount=0;gEngfuncs.Con_Printf("HIVE_CHAPTER_ENABLED\n");}
 pmtrace_t traceNativeTo(float *end){
     pmtrace_t trace={};
     auto *ev=gEngfuncs.pEventAPI;
@@ -240,6 +242,24 @@ void toggleAtriumParticles(){
     atriumParticlesEnabled=!atriumParticlesEnabled;
     if(!atriumParticlesEnabled)for(auto &p:puffs)p=AtriumPuff();
     gEngfuncs.Con_Printf("HIVE_ATRIUM_PARTICLES_MODE %d\n",atriumParticlesEnabled?1:0);
+}
+void chapterLight(){
+    if(!chapterMode||gEngfuncs.Cmd_Argc()!=9)return;
+    float v[8];for(int i=0;i<8;i++)if(!number(arg(i+1),v[i]))return;
+    const int slot=static_cast<int>(v[0]);if(slot<0||slot>=8||slot!=v[0]||v[7]<80||v[7]>450)return;
+    for(int i=4;i<7;i++)if(v[i]<0||v[i]>255)return;
+    auto &a=chapterLamps[slot];a.present=true;a.radius=v[7];for(int i=0;i<3;i++){a.origin[i]=v[i+1];a.rgb[i]=static_cast<unsigned char>(v[i+4]);}
+}
+void drawChapterLights(){
+    if(!chapterMode||!gEngfuncs.pEfxAPI)return;
+    const float now=gEngfuncs.GetClientTime();const float* eye=renderEye();
+    int activeLights=0;bool chosen[8]={};for(int n=0;n<4;n++){int closest=-1;float best=1000.f*1000.f;
+      for(int i=0;i<8;i++){const auto &a=chapterLamps[i];if(chosen[i]||!a.present)continue;const float d=distanceSquared(a.origin,eye),range=a.radius+250;if(d<best&&d<range*range){best=d;closest=i;}}
+      if(closest<0)break;chosen[closest]=true;const auto &a=chapterLamps[closest];
+      auto *dl=gEngfuncs.pEfxAPI->CL_AllocDlight(9400+closest);if(!dl)continue;
+      for(int i=0;i<3;i++)dl->origin[i]=a.origin[i];dl->radius=a.radius;dl->color.r=a.rgb[0];dl->color.g=a.rgb[1];dl->color.b=a.rgb[2];dl->die=now+.2f;dl->decay=0;dl->minlight=0;activeLights++;
+    }
+    if(now-chapterLightLastReport>=1.f){chapterLightLastReport=now;hiveTelemetry("HIVE_CHAPTER_LIGHTS %d\n",activeLights);}
 }
 void drawAtriumLights(){
     if(!labEnabled||!atriumLighting||!gEngfuncs.pEfxAPI)return;
@@ -400,6 +420,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_lab_enable",labEnable);
     gEngfuncs.pfnAddCommand("hive_space_enable",spaceEnable);
     gEngfuncs.pfnAddCommand("hive_chapter_enable",chapterEnable);
+    gEngfuncs.pfnAddCommand("hive_chapter_light",chapterLight);
     gEngfuncs.pfnAddCommand("hive_lab_light",labLight);
     gEngfuncs.pfnAddCommand("hive_lab_trace",labTrace);
     gEngfuncs.pfnAddCommand("hive_native_trace",nativeTraceTarget);
@@ -432,7 +453,7 @@ void Hive_LabTelemetry(ref_params_s *params){
     hiveTelemetry("HIVE_NATIVE_POSE %.2f %.2f %.2f %.2f %.2f %.2f %d\n",params->simorg[0],params->simorg[1],params->simorg[2],params->cl_viewangles[0],params->cl_viewangles[1],params->viewheight[2],params->onground);
 }
 void Hive_DrawActors(){
-    drawLabLight();drawAtriumLights();drawAtriumFx();drawArrakisDust();drawArrivalPermit();
+    drawLabLight();drawChapterLights();drawAtriumLights();drawAtriumFx();drawArrakisDust();drawArrivalPermit();
     if(!enabled&&!nativeActors)return;
     drawAtmosphere();
     int loadedThisFrame=0;

@@ -21,6 +21,9 @@ async function save(id,meshes,limit){const result=await encodeGoldSrcModel({vers
 const body=[];for(let i=0;i<=20;i++){let x=-3.9+i*.39,r=3.75+(.25*Math.cos(i*Math.PI/2))-.22*Math.cos(x*Math.PI/7.8);body.push([x,r]);}
 await save('arrakis_worm_body',[mesh(tube(body),'annular plates',0)],2000);
 const head=[mesh(tube([[-3.8,3.5],[-3.0,3.8],[-2,4.1],[-1,4.2],[0,4.45],[1,4.7],[2,4.75],[2.6,4.55],[3.1,4.2]]),'armoured hood',0),mesh(tube([[3.1,4.2],[2.8,3.6],[1.8,3.1],[.4,2.2],[-1,1.1],[-2,.1]],28,true),'shadow mouth',1)];
+// Closed muscular gullet behind the open three-lobed hood. The inward
+// dark disk prevents sky showing through the mouth when seen from the side.
+const gullet=new THREE.CircleGeometry(2.8,28);gullet.rotateY(Math.PI/2);gullet.translate(.5,0,0);head.push(mesh(gullet,'gullet shadow',1));
 for(let j=0;j<30;j++){const a=j/30*Math.PI*2,r=3.6;const g=new THREE.ConeGeometry(.15,.95,5);g.rotateZ(-Math.PI/2);g.rotateX(a);g.translate(2.7,Math.cos(a)*r,Math.sin(a)*r);head.push(mesh(g,'mouth rib',2));}
 for(let j=0;j<3;j++){const a=j/3*Math.PI*2;const g=new THREE.ConeGeometry(.47,2.0,7);g.rotateZ(-Math.PI/2);g.rotateX(a);g.translate(2.8,Math.cos(a)*3.3,Math.sin(a)*3.3);head.push(mesh(g,'inner mouth plate',3));}
 await save('arrakis_worm_head',head,2600);

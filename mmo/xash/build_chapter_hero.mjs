@@ -38,9 +38,9 @@ for(const [zone,labels] of Object.entries(signs)){
  const variants=zone==='epilogue'?[['notice',['ПОРЯДОК','ВЕДОМСТВО','amber'],'order'],['notice',['ДВЕ ПЕЧАТИ','СОВЕТ И ЖИТЕЛИ','mint'],'compromise'],['notice',['ОБЩИНА','ОТКРЫТЫЙ РЕЗЕРВ','mint'],'residents']]:Object.entries(labels).map(([key,label])=>[key,label,null]);
  for(const [key,label,condition] of variants){
   const f=layout.heroProps[key].foundation,x=(f.x[0]+f.x[1])/2,z=(f.z[0]+f.z[1])/2,y=f.y[0],width=f.x[1]-f.x[0],depth=f.z[1]-f.z[0],height=f.y[1]-y;
-  const id='hive_'+zone+'_'+key.toLowerCase()+(condition?'_'+condition:''),meshes=[];
+  const id='hive_'+zone+'_'+key.toLowerCase()+(condition?'_'+condition:''),meshes=[],anchorOffset=height+.12;
   const tex={width:256,height:128,rgba:new Uint8Array(execFileSync('python3',['-c',paint,...label],{maxBuffer:262144})),masked:false,fullbright:true};
-  function add(name,g,p,texture){g.translate(...p);const a=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,position=[],normal=[],uv=[];for(let i=0;i<a.count;i++){position.push(a.getX(i)*36,-a.getZ(i)*36,a.getY(i)*36);normal.push(n.getX(i),-n.getZ(i),n.getY(i));uv.push(t.getX(i),t.getY(i));}meshes.push({name,position:Float32Array.from(position),normal:Float32Array.from(normal),uv:Float32Array.from(uv),indices:g.index?Uint32Array.from(g.index.array):Uint32Array.from({length:a.count},(_,i)=>i),texture});g.dispose();}
+  function add(name,g,p,texture){g.translate(p[0],p[1]-anchorOffset,p[2]);const a=g.attributes.position,n=g.attributes.normal,t=g.attributes.uv,position=[],normal=[],uv=[];for(let i=0;i<a.count;i++){position.push(a.getX(i)*36,-a.getZ(i)*36,a.getY(i)*36);normal.push(n.getX(i),-n.getZ(i),n.getY(i));uv.push(t.getX(i),t.getY(i));}meshes.push({name,position:Float32Array.from(position),normal:Float32Array.from(normal),uv:Float32Array.from(uv),indices:g.index?Uint32Array.from(g.index.array):Uint32Array.from({length:a.count},(_,i)=>i),texture});g.dispose();}
   const box=(name,w,h,d,p,tex)=>add(name,new THREE.BoxGeometry(w,h,d),p,tex);
   // 2cm surface-mounted rail and panel, not a walk-through freestanding prop.
   for(const sign of [-1,1]){
@@ -55,7 +55,7 @@ for(const [zone,labels] of Object.entries(signs)){
   for(let i=0;i<5;i++)box('vent',w*.65,.043,.065,[0,.29+i*.054,depth/2+.036],2);
   const encoded=await encodeGoldSrcModel({version:1,meshes,textures:[plate,brass,dark,tex]},{animated:false,targetTriangles:1400});
   const file=id+'.mdl';await writeFile(join(dest,file),encoded.bytes);
-  manifest.push({id,key,condition,file,anchor:[x,y,z],bytes:encoded.bytes.length,sha256:createHash('sha256').update(encoded.bytes).digest('hex'),triangles:encoded.stats.triangles});
+  manifest.push({id,key,condition,file,anchor:[x,y+anchorOffset,z],bytes:encoded.bytes.length,sha256:createHash('sha256').update(encoded.bytes).digest('hex'),triangles:encoded.stats.triangles});
  }
  await writeFile(join(dest,'manifest.json'),JSON.stringify({version:1,zone,entries:manifest},null,2)+'\n');
 }

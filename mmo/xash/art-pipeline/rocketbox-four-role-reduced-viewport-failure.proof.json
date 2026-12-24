@@ -1,0 +1,33 @@
+{
+  "status": "reduced-viewport-infrastructure-and-input-failure",
+  "viewport": {
+    "width": 600,
+    "height": 400
+  },
+  "pose": [
+    0,
+    -139.03,
+    36.03,
+    0,
+    90,
+    28,
+    1
+  ],
+  "actualClerk": {
+    "id": "clerk",
+    "node": "clerk",
+    "next": null,
+    "x": 0,
+    "y": 0,
+    "z": 2,
+    "yaw": 1.5707963267948966,
+    "state": "work",
+    "sequence": 3,
+    "speed": 0
+  },
+  "error": "Error: Blocked route {\"x\":0,\"z\":3.35,\"actual\":[0,-139.03,36.03,0,90,28,1]}",
+  "nativeGLErrorsInFailureTail": 477,
+  "failureReportSHA256": "d4700430121c92fe3ae3ed4294af0744ff626a72d6921f001506996372e5a43f",
+  "actualPauseScreenshotSHA256": "51dd04b4e1da9c59a6a0939a5331cd47dc0c004eea5041d247f39b7f98c12b31",
+  "note": "Actual screenshot shows real Pause dialog, input path had lost pointer lock after initial walk; no first clerk interaction. No gameplay pass claimed. Harness now only dismisses exact genuine Pause via existing close button, reacquires pointer lock, rechecks actual live NPC range instead of forcing an arbitrary position; native target and actions still mandatory."
+}

@@ -7,13 +7,13 @@ with gameplay. No multiplayer/combat. No engine migration without approval.
 ## Technical matrix
 | Test | Required evidence | Current |
 |---|---|---|
-| Reference world routes | three real native walkthroughs, physical gates/stairs, item ledger and reload | ref v2 three static routes verified; living cinematic variants pending |
-| R3 reference atmosphere | matched native 3-zone captures; owner reference quality, material/FX legibility | reference v2 functional, visual gap remains; E1 comparator pending |
-| E1 GPU ceiling | identical camera/resolution, renderer vendor, actual GPU p95 <=25 ms at 1080, 1440 measured, start/heap | [!] user RTX 4060/comparable hardware not attached; software data labelled |
+| Reference world routes | three real native walkthroughs, physical gates/stairs, item ledger and reload | ref v2 three routes verified, both living cinematic endings/transition and reduced mode verified; V3b geometry revalidation pending |
+| R3 reference atmosphere | matched native 3-zone captures; owner reference quality, material/FX legibility | ref v2 functional, visual gap remains; native V3b candidate compiled; matched 3-zone captures pending |
+| E1 GPU ceiling | identical camera/resolution, renderer vendor, actual GPU p95 <=25 ms at 1080, 1440 measured, start/heap | [!] user RTX 4060/comparable hardware not attached; native/Babylon 720p paired SwiftShader evidence recorded, no migration |
 | Audio | original permitted environmental/voice/footstep assets, mixer and mute/subtitle test | [!] Sound plugin unavailable / no owner audio files; silent verified base |
-| Save/UI | native continue/new, 3 isolated slots, export/import/rollback, focus, key rebind, text scale/contrast | unit contracts pass, real browser QA pending |
-| Browser loading | cold/warm local, 50Mbps, 10Mbps; retry/context event; no lost save; actual resolution | explicit integrity gate prep; network/hardware QA pending |
-| Extended session | Chrome/Edge/Firefox desktop, 1080/1440, 30+ min, focus/fullscreen/resize, no crash, measured GPU/heap | [!] actual desktop hardware testing pending |
+| Save/UI | native continue/new, 3 isolated slots, export/import/rollback, focus, key rebind, text scale/contrast | actual native Continue/backup/rollback/rebind, three slots, export/import and two optional stories passed; cross-world readability test pending |
+| Browser loading | cold/warm local, 50Mbps, 10Mbps; retry/context event; no lost save; actual resolution | actual unpacked 50/10 Mbps cold 24.3/56.1s, warm ~15.2s, hash/retry UI pass; packed candidate browser proof pending, targets unmet |
+| Extended session | Chrome/Edge/Firefox desktop, 1080/1440, 30+ min, focus/fullscreen/resize, no crash, measured GPU/heap | [!] actual desktop hardware testing pending; 30-minute software soak prepared, not a desktop/GPU substitute |
 | Release | fresh reproducible package SHA, source, access/rollback v16, accepted blockers | no new publication |
 
 ## R6.01 independent playtest script (10–25 min first session target; measure, not promise)

@@ -1,6 +1,6 @@
 """Isolated one-role Rocketbox fixture. Do not publish or overwrite stable cast."""
 import sys,json,pathlib,hashlib,shutil,statistics
-P,C=map(pathlib.Path,sys.argv[1:3]);role=sys.argv[3] if len(sys.argv)>3 else 'shift-guard';assert role in ('shift-guard','shift-ivo','shift-rem');styled=(P/'hive-material-bind.json').is_file()
+P,C=map(pathlib.Path,sys.argv[1:3]);role=sys.argv[3] if len(sys.argv)>3 else 'shift-guard';assert role in ('shift-guard','shift-ivo','shift-rem','shift-ration');styled=(P/'hive-material-bind.json').is_file()
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 cast=C/'xash/shift/cast'; mp=cast/'manifest.json'; rows=json.loads(mp.read_text())
 for row in rows:
@@ -21,8 +21,12 @@ if walk.exists():
 plant=(P/'cmu-planted-proof.json')
 if plant.exists():
  q=json.loads(plant.read_text());assert q['status']=='pass' and q['source']=='CMU 07_04 slow walk';motion='cmu-07-04-planted-v1';stride=round(q['nativeActorStrideM'],3)
+roleSource='Fire_Male_04'
+if (P/'source-role.json').exists():
+ source=json.loads((P/'source-role.json').read_text());assert source['status']=='source-import-pass';roleSource=source['role'];assert roleSource in ('Construction_Male_04','Chef_Female_01','Security_Male_01')
+ expected={'Construction_Male_04':'shift-ivo','Chef_Female_01':'shift-ration','Security_Male_01':'shift-guard'};assert role==expected[roleSource]
 old=next(x for x in rows if x['style']==role)
-rows[rows.index(old)]={'style':role,'hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':motion,'stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':'cmu-69-17','turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox Fire_Male_04 MIT; original industrial shader candidate' if styled else 'Microsoft Rocketbox Fire_Male_04 MIT; unstyled candidate only'}
+rows[rows.index(old)]={'style':role,'hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':motion,'stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':'cmu-69-17','turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox '+roleSource+' MIT; '+('original industrial shader candidate' if styled else 'unstyled candidate only')}
 mp.write_text(json.dumps(rows,indent=2)+'\n');(cast/old['file']).unlink()
 invp=C/'shift-lab-manifest.json';inv=json.loads(invp.read_text())
 inv['changedFiles']={k:v for k,v in inv['changedFiles'].items() if (C/k).is_file()}

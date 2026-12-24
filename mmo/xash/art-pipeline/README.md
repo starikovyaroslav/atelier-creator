@@ -83,3 +83,34 @@ submissions, observed yaw progress 0.724 rad with zero location drift, plus
 27 native walk samples and 5.26 m travel, without JavaScript/offsite errors.
 This is isolated native fixture acceptance, not delivery or full-game
 regression acceptance.
+
+### Distinct second, third and fourth role candidates
+
+The MIT Rocketbox source characters from the pinned source-import proof
+(`Construction_Male_04`, `Chef_Female_01`, `Security_Male_01`) are now
+separately rigged and compiled. Their role-specific new shader graphs bake
+the original UV surface detail to distinct muted workwear: Ivo oxblood
+canvas/flax, ration worker moss apron/flax, gate steward slate cloth with
+original brass gate badges. Body geometry, facial identity and weights
+remain from the licensed originals.
+
+Use `retarget_rocketbox_native.py`, recorded CMU turn and walk retargeters,
+`plant_rocketbox_cmu_walk.py`, `ground_rocketbox_turn.py`, then
+`export_rocketbox_parts.py`, each role's `bake_rocketbox_*_hive.py`,
+`apply_rocketbox_hive_materials.py` and the existing weighted native compiler.
+Keep each input import report as `source-role.json` in its workdir.
+The fixture stager checks role assignment and provenance, and only the
+explicit candidate manifests may enter strict weighted metadata handling.
+A previously unknown weighted asset under the legacy byte cap can no
+longer silently lose its stride/turn metadata.
+
+All three independently compiled to the same 17-sequence native ABI;
+per-rig contact/ground metrics and source provenance are recorded in
+`rocketbox-distinct-role-candidates.proof.json`. The four-role combined
+fixture uses the original verified native art BSP. Ivo and Rem loaded
+concurrently in an earlier actual two-role native attempt, with both
+measured stride markers and Ivo physically visible at 2.62m; the browser
+target crashed before its scheduled turn/walk could be measured. No
+full native acceptance is claimed for Ivo; Chef and Security have not yet
+been rendered in native WASM. Full combined fixture and both story routes
+must pass before any public release or stable cast replacement.

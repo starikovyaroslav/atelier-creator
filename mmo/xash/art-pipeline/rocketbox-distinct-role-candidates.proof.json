@@ -1,0 +1,2162 @@
+{
+  "status": "offline-compiled-all-three-new-roles-native-acceptance-pending",
+  "roles": [
+    {
+      "style": "shift-ivo",
+      "source": {
+        "status": "source-import-pass",
+        "role": "Construction_Male_04",
+        "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+        "originalTopology": true,
+        "bindWorldMaxErrorMeters": 6.264339614034503e-05,
+        "meshCount": 1,
+        "vertices": 5049,
+        "triangles": 9988,
+        "bones": 80,
+        "skinnedVertices": 5049,
+        "multiweightVertices": 2658,
+        "heightMeters": 1.8466819846071303,
+        "materials": [
+          {
+            "name": "m103_body",
+            "source": "m103_body_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "m103_head",
+            "source": "m103_head_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "m103_helmet",
+            "source": "m103_helmet_color.tga",
+            "width": 2048,
+            "height": 1024,
+            "alpha": false
+          },
+          {
+            "name": "m103_tools",
+            "source": "m103_tools_color.tga",
+            "width": 1024,
+            "height": 1024,
+            "alpha": false
+          }
+        ],
+        "glbSha256": "1d4a6a287677ad338fda165394aa2aeb99bd8fc1aba388d415f93977ae408c3b",
+        "nativeStatus": "pending",
+        "visualStatus": "pending"
+      },
+      "material": {
+        "status": "baked-albedo-material-pass",
+        "style": "Ivo: muted oxblood workwear, flax shirt, aged bronze helmet, leather tools and original brass shift plaque",
+        "license": "MIT source; original new shader and plaque",
+        "unchanged": [
+          "m103_head"
+        ],
+        "materials": [
+          {
+            "material": "m103_body",
+            "source": "m103_body.png",
+            "sourceSHA": "e3007228b8e47777b34eb2e45a9ec98502454bd8837d883de78399257c2d483a",
+            "derivedSHA": "83dcb4851d62dc27353abe09b82a2ffb29d1d6f182ebc6224fd85c23f2a408b8",
+            "size": [
+              512,
+              512
+            ],
+            "method": "Original UV-detail material graph baked to native albedo"
+          },
+          {
+            "material": "m103_helmet",
+            "source": "m103_helmet.png",
+            "sourceSHA": "75304db417f29edb7a4743b5186efc656884bc973f294ee1dc52f59cc099759d",
+            "derivedSHA": "25c6c726f2db2b081c3c6f95d4c523038680025eaa68bf255b401a0d0fbdd1ca",
+            "size": [
+              512,
+              256
+            ],
+            "method": "Original UV-detail material graph baked to native albedo"
+          },
+          {
+            "material": "m103_tools",
+            "source": "m103_tools.png",
+            "sourceSHA": "d466f64e1e3e686d5f917fd79115388c85f33a6dc4868c4adb2f315a479b691a",
+            "derivedSHA": "e395cd4333bf0cb7328c32374864787653ffdd10334b1058bdfb32658f720381",
+            "size": [
+              512,
+              512
+            ],
+            "method": "Original UV-detail material graph baked to native albedo"
+          }
+        ]
+      },
+      "materialBind": {
+        "status": "pass",
+        "rows": [
+          {
+            "material": "m103_body",
+            "oldGLBSha": "b9aa8d8be7e053ebe51ac4b78922f7c0a7b5f4bd5f59c328ccf0e318fccc3d61",
+            "newGLBSha": "d9408a7c300731a9b457b9402f65d095629e1aaf5f657a574401a8c6b89fc2a0",
+            "unchangedOriginalBinarySha": "520dec9d5d13c9ef33acd1e0863d7421afef2f2025d332476192a9978c6751f9",
+            "derivedImageSha": "83dcb4851d62dc27353abe09b82a2ffb29d1d6f182ebc6224fd85c23f2a408b8",
+            "accessorCount": 9
+          },
+          {
+            "material": "m103_helmet",
+            "oldGLBSha": "016c5835c5e16bb4722728b15a61fa4f608c5adc545dd3031ccbb9b3b636761f",
+            "newGLBSha": "318c7fc3a69fd2a3eb0b7b8a4922488d11a0f938afb063c7e839804ae066c74b",
+            "unchangedOriginalBinarySha": "4f824814714f39a7d933e66094a43350b074b934c4eb0a373979c655fa077b6a",
+            "derivedImageSha": "25c6c726f2db2b081c3c6f95d4c523038680025eaa68bf255b401a0d0fbdd1ca",
+            "accessorCount": 9
+          },
+          {
+            "material": "m103_tools",
+            "oldGLBSha": "77b649d5bcc5c438ce23a3f4938d4d13d8030b3109c5690b15178c61cf830a60",
+            "newGLBSha": "ac61fecb71290984e3ca8a2d6fe3616ea69e6f726bcad4da2b2c88a96ebe5c73",
+            "unchangedOriginalBinarySha": "4c80ccc917a2cd8df921d2d3c5bf6c4bce7de4fd875621036306a3c7bca53b9f",
+            "derivedImageSha": "e395cd4333bf0cb7328c32374864787653ffdd10334b1058bdfb32658f720381",
+            "accessorCount": 9
+          }
+        ],
+        "scope": "Only new albedo image buffer views; original geometry/skin byte-for-byte retained, animation source untouched"
+      },
+      "compile": {
+        "status": "pass",
+        "mdlSha256": "72e9a608a2be099e525c5322fdfb31098ea534ffbd4244ad89911d0688991e12",
+        "bytes": 1442408,
+        "bones": 80,
+        "sequences": [
+          {
+            "index": 0,
+            "name": "idle",
+            "source": "Idle_Loop",
+            "fps": 24.0,
+            "frames": 61,
+            "duration": 2.5
+          },
+          {
+            "index": 1,
+            "name": "walk",
+            "source": "Walk_Loop",
+            "fps": 24.0,
+            "frames": 36,
+            "duration": 1.4583333333333333
+          },
+          {
+            "index": 2,
+            "name": "run",
+            "source": "Jog_Fwd_Loop",
+            "fps": 24.0,
+            "frames": 23,
+            "duration": 0.9166666666666666
+          },
+          {
+            "index": 3,
+            "name": "gesture",
+            "source": "Idle_Talking_Loop",
+            "fps": 24.0,
+            "frames": 71,
+            "duration": 2.9166666666666665
+          },
+          {
+            "index": 4,
+            "name": "crouch",
+            "source": "Crouch_Fwd_Loop",
+            "fps": 24.0,
+            "frames": 49,
+            "duration": 2.0
+          },
+          {
+            "index": 5,
+            "name": "crouch_idle",
+            "source": "Crouch_Idle_Loop",
+            "fps": 24.0,
+            "frames": 71,
+            "duration": 2.9166666666666665
+          },
+          {
+            "index": 6,
+            "name": "hop",
+            "source": "Jump_Start",
+            "fps": 24.0,
+            "frames": 33,
+            "duration": 1.3333333333333333
+          },
+          {
+            "index": 7,
+            "name": "leap",
+            "source": "Jump_Loop",
+            "fps": 24.0,
+            "frames": 61,
+            "duration": 2.5
+          },
+          {
+            "index": 8,
+            "name": "fall",
+            "source": "Jump_Loop",
+            "fps": 24.0,
+            "frames": 61,
+            "duration": 2.5
+          },
+          {
+            "index": 9,
+            "name": "land",
+            "source": "Jump_Land",
+            "fps": 24.0,
+            "frames": 31,
+            "duration": 1.25
+          },
+          {
+            "index": 10,
+            "name": "kneel",
+            "source": "Fixing_Kneeling",
+            "fps": 24.0,
+            "frames": 125,
+            "duration": 5.166666666666667
+          },
+          {
+            "index": 11,
+            "name": "work",
+            "source": "Interact",
+            "fps": 24.0,
+            "frames": 49,
+            "duration": 2.0
+          },
+          {
+            "index": 12,
+            "name": "listen",
+            "source": "Idle_Talking_Loop",
+            "fps": 24.0,
+            "frames": 71,
+            "duration": 2.9166666666666665
+          },
+          {
+            "index": 13,
+            "name": "turn",
+            "source": "CMU_Turn_90",
+            "fps": 24.0,
+            "frames": 43,
+            "duration": 1.75
+          },
+          {
+            "index": 14,
+            "name": "sit",
+            "source": "Sitting_Idle_Loop",
+            "fps": 24.0,
+            "frames": 41,
+            "duration": 1.6666666666666667
+          },
+          {
+            "index": 15,
+            "name": "rise",
+            "source": "Sitting_Exit",
+            "fps": 24.0,
+            "frames": 25,
+            "duration": 1.0
+          },
+          {
+            "index": 16,
+            "name": "sitdown",
+            "source": "Sitting_Enter",
+            "fps": 24.0,
+            "frames": 32,
+            "duration": 1.2916666666666667
+          }
+        ],
+        "vertices": 5069,
+        "multiweightVertices": 2667,
+        "flags": "0xc0000000",
+        "bindPelvisUnits": 32.226654052734375,
+        "bodyParts": 4,
+        "textures": [
+          {
+            "name": "m103_tools.tga",
+            "flags": 0,
+            "width": 512,
+            "height": 512
+          },
+          {
+            "name": "m103_body.tga",
+            "flags": 0,
+            "width": 512,
+            "height": 512
+          },
+          {
+            "name": "m103_head.tga",
+            "flags": 0,
+            "width": 512,
+            "height": 512
+          },
+          {
+            "name": "m103_helmet.tga",
+            "flags": 0,
+            "width": 512,
+            "height": 256
+          }
+        ],
+        "compilerSha256": "7c571c144ec66506418db8fa8dcfab92fec6e3e4e12a851264db7e571091d1f1",
+        "turnDuration": 1.75,
+        "note": "Actual weighted body and source retargeted animations; turn is actual CMU 69_17 quarter-turn"
+      },
+      "plant": {
+        "status": "pass",
+        "source": "CMU 07_04 slow walk",
+        "sourceFrames": [
+          13,
+          48
+        ],
+        "duration": 1.4583333333333335,
+        "stanceContactWindowsZeroBasedUnwrapped": {
+          "L": [
+            2,
+            21
+          ],
+          "R": [
+            19,
+            38
+          ]
+        },
+        "nativeActorStrideM": 1.3205116987228394,
+        "prior": {
+          "allSourceContactMedianMps": 0.11701717581131975,
+          "allSourceContactMaxMps": 0.6816191944578225,
+          "coreMedianMps": 0.09141527794061219,
+          "coreMaxMps": 0.5439234250265497,
+          "anchors": {
+            "L": {
+              "maxM": 0.04715627082227321,
+              "medianM": 0.012281109534989804,
+              "coreMaxM": 0.022074100034549304
+            },
+            "R": {
+              "maxM": 0.04577947505170788,
+              "medianM": 0.012913757912216169,
+              "coreMaxM": 0.041872198192770944
+            }
+          }
+        },
+        "planted": {
+          "allSourceContactMedianMps": 2.903308451485755e-06,
+          "allSourceContactMaxMps": 0.7679537890506871,
+          "coreMedianMps": 2.539205827003811e-06,
+          "coreMaxMps": 0.08761491559761904,
+          "anchors": {
+            "L": {
+              "maxM": 0.04715625101559356,
+              "medianM": 0.00028118661882974125,
+              "coreMaxM": 0.00271492511235088
+            },
+            "R": {
+              "maxM": 0.04577950610627615,
+              "medianM": 9.499490261077881e-08,
+              "coreMaxM": 0.004367894665002732
+            }
+          }
+        },
+        "maxCorrectionM": 0.04187219686876288,
+        "maxReachClampM": 0.009590273621794543,
+        "loopToeAndAnkleEndpointErrorM": 0.0,
+        "skinnedSoleRangeM": [
+          -0.016714684665203094,
+          0.022886503487825394
+        ],
+        "targetKneeDegrees": {
+          "L": {
+            "min": 0.5743729191067075,
+            "median": 24.20348748484669,
+            "max": 65.96006071158392
+          },
+          "R": {
+            "min": 0.5743729191067075,
+            "median": 27.801665290555263,
+            "max": 66.48355373033039
+          }
+        },
+        "maxToeWorldOrientationChangeDeg": 0.0,
+        "scope": "Actual source contact intervals, two-bone IK x/y translation only; captured hip, upper body, roll and other sequences retained. Native witness pending."
+      },
+      "turn": {
+        "status": "pass",
+        "scope": "Real recorded turn, only root translation recalibrated from actual weighted mesh soles",
+        "duration": 1.75,
+        "frames": [
+          15,
+          57
+        ],
+        "heading": [
+          0.0,
+          0.4834940931375004,
+          1.000324331627681,
+          1.698450861192353,
+          2.409740873986967,
+          3.1010658827611306,
+          3.6605869286111976,
+          4.668998029039249,
+          5.837917673209843,
+          7.581499272953252,
+          9.83272973306385,
+          12.355576694892976,
+          15.234022615759427,
+          18.454855608341447,
+          22.31197668560622,
+          26.491336359256458,
+          30.904525081114542,
+          35.40166728754429,
+          40.1621064609298,
+          44.61864214747768,
+          49.05316615055576,
+          53.67721932283725,
+          57.842926732255954,
+          62.173540330467354,
+          66.15808042222314,
+          70.07111673265614,
+          73.55687535716257,
+          77.00175273477392,
+          80.85777408251637,
+          82.29771827816379,
+          84.3499670209999,
+          86.47678773418026,
+          88.12536916965362,
+          89.43395728917928,
+          90.79632546858723,
+          91.97603985615329,
+          93.1516314364034,
+          94.19444506022549,
+          95.18285755818597,
+          95.7813824258253,
+          96.77164610811835,
+          97.35724821941373,
+          97.81074701186728
+        ],
+        "originalSoleRangeM": [
+          0.9784542322158813,
+          1.0015718936920166
+        ],
+        "groundedSoleRangeM": [
+          -0.010668725706636906,
+          0.012449029833078384
+        ],
+        "rootShiftM": [
+          0.014861680567264557,
+          0.09564463794231415,
+          -0.9891228079795837
+        ],
+        "maxJointRotationDifferenceDeg": 0.0,
+        "rootPositionsM": [
+          [
+            3.854562891092428e-09,
+            3.879011956087197e-08,
+            0.9241552948951721
+          ],
+          [
+            3.974253814931217e-09,
+            3.879388899008518e-08,
+            0.9242416024208069
+          ],
+          [
+            3.9183767341910425e-09,
+            3.879213039681417e-08,
+            0.9242013096809387
+          ],
+          [
+            3.3626577078393893e-09,
+            3.880396448607826e-08,
+            0.9244721531867981
+          ],
+          [
+            3.3147173894576554e-09,
+            3.880245458276477e-08,
+            0.9244375824928284
+          ],
+          [
+            1.5400196673454047e-09,
+            3.8805218594006874e-08,
+            0.9245010018348694
+          ],
+          [
+            2.6469137992535252e-09,
+            3.8810757274632124e-08,
+            0.9246276021003723
+          ],
+          [
+            2.822812206204617e-09,
+            3.881629950797105e-08,
+            0.9247544407844543
+          ],
+          [
+            6.915442440913466e-09,
+            3.88278884599913e-08,
+            0.9250193238258362
+          ],
+          [
+            2.151615774437232e-09,
+            3.8795143098013796e-08,
+            0.9242704510688782
+          ],
+          [
+            5.6054503261293576e-09,
+            3.878659882161628e-08,
+            0.9240747094154358
+          ],
+          [
+            9.578389636999418e-09,
+            3.879441479170964e-08,
+            0.9242532849311829
+          ],
+          [
+            6.088271220505703e-09,
+            3.883116761471683e-08,
+            0.9250944256782532
+          ],
+          [
+            5.930484547889137e-09,
+            3.891425137680926e-08,
+            0.9269953370094299
+          ],
+          [
+            -2.787885478028329e-10,
+            3.898270861668607e-08,
+            0.9285619854927063
+          ],
+          [
+            1.8987122984981397e-09,
+            3.9021990971832565e-08,
+            0.9294605851173401
+          ],
+          [
+            2.681662891745873e-09,
+            3.9046668121045514e-08,
+            0.9300251603126526
+          ],
+          [
+            1.0132222172387628e-08,
+            4.6497270034251414e-08,
+            0.9300251603126526
+          ],
+          [
+            8.920892469177488e-09,
+            3.158728034691194e-08,
+            0.9298232197761536
+          ],
+          [
+            3.7039988853848627e-09,
+            3.907889478682591e-08,
+            0.9307623505592346
+          ],
+          [
+            7.044164362923766e-09,
+            3.897870826108374e-08,
+            0.9284699559211731
+          ],
+          [
+            1.2946159699822601e-09,
+            3.8885541897570874e-08,
+            0.9263387322425842
+          ],
+          [
+            5.946667158696073e-09,
+            4.6365343564502837e-08,
+            0.9270070195198059
+          ],
+          [
+            5.056953966686706e-09,
+            3.9004127927455556e-08,
+            0.9290516972541809
+          ],
+          [
+            -2.659916731317935e-11,
+            3.8961307069484974e-08,
+            0.9280722737312317
+          ],
+          [
+            2.543526278486752e-09,
+            3.8954258485546234e-08,
+            0.9279108643531799
+          ],
+          [
+            -4.3020165207963146e-10,
+            3.152735672529161e-08,
+            0.9284527897834778
+          ],
+          [
+            1.7094130555506126e-09,
+            3.895732092473736e-08,
+            0.9279809594154358
+          ],
+          [
+            4.245300999627943e-09,
+            4.645847795359259e-08,
+            0.9291380047798157
+          ],
+          [
+            2.7800197699434648e-09,
+            3.8991068151972286e-08,
+            0.9287529587745667
+          ],
+          [
+            3.858389163724496e-09,
+            3.896635192290887e-08,
+            0.9281874299049377
+          ],
+          [
+            3.659366143438092e-09,
+            3.150949723362828e-08,
+            0.9280439019203186
+          ],
+          [
+            4.11395362220901e-09,
+            4.642498652174254e-08,
+            0.9283717274665833
+          ],
+          [
+            4.490395610901032e-09,
+            3.8927566947677406e-08,
+            0.9273000359535217
+          ],
+          [
+            4.308372325567689e-09,
+            3.886312427425764e-08,
+            0.9258256554603577
+          ],
+          [
+            5.721016549387059e-09,
+            3.884894894667923e-08,
+            0.9255011677742004
+          ],
+          [
+            3.109235535703192e-09,
+            3.128668879526231e-08,
+            0.9229462742805481
+          ],
+          [
+            4.6386645635720924e-09,
+            3.875612719639321e-08,
+            0.9233775734901428
+          ],
+          [
+            3.985629604130736e-09,
+            4.6186123370262067e-08,
+            0.9229066967964172
+          ],
+          [
+            -9.051603910847916e-11,
+            3.8812530078757845e-08,
+            0.9246683716773987
+          ],
+          [
+            2.5973179162974702e-09,
+            3.880919408061345e-08,
+            0.9245918393135071
+          ],
+          [
+            5.1407482715148944e-09,
+            3.8830659576660764e-08,
+            0.9250827431678772
+          ],
+          [
+            5.077286147070481e-09,
+            3.137807524922209e-08,
+            0.9250369668006897
+          ]
+        ]
+      },
+      "manifest": {
+        "style": "shift-ivo",
+        "hash": "72e9a608a2be099e525c",
+        "file": "a_72e9a608a2be099e525c.mdl",
+        "sha": "72e9a608a2be099e525c5322fdfb31098ea534ffbd4244ad89911d0688991e12",
+        "bytes": 1442408,
+        "motion": "cmu-07-04-planted-v1",
+        "stride": 1.321,
+        "bones": 80,
+        "sequences": 17,
+        "turnMotion": "cmu-69-17",
+        "turnDuration": 1.75,
+        "turnHeading": [
+          0.0,
+          0.4834940931375004,
+          1.000324331627681,
+          1.698450861192353,
+          2.409740873986967,
+          3.1010658827611306,
+          3.6605869286111976,
+          4.668998029039249,
+          5.837917673209843,
+          7.581499272953252,
+          9.83272973306385,
+          12.355576694892976,
+          15.234022615759427,
+          18.454855608341447,
+          22.31197668560622,
+          26.491336359256458,
+          30.904525081114542,
+          35.40166728754429,
+          40.1621064609298,
+          44.61864214747768,
+          49.05316615055576,
+          53.67721932283725,
+          57.842926732255954,
+          62.173540330467354,
+          66.15808042222314,
+          70.07111673265614,
+          73.55687535716257,
+          77.00175273477392,
+          80.85777408251637,
+          82.29771827816379,
+          84.3499670209999,
+          86.47678773418026,
+          88.12536916965362,
+          89.43395728917928,
+          90.79632546858723,
+          91.97603985615329,
+          93.1516314364034,
+          94.19444506022549,
+          95.18285755818597,
+          95.7813824258253,
+          96.77164610811835,
+          97.35724821941373,
+          97.81074701186728
+        ],
+        "provenance": "Microsoft Rocketbox Construction_Male_04 MIT; original industrial shader candidate"
+      },
+      "actualNativeStatus": "idle-rendered-then-browser-crashed-before-walk-or-turn"
+    },
+    {
+      "style": "shift-ration",
+      "source": {
+        "status": "source-import-pass",
+        "role": "Chef_Female_01",
+        "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+        "originalTopology": true,
+        "bindWorldMaxErrorMeters": 7.909907513456184e-05,
+        "meshCount": 1,
+        "vertices": 3748,
+        "triangles": 7460,
+        "bones": 80,
+        "skinnedVertices": 3748,
+        "multiweightVertices": 1909,
+        "heightMeters": 1.7333424928947352,
+        "materials": [
+          {
+            "name": "f110_body",
+            "source": "f110_body_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "f110_A_head",
+            "source": "f110_head_color_a.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          }
+        ],
+        "glbSha256": "4ab1fbccfa985d3f6f45370a76b145c815e90a036db45cf04c02ea87a164ad77",
+        "nativeStatus": "pending",
+        "visualStatus": "pending"
+      },
+      "material": {
+        "status": "baked-albedo-material-pass",
+        "style": "Ration keeper: worn flax coat, moss apron, dark service cap and original brass permit tab",
+        "license": "MIT source; original new surface material",
+        "materials": [
+          {
+            "material": "f110_body",
+            "source": "f110_body.png",
+            "sourceSHA": "fc281123fbee18732784f8a02e85757cbc4640f75c90aef5cd5a89ec65e87b3e",
+            "derivedSHA": "49cd98eb278c079b2d96e907a98ffab66de7c476c2fd8714e7071f2d08f54c31",
+            "size": [
+              512,
+              512
+            ],
+            "method": "Original UV-detail material graph; skin and facial island preservation"
+          },
+          {
+            "material": "f110_A_head",
+            "source": "f110_A_head.png",
+            "sourceSHA": "4774fd8280b0ce07ebd1be2cfd85b9648c5e09083d178b6dcb5495aed513b8e4",
+            "derivedSHA": "397a9f1c8e1d4c4bbb74c1a8546710c39794bb0271c4b3eea47cc64e8d02aaa0",
+            "size": [
+              512,
+              512
+            ],
+            "method": "Original UV-detail material graph; skin and facial island preservation"
+          }
+        ]
+      },
+      "materialBind": {
+        "status": "pass",
+        "rows": [
+          {
+            "material": "f110_body",
+            "oldGLBSha": "c177b208c05a7b18f985c75bdeae1e08d9cdd76862e71cf9d8318bd6f27566f5",
+            "newGLBSha": "e347ff5724a44ee28428ae412d106c072de04768cbf4d1243f897a71fd7d9dcc",
+            "unchangedOriginalBinarySha": "6b074f713a89fac2c9bdca54fcda97ba804adf39dfec96dd711b71344b852e86",
+            "derivedImageSha": "49cd98eb278c079b2d96e907a98ffab66de7c476c2fd8714e7071f2d08f54c31",
+            "accessorCount": 9
+          },
+          {
+            "material": "f110_A_head",
+            "oldGLBSha": "7d245de54b65be5eb8bc04fd01578df3802835a45b6307394a2b0ef2d0939602",
+            "newGLBSha": "2c8ec218865723ba1e5af4b04821475c5cad0b3b64c4b867ed0de5c63019830c",
+            "unchangedOriginalBinarySha": "587af29e13dc5da54b91a172ff6be5e44c9dddf86f75849a29cc52ae99ea22c8",
+            "derivedImageSha": "397a9f1c8e1d4c4bbb74c1a8546710c39794bb0271c4b3eea47cc64e8d02aaa0",
+            "accessorCount": 9
+          }
+        ],
+        "scope": "Only new albedo image buffer views; original geometry/skin byte-for-byte retained, animation source untouched"
+      },
+      "compile": {
+        "status": "pass",
+        "mdlSha256": "785bc2cf5fc7d21249276fac84df02e3de3d474bbf35df4a37fb91a9474f4987",
+        "bytes": 963476,
+        "bones": 80,
+        "sequences": [
+          {
+            "index": 0,
+            "name": "idle",
+            "source": "Idle_Loop",
+            "fps": 24.0,
+            "frames": 61,
+            "duration": 2.5
+          },
+          {
+            "index": 1,
+            "name": "walk",
+            "source": "Walk_Loop",
+            "fps": 24.0,
+            "frames": 36,
+            "duration": 1.4583333333333333
+          },
+          {
+            "index": 2,
+            "name": "run",
+            "source": "Jog_Fwd_Loop",
+            "fps": 24.0,
+            "frames": 23,
+            "duration": 0.9166666666666666
+          },
+          {
+            "index": 3,
+            "name": "gesture",
+            "source": "Idle_Talking_Loop",
+            "fps": 24.0,
+            "frames": 71,
+            "duration": 2.9166666666666665
+          },
+          {
+            "index": 4,
+            "name": "crouch",
+            "source": "Crouch_Fwd_Loop",
+            "fps": 24.0,
+            "frames": 49,
+            "duration": 2.0
+          },
+          {
+            "index": 5,
+            "name": "crouch_idle",
+            "source": "Crouch_Idle_Loop",
+            "fps": 24.0,
+            "frames": 71,
+            "duration": 2.9166666666666665
+          },
+          {
+            "index": 6,
+            "name": "hop",
+            "source": "Jump_Start",
+            "fps": 24.0,
+            "frames": 33,
+            "duration": 1.3333333333333333
+          },
+          {
+            "index": 7,
+            "name": "leap",
+            "source": "Jump_Loop",
+            "fps": 24.0,
+            "frames": 61,
+            "duration": 2.5
+          },
+          {
+            "index": 8,
+            "name": "fall",
+            "source": "Jump_Loop",
+            "fps": 24.0,
+            "frames": 61,
+            "duration": 2.5
+          },
+          {
+            "index": 9,
+            "name": "land",
+            "source": "Jump_Land",
+            "fps": 24.0,
+            "frames": 31,
+            "duration": 1.25
+          },
+          {
+            "index": 10,
+            "name": "kneel",
+            "source": "Fixing_Kneeling",
+            "fps": 24.0,
+            "frames": 125,
+            "duration": 5.166666666666667
+          },
+          {
+            "index": 11,
+            "name": "work",
+            "source": "Interact",
+            "fps": 24.0,
+            "frames": 49,
+            "duration": 2.0
+          },
+          {
+            "index": 12,
+            "name": "listen",
+            "source": "Idle_Talking_Loop",
+            "fps": 24.0,
+            "frames": 71,
+            "duration": 2.9166666666666665
+          },
+          {
+            "index": 13,
+            "name": "turn",
+            "source": "CMU_Turn_90",
+            "fps": 24.0,
+            "frames": 43,
+            "duration": 1.75
+          },
+          {
+            "index": 14,
+            "name": "sit",
+            "source": "Sitting_Idle_Loop",
+            "fps": 24.0,
+            "frames": 41,
+            "duration": 1.6666666666666667
+          },
+          {
+            "index": 15,
+            "name": "rise",
+            "source": "Sitting_Exit",
+            "fps": 24.0,
+            "frames": 25,
+            "duration": 1.0
+          },
+          {
+            "index": 16,
+            "name": "sitdown",
+            "source": "Sitting_Enter",
+            "fps": 24.0,
+            "frames": 32,
+            "duration": 1.2916666666666667
+          }
+        ],
+        "vertices": 3770,
+        "multiweightVertices": 1906,
+        "flags": "0xc0000000",
+        "bindPelvisUnits": 33.23844909667969,
+        "bodyParts": 2,
+        "textures": [
+          {
+            "name": "f110_A_head.tga",
+            "flags": 0,
+            "width": 512,
+            "height": 512
+          },
+          {
+            "name": "f110_body.tga",
+            "flags": 0,
+            "width": 512,
+            "height": 512
+          }
+        ],
+        "compilerSha256": "7c571c144ec66506418db8fa8dcfab92fec6e3e4e12a851264db7e571091d1f1",
+        "turnDuration": 1.75,
+        "note": "Actual weighted body and source retargeted animations; turn is actual CMU 69_17 quarter-turn"
+      },
+      "plant": {
+        "status": "pass",
+        "source": "CMU 07_04 slow walk",
+        "sourceFrames": [
+          13,
+          48
+        ],
+        "duration": 1.4583333333333335,
+        "stanceContactWindowsZeroBasedUnwrapped": {
+          "L": [
+            2,
+            21
+          ],
+          "R": [
+            19,
+            38
+          ]
+        },
+        "nativeActorStrideM": 1.355343572795391,
+        "prior": {
+          "allSourceContactMedianMps": 0.12023326194098026,
+          "allSourceContactMaxMps": 0.6749874593265929,
+          "coreMedianMps": 0.09861187159974197,
+          "coreMaxMps": 0.5494682458808131,
+          "anchors": {
+            "L": {
+              "maxM": 0.05176965186005064,
+              "medianM": 0.013155973202451671,
+              "coreMaxM": 0.020664720280306383
+            },
+            "R": {
+              "maxM": 0.050675358117294005,
+              "medianM": 0.014513142364926832,
+              "coreMaxM": 0.039403675559447765
+            }
+          }
+        },
+        "planted": {
+          "allSourceContactMedianMps": 4.851670993430828e-06,
+          "allSourceContactMaxMps": 0.8423756067524597,
+          "coreMedianMps": 3.0718377408211473e-06,
+          "coreMaxMps": 0.08862902472397684,
+          "anchors": {
+            "L": {
+              "maxM": 0.051769884808776485,
+              "medianM": 0.0002743788225050069,
+              "coreMaxM": 0.002386925803754644
+            },
+            "R": {
+              "maxM": 0.050675330755387785,
+              "medianM": 2.5272658555176527e-07,
+              "coreMaxM": 0.0041661924996596305
+            }
+          }
+        },
+        "maxCorrectionM": 0.039403674943263085,
+        "maxReachClampM": 0.009180041580351905,
+        "loopToeAndAnkleEndpointErrorM": 0.0,
+        "skinnedSoleRangeM": [
+          -0.018750019371509552,
+          0.02128453552722931
+        ],
+        "targetKneeDegrees": {
+          "L": {
+            "min": 0.5640593334599941,
+            "median": 24.21791284437377,
+            "max": 65.99685494064278
+          },
+          "R": {
+            "min": 0.5640593334599941,
+            "median": 27.786857440434673,
+            "max": 66.52019086503833
+          }
+        },
+        "maxToeWorldOrientationChangeDeg": 0.0,
+        "scope": "Actual source contact intervals, two-bone IK x/y translation only; captured hip, upper body, roll and other sequences retained. Native witness pending."
+      },
+      "turn": {
+        "status": "pass",
+        "scope": "Real recorded turn, only root translation recalibrated from actual weighted mesh soles",
+        "duration": 1.75,
+        "frames": [
+          15,
+          57
+        ],
+        "heading": [
+          0.0,
+          0.5158737874736583,
+          1.0337382718548545,
+          1.7358478800393888,
+          2.4469661734411816,
+          3.1496314152762452,
+          3.722772908270432,
+          4.742163660303572,
+          5.922789400777037,
+          7.684648512142597,
+          9.948119765944266,
+          12.495554821220505,
+          15.385677674326283,
+          18.621717475948756,
+          22.50342142289336,
+          26.717306341359407,
+          31.14153141921246,
+          35.66631064047244,
+          40.432532905468825,
+          44.885723150816744,
+          49.313395175715634,
+          53.90555321815451,
+          58.07576487194766,
+          62.39430995006525,
+          66.37081771062016,
+          70.27376913399313,
+          73.75195480230671,
+          77.18354401424972,
+          81.00920853331291,
+          82.47664852631834,
+          84.52939828605687,
+          86.64059555624648,
+          88.28414610167825,
+          89.58626701025916,
+          90.95626827184682,
+          92.12826159279126,
+          93.29692174255321,
+          94.3463901806723,
+          95.3413010209161,
+          95.95341649877368,
+          96.92386822443413,
+          97.50742409331743,
+          97.95347255904642
+        ],
+        "originalSoleRangeM": [
+          0.9371088743209839,
+          0.9627898931503296
+        ],
+        "groundedSoleRangeM": [
+          -0.011959753930568695,
+          0.013721510767936707
+        ],
+        "rootShiftM": [
+          0.014198927208781242,
+          0.09137939661741257,
+          -0.9490686655044556
+        ],
+        "maxJointRotationDifferenceDeg": 0.0,
+        "rootPositionsM": [
+          [
+            -1.0173373254929174e-09,
+            2.3405712923363353e-08,
+            0.9474045038223267
+          ],
+          [
+            -9.029363923218625e-10,
+            2.3409318927747336e-08,
+            0.9474869966506958
+          ],
+          [
+            -9.561702540850092e-10,
+            2.3407640270534102e-08,
+            0.9474486112594604
+          ],
+          [
+            -5.97427884940771e-10,
+            2.3418948558173724e-08,
+            0.9477072954177856
+          ],
+          [
+            -6.433857890897343e-10,
+            2.3417499050992774e-08,
+            0.9476741552352905
+          ],
+          [
+            3.7191938417890924e-10,
+            2.342014937539716e-08,
+            0.9477347135543823
+          ],
+          [
+            5.398845814852393e-10,
+            2.3425442918778572e-08,
+            0.9478558301925659
+          ],
+          [
+            7.078497787915694e-10,
+            2.3430736462159985e-08,
+            0.9479769468307495
+          ],
+          [
+            -2.666467935341643e-09,
+            2.3441788954414733e-08,
+            0.9482300281524658
+          ],
+          [
+            6.673772645626741e-11,
+            2.3410530403111807e-08,
+            0.9475146532058716
+          ],
+          [
+            -1.9281287677586079e-10,
+            2.340234850350953e-08,
+            0.9473274946212769
+          ],
+          [
+            -3.6815315240801283e-09,
+            2.3409794991380295e-08,
+            0.947498083114624
+          ],
+          [
+            1.1581775538616057e-09,
+            2.3444931329663632e-08,
+            0.9483016729354858
+          ],
+          [
+            -3.773592993638886e-09,
+            2.3524302505961714e-08,
+            0.9501179456710815
+          ],
+          [
+            -1.6978418670987594e-09,
+            2.3589729281070504e-08,
+            0.9516147375106812
+          ],
+          [
+            -5.072102737813111e-10,
+            2.3627256595659674e-08,
+            0.9524732828140259
+          ],
+          [
+            2.4069635173873394e-10,
+            2.3650830627275354e-08,
+            0.9530125856399536
+          ],
+          [
+            2.4069635173873394e-10,
+            2.3650830627275354e-08,
+            0.9530125856399536
+          ],
+          [
+            -2.6791013851834578e-11,
+            2.364240003771556e-08,
+            0.9528197050094604
+          ],
+          [
+            1.2177316932593385e-09,
+            2.3681627325800036e-08,
+            0.9537171125411987
+          ],
+          [
+            -1.8198491602561262e-09,
+            2.3585883468513202e-08,
+            0.9515267610549927
+          ],
+          [
+            -9.182130611407047e-10,
+            2.3496893319929768e-08,
+            0.9494906663894653
+          ],
+          [
+            -3.758383826379941e-09,
+            2.3524782122308352e-08,
+            0.9501289129257202
+          ],
+          [
+            -1.0487966051186959e-09,
+            2.3610185806433037e-08,
+            0.9520827531814575
+          ],
+          [
+            1.3784031693830912e-09,
+            2.3569281637492168e-08,
+            0.9511467218399048
+          ],
+          [
+            -2.560479828161988e-09,
+            2.3562538586929804e-08,
+            0.9509927034378052
+          ],
+          [
+            -1.8426611347877042e-09,
+            2.3585164043993245e-08,
+            0.9515103101730347
+          ],
+          [
+            1.2573906360557885e-09,
+            2.3565467799357975e-08,
+            0.9510594606399536
+          ],
+          [
+            -9.347260743197694e-10,
+            2.3613782929032823e-08,
+            0.9521650075912476
+          ],
+          [
+            -1.4445724616507505e-09,
+            2.359771222870677e-08,
+            0.951797366142273
+          ],
+          [
+            -2.1941310990314378e-09,
+            2.3574086682742745e-08,
+            0.9512568712234497
+          ],
+          [
+            -2.384247466125089e-09,
+            2.356809325476661e-08,
+            0.9511197805404663
+          ],
+          [
+            -1.950120065430383e-09,
+            2.358177653150051e-08,
+            0.9514328241348267
+          ],
+          [
+            3.554063709998445e-10,
+            2.3537037208143374e-08,
+            0.9504090547561646
+          ],
+          [
+            -6.670184404811152e-10,
+            2.3475459798305565e-08,
+            0.9490002393722534
+          ],
+          [
+            -1.6552448300899414e-10,
+            2.3461913301048298e-08,
+            0.9486902952194214
+          ],
+          [
+            -1.6877983455287904e-09,
+            2.335522708563076e-08,
+            0.9462494850158691
+          ],
+          [
+            -2.9792630584779545e-09,
+            2.3373225133127562e-08,
+            0.9466613531112671
+          ],
+          [
+            1.2227729939695564e-10,
+            2.3353575073770116e-08,
+            0.946211576461792
+          ],
+          [
+            -3.375433266228356e-10,
+            2.34271393395602e-08,
+            0.9478946924209595
+          ],
+          [
+            -4.3872105948139506e-10,
+            2.3423950779033476e-08,
+            0.9478217363357544
+          ],
+          [
+            -1.6509993372437748e-09,
+            2.3444444607889636e-08,
+            0.9482907056808472
+          ],
+          [
+            1.5080914295140246e-10,
+            2.344253324793044e-08,
+            0.9482468366622925
+          ]
+        ]
+      },
+      "manifest": {
+        "style": "shift-ration",
+        "hash": "785bc2cf5fc7d2124927",
+        "file": "a_785bc2cf5fc7d2124927.mdl",
+        "sha": "785bc2cf5fc7d21249276fac84df02e3de3d474bbf35df4a37fb91a9474f4987",
+        "bytes": 963476,
+        "motion": "cmu-07-04-planted-v1",
+        "stride": 1.355,
+        "bones": 80,
+        "sequences": 17,
+        "turnMotion": "cmu-69-17",
+        "turnDuration": 1.75,
+        "turnHeading": [
+          0.0,
+          0.5158737874736583,
+          1.0337382718548545,
+          1.7358478800393888,
+          2.4469661734411816,
+          3.1496314152762452,
+          3.722772908270432,
+          4.742163660303572,
+          5.922789400777037,
+          7.684648512142597,
+          9.948119765944266,
+          12.495554821220505,
+          15.385677674326283,
+          18.621717475948756,
+          22.50342142289336,
+          26.717306341359407,
+          31.14153141921246,
+          35.66631064047244,
+          40.432532905468825,
+          44.885723150816744,
+          49.313395175715634,
+          53.90555321815451,
+          58.07576487194766,
+          62.39430995006525,
+          66.37081771062016,
+          70.27376913399313,
+          73.75195480230671,
+          77.18354401424972,
+          81.00920853331291,
+          82.47664852631834,
+          84.52939828605687,
+          86.64059555624648,
+          88.28414610167825,
+          89.58626701025916,
+          90.95626827184682,
+          92.12826159279126,
+          93.29692174255321,
+          94.3463901806723,
+          95.3413010209161,
+          95.95341649877368,
+          96.92386822443413,
+          97.50742409331743,
+          97.95347255904642
+        ],
+        "provenance": "Microsoft Rocketbox Chef_Female_01 MIT; original industrial shader candidate"
+      },
+      "actualNativeStatus": "not-run"
+    },
+    {
+      "style": "shift-guard",
+      "source": {
+        "status": "source-import-pass",
+        "role": "Security_Male_01",
+        "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+        "originalTopology": true,
+        "bindWorldMaxErrorMeters": 5.6752359150586896e-05,
+        "meshCount": 1,
+        "vertices": 4845,
+        "triangles": 9515,
+        "bones": 80,
+        "skinnedVertices": 4845,
+        "multiweightVertices": 1859,
+        "heightMeters": 1.8323373168241233,
+        "materials": [
+          {
+            "name": "m171_body",
+            "source": "m171_body_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "m171_head",
+            "source": "m171_head_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "m171_equipment",
+            "source": "m171_equipment_color.tga",
+            "width": 2048,
+            "height": 1024,
+            "alpha": false
+          }
+        ],
+        "glbSha256": "4016f01578f48c238a761cfea7d3ef9724b589b677e1645cd16afe57acf9f2e8",
+        "nativeStatus": "pending",
+        "visualStatus": "pending"
+      },
+      "material": {
+        "status": "baked-albedo-material-pass",
+        "style": "Gate steward: slate-blue uniform, tarnished metal fittings, newly authored brass and oxblood gate badges",
+        "license": "MIT source; original surface material",
+        "unchanged": [
+          "m171_head"
+        ],
+        "materials": [
+          {
+            "material": "m171_body",
+            "source": "m171_body.png",
+            "sourceSHA": "97a6b4b5edc29b91242860a8f42b5160df819a42177051e2afff8e074a55bd1a",
+            "derivedSHA": "36d91dcfe2447669f6f312eb27105b7d70c983285e2ff0f9692848fb1bf72f10",
+            "size": [
+              512,
+              512
+            ],
+            "method": "Original UV-detail material graph; skin retained, shoulder badge original"
+          },
+          {
+            "material": "m171_equipment",
+            "source": "m171_equipment.png",
+            "sourceSHA": "95633b064e5e56d79a3c4f40048f17228a70352180389da62fb2cafba5b25533",
+            "derivedSHA": "1d869049c44f23e3fb5635236851678029386d20d4b449c865b3234b59225186",
+            "size": [
+              512,
+              256
+            ],
+            "method": "Original UV-detail material graph; skin retained, shoulder badge original"
+          }
+        ]
+      },
+      "materialBind": {
+        "status": "pass",
+        "rows": [
+          {
+            "material": "m171_body",
+            "oldGLBSha": "5750817831e7bb06edb627c393415fe87da532447fc312dffec392dbac5156fe",
+            "newGLBSha": "f77fab0093f0bab1f95778b271c0d44c4481f433858fd8874e095f9388e062ac",
+            "unchangedOriginalBinarySha": "06b3cf55cfdc3595f1dfd353468a1ca6fbeb2b0fdef48e0d15edb0ef763b9c06",
+            "derivedImageSha": "36d91dcfe2447669f6f312eb27105b7d70c983285e2ff0f9692848fb1bf72f10",
+            "accessorCount": 7
+          },
+          {
+            "material": "m171_equipment",
+            "oldGLBSha": "2a8c0a8106421d6f940873164b12a20832663fa3bdc8a1f901dbc413a61f9357",
+            "newGLBSha": "b976ab422f10ab9adc277a548de4cdd8bd03907b77d07272680db0e81f724521",
+            "unchangedOriginalBinarySha": "797e34b1c753ce5861c726c12bf5a689f5dd33d87174c295b9476b43c6e6acb0",
+            "derivedImageSha": "1d869049c44f23e3fb5635236851678029386d20d4b449c865b3234b59225186",
+            "accessorCount": 7
+          }
+        ],
+        "scope": "Only new albedo image buffer views; original geometry/skin byte-for-byte retained, animation source untouched"
+      },
+      "compile": {
+        "status": "pass",
+        "mdlSha256": "a24465170a0a4b2956fd3cba8065b96c3482504fa1eaba37e3975cafac047376",
+        "bytes": 1160204,
+        "bones": 80,
+        "sequences": [
+          {
+            "index": 0,
+            "name": "idle",
+            "source": "Idle_Loop",
+            "fps": 24.0,
+            "frames": 61,
+            "duration": 2.5
+          },
+          {
+            "index": 1,
+            "name": "walk",
+            "source": "Walk_Loop",
+            "fps": 24.0,
+            "frames": 36,
+            "duration": 1.4583333333333333
+          },
+          {
+            "index": 2,
+            "name": "run",
+            "source": "Jog_Fwd_Loop",
+            "fps": 24.0,
+            "frames": 23,
+            "duration": 0.9166666666666666
+          },
+          {
+            "index": 3,
+            "name": "gesture",
+            "source": "Idle_Talking_Loop",
+            "fps": 24.0,
+            "frames": 71,
+            "duration": 2.9166666666666665
+          },
+          {
+            "index": 4,
+            "name": "crouch",
+            "source": "Crouch_Fwd_Loop",
+            "fps": 24.0,
+            "frames": 49,
+            "duration": 2.0
+          },
+          {
+            "index": 5,
+            "name": "crouch_idle",
+            "source": "Crouch_Idle_Loop",
+            "fps": 24.0,
+            "frames": 71,
+            "duration": 2.9166666666666665
+          },
+          {
+            "index": 6,
+            "name": "hop",
+            "source": "Jump_Start",
+            "fps": 24.0,
+            "frames": 33,
+            "duration": 1.3333333333333333
+          },
+          {
+            "index": 7,
+            "name": "leap",
+            "source": "Jump_Loop",
+            "fps": 24.0,
+            "frames": 61,
+            "duration": 2.5
+          },
+          {
+            "index": 8,
+            "name": "fall",
+            "source": "Jump_Loop",
+            "fps": 24.0,
+            "frames": 61,
+            "duration": 2.5
+          },
+          {
+            "index": 9,
+            "name": "land",
+            "source": "Jump_Land",
+            "fps": 24.0,
+            "frames": 31,
+            "duration": 1.25
+          },
+          {
+            "index": 10,
+            "name": "kneel",
+            "source": "Fixing_Kneeling",
+            "fps": 24.0,
+            "frames": 125,
+            "duration": 5.166666666666667
+          },
+          {
+            "index": 11,
+            "name": "work",
+            "source": "Interact",
+            "fps": 24.0,
+            "frames": 49,
+            "duration": 2.0
+          },
+          {
+            "index": 12,
+            "name": "listen",
+            "source": "Idle_Talking_Loop",
+            "fps": 24.0,
+            "frames": 71,
+            "duration": 2.9166666666666665
+          },
+          {
+            "index": 13,
+            "name": "turn",
+            "source": "CMU_Turn_90",
+            "fps": 24.0,
+            "frames": 43,
+            "duration": 1.75
+          },
+          {
+            "index": 14,
+            "name": "sit",
+            "source": "Sitting_Idle_Loop",
+            "fps": 24.0,
+            "frames": 41,
+            "duration": 1.6666666666666667
+          },
+          {
+            "index": 15,
+            "name": "rise",
+            "source": "Sitting_Exit",
+            "fps": 24.0,
+            "frames": 25,
+            "duration": 1.0
+          },
+          {
+            "index": 16,
+            "name": "sitdown",
+            "source": "Sitting_Enter",
+            "fps": 24.0,
+            "frames": 32,
+            "duration": 1.2916666666666667
+          }
+        ],
+        "vertices": 4866,
+        "multiweightVertices": 1880,
+        "flags": "0xc0000000",
+        "bindPelvisUnits": 32.226654052734375,
+        "bodyParts": 3,
+        "textures": [
+          {
+            "name": "m171_equipment.tga",
+            "flags": 0,
+            "width": 512,
+            "height": 256
+          },
+          {
+            "name": "m171_body.tga",
+            "flags": 0,
+            "width": 512,
+            "height": 512
+          },
+          {
+            "name": "m171_head.tga",
+            "flags": 0,
+            "width": 512,
+            "height": 512
+          }
+        ],
+        "compilerSha256": "7c571c144ec66506418db8fa8dcfab92fec6e3e4e12a851264db7e571091d1f1",
+        "turnDuration": 1.75,
+        "note": "Actual weighted body and source retargeted animations; turn is actual CMU 69_17 quarter-turn"
+      },
+      "plant": {
+        "status": "pass",
+        "source": "CMU 07_04 slow walk",
+        "sourceFrames": [
+          13,
+          48
+        ],
+        "duration": 1.4583333333333335,
+        "stanceContactWindowsZeroBasedUnwrapped": {
+          "L": [
+            2,
+            21
+          ],
+          "R": [
+            19,
+            38
+          ]
+        },
+        "nativeActorStrideM": 1.3204997032880783,
+        "prior": {
+          "allSourceContactMedianMps": 0.11701666110680527,
+          "allSourceContactMaxMps": 0.6816207552850437,
+          "coreMedianMps": 0.09141472027279701,
+          "coreMaxMps": 0.5439181109310196,
+          "anchors": {
+            "L": {
+              "maxM": 0.047157758943725425,
+              "medianM": 0.012281876022295954,
+              "coreMaxM": 0.022073066339572373
+            },
+            "R": {
+              "maxM": 0.04578004225341256,
+              "medianM": 0.012913213374830736,
+              "coreMaxM": 0.041870235858222395
+            }
+          }
+        },
+        "planted": {
+          "allSourceContactMedianMps": 2.9299774556073857e-06,
+          "allSourceContactMaxMps": 0.7679737205035786,
+          "coreMedianMps": 2.8784281769322122e-06,
+          "coreMaxMps": 0.08761219713091165,
+          "anchors": {
+            "L": {
+              "maxM": 0.047157751733701986,
+              "medianM": 0.00028115358309595165,
+              "coreMaxM": 0.0027143274517837926
+            },
+            "R": {
+              "maxM": 0.04578001253179478,
+              "medianM": 1.37782220527927e-07,
+              "coreMaxM": 0.0043673019706329365
+            }
+          }
+        },
+        "maxCorrectionM": 0.04187023604907189,
+        "maxReachClampM": 0.009588893982487856,
+        "loopToeAndAnkleEndpointErrorM": 0.0,
+        "skinnedSoleRangeM": [
+          -0.01656792126595974,
+          0.022792112082242966
+        ],
+        "targetKneeDegrees": {
+          "L": {
+            "min": 0.5743729191067075,
+            "median": 24.203535296170884,
+            "max": 65.96010852290811
+          },
+          "R": {
+            "min": 0.5743729191067075,
+            "median": 27.8016584603661,
+            "max": 66.4835469001412
+          }
+        },
+        "maxToeWorldOrientationChangeDeg": 0.0,
+        "scope": "Actual source contact intervals, two-bone IK x/y translation only; captured hip, upper body, roll and other sequences retained. Native witness pending."
+      },
+      "turn": {
+        "status": "pass",
+        "scope": "Real recorded turn, only root translation recalibrated from actual weighted mesh soles",
+        "duration": 1.75,
+        "frames": [
+          15,
+          57
+        ],
+        "heading": [
+          0.0,
+          0.4834941968534421,
+          1.0003245460971781,
+          1.6984535299347325,
+          2.409741390163015,
+          3.101068755548675,
+          3.660587830687432,
+          4.668997023320494,
+          5.837922989958874,
+          7.581496473982389,
+          9.832735605272138,
+          12.355576805011054,
+          15.23402860149769,
+          18.45485648563332,
+          22.311978260768292,
+          26.491341077035084,
+          30.904520532970558,
+          35.40165781168967,
+          40.16211293065368,
+          44.61862861821613,
+          49.05316408445863,
+          53.67722691164219,
+          57.84293435748113,
+          62.173547268774385,
+          66.1580811482826,
+          70.07112547793197,
+          73.55686777193516,
+          77.00175969476685,
+          80.8577790591534,
+          82.2977322939175,
+          84.34995099045756,
+          86.47679343923272,
+          88.12537183716209,
+          89.4339524010228,
+          90.79631862074494,
+          91.97603847009147,
+          93.15163213746645,
+          94.19443689883532,
+          95.18285946508917,
+          95.78136371098019,
+          96.77164852904572,
+          97.35725230793231,
+          97.81074850898806
+        ],
+        "originalSoleRangeM": [
+          0.974806547164917,
+          1.0017874240875244
+        ],
+        "groundedSoleRangeM": [
+          -0.01431448757648468,
+          0.012666642665863037
+        ],
+        "rootShiftM": [
+          0.014861682429909706,
+          0.09564466029405594,
+          -0.9891209006309509
+        ],
+        "maxJointRotationDifferenceDeg": 0.0,
+        "rootPositionsM": [
+          [
+            1.99458582983425e-09,
+            3.133961001822172e-08,
+            0.9241572022438049
+          ],
+          [
+            2.1146071560451674e-09,
+            3.134339365828964e-08,
+            0.9242437481880188
+          ],
+          [
+            2.058730075304993e-09,
+            3.1341635065018636e-08,
+            0.9242034554481506
+          ],
+          [
+            1.5026841992948903e-09,
+            3.135346204885536e-08,
+            0.9244740605354309
+          ],
+          [
+            1.4547403281994775e-09,
+            3.135195214554187e-08,
+            0.9244394898414612
+          ],
+          [
+            1.5426913080318627e-09,
+            3.135472326221134e-08,
+            0.9245029091835022
+          ],
+          [
+            2.649912289598433e-09,
+            3.1360269048263945e-08,
+            0.9246297478675842
+          ],
+          [
+            2.8258142492632032e-09,
+            3.1365811281602873e-08,
+            0.9247565865516663
+          ],
+          [
+            3.1931541855101386e-09,
+            3.1377389575482084e-08,
+            0.9250214695930481
+          ],
+          [
+            2.154948219867947e-09,
+            3.134466552978665e-08,
+            0.9242728352546692
+          ],
+          [
+            1.88316207072603e-09,
+            3.1336099937107065e-08,
+            0.9240768551826477
+          ],
+          [
+            -1.5944792153277376e-09,
+            3.134389459091835e-08,
+            0.9242554306983948
+          ],
+          [
+            6.091269710850611e-09,
+            3.138068294106233e-08,
+            0.9250965714454651
+          ],
+          [
+            2.208196292485809e-09,
+            3.1463752492300046e-08,
+            0.9269974827766418
+          ],
+          [
+            -4.000746400834032e-09,
+            3.153222394303157e-08,
+            0.9285643696784973
+          ],
+          [
+            5.626670684932833e-09,
+            3.1571502745464386e-08,
+            0.9294624924659729
+          ],
+          [
+            6.409624830894245e-09,
+            3.1596179894677334e-08,
+            0.9300270676612854
+          ],
+          [
+            -1.0409522133159044e-09,
+            3.159615857839526e-08,
+            0.9300270676612854
+          ],
+          [
+            5.198579344778409e-09,
+            3.158736561204023e-08,
+            0.9298253655433655
+          ],
+          [
+            -1.828937001846498e-11,
+            3.162839234960302e-08,
+            0.9307644963264465
+          ],
+          [
+            3.32154570514831e-09,
+            3.1528202271147165e-08,
+            0.9284718632698059
+          ],
+          [
+            -2.4276687327073887e-09,
+            3.143504301306166e-08,
+            0.9263408780097961
+          ],
+          [
+            -1.500890078887096e-09,
+            3.1464253424928756e-08,
+            0.9270091652870178
+          ],
+          [
+            1.3349996663691854e-09,
+            3.155363970108738e-08,
+            0.9290540814399719
+          ],
+          [
+            -2.3593571540914127e-11,
+            3.1510818843116795e-08,
+            0.9280744194984436
+          ],
+          [
+            -1.1784280218307686e-09,
+            3.150377381189173e-08,
+            0.927913248538971
+          ],
+          [
+            -4.2721737258943904e-10,
+            3.152744909584726e-08,
+            0.9284549355506897
+          ],
+          [
+            -1.5023005062175798e-10,
+            3.150682559294182e-08,
+            0.9279831051826477
+          ],
+          [
+            5.227072108482389e-10,
+            3.155739136673219e-08,
+            0.9291399121284485
+          ],
+          [
+            9.20380216484773e-10,
+            3.154057282017675e-08,
+            0.9287551045417786
+          ],
+          [
+            1.9987460575521254e-09,
+            3.151586014382701e-08,
+            0.9281895756721497
+          ],
+          [
+            -6.296119181570248e-11,
+            3.896015599025304e-08,
+            0.9280460476875305
+          ],
+          [
+            3.913562807156268e-10,
+            3.152389638216846e-08,
+            0.9283736348152161
+          ],
+          [
+            2.6304007860744605e-09,
+            3.892764155466466e-08,
+            0.9273019433021545
+          ],
+          [
+            3.379721391638668e-09,
+            3.141262538974843e-08,
+            0.9258275628089905
+          ],
+          [
+            1.3575274238064594e-10,
+            3.139843229860162e-08,
+            0.9255030751228333
+          ],
+          [
+            2.1809150041463e-09,
+            2.3836200568894128e-08,
+            0.92294842004776
+          ],
+          [
+            9.160423530829576e-10,
+            3.1305617653742956e-08,
+            0.9233794808387756
+          ],
+          [
+            2.630322626373527e-10,
+            3.1285033230687986e-08,
+            0.92290860414505
+          ],
+          [
+            2.7061233254244144e-09,
+            3.136203829967599e-08,
+            0.9246702790260315
+          ],
+          [
+            7.376712574114208e-10,
+            3.1358702301531594e-08,
+            0.924593985080719
+          ],
+          [
+            -4.4418868583306903e-10,
+            3.138015003401051e-08,
+            0.9250848889350891
+          ],
+          [
+            -5.080025289316836e-10,
+            3.137813919806831e-08,
+            0.9250388741493225
+          ]
+        ]
+      },
+      "manifest": {
+        "style": "shift-guard",
+        "hash": "a24465170a0a4b2956fd",
+        "file": "a_a24465170a0a4b2956fd.mdl",
+        "sha": "a24465170a0a4b2956fd3cba8065b96c3482504fa1eaba37e3975cafac047376",
+        "bytes": 1160204,
+        "motion": "cmu-07-04-planted-v1",
+        "stride": 1.32,
+        "bones": 80,
+        "sequences": 17,
+        "turnMotion": "cmu-69-17",
+        "turnDuration": 1.75,
+        "turnHeading": [
+          0.0,
+          0.4834941968534421,
+          1.0003245460971781,
+          1.6984535299347325,
+          2.409741390163015,
+          3.101068755548675,
+          3.660587830687432,
+          4.668997023320494,
+          5.837922989958874,
+          7.581496473982389,
+          9.832735605272138,
+          12.355576805011054,
+          15.23402860149769,
+          18.45485648563332,
+          22.311978260768292,
+          26.491341077035084,
+          30.904520532970558,
+          35.40165781168967,
+          40.16211293065368,
+          44.61862861821613,
+          49.05316408445863,
+          53.67722691164219,
+          57.84293435748113,
+          62.173547268774385,
+          66.1580811482826,
+          70.07112547793197,
+          73.55686777193516,
+          77.00175969476685,
+          80.8577790591534,
+          82.2977322939175,
+          84.34995099045756,
+          86.47679343923272,
+          88.12537183716209,
+          89.4339524010228,
+          90.79631862074494,
+          91.97603847009147,
+          93.15163213746645,
+          94.19443689883532,
+          95.18285946508917,
+          95.78136371098019,
+          96.77164852904572,
+          97.35725230793231,
+          97.81074850898806
+        ],
+        "provenance": "Microsoft Rocketbox Security_Male_01 MIT; original industrial shader candidate"
+      },
+      "actualNativeStatus": "not-run"
+    }
+  ],
+  "combinedFixture": {
+    "manifestSha256": "0c2e697ad32892d67ad14ba39e7fa9bdf641089893e1da4834974bfeca74ef97",
+    "policy": {
+      "status": "pass",
+      "originalSha256": "7db41aad77bb85f0639ae19e4aff3e59247ff8286aff7a7e121394761c9cabeb",
+      "bundleSha256": "5db0116543be41afab85c3c3a493d883023572466b5b792fbd89bea33db969f3",
+      "delta": "Only compiled weighted cast allowlist and matching under-cap rejection guard"
+    },
+    "bspSha256": "20f01c7111afd6ff6d22dc9680b5d9e6364a325c250ffd9ca25fb67af0ab4f67",
+    "modelHashes": {
+      "default": "b0c427b18468ebacb4516cbd45ff9c177c0fa170c46cba07bbaebe6dfacad4b0",
+      "shift-clerk": "160e5e608a23da5af7ae31cd7907fdbf79a19dd8e176afefd4b1baf2405e1c31",
+      "shift-ivo": "72e9a608a2be099e525c5322fdfb31098ea534ffbd4244ad89911d0688991e12",
+      "shift-witness": "ed9a30ffff29643ace281f8198e106d0fc4589c576a8d921d87afecc4795782a",
+      "shift-rem": "079e37cb77c2b10fc3f530520e3dacc63cc8bc9a08e632f058edcf1306eb3c40",
+      "shift-guard": "a24465170a0a4b2956fd3cba8065b96c3482504fa1eaba37e3975cafac047376",
+      "shift-resident": "61e575f24e9929a25cbef3d5e5e43ff1689a48c2438f8d3b378b47ef3d92876a",
+      "shift-ration": "785bc2cf5fc7d21249276fac84df02e3de3d474bbf35df4a37fb91a9474f4987"
+    },
+    "scope": "Isolated candidate only: original verified gameplay BSP unchanged; no browser test yet on combined 4-role fixture"
+  },
+  "ivoPartialNative": {
+    "model": "a_72e9a608a2be099e525c",
+    "weighted": "shift-clerk:1.48;shift-ivo:1.321;shift-witness:1.358;shift-rem:1.32;shift-guard:1.496;shift-resident:1.298;shift-ration:1.361;",
+    "frame": {
+      "time": 6.47,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 2.0420352248333655,
+        "state": "wait",
+        "sequence": 0,
+        "speed": 0
+      },
+      "native": {
+        "x": -4.800000000000001,
+        "y": 0,
+        "z": 9,
+        "sequence": 0,
+        "submitted": 1,
+        "at": 95956.19999999995
+      },
+      "pose": "-166.00,-418.00,36.03,0.00,90.00,28.00,1",
+      "distance": 2.6179343473268344,
+      "weighted": "shift-clerk:1.48;shift-ivo:1.321;shift-witness:1.358;shift-rem:1.32;shift-guard:1.496;shift-resident:1.298;shift-ration:1.361;"
+    },
+    "secondary": {
+      "model": "a_079e37cb77c2b10fc3f5",
+      "style": "shift-rem"
+    },
+    "gallery": {
+      "count": 6,
+      "loaded": [
+        "ph_toolchest",
+        "ph_commode"
+      ]
+    },
+    "errors": [],
+    "offsite": [],
+    "crash": true,
+    "error": "Error: page.waitForFunction: Target crashed ",
+    "actualIdleScreenshotSHA256": "a604e45415b7c78513b4322b2e7fc64e91c662e91b0ec8c3630ff8df30a32268",
+    "fullAttemptReportSHA256": "3305d11ff2f1b5dcc836e18d583d270acff4bdf4ed295314c1613939f19dbaba"
+  }
+}

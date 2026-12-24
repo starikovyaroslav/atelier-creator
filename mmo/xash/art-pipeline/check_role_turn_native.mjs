@@ -1,7 +1,7 @@
 // Actual native weighted cast gait+turn witness on an isolated QA spawn.
 // Uses real schedule and no teleport, animation injection or clock override.
 import {chromium} from '@playwright/test';import assert from 'node:assert/strict';import {mkdir,writeFile} from 'node:fs/promises';
-const base=process.env.HIVE_SOLO_URL,out=process.env.HIVE_ARRIVAL_ARTIFACTS,role=process.env.HIVE_ROLE,slot=String(process.env.HIVE_ROLE_SLOT),model=process.env.HIVE_CAST_MODEL,style=process.env.HIVE_CAST_STYLE;
+const base=process.env.HIVE_SOLO_URL,out=process.env.HIVE_ARRIVAL_ARTIFACTS,role=process.env.HIVE_ROLE,slot=String(process.env.HIVE_ROLE_SLOT),model=process.env.HIVE_CAST_MODEL,style=process.env.HIVE_CAST_STYLE,stride=process.env.HIVE_CAST_STRIDE??'1.32';
 await mkdir(out,{recursive:true});
 const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
 const p=await b.newPage({viewport:{width:1280,height:720}}),errors=[],offsite=[];
@@ -14,14 +14,15 @@ try{
  await p.locator('#demo').click();await Promise.race([p.locator('.shift-intro-overlay .arrival-skip').click({timeout:120000}).catch(()=>null),p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true',{},{timeout:120000})]);
  await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftNpcNative,{},{timeout:120000});
  await p.waitForFunction(m=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+m+'.mdl'),model,{timeout:30000});
- await p.waitForFunction(style=>(document.body.dataset.shiftWeightedCast||'').includes(style+':1.32;'),style,{timeout:30000});
+ await p.waitForFunction(({style,stride})=>(document.body.dataset.shiftWeightedCast||'').includes(style+':'+stride+';'),{style,stride},{timeout:30000});
+ if(process.env.HIVE_SECONDARY_MODEL){await p.waitForFunction(m=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+m+'.mdl'),process.env.HIVE_SECONDARY_MODEL,{timeout:30000});await p.waitForFunction(style=>(document.body.dataset.shiftWeightedCast||'').includes(style+':1.32;'),process.env.HIVE_SECONDARY_STYLE,{timeout:30000});report.secondary={model:process.env.HIVE_SECONDARY_MODEL,style:process.env.HIVE_SECONDARY_STYLE};}
  report.weighted=await p.locator('body').getAttribute('data-shift-weighted-cast');
  await p.waitForFunction(()=>document.body.dataset.shiftGalleryCount==='6'&&['ph_toolchest','ph_commode'].every(id=>document.querySelector('#log').textContent.includes('HIVE_ACTOR_LOADED models/hive/'+id+'.mdl')),{},{timeout:30000});
  report.gallery={count:6,loaded:['ph_toolchest','ph_commode']};
  await p.locator('.fps-capture').click();await p.waitForFunction(()=>document.pointerLockElement===document.querySelector('canvas'));
  await p.evaluate(({role,slot})=>{window.__motionWitness=[];const sample=()=>{try{const b=document.body,a=JSON.parse(b.dataset.shiftNpcSnapshot||'[]').find(x=>x.id===role),native=JSON.parse(b.dataset.shiftNpcNative||'{}')[slot],q=(b.dataset.nativePose||'').split(',').map(Number),time=Number(b.dataset.shiftNpcTime);if(a&&native&&q.length>=3&&window.__motionWitness.length<12000&&window.__motionWitness.at(-1)?.time!==time)window.__motionWitness.push({time,actor:a,native,pose:b.dataset.nativePose,distance:Math.hypot(a.x-q[0]/36,a.z+q[1]/36)});}catch{}requestAnimationFrame(sample);};requestAnimationFrame(sample);},{role,slot});
- // The service corner is where the existing engineer schedule genuinely
- // stops to rotate before reserving movement toward the panel.
+ if(process.env.HIVE_CAPTURE_IDLE==='1'){report.frames.push(await snap());await p.screenshot({path:out+'/idle-native.png',timeout:60000});}
+ // Existing actor schedule genuinely stops to turn before reserved traversal.
  await p.waitForFunction(({role,slot})=>{const b=document.body,a=JSON.parse(b.dataset.shiftNpcSnapshot||'[]').find(x=>x.id===role),n=JSON.parse(b.dataset.shiftNpcNative||'{}')[slot],q=(b.dataset.nativePose||'').split(',').map(Number);return a?.turn&&a.speed===0&&n?.submitted&&n.sequence===13&&a.turn.phase>.15&&a.turn.phase<.85&&Math.hypot(a.x-q[0]/36,a.z+q[1]/36)<4.0;},{role,slot},{timeout:240000});
  const turning=await snap();report.frames.push(turning);await p.screenshot({path:out+'/turn-native.png',timeout:60000});console.log('turn',JSON.stringify(turning));
  await p.waitForFunction(({role,slot})=>{const b=document.body,a=JSON.parse(b.dataset.shiftNpcSnapshot||'[]').find(x=>x.id===role),n=JSON.parse(b.dataset.shiftNpcNative||'{}')[slot],q=(b.dataset.nativePose||'').split(',').map(Number);return a?.speed>0&&n?.submitted&&n.sequence===1&&Math.hypot(a.x-q[0]/36,a.z+q[1]/36)<4;},{role,slot},{timeout:180000});

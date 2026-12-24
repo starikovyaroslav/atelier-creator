@@ -14,6 +14,7 @@ export const LABELS=Object.freeze({
  'service-access':'Запросить доступ к панели','record-signal':'Проверить сигнальный канал','print-counter-copy':'Взять распечатку счётчика',
  'read-rule':'Изучить опубликованный регламент','inspect-seal':'Осмотреть печать реестра','archive-copy':'Сопоставить архивные записи',
  'skill-trust-copy':'Попросить копию по доверию','skill-selftest':'Запустить диагностику','skill-regulation':'Запросить заверенную копию','skill-observe-seal':'Обнаружить отличие печати',
+ 'ivo-home':'Узнать, кого ждёт паёк','rem-blackout':'Спросить о ночном сбросе','witness-risk':'Спросить о цене подписи','registry-deduction':'Прочитать о невыданном остатке',
  legal:'Подать личный наряд',witness:'Подтвердить дело Иво',ration:'Получить паёк',exit:'Покинуть сектор'
 });
 export function newShiftSave(origin=null){if(origin!==null&&!ORIGINS.some(o=>o.id===origin))throw Error('Unknown origin');return{version:1,worldId:'hive',zoneId:'shift-vii',...(origin?{origin}:{}),history:[]};}
@@ -34,7 +35,7 @@ function apply(st,e){
  st.used[a.id]=true;st.facts=[...new Set([...st.facts,...a.facts])].sort();
  // Item records derive from single accepted actions; no secondary currency.
  for(const f of a.facts)if(['entrySlip','workerCopy','witnessCounterCopy','archiveCounterCopy','auditReceipt','permit','rationReceipt'].includes(f))st.items[f]=1;
- rememberShiftEvent(st.memory,e);awardOnce(st.progress,a.id,reward(a));st.decision=a.decision??st.decision;st.finished=a.finish===true;st.eventCount++;
+ rememberShiftEvent(st.memory,e);if(!a.optional)awardOnce(st.progress,a.id,reward(a));st.decision=a.decision??st.decision;st.finished=a.finish===true;st.eventCount++;
  return true;
 }
 export function shiftState(save){

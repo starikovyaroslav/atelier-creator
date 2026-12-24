@@ -1,5 +1,6 @@
 // Journal projection derived only from replayed accepted actions. Facts and
 // independent sources are distinguishable; unfinished inference is not proof.
+import {SHIFT_SIDE_SCENES} from './shift-side-scenes.mjs';
 const SOURCES=Object.freeze([
  {action:'accept',id:'order',source:'Регистратор',title:'Временный наряд',record:'VII-042 · бригада 07',claims:['identity']},
  {action:'listen',id:'ivo',source:'Иво',title:'Показание',record:'Прибыл до сигнала; отметка исчезла.',claims:['arrival-statement']},
@@ -15,8 +16,9 @@ const SOURCES=Object.freeze([
  {action:'record-signal',id:'signal',source:'Сигнальный узел',title:'Замер канала',record:'Запись счётчика подтверждена.',claims:['counter-observed']},
  {action:'print-counter-copy',id:'print',source:'Распечатка узла',title:'Распечатка счётчика',record:'Независимая отметка и печать.',claims:['independent-counter','original-stamp']}
 ]);
+const OPTIONAL_SOURCES=Object.entries(SHIFT_SIDE_SCENES).map(([action,s])=>({action,id:action,source:s.speaker,title:s.title,record:s.note,claims:[]}));
 export function shiftEvidence(state){
- const records=SOURCES.filter(s=>state.used[s.action]).map(s=>({...s,claims:[...s.claims]}));
+ const records=[...SOURCES,...OPTIONAL_SOURCES].filter(s=>state.used[s.action]).map(s=>({...s,claims:[...s.claims]}));
  const sourcesFor=key=>records.filter(r=>r.claims.includes(key)).map(r=>r.id);
  const stamp=sourcesFor('original-stamp'),counter=sourcesFor('independent-counter'),identity=sourcesFor('identity');
  // Independent counter and identity cannot be two claims from a single prop.

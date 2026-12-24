@@ -24,6 +24,11 @@ export const ACTIONS=Object.freeze([
  action('skill-selftest','service-panel','self-test',['serviceAccess'],['panelRecordedSignal'],{skill:'technique'}),
  action('skill-regulation','public-registry','request-authorised-copy',['entrySlip'],['archiveRule','sealEvidence'],{skill:'protocol'}),
  action('skill-observe-seal','public-registry','inspect-seal',['entrySlip'],['archiveRule','sealEvidence'],{skill:'observation'}),
+ // Optional individual stories do not grant evidence or XP.
+ action('ivo-home','worker','optional-conversation',['testimony'],[],{optional:true}),
+ action('rem-blackout','engineer','optional-conversation',['serviceAccess'],[],{optional:true}),
+ action('witness-risk','queue-witness','optional-conversation',['workerCopy'],[],{optional:true}),
+ action('registry-deduction','public-regulation','optional-inspect',['archiveRule'],[],{optional:true}),
  // Exactly once; two legitimate endings remain compatible with current saves.
  action('legal','clerk','present-authorised-slip',['entrySlip','sealEvidence','auditReceipt'],['permit'],{decision:'legal'}),
  action('witness','clerk','present-corroborated-witness',['entrySlip','testimony','auditReceipt'],['permit'],{decision:'witness'}),

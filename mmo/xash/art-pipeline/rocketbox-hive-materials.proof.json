@@ -1,0 +1,45 @@
+{
+  "status": "baked-albedo-material-pass",
+  "style": "Hive industrial maintenance worker: slate olive workwear, restrained ochre trim, original guild plaques, worn metal helmet",
+  "license": "Source MIT, original new shader/decals",
+  "unchanged": [
+    "m135_head",
+    "m135_mask",
+    "m135_opacity"
+  ],
+  "materials": [
+    {
+      "material": "m135_body",
+      "source": "m135_body.png",
+      "sourceSHA": "c830d9c3f36f85f0a258ae5ebc8db79d9aebf59654eac4a39ebf764e021b5c17",
+      "derivedSHA": "b08921151ff7d79e7f5fa6d51e2987455993de8e47fd0c4c477ae2f9e61deefd",
+      "size": [
+        512,
+        512
+      ],
+      "method": "Blender material emission bake using original UV detail"
+    },
+    {
+      "material": "m135_helmet",
+      "source": "m135_helmet.png",
+      "sourceSHA": "5ce1f7869b50c245ae7639f6c69a97d6c9d3c38e84cbec3f9bf2b06e8bfe08f4",
+      "derivedSHA": "164213bd691b2ef929b276b9983bb9f65b79139ca1e1089414b296f4bbf030e9",
+      "size": [
+        512,
+        512
+      ],
+      "method": "Blender material emission bake using original UV detail"
+    },
+    {
+      "material": "m135_flashlight",
+      "source": "m135_flashlight.png",
+      "sourceSHA": "8479dc847b16e732a9e0b9001d2d2e2b0e1799b4cd75f9229997a08307552039",
+      "derivedSHA": "0fb12f9db08680bf6b914894f2f7b69c4e26c2a6566e7b327a29c19fb8ed30d6",
+      "size": [
+        512,
+        512
+      ],
+      "method": "Blender material emission bake using original UV detail"
+    }
+  ]
+}

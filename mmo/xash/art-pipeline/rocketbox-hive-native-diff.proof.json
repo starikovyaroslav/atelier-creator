@@ -1,0 +1,46 @@
+{
+  "status": "pass",
+  "original": "5a44980072f8e8d842c704e5a2f1a6c7a5dbaa0af40988c7311c87a0c6526e34",
+  "variant": "5d9f828fbdec8364bd74ffb14d2792af56a15a5676b4db05c05b637db8cf06f8",
+  "byteIdenticalPrefix": 629244,
+  "prefixSHA": "d5efc58ca80cca98ca4f3dff9ab5c79f07fafb9453db7d7a5ac4bb9bfa245087",
+  "textures": [
+    {
+      "name": "m135_opacity.tga",
+      "old": "8fc0458a006ed72cc76b51f84a529e5f293b7c8e7776168054407d4ea42ee9b4",
+      "new": "8fc0458a006ed72cc76b51f84a529e5f293b7c8e7776168054407d4ea42ee9b4",
+      "changed": false
+    },
+    {
+      "name": "m135_body.tga",
+      "old": "67ec47df6bb2e08967ce2568379109406db3dc095e70d8c1e5b9ec18578eff51",
+      "new": "ab0ddb75677ca11ed9fdb754f0c4be778739557a8c96570f7783ed9c818ea810",
+      "changed": true
+    },
+    {
+      "name": "m135_head.tga",
+      "old": "c830e52cd78030c09588417e1ccf4875a52042350f2c6aa8fd09d6c3c6a47ed1",
+      "new": "c830e52cd78030c09588417e1ccf4875a52042350f2c6aa8fd09d6c3c6a47ed1",
+      "changed": false
+    },
+    {
+      "name": "m135_mask.tga",
+      "old": "f46fdfa070383c5da2a6b2b0f5741149bce729308a676e562f96d89df1a2318b",
+      "new": "f46fdfa070383c5da2a6b2b0f5741149bce729308a676e562f96d89df1a2318b",
+      "changed": false
+    },
+    {
+      "name": "m135_helmet.tga",
+      "old": "ccaf538c33be4f0e90bb6793688ceef58aba522c662ce008bf15d0db6dc19e3b",
+      "new": "53327fc5591aa60e6de51a5db87ea345f183a8184bcb61165869ce4f8da4fd52",
+      "changed": true
+    },
+    {
+      "name": "m135_flashlight.tga",
+      "old": "c18a31e7d910ab0264e5ada27bb52bcca98e52789060d8a9db3b8cadaeca69a9",
+      "new": "451251876b51d1a754b6059ba5cf0bfa48ab52c6dda3c99fc3911ce0d8e0b4ca",
+      "changed": true
+    }
+  ],
+  "scope": "All Studio header, bone data, animation sequences, geometry and texture descriptors bit-identical; exactly three albedo data/palettes changed"
+}

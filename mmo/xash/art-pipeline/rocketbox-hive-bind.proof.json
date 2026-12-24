@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "rows": [
+    {
+      "material": "m135_body",
+      "oldGLBSha": "154a4ecb6e981d17413952abccd18fde82fe97d24ec0bc2b2006f552cf7149a4",
+      "newGLBSha": "d47f96097af83a92d68e0942c1da830161dcf33d349bd9ecb7772e6661c9a58a",
+      "unchangedOriginalBinarySha": "b08c3449b1bc00f62c4719103ef86da579712f0e57a8f4880f064e66d284b118",
+      "derivedImageSha": "b08921151ff7d79e7f5fa6d51e2987455993de8e47fd0c4c477ae2f9e61deefd",
+      "accessorCount": 9
+    },
+    {
+      "material": "m135_helmet",
+      "oldGLBSha": "a22acef035ee016f6f6d0e1c1ed2914d8497cad9eeeb634d660f6f542602525d",
+      "newGLBSha": "6913755ef7adc10054e0b3fcb0aa249783c66b13bedc25f19d802eb8bdbf1ad8",
+      "unchangedOriginalBinarySha": "22dc1475b8af35b8302b3fa1f0b25fcfe0163c218b6ca7bd70b8df2d7a9ce52d",
+      "derivedImageSha": "164213bd691b2ef929b276b9983bb9f65b79139ca1e1089414b296f4bbf030e9",
+      "accessorCount": 9
+    },
+    {
+      "material": "m135_flashlight",
+      "oldGLBSha": "17d4054474086ef6ebb077c5c694b9383dca531a7f50f704e7a531d8efc2e41d",
+      "newGLBSha": "932194f61d9c55e8e2a986c4f2701c4bc1a132318b01254e3e9d47f5bf962881",
+      "unchangedOriginalBinarySha": "c8867d51583d2989c36cc939bd22cd5df6160170ac2d4d26c3d6635c9b217810",
+      "derivedImageSha": "0fb12f9db08680bf6b914894f2f7b69c4e26c2a6566e7b327a29c19fb8ed30d6",
+      "accessorCount": 9
+    }
+  ],
+  "scope": "Only new albedo image buffer views; original geometry/skin byte-for-byte retained, animation source untouched"
+}

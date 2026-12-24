@@ -1,6 +1,6 @@
 """Isolated one-role Rocketbox fixture. Do not publish or overwrite stable cast."""
 import sys,json,pathlib,hashlib,shutil,statistics
-P,C=map(pathlib.Path,sys.argv[1:])
+P,C=map(pathlib.Path,sys.argv[1:3]);role=sys.argv[3] if len(sys.argv)>3 else 'shift-guard';assert role in ('shift-guard','shift-ivo','shift-rem');styled=(P/'hive-material-bind.json').is_file()
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 cast=C/'xash/shift/cast'; mp=cast/'manifest.json'; rows=json.loads(mp.read_text())
 for row in rows:
@@ -15,8 +15,8 @@ stride=round(statistics.median(samples)*proof['sequences'][1]['duration'],3)
 assert len(samples)>=10 and .5<=stride<=2.4
 src=P/'worker-weighted.mdl';digest=sha(src);assert digest==proof['mdlSha256']
 name='a_'+digest[:20]+'.mdl';shutil.copyfile(src,cast/name)
-old=next(x for x in rows if x['style']=='shift-guard')
-rows[rows.index(old)]={'style':'shift-guard','hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':'ual-retarget-v1','stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':'cmu-69-17','turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox Fire_Male_04 MIT; unstyled candidate only'}
+old=next(x for x in rows if x['style']==role)
+rows[rows.index(old)]={'style':role,'hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':'ual-retarget-v1','stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':'cmu-69-17','turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox Fire_Male_04 MIT; original industrial shader candidate' if styled else 'Microsoft Rocketbox Fire_Male_04 MIT; unstyled candidate only'}
 mp.write_text(json.dumps(rows,indent=2)+'\n');(cast/old['file']).unlink()
 invp=C/'shift-lab-manifest.json';inv=json.loads(invp.read_text())
 inv['changedFiles']={k:v for k,v in inv['changedFiles'].items() if (C/k).is_file()}
@@ -24,4 +24,4 @@ for f in cast.iterdir():
  if f.is_file():inv['changedFiles'][f.relative_to(C).as_posix()]=sha(f)
 inv['files']=[dict(path=f.relative_to(C).as_posix(),bytes=f.stat().st_size,sha256=sha(f)) for f in sorted(C.rglob('*')) if f.is_file() and f!=invp]
 invp.write_text(json.dumps(inv,indent=2)+'\n')
-print(json.dumps(dict(status='fixture-staged',role='shift-guard',file=name,stride=stride,contactSamples=len(samples),modelSHA=digest,files=len(inv['files']))))
+print(json.dumps(dict(status='fixture-staged',role=role,file=name,stride=stride,contactSamples=len(samples),modelSHA=digest,files=len(inv['files']))))

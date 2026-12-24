@@ -1,0 +1,59 @@
+{
+  "status": "source-import-pass",
+  "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "originalTopology": true,
+  "meshCount": 1,
+  "vertices": 6749,
+  "triangles": 13197,
+  "bones": 80,
+  "skinnedVertices": 6749,
+  "multiweightVertices": 2943,
+  "heightMeters": 1.8575432017678395,
+  "materials": [
+    {
+      "name": "m135_body",
+      "source": "m135_body_color.tga",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false
+    },
+    {
+      "name": "m135_head",
+      "source": "m135_head_color.tga",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false
+    },
+    {
+      "name": "m135_helmet",
+      "source": "m135_helmet_color.tga",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "name": "m135_mask",
+      "source": "m135_mask_color.tga",
+      "width": 2048,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "name": "m135_flashlight",
+      "source": "m135_flashlight_color.tga",
+      "width": 512,
+      "height": 512,
+      "alpha": false
+    },
+    {
+      "name": "m135_opacity",
+      "source": "m135_opacity_color.tga",
+      "width": 512,
+      "height": 512,
+      "alpha": true
+    }
+  ],
+  "glbSha256": "e19dc5d68ae7f913ed819ace588d8e236f798a7a6cb97eabf272fe056a4e842d",
+  "nativeStatus": "pending",
+  "visualStatus": "pending"
+}

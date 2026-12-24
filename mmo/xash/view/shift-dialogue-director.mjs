@@ -1,16 +1,10 @@
 // Important conversations use authored first-person composition: the native
 // player's eye is fixed; only the view angle is eased toward a real actor.
 import {memoryReaction} from './shift-actor-memory.mjs';
-const scenes={
- clerk:{title:'Регистратор',entry:'Наряд временный. Сверьте запись через очередь, служебный узел или публичный архив.',decision:'Ваш личный допуск можно закрыть сейчас. Восстановление записи Иво изменит выдачу пайков всей смены.'},
- worker:{title:'Иво',entry:'Я успел до сигнала. Моя копия осталась, а отметка в реестре исчезла.'},
- engineer:{title:'Рем',entry:'Сначала допуск к сигнальному узлу. Сверьте счётчик и получите независимую распечатку.'},
- 'queue-witness':{title:'Свидетель',entry:'Сопоставьте две копии. Я подтвердил время, но не могу говорить вместо реестра.'}
-};
-export function dialoguePlan(target,state,{refusal=false}={}){
- const scene=scenes[target];if(!scene)return null;
- let text=target==='clerk'&&state.used.accept?scene.decision:scene.entry;
- if(refusal)text='Сначала поговорите с Иво и принесите его копию. Я не подпишу чужой наряд вслепую.';
+import {shiftNarrative} from './shift-narrative.mjs';
+export function dialoguePlan(target,state,{refusal=false,actions=[]}={}){
+ const scene=shiftNarrative(target,state,{refusal,actions});if(!scene)return null;
+ let text=scene.text;
  const reaction=memoryReaction(state.memory,target);
  const last=state.memory[target]?.events?.find(e=>e.action==='legal'||e.action==='witness');
  if(last&&reaction==='trusting')text+=' Я запомнил ваш выбор.';

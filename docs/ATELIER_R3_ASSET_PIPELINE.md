@@ -82,3 +82,21 @@ marker refs from same pinned source, not helmet/garment extents. Existing
 v7 Studio exporter still untouched; do not ship another hand-authored gait.
 Next one-character native weighted/retarget proof, fix clip timing and
 transition, then scale roster.
+
+### Exact pinned WASM renderer source investigation
+The deployed stock WebXash payload package reports
+`xash3d-fwgs 1.2.2+commit.7c58854` at the pinned WebXash distribution.
+The corresponding source commit is accessible in x8BitRain/xash3d-fwgs:
+https://github.com/x8BitRain/xash3d-fwgs/blob/7c58854/engine/studio.h
+defines STUDIO_HAS_BONEINFO/BONEWEIGHTS and 4-byte weights plus indices,
+and https://github.com/x8BitRain/xash3d-fwgs/blob/7c58854/ref/gl/gl_studio.c
+has the weighted vertex/normal path, pose-to-bone transform, and WebGL
+array-size path. This is much stronger than assuming current desktop FWGS
+compatibility but not yet compiled runtime proof. Small test-only weighted
+fixture adapts existing original worker MDL with two nonzero weights at
+172 of 5,847 vertices, keeps the existing motions, 17 bones, no new
+animation/asset production claim. Exact source SHA
+5807780397a970bfcd9a92dcc93ed2e067394189742ca8916e360d3cafbd56ec,
+fixture SHA 6e82e3179b4fe5bfc2da1cd5b17dcc26044f6ccdf14b37ecb663a9b5c0d26e45.
+Actual native browser test pending. Full-weighted real asset and established
+retarget are next, not this probe.

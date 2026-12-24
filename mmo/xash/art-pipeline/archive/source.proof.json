@@ -1,0 +1,50 @@
+{
+  "scope": "source-only archive draft, not compiled or native-tested",
+  "baseMapSha256": "77eaf837d4a34c6fe33d92fba10545cd93d543c44075104e4c83522f5f6ecd8b",
+  "draftMapSha256": "fb41fa116f64a96e03a1b1a800e55b7eaa25d4e6648fd15ce15ee0a9f1a26a78",
+  "worldAndSolidDetailExact": true,
+  "previousServiceAndIntakeDetailRetained": true,
+  "allNewBrushesNoClipGroup": true,
+  "doorAndSpawnExact": true,
+  "lightsBefore": 72,
+  "lightsDraft": 80,
+  "newPrintTextures": [
+    [
+      "VII_ARC_HEAD",
+      512,
+      128
+    ],
+    [
+      "VII_ARC_DOCK",
+      160,
+      192
+    ],
+    [
+      "VII_ARC_1",
+      128,
+      64
+    ],
+    [
+      "VII_ARC_2",
+      128,
+      64
+    ],
+    [
+      "VII_ARC_3",
+      128,
+      64
+    ],
+    [
+      "VII_ARC_4",
+      128,
+      64
+    ],
+    [
+      "VII_ARC_5",
+      128,
+      64
+    ]
+  ],
+  "existingCabinetSource": "https://polyhaven.com/a/GothicCabinet_01",
+  "existingCabinetSlotsUnchanged": true
+}

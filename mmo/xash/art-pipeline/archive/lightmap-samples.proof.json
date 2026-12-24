@@ -1,0 +1,138 @@
+{
+  "method": "BSP face texture baked RGB sample summaries; not display luminance",
+  "archive": {
+    "VII_ARC_5": {
+      "faces": 1,
+      "luxelSamples": 60,
+      "meanRGB": [
+        186.3,
+        168.2,
+        130.4
+      ],
+      "minRGB": [
+        173,
+        162,
+        120
+      ],
+      "maxRGB": [
+        188,
+        177,
+        142
+      ]
+    },
+    "VII_ARC_4": {
+      "faces": 1,
+      "luxelSamples": 60,
+      "meanRGB": [
+        188,
+        183.5,
+        152.3
+      ],
+      "minRGB": [
+        188,
+        178,
+        144
+      ],
+      "maxRGB": [
+        188,
+        186,
+        157
+      ]
+    },
+    "VII_ARC_3": {
+      "faces": 1,
+      "luxelSamples": 60,
+      "meanRGB": [
+        188,
+        166,
+        129
+      ],
+      "minRGB": [
+        188,
+        166,
+        129
+      ],
+      "maxRGB": [
+        188,
+        166,
+        129
+      ]
+    },
+    "VII_ARC_2": {
+      "faces": 1,
+      "luxelSamples": 60,
+      "meanRGB": [
+        182.1,
+        188,
+        157.7
+      ],
+      "minRGB": [
+        181,
+        188,
+        156
+      ],
+      "maxRGB": [
+        183,
+        188,
+        158
+      ]
+    },
+    "VII_ARC_HEAD": {
+      "faces": 4,
+      "luxelSamples": 400,
+      "meanRGB": [
+        188.0,
+        168.9,
+        127.5
+      ],
+      "minRGB": [
+        187,
+        158,
+        107
+      ],
+      "maxRGB": [
+        188,
+        188,
+        158
+      ]
+    },
+    "VII_ARC_DOCK": {
+      "faces": 2,
+      "luxelSamples": 156,
+      "meanRGB": [
+        186.9,
+        169.1,
+        132.5
+      ],
+      "minRGB": [
+        176,
+        167,
+        129
+      ],
+      "maxRGB": [
+        188,
+        188,
+        162
+      ]
+    },
+    "VII_ARC_1": {
+      "faces": 1,
+      "luxelSamples": 60,
+      "meanRGB": [
+        185.4,
+        178.9,
+        143.3
+      ],
+      "minRGB": [
+        175,
+        172,
+        133
+      ],
+      "maxRGB": [
+        188,
+        185,
+        150
+      ]
+    }
+  }
+}

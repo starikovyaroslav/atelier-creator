@@ -1,0 +1,713 @@
+{
+  "status": "static-pass",
+  "changed": [
+    "xash/shift/hive_shift_vii_art.bsp"
+  ],
+  "files": 427,
+  "before": {
+    "map": "a269810c47be0e77412e39621e95bcbd3e71b89f0bd972469daca5507f3558e5",
+    "css": "28ab732e9f00617dd66632b87dc5145186d4e2c324b61c71e51a78afbf05c573",
+    "runtime": "5db0116543be41afab85c3c3a493d883023572466b5b792fbd89bea33db969f3",
+    "wasm": "a633544237384cb527045958677bc270477e51c4455691203259c97e1aa3633a",
+    "inventory": "bf51f2a510a1ba07ae7d7da86f576a9d6bb05d23d0c4978b9f418e9a40f9a12c",
+    "files": 427,
+    "bspBytes": 2998904,
+    "faces": 13613,
+    "lightmapBytes": 699990,
+    "pointLights": 45,
+    "spotLights": 27,
+    "embeddedPrints": {
+      "VII_INLAY": [
+        64,
+        256
+      ],
+      "VII_LINE": [
+        384,
+        96
+      ],
+      "VII_SLIPS": [
+        128,
+        192
+      ],
+      "VII_STACK": [
+        384,
+        96
+      ]
+    },
+    "spawnAndGate": [
+      {
+        "model": "*1",
+        "lip": "0",
+        "wait": "-1",
+        "speed": "96",
+        "angle": "-1",
+        "targetname": "hive_shift_story_gate",
+        "classname": "func_door"
+      },
+      {
+        "angle": "90",
+        "origin": "0 -864 40",
+        "classname": "info_player_start"
+      }
+    ]
+  },
+  "after": {
+    "map": "e8332cdc0bcb36a2770d0158477765fb11913ea25bef41fcf2afd9b677b621d9",
+    "css": "28ab732e9f00617dd66632b87dc5145186d4e2c324b61c71e51a78afbf05c573",
+    "runtime": "5db0116543be41afab85c3c3a493d883023572466b5b792fbd89bea33db969f3",
+    "wasm": "a633544237384cb527045958677bc270477e51c4455691203259c97e1aa3633a",
+    "inventory": "fbd665e17c968d5586cc9bf1f10e6f94a310b5b7989db3104ce6327cdf8c9df9",
+    "files": 427,
+    "bspBytes": 3267344,
+    "faces": 14223,
+    "lightmapBytes": 713109,
+    "pointLights": 50,
+    "spotLights": 30,
+    "embeddedPrints": {
+      "VII_INLAY": [
+        64,
+        256
+      ],
+      "VII_LINE": [
+        384,
+        96
+      ],
+      "VII_SLIPS": [
+        128,
+        192
+      ],
+      "VII_STACK": [
+        384,
+        96
+      ]
+    },
+    "spawnAndGate": [
+      {
+        "model": "*1",
+        "lip": "0",
+        "wait": "-1",
+        "speed": "96",
+        "angle": "-1",
+        "targetname": "hive_shift_story_gate",
+        "classname": "func_door"
+      },
+      {
+        "angle": "90",
+        "origin": "0 -864 40",
+        "classname": "info_player_start"
+      }
+    ]
+  },
+  "archivePrints": {
+    "VII_ARC_1": [
+      128,
+      64
+    ],
+    "VII_ARC_2": [
+      128,
+      64
+    ],
+    "VII_ARC_3": [
+      128,
+      64
+    ],
+    "VII_ARC_4": [
+      128,
+      64
+    ],
+    "VII_ARC_5": [
+      128,
+      64
+    ],
+    "VII_ARC_DOCK": [
+      160,
+      192
+    ],
+    "VII_ARC_HEAD": [
+      512,
+      128
+    ]
+  },
+  "servicePrints": {
+    "VII_SVC_DIAL": [
+      192,
+      192
+    ],
+    "VII_SVC_SIGN": [
+      384,
+      128
+    ],
+    "VII_SVC_TAG": [
+      160,
+      192
+    ]
+  },
+  "castSha256": "0c2e697ad32892d67ad14ba39e7fa9bdf641089893e1da4834974bfeca74ef97",
+  "existingCabinetSha256": "7cf92816195fafb5c29cfbde2d407f816e789970a4c9e6ee1edb2351a6d5937a",
+  "serviceHulls": {
+    "method": "BSP v30 static clipnode sampling, not continuous/native-movement proof",
+    "before": "a269810c47be0e77412e39621e95bcbd3e71b89f0bd972469daca5507f3558e5",
+    "after": "e8332cdc0bcb36a2770d0158477765fb11913ea25bef41fcf2afd9b677b621d9",
+    "grid": [
+      {
+        "hull": 1,
+        "height": 18,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 35,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 36,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 37,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 48,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 72,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 108,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 144,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 180,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 216,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 18,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 35,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 36,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 37,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 48,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 72,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 108,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 144,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 180,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 216,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 18,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 35,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 36,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 37,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 48,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 72,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 108,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 144,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 180,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 216,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      }
+    ],
+    "corridors": [
+      {
+        "name": "entry-to-clerk",
+        "hull": 1,
+        "samples": 794,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "archive-opening",
+        "hull": 1,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "panel-opening",
+        "hull": 1,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "entry-to-clerk",
+        "hull": 3,
+        "samples": 794,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "archive-opening",
+        "hull": 3,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "panel-opening",
+        "hull": 3,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      }
+    ],
+    "models": [
+      {
+        "model": 1,
+        "hull": 1,
+        "samples": 2223,
+        "differences": 0
+      },
+      {
+        "model": 1,
+        "hull": 2,
+        "samples": 2223,
+        "differences": 0
+      },
+      {
+        "model": 1,
+        "hull": 3,
+        "samples": 2223,
+        "differences": 0
+      }
+    ],
+    "pointSamples": 562799,
+    "pass": true
+  },
+  "originalHulls": {
+    "method": "BSP v30 static clipnode sampling, not continuous/native-movement proof",
+    "before": "20f01c7111afd6ff6d22dc9680b5d9e6364a325c250ffd9ca25fb67af0ab4f67",
+    "after": "e8332cdc0bcb36a2770d0158477765fb11913ea25bef41fcf2afd9b677b621d9",
+    "grid": [
+      {
+        "hull": 1,
+        "height": 18,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 35,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 36,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 37,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 48,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 72,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 108,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 144,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 180,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 216,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 18,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 35,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 36,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 37,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 48,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 72,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 108,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 144,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 180,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 216,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 18,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 35,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 36,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 37,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 48,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 72,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 108,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 144,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 180,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 216,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      }
+    ],
+    "corridors": [
+      {
+        "name": "entry-to-clerk",
+        "hull": 1,
+        "samples": 794,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "archive-opening",
+        "hull": 1,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "panel-opening",
+        "hull": 1,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "entry-to-clerk",
+        "hull": 3,
+        "samples": 794,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "archive-opening",
+        "hull": 3,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "panel-opening",
+        "hull": 3,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      }
+    ],
+    "models": [
+      {
+        "model": 1,
+        "hull": 1,
+        "samples": 2223,
+        "differences": 0
+      },
+      {
+        "model": 1,
+        "hull": 2,
+        "samples": 2223,
+        "differences": 0
+      },
+      {
+        "model": 1,
+        "hull": 3,
+        "samples": 2223,
+        "differences": 0
+      }
+    ],
+    "pointSamples": 562799,
+    "pass": true
+  }
+}

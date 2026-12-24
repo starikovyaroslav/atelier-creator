@@ -1,0 +1,254 @@
+{
+  "status": "native-visual-route-pass-renderer-warning",
+  "failure": null,
+  "nativeMap": "hive_shift_vii_art",
+  "bspSha": "e8332cdc0bcb36a2770d0158477765fb11913ea25bef41fcf2afd9b677b621d9",
+  "castManifestSha": "0c2e697ad32892d67ad14ba39e7fa9bdf641089893e1da4834974bfeca74ef97",
+  "loadedCast": [
+    "a_160e5e608a23da5af7ae.mdl",
+    "a_72e9a608a2be099e525c.mdl",
+    "a_ed9a30ffff29643ace28.mdl",
+    "a_079e37cb77c2b10fc3f5.mdl",
+    "a_a24465170a0a4b2956fd.mdl",
+    "a_61e575f24e9929a25cbe.mdl",
+    "a_785bc2cf5fc7d2124927.mdl"
+  ],
+  "query": "?shift-story=1&art-pass=1&cast=1&npc=1&npcProbe=1&quality=.6&debug=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1",
+  "viewport": {
+    "width": 960,
+    "height": 540
+  },
+  "requests": [
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": "11451"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "size": "3267344"
+    },
+    {
+      "path": "/xash/shift/cast/a_a971bf7f7681c0d04648.mdl",
+      "status": 200,
+      "size": "920856"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": "11451"
+    },
+    {
+      "path": "/xash/shift/cast/a_160e5e608a23da5af7ae.mdl",
+      "status": 200,
+      "size": "1678932"
+    },
+    {
+      "path": "/xash/shift/cast/a_72e9a608a2be099e525c.mdl",
+      "status": 200,
+      "size": "1442408"
+    },
+    {
+      "path": "/xash/shift/cast/a_ed9a30ffff29643ace28.mdl",
+      "status": 200,
+      "size": "1601832"
+    },
+    {
+      "path": "/xash/shift/cast/a_079e37cb77c2b10fc3f5.mdl",
+      "status": 200,
+      "size": "2076120"
+    },
+    {
+      "path": "/xash/shift/cast/a_a24465170a0a4b2956fd.mdl",
+      "status": 200,
+      "size": "1160204"
+    },
+    {
+      "path": "/xash/shift/cast/a_61e575f24e9929a25cbe.mdl",
+      "status": 200,
+      "size": "1539208"
+    },
+    {
+      "path": "/xash/shift/cast/a_785bc2cf5fc7d2124927.mdl",
+      "status": 200,
+      "size": "963476"
+    }
+  ],
+  "frames": {
+    "spawn": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "leftOpening": [
+      -389.88,
+      -327.22,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "stairFoot": [
+      -537.81,
+      -333.34,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "stairTop": [
+      -537.81,
+      -43.81,
+      144.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "archive-wide": [
+      -435.25,
+      -21.16,
+      144.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "archive-records": [
+      -464.12,
+      44.22,
+      144.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "archive-cabinet": [
+      -500.66,
+      -2.25,
+      144.03,
+      0,
+      168.51,
+      28,
+      1
+    ]
+  },
+  "screenshots": {
+    "stair-top": "0a9864cbd644b35204a120ea9c8a5ee62ea1fbb43bcbb7e837aab083a0348d27",
+    "archive-wide": "f4c6467cb6773652f1e6d825fa6cc7110e67cca4d19c6b6395eb7e6d3b004757",
+    "archive-records": "a9fc76d42b11d3f621962fad61d0bf230a430bea4d59394016b04b75433b00ac",
+    "archive-cabinet": "c103240a7a382ee5f770a882ccae3d3e69ee85390571789d9b133663f9af145b"
+  },
+  "vfx": {
+    "archive-wide": {
+      "puffs": [
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          2
+        ]
+      ],
+      "shafts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "fog": [
+        1
+      ]
+    },
+    "archive-records": {
+      "puffs": [
+        [
+          12,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          2
+        ],
+        [
+          10,
+          2
+        ]
+      ],
+      "shafts": [
+        1,
+        2,
+        2,
+        2
+      ],
+      "fog": [
+        1
+      ]
+    },
+    "archive-cabinet": {
+      "puffs": [
+        [
+          12,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          2
+        ],
+        [
+          11,
+          2
+        ]
+      ],
+      "shafts": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "fog": [
+        1
+      ]
+    }
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "renderWarnings": 1,
+  "warnings": [
+    "[17:16:42] OpenGL Error: GL_INVALID_ENUM while uploading *default [2D]"
+  ],
+  "pointerRecoveries": 0,
+  "qaScope": "Native visual route only; all input real keyboard; no teleport; exact service cast, not new uniform.",
+  "reviewedFrames": [
+    "stair-top",
+    "archive-wide",
+    "archive-records",
+    "archive-cabinet"
+  ],
+  "artGate": "Readability and actual physical access PASS; existing cabinet/floor/ceiling presentation not final."
+}

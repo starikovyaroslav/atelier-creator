@@ -50,7 +50,8 @@ test('blocked, wrong token, stale, different floor or behind target cannot advan
  at(world,'clerk',300,{yaw:-90});assert.equal(world.requestInteraction(301),null);
  at(world,'clerk',400);assert.equal(world.requestInteraction(900),null);
  at(world,'clerk',1000);const req=world.requestInteraction(1001);assert.ok(req);assert.equal(world.observeEngineLine('HIVE_NATIVE_TRACE 99999 1.0000 0 0',1002),false);assert.equal(world.progress.stage,'arrival');
- at(world,'clerk',1100);const stale=world.requestInteraction(1101);assert.ok(stale);assert.equal(world.observeEngineLine('HIVE_NATIVE_TRACE '+stale.token+' 1.0000 0 0',1700),false);
+ // A mismatched asynchronous response cannot consume a newer pending request.
+ at(world,'clerk',1100);assert.equal(world.requestInteraction(1101),null);assert.equal(world.observeEngineLine('HIVE_NATIVE_TRACE '+req.token+' 1.0000 0 0',1700),false);
  assert.equal(interact(world,'clerk',2000),true);at(world,'worker',2100);assert.equal(world.modal,null);assert.equal(world.answer('accept'),false);
 });
 test('corrupt or cross-world saves fail closed and legacy keys untouched',()=>{

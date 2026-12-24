@@ -4,8 +4,7 @@
 // this chapter reuses progression/item rules and canonical permit puzzle.
 import layout from './atrium-layout.json' with {type:'json'};
 import {ARRIVAL_WORLD,ARRIVAL_TARGETS as TARGETS,ARRIVAL_ITEMS as ITEM,ARRIVAL_APPROACHES as APPROACHES,ARRIVAL_SEAL_CASE as SEAL,ARRIVAL_AUDIT as AUDIT,ARRIVAL_SKILL_ACTIONS as SKILL_ACTIONS,rationRecord} from './arrival-content.mjs';
-import {NativeMotionSample} from './native-motion.mjs';
-import {SCALE} from './fps-view.mjs';
+import {NativeInteraction} from './native-interaction.mjs';
 import {giveItem,removeItem,awardOnce} from './campaign-progress.mjs';
 import {CAMPAIGN_DEFAULT} from './campaign-content.mjs';
 import {freshPersona,validatePersona,canUseSkill,trainSkill,personaSnapshot,DEFAULT_ORIGIN} from './rpg-persona.mjs';
@@ -53,9 +52,9 @@ export function readArrivalSave(storage=safeStorage()){
  }catch{return{status:'invalid'};}
 }
 export class ArrivalChapter{
- constructor(emit=()=>{},{storage=safeStorage()}={}){this.emit=emit;this.storage=storage;this.motion=new NativeMotionSample(layout.bounds);this.player=null;this.progress=blank();this.pending=null;this.modal=null;this.paused=false;this.seq=0;this.saveStatus='idle';}
+ constructor(emit=()=>{},{storage=safeStorage()}={}){this.emit=emit;this.storage=storage;this.interaction=new NativeInteraction(layout.bounds);this.motion=this.interaction.motion;this.player=null;this.progress=blank();this.modal=null;this.paused=false;this.saveStatus='idle';}
  join({name='Странник',appearance=CAMPAIGN_DEFAULT,origin=DEFAULT_ORIGIN,resume=false}={}){
-  this.motion.clear();this.pending=null;this.modal=null;this.paused=false;
+  this.interaction.clear();this.modal=null;this.paused=false;
   if(resume){const s=readArrivalSave(this.storage);if(s.status!=='ready'){this.emit({type:'denied',message:'Сохранение недоступно. Начните заново.'});return false;}this.player=copy(s.save.player);this.progress=copy(s.save.progress);}
   else{this.player={name:String(name).trim().replace(/\s+/g,' ').slice(0,22)||'Странник',appearance:copy(appearance),persona:freshPersona(origin)};this.progress=blank();}
   if(this.progress.items.permit)this.emit({type:'arrival-native-effect',id:'hive_arrival_exit',open:true,restore:true});this.save();this.changed(resume?'Добро пожаловать обратно в Атриум VII.':'Сектор VII. Предъявите наряд регистратору.');return true;
@@ -76,37 +75,20 @@ export class ArrivalChapter{
   if(p.stage==='investigate')return[TARGETS.clerk,TARGETS.worker,TARGETS.terminal,TARGETS.engineer,TARGETS.archive];
   if(p.stage==='permit')return p.items.rationReceipt?[TARGETS.ration,TARGETS.exit]:[TARGETS.ration];return[];
  }
- candidate(now=performance.now()){
-  const pose=this.motion.current(now);if(!pose||!pose.grounded||this.paused||this.modal)return null;
-  const eye=[pose.x,pose.eyeY,pose.z];
-  const f=[Math.sin(pose.yaw)*Math.cos(pose.pitch),-Math.sin(pose.pitch),Math.cos(pose.yaw)*Math.cos(pose.pitch)];
-  return this.targets().flatMap(t=>{
-   if(Math.abs(pose.y-t.y)>.35||dist(pose,t)>t.range)return [];
-   const delta=[t.x-eye[0],t.y+t.eye-eye[1],t.z-eye[2]],len=Math.hypot(...delta);
-   const aim=delta.reduce((sum,v,i)=>sum+v*f[i],0)/Math.max(.01,len);
-   return aim>=.63?[{...t,score:aim-len*.025}]:[];
-  }).sort((a,b)=>b.score-a.score)[0]??null;
- }
+ get pending(){return this.interaction.pending;}
+ candidate(now=performance.now()){return this.paused||this.modal?null:this.interaction.candidate(this.targets(),now);}
  observeEngineLine(line,now=performance.now()){
-  if(this.motion.observeEngineLine(line,now)){
-   const pose=this.motion.current(now);
-   if(this.modal&&pose&&dist(pose,this.modal.anchor)>.65)this.close('Отойдя от собеседника, вы завершили разговор.');
-   return true;
+  if(this.interaction.observePose(line,now)){
+   const pose=this.motion.current(now);if(this.modal&&pose&&dist(pose,this.modal.anchor)>.65)this.close('Отойдя от собеседника, вы завершили разговор.');return true;
   }
-  const m=line.match(/(?:^|\s)HIVE_NATIVE_TRACE\s+(\d+)\s+([\d.]+)\s+(-?\d+)\s+(0|1)\s*$/);
-  if(!m||!this.pending)return false;
-  const [,token,fraction,,solid]=m,req=this.pending;this.pending=null;
-  const pose=this.motion.current(now),candidate=this.candidate(now);
-  if(token!==req.token||!pose||!candidate||candidate.id!==req.target.id||now<req.at||now-req.at>500||dist(pose,req.anchor)>.4||Number(fraction)<.995||solid==='1'){
-   this.changed('Не удаётся взаимодействовать: цель закрыта или вы отошли.');return false;
-  }
-  return this.open(req.target,pose);
+  const proof=this.interaction.resolve(line,this.paused||this.modal?[]:this.targets(),now);
+  if(proof.status==='rejected')this.changed('Не удаётся взаимодействовать: цель закрыта или вы отошли.');
+  if(proof.status!=='accepted')return false;
+  return this.open(proof.target,proof.pose);
  }
  requestInteraction(now=performance.now()){
-  if(!this.player||this.pending&&now-this.pending.at<500)return null;
-  const target=this.candidate(now),anchor=this.motion.current(now);if(!target||!anchor)return null;
-  const token=String(++this.seq);this.pending={target,anchor,token,at:now};
-  return {type:'arrival-trace-request',token,coordinates:[target.x*SCALE,-target.z*SCALE,(target.y+target.eye)*SCALE]};
+  if(!this.player||this.paused||this.modal)return null;const req=this.interaction.request(this.targets(),now);
+  return req?{type:'arrival-trace-request',...req}:null;
  }
  open(target,anchor){
   this.modal={id:target.id,anchor};const p=this.progress;let title,text,options=[];
@@ -149,7 +131,7 @@ export class ArrivalChapter{
  }
  emitObservation(){this.emit({type:'arrival-modal',open:true,target:'terminal',title:'Печать VII · следы времени',text:'Восковая копия свежая. На ободе виден номер VII–17 и сегодняшняя дата; старая печать зачёркнута. Что подтверждает находка?',options:[{id:'obs-current',label:'Сегодняшний наряд VII–17'},{id:'obs-old',label:'Вчерашняя отозванная печать'}]});}
  emitTech(){const n=this.modal.techStep;this.emit({type:'arrival-modal',open:true,target:'archive',title:'УЗЕЛ VII · техосмотр '+(n+1)+'/2',text:n===0?'Контрольный сигнал сирены совпал с локальным счётчиком. Какой источник отвечает за время прибытия?':'Локальный буфер передал отметку через 11 минут. Какой контур дал задержку?',options:n===0?[{id:'tech-counter',label:'Локальный счётчик 06:03'},{id:'tech-registry',label:'Реестр 06:14'}]:[{id:'tech-delay',label:'Передача в реестр'},{id:'tech-worker',label:'Прибытие рабочего'}],audit:{index:n,total:2,rows:AUDIT.rows}});}
- close(message=''){this.modal=null;this.pending=null;this.emit({type:'arrival-modal',open:false});if(message)this.changed(message);}
+ close(message=''){this.modal=null;this.interaction.cancel();this.emit({type:'arrival-modal',open:false});if(message)this.changed(message);}
  answer(option){
   const m=this.modal,p=this.progress;if(!m||this.paused||typeof option!=='string')return false;
   if(m.id==='clerk'&&p.stage==='arrival'&&option==='accept'){giveItem(p,'entrySlip');p.stage='investigate';}
@@ -186,5 +168,5 @@ export class ArrivalChapter{
   else return false;
   this.close();this.save();this.changed(p.stage==='permit'?(p.items.rationReceipt?'Квитанция подписана. Пройдите в служебный проход.':'Пропуск выдан. Сверьте ведомость пайков за воротами.'):p.stage==='complete'?'Прибытие завершено.':'Запись обновлена.');return true;
  }
- pause(value){this.paused=value===true;this.pending=null;}
+ pause(value){this.paused=value===true;this.interaction.cancel();}
 }

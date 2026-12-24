@@ -1,0 +1,614 @@
+{
+  "status": "pass",
+  "scope": "strict offline native MDL v10 decode and authored footprint/protocol audit; actual Xash renderer and gameplay verification separate",
+  "manifestVersion": 1,
+  "zone": "tithe",
+  "existingBspSHA256": "053297cb1b937e1ef0214000285c2c61a8e40f84d9cc27cdfceccf1ca44e77d9",
+  "unchangedSlots": "slot1 B04 untouched; only separate generated replacements for slot0 west and slot2 ledger",
+  "models": [
+    {
+      "bytes": 484388,
+      "sha256": "a1574507bbe793f9b65af49fcaf7a16ba34ef2bcb46ef922d972c1c3b5c8d042",
+      "triangles": 1399,
+      "headerMin": [
+        -34.560001373291016,
+        -41.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        34.560001373291016,
+        34.20000076293945,
+        27.0
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 3231,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_scale_idle",
+      "kind": "scale",
+      "mode": "idle",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "authorBoundsMin": [
+        -0.9600000381469727,
+        0.09499999999999997,
+        -0.9500000211927626
+      ],
+      "authorBoundsMax": [
+        0.9600000381469727,
+        2.2199999999999998,
+        1.1400000254313152
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 1,
+      "sourceGeometryDigest": "bcc36eb2eefbf8c92e12c16cb6ca7ebf317dcde1b4c32d7e27105105789da198",
+      "componentCount": 71,
+      "state": {
+        "heading": "ОЖИДАНИЕ",
+        "sub": "А–17 / ОДНА ПАРТИЯ",
+        "scheme": "amber",
+        "pointer": 173,
+        "cradle": "left",
+        "lever": "up",
+        "record": false,
+        "latch": "open",
+        "seal": "none"
+      }
+    },
+    {
+      "bytes": 484412,
+      "sha256": "b808706bdee1dafd3f9939219a6f5e7849cf5ce19220f87bd508c6b2dbc97590",
+      "triangles": 1399,
+      "headerMin": [
+        -34.560001373291016,
+        -41.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        34.560001373291016,
+        34.20000076293945,
+        27.0
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 3231,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_scale_zeroed",
+      "kind": "scale",
+      "mode": "zeroed",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "authorBoundsMin": [
+        -0.9600000381469727,
+        0.09499999999999997,
+        -0.9500000211927626
+      ],
+      "authorBoundsMax": [
+        0.9600000381469727,
+        2.2199999999999998,
+        1.1400000254313152
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 1,
+      "sourceGeometryDigest": "3ecb23052363fbffcf7c14f0d22a2b67d121eb51c88f1e747cff3c8c34deca0c",
+      "componentCount": 71,
+      "state": {
+        "heading": "НУЛЬ 0.00",
+        "sub": "ПЛАТФОРМА ПУСТА",
+        "scheme": "mint",
+        "pointer": 145,
+        "cradle": "left",
+        "lever": "zero",
+        "record": false,
+        "latch": "open",
+        "seal": "none"
+      }
+    },
+    {
+      "bytes": 484412,
+      "sha256": "64f48727306e59475e16cb4dbc31a2373bb6a6c05293da59418c9e70a293582b",
+      "triangles": 1399,
+      "headerMin": [
+        -34.560001373291016,
+        -41.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        34.560001373291016,
+        34.20000076293945,
+        27.0
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 3231,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_scale_reading",
+      "kind": "scale",
+      "mode": "reading",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "authorBoundsMin": [
+        -0.9600000381469727,
+        0.09499999999999997,
+        -0.9500000211927626
+      ],
+      "authorBoundsMax": [
+        0.9600000381469727,
+        2.2199999999999998,
+        1.1400000254313152
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 1,
+      "sourceGeometryDigest": "67cf25e2307247bee953f8b858052adf70151aa21aeeb7310b85203cc775a9b8",
+      "componentCount": 71,
+      "state": {
+        "heading": "1.00 НОРМЫ",
+        "sub": "ВЕС ПАРТИИ А–17",
+        "scheme": "amber",
+        "pointer": 45,
+        "cradle": "platform",
+        "lever": "read",
+        "record": false,
+        "latch": "open",
+        "seal": "none"
+      }
+    },
+    {
+      "bytes": 486512,
+      "sha256": "941bedcda1c33fd47aca738e3438974874a02e1ae6231fb29fd3a87f5ea973a4",
+      "triangles": 1425,
+      "headerMin": [
+        -34.560001373291016,
+        -41.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        34.560001373291016,
+        34.20000076293945,
+        27.0
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 3283,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_scale_recorded",
+      "kind": "scale",
+      "mode": "recorded",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "authorBoundsMin": [
+        -0.9600000381469727,
+        0.09499999999999997,
+        -0.9500000211927626
+      ],
+      "authorBoundsMax": [
+        0.9600000381469727,
+        2.2199999999999998,
+        1.1400000254313152
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 1,
+      "sourceGeometryDigest": "e15ef2efd782ea734f61811e7aebac3d721f3aea681e6f84e5761779e8defe9a",
+      "componentCount": 74,
+      "state": {
+        "heading": "1.00 ЗАПИСАНО",
+        "sub": "ДОКАЗАТЕЛЬСТВО",
+        "scheme": "mint",
+        "pointer": 45,
+        "cradle": "platform",
+        "lever": "read",
+        "record": true,
+        "latch": "open",
+        "seal": "none"
+      }
+    },
+    {
+      "bytes": 498080,
+      "sha256": "3cb5ec73d05c9d840221a1de069d2b48a50c35e2fe2b69c2fd49fb97305affa9",
+      "triangles": 1557,
+      "headerMin": [
+        -34.560001373291016,
+        -41.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        34.560001373291016,
+        34.20000076293945,
+        27.0
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 3595,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_scale_report",
+      "kind": "scale",
+      "mode": "report",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "authorBoundsMin": [
+        -0.9600000381469727,
+        0.09499999999999997,
+        -0.9500000211927626
+      ],
+      "authorBoundsMax": [
+        0.9600000381469727,
+        2.2199999999999998,
+        1.1400000254313152
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 1,
+      "sourceGeometryDigest": "5899862266e86a8abd36e1bc1684a9200345fc0f7835c5fe5f377b2cc82e947c",
+      "componentCount": 79,
+      "state": {
+        "heading": "УДЕРЖАНИЕ",
+        "sub": "ПЕЧАТЬ ВЕДОМСТВА",
+        "scheme": "red",
+        "pointer": 45,
+        "cradle": "platform",
+        "lever": "read",
+        "record": true,
+        "latch": "hold",
+        "seal": "official"
+      }
+    },
+    {
+      "bytes": 497144,
+      "sha256": "9d60071de2abed9ba695b684c2c138463e473901de757c1040ae6ec2cdba047b",
+      "triangles": 1545,
+      "headerMin": [
+        -34.560001373291016,
+        -41.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        34.560001373291016,
+        34.20000076293945,
+        27.0
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 3571,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_scale_redistribute",
+      "kind": "scale",
+      "mode": "redistribute",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "authorBoundsMin": [
+        -0.9600000381469727,
+        0.09499999999999997,
+        -0.9500000211927626
+      ],
+      "authorBoundsMax": [
+        0.9600000381469727,
+        2.2199999999999998,
+        1.1400000254313152
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 1,
+      "sourceGeometryDigest": "55a0df3725f2e44332bbb8b6782d2185dc5d930628cb3f45871adf2bf9a3c09e",
+      "componentCount": 78,
+      "state": {
+        "heading": "ЖИТЕЛЯМ",
+        "sub": "РАСПРЕДЕЛЕНИЕ",
+        "scheme": "mint",
+        "pointer": 45,
+        "cradle": "platform",
+        "lever": "read",
+        "record": true,
+        "latch": "release",
+        "seal": "resident"
+      }
+    },
+    {
+      "bytes": 508012,
+      "sha256": "20b74338a8862b98a8f8bf07760373bf1143f248f0ba850425ec4dd7a1f4747a",
+      "triangles": 1665,
+      "headerMin": [
+        -34.560001373291016,
+        -41.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        34.560001373291016,
+        34.20000076293945,
+        27.0
+      ],
+      "parts": 3,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 3859,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_scale_negotiated",
+      "kind": "scale",
+      "mode": "negotiated",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "authorBoundsMin": [
+        -0.9600000381469727,
+        0.09499999999999997,
+        -0.9500000211927626
+      ],
+      "authorBoundsMax": [
+        0.9600000381469727,
+        2.2199999999999998,
+        1.1400000254313152
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 1,
+      "sourceGeometryDigest": "c88298fdb2c2cc365d2861df5d07e76f5bacd4c352fc8728636480b510815ab3",
+      "componentCount": 82,
+      "state": {
+        "heading": "СОГЛАСОВАНО",
+        "sub": "ДВЕ ПЕЧАТИ",
+        "scheme": "neutral",
+        "pointer": 45,
+        "cradle": "platform",
+        "lever": "read",
+        "record": true,
+        "latch": "joint",
+        "seal": "dual"
+      }
+    },
+    {
+      "bytes": 438848,
+      "sha256": "475ae666b6480ad3d92a8c87d8b1dc9d55f2c9c69046380c09062e51490cd74c",
+      "triangles": 872,
+      "headerMin": [
+        -48.959999084472656,
+        -32.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        48.959999084472656,
+        26.639999389648438,
+        33.263999938964844
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 2008,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_ledger_pending",
+      "kind": "ledger",
+      "mode": "pending",
+      "anchor": [
+        0,
+        1.47,
+        -11.3
+      ],
+      "authorBoundsMin": [
+        -1.3599999745686848,
+        0.09499999999999997,
+        -0.73999998304579
+      ],
+      "authorBoundsMax": [
+        1.3599999745686848,
+        2.393999998304579,
+        0.8900000254313151
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 0,
+      "sourceGeometryDigest": "a564d49e5825b5536550c2bb8800e10e4e564dd5994f1c33acb4935b4312c76c",
+      "componentCount": 46,
+      "state": {
+        "heading": "ОЖИДАНИЕ",
+        "sub": "ДЕСЯТИНА VII",
+        "scheme": "amber",
+        "seal": "none"
+      }
+    },
+    {
+      "bytes": 457276,
+      "sha256": "a93e7821bc41771f820a77ffa962b902a51d68824e7e4b8afb9a670b37f92473",
+      "triangles": 1076,
+      "headerMin": [
+        -48.959999084472656,
+        -32.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        48.959999084472656,
+        26.639999389648438,
+        33.263999938964844
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 2512,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_ledger_report",
+      "kind": "ledger",
+      "mode": "report",
+      "anchor": [
+        0,
+        1.47,
+        -11.3
+      ],
+      "authorBoundsMin": [
+        -1.3599999745686848,
+        0.09499999999999997,
+        -0.73999998304579
+      ],
+      "authorBoundsMax": [
+        1.3599999745686848,
+        2.393999998304579,
+        0.8900000254313151
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 0,
+      "sourceGeometryDigest": "9d55d6d543d0572b1e8602ef5df08ef4475628223957a4b8db6832dd2f811a12",
+      "componentCount": 51,
+      "state": {
+        "heading": "УДЕРЖАНИЕ",
+        "sub": "ПЕЧАТЬ ВЕДОМСТВА",
+        "scheme": "red",
+        "pointer": 45,
+        "cradle": "platform",
+        "lever": "read",
+        "record": true,
+        "latch": "hold",
+        "seal": "official"
+      }
+    },
+    {
+      "bytes": 457276,
+      "sha256": "fc596ef8b48fdaab6df15e842c2dd4dc1ff869b7f6857eced490aa7c7e99b1f8",
+      "triangles": 1076,
+      "headerMin": [
+        -48.959999084472656,
+        -32.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        48.959999084472656,
+        26.639999389648438,
+        33.263999938964844
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 2512,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_ledger_redistribute",
+      "kind": "ledger",
+      "mode": "redistribute",
+      "anchor": [
+        0,
+        1.47,
+        -11.3
+      ],
+      "authorBoundsMin": [
+        -1.3599999745686848,
+        0.09499999999999997,
+        -0.73999998304579
+      ],
+      "authorBoundsMax": [
+        1.3599999745686848,
+        2.393999998304579,
+        0.8900000254313151
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 0,
+      "sourceGeometryDigest": "da865ccd7241b5830ecd4d7403a17946af371642010b1830b29a86deebc3291a",
+      "componentCount": 51,
+      "state": {
+        "heading": "ЖИТЕЛЯМ",
+        "sub": "РАСПРЕДЕЛЕНИЕ",
+        "scheme": "mint",
+        "pointer": 45,
+        "cradle": "platform",
+        "lever": "read",
+        "record": true,
+        "latch": "release",
+        "seal": "resident"
+      }
+    },
+    {
+      "bytes": 475776,
+      "sha256": "43d7d42f74185a2a9c5cd99fa63a7866e77a1410cb4923554a9b056078621a64",
+      "triangles": 1280,
+      "headerMin": [
+        -48.959999084472656,
+        -32.040000915527344,
+        -49.5
+      ],
+      "headerMax": [
+        48.959999084472656,
+        26.639999389648438,
+        33.263999938964844
+      ],
+      "parts": 2,
+      "textures": 23,
+      "fullbrightTextures": 8,
+      "normalCount": 3016,
+      "bones": 1,
+      "sequences": 1,
+      "id": "hive_tithe_r7_ledger_negotiated",
+      "kind": "ledger",
+      "mode": "negotiated",
+      "anchor": [
+        0,
+        1.47,
+        -11.3
+      ],
+      "authorBoundsMin": [
+        -1.3599999745686848,
+        0.09499999999999997,
+        -0.73999998304579
+      ],
+      "authorBoundsMax": [
+        1.3599999745686848,
+        2.393999998304579,
+        0.8900000254313151
+      ],
+      "maxFrontSkinOverhangM": 0.09000000000000008,
+      "aboveFoundationFrontOverhangM": 0,
+      "singleCargoLot": 0,
+      "sourceGeometryDigest": "67174c2f65a1fec26aa2fc6648ad3559ad75f1df92a7af4b36acb492e91763a2",
+      "componentCount": 56,
+      "state": {
+        "heading": "СОГЛАСОВАНО",
+        "sub": "ДВЕ ПЕЧАТИ",
+        "scheme": "neutral",
+        "pointer": 45,
+        "cradle": "platform",
+        "lever": "read",
+        "record": true,
+        "latch": "joint",
+        "seal": "dual"
+      }
+    }
+  ],
+  "modelCount": 11,
+  "uniqueMDLHashes": 11,
+  "uniqueAuthoredGeometryHashes": 11,
+  "totalTriangleCount": 14693
+}

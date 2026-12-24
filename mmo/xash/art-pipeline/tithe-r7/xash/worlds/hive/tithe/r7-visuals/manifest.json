@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "zone": "tithe",
+  "entries": [
+    {
+      "kind": "scale",
+      "mode": "idle",
+      "id": "hive_tithe_r7_scale_idle",
+      "file": "hive_tithe_r7_scale_idle.mdl",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "bytes": 484388,
+      "triangles": 1399,
+      "sha256": "a1574507bbe793f9b65af49fcaf7a16ba34ef2bcb46ef922d972c1c3b5c8d042"
+    },
+    {
+      "kind": "scale",
+      "mode": "zeroed",
+      "id": "hive_tithe_r7_scale_zeroed",
+      "file": "hive_tithe_r7_scale_zeroed.mdl",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "bytes": 484412,
+      "triangles": 1399,
+      "sha256": "b808706bdee1dafd3f9939219a6f5e7849cf5ce19220f87bd508c6b2dbc97590"
+    },
+    {
+      "kind": "scale",
+      "mode": "reading",
+      "id": "hive_tithe_r7_scale_reading",
+      "file": "hive_tithe_r7_scale_reading.mdl",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "bytes": 484412,
+      "triangles": 1399,
+      "sha256": "64f48727306e59475e16cb4dbc31a2373bb6a6c05293da59418c9e70a293582b"
+    },
+    {
+      "kind": "scale",
+      "mode": "recorded",
+      "id": "hive_tithe_r7_scale_recorded",
+      "file": "hive_tithe_r7_scale_recorded.mdl",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "bytes": 486512,
+      "triangles": 1425,
+      "sha256": "941bedcda1c33fd47aca738e3438974874a02e1ae6231fb29fd3a87f5ea973a4"
+    },
+    {
+      "kind": "scale",
+      "mode": "report",
+      "id": "hive_tithe_r7_scale_report",
+      "file": "hive_tithe_r7_scale_report.mdl",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "bytes": 498080,
+      "triangles": 1557,
+      "sha256": "3cb5ec73d05c9d840221a1de069d2b48a50c35e2fe2b69c2fd49fb97305affa9"
+    },
+    {
+      "kind": "scale",
+      "mode": "redistribute",
+      "id": "hive_tithe_r7_scale_redistribute",
+      "file": "hive_tithe_r7_scale_redistribute.mdl",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "bytes": 497144,
+      "triangles": 1545,
+      "sha256": "9d60071de2abed9ba695b684c2c138463e473901de757c1040ae6ec2cdba047b"
+    },
+    {
+      "kind": "scale",
+      "mode": "negotiated",
+      "id": "hive_tithe_r7_scale_negotiated",
+      "file": "hive_tithe_r7_scale_negotiated.mdl",
+      "anchor": [
+        -12,
+        1.47,
+        -0.05
+      ],
+      "bytes": 508012,
+      "triangles": 1665,
+      "sha256": "20b74338a8862b98a8f8bf07760373bf1143f248f0ba850425ec4dd7a1f4747a"
+    },
+    {
+      "kind": "ledger",
+      "mode": "pending",
+      "id": "hive_tithe_r7_ledger_pending",
+      "file": "hive_tithe_r7_ledger_pending.mdl",
+      "anchor": [
+        0,
+        1.47,
+        -11.3
+      ],
+      "bytes": 438848,
+      "triangles": 872,
+      "sha256": "475ae666b6480ad3d92a8c87d8b1dc9d55f2c9c69046380c09062e51490cd74c"
+    },
+    {
+      "kind": "ledger",
+      "mode": "report",
+      "id": "hive_tithe_r7_ledger_report",
+      "file": "hive_tithe_r7_ledger_report.mdl",
+      "anchor": [
+        0,
+        1.47,
+        -11.3
+      ],
+      "bytes": 457276,
+      "triangles": 1076,
+      "sha256": "a93e7821bc41771f820a77ffa962b902a51d68824e7e4b8afb9a670b37f92473"
+    },
+    {
+      "kind": "ledger",
+      "mode": "redistribute",
+      "id": "hive_tithe_r7_ledger_redistribute",
+      "file": "hive_tithe_r7_ledger_redistribute.mdl",
+      "anchor": [
+        0,
+        1.47,
+        -11.3
+      ],
+      "bytes": 457276,
+      "triangles": 1076,
+      "sha256": "fc596ef8b48fdaab6df15e842c2dd4dc1ff869b7f6857eced490aa7c7e99b1f8"
+    },
+    {
+      "kind": "ledger",
+      "mode": "negotiated",
+      "id": "hive_tithe_r7_ledger_negotiated",
+      "file": "hive_tithe_r7_ledger_negotiated.mdl",
+      "anchor": [
+        0,
+        1.47,
+        -11.3
+      ],
+      "bytes": 475776,
+      "triangles": 1280,
+      "sha256": "43d7d42f74185a2a9c5cd99fa63a7866e77a1410cb4923554a9b056078621a64"
+    }
+  ]
+}

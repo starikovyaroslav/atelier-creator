@@ -732,3 +732,30 @@ deployment `appgdep_6b2c053905148191a41363d6cbc5cda8`, source artifact
   retro prototype, not an AAA release. Checklist:
   [HIVE_P2_PLAYTEST.md](HIVE_P2_PLAYTEST.md). Do not begin new maps,
   P3 expansion or Arrakis before review; follow owner feedback.
+
+### P2 follow-up · NPC motion candidate, 2026-12-24
+
+Owner reviewed genuine v11 screenshots and noted stiff poses/unnatural
+NPCs. At 07:40 Novosibirsk the owner requested proceeding through all
+P2–P10 steps without intermediate approval; personal playtest/feedback
+moves to final release. Per-stage engineering QA remains required.
+Do not mark unverified human/GPU/AAA-quality criteria as passed.
+
+- Rig revision 4: more relaxed arm rest, bent knees, stable boot
+  contact via sagittal two-link IK, opposite arm/leg swing and distinct
+  idle, gesture, walk/run sequences. Preserved all historical sequence
+  indices. This is still a single-weight Studio model, not full
+  performance-captured animation or Half-Life 2 quality.
+- Choreography uses distance-based phase, distinct idle phases,
+  slower walking for Ivo, and a renderer-side explicit Studio frame.
+  Client interpolation of optional arrival actor transforms avoids
+  8 Hz position/yaw jumps. Older actor commands are compatible.
+- Seven canonical NPC models rebuilt, revision and byte hashes recorded
+  by the exporter. Added IK, contact and animation-clock unit tests;
+  3 rig, 18 arrival and 97 editor tests pass. Native WASM client built
+  with pinned SDK/emscripten. Candidate private preview NOT published
+  yet; witness and legal playthroughs are running.
+- Next: finish both native replays, inspect playable frames, verify
+  hash manifests, publish owner-only candidate if regression passes,
+  and proceed to P3 production foundation (repeatable asset pipeline,
+  scenes, data/save contracts, independent bootstrap).

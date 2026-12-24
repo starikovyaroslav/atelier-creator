@@ -36,7 +36,7 @@ export async function createOnlineGame(engine,appearance,canvas,art=[],{solo=fal
  async function buildModel(source){
   const normalized=gameAppearance(source),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(normalized)))),x=>x.toString(16).padStart(2,'0')).join('').slice(0,20);
   if(avatarCache.has(hash))return avatarCache.get(hash);
-  const name='a_'+hash,cacheKey='rpg-mdl-v3:'+hash;
+  const name='a_'+hash,cacheKey='rpg-mdl-v4:'+hash;
   if(campaign){
    const baked=(await bakedIndex).get(hash);
    if(baked){try{const response=await fetch('/xash/avatars/'+baked.file);if(response.ok){const bytes=new Uint8Array(await response.arrayBuffer()),sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');

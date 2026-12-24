@@ -25,6 +25,7 @@ struct Actor {
     bool present=false;
     char model[64]={};
     float position[3]={},yaw=0;
+    float phase=-1,rate=0,sampleTime=0;
     int sequence=0;
 };
 struct Frame {
@@ -66,6 +67,8 @@ void resetAtriumFx(){
 }
 cl_entity_t visible[kSlots]={};
 char loadedName[kSlots][64]={};
+float actorRenderTime[kSlots]={};
+unsigned actorPhaseMask[kSlots]={};
 bool number(const char *text,float &value) {
     char *end=nullptr;
     const float n=std::strtof(text,&end);
@@ -82,14 +85,17 @@ const char *arg(int n){return gEngfuncs.Cmd_Argv(n);}
 void ping(){gEngfuncs.Con_Printf("HIVE_RENDER_BRIDGE_V1\n");}
 void begin(){staged=Frame();collecting=true;}
 void actorTo(bool persistent){
-    if((!persistent&&!collecting)||gEngfuncs.Cmd_Argc()!=8)return;
+    const int argc=gEngfuncs.Cmd_Argc();
+    if((!persistent&&!collecting)||(argc!=8&&(persistent||argc!=10)))return;
     float rawSlot,x,y,z,yaw,sequence;
     if(!number(arg(1),rawSlot)||!ident(arg(2))||!number(arg(3),x)||!number(arg(4),y)||!number(arg(5),z)||!number(arg(6),yaw)||!number(arg(7),sequence))return;
     const int slot=static_cast<int>(rawSlot),seq=static_cast<int>(sequence);
     if(slot<0||slot>=(persistent?kSlots-kDynamic:kDynamic)||rawSlot!=slot||seq<0||seq>10||sequence!=seq)return;
+    float phase=-1,rate=0;
+    if(argc==10&&(!number(arg(8),phase)||!number(arg(9),rate)||phase<0||phase>1||rate<0||rate>4))return;
     Actor &a=persistent?staticActors[slot]:staged.actors[slot];a.present=true;
     std::snprintf(a.model,sizeof(a.model),"models/hive/%s.mdl",arg(2));
-    a.position[0]=x;a.position[1]=y;a.position[2]=z;a.yaw=yaw;a.sequence=seq;
+    a.position[0]=x;a.position[1]=y;a.position[2]=z;a.yaw=yaw;a.sequence=seq;a.phase=phase;a.rate=rate;a.sampleTime=gEngfuncs.GetClientTime();
 }
 void actor(){actorTo(false);}
 void staticActor(){actorTo(true);}
@@ -389,6 +395,7 @@ void Hive_DrawActors(){
           if(distanceSquared(a.position,eye)>1600*1600)continue;
         }
         cl_entity_t &e=visible[i];
+        bool fresh=false;
         if(!e.model||std::strcmp(loadedName[i],a.model)){
             if(i>=kDynamic&&loadedThisFrame>=3)continue;
             int index=0;auto *model=gEngfuncs.CL_LoadModel(a.model,&index);
@@ -397,14 +404,35 @@ void Hive_DrawActors(){
             if(!model&&IEngineStudio.Mod_ForName){model=IEngineStudio.Mod_ForName(a.model,0);index=0;}
             if(!model)continue;
             ++loadedThisFrame;gEngfuncs.Con_Printf("HIVE_ACTOR_LOADED %s\n",a.model);
-            e=cl_entity_t{};
+            e=cl_entity_t{};fresh=true;actorPhaseMask[i]=0;
             std::snprintf(loadedName[i],sizeof(loadedName[i]),"%s",a.model);
             e.model=model;e.index=1000+i;e.player=0;e.curstate.modelindex=index;e.curstate.scale=1;
             e.curstate.framerate=1;e.curstate.renderamt=255;e.curstate.animtime=gEngfuncs.GetClientTime();
         }
-        if(e.curstate.sequence!=a.sequence){gEngfuncs.Con_Printf("HIVE_ACTOR_SEQUENCE %d %d\n",i,a.sequence);e.curstate.sequence=a.sequence;e.curstate.frame=0;e.curstate.animtime=gEngfuncs.GetClientTime();}
-        for(int k=0;k<3;k++){e.origin[k]=a.position[k];e.curstate.origin[k]=a.position[k];}
-        e.angles[1]=a.yaw;e.curstate.angles[1]=a.yaw;
+        if(e.curstate.sequence!=a.sequence){gEngfuncs.Con_Printf("HIVE_ACTOR_SEQUENCE %d %d\n",i,a.sequence);e.curstate.sequence=a.sequence;actorPhaseMask[i]=0;e.curstate.frame=0;e.curstate.animtime=gEngfuncs.GetClientTime();}
+        if(a.phase>=0){
+            const float now=gEngfuncs.GetClientTime();
+            const float dt=std::max(0.f,std::min(.10f,now-actorRenderTime[i]));
+            actorRenderTime[i]=now;
+            // Explicitly drive the Studio frame, including renderers that
+            // don't interpolate client-created ET_NORMAL entities.
+            float phase=std::fmod(a.phase+std::max(0.f,std::min(.20f,now-a.sampleTime))*a.rate,1.f);
+            e.curstate.frame=phase*256.f;e.curstate.animtime=now;e.curstate.framerate=0;
+            const unsigned bit=1u<<std::min(3,static_cast<int>(phase*4.f));
+            if(!(actorPhaseMask[i]&bit)){
+                actorPhaseMask[i]|=bit;
+                gEngfuncs.Con_Printf("HIVE_ACTOR_CLOCK %d %d %.2f\n",i,a.sequence,e.curstate.frame);
+            }
+            const float distance=distanceSquared(e.origin,a.position);
+            const float blend=fresh||distance>144.f*144.f?1.f:1.f-std::exp(-dt/.048f);
+            for(int k=0;k<3;k++){e.origin[k]+=(a.position[k]-e.origin[k])*blend;e.curstate.origin[k]=e.origin[k];}
+            const float turn=std::remainder(a.yaw-e.angles[1],360.f);
+            e.angles[1]=fresh?a.yaw:e.angles[1]+turn*blend;e.curstate.angles[1]=e.angles[1];
+        }else{
+            e.curstate.framerate=1;
+            for(int k=0;k<3;k++){e.origin[k]=a.position[k];e.curstate.origin[k]=a.position[k];}
+            e.angles[1]=a.yaw;e.curstate.angles[1]=a.yaw;
+        }
         gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e);
     }
 }

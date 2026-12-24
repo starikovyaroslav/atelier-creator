@@ -3,7 +3,7 @@ import {activateRationStatus} from './atrium-hero.mjs';
 // chapter handles the narrative and UI consumes snapshots. No DOM game rules.
 import {ArrivalChapter} from './arrival-chapter.mjs';
 import {ARRIVAL_TARGETS as T} from './arrival-content.mjs';
-import {ambientActor} from './arrival-ambient.mjs';
+import {ambientActor,actorAnimation} from './arrival-ambient.mjs';
 import {writeSettings} from './campaign-settings.mjs';
 import {createArrivalMap} from './arrival-map.mjs';
 import {cycleMenuFocus} from './arrival-input.mjs';
@@ -44,7 +44,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
   if(bytes.length>2*1024*1024||String.fromCharCode(...bytes.subarray(0,4))!=='IDST'||await sha(bytes)!==item.sha)throw Error('Модель '+style+' не прошла сверку');
   fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);
  }
- const ambientStart=performance.now();let workerDepartureAt=null,workerRestored=false,gateAcknowledged=false,gateRestored=false;
+ const ambientStart=performance.now();const clocks=new Map();let workerDepartureAt=null,workerRestored=false,gateAcknowledged=false,gateRestored=false;
  function drawActors(view){
   engine.em.command('hive_begin');
   const seconds=(performance.now()-ambientStart)/1000,player=ready?chapter.motion.current():null;
@@ -53,7 +53,8 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
    if(id==='worker'){body.dataset.arrivalWorkerZ=String(a.z);body.dataset.arrivalWorkerX=fmt(a.x);body.dataset.arrivalWorkerGesture=String(a.sequence);body.dataset.arrivalWorkerArrived=String(a.arrived===true);}
    if(id==='cargo')body.dataset.arrivalCargoX=fmt(a.x);
    if(id==='upper')body.dataset.arrivalUpperZ=fmt(a.z);
-   engine.em.command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence].join(' '));
+   const clock=actorAnimation(id,a,seconds,clocks.get(id));clocks.set(id,clock);
+   engine.em.command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence,fmt(clock.phase),fmt(clock.rate)].join(' '));
   });
   if(view){engine.em.command('hive_camera '+view.map(fmt).join(' '));engine.em.command('hive_commit');}else engine.em.command('hive_native_commit');body.dataset.arrivalActors=String(actorRoster.length);
  }

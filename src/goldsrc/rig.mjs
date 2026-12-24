@@ -2,6 +2,30 @@
 // single-bone GoldSrc skeleton from its current proportion-scaled bounds.
 // This is a procedural starter rig, not MakeHuman's full weighted rig.
 const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+const tau=Math.PI*2;
+const mix=(a,b,u)=>a+(b-a)*u;
+const cycle=x=>((x%1)+1)%1;
+const smoothstep=x=>x*x*(3-2*x);
+export const GOLD_SRC_RIG_REVISION=4;
+// One cycle moves the root this far in world space for a 1.8 m actor.
+// The stance foot moves backwards at constant speed relative to that root.
+export const WALK_STRIDE_METRES=.80;
+export function walkFoot(phase,run=false){
+  const u=cycle(phase),stance=run?.52:.62,span=run?.37:.276,lift=run?.095:.045;
+  if(u<stance)return {forward:mix(span/2,-span/2,u/stance),lift:0,planted:true};
+  const swing=(u-stance)/(1-stance);
+  return {forward:mix(-span/2,span/2,smoothstep(swing)),lift:lift*Math.sin(Math.PI*swing)**2,planted:false};
+}
+// Two-link sagittal IK; +Y is model forward, +Z is up. The thigh
+// goes forwards at the knee; the shin folds back. A zero world foot
+// pitch keeps the boot sole parallel to the floor during contact.
+export function solveLeg(y,z,thighLength,shinLength,shinRest=0){
+  const raw=Math.hypot(y,z),d=clamp(raw,.001,thighLength+shinLength-.001);
+  const thigh=Math.atan2(y,-z)+Math.acos(clamp((thighLength**2+d*d-shinLength**2)/(2*thighLength*d),-1,1));
+  const bend=-Math.acos(clamp((d*d-thighLength**2-shinLength**2)/(2*thighLength*shinLength),-1,1));
+  const shin=bend-shinRest;
+  return {thigh,shin,foot:-thigh-shin};
+}
 export function createRig(parts) {
   const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
   for(const p of parts)for(let i=0;i<p.positions.length;i++){if(p.meshNames[Math.floor(i/3)]==='felinid-tail')continue;const k=i%3;lo[k]=Math.min(lo[k],p.positions[i]);hi[k]=Math.max(hi[k],p.positions[i]);}
@@ -34,28 +58,50 @@ export function createRig(parts) {
     }
     if(nz<.58)return pelvis;if(nz<.71)return spine;return chest;
   }
-  // Approximate the source Hive rig.js pose coefficients with the GoldSrc
-  // one-bone-per-vertex limit. The editor's A-pose is not the gameplay idle.
+  // Authored contact poses, isolated from editable bind pose. Keep both
+  // boots grounded in idle and leave only subtle breathing/weight shifts.
   function idleChannels(bone,frame){
-    const t=frame/24*Math.PI*2,a=Math.sin(t),v=[0,0,0,0,0,0];
-    if(bone===tail)v[5]=.075*a;
-    if(bone===spine)v[3]=.018*a;if(bone===head){v[3]=-.018*a;v[5]=.04*Math.sin(t*.999);}
+    const t=frame/24*tau,a=Math.sin(t),v=[0,0,0,0,0,0];
+    if(bone===tail)v[5]=.065*a;
+    if(bone===spine)v[3]=.012*a;
+    if(bone===head){v[3]=-.012*a;v[5]=.025*a;}
+    // Lower the hips just enough to permit a relaxed flexed knee.
+    const hipDrop=.006*h;
+    if(bone===pelvis)v[2]=-hipDrop;
     for(const sign of [-1,1]){
-      const s=sides[sign];
-      if(bone===s.upper)v[4]=sign*.48;
-      if(bone===s.fore)v[3]=.12;
+      const limb=sides[sign];
+      if(bone===limb.upper){v[4]=sign*(.71+.018*a);v[3]=-.035+.015*a;}
+      if(bone===limb.fore){v[3]=.15;v[5]=-sign*.045;}
+      if(bone===limb.hand)v[3]=-.04;
+      const leg=legPose(limb,0,0,hipDrop);
+      if(bone===limb.thigh)v[3]=leg.thigh;
+      if(bone===limb.shin)v[3]=leg.shin;
+      if(bone===limb.foot)v[3]=leg.foot;
     }
     return v;
   }
+  function legPose(limb,forward,lift,drop){
+    const shin=bones[limb.shin].local,foot=bones[limb.foot].local;
+    const l1=Math.hypot(shin[1],shin[2]),l2=Math.hypot(foot[1],foot[2]);
+    // The lateral offset of the knee is small and preserved by the
+    // bind pose; solve only the forward and vertical coordinates.
+    return solveLeg(shin[1]+foot[1]+forward,shin[2]+foot[2]+lift+drop,l1,l2,Math.atan2(foot[1],-foot[2]));
+  }
   function gait(bone,frame,run){
-    const t=frame/24*Math.PI*2,a=Math.sin(t)*(run?.72:.48),v=idleChannels(bone,frame);
-    if(bone===pelvis)v[2]=h*.007*Math.abs(Math.sin(t));
-    if(bone===chest)v[5]=a*.08;if(bone===tail)v[5]=.19*a;
+    const u=frame/24,t=u*tau,v=idleChannels(bone,frame);
+    const hipDrop=(run?.067:.041)*h-(run?.012:.006)*h*Math.cos(t*2);
+    if(bone===pelvis)v[2]=-hipDrop;
+    if(bone===chest){v[5]=.055*Math.cos(t);v[3]=run?-.095:-.035;}
+    if(bone===tail)v[5]=.16*Math.sin(t);
     for(const sign of [-1,1]){
-      const s=sides[sign],wave=a*sign;
-      if(bone===s.thigh)v[3]=-wave;
-      if(bone===s.shin)v[3]=-.9*Math.max(0,-wave);
-      if(bone===s.upper)v[3]=.7*wave;
+      const limb=sides[sign],phase=cycle(u+(sign>0?.5:0)),foot=walkFoot(phase,run);
+      const leg=legPose(limb,foot.forward*h,foot.lift*h,hipDrop);
+      if(bone===limb.thigh)v[3]=leg.thigh;
+      if(bone===limb.shin)v[3]=leg.shin;
+      if(bone===limb.foot)v[3]=leg.foot+(foot.planted?0:.13*Math.sin(Math.PI*(phase-(run?.52:.62))/(run?.48:.38)));
+      // Arm swing is opposite the leading leg, not a simultaneous march.
+      if(bone===limb.upper){v[3]=-.23*Math.cos(phase*tau)*(run?1.8:1);v[4]=sign*.70;}
+      if(bone===limb.fore)v[3]=.18+(run?.48:.09)*(1-Math.cos(phase*tau))*.5;
     }
     return v;
   }
@@ -90,15 +136,15 @@ export function createRig(parts) {
     const v=idleChannels(bone,frame),phase=(1-Math.cos(frame/24*Math.PI*2))*.5,right=sides[1];
     // Small non-combat explanatory / interaction gesture. The endpoints
     // coincide with idle so switching back does not introduce a hard snap.
-    if(bone===right.upper){v[3]=-.40*phase;v[4]=.48-.12*phase;}
-    if(bone===right.fore)v[3]=.12+.68*phase;
+    if(bone===right.upper){v[3]=.48*phase;v[4]=.71-.17*phase;}
+    if(bone===right.fore)v[3]=.15+.68*phase;
     if(bone===right.hand)v[5]=-.12*phase;
     if(bone===head)v[3]+=.10*phase;
     if(bone===chest)v[5]+=.035*phase;
     return v;
   }
-  const idle={name:'idle',fps:12,frames:25,activity:1,channels:idleChannels},walk={name:'walk',fps:16,frames:25,activity:3,channels:(b,f)=>gait(b,f,false)};
-  const sequences=[idle,walk,{...walk,name:'run',fps:22,activity:4,channels:(b,f)=>gait(b,f,true)},
+  const idle={name:'idle',fps:12,frames:25,activity:1,channels:idleChannels},walk={name:'walk',fps:24,frames:25,activity:3,channels:(b,f)=>gait(b,f,false)};
+  const sequences=[idle,walk,{...walk,name:'run',fps:32,activity:4,channels:(b,f)=>gait(b,f,true)},
     {...idle,name:'gesture',activity:1,channels:gesture},
     {...walk,name:'crouch',activity:17,channels:(b,f)=>{const v=gait(b,f,false);if(b===pelvis)v[2]-=5;return v;}},
     {...idle,name:'crouch_idle',activity:18,channels:kneel},

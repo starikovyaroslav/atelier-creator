@@ -4,6 +4,7 @@ import {chromium} from '@playwright/test';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
+import {GOLD_SRC_RIG_REVISION} from '../../src/goldsrc/rig.mjs';
 import {CAMPAIGN_DEFAULT} from './view/campaign-content.mjs';
 const dest=process.env.HIVE_AVATAR_OUTPUT||'mmo/xash/.build/avatars';
 const url=process.env.HIVE_ASSET_URL||'http://127.0.0.1:18766/xash/?solo=1&campaign=1';

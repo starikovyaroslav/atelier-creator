@@ -5,6 +5,16 @@ const tau=2*Math.PI;
 const wrap=(t,period)=>((t%period)+period)%period;
 const face=(dx,dz)=>Math.atan2(-dz,dx)+Math.PI;
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+// The movement distance and animation clock use the same stride contract.
+export const WALK_STRIDE_METRES=.80;
+export function actorAnimation(id,pose,seconds,previous){
+ const changed=!previous||previous.sequence!==pose.sequence;
+ const dt=changed?0:clamp(seconds-previous.seconds,0,.35);
+ const seed=Array.from(id).reduce((v,c)=>(v*31+c.charCodeAt(0))>>>0,0)%97/97;
+ const rate=pose.sequence===1?(pose.speed??0)/WALK_STRIDE_METRES:pose.sequence===3?.5:.5;
+ const phase=changed?(pose.sequence===0?seed:0):wrap(previous.phase+dt*rate,1);
+ return {sequence:pose.sequence,seconds,phase,rate};
+}
 
 function shuttle(s,a,b,seconds,pause){
  const loop=2*(seconds+pause),t=wrap(s,loop);
@@ -12,22 +22,22 @@ function shuttle(s,a,b,seconds,pause){
  const u=clamp(leg/seconds,0,1),f=forward?u:1-u;
  const moving=leg<seconds;
  return {x:a[0]+(b[0]-a[0])*f,z:a[1]+(b[1]-a[1])*f,
-  yaw:face((b[0]-a[0])*(forward?1:-1),(b[1]-a[1])*(forward?1:-1)),sequence:moving?1:0};
+  yaw:face((b[0]-a[0])*(forward?1:-1),(b[1]-a[1])*(forward?1:-1)),sequence:moving?1:0,speed:moving?Math.hypot(b[0]-a[0],b[1]-a[1])/seconds:0};
 }
 
 // The witness walks a physically authored clear lane, around the clerk
 // and through the gate only after the native server acknowledges opening.
 // The first second allows the vertical brush to clear the actor's head.
 const WORKER_WAYPOINTS=Object.freeze([[-10.9,10.5],[-11.75,9.5],[-11.75,4.0],[-11.75,2.4],[-10,1.3],[-10,-6.4]]);
-const WORKER_SPEED=2.15;
+const WORKER_SPEED=1.18;
 export function workerRoute(seconds){
  let remaining=Math.max(0,seconds-1)*WORKER_SPEED;
  for(let i=1;i<WORKER_WAYPOINTS.length;i++){
   const a=WORKER_WAYPOINTS[i-1],b=WORKER_WAYPOINTS[i],dx=b[0]-a[0],dz=b[1]-a[1],length=Math.hypot(dx,dz);
-  if(remaining<length){const u=remaining/length;return{x:a[0]+u*dx,z:a[1]+u*dz,yaw:face(dx,dz),sequence:seconds>1?1:0,arrived:false};}
+  if(remaining<length){const u=remaining/length;return{x:a[0]+u*dx,z:a[1]+u*dz,yaw:face(dx,dz),sequence:seconds>1?1:0,speed:seconds>1?WORKER_SPEED:0,arrived:false};}
   remaining-=length;
  }
- return{x:-10,z:-6.4,yaw:Math.PI,sequence:0,arrived:true};
+ return{x:-10,z:-6.4,yaw:Math.PI,sequence:0,speed:0,arrived:true};
 }
 
 export function ambientActor(id,base,seconds,{talking=false,player=null,workerAdmitted=false,workerTravel=0}={}){

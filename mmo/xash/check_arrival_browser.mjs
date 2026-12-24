@@ -72,6 +72,10 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
  const firstCargo=Number(await p.locator('body').getAttribute('data-arrival-cargo-x'));
  await p.waitForFunction(x=>Math.abs(Number(document.body.dataset.arrivalCargoX)-x)>.12,firstCargo,{timeout:15000});
  await p.waitForFunction(()=>/HIVE_ACTOR_SEQUENCE 6 1/.test(document.querySelector('#log').textContent),{},{timeout:20000});
+ if(process.env.HIVE_ACTOR_CLOCK_REQUIRED==='1'){
+  await p.waitForFunction(()=>new Set([...document.querySelector('#log').textContent.matchAll(/HIVE_ACTOR_CLOCK 6 1 ([0-9.]+)/g)].map(m=>Math.floor(+m[1]/64))).size>=3,{},{timeout:20000});
+  console.log('NATIVE_WALK_PHASES',await p.evaluate(()=>[...document.querySelector('#log').textContent.matchAll(/HIVE_ACTOR_CLOCK 6 1 ([0-9.]+)/g)].map(m=>+m[1])));
+ }
  await p.screenshot({path:out+'/arrival-entry.png',timeout:60000});
  const angleDelta=(a,b)=>Math.abs(((a-b+540)%360)-180);
  const beforeJournal=await pose();
@@ -234,7 +238,7 @@ await p.waitForFunction(()=>/HIVE_ACTOR_LOADED models\/hive/.test(document.query
   assert(post[0]<pre[0]-5&&post[0]>-452,'solid ration foundation '+JSON.stringify({pre,post}));console.log('RATION_COLLISION',pre,post);
   await walkTo(-360,205,20);
  }
- await talk('exit',null);if(approach==='witness'){await p.waitForFunction(()=>document.body.dataset.arrivalWorkerArrived==='true'&&document.body.dataset.arrivalWorkerGesture==='3',{},{timeout:20000});assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),-6.4);console.log('WITNESS_WALK_FINISH',await p.locator('body').getAttribute('data-arrival-worker-z'));}await p.getByRole('button',{name:'Продолжить'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});assert.equal(await stage(),'complete');
+ await talk('exit',null);if(approach==='witness'){await p.waitForFunction(()=>document.body.dataset.arrivalWorkerArrived==='true'&&document.body.dataset.arrivalWorkerGesture==='3',{},{timeout:30000});assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),-6.4);console.log('WITNESS_WALK_FINISH',await p.locator('body').getAttribute('data-arrival-worker-z'));}await p.getByRole('button',{name:'Продолжить'}).click();await p.locator('.arrival-dialog-layer').waitFor({state:'hidden'});assert.equal(await stage(),'complete');
  await p.screenshot({path:out+'/complete.png',timeout:60000});
  await p.reload();await p.locator('#arrival-continue').click();await ready('complete');assert.equal(await p.locator('body').getAttribute('data-arrival-intro'),'skipped-continue');await p.waitForFunction(()=>document.body.dataset.arrivalLiftStatus==='landed'&&document.body.dataset.arrivalLiftMoving==='true',{},{timeout:30000});await p.waitForFunction(()=>document.body.dataset.arrivalGateNative==='true');
  assert.equal(await p.locator('body').getAttribute('data-arrival-decision'),approach);if(rationRequired)assert.equal(await p.locator('body').getAttribute('data-arrival-ration-ready'),'true');assert.equal(Number(await p.locator('body').getAttribute('data-arrival-worker-z')),approach==='witness'?-6.4:T.worker.z);assert.equal(sockets,0);assert.deepEqual(errors,[]);

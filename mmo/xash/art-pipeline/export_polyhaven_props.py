@@ -18,6 +18,11 @@ if '--extra' in sys.argv:
   ('ph_cart','industrial_storage_cart',None,4000,False),
   ('ph_barrel','barrel_03',None,2300,False),
  ]
+if '--gallery' in sys.argv:
+ PARTS=[
+  ('ph_toolchest','metal_tool_chest',None,3500,False),
+  ('ph_commode','GothicCommode_01',None,3500,False),
+ ]
 rows=[]
 for id,asset,names,budget,recenter in PARTS:
  bpy.ops.wm.read_factory_settings(use_empty=True)

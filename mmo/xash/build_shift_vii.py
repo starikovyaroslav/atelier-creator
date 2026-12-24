@@ -12,7 +12,8 @@ from build_material_lab import miptex
 ROOT=Path(__file__).resolve().parent
 LAYOUT=ROOT/'view/shift-vii-layout.json'
 MATS=('AT_STONE','AT_STEEL','AT_FLOOR','AT_PAINT','AT_BRASS','AT_LIGHT','AT_COOL','AT_RAIL')
-def generate(out,materials,story=False,art=False,reconstruction=False,industrial=False,shrine=False):
+def generate(out,materials,story=False,art=False,reconstruction=False,industrial=False,shrine=False,gallery=False):
+    if gallery and not shrine:raise ValueError("Gallery art requires shrine reconstruction")
     if shrine and not industrial:raise ValueError("Shrine art requires industrial reconstruction")
     if industrial and not reconstruction:raise ValueError('Industrial props require reconstruction')
     if reconstruction and not art:raise ValueError("Reconstruction requires art")
@@ -446,6 +447,23 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
                         x=side*6.45
                         B([x-.13,x+.13],[z-.35,z+.35],[2.9,3.08],'AT_STEEL')
                         B([x-.095,x+.095],[z-.26,z+.26],[2.92,3.0],'AT_LIGHT')
+                    if gallery:
+                        # Working engineer's bench in the sealed side-wall
+                        # niche, clear of x=11.5 and z=9 native circulation.
+                        B([7.25,8.36],[4.22,5.95],[.93,1.08],'AT_STEEL')
+                        for z in (4.37,5.78):B([7.40,8.20],[z-.10,z+.10],[0,.93],'AT_RIB')
+                        B([7.25,7.48],[4.22,5.95],[1.08,2.42],'AT_SERVICE')
+                        B([7.43,7.63],[4.41,5.76],[2.16,2.26],'AT_COOL')
+                        B([7.60,8.00],[4.75,5.47],[1.08,1.74],'CLIP')
+                        for z in (5.1,.5):
+                            B([7.22,7.48],[z-.20,z+.20],[2.94,3.19],'AT_BRASS')
+                        B([7.23,7.45],[2.78,6.25],[4.04,4.26],'AT_RIB')
+                        # Record drawer and ration tool chest physically
+                        # present at their native measured source bounds.
+                        B([-17.29,-16.51],[11.55,12.85],[0,.15],'AT_MEDIEVAL')
+                        B([-17.20,-16.61],[11.59,12.81],[.15,1.36],'CLIP')
+                        B([-7.66,-6.74],[-16.65,-15.95],[0,.22],'AT_STEEL')
+                        B([-7.58,-6.87],[-16.52,-16.08],[.22,.88],'CLIP')
 
     world.append('}')
     if detail:world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"',*detail,'}']
@@ -496,6 +514,9 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
                       ((4.3,-3.6,5.4),(4.8,-7.55,9.45),'158 206 242',1400),
                       ((-5.95,3.4,2.88),(-4.8,3.4,.05),'255 187 87',700),
                       ((5.95,4.25,2.88),(4.8,4.25,.05),'187 222 248',640)]
+            if gallery:
+                lights += [(9.2,5.6,2.65,'220 150 85',140),(-15.9,11.9,2.55,'178 208 220',180),(-6.8,-15.3,2.3,'242 196 112',160)]
+                spots += [((7.75,5.1,3.04),(8.35,5.1,1.0),'255 184 84',1000),((7.75,.5,3.04),(9.0,.5,.3),'165 212 238',880)]
         for i,(origin,target,color,power) in enumerate(spots):
             name='shift_spot_'+str(i)
             world.append(entity('info_target',targetname=name,origin=' '.join(map(str,point(*target)))))
@@ -520,4 +541,4 @@ def generate(out,materials,story=False,art=False,reconstruction=False,industrial
 def compile_map(out,tools,story=False,art=False):
     for tool,args in [('hlcsg',['-wadinclude','shift-vii.wad']),('hlbsp',[]),('hlvis',['-full']),('hlrad',['-extra'])]:subprocess.run([str((tools/tool).resolve()),*args,'hive_shift_vii_art.map' if art else 'hive_shift_vii_story.map' if story else 'hive_shift_vii_r1.map'],cwd=out,check=True)
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');ap.add_argument('--reconstruction',action='store_true');ap.add_argument('--industrial',action='store_true');ap.add_argument('--shrine',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art,a.reconstruction,a.industrial,a.shrine);compile_map(a.output,a.tools,a.story,a.art)
+    ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);ap.add_argument('--materials',type=Path,required=True);ap.add_argument('--tools',type=Path,required=True);ap.add_argument('--story',action='store_true');ap.add_argument('--art',action='store_true');ap.add_argument('--reconstruction',action='store_true');ap.add_argument('--industrial',action='store_true');ap.add_argument('--shrine',action='store_true');ap.add_argument('--gallery',action='store_true');a=ap.parse_args();generate(a.output,a.materials,a.story,a.art,a.reconstruction,a.industrial,a.shrine,a.gallery);compile_map(a.output,a.tools,a.story,a.art)

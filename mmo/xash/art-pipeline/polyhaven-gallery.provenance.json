@@ -1,0 +1,152 @@
+[
+  {
+    "id": "ph_toolchest",
+    "asset": "metal_tool_chest",
+    "source": "https://polyhaven.com/a/metal_tool_chest",
+    "license": "CC0",
+    "sourceFiles": [
+      {
+        "file": "metal_tool_chest_1k.gltf",
+        "bytes": 12256,
+        "sha256": "2f66fbb723cd52382f73daec184b68d9b36842a488ecaf120e5c3a6354e9dea4",
+        "md5": "21cb18a2e84ed49f23a98578c543e5ad",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_tool_chest/metal_tool_chest_1k.gltf"
+      },
+      {
+        "file": "metal_tool_chest.bin",
+        "bytes": 434496,
+        "sha256": "c2bde4e96af4aad171e57e00ff78f0aa9e3b603286a2c74cd6d7c2a20c487342",
+        "md5": "b62c394a4f6764df8993a8965564b390",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/metal_tool_chest/metal_tool_chest.bin"
+      },
+      {
+        "file": "textures/metal_tool_chest_nor_gl_1k.jpg",
+        "bytes": 604781,
+        "sha256": "bc5a4009a544a9504849b951afd984d6ac7c5adb0d43c5a08c0a834f8e811a01",
+        "md5": "1d53f8a77b5789f6b4e5d72a004bb5bd",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_tool_chest/metal_tool_chest_nor_gl_1k.jpg"
+      },
+      {
+        "file": "textures/metal_tool_chest_arm_1k.jpg",
+        "bytes": 755794,
+        "sha256": "d5552ee63ac9bc53527ee1bf19bcbd31d8424bcc15fe9861f79bba917e857828",
+        "md5": "981d128104104cdb6ab86c648e1d7f46",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_tool_chest/metal_tool_chest_arm_1k.jpg"
+      },
+      {
+        "file": "textures/metal_tool_chest_diff_1k.jpg",
+        "bytes": 552016,
+        "sha256": "da37ba2a8d064637c7206cb091597275986e788ce379bee58a96c949cce06511",
+        "md5": "4deaf0af07e8cadbfbd4975b49f597df",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/metal_tool_chest/metal_tool_chest_diff_1k.jpg"
+      }
+    ],
+    "vertices": 4545,
+    "triangles": 3498,
+    "sourceTriangles": 13360,
+    "boundsBlenderMeters": [
+      [
+        -0.36943644285202026,
+        -0.2097373753786087,
+        0.0008090499904938042
+      ],
+      [
+        0.31595197319984436,
+        0.19742247462272644,
+        0.6526446342468262
+      ]
+    ],
+    "selectedNodes": null,
+    "bytes": 362352,
+    "sha256": "5814b61956b0e9e6067e91b0b39bae36ebfc06702840f651ef5864fe7ccb2cdb",
+    "nativeVertices": 3130,
+    "nativeBounds": [
+      [
+        -13.298999786376953,
+        0.028999999165534973,
+        -7.10699987411499
+      ],
+      [
+        11.37399959564209,
+        23.4950008392334,
+        7.550000190734863
+      ]
+    ],
+    "file": "ph_toolchest.mdl"
+  },
+  {
+    "id": "ph_commode",
+    "asset": "GothicCommode_01",
+    "source": "https://polyhaven.com/a/GothicCommode_01",
+    "license": "CC0",
+    "sourceFiles": [
+      {
+        "file": "GothicCommode_01_1k.gltf",
+        "bytes": 7054,
+        "sha256": "290602a9d999ddff0073288758e162fbfbb69834c0cd93e83f6691996e94d775",
+        "md5": "491a4bb1c267ecd9f6592c55308a5286",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GothicCommode_01/GothicCommode_01_1k.gltf"
+      },
+      {
+        "file": "textures/GothicCommode_01_arm_1k.jpg",
+        "bytes": 173750,
+        "sha256": "c0a23a8775c8714d5f6cea62af044480b71b935e56eab675ee9b3f0330e5dce5",
+        "md5": "b4eacccbd3add26eb3c714ea8585a90d",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicCommode_01/GothicCommode_01_arm_1k.jpg"
+      },
+      {
+        "file": "textures/GothicCommode_01_nor_gl_1k.jpg",
+        "bytes": 148711,
+        "sha256": "bafa9433cc98fc52687958989015d7f1b9c4048ac930cb2e1174edef8bd34d8e",
+        "md5": "98f49cd397fc5ee4e95e7c33eef140f9",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicCommode_01/GothicCommode_01_nor_gl_1k.jpg"
+      },
+      {
+        "file": "GothicCommode_01.bin",
+        "bytes": 135224,
+        "sha256": "1a1d7b7840d7357a21a4825a10df00b7957355c21babced7864592593bd97293",
+        "md5": "4f691c34556ea46dd5bc59833e2d5ae9",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/GothicCommode_01/GothicCommode_01.bin"
+      },
+      {
+        "file": "textures/GothicCommode_01_diff_1k.jpg",
+        "bytes": 139422,
+        "sha256": "096ec1663936b25f773fd3070c89a732cf3e856187404e9715fa2c8311325800",
+        "md5": "f4a5fb099986a9627f675efe1b77ae10",
+        "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GothicCommode_01/GothicCommode_01_diff_1k.jpg"
+      }
+    ],
+    "vertices": 3237,
+    "triangles": 3499,
+    "sourceTriangles": 3897,
+    "boundsBlenderMeters": [
+      [
+        -0.6017770767211914,
+        -0.2915591299533844,
+        -2.5067352638075135e-08
+      ],
+      [
+        0.5996255874633789,
+        0.28910031914711,
+        1.2120425701141357
+      ]
+    ],
+    "selectedNodes": null,
+    "bytes": 339888,
+    "sha256": "836870579794677f5e48f490007c2355d8432a2e70921c804580595b70d95b61",
+    "nativeVertices": 2095,
+    "nativeBounds": [
+      [
+        -21.663000106811523,
+        0.0,
+        -10.406999588012695
+      ],
+      [
+        21.586000442504883,
+        43.632999420166016,
+        10.496000289916992
+      ]
+    ],
+    "file": "ph_commode.mdl"
+  }
+]

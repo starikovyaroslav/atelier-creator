@@ -41,7 +41,7 @@
     "hive:build:atrium": "python3 mmo/xash/build_atrium.py",
     "hive:test:native-motion": "node --test mmo/xash/check_native_motion.mjs",
     "hive:test:npc-rig": "node --test mmo/xash/check_npc_rig.mjs",
-    "hive:test:arrival": "node --test mmo/xash/check_arrival_chapter.mjs mmo/xash/check_arrival_ambient.mjs mmo/xash/check_arrival_lift.mjs mmo/xash/check_arrival_map.mjs mmo/xash/check_arrival_audio.mjs",
+    "hive:test:arrival": "node --test mmo/xash/check_arrival_chapter.mjs mmo/xash/check_arrival_ambient.mjs mmo/xash/check_arrival_lift.mjs mmo/xash/check_arrival_scene.mjs mmo/xash/check_arrival_map.mjs mmo/xash/check_arrival_audio.mjs",
     "hive:test:arrival-browser": "node mmo/xash/check_arrival_browser.mjs",
     "hive:test:ration-migration-browser": "node mmo/xash/check_ration_migration_browser.mjs"
   },

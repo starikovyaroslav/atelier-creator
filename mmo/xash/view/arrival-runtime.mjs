@@ -3,6 +3,7 @@ import {activateRationStatus} from './atrium-hero.mjs';
 // chapter handles the narrative and UI consumes snapshots. No DOM game rules.
 import {ArrivalChapter} from './arrival-chapter.mjs';
 import {ARRIVAL_TARGETS as T} from './arrival-content.mjs';
+import {ARRIVAL_INTRO,NativeLiftScene} from './arrival-scene.mjs';
 import {ambientActor,actorAnimation} from './arrival-ambient.mjs';
 import {writeSettings} from './campaign-settings.mjs';
 import {createArrivalMap} from './arrival-map.mjs';
@@ -185,29 +186,23 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,audio,set
  if(!chapter.join({resume}))throw Error('Сохранение «Прибытия» недоступно');
  if(!resume){
   release();body.dataset.arrivalIntro='playing';body.classList.add('arrival-intro-active');
-  const caption=el('div','arrival-intro-caption','Кабина грузового лифта · Ожидание швартовки');
-  const skip=el('button','arrival-skip','Пропустить вступление');skip.type='button';body.append(caption,skip);
+  const caption=el('div','arrival-intro-caption',ARRIVAL_INTRO.cues.waiting);
+  const skip=el('button','arrival-skip',ARRIVAL_INTRO.skipLabel);skip.type='button';body.append(caption,skip);
   let skipped=false;skip.addEventListener('click',()=>{skipped=true;});
-  let begun=performance.now(),dockAt=null,cameraSet=false,cameraSamples=0,lastActors=-Infinity;
+  const scene=new NativeLiftScene(ARRIVAL_INTRO,performance.now());let cameraSet=false,cameraSamples=0,lastActors=-Infinity;
   await new Promise(resolve=>{
    function frame(now){
-    if(skipped){startLift();resolve('skipped');return;}
-    queryLift(now,90);
-    if(liftMotion?.latest&&!liftStarted)startLift();
-    let view=liftMotion?.camera(now);
-    if(liftMotion?.landed){
-     if(dockAt===null){dockAt=now;brakeLift();caption.textContent='Громкоговоритель · Сектор VII. Граждане, приготовьте наряды.';}
-     view=liftMotion.dockCamera((now-dockAt)/1900);
-    }else if(liftMotion?.movingObserved)caption.textContent='Грузовой лифт · Спуск на посадочную галерею VII';
+    if(!skipped)queryLift(now,ARRIVAL_INTRO.liftPollMs);
+    const frameState=scene.step(now,liftMotion,{skip:skipped,liftStarted});
+    if(frameState.start)startLift();if(frameState.brake)brakeLift();
+    if(frameState.cue)caption.textContent=frameState.cue;
+    const view=frameState.view;
     if(view){
-     if(!cameraSet||now-lastActors>=250){drawActors(view);cameraSet=true;lastActors=now;}
+     if(!cameraSet||now-lastActors>=ARRIVAL_INTRO.actorRefreshMs){drawActors(view);cameraSet=true;lastActors=now;}
      else engine.em.command('hive_arrival_camera '+view.map(fmt).join(' '));
      body.dataset.arrivalLiftCameraY=fmt(view[2]);body.dataset.arrivalLiftCameraSamples=String(++cameraSamples);
     }
-    if(dockAt!==null&&now-dockAt>=1900){resolve('landed');return;}
-    // Release player rather than trapping the session if a native module
-    // fails to provide lift telemetry. Do NOT report a successful lift.
-    if(now-begun>22000){startLift();resolve('timeout');return;}
+    if(frameState.result){resolve(frameState.result);return;}
     requestAnimationFrame(frame);
    }requestAnimationFrame(frame);
   }).then(result=>{body.dataset.arrivalIntroResult=result;});

@@ -275,3 +275,10 @@ body.shift-intro-loading .arrival-skip{pointer-events:auto;z-index:100}
 .shift-evidence-source{color:#dfc98e;font-size:12px;text-transform:uppercase;letter-spacing:.07em}
 .shift-evidence-status{color:#dfc98e;margin:12px 0 0;line-height:1.5;font-size:14px}
 .shift-evidence-notes summary{cursor:pointer;color:#e0ca93;padding:8px 0}
+.shift-panel-workbench{display:grid;gap:10px}
+.shift-panel-workbench p{margin:0;line-height:1.4}
+.shift-panel-channels,.shift-panel-multipliers{display:flex;gap:6px;flex-wrap:wrap}
+.shift-panel-workbench button[aria-pressed=true]{border-color:#e0bd73;background:#40524a}
+.shift-panel-reading{font:15px ui-monospace,monospace;background:#102d29;padding:13px;border:1px solid #7d996b;color:#c1e6c4}
+
+.shift-action-dialog .arrival-choices{max-height:none;overflow:visible}

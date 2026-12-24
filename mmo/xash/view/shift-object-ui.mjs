@@ -10,13 +10,13 @@ export function createObjectUI(action,onCommit,state){
   card.replaceChildren(el('small','shift-object-kicker','ВЕДОМСТВЕННАЯ КОПИЯ · СЕКТОР VII'));
   for(const [field,label] of session.spec[session.side]){const b=button(label,session.spec.kind==='compare'?'apply':'inspect',field,'shift-object-field');if(session.history.some(e=>e.field===field))b.classList.add('observed');card.append(b);}
   controls.replaceChildren();
-  if(session.spec.kind==='document'&&session.side==='front')controls.append(button('Перевернуть лист','flip','back'));
+  if(session.spec.kind==='document'&&session.side==='front'&&session.spec.back.length)controls.append(button('Перевернуть лист','flip','back'));
   const terminal=session.spec.steps.at(-1);
   const final=button(terminal.verb==='return'?'Вернуть лист в реестр':'Взять копию',terminal.verb,terminal.field);
   final.disabled=session.next?.verb!==terminal.verb;controls.append(final);
   card.dataset.objectSide=session.side;root.dataset.objectStep=String(session.history.length);
  }
  if(session.spec.kind==='compare'){feedback.textContent='Сопоставьте архивные записи с собранными источниками.';const details=el('details','shift-evidence-notes'),summary=el('summary','','Сверить с личным делом');details.append(summary,evidenceUI(state));root.append(details);}
- else feedback.textContent='Изучите номер документа и отметки на обороте.';
+ else feedback.textContent=session.spec.back.length?'Изучите номер документа и отметки на обороте.':'Изучите номер и заберите подтверждённую копию.';
  render();return{element:root,close:()=>session.close()};
 }

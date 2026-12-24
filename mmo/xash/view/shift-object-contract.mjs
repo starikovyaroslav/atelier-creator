@@ -4,6 +4,7 @@ const step=(verb,field)=>Object.freeze({verb,field});
 export const OBJECTS=Object.freeze({
  'worker-copy':{kind:'document',title:'Копия наряда Иво',code:'VII-042',front:[['number','Наряд VII-042'],['holder','Иво · бригада 07'],['section','Сектор VII']],back:[['stamp','Печать B · 06:40'],['note','Копия работника'],['blank','Оборотный лист']],steps:[step('inspect','number'),step('flip','back'),step('inspect','stamp'),step('take','copy')]},
  'inspect-seal':{kind:'document',title:'Лист реестра',code:'VII-042',front:[['number','Наряд VII-042'],['registry','Реестр смены'],['section','Публичный лист']],back:[['stamp','Печать B · 06:40'],['correction','Поздняя правка · 06:57'],['blank','Служебное поле']],steps:[step('inspect','number'),step('flip','back'),step('inspect','stamp'),step('inspect','correction'),step('return','registry')]},
+ 'print-counter-copy':{kind:'document',title:'Распечатка счётчика',code:'VII-042',front:[['number','VII-042 · подтверждено B/2'],['note','Независимая отметка VII']],back:[],steps:[step('inspect','number'),step('take','copy')]},
  'archive-copy':{kind:'compare',title:'Публичная ведомость',code:'VII-042',front:[['wrong-a','VII-024 · печать B · 06:40'],['right','VII-042 · печать B · 06:40'],['wrong-b','VII-042 · печать A · 06:57']],back:[],steps:[step('apply','right'),step('take','copy')]}
 });
 export function requiresObjectProof(action){return Object.hasOwn(OBJECTS,action);}

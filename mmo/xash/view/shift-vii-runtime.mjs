@@ -1,5 +1,6 @@
 // Shift VII onboarding: a real native trace opens one grounded conversation
 // or inspection. Only fully implemented verbs are exposed during R1.04/05.
+import {loadShiftPanel,createPanelUI} from './shift-panel-runtime.mjs';
 import {evidenceUI} from './shift-evidence-ui.mjs';
 import {requiresObjectProof} from './shift-object-contract.mjs';
 import {createObjectUI} from './shift-object-ui.mjs';
@@ -8,7 +9,7 @@ import {shiftDomain,readShift,newShiftSave,shiftAvailable} from './shift-vii-dom
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT} from './native-movement-profile.mjs';
 import layout from './shift-vii-layout.json' with {type:'json'};
 
-const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy']);
+const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy','record-signal','print-counter-copy']);
 const domain={...shiftDomain,options:(s,t)=>shiftAvailable(s,t).filter(a=>allowed.has(a.id)),append:(s,e)=>allowed.has(e.action)?shiftDomain.append(s,e):null};
 const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
 const fmt=n=>Number(n).toFixed(3);
@@ -16,12 +17,14 @@ const lines={
  clerk:['Регистратор','Временный наряд даёт право сверить запись, а не пройти ворота. Выберите, откуда начать: очередь, служебная панель или публичный реестр.'],
  worker:['Иво','Я пришёл до сигнала, но мой номер не отразился в ведомости. Копия наряда осталась у меня.'],
  engineer:['Рем','Смотрите на сигнальный узел. Сначала допуск к панели, затем проверка независимой отметки.'],
+ 'service-panel':['Сигнальный узел','Проверьте независимую отметку счётчика по линии своей смены.'],
  'public-registry':['Реестр смены','Сравните номер, печать и след последующей правки.'], 'public-archive':['Публичный архив','Найдите независимую архивную запись.'],
  'public-regulation':['Регламент смены','Пайковая ведомость принимается только с действительной печатью и независимой отметкой счётчика. Публичная копия хранится в архиве.']
 };
-export function createShiftRuntime(engine,canvas,{storage=localStorage}={}){
+export async function createShiftRuntime(engine,canvas,{storage=localStorage}={}){
  const body=document.body,command=c=>engine.em.command(c),saved=readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
+ const panel=await loadShiftPanel(engine);
  let chapter,object=null,modal=false,journalOpen=false,ready=true;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');
  hud.append(zone,goal,journal);
@@ -42,23 +45,23 @@ export function createShiftRuntime(engine,canvas,{storage=localStorage}={}){
   body.dataset.shiftEventCount=String(state.eventCount);
  }
  function dismiss(){if(journalOpen){journalOpen=false;modal=false;chapter.pause(false);if(dialog.open)dialog.close();update();}else chapter.close();}
- function openJournal(){if(modal)return;journalOpen=true;modal=true;chapter.pause(true);release();title.textContent='Личное дело';text.textContent='Собранные материалы и источник каждого наблюдения.';choices.replaceChildren(evidenceUI(chapter.state));dialog.showModal();close.focus();update();}
+ function openJournal(){if(modal)return;journalOpen=true;modal=true;chapter.pause(true);release();title.textContent='Личное дело';text.textContent='Собранные материалы и источник каждого наблюдения.';choices.replaceChildren(evidenceUI(chapter.state));dialog.showModal();close.focus({preventScroll:true});update();}
  close.onclick=dismiss;
  dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
  chapter=new NativeHiveChapter(layout,saved.save??newShiftSave(),{storage,domain,emit:packet=>{
   if(packet.type==='chapter-modal'){
    modal=!!packet.target;
    if(modal){release();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=content[1];choices.replaceChildren();
-    for(const option of packet.options){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>chapter.answer(option.id,proof),chapter.state);choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else chapter.answer(option.id);};choices.append(b);}
+    for(const option of packet.options){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(option.id==='record-signal'){object?.close();object=createPanelUI(proof=>chapter.answer(option.id,proof),mode=>panel.show(mode));choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>chapter.answer(option.id,proof),chapter.state);choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else chapter.answer(option.id);};choices.append(b);}
     if(!dialog.open)dialog.showModal();choices.querySelector('button')?.focus();
-   }else{object?.close();object=null;if(dialog.open)dialog.close();}
+   }else{object?.close();object=null;panel.show(chapter.state.used['record-signal']?'matched':'idle');if(dialog.open)dialog.close();}
   }else if(packet.type==='chapter-error')text.textContent=packet.message;
   update();
  }});
  capture.onclick=()=>{if(!modal){canvas.focus();canvas.requestPointerLock()?.catch?.(()=>{capture.textContent='Нажмите снова для обзора';});}};
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;if(modal&&locked){document.exitPointerLock();return;}command('hive_arrival_look '+(locked&&!modal?'1':'0'));if(!locked)for(const c of RELEASE_NATIVE_MOVEMENT)command(c);update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){release();dismiss();}});
- update();
+ panel.show(chapter.state.used['record-signal']?'matched':'idle');update();
  body.dataset.shiftStoryReady='true';
  return {onEngineLine(line){if(chapter.observe(line))update();},handleKey(e){
    const code=e.code;if(e.type!=='keydown'||e.repeat)return false;

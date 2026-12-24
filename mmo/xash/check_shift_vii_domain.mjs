@@ -2,7 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {newShiftSave,shiftState,shiftAppend,shiftAvailable,readShift,writeShift} from './view/shift-vii-domain.mjs';
 import {OBJECTS} from './view/shift-object-contract.mjs';
 import {ACTIONS} from './design/shift-vii-contract.mjs';
-const event=id=>({type:'choice',chapter:'shift-vii',target:ACTIONS.find(a=>a.id===id).target,action:id,...(OBJECTS[id]?{proof:OBJECTS[id].steps.map(x=>({...x}))}:{})});
+const event=id=>({type:'choice',chapter:'shift-vii',target:ACTIONS.find(a=>a.id===id).target,action:id,...(OBJECTS[id]?{proof:OBJECTS[id].steps.map(x=>({...x}))}:id==='record-signal'?{proof:{channel:'B',multiplier:2,confirmed:true}}:{})});
 const route=ids=>ids.reduce((s,id)=>{const n=shiftAppend(s,event(id));assert(n,id);return n;},newShiftSave());
 test('clerk issues exactly one real entry slip, then three possible approaches exist',()=>{const s=route(['accept']);assert.equal(shiftState(s).items.entrySlip,1);assert.equal(shiftAppend(s,event('accept')),null);assert.deepEqual(shiftAvailable(shiftState(s)).map(a=>a.id),['listen','service-access','read-rule']);});
 test('evidence-order and destination are validated, no low-skill bypass',()=>{const s=route(['accept']);assert.equal(shiftAppend(s,event('legal')),null);assert.equal(shiftAppend(s,event('skill-selftest')),null);assert.equal(shiftAppend(s,{...event('listen'),target:'clerk'}),null);assert.throws(()=>shiftState({...s,history:[...s.history,event('accept')]}));});

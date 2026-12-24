@@ -7,11 +7,13 @@ const original={
 const ids=Object.freeze([...Object.keys(original),'hive_banner','hive_decree']);
 export const SHIFT_LORE_PLACEMENTS=Object.freeze([
  ['hive_aquila_large',0,6.22,-7.10,0],['hive_aquila_gantry',0,6.13,11.66,0],
- ['hive_decree',0,4.43,-7.18,0],
+ ['hive_decree',0,7.30,-7.18,0],
  ['hive_banner',-4.85,3.48,-7.13,0],['hive_banner',4.85,3.48,-7.13,0],
  ['hive_banner',-6.10,1.63,14.65,90],['hive_banner',6.10,1.63,14.65,-90],
  ['hive_reliquary',-6.18,1.16,16.68,90],['hive_reliquary',6.18,1.16,16.68,-90],
- ['hive_cargo',-16.0,0,17.75,0],['hive_generator',17.05,0,14.42,0]
+ ['hive_cargo',-16.0,.15,17.75,0],['hive_generator',17.05,.16,14.42,0],
+ ['hive_cargo',5.18,.22,21.55,90],['hive_cargo',14.65,.15,-11.9,90],
+ ['hive_cargo',14.65,.15,-20.3,90]
 ]);
 const sha=v=>/^[a-f0-9]{64}$/.test(v);
 export async function loadShiftLore(fs){

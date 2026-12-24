@@ -313,6 +313,12 @@ def generate(out,materials,story=False,art=False,reconstruction=False):
             B([-2.8,2.8],[-7.64,-7.25],[7.12,7.29],'AT_BRASS')
             B([-2.8,2.8],[-7.64,-7.25],[5.16,5.30],'AT_BRASS')
             B([-2.78,2.78],[-7.65,-7.27],[4.42,5.26],'AT_IRON')
+            # Readable oath lintel above the Aquila rather than hidden
+            # behind the registration counter. Real bronze frame/backplane.
+            B([-2.81,2.81],[-7.77,-7.30],[7.27,8.28],'AT_IRON')
+            B([-2.90,2.90],[-7.62,-7.19],[8.15,8.28],'AT_BRASS')
+            for x in (-2.81,2.81):
+                B([x-.09,x+.09],[-7.62,-7.19],[7.27,8.28],'AT_BRASS')
             # Two original flag mounts, tall cloth trims; lower ready
             # wrought-iron gate ornaments sit on the actual wall.
             for x in (-4.85,4.85):
@@ -333,8 +339,67 @@ def generate(out,materials,story=False,art=False,reconstruction=False):
                 B(xx(6.33,6.62),[16.12,17.24],[.95,1.16],'AT_BRASS')
             # Original cargo and generator have actual bounded physical
             # bases in the outer gallery, outside the tested route.
-            B([-16.9,-15.1],[17.0,18.5],[0,1.36],'AT_STEEL')
-            B([16.3,17.8],[13.65,15.2],[0,2.65],'AT_SERVICE')
+            B([-17.27,-14.73],[16.65,18.85],[0,.15],'AT_STEEL')
+            B([-17.10,-14.90],[16.82,18.68],[.15,1.88],'CLIP')
+            B([15.95,17.98],[13.35,15.55],[0,.16],'AT_SERVICE')
+            B([16.06,17.95],[13.52,15.33],[.16,3.56],'CLIP')
+            # Public circulation looks used: human-scale intake stations,
+            # cargo inspection bay, waiting dividers and lit utility banks.
+            # All lie beside the native centre aisle (x +/-2.4 unobstructed),
+            # above the two gallery crossings at z=9 and -3.5, not over them.
+            # Asymmetric booths create a distinct silhouette on each side.
+            for side,z1,z2 in ((-1,13.1,14.35),(1,15.3,16.55)):
+                def xx(a,b):return [a,b] if side>0 else [-b,-a]
+                B(xx(5.02,6.40),[z1,z2],[0,.16],'AT_STEEL')
+                B(xx(5.22,6.40),[z1+.12,z2-.12],[.16,.90],'AT_IRON')
+                B(xx(5.06,6.42),[z1,z2],[.90,1.06],'AT_BRASS')
+                B(xx(5.04,5.15),[z1+.18,z2-.18],[.26,.85],'AT_RIB')
+                for z in (z1+.21,z2-.21):
+                    B(xx(5.18,6.38),[z-.08,z+.08],[1.06,2.46],'AT_RIB')
+                B(xx(5.18,6.42),[z1,z2],[2.40,2.55],'AT_STEEL')
+                B(xx(5.08,5.23),[z1+.15,z2-.15],[2.30,2.40],'AT_LIGHT')
+                # Recessed local instrument bank, readable at eye height.
+                B(xx(6.18,6.40),[z1+.12,z2-.12],[1.08,2.28],'AT_SERVICE')
+                for j in range(4):
+                    a=z1+.22+j*.20
+                    B(xx(6.10,6.19),[a,a+.12],[1.52,1.76],'AT_COOL' if j==1 else 'AT_IRON')
+                    B(xx(6.06,6.11),[a,a+.12],[1.29,1.38],'AT_BRASS')
+            # Waiting dividers are waist-height real geometry, with gaps for
+            # crossing the queue. Posts and two metal bars, not solid walls.
+            for side,z1,z2 in ((-1,16.2,18.25),(-1,19.1,20.1),(1,17.0,19.0)):
+                x=side*2.68
+                for z in (z1,z2):
+                    B([x-.15,x+.15],[z-.15,z+.15],[0,.10],'AT_STEEL')
+                    B([x-.065,x+.065],[z-.065,z+.065],[.10,1.02],'AT_RIB')
+                    B([x-.10,x+.10],[z-.10,z+.10],[.98,1.10],'AT_BRASS')
+                for y in (.44,.88):
+                    B([x-.055,x+.055],[z1,z2],[y,y+.085],'AT_RIB')
+            # Covered cargo inspection alcove and physical crate foundation.
+            B([3.80,6.26],[20.25,22.85],[0,.22],'AT_STEEL')
+            B([4.26,6.10],[20.44,22.66],[.22,1.96],'CLIP')
+            B([3.75,6.55],[20.16,22.94],[3.25,3.52],'AT_STEEL')
+            B([3.75,3.93],[20.16,20.37],[0,3.25],'AT_RIB')
+            B([3.75,3.93],[22.72,22.94],[0,3.25],'AT_RIB')
+            B([3.75,3.85],[20.50,22.60],[3.14,3.25],'AT_COOL')
+            # Opposite wall: a bank of human-scale vertical lockers behind
+            # a copper service rail. Distinct from the archive upstairs.
+            for z in (20.55,21.38,22.21):
+                B([-6.45,-5.40],[z-.38,z+.38],[0,2.32],'AT_IRON')
+                B([-5.43,-5.31],[z-.34,z+.34],[.17,2.17],'AT_SERVICE')
+                B([-5.31,-5.23],[z-.21,z+.21],[1.55,1.67],'AT_BRASS')
+                for y in (1.86,2.02):
+                    B([-5.31,-5.25],[z-.24,z+.24],[y,y+.045],'AT_RAIL')
+            B([-5.35,-5.22],[20.12,22.67],[2.31,2.45],'AT_BRASS')
+            # Ration hall side distribution cages. They are actual supports,
+            # clear of the ration desk and native gate-to-exit route.
+            for z in (-11.9,-20.3):
+                B([12.8,16.4],[z-.95,z+.95],[0,.15],'AT_STEEL')
+                B([13.71,15.59],[z-1.10,z+1.10],[.15,1.90],'CLIP')
+                B([12.8,16.45],[z-.95,z+.95],[.15,.23],'AT_BRASS')
+                for x in (13.0,14.6,16.2):
+                    B([x-.10,x+.10],[z-.92,z-.74],[1.27,3.65],'AT_RIB')
+                B([12.85,16.45],[z-.95,z-.68],[3.6,3.77],'AT_STEEL')
+                B([12.95,16.35],[z-.66,z-.55],[3.52,3.65],'AT_LIGHT')
     world.append('}')
     if detail:world+=['{','"classname" "func_detail"','"zhlt_detaillevel" "1"',*detail,'}']
     # One development gate only; replacing the button with verified narrative
@@ -359,7 +424,11 @@ def generate(out,materials,story=False,art=False,reconstruction=False):
               (-4.9,-5.6,5.0,'247 147 69',165),(4.9,-5.6,5.0,'247 147 69',165),
               (-13,13,4,'112 170 187',245),(-13,3,6.8,'121 180 185',305),(-13,-3,6.8,'105 153 163',270),
               (12,12,4.4,'117 182 205',260),(14,-3,3.8,'107 200 162',410),
-              (0,-6.8,10.6,'109 159 185',270),(0,-12,6,'136 143 130',210),
+              (0,-6.8,10.6,'109 159 185',270),
+              (-5.1,21.6,2.55,'147 185 194',140),(4.4,21.5,2.95,'134 204 210',210),
+              (-5.0,13.7,2.2,'244 177 84',175),(5.0,15.9,2.2,'213 158 92',165),
+              (0,-6.6,8.05,'255 194 101',160),(13.3,-12,2.8,'223 174 102',150),
+              (13.3,-20.3,2.8,'166 214 208',150),(0,-12,6,'136 143 130',210),
               (-4,-15,4,'250 204 132',430),(0,-23,5,'128 174 200',240)]
             spots=[((0,19.1,5.10),(0,19.1,0),'255 191 104',2350),
               ((0,11.8,4.80),(0,11.9,0),'177 214 229',1950),

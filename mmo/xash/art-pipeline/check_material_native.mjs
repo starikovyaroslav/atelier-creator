@@ -12,7 +12,7 @@ try{
  await p.keyboard.down('w');try{await p.waitForFunction(()=>Number(document.body.dataset.nativePose.split(',')[1])>=-620,{},{timeout:20000});}finally{await p.keyboard.up('w');}
  await p.waitForTimeout(250);await p.screenshot({path:out+'/plaza.png',timeout:60000});const camera=await pose();
  if(process.env.HIVE_RECONSTRUCTION==='1'){
-  assert.equal(await p.locator('body').getAttribute('data-shift-lore-count'),'11');
+  assert.equal(await p.locator('body').getAttribute('data-shift-lore-count'),process.env.HIVE_EXPECT_LORE_COUNT||'14');
   assert.match(await p.locator('#log').textContent(),/HIVE_ACTOR_LOADED models\/hive\/hive_aquila_large.mdl/);
   await p.keyboard.down('w');try{await p.waitForFunction(()=>Number(document.body.dataset.nativePose.split(',')[1])>=-305,{},{timeout:25000});}finally{await p.keyboard.up('w');}
   await p.waitForTimeout(350);await p.screenshot({path:out+'/shrine-close.png',timeout:60000});

@@ -1,0 +1,77 @@
+{
+  "status": "pass",
+  "source": "CMU 07_04 slow walk",
+  "sourceFrames": [
+    13,
+    48
+  ],
+  "duration": 1.4583333333333335,
+  "stanceContactWindowsZeroBasedUnwrapped": {
+    "L": [
+      2,
+      21
+    ],
+    "R": [
+      19,
+      38
+    ]
+  },
+  "nativeActorStrideM": 1.3204997032880783,
+  "prior": {
+    "allSourceContactMedianMps": 0.11701623616781795,
+    "allSourceContactMaxMps": 0.6816196921072035,
+    "coreMedianMps": 0.09141371081883488,
+    "coreMaxMps": 0.543920718247178,
+    "anchors": {
+      "L": {
+        "maxM": 0.04715781837323686,
+        "medianM": 0.012282221317785946,
+        "coreMaxM": 0.022072690864526404
+      },
+      "R": {
+        "maxM": 0.045779636255303346,
+        "medianM": 0.01291290206688359,
+        "coreMaxM": 0.04186954462940324
+      }
+    }
+  },
+  "planted": {
+    "allSourceContactMedianMps": 2.874946746690139e-06,
+    "allSourceContactMaxMps": 0.7679767219277074,
+    "coreMedianMps": 1.385807991027832e-06,
+    "coreMaxMps": 0.08761216624690077,
+    "anchors": {
+      "L": {
+        "maxM": 0.04715786580494053,
+        "medianM": 0.00028117458284805327,
+        "coreMaxM": 0.0027144994416399416
+      },
+      "R": {
+        "maxM": 0.045779636255303346,
+        "medianM": 5.4016709327697754e-08,
+        "coreMaxM": 0.004367056821006528
+      }
+    }
+  },
+  "maxCorrectionM": 0.041869543727806845,
+  "maxReachClampM": 0.009588448755302958,
+  "loopToeAndAnkleEndpointErrorM": 0.0,
+  "skinnedSoleRangeM": [
+    -0.018705202266573906,
+    0.02173759788274765
+  ],
+  "targetKneeDegrees": {
+    "L": {
+      "min": 0.5743729191067075,
+      "median": 24.203555786738406,
+      "max": 65.96012218328646
+    },
+    "R": {
+      "min": 0.5743729191067075,
+      "median": 27.801747252825308,
+      "max": 66.48356056051955
+    }
+  },
+  "maxToeWorldOrientationChangeDeg": 0.0,
+  "scope": "Actual source contact intervals, two-bone IK x/y translation only; captured hip, upper body, roll and other sequences retained. Native witness pending."
+}

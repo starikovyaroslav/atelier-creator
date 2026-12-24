@@ -2,7 +2,7 @@
 // manifest provenance and strict native format bounds match. Old roster
 // remains capped. Native motion stride is measured from the imported clip.
 export function validateCastBytes(item,bytes,{artCast=false}={}){
- const weighted=artCast&&item.motion==='ual-retarget-v1';
+ const weighted=artCast&&['ual-retarget-v1','cmu-07-04-retarget-v1','cmu-07-04-planted-v1'].includes(item.motion);
  const max=weighted?4*1024*1024:2**21;
  if(!(bytes instanceof Uint8Array)||bytes.length<244||bytes.length>max||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),flags=v.getUint32(136,true);

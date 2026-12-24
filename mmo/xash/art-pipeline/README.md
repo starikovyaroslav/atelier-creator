@@ -57,3 +57,29 @@ endpoint bone positions. Xash scheduled walking sample passed, 4.31 m,
 15 nearby actual native sequence submissions, no JavaScript or offsite
 errors. Residual stance slip still needs improvement and turn was not
 observed. See the four `rocketbox-cmu-walk*.proof.json` reports.
+
+### Contact correction and actual recorded turn native validation
+
+Run on the previous captured gait candidate:
+`blender -b -t 2 --python-exit-code 1 --python mmo/xash/art-pipeline/plant_rocketbox_cmu_walk.py -- /path/candidate`
+and `ground_rocketbox_turn.py` on the same candidate. Foot contact intervals
+come from the actual source toe velocity; bounded two-bone IK only translates
+the planted ankle horizontally, preserving the captured toe roll, hip, upper
+body, and exact 24 FPS cycle. The measured median source-contact residual
+velocity decreased from 0.117 m/s to under 0.00001 m/s in the offline bake;
+the core contact drift is at most 4.4 mm. The prior turn clip's duplicate
+captured hip offset was detected by measuring skinned soles; only root
+translation is corrected, soles remain within −0.64…+1.69 cm and all joint
+rotations are unchanged. Recompile with the existing Studio compiler.
+
+The old candidate's CMU motion label was not in the weighted-cast policy;
+it could load as legacy and therefore used the wrong stride and no recorded
+turn controller. The explicit checked CMU labels now retain the measured
+stride and 17-sequence ABI. For a preserved fixture bundle run
+`patch_fixture_cmu_policy.py` against its hive.js before staging, or rebuild
+from source when upstream is prepared. The script proves only the allowlist
+line changed. Actual Xash verified `shift-rem:1.32`, 15 native sequence 13
+submissions, observed yaw progress 0.724 rad with zero location drift, plus
+27 native walk samples and 5.26 m travel, without JavaScript/offsite errors.
+This is isolated native fixture acceptance, not delivery or full-game
+regression acceptance.

@@ -1,0 +1,69 @@
+{
+  "status": "pass",
+  "oldMdlSHA256": "cd7fa21a9bb067003e5a34273d899df7824cd2f9d98dd4acf5e8b2ff2196590f",
+  "newMdlSHA256": "079e37cb77c2b10fc3f530520e3dacc63cc8bc9a08e632f058edcf1306eb3c40",
+  "unchangedSourceGLBs": {
+    "clean/anim-Idle_Loop.glb": "7ee304e7dcb8fa3a9ed72e1cc0ef891918ec3829a9f4a775f86a394e12da173c",
+    "clean/anim-Jog_Fwd_Loop.glb": "a46e4f32d351607a78177d3c4584b8dde4a43a3dbb9cdfd9e508d6cae7b5a65f",
+    "clean/anim-Idle_Talking_Loop.glb": "dc1f99fae1d9cc656ac16c8bc99c6fde8d97aca0ba4886871d5ae25a57fcb278",
+    "clean/anim-Crouch_Fwd_Loop.glb": "afcd130b3173816318411a1a0bd4ec35a404b62731b332ebdebd22485ed11107",
+    "clean/anim-Crouch_Idle_Loop.glb": "04e1871ed097b0287287ace48d4327fe0457af9f8872d46a9b9584ddcaac8a12",
+    "clean/anim-Jump_Start.glb": "9afd66617b12f8b1f94b3599494277b8af28d58fea099dc28aa4bc8dcb31db13",
+    "clean/anim-Jump_Loop.glb": "4a2f7f91b0737853570f6dc537fa016244d0cc4589ae044704c901e732fe4f6a",
+    "clean/anim-Jump_Land.glb": "da36c2b128a925a4ceca8c59314719bdc1189ea896f878d6d115d93d62fa93af",
+    "clean/anim-Fixing_Kneeling.glb": "d23ae1e31907383b37b1efa99d998a7a3ea39a14ba72a0eaa54ecd9ace781d9d",
+    "clean/anim-Interact.glb": "9837cedfded950637d2aa3c4a97a2d57743670a8094b6f9fd264dca6917b9872",
+    "clean/anim-Sitting_Idle_Loop.glb": "85ca9861b846f93eae5abf33f261dc74a5f5bfcce3621043263cf6fecd05b103",
+    "clean/anim-Sitting_Exit.glb": "de5ad7f6163c2066920922ef9572b7d6a94090cc472ce4b9111b072f8a3a88d1",
+    "clean/anim-Sitting_Enter.glb": "8c55fd87dfa02ee792e8b3281a6d37e5de9194db9504ce37f989b6e09be0c360",
+    "parts/m135_helmet.glb": "6913755ef7adc10054e0b3fcb0aa249783c66b13bedc25f19d802eb8bdbf1ad8",
+    "parts/m135_body.glb": "d47f96097af83a92d68e0942c1da830161dcf33d349bd9ecb7772e6661c9a58a",
+    "parts/m135_mask.glb": "dc9f63c853ae9b76b7feb68252cfed4a7d84df5fe21cdc012007857edb4b77ba",
+    "parts/m135_flashlight.glb": "932194f61d9c55e8e2a986c4f2701c4bc1a132318b01254e3e9d47f5bf962881",
+    "parts/m135_opacity.glb": "97b1414ef11722068c0c2a26517c7b3f816da5a37920d32b55ca9340b4a1fc5e",
+    "parts/m135_head.glb": "120c6083c9e0ba029f241a30c98dc9ca4134918f6d6608a3006c29eb97f467bb"
+  },
+  "unchangedNativeTexturePixelsAndPalette": {
+    "m135_opacity.tga": [
+      512,
+      512,
+      "8fc0458a006ed72cc76b51f84a529e5f293b7c8e7776168054407d4ea42ee9b4"
+    ],
+    "m135_body.tga": [
+      512,
+      512,
+      "ab0ddb75677ca11ed9fdb754f0c4be778739557a8c96570f7783ed9c818ea810"
+    ],
+    "m135_head.tga": [
+      512,
+      512,
+      "c830e52cd78030c09588417e1ccf4875a52042350f2c6aa8fd09d6c3c6a47ed1"
+    ],
+    "m135_mask.tga": [
+      512,
+      256,
+      "f46fdfa070383c5da2a6b2b0f5741149bce729308a676e562f96d89df1a2318b"
+    ],
+    "m135_helmet.tga": [
+      512,
+      512,
+      "53327fc5591aa60e6de51a5db87ea345f183a8184bcb61165869ce4f8da4fd52"
+    ],
+    "m135_flashlight.tga": [
+      512,
+      512,
+      "451251876b51d1a754b6059ba5cf0bfa48ab52c6dda3c99fc3911ce0d8e0b4ca"
+    ]
+  },
+  "changedNativeSequences": [
+    1,
+    13
+  ],
+  "nativeRuntimeDelta": {
+    "status": "pass",
+    "originalSha256": "7db41aad77bb85f0639ae19e4aff3e59247ff8286aff7a7e121394761c9cabeb",
+    "bundleSha256": "f4e380fefbbaf76163d0d1cb9289353b8751474cb47b8bb8858485c8ba976181",
+    "delta": "Only compiled weighted cast allowlist"
+  },
+  "note": "No other motion source GLB nor any skin/material part changed. Runtime allowlist fixes exact mismatch in earlier candidate: CMU label had used legacy stride and no recorded turn."
+}

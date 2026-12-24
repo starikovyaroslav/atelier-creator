@@ -18,6 +18,9 @@ name='a_'+digest[:20]+'.mdl';shutil.copyfile(src,cast/name)
 walk=(P/'cmu-walk-proof.json');motion='ual-retarget-v1'
 if walk.exists():
  w=json.loads(walk.read_text());assert w['status']=='pass' and w['source']=='CMU 07_04 slow walk';motion='cmu-07-04-retarget-v1'
+plant=(P/'cmu-planted-proof.json')
+if plant.exists():
+ q=json.loads(plant.read_text());assert q['status']=='pass' and q['source']=='CMU 07_04 slow walk';motion='cmu-07-04-planted-v1';stride=round(q['nativeActorStrideM'],3)
 old=next(x for x in rows if x['style']==role)
 rows[rows.index(old)]={'style':role,'hash':digest[:20],'file':name,'sha':digest,'bytes':proof['bytes'],'motion':motion,'stride':stride,'bones':proof['bones'],'sequences':17,'turnMotion':'cmu-69-17','turnDuration':turn['duration'],'turnHeading':turn['heading'],'provenance':'Microsoft Rocketbox Fire_Male_04 MIT; original industrial shader candidate' if styled else 'Microsoft Rocketbox Fire_Male_04 MIT; unstyled candidate only'}
 mp.write_text(json.dumps(rows,indent=2)+'\n');(cast/old['file']).unlink()

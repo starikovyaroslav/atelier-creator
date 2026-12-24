@@ -121,3 +121,34 @@ and MD5s, computed SHA256 (see mmo/xash/art-pipeline/polyhaven-metal-plate.prove
 These are retrieved photogrammetry, not hand-authored approximations.
 No integration into actual native lighting claimed yet; preserve source
 and test albedo/normal work, roughness/metal only if renderer supports it.
+
+## Upstream compiler and full ready-rig pipeline (in progress)
+PrimeXT compiler source a17cb63cd8e7d77af941fe4650f9a1c10e9f5c45
+(pxstudiomdl, GPL-3.0-or-later source header) verified supports glTF input,
+weighted Studio v10 and embedded textures. Compiler-only build succeeded
+with cgltf v1.15 commit 360db1a95480fe102ae9c69b27c5d101167ff5ba and
+miniz 3.0.2 commit 293d4db1b7d0ffee9756d035b9ac6f7431ef8492; no SDK or
+client migration. Binary SHA256
+7c571c144ec66506418db8fa8dcfab92fec6e3e4e12a851264db7e571091d1f1
+(this local build contains build-date metadata). Reproduction wrapper
+mmo/xash/art-pipeline/build_pxstudiomdl.sh builds only existing upstream
+compiler; no distributed third-party binary or game code. First GLTF
+reference+two baked-action compile succeeded structurally, but Blender's
+ACTIVE_ACTIONS export merged strips, so wrong clip duration: not
+motion proof. Export each baked action in SCENE mode with exact range
+and assert timing before native compilation.
+
+Actual original worker captured from Atelier wardrobe via original source
+renderer, with full deformed MakeHuman source and original barycentric
+clothes reference data. Full default.mhskel / default_weights.mhw CC0 blob
+hashes b02cbecae00143856410d7561adf006d83bf9b3e /
+66185806afacf87749be8e5cf6dbf66496b2a6b0 verified from same pinned revision.
+Existing upstream Blender Retarget Bake
+https://github.com/garedfrost/blender-retarget-bake commit
+9c9ae414ae9896dfc08c564ae6bdfb14e36f324e (GPL-3.0-or-later, local tool
+only), used actual Blender armature + limb IK and existing UAL source
+clips instead of custom gait. The worker rig uses official marker
+positions and source weight sets, barycentric clothing reference
+transfer, stock Blender decimation and GLTF exporter, one weighted skin.
+53 bones, no physics alteration. Retarget/clip cleanup/native proof
+underway; don't claim visual quality yet.

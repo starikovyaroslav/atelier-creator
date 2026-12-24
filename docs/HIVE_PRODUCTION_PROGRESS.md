@@ -1143,3 +1143,20 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   v24 full native witness/technique regressions continue; v25 follows
   with targeted default desktop and scene resume checks. No placeholder
   UI success or publishing of untested saved v14.
+- v24 full native **witness PASS** after server stdout fix, actual gate
+  command, worker phase and travel from 8.48 to -6.4 m, native ration
+  ledger/collision, exit/Continue; zero JS errors/external/sockets.
+  Move redundant legal re-run to latest v25 rather than older v24.
+- v25 manifest source `797fdbff0ad300cefc8b585b7079417760bfa26e`,
+  SHA256 `e779a18080c089001e00b13e4281fa975b4244efb1bad3634da703999a269311`,
+  324 files, 111320294 bytes, 72 nested hashes. Compared byte-by-byte to
+  verified v23: only hive.js (fullscreen/pointer release) and
+  hive_arrival_server.wasm (three stdout diagnostics) changed. All maps,
+  textures, normal maps, models, world content and other runtime binaries
+  byte-identical. New Site source archive prepared without publishing:
+  `c275242e28507db82b1a34cc3826e5db2aac1566`, SHA256 tar.gz
+  `d3ae8f867b1458662a74bc1527efe9fb3632ab6afb455aa8e6e9aa861d21d436`
+  verified all 324 asset hashes in archive. Final v25 desktop default,
+  default v2 witness migration, Arrakis skip, and legal/technique browser
+  regression run sequentially. No further scope changes; publish only
+  when verified, use v13 rollback.

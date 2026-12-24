@@ -53,7 +53,7 @@ async function face(id){
  await p.waitForFunction(v=>document.body.dataset.arrivalTarget===v,id,{timeout:20000});
 }
 try{
- await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6&debug=1'+(standalone?'':'&standalone=0'),base).href);
+ await p.goto(new URL('/xash/?atrium=1&story=1&quality=0.6'+(process.env.HIVE_DEFAULT_LAUNCH==='1'?'':'&debug=1')+(standalone?'':'&standalone=0'),base).href);
  await p.locator('#arrival-continue').click();await p.waitForFunction(()=>document.body.dataset.arrivalReady==='true'&&document.body.dataset.arrivalGateNative==='true'&&document.body.dataset.arrivalStage==='permit'&&document.body.dataset.arrivalLiftStatus==='landed',{},{timeout:120000});
  assert.equal((await stored()).version,expectedVersion);assert.equal((await stored()).progress.credits,credits);assert.equal((await stored()).progress.legacyRation,false);assert.equal(await data('arrival-ration-ready'),'false');
  assert.equal(await data('arrival-ration-model'),witness?'atrium_ration_yes':'atrium_ration_no');

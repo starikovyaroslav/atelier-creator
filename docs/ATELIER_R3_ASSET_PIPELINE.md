@@ -183,3 +183,42 @@ submissions in the existing WASM world. This is not yet appearance or
 locomotion signoff: the full screenshot and playback gates are separate.
 The opt-in loader validates larger weighted format metadata; all original
 cast assets and stable release remain unchanged.
+
+### Actual visual rejection and corrected unit conversion
+The bounded native model successfully loads but its original screenshot
+showed very elongated limbs and a collapsed body. This is a failure, not
+art acceptance. Parsed compiled MDL against the exact upstream GLTF
+implementation: GrabStudio multiplies mesh by QC scale but BuildSkinSkeleton
+leaves bind translations in metres; the pelvis translation was 0.934
+against 62.7-unit vertex height. Upstream glTF source code at the pinned
+PrimeXT revision is the evidence. Correct all spatial GLTF fields once
+(POSITIONs, inverse bind translations, node translations and actual
+animation translation outputs) before using QC scale=1; preserve joint
+rotations, weights, UVs, time and topology. Production bounded MDL after
+unit correction: 1,093,084 bytes, pelvis 33.646 units, SHA256
+6bab43e958d720fdd01119dbbbd1a38d451c24a64615a8834b39db69cea248aa.
+First real native near-camera screenshot confirms the previous dramatic
+stretching is gone. Garment/body intersections and thematic costume,
+hand/foot behavior, dynamic turn and native smoothness still need work.
+Screenshot shared with owner as a diagnostic, explicitly not final art.
+Owner requests occasional actual game captures for immediate feedback,
+and strict consistency with Warhammer 40K setting for Hive narrative;
+Arrakis is a distinct noncanonical crossover expedition.
+
+### Measured material pass
+Official Poly Haven CC0:
+metal_plate, metal_grate_rusty, rusty_metal_sheet, concrete_block_wall_03,
+green_metal_rust. Acquisition reproducibly verifies official file MD5,
+byte sizes and exact SHA256. Overlay replaces nine materials with measured
+diffuse and OpenGL normal maps; controlled palette grade only, preserves
+original brass, signage, fabric and luminous materials. Physically sized
+repeat at 36 native units/m, WAD 128²; no claim of full PBR support.
+Actual VHLT native BSP compile finished, SHA256
+f9b1a7db74f56642df3f2ccb5bca86f7e9268d5c6b8f874b602a28aa103f5514.
+4.7MB map versus previous ~2MB, increased lightmap subdivision;
+performance and native appearance remain gates. Never overwrite release.
+Five ready CC0 model packs acquired with verified glTF dependencies and
+licensing: industrial_caged_sconce, caged_hanging_light, GothicCabinet_01,
+modular_industrial_pipes_01, large_iron_gate. Original assets from
+https://polyhaven.com/license ; actual Blender import and native conversion
+are separate gates.

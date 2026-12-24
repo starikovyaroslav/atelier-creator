@@ -1,3 +1,4 @@
+import {canonicalStoryCode,normalizeStoryBindings,storyBindingLegend,keyLabel} from './story-bindings.mjs';
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT,movementSettingsControls} from './native-movement-profile.mjs';
 import {enterCampaign,continuation} from './hive-chapter-launch.mjs';
 import layout from './atrium-layout.json' with {type:'json'};
@@ -10,7 +11,7 @@ import {ARRIVAL_TARGETS as T} from './arrival-content.mjs';
 import {ARRIVAL_INTRO,NativeLiftScene} from './arrival-scene.mjs';
 import {ambientActor,actorAnimation} from './arrival-ambient.mjs';
 import {nativeCamera} from './native-camera.mjs';
-import {writeSettings} from './campaign-settings.mjs';
+import {writeSettings,presentationPreferencesControls,applyPresentationPreferences} from './campaign-settings.mjs';
 import {createArrivalMap} from './arrival-map.mjs';
 import {cycleMenuFocus} from './arrival-input.mjs';
 const $=id=>document.getElementById(id);
@@ -157,7 +158,7 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,origin,au
   choices.replaceChildren();feedback.textContent='';close.textContent='Вернуться в игру';
   choices.append(el('div','arrival-control-legend','WASD · движение / Space · прыжок / Ctrl/C · присед / Shift · медленно / E · действие   /   I · журнал   /   V · камера   /   Esc · пауза'));
   if(settings){
-   const form=el('div','arrival-settings');form.append(camera.control(),movementSettingsControls(settings,writeSettings));
+   const form=el('div','arrival-settings');form.append(camera.control(),movementSettingsControls(settings,writeSettings),presentationPreferencesControls(settings,writeSettings));
    const control=(name,key,min,max,step,type='range')=>{
     const row=el('label','arrival-setting'),input=el('input');input.type=type;
     row.append(el('span','',name),input);if(type==='checkbox')input.checked=settings[key];
@@ -235,9 +236,10 @@ export async function createArrivalRuntime(engine,canvas,{resume=false,origin,au
    if(state?.flags.workerAdmitted&&!workerRestored&&workerDepartureAt===null)workerDepartureAt=performance.now();
   }
  }
+ const activeBindings=normalizeStoryBindings(settings?.bindings);
  function handleKey(event){
   if(!ready)return false;
-  const code=event.code,inside=event.target instanceof HTMLElement&&panel.contains(event.target),control=inside&&event.target.closest('button,input,select,a,textarea');
+  const code=canonicalStoryCode(event.code,activeBindings),inside=event.target instanceof HTMLElement&&panel.contains(event.target),control=inside&&event.target.closest('button,input,select,a,textarea');
   if(event.type!=='keydown'||event.repeat)return false;
   if(code==='Escape'){if(menuVisible())dismiss();else pauseShow();return true;}
   if(menuVisible()){

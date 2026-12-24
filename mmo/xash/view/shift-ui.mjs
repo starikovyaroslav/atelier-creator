@@ -1,3 +1,4 @@
+import {storyBindingLegend} from './story-bindings.mjs';
 // Desktop-first private title screen and objective presentation. No simulated
 // rewards, camera movement, or destructive save operations in this module.
 import {settingsControls,writeSettings} from './campaign-settings.mjs';
@@ -30,6 +31,6 @@ export function setupShiftPresentation({saved,settings,demo,originLabel,onFresh=
  settingsButton.onclick=()=>modal.showModal();close.onclick=()=>modal.close();
  const confirm=el('dialog','shift-title-dialog');confirm.setAttribute('aria-label','Начать новую смену');confirm.append(el('h2','arrival-dialog-title','Начать новую смену?'),el('p','arrival-dialog-text','Существующее сохранение будет скопировано в резервную запись. Новая история заменит его только после первого подтверждённого действия.'));
  const yes=el('button','arrival-option','Начать новую смену'),no=el('button','arrival-close','Отмена');yes.type=no.type='button';confirm.append(yes,no);body.append(confirm);newGame.onclick=()=>confirm.showModal();no.onclick=()=>confirm.close();yes.onclick=()=>{try{onFresh();}catch{info.textContent='Не удалось сохранить резервную копию. Старое дело не изменено.';confirm.close();return;}confirm.close();if(originLabel){originLabel.hidden=false;demo.before(originLabel);}demo.disabled=false;demo.textContent='Начать новую смену';newGame.hidden=true;info.textContent='Выберите специализацию или начните без неё.';demo.focus();};
- const legend=el('p','shift-title-keys');panel.append(legend);legend.textContent='WASD · движение   Space · прыжок   Ctrl/C · присед   E · действие   F · разговор   V · камера   I · дело';document.querySelector('header .mode').textContent='СМЕНА VII';
+ const legend=el('p','shift-title-keys');panel.append(legend);legend.textContent=storyBindingLegend(settings.bindings);document.querySelector('header .mode').textContent='СМЕНА VII';
  return {setBusy(busy){for(const x of [newGame,settingsButton])x.disabled=busy;world.setAttribute('aria-disabled',String(busy));world.style.pointerEvents=busy?'none':'';}};
 }

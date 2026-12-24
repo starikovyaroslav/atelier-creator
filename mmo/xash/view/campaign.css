@@ -316,3 +316,9 @@ body.shift-production .shift-quick-toast{border-radius:0;bottom:14%}
 .shift-map-panel h3{margin:0 0 8px;font-size:15px;color:#dec994}
 .shift-map-panel svg{display:block;width:min(100%,240px);height:250px;margin:auto;background:#0c161c;border:1px solid #42534f}
 .shift-map-note{font-size:12px;line-height:1.45;color:#b6c7c1;margin:8px 0 0}
+.shift-slot-list{display:grid;gap:6px;margin:12px 0}.shift-slot-list .arrival-option[aria-pressed=true]{border-color:#e0c898;background:#34403c}.shift-title-dialog input[type=file]{display:block;margin-top:8px;max-width:100%;color:#c7d4ce}.shift-title-dialog .shift-title-actions{margin:8px 0}
+.story-bindings{border:1px solid #65716a;margin:12px 0;padding:10px}.story-bindings legend{color:#dec994}.story-bindings .arrival-setting{margin:5px 0}.story-bindings small{display:block;color:#c1c9bd;padding:6px}
+.arrival-intro-caption,.shift-quick-toast,.shift-consequence-overlay .arrival-intro-caption{font-size:calc(16px * var(--story-subtitle-scale,1))}
+.arrival-dialog-text{font-size:calc(16px * var(--story-subtitle-scale,1))}
+body.story-high-contrast :is(.arrival-intro-caption,.shift-quick-toast,.arrival-dialog,.shift-action-dialog,.arrival-hud,.fps-use){background:#080b10!important;color:#fff!important;border-color:#e3d9bc!important;text-shadow:none}
+body.story-high-contrast :is(.arrival-goal,.arrival-dialog-title,.arrival-dialog-text,.arrival-save){color:#fff!important}

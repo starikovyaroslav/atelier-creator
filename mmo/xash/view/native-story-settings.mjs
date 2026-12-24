@@ -1,13 +1,13 @@
 import {movementSettingsControls} from './native-movement-profile.mjs';
 import {nativeCamera} from './native-camera.mjs';
-import {readSettings,writeSettings} from './campaign-settings.mjs';
+import {readSettings,writeSettings,applyPresentationPreferences,presentationPreferencesControls} from './campaign-settings.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 export function nativeStorySettings(engine,{onApply=()=>{},soundAvailable=null}={}){
  const settings=readSettings(),camera=nativeCamera(engine,settings);
- const apply=()=>{for(const [name,value] of [['sensitivity',settings.sensitivity*2],['default_fov',settings.fov],['m_pitch',settings.invertY?-.022:.022]])engine.em.command(name+' '+Number(value).toFixed(3));writeSettings(settings);document.body.classList.toggle('camp-reduce-motion',settings.reduceMotion);onApply(settings);};
+ const apply=()=>{for(const [name,value] of [['sensitivity',settings.sensitivity*2],['default_fov',settings.fov],['m_pitch',settings.invertY?-.022:.022]])engine.em.command(name+' '+Number(value).toFixed(3));writeSettings(settings);applyPresentationPreferences(settings);onApply(settings);};
  apply();
  const panel=()=>{
-  const form=el('div','arrival-settings');form.append(camera.control(),movementSettingsControls(settings,writeSettings));
+  const form=el('div','arrival-settings');form.append(camera.control(),movementSettingsControls(settings,writeSettings),presentationPreferencesControls(settings,writeSettings));
   const add=(name,key,type,min,max,step)=>{const row=el('label','arrival-setting'),input=el('input');input.type=type;row.append(el('span','',name),input);
    if(type==='checkbox')input.checked=settings[key];else{input.min=min;input.max=max;input.step=step;input.value=settings[key];}
    input.oninput=()=>{settings[key]=type==='checkbox'?input.checked:Number(input.value);apply();};form.append(row);};

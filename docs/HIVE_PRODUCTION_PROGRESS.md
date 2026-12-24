@@ -1160,3 +1160,18 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   default v2 witness migration, Arrakis skip, and legal/technique browser
   regression run sequentially. No further scope changes; publish only
   when verified, use v13 rollback.
+- v25 default migration of a real-format v2 witness save **PASS** with
+  developer console disabled: native restored gate, measured landing,
+  visible permit, ration decisions and collision, completion/Continue,
+  zero errors/external/sockets. The v25 desktop test already entered
+  real fullscreen from the launcher and reached first-person ready,
+  confirmed native landing; its test harness incorrectly required a
+  second capture click even when SDL had already captured the pointer.
+  Corrected the harness to accept the actual lock and then test movement,
+  close-up, journal and pause-menu fullscreen exit. No game byte change.
+- Final exact v25 Site **v15 saved, not yet published**. Site source
+  `c275242e28507db82b1a34cc3826e5db2aac1566`, archive manifest compared
+  all 324 files, saved archive hash
+  `sha256:3b3b69cf06502f4c9ba4ff8dbd156a673c2b2c464849523d728bc1200313fd8a`.
+  Existing live v13 remains available; previous v14 deliberately not
+  published. Await v25 full Arrakis skip and corrected desktop smoke.

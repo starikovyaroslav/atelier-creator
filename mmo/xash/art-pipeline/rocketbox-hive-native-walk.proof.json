@@ -1,0 +1,27 @@
+{
+  "status": "pass-native-walk",
+  "modelSHA": "5d9f828fbdec8364bd74ffb14d2792af56a15a5676b4db05c05b637db8cf06f8",
+  "fixtureBspSHA": "c16253291e94ec4efbab5942725fed26fb3e7a6724ffa5bea375f15ac0b1e532",
+  "reportSHA256": "2c9408c77c5108fa2fc08daeee4790514fc3950b81f305c84da01f050ec20267",
+  "nativeWalkSamples": 15,
+  "walkSpanM": 4.375,
+  "walkDistanceRangeM": [
+    2.6111111111111107,
+    3.8377151385385417
+  ],
+  "turnSamples": 0,
+  "actualScreens": {
+    "frame-2.png": "9de9921a36c7eab4ab0b68c16014ec217e894364986f8cbd9e7020901af90585",
+    "frame-1.png": "bcc1ce4b6d9c7ef8964c28e1ce0bc60c2f3d04c17bb5c4834fadd6e4a094f3aa",
+    "frame-0.png": "eb380e1dc5831315b62af5dfb26e6bfba9004e665bcf46c5bb5de40606183c1d"
+  },
+  "sequence": [
+    1,
+    1,
+    1
+  ],
+  "errorCount": 0,
+  "offsiteCount": 0,
+  "visualReview": "Actual close first-person walk image: coherent suit and original shoulder guild plate; no torn skin or fabric. Pose has strongly bent knees/head inclination in sampled gait, not final art acceptance. Other cast and lighting still require work.",
+  "scope": "NPC follows existing schedule (engineer workstation to panel) in actual WASM; entity-only fixture changes camera spawn, no injected animation. CMU turn compiled, native sequence 13 not observed in this capture."
+}

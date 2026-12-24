@@ -1,0 +1,307 @@
+{
+  "status": "three-source-imports-pass; native and style pending",
+  "roles": [
+    {
+      "provenance": {
+        "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+        "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+        "license": "MIT",
+        "role": "Chef_Female_01",
+        "files": [
+          {
+            "path": "Assets/Avatars/Professions/Chef_Female_01/Export/Chef_Female_01.fbx",
+            "sha256": "b21b7d289e1eac379b3fd62aa06603013d8460f625874a276d0a548be533ece7",
+            "size": 544192,
+            "gitBlob": "1815e2d6362e673dfd118e8f6d8f8636160806af"
+          },
+          {
+            "path": "Assets/Avatars/Professions/Chef_Female_01/Textures/f110_body_color.tga",
+            "sha256": "1569cfef7176687409b8fe037110a18a760bdc093b355bd577adc71e7cecd0ab",
+            "size": 12582956,
+            "gitBlob": "4dee4a0a54a06918cf17eff6801c8c9a17086d93"
+          },
+          {
+            "path": "Assets/Avatars/Professions/Chef_Female_01/Textures/f110_head_color_a.tga",
+            "sha256": "92030fb20c5e64469883a41bfcf249a221af48d0e35c1dcc68655a932b478e17",
+            "size": 12582956,
+            "gitBlob": "4de4a886c8e92d20a085e47dfcc1e216961790bb"
+          },
+          {
+            "path": "LICENSE.md",
+            "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+            "size": 1066,
+            "gitBlob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+          }
+        ]
+      },
+      "normalized": {
+        "status": "source-import-pass",
+        "role": "Chef_Female_01",
+        "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+        "originalTopology": true,
+        "bindWorldMaxErrorMeters": 7.909907513456184e-05,
+        "meshCount": 1,
+        "vertices": 3748,
+        "triangles": 7460,
+        "bones": 80,
+        "skinnedVertices": 3748,
+        "multiweightVertices": 1909,
+        "heightMeters": 1.7333424928947352,
+        "materials": [
+          {
+            "name": "f110_body",
+            "source": "f110_body_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "f110_A_head",
+            "source": "f110_head_color_a.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          }
+        ],
+        "glbSha256": "4ab1fbccfa985d3f6f45370a76b145c815e90a036db45cf04c02ea87a164ad77",
+        "nativeStatus": "pending",
+        "visualStatus": "pending"
+      }
+    },
+    {
+      "provenance": {
+        "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+        "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+        "license": "MIT",
+        "role": "Construction_Male_04",
+        "files": [
+          {
+            "path": "Assets/Avatars/Professions/Construction_Male_04/Export/Construction_Male_04.fbx",
+            "sha256": "cc42e4e17bdf4a46a3225f81ab9dfe0066ad2b2fe8b64f1d96a920ceb9635779",
+            "size": 663472,
+            "gitBlob": "e659b7074a44fc82163b2722809d471b78d43f43"
+          },
+          {
+            "path": "Assets/Avatars/Professions/Construction_Male_04/Textures/m103_body_color.tga",
+            "sha256": "80e27cd65c5f4f81becbb47221c6a7ca82e29e3ac69b361fa188bb824d29e7c4",
+            "size": 12582956,
+            "gitBlob": "e47c4561400e27cbe7c5c6baf196b3fc024f2c3e"
+          },
+          {
+            "path": "Assets/Avatars/Professions/Construction_Male_04/Textures/m103_head_color.tga",
+            "sha256": "159faae75fa8bbb31831718c55f327423e82f32f6799cf482d9e6193e686151f",
+            "size": 12582956,
+            "gitBlob": "73c53324532962e42a97b5dfc31270e9115acc6d"
+          },
+          {
+            "path": "Assets/Avatars/Professions/Construction_Male_04/Textures/m103_helmet_color.tga",
+            "sha256": "5b9f70e2cefb06ad4fdc76a5e3e84b35f9c72f07f397100c2ecc7eeccc3ea5b2",
+            "size": 6291500,
+            "gitBlob": "3f51f17cc0b7f783993b132463a17391fecd04e2"
+          },
+          {
+            "path": "Assets/Avatars/Professions/Construction_Male_04/Textures/m103_tools_color.tga",
+            "sha256": "a2c99065c0abbc80edd4f509101c003cd1c564c9887b5ec60755c0772d4466e1",
+            "size": 3145772,
+            "gitBlob": "ae5872a6808aa115c84aff5a5d8859ac7bedab6f"
+          },
+          {
+            "path": "LICENSE.md",
+            "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+            "size": 1066,
+            "gitBlob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+          }
+        ]
+      },
+      "normalized": {
+        "status": "source-import-pass",
+        "role": "Construction_Male_04",
+        "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+        "originalTopology": true,
+        "bindWorldMaxErrorMeters": 6.264339614034503e-05,
+        "meshCount": 1,
+        "vertices": 5049,
+        "triangles": 9988,
+        "bones": 80,
+        "skinnedVertices": 5049,
+        "multiweightVertices": 2658,
+        "heightMeters": 1.8466819846071303,
+        "materials": [
+          {
+            "name": "m103_body",
+            "source": "m103_body_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "m103_head",
+            "source": "m103_head_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "m103_helmet",
+            "source": "m103_helmet_color.tga",
+            "width": 2048,
+            "height": 1024,
+            "alpha": false
+          },
+          {
+            "name": "m103_tools",
+            "source": "m103_tools_color.tga",
+            "width": 1024,
+            "height": 1024,
+            "alpha": false
+          }
+        ],
+        "glbSha256": "1d4a6a287677ad338fda165394aa2aeb99bd8fc1aba388d415f93977ae408c3b",
+        "nativeStatus": "pending",
+        "visualStatus": "pending"
+      }
+    },
+    {
+      "provenance": {
+        "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+        "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+        "license": "MIT",
+        "role": "Security_Male_01",
+        "files": [
+          {
+            "path": "Assets/Avatars/Professions/Security_Male_01/Export/Security_Male_01.fbx",
+            "sha256": "e9fe24aef03e3e154166ee14b19059c19f911ba13f4b4ddee3978e169bfd8912",
+            "size": 592928,
+            "gitBlob": "0099a9659f10c84f96b52a9ddd020051509ccafa"
+          },
+          {
+            "path": "Assets/Avatars/Professions/Security_Male_01/Textures/m171_body_color.tga",
+            "sha256": "aeaef5cf2f9a6ee27d7738cc822b4f366d1764c24640a819288263777af3e72d",
+            "size": 12582956,
+            "gitBlob": "d4a45f13114d5d802e70ee9256b71c8642344246"
+          },
+          {
+            "path": "Assets/Avatars/Professions/Security_Male_01/Textures/m171_equipment_color.tga",
+            "sha256": "069c323e20382a405b17884ea187997a52e4711df856d9a21c019955848d885e",
+            "size": 6291500,
+            "gitBlob": "dfaf5db3ac28095341f841b480cecba3eba516b4"
+          },
+          {
+            "path": "Assets/Avatars/Professions/Security_Male_01/Textures/m171_head_color.tga",
+            "sha256": "f1e2485d58b14302d3a7bb9fd0587e8d0d2301458a6ca569c99a89c0426802e0",
+            "size": 12582956,
+            "gitBlob": "6b0e168501ef16e81e21feab7ac6a3d8c613d945"
+          },
+          {
+            "path": "LICENSE.md",
+            "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+            "size": 1066,
+            "gitBlob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+          }
+        ]
+      },
+      "normalized": {
+        "status": "source-import-pass",
+        "role": "Security_Male_01",
+        "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+        "originalTopology": true,
+        "bindWorldMaxErrorMeters": 5.6752359150586896e-05,
+        "meshCount": 1,
+        "vertices": 4845,
+        "triangles": 9515,
+        "bones": 80,
+        "skinnedVertices": 4845,
+        "multiweightVertices": 1859,
+        "heightMeters": 1.8323373168241233,
+        "materials": [
+          {
+            "name": "m171_body",
+            "source": "m171_body_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "m171_head",
+            "source": "m171_head_color.tga",
+            "width": 2048,
+            "height": 2048,
+            "alpha": false
+          },
+          {
+            "name": "m171_equipment",
+            "source": "m171_equipment_color.tga",
+            "width": 2048,
+            "height": 1024,
+            "alpha": false
+          }
+        ],
+        "glbSha256": "4016f01578f48c238a761cfea7d3ef9724b589b677e1645cd16afe57acf9f2e8",
+        "nativeStatus": "pending",
+        "visualStatus": "pending"
+      }
+    }
+  ],
+  "roleConcepts": {
+    "Chef_Female_01": "ration keeper, apron as worn food-service workwear",
+    "Construction_Male_04": "Ivo industrial labourer, adapt contemporary overalls and tool belt",
+    "Security_Male_01": "guard, modify security marks and cap into lore-compatible uniform"
+  },
+  "sourcePreviews": [
+    {
+      "name": "Construction_Male_04",
+      "source": "Assets/Avatars/Professions/Construction_Male_04/Construction_Male_04.png",
+      "sha256": "2723d9fbb465b6f71c33e87fef876e94a574734677ca496f96359597ec4b5f74",
+      "gitBlob": "29836831d49134f22ddb2f7bd55561b490b01327"
+    },
+    {
+      "name": "Construction_Male_08",
+      "source": "Assets/Avatars/Professions/Construction_Male_08/Construction_Male_08.png",
+      "sha256": "e271cf805a39970bbbd24eb4a03931360b94d6a242e96f86f5fc96f96d05d88e",
+      "gitBlob": "55c54508e0af522973efd4533d7be8b9981543c0"
+    },
+    {
+      "name": "Wood_Male_01",
+      "source": "Assets/Avatars/Professions/Wood_Male_01/Wood_Male_01.png",
+      "sha256": "4be94d82d41dd1ef0c7001a299a7b168fd90b5f8a1b43394aa7b5ad175d9a803",
+      "gitBlob": "802b1b3509e41fd1d7a2aaf4211984d4eb3288bf"
+    },
+    {
+      "name": "Delivery_Male_01",
+      "source": "Assets/Avatars/Professions/Delivery_Male_01/Delivery_Male_01.png",
+      "sha256": "44d2a93857ec67c5d24800627627b21d7cb4573d8cc512749c72b0696be87a9c",
+      "gitBlob": "0bcdc8f5f7a3f8da19a37330449390eeb3b142e5"
+    },
+    {
+      "name": "Security_Male_01",
+      "source": "Assets/Avatars/Professions/Security_Male_01/Security_Male_01.png",
+      "sha256": "94e42891bfd8a5b116ae6c6aee331891223c58987d321aedf100f6da7b957ab7",
+      "gitBlob": "18ff056ee28fe969967a6ac1887718369b81827e"
+    },
+    {
+      "name": "Business_Female_02",
+      "source": "Assets/Avatars/Professions/Business_Female_02/Business_Female_02.png",
+      "sha256": "0cf4fa351384fb73dd857b679e28e763ca3c3f272f39c1efca77a5f177df5138",
+      "gitBlob": "faea6e96e38249d6ba00d6fbff6353853d0c0a15"
+    },
+    {
+      "name": "Chef_Female_01",
+      "source": "Assets/Avatars/Professions/Chef_Female_01/Chef_Female_01.png",
+      "sha256": "8f46b5fc3afb6837789ef20326091fad3cf10d17506467c5e8830f90776701af",
+      "gitBlob": "010ee74cb2488a75fe61bcffb0975668a001f4cb"
+    },
+    {
+      "name": "Business_Male_03",
+      "source": "Assets/Avatars/Professions/Business_Male_03/Business_Male_03.png",
+      "sha256": "015f344325a3e4cfb988724d719f893214314ab17a2eb8e3613ad024c9486daa",
+      "gitBlob": "472be9a1bf5b007d44c4e4670164238c1334be01"
+    },
+    {
+      "name": "Construction_Female_01",
+      "source": "Assets/Avatars/Professions/Construction_Female_01/Construction_Female_01.png",
+      "sha256": "7cf485def91a4373e11dd1ffb89d547e20dc68b8502672ed24104837a9d33b55",
+      "gitBlob": "2f06470898c2f53ff25bd63a2c42ab219386c0a1"
+    }
+  ],
+  "note": "Verified upstream preview assets used solely to shortlist role silhouettes, no textures substituted or gameplay claim"
+}

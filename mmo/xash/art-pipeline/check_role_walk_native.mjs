@@ -48,5 +48,5 @@ try{
  assert(span>.25,'native walking samples did not cover distance');
  report.walkSpanM=span;report.positions=report.frames.map(f=>{const actor=f.actors.find(x=>x.id===role),q=f.pose.split(',').map(Number);return Math.hypot(actor.x-q[0]/36,actor.z+q[1]/36)});
  assert.deepEqual(errors,[]);assert.deepEqual(offsite,[]);
- report.status='pass';report.positions=positions;await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+ report.status='pass';await writeFile(out+'/report.json',JSON.stringify(report,null,2));
 }catch(e){await p.screenshot({path:out+'/failure.png',timeout:10000}).catch(()=>{});await writeFile(out+'/failure.json',JSON.stringify({...report,error:String(e),log:((await p.locator('#log').textContent({timeout:3000}).catch(()=>''))||'').slice(-30000)},null,2));throw e;}finally{await b.close()}

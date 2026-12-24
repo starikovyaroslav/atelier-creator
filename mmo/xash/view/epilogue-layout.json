@@ -1,0 +1,10 @@
+{
+ "version":1,"worldId":"hive","zoneId":"epilogue","map":"hive_epilogue","unitsPerMeter":36,
+ "bounds":{"x":[-22,22],"y":[0,15],"z":[-24,24]},"spawn":[0,1.1,20],
+ "decks":[{"id":"residential-square","level":0,"name":"Жилой квартал","label":"0 м"}],
+ "zones":[{"id":"square","level":0,"x":[-22,22],"z":[-24,24]}],
+ "route":{"entry":[0,0,20],"square":[0,0,9],"ivo":[-12,0,0],"view":[0,0,-20]},
+ "interactions":[{"id":"square","position":[0,0,9],"area":"square","prop":"notice"},{"id":"ivo","position":[-12,0,0],"area":"square"},{"id":"vista","position":[0,0,-20],"area":"square"}],
+ "actors":[{"id":"ivo","style":"worker","target":"ivo","yaw":0},{"id":"sari","style":"felinid","position":[12,0,2],"yaw":30},{"id":"resident-a","style":"merchant","position":[-14,0,6],"yaw":30},{"id":"resident-b","style":"default","position":[9,0,-5],"yaw":180}],
+ "heroProps":{"notice":{"anchor":[0,0.8,7.6],"foundation":{"x":[-1.2,1.2],"z":[6.8,8.3],"y":[0,1.5]}}}
+}

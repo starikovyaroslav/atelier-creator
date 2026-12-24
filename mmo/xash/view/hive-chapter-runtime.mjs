@@ -1,3 +1,4 @@
+import {chapterDialogue,CHAPTER_CHALLENGES} from './hive-dialog-content.mjs';
 import {NativeHiveChapter} from './hive-native-chapter.mjs';
 import {actorRoster} from './zone-contract.mjs';
 import {ambientActor,actorAnimation} from './arrival-ambient.mjs';
@@ -7,8 +8,6 @@ import {availableActions} from './hive-campaign-state.mjs';
 import {NATIVE_HIVE_LAYOUTS,nativeChapterUrl} from './hive-chapter-launch.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const fmt=n=>Number(n).toFixed(3);
-const title={mara:'Мара · старшая кладовщица',sari:'Сари · грузчица','cargo-west':'Партия А-17','cargo-east':'Партия Б-04',ledger:'Окно учёта','freight-lift':'Грузовой подъёмник'};
-const detail={mara:'Мара поднимает накладную. «Ведомство требует десятины, а на разгрузке пропала одна строка. Проверь обе партии. Не ставь печать, пока не убедишься сам».',sari:'«Я была на смене. Провизия пришла целой. Но один мешок записали дважды. Если доложишь прямо, спишут всё на нас. Дай людям шанс».','cargo-west':'На ящике выбито А-17. Внутри пайки; металлическая пломба не повреждена. Номер совпадает с накладной.','cargo-east':'Б-04. Маркировка фильтров и дата сегодняшней смены. В ведомости рядом с этой партией повторена строка А-17.',ledger:'Обе партии проверены. Ведомость содержит дубликат провизии. Можно соблюсти инструкцию, согласовать исправление или выделить спорный запас жителям. Решение запишется в личное дело.','freight-lift':'Наряд закрыт. Подъёмник отправляется к вокс-узлу.'};
 export async function createHiveChapterRuntime(engine,canvas,layout,save,storage=localStorage){
  const body=document.body;body.classList.add('arrival-story');let ready=false,menu=null,modal=null,lockedBefore=false,chapter;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone',HIVE_CHAPTER_INDEX[layout.zoneId].title.toUpperCase()),goal=el('div','arrival-goal'),saved=el('small','arrival-save','Сохранено');
@@ -45,7 +44,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  chapter=new NativeHiveChapter(layout,save,{storage,emit:packet=>{
   if(packet.type==='chapter-modal'){
    modal=packet.target;
-   if(modal){show('interaction',title[modal]??modal,detail[modal]??'Запись личного дела.');for(const a of packet.options)button(a.label,()=>chapter.answer(a.id));(choices.querySelector('button')??close).focus();}
+   if(modal){const d=chapterDialogue(layout.zoneId,modal,chapter.state);show('interaction',d.title,d.text);for(const a of packet.options)button(a.label,()=>challenge(a,0));(choices.querySelector('button')??close).focus();}
    else {menu=null;layer.hidden=true;chapter.pause(false);update();capture.focus();}
   }else if(packet.type==='chapter-state'){
    body.dataset.chapterHistory=String(chapter.save.history.length);body.dataset.chapterDecision=packet.state.decisions.tithe??'';saved.textContent='Сохранено';
@@ -59,6 +58,12 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
    update();
   }else if(packet.type==='chapter-error'){feedback.textContent=packet.message;saved.textContent='Сохранение недоступно';}
  }});
+ function challenge(action,index){
+  const steps=CHAPTER_CHALLENGES[action.id];if(!steps||index>=steps.length){chapter.answer(action.id);return;}
+  const step=steps[index];choices.replaceChildren();feedback.textContent='';choices.append(el('h3','arrival-dialog-title',step.ask));
+  for(const [i,label] of step.options.entries())button(label,()=>{if(i!==step.correct){feedback.textContent='Сверьте показание с записью выше.';return;}challenge(action,index+1);});
+  (choices.querySelector('button')??close).focus();
+ }
  function journal(){const p=chapter.state.progress;show('journal','Личное дело',currentGoal());paragraph.textContent+='  •  '+p.credits+' кр.  •  '+p.xp+' ОП';const records=el('div','arrival-archive-ledger');for(const a of HIVE_CHAPTER_INDEX[layout.zoneId].actions.filter(a=>chapter.state.used[a.id]))records.append(el('p','', '✓ '+a.label));choices.append(records);close.focus();}
  function pause(){show('pause','Пауза','Наряд и решения сохраняются после каждого действия.');button('Продолжить',dismiss);button('Журнал',journal);button('Главное меню',()=>location.assign('/xash/?atrium=1&story=1'));close.focus();}
  const roster=actorRoster(layout),models=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';fs.mkdirTree(dir);

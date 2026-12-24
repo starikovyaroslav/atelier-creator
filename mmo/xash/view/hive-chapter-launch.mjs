@@ -1,7 +1,10 @@
+import vox from './vox-layout.json' with {type:'json'};
+import verdict from './verdict-layout.json' with {type:'json'};
+import epilogue from './epilogue-layout.json' with {type:'json'};
 import tithe from './tithe-layout.json' with {type:'json'};
 import {campaignFromArrival,readHiveCampaign,writeHiveCampaign} from './hive-campaign-state.mjs';
 import {readArrivalSave} from './arrival-chapter.mjs';
-export const NATIVE_HIVE_LAYOUTS=Object.freeze({tithe});
+export const NATIVE_HIVE_LAYOUTS=Object.freeze({tithe,vox,verdict,epilogue});
 export const nativeChapterUrl=id=>'/xash/?chapter='+encodeURIComponent(id);
 export function continuation(storage=localStorage){
  const current=readHiveCampaign(storage);

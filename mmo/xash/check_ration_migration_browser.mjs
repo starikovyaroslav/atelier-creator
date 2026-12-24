@@ -63,7 +63,7 @@ try{
  await p.waitForFunction(()=>document.body.dataset.arrivalPermitRender==='0',{},{timeout:20000});await shot('permit-after');
  // Traverse only through the real gate. Directly approach the wall-side counter.
  await walkTo(-360,-110,18);await walkTo(-360,115,22);await walkTo(-360,210,18);await walkTo(-406,288,14);await face('ration');
- await shot('ration-counter');await p.keyboard.press('e');await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:30000});
+ await shot('ration-counter');for(let i=0;i<5;i++){await face('ration');await p.keyboard.press('e');if(await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:1800}).then(()=>true,()=>false))break;}await p.locator('.arrival-dialog-layer:not([hidden])').waitFor({timeout:30000});
  assert.match(await p.locator('.arrival-archive-table').textContent(),witness?/паёк выдан/:/паёк удержан/);
  await p.getByRole('button',{name:/Чужой наряд/}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/Получатель/);
  await p.getByRole('button',{name:/Мой наряд/}).click();await p.getByRole('button',{name:witness?'Подписать: паёк Иво удержан':'Подписать: паёк Иво выдан'}).click();assert.match(await p.locator('.arrival-feedback').textContent(),/Сверьте/);await shot('ration-ledger');

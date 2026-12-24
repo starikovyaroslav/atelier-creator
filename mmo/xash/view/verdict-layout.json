@@ -1,0 +1,10 @@
+{
+ "version":1,"worldId":"hive","zoneId":"verdict","map":"hive_verdict","unitsPerMeter":36,
+ "bounds":{"x":[-20,20],"y":[0,16],"z":[-24,24]},"spawn":[0,1.1,20],
+ "decks":[{"id":"council-hall","level":0,"name":"Зал распределения","label":"0 м"}],
+ "zones":[{"id":"hall","level":0,"x":[-20,20],"z":[-24,24]}],
+ "route":{"entry":[0,0,20],"docket":[0,0,11],"authority":[-13,0,0],"residents":[13,0,0],"council":[0,0,-13],"exit":[0,0,-21]},
+ "interactions":[{"id":"docket","position":[0,0,11],"area":"hall","prop":"docket"},{"id":"raven","position":[-13,0,1],"area":"hall"},{"id":"ivo","position":[13,0,1],"area":"hall"},{"id":"allocation","position":[10,0,-8],"area":"hall","prop":"stock"},{"id":"council","position":[0,0,-13],"area":"hall","prop":"council"},{"id":"threshold","position":[0,0,-21],"area":"hall"}],
+ "actors":[{"id":"raven","style":"prefect","target":"raven","yaw":30},{"id":"ivo","style":"worker","target":"ivo","yaw":-30},{"id":"scribe","style":"merchant","position":[-3,0,-15],"yaw":0},{"id":"guard","style":"guard","position":[4.5,0,-19],"yaw":180},{"id":"resident","style":"felinid","position":[14,0,5],"yaw":-30}],
+ "heroProps":{"docket":{"anchor":[0,0.8,9.6],"foundation":{"x":[-1.5,1.5],"z":[8.8,10.3],"y":[0,1.2]}},"stock":{"anchor":[10,0.7,-9.4],"foundation":{"x":[9,11],"z":[-10.3,-8.7],"y":[0,1.2]}},"council":{"anchor":[0,0.8,-14.4],"foundation":{"x":[-3,3],"z":[-15.2,-13.7],"y":[0,1.45]}}}
+}

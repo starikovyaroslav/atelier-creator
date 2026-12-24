@@ -17,7 +17,8 @@ if __name__=='__main__':
     if marker in txt and 'CVAR_SET_FLOAT("sv_footsteps",0);' in txt:
         p.write_text(txt.replace('CVAR_SET_FLOAT("sv_footsteps",0);','CVAR_SET_FLOAT("mp_footsteps",0);'))
     if marker in txt:
-        txt=p.read_text().replace('FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii");','(FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii") || FStrEq(STRING(gpGlobals->mapname),"hive_tithe"));')
+        txt=p.read_text().replace('FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii");','(FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii") || FStrEq(STRING(gpGlobals->mapname),"hive_tithe") || FStrEq(STRING(gpGlobals->mapname),"hive_vox") || FStrEq(STRING(gpGlobals->mapname),"hive_verdict") || FStrEq(STRING(gpGlobals->mapname),"hive_epilogue"));')
+        txt=txt.replace('(FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii") || FStrEq(STRING(gpGlobals->mapname),"hive_tithe"));','(FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii") || FStrEq(STRING(gpGlobals->mapname),"hive_tithe") || FStrEq(STRING(gpGlobals->mapname),"hive_vox") || FStrEq(STRING(gpGlobals->mapname),"hive_verdict") || FStrEq(STRING(gpGlobals->mapname),"hive_epilogue"));')
         p.write_text(txt)
     if marker not in txt:
         original=txt[start:end]
@@ -26,7 +27,7 @@ if __name__=='__main__':
     void *hiveMarker=LOAD_FILE_FOR_ME("hive_bootstrap.tag",&hiveMarkerSize);
     const bool hiveOriginal=hiveMarker && hiveMarkerSize>0 &&
         gpGlobals->maxClients==1 && !g_pGameRules->IsMultiplayer() &&
-        (FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii") || FStrEq(STRING(gpGlobals->mapname),"hive_tithe"));
+        (FStrEq(STRING(gpGlobals->mapname),"hive_atrium_vii") || FStrEq(STRING(gpGlobals->mapname),"hive_tithe") || FStrEq(STRING(gpGlobals->mapname),"hive_vox") || FStrEq(STRING(gpGlobals->mapname),"hive_verdict") || FStrEq(STRING(gpGlobals->mapname),"hive_epilogue"));
     if(hiveMarker)FREE_FILE(hiveMarker);
     if(hiveOriginal){
         // No combat or borrowed resources on this map. The only required

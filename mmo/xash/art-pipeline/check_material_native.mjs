@@ -18,6 +18,18 @@ try{
   await p.waitForTimeout(350);await p.screenshot({path:out+'/shrine-close.png',timeout:60000});
   const shrine=await pose();events.push('Actual shrine camera '+shrine.join(','));
  }
- assert(requests.some(r=>r.url.endsWith('/AT_FLOOR_normal.tga')&&r.status===200));assert(requests.some(r=>r.url.endsWith('/AT_STONE.tga')&&r.status===200));if(process.env.HIVE_READY_PROPS==='1'){assert.equal(await p.locator('body').getAttribute('data-shift-ready-props-count'),'14');assert.match(await p.locator('#log').textContent(),/HIVE_ACTOR_LOADED models\/hive\/ph_gate.mdl/);}if(process.env.HIVE_RECONSTRUCTION_FX==='1'){const log=await p.locator('#log').textContent();assert.match(log,/HIVE_RECONSTRUCTION_FX 1/);assert.match(log,/HIVE_RECONSTRUCTION_FOG 1/);}assert.deepEqual(errors,[]);
+ assert(requests.some(r=>r.url.endsWith('/AT_FLOOR_normal.tga')&&r.status===200));assert(requests.some(r=>r.url.endsWith('/AT_STONE.tga')&&r.status===200));if(process.env.HIVE_READY_PROPS==='1'){assert.equal(await p.locator('body').getAttribute('data-shift-ready-props-count'),'14');assert.match(await p.locator('#log').textContent(),/HIVE_ACTOR_LOADED models\/hive\/ph_gate.mdl/);}if(process.env.HIVE_RECONSTRUCTION_FX==='1'){const log=await p.locator('#log').textContent();assert.match(log,/HIVE_RECONSTRUCTION_FX 1/);assert.match(log,/HIVE_RECONSTRUCTION_FOG 1/);
+ if(process.env.HIVE_FX_TOGGLE==='1'){
+  await p.keyboard.press('Escape');
+  const toggle=p.getByLabel('Динамические свет и эффекты');
+  await toggle.waitFor({state:'visible',timeout:15000});
+  await toggle.uncheck();
+  await p.waitForFunction(()=>document.querySelector('#log').textContent.includes('HIVE_RECONSTRUCTION_FOG 0'),{},{timeout:15000});
+  await toggle.check();
+  await p.waitForFunction(()=>document.querySelector('#log').textContent.split('HIVE_RECONSTRUCTION_FOG 1').length>=3,{},{timeout:15000});
+  events.push('Native effect preference: fog 1 -> 0 -> 1');
+  await p.keyboard.press('Escape');
+ }
+ }assert.deepEqual(errors,[]);
  await writeFile(out+'/report.json',JSON.stringify({status:'pass',camera,requests,events,errors,scope:'Actual native BSP and measured companion textures. Visual review separate.'},null,2));
 }catch(e){await p.screenshot({path:out+'/failure.png',timeout:10000}).catch(()=>{});await writeFile(out+'/failure.json',JSON.stringify({error:String(e),errors,requests,events},null,2));throw e;}finally{await b.close();}

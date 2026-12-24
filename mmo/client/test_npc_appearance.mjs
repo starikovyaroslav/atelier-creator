@@ -3,7 +3,9 @@ import {gameAppearance,selectedGarments} from '../../src/state.mjs';
 import {NPC_APPEARANCES,npcAppearance,NPCLoadQueue} from './npc-appearance.js';
 
 const styles=['prefect','merchant','guard','enginseer','felinid','worker'];
-assert.deepEqual(Object.keys(NPC_APPEARANCES),styles);
+assert(styles.every(k=>Object.hasOwn(NPC_APPEARANCES,k)));
+for(const key of ['shift-clerk','shift-ivo','shift-witness','shift-rem','shift-guard','shift-resident','shift-ration']){const a=npcAppearance(key,gameAppearance),p=NPC_APPEARANCES[key];for(const name of ['skin','eyes','hair','topColor','bottomColor','footwearColor','metal','glow'])if(p[name])assert.equal(a[name],p[name],key+' '+name+' author palette lost');}
+assert.notEqual(gameAppearance({skin:'#9c7459'}).skin,'#9c7459','custom player input remains restricted');
 const edited=styles.map(name=>npcAppearance(name,gameAppearance));
 for(let i=0;i<styles.length;i++){
  const preset=NPC_APPEARANCES[styles[i]],appearance=edited[i];

@@ -19,7 +19,7 @@ try{
    const [THREE,{CharacterScene},{gameAppearance},{captureGoldSrcSnapshot},{encodeGoldSrcModel},{npcAppearance},{equipNPCCostume}]=await Promise.all([
     import('/atelier/v10/src/vendor/three.module.js'),import('/atelier/v10/src/scene.mjs'),import('/atelier/v10/src/state.mjs'),import('/atelier/v10/src/goldsrc/snapshot.mjs'),import('/xash/runtime/model-export.js'),import('/assets/v10/npc-appearance.js'),import('/assets/v10/npc-costumes.js')
    ]);
-   const normalized=gameAppearance(style==='default'?gameAppearance(defaultAppearance):npcAppearance(style,gameAppearance));
+   const normalized=style==='default'?gameAppearance(defaultAppearance):npcAppearance(style,gameAppearance);
    const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(shiftCast?{normalized,rigRev,textureSize,targetTriangles}:normalized)))),x=>x.toString(16).padStart(2,'0')).join('').slice(0,20);
    const renderer=new THREE.WebGLRenderer({antialias:false,alpha:true}),model=new CharacterScene(null,null,{renderer,parent:new THREE.Group()});let costume;
    try{

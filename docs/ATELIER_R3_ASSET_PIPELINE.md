@@ -347,3 +347,17 @@ asserted. Not a modern volumetric renderer, not final art acceptance.
 Layer correction's native walk/turn report
 ccb6cdf863355e53c178af105f0c6a470d237d1010dd88a49526e7257db45cf9.
 Other NPCs still use old cast; do not mark R3 done.
+
+Native effect switch verified through actual settings UI: fog 1 -> 0 -> 1,
+report SHA 25a731453b8c7a5673e4def54ae928a78a8f92a3f36308f08fa824eb05b2dbb7.
+
+Scale-out catches a separate asset integrity issue: previous candidate
+host served an older NPC preset module, and the public editor validator
+only accepts palette swatches. Some author-specified role skin/hair/eye
+colors silently fell back to defaults. Require exact own style key in
+the capture tool; use the current source preset module and preserve only
+fixed author-owned valid hex palette fields after the normal validator,
+without loosening player-input validation. Avoid double normalization in
+the campaign bake. Regression test verifies all seven Shift role palettes
+and restricted player custom input. Actual final source capture is
+queued for every role; retarget/bake and native visual signoff not done.

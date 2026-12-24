@@ -66,6 +66,11 @@ export function npcAppearance(style,normalize){
  if(typeof normalize!=='function')throw new Error('NPCs require the Atelier appearance validator');
  const preset=NPC_APPEARANCES[style]||NPC_APPEARANCES.worker;
  const result=normalize({...preset,kit:preset.kit||(Object.hasOwn(NPC_APPEARANCES,style)?style:'worker')});
+ // This fixed author-owned palette is not user input. The editor validator
+ // intentionally only accepts public swatches; preserve exact canonical
+ // role colors after validating every other field, without loosening the
+ // user's appearance input validation.
+ for(const key of ['skin','eyes','hair','topColor','bottomColor','footwearColor','metal','glow','tattooColor'])if(/^#[a-f0-9]{6}$/i.test(preset[key]||''))result[key]=preset[key];
  // Clothing is mandatory for these particular NPCs, even when player clothing
  // is optional. Reject rather than rendering an unintended undressed model.
  if(result.top==='none'||result.bottom==='none'||result.footwear==='none')throw new Error('Invalid NPC wardrobe preset');

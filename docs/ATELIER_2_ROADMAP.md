@@ -91,13 +91,13 @@
 
 | ID | Размер | Работа | Предшественники | Acceptance |
 |---|---|---|---|---|
-| R4.01 | L | Редактура текста и character motivations, 3 темы, реальная дилемма, альтернативные реплики, no exposition dumps | R1/R2 | Таблица сцен и реплик, очевидна личная ставка, ветви не противоречат состоянию. |
-| R4.02 | L | SceneDirector: ingress, blocking/shot, actions, light/subtitles; реальное событие у стойки и pay-off | 4.01/R3 | [partial] Actual witness full + legal Skip + ration complete, exact native hull and audited event preservation, both endings/reload verified; reduced-motion scene proof pending. |
+| R4.01 | L | Редактура текста и character motivations, 3 темы, реальная дилемма, альтернативные реплики, no exposition dumps | R1/R2 | [x] Narrative bible, role motivations, three factual routes, actual distinct branches and consequence text verified; independent dramatic quality R6. |
+| R4.02 | L | SceneDirector: ingress, blocking/shot, actions, light/subtitles; реальное событие у стойки и pay-off | 4.01/R3 | [x] Actual witness full + legal Skip + ration complete and reduced motion, exact native hull for playback/skip, no scene rewards, both endings/reload verified. Audio separate R4.03. |
 | R4.03 | L | Soundscape: оригинальные ambience, footsteps, props, voicing, zone transitions, volume categories | R3/4.01 | [!] Sound недоступен, оригинальные разрешённые файлы отсутствуют. Подготовлен playback-only manifest/mute; не генерировать замену. Снять блокер только с Sound или файлами владельца и фактическим тестом микса. Субтитры не блокировать. |
 | R4.04 | M | HUD/menu UX: титульный игровой экран, Continue, world switch, New, settings, быстрые диалоги, E/reticle и hint levels | R2.05/R3 | [x] Actual native title CTA 720/1080/1440, keyboard start, settings, pause, Continue/New backup and first audited new action verified. Actual auto-resume bypasses repeated intro; final UX human gate R6 remains. |
 | R4.05 | M | Дневник фактов, локальный маршрут/ориентиры, понятные способы пройти без обязательного журнала | R1.06/4.04 | [x] Actual native known-area map, journal provenance, optional hint; no undiscovered rooms or rewards. Human ease remains R6. |
 | R4.06 | M | Необязательные 3–5 событий в районе; короткая история, предмет, разговор, другой путь/сервис; no XP grind | R2/R3 | [x] Four authored optional stories; actual two independently discovered via Ivo/public regulation, no XP or route lock; journal/map/hints verified. Human narrative quality R6. |
-| R4.07 | M | First playable cinematic slice QA | R1–R4 | Полный walkthrough обеих ветвей в действующем движке, capture и ошибки, стадия release candidate. |
+| R4.07 | M | First playable cinematic slice QA | R1–R4 | [partial] Both full native consequence walkthroughs, screenshots, no errors, reduced mode, reload. Original sound R4.03 and final art/GPU/release gates still open. |
 
 ## E1 / R5 — проверка технологического потолка и продуктовый слой
 

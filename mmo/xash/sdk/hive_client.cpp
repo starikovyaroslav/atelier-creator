@@ -24,7 +24,7 @@ constexpr int kDynamic=48,kSlots=96; // independent persistent decorative model 
 struct Actor {
     bool present=false;
     char model[64]={};
-    float position[3]={},yaw=0;
+    float position[3]={},yaw=0,pitch=0;
     float phase=-1,rate=0,sampleTime=0;
     int sequence=0;
 };
@@ -96,10 +96,22 @@ void actorTo(bool persistent){
     if(argc==10&&(!number(arg(8),phase)||!number(arg(9),rate)||phase<0||phase>1||rate<0||rate>4))return;
     Actor &a=persistent?staticActors[slot]:staged.actors[slot];a.present=true;
     std::snprintf(a.model,sizeof(a.model),"models/hive/%s.mdl",arg(2));
-    a.position[0]=x;a.position[1]=y;a.position[2]=z;a.yaw=yaw;a.sequence=seq;a.phase=phase;a.rate=rate;a.sampleTime=gEngfuncs.GetClientTime();
+    a.position[0]=x;a.position[1]=y;a.position[2]=z;a.yaw=yaw;a.pitch=0;a.sequence=seq;a.phase=phase;a.rate=rate;a.sampleTime=gEngfuncs.GetClientTime();
 }
 void actor(){actorTo(false);}
 void staticActor(){actorTo(true);}
+void wormActor(){
+    if(!chapterMode||!collecting||gEngfuncs.Cmd_Argc()!=8)return;
+    const char *model=arg(2);
+    if(std::strcmp(model,"arrakis_worm_head")&&std::strcmp(model,"arrakis_worm_body"))return;
+    float f[6];if(!number(arg(1),f[0]))return;
+    for(int i=1;i<6;i++)if(!number(arg(i+2),f[i]))return;
+    const int slot=static_cast<int>(f[0]);if(slot<16||slot>=32||slot!=f[0]||f[5]<-90||f[5]>90)return;
+    Actor &a=staged.actors[slot];a.present=true;
+    std::snprintf(a.model,sizeof(a.model),"models/hive/%s.mdl",model);
+    for(int i=0;i<3;i++)a.position[i]=f[i+1];
+    a.yaw=f[4];a.pitch=f[5];a.sequence=0;a.phase=0;a.rate=0;a.sampleTime=gEngfuncs.GetClientTime();
+}
 void camera(){
     if(!collecting||gEngfuncs.Cmd_Argc()!=6)return;
     for(int i=0;i<3;i++)if(!number(arg(i+1),staged.origin[i]))return;
@@ -338,6 +350,7 @@ void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_begin",begin);
     gEngfuncs.pfnAddCommand("hive_actor",actor);
     gEngfuncs.pfnAddCommand("hive_static",staticActor);
+    gEngfuncs.pfnAddCommand("hive_worm_pose",wormActor);
     gEngfuncs.pfnAddCommand("hive_camera",camera);
     gEngfuncs.pfnAddCommand("hive_commit",commit);
     gEngfuncs.pfnAddCommand("hive_native_commit",nativeCommit);
@@ -431,10 +444,11 @@ void Hive_DrawActors(){
             for(int k=0;k<3;k++){e.origin[k]+=(a.position[k]-e.origin[k])*blend;e.curstate.origin[k]=e.origin[k];}
             const float turn=std::remainder(a.yaw-e.angles[1],360.f);
             e.angles[1]=fresh?a.yaw:e.angles[1]+turn*blend;e.curstate.angles[1]=e.angles[1];
+            const float tilt=std::remainder(a.pitch-e.angles[0],360.f);e.angles[0]=fresh?a.pitch:e.angles[0]+tilt*blend;e.curstate.angles[0]=e.angles[0];
         }else{
             e.curstate.framerate=1;
             for(int k=0;k<3;k++){e.origin[k]=a.position[k];e.curstate.origin[k]=a.position[k];}
-            e.angles[1]=a.yaw;e.curstate.angles[1]=a.yaw;
+            e.angles[1]=a.yaw;e.curstate.angles[1]=a.yaw;e.angles[0]=a.pitch;e.curstate.angles[0]=a.pitch;
         }
         gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e);
     }

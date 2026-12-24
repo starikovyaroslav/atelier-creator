@@ -905,3 +905,42 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
 - Next: native default Tithe route and save + all three new zones, real transitions,
   optional branch, native relay stair, ending; then P4 replay with corrected
   steps and P6 visual/cinematic pass. No claim of finished P5 or 2–4h gameplay.
+
+### P5 real native route, P6/P7 candidate · 24 Dec 01:34 UTC
+
+- Default-entry Tithe replay **PASS** without debug URL after the startup
+  fix: six actual trace-gated actions, two wrong-answer checks, journal and
+  durable bargain choice, checkpoint at Vox. Full report in
+  `hive-v16-test-tithe-retry/report.json` (0 external / JS errors / sockets).
+  The subsequent native test seeded only that previously verified Tithe
+  history, played Vox (including both traversals on the real relay stair,
+  repair sequence, signal and truth report, skipped optional filter),
+  transitioned by the visible button into Verdict, completed both witnesses,
+  stock check and compromise, entered Epilogue and finished. Actual WASM
+  report `hive-v16-test-chain/report.json`, 0 errors/external/sockets. This
+  establishes one native chain and no optional-filter soft-lock, not every
+  branch or a 2–4-hour playtest. Tithe→Vox same-session button and other
+  decisions still needed for final P9.
+- P6 commit `47b02cf`: 12 original MDL fixture plates with readable function
+  labels and solid existing foundations; walking patrols (non-quest actors)
+  and four authored native camera beats with skip/return to actual player
+  hull. Domain/presentation tests PASS, new client WASM compiles; v17
+  candidate needs actual visual and regression replay. Screenshots of
+  v16 demonstrate actual graybox environment, not AAA art.
+- P4 migrated v2 witness route **PASS** with v17, real permit, ration ledger,
+  collision, completion, reload, zero external requests/errors/sockets.
+  Mechanic full route now passed registration and seal after explicit
+  centered queue waypoint; still testing archive, training and final.
+- P7 foundation `cc75348`: original sealed Arrakis basin (BSP 427376 bytes,
+  SHA 097121c0e4a353bb3884aef5e0d7c01d6e518a9722548c41c1ee00e79f8f565c,
+  no leak file), sand/rock normals, original sky textures, two native worm
+  MDLs (body and mouth) and 9-segment arc-length path. Separate Arrakis
+  save, explicit water spend, 4 combinations of route/decision pass domain
+  tests; no combat. In v18 local candidate, integrated separate launcher,
+  native trace adapter, water HUD, observation camera/safe skip and
+  standalone data bootstrap; native SDK rebuilt. Actual browser proof
+  `check_arrakis_browser.mjs` is next. No Sound generation tool available;
+  no new audio created through code. Art, practical performance, all routes,
+  visual consequences and real hardware QA still outstanding.
+- Site remains owner-only v13. New candidates are local until real native
+  validation of their exact bytes; no redistribution of original HL files.

@@ -224,3 +224,13 @@ body.atrium-preview[data-lab-ready="true"] .bottom details{display:none}
 .arrival-skill-name small{display:block;color:#acb4ae;font-size:11px;line-height:1.4}
 .arrival-train{background:#57482c;color:#f6e8c7;border:1px solid #b6975d;border-radius:3px;padding:5px 8px;font:inherit;font-size:12px;cursor:pointer}
 .hive-next-chapter{position:fixed;z-index:30;right:24px;top:75px;border:1px solid #d7b77d;background:#282a23;color:#f4dfab;padding:16px 28px;font-weight:650;box-shadow:0 12px 46px #000a;cursor:pointer}
+.arrakis-story .arrival-dialog{background:#27231ce8;border-color:#bfa277;border-left:3px solid #e2c18a}
+.arrakis-story .arrival-dialog-title{color:#f0d4a3}
+.arrakis-story .arrival-option{border-color:#776b53;background:#40372a;color:#f0e5ce}
+.arrakis-story .arrival-option:hover{border-color:#e2c18a;background:#564530}
+.arrakis-hud{position:fixed;top:72px;left:26px;z-index:12;max-width:320px;color:#ffe5b5;pointer-events:none;text-shadow:0 2px 6px #211d16}
+.arrakis-world{font-size:11px;letter-spacing:.28em;font-weight:700}
+.arrakis-water{margin:12px 0 7px;font-size:22px;letter-spacing:.12em;font-family:ui-monospace,monospace;border-top:1px solid #ead5b0;padding-top:8px}
+.arrakis-goal{font-size:15px;line-height:1.4}
+.arrakis-story .arrival-dialog-layer{background:linear-gradient(transparent,#382918b8)}
+.arrakis-story .arrival-intro-caption{color:#f8daa1;border-color:#b89865}

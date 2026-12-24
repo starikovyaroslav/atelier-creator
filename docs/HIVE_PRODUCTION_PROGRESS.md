@@ -759,3 +759,46 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   hash manifests, publish owner-only candidate if regression passes,
   and proceed to P3 production foundation (repeatable asset pipeline,
   scenes, data/save contracts, independent bootstrap).
+
+
+### P2 v12 regression and P3 checkpoints · 2026-12-24 00:54 UTC
+
+- NPC animation implementation `4503737c0377edcd9f87821054dd6013a449abc5`,
+  exact candidate JS `667d942370475f855ebe9a49f574ff52da777b337dae5409635e805652be5615`,
+  native client `bc7a9b110562a86ae05c9ce755d818b7c8343e62908b079b35b2119fa81c915c`,
+  exporter `9097253642ace06dadfe04925ad5469afb659b75697f2b13e9c05117f1c1023f`.
+  Both fresh native routes **PASS**: witness and legal, gate, archive,
+  native permit and ration ledger/physical solid, Continue, 0 JS
+  errors or sockets. Native moving cargo sequence visited at least
+  3 distinct quarter-cycle frame ranges (witness 22.6, 93.22,
+  158.88, 217.5; legal 20.9, 97.14, 173.35, 252.11).
+  Ivo now walks at 1.18 m/s with explicit native frame phase, reached
+  -6.4 and gestured. The close-up in actual v12 shows relaxed arms;
+  still needs final art/character polish, real PC and subjective review.
+- P3 deterministic artifact manifest `d03e79ad81ce1fa92d22b79b3ac63e3111001966`:
+  four unit tests PASS; v12 exact 266 assets, 39 nested declared
+  hashes verified, 92,278,242 bytes. Archive contains those exact files
+  and only hosting/manifest metadata; no Uplink archive.
+- P3 isolated original-data boot spike
+  `09326b945c0814261d93b9f12a9845dc0168b712`, server compiled,
+  two schema contract tests PASS. Original config/font/model only;
+  no borrowed demo, optional `standalone=1`. Native startup smoke
+  running; not default until fully verified.
+- P3 cinematic contract `8d70216f90956b9208df3a06500702315c330fa8`:
+  native lift scene cue/timing data separated from runtime, three
+  deterministic scene tests PASS (21 arrival tests total); native
+  validation pending. Remain on P3, then P4–P10 as approved.
+- Site candidate v12 exact SHA in source:
+  `08516849f31c8c55717237a33431bfb435573f9f`;
+  prepared archive SHA256 `b8e8838a85a84a59f9be77f801a5c0893ad98ca067bb4c83c173daea0b10a397`.
+  Publication succeeded: deployment `appgdep_6b2c6d3bea5c8191a8765c9d49a59013`; live v12 verified owner-only, zero external visitors.
+- First original-data smoke proved the authored console bitmap, renderer
+  and native client initialize without fetching any external URL, but
+  timed out at the engine menu: our original `valve.rc` did not run
+  `stuffcmds` to execute the command-line map. Missing optional stock
+  sprites/fonts were logged; no claim of map boot. Added `stuffcmds`
+  and removed premature sv_footsteps command (server sets it after
+  initialization). Second smoke running; inspect
+  `hive-standalone-probe2/report.json` and `hive-standalone-probe2.log`
+  in the cloud workspace if retained. Resume with authored bootstrap,
+  not by restoring proprietary demo assets.

@@ -7,7 +7,8 @@ def sh(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def compile(root,compiler,parts=False):
  root=root.resolve();r=json.loads((root/'clean-report.json').read_text())
  clips={a['source']:a for a in r['clips']};assert r['status']=='pass'
- fps=int(clips['Walk_Loop']['fps'])
+ fps=int(clips['Walk_Loop']['fps']);turn='CMU_Turn_90' in clips
+ mapping=[(name,'CMU_Turn_90',0) if name=='turn' and turn else (name,clip,loop) for name,clip,loop in MAPPING]
  qc=['$modelname "worker-weighted.mdl"','$cd "."','$cdtexture "."','$scale 1.0','$origin 0 0 0 90','$boneweights','$bbox -18 -18 0 18 18 66','$cbox -28 -28 0 28 28 72','$eyeposition 0 0 60']
  def unit_path(name):
   dest='goldsrc-units/'+name
@@ -16,17 +17,19 @@ def compile(root,compiler,parts=False):
  if parts:
   for j,part in enumerate(json.loads((root/'parts-report.json').read_text())):qc.append(f'$body "part{j}" "{unit_path(part["file"])}"')
  else:qc.append(f'$body "worker" "{unit_path("worker-reference.glb")}"')
- for name,clip,loop in MAPPING:
+ qc.extend(['$texrendermode "atelier_mat_01.tga" masked','$texrendermode "atelier_mat_02.tga" masked'])
+ for name,clip,loop in mapping:
   a=clips[clip];assert a['fps']==fps
   qc.append(f'$sequence "{name}" "{unit_path('clean/'+a["file"])}" fps {fps}'+(' loop' if loop else ''))
  (root/'worker-weighted.qc').write_text('\n'.join(qc)+'\n')
  result=subprocess.run([str(compiler.resolve()),'worker-weighted.qc'],cwd=root,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
  (root/'compile.log').write_bytes(result.stdout);result.check_returncode()
+ assert b'Error:' not in result.stdout and b'unable to decode' not in result.stdout
  p=root/'worker-weighted.mdl';b=p.read_bytes();i=lambda o:struct.unpack_from('<i',b,o)[0]
  assert b[:4]==b'IDST' and i(4)==10 and i(72)==len(b)
  assert i(136)&0xC0000000==0xC0000000 and 1<i(140)<128 and i(164)==17 and i(172)==1
  seq=[]
- for k,(name,clip,loop) in enumerate(MAPPING):
+ for k,(name,clip,loop) in enumerate(mapping):
   o=i(168)+k*176;n=b[o:o+32].split(b'\0')[0].decode()
   f=struct.unpack_from('<f',b,o+32)[0];frames=i(o+56);duration=(frames-1)/f
   expected=clips[clip]['duration']
@@ -42,12 +45,16 @@ def compile(root,compiler,parts=False):
     r=struct.unpack_from('<4B4b',b,w+v*8);assert 253<=sum(r[:4])<=257 and all(-1<=x<i(140) for x in r[4:]);assert all((x==-1 and weight==0) or x>=0 for x,weight in zip(r[4:],r[:4]))
     weighted+=sum(x>=0 for x in r[4:])>1;total+=1
  assert weighted>total*.1
+ textures=[]
+ for j in range(i(180)):
+  o=i(184)+80*j;name=b[o:o+64].split(b'\0')[0].decode();flags=i(o+64);textures.append({'name':name,'flags':flags,'width':i(o+68),'height':i(o+72)})
+ assert all(any(f'atelier_mat_{n:02d}.tga'==t['name'] and t['flags']&64 for t in textures) for n in (1,2)),textures
  # A human bind pelvis must be roughly 33 units, not 0.93 metres:
  # the latter produced visibly stretched joints in the exact native engine.
  bi=i(144);pelvis=next(bi+j*112 for j in range(i(140)) if b[bi+j*112:bi+j*112+32].split(b'\0')[0]==b'spine05')
  bindPelvisDistance=sum(v*v for v in struct.unpack_from('<3f',b,pelvis+64))**.5
  assert 25<bindPelvisDistance<45,bindPelvisDistance
- result={'status':'pass','mdlSha256':sh(p),'bytes':len(b),'bones':i(140),'sequences':seq,'vertices':total,'multiweightVertices':weighted,'flags':hex(i(136)&0xffffffff),'bindPelvisUnits':bindPelvisDistance,'bodyParts':i(204),'compilerSha256':sh(compiler),'note':'Actual weighted body and source retargeted animations; turn still fallback idle until real turn clip.'}
+ result={'status':'pass','mdlSha256':sh(p),'bytes':len(b),'bones':i(140),'sequences':seq,'vertices':total,'multiweightVertices':weighted,'flags':hex(i(136)&0xffffffff),'bindPelvisUnits':bindPelvisDistance,'bodyParts':i(204),'textures':textures,'compilerSha256':sh(compiler),'turnDuration':clips['CMU_Turn_90']['duration'] if turn else None,'note':'Actual weighted body and source retargeted animations; turn is actual CMU 69_17 quarter-turn' if turn else 'Actual weighted body and source retargeted animations; turn remains idle fallback'}
  (root/'compile-report.json').write_text(json.dumps(result,indent=2));print(json.dumps(result,indent=2))
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('root',type=pathlib.Path);p.add_argument('compiler',type=pathlib.Path);p.add_argument('--parts',action='store_true');a=p.parse_args();compile(a.root,a.compiler,a.parts)

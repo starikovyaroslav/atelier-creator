@@ -12,5 +12,14 @@ export function validateCastBytes(item,bytes,{artCast=false}={}){
   if((flags>>>30)!==3||bones<2||bones>128||seq!==17||groups!==1||item.bytes!==bytes.length||!Number.isFinite(item.stride)||item.stride<.5||item.stride>2.4)throw Error('Неверный взвешенный персонаж');
  }
  const height=(v.getFloat32(108,true)-v.getFloat32(96,true))/36;
- return {weighted,stride:weighted?item.stride:Math.max(.65,Math.min(.96,.8*height/1.8))};
+ const result={weighted,stride:weighted?item.stride:Math.max(.65,Math.min(.96,.8*height/1.8))};
+ if(weighted&&item.turnMotion==='cmu-69-17'){
+  const off=v.getInt32(168,true)+13*176;
+  if(off<244||off+176>bytes.length)throw Error('Неверный указатель анимации поворота');
+  const name=String.fromCharCode(...bytes.slice(off,off+32)).split('\0')[0];
+  const fps=v.getFloat32(off+32,true),frames=v.getInt32(off+56,true),duration=(frames-1)/fps,h=item.turnHeading;
+  if(name!=='turn'||!Number.isFinite(duration)||duration<.5||duration>3||Math.abs(duration-item.turnDuration)>.02||!Array.isArray(h)||h.length!==frames||h.length>120||h[0]!==0||!h.every(x=>Number.isFinite(x)&&Math.abs(x)<=135)||h.at(-1)<65||h.at(-1)>125)throw Error('Неверный реальный клип поворота');
+  result.turn={duration,heading:[...h]};
+ }
+ return result;
 }

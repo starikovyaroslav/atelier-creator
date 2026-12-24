@@ -2,6 +2,7 @@
 // traversed; endpoint capacity is reserved before departure. No teleport on
 // schedule changes, a closed gate or a blocked player.
 import {shiftNode,findShiftPath,sampleShiftSegment} from './shift-vii-navigation.mjs';
+import {advanceRecordedTurn,angleDelta} from './shift-turn-motion.mjs';
 const schedule=(...entries)=>entries.map(([at,node,state])=>({at,node,state}));
 export const SHIFT_NPCS=Object.freeze([
  {id:'clerk',start:'clerk',speed:.95,plan:schedule([0,'clerk','work'],[30,'queue','inspect'],[43,'clerk','work'],[90,'desk-west','wait'],[104,'clerk','work'])},
@@ -22,7 +23,8 @@ const approachYaw=(current,target,dt)=>current+Math.max(-dt*2.4,Math.min(dt*2.4,
 const link=(a,b)=>[a,b].sort().join(':');
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 export class ShiftNpcBrain{
- constructor(specs=SHIFT_NPCS){this.art=specs===SHIFT_ART_NPCS;this.time=0;this.gateOpen=false;this.decision=null;this.memory={};this.rationGranted=false;this.caseReady=false;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:this.art?(stationYaw[s.start]??0):0,speed:0,position:{...shiftNode(s.start)}}));}
+ constructor(specs=SHIFT_NPCS,{turnPolicies={}}={}){this.turnPolicies=turnPolicies??{};this.art=specs===SHIFT_ART_NPCS;this.time=0;this.gateOpen=false;this.decision=null;this.memory={};this.rationGranted=false;this.caseReady=false;this.actors=specs.map(s=>({spec:s,id:s.id,node:s.start,next:null,u:0,state:'wait',frozen:false,yaw:this.art?(stationYaw[s.start]??0):0,speed:0,position:{...shiftNode(s.start)}}));}
+ orient(a,target,dt){return advanceRecordedTurn(a,target,dt,this.art?this.turnPolicies[a.id]:null);}
  setDecision(decision,gateOpen){this.decision=['legal','witness'].includes(decision)?decision:null;this.gateOpen=Boolean(gateOpen);}
  setCaseReady(value){this.caseReady=!!value;}
  setSocial(memory,rationGranted=false){this.memory=memory??{};this.rationGranted=Boolean(rationGranted);}
@@ -34,7 +36,8 @@ export class ShiftNpcBrain{
   if(paused||!Number.isFinite(dt)||dt<=0)return this.snapshot();
   dt=Math.min(.25,dt);this.time+=dt;
   for(const a of this.actors){
-   if(a.frozen){a.state='talk';a.speed=0;if(this.art&&Number.isFinite(a.lookYaw))a.yaw=approachYaw(a.yaw,a.lookYaw,dt);continue;}
+   a.turnClip=null;
+   if(a.frozen){a.state='talk';a.speed=0;if(this.art&&Number.isFinite(a.lookYaw))this.orient(a,a.lookYaw,dt);continue;}
    const desired=this.target(a);
    // When the evidence is complete, the registrar returns to the physical
    // desk instead of making the player chase a scheduled queue inspection.
@@ -45,14 +48,19 @@ export class ShiftNpcBrain{
     const towardFrom=dist(from,desk)+a.u*dist(from,to),towardTo=dist(to,desk)+(1-a.u)*dist(from,to);
     if(towardFrom+.05<towardTo){const old=a.node;a.node=a.next;a.next=old;a.u=1-a.u;}
    }
-   if(a.node==='bench-seat'&&!a.next){if(desired.state==='rest'){if(a.state!=='rest'&&a.state!=='sit-down'){a.state='sit-down';a.transitionUntil=this.time+.8;}if(a.state==='sit-down'&&this.time>=a.transitionUntil)a.state='rest';if(this.art)a.yaw=approachYaw(a.yaw,stationYaw['bench-seat'],dt);a.speed=0;continue;}if(a.state==='rest'||a.state==='sit-down'){a.state='rise';a.transitionUntil=this.time+.8;}if(a.state==='rise'&&this.time<a.transitionUntil){a.speed=0;continue;}}
+   if(a.node==='bench-seat'&&!a.next){if(desired.state==='rest'){if(a.state!=='rest'&&a.state!=='sit-down'){a.state='sit-down';a.transitionUntil=this.time+.8;}if(a.state==='sit-down'&&this.time>=a.transitionUntil)a.state='rest';if(this.art)this.orient(a,stationYaw['bench-seat'],dt);a.speed=0;continue;}if(a.state==='rest'||a.state==='sit-down'){a.state='rise';a.transitionUntil=this.time+.8;}if(a.state==='rise'&&this.time<a.transitionUntil){a.speed=0;continue;}}
    if(!a.next){
-    if(a.node===desired.node){a.state=desired.state;a.speed=0;if(this.art&&Number.isFinite(stationYaw[a.node]))a.yaw=approachYaw(a.yaw,stationYaw[a.node],dt);continue;}
+    if(a.node===desired.node){a.state=desired.state;a.speed=0;if(this.art&&Number.isFinite(stationYaw[a.node]))this.orient(a,stationYaw[a.node],dt);continue;}
     const blocked=this.actors.filter(b=>b!==a&&b.node!==a.node&&this.occupied(b.node,a)>=shiftNode(b.node).capacity).map(b=>b.node);
     const route=findShiftPath(a.node,desired.node,{gateOpen:this.gateOpen,blocked});
     const to=route?.[1];if(!to||this.occupied(to,a)>=shiftNode(to).capacity||this.edgeUsed(a.node,to,a)){a.state='wait-safe';a.speed=0;continue;}
     a.next=to;a.u=0;
    }
+   if(this.art&&this.turnPolicies[a.id]&&a.u<.0001){
+    const heading=sampleShiftSegment(a.node,a.next,0).yaw;
+    if(a.recordedTurn||Math.abs(angleDelta(heading,a.yaw))>=.32){a.speed=0;a.state='turning';this.orient(a,heading,dt);continue;}
+   }
+   a.recordedTurn=null;
    const from=shiftNode(a.node),to=shiftNode(a.next),delta=dt*a.spec.speed/Math.max(.01,dist(from,to)),next=Math.min(1,a.u+delta),p=sampleShiftSegment(a.node,a.next,next);
    const blockedByPlayer=player&&Math.abs(player.y-p.y)<.55&&Math.hypot(player.x-p.x,player.z-p.z)<.7;
    const blockedByActor=this.actors.some(b=>b!==a&&Math.abs(b.position.y-p.y)<.55&&Math.hypot(b.position.x-p.x,b.position.z-p.z)<.55);
@@ -62,5 +70,5 @@ export class ShiftNpcBrain{
   }
   return this.snapshot();
  }
- snapshot(){return this.actors.map(a=>({id:a.id,node:a.node,next:a.next,x:a.position.x,y:a.position.y,z:a.position.z,yaw:a.yaw,state:a.state,sequence:a.speed>0?1:['talk','work','inspect','relieved','serve','served'].includes(a.state)?3:0,speed:a.speed}));}
+ snapshot(){return this.actors.map(a=>({id:a.id,node:a.node,next:a.next,x:a.position.x,y:a.position.y,z:a.position.z,yaw:a.yaw,state:a.state,sequence:a.speed>0?1:['talk','work','inspect','relieved','serve','served'].includes(a.state)?3:0,speed:a.speed,...(a.turnClip?{turn:{...a.turnClip}}:{})}));}
 }

@@ -8,7 +8,7 @@ import layout from './shift-vii-layout.json' with {type:'json'};
 const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
 const fmt=n=>Number(n).toFixed(3);
 export async function playShiftIntro(engine,canvas,{reduced=false,resume=false,artCast=false,readBytes=null}={}){
- const body=document.body,command=c=>engine.em.command(c),castStyles={clerk:'shift-clerk',worker:'shift-ivo','queue-witness':'shift-witness',engineer:'shift-rem',guard:'shift-guard','queue-resident':'shift-resident','ration-keeper':'shift-ration'},roster=actorRoster(layout).map(a=>artCast?[castStyles[a[5]],...a.slice(1)]:a),models=new Map(),clocks=new Map(),strides=new Map(),lastYaws=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';
+ const body=document.body,command=c=>engine.em.command(c),castStyles={clerk:'shift-clerk',worker:'shift-ivo','queue-witness':'shift-witness',engineer:'shift-rem',guard:'shift-guard','queue-resident':'shift-resident','ration-keeper':'shift-ration'},roster=actorRoster(layout).map(a=>artCast?[castStyles[a[5]],...a.slice(1)]:a),models=new Map(),clocks=new Map(),strides=new Map(),turnPolicies={},lastYaws=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';
  const release=()=>{command('hive_arrival_look 0');for(const c of RELEASE_NATIVE_MOVEMENT)command(c);if(document.pointerLockElement)document.exitPointerLock();};
  release();
  const base=artCast?'/xash/shift/cast/':'/xash/avatars/';
@@ -25,13 +25,13 @@ export async function playShiftIntro(engine,canvas,{reduced=false,resume=false,a
    const policy=validateCastBytes(item,bytes,{artCast});
    return{style,item,bytes,policy};
   }));
-  for(const {style,item,bytes,policy} of loaded){fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);if(artCast){strides.set(style,policy.stride);if(policy.weighted)body.dataset.shiftWeightedCast=(body.dataset.shiftWeightedCast||'')+style+':'+policy.stride+';';}}
+  for(const {style,item,bytes,policy} of loaded){fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);if(artCast){strides.set(style,policy.stride);if(policy.turn){const actor=roster.find(a=>a[0]===style);turnPolicies[actor[5]]=policy.turn;}if(policy.weighted)body.dataset.shiftWeightedCast=(body.dataset.shiftWeightedCast||'')+style+':'+policy.stride+';';}}
  }
 
  function draw(sample,t){
   command('hive_begin');
   for(const [slot,[style,,,,,id]] of roster.entries()){
-   const a={...sample.actors[id]};if(artCast){a.stride=strides.get(style);const prev=lastYaws.get(id),turn=prev!==undefined&&Math.abs(Math.atan2(Math.sin(a.yaw-prev),Math.cos(a.yaw-prev)))>.18;lastYaws.set(id,a.yaw);if(a.state==='work'||a.state==='inspect'||a.state==='serve')a.sequence=11;else if(a.state==='talk')a.sequence=12;else if(a.state==='sit-down')a.sequence=16;else if(a.state==='rest'&&id==='queue-resident')a.sequence=14;else if(a.state==='rise')a.sequence=15;else if(a.sequence===0&&turn)a.sequence=13;}const clock=actorAnimation(id,a,t/1000,clocks.get(id));if(artCast&&[15,16].includes(a.sequence))clock.phase=Math.min(.999,((clocks.get(id)?.sequence===a.sequence?clocks.get(id).phase:0)+Math.max(0,Math.min(.35,t/1000-(clocks.get(id)?.seconds??t/1000)))/.8));clocks.set(id,clock);
+   const a={...sample.actors[id]};if(artCast){a.stride=strides.get(style);const prev=lastYaws.get(id),turn=prev!==undefined&&Math.abs(Math.atan2(Math.sin(a.yaw-prev),Math.cos(a.yaw-prev)))>.18;lastYaws.set(id,a.yaw);if(a.turn&&turnPolicies[id]&&a.speed===0)a.sequence=13;else if(a.state==='work'||a.state==='inspect'||a.state==='serve')a.sequence=11;else if(a.state==='talk')a.sequence=12;else if(a.state==='sit-down')a.sequence=16;else if(a.state==='rest'&&id==='queue-resident')a.sequence=14;else if(a.state==='rise')a.sequence=15;else if(a.sequence===0&&turn)a.sequence=13;}const clock=actorAnimation(id,a,t/1000,clocks.get(id));if(artCast&&a.sequence===13&&a.turn&&turnPolicies[id]){clock.phase=Math.max(0,Math.min(.999,a.turn.phase));clock.rate=0;}if(artCast&&[15,16].includes(a.sequence))clock.phase=Math.min(.999,((clocks.get(id)?.sequence===a.sequence?clocks.get(id).phase:0)+Math.max(0,Math.min(.35,t/1000-(clocks.get(id)?.seconds??t/1000)))/.8));clocks.set(id,clock);
    command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-(artCast?270:180)),a.sequence,fmt(clock.phase),fmt(clock.rate)].join(' '));
   }
   if(sample.view){command('hive_camera '+sample.view.map(fmt).join(' '));command('hive_commit');}else command('hive_native_commit');
@@ -63,5 +63,5 @@ export async function playShiftIntro(engine,canvas,{reduced=false,resume=false,a
   canvas.removeEventListener('mousedown',mouseGate,true);document.removeEventListener('pointerlockchange',keepUnlocked);if(overlay.open)overlay.close();overlay.remove();body.classList.remove('arrival-intro-active');
   body.dataset.shiftIntro=outcome;body.dataset.shiftIntroGoal=final.goal;document.getElementById('status').textContent=final.goal;
  }
- body.dataset.shiftCastArt=String(artCast);return {outcome,draw,artCast};
+ body.dataset.shiftCastArt=String(artCast);return {outcome,draw,artCast,turnPolicies};
 }

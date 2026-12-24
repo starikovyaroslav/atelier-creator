@@ -2,25 +2,116 @@
 Blender's original mesh/weight decimation, existing retarget action GLBs unchanged.
 The native engine has per-submodel vertex limits and a separate WASM memory envelope.
 """
-import bpy,sys,pathlib,json
-P=pathlib.Path(sys.argv[-1]);O=P/'parts';O.mkdir(exist_ok=True)
+import bpy,sys,pathlib,json,bmesh
+from mathutils import Matrix
+from mathutils.bvhtree import BVHTree
+from mathutils.kdtree import KDTree
+P=pathlib.Path(sys.argv[-1]);quality='--quality' in sys.argv[sys.argv.index('--')+1:];O=P/'parts';O.mkdir(exist_ok=True)
 bpy.ops.wm.open_mainfile(filepath=str((P/'worker-rig.blend').resolve()))
 t=bpy.data.objects['AtelierWorkerRig'];m=bpy.data.objects['AtelierWorkerWeighted']
 for ob in list(bpy.context.scene.objects):
  if ob not in (t,m):bpy.data.objects.remove(ob,do_unlink=True)
 t.animation_data_clear()
+for pb in t.pose.bones:pb.matrix_basis=Matrix.Identity(4)
+bpy.context.view_layer.update()
 for img in bpy.data.images:
- if img.size[0]>256 or img.size[1]>256:
-  w,h=img.size;factor=min(256/w,256/h);img.scale(round(w*factor),round(h*factor))
+ cap=512 if quality and any(n in img.name for n in ('atelier_mat_00','atelier_mat_03')) else 256
+ if img.size[0]>cap or img.size[1]>cap:
+  w,h=img.size;factor=min(cap/w,cap/h);img.scale(round(w*factor),round(h*factor))
   img.pack()
 bpy.ops.object.select_all(action='DESELECT');m.select_set(True);bpy.context.view_layer.objects.active=m
 bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.mesh.separate(type='MATERIAL');bpy.ops.object.mode_set(mode='OBJECT')
-parts=[] 
+# Optional higher-quality native skin: preserve garment topology at the
+# seams, remove actual hidden skin from geometry using Blender's existing
+# nearest-surface BVH, not body-region guesses or handpainted weights.
+def material_name(o):
+ used={p.material_index for p in o.data.polygons}
+ assert len(used)==1
+ return o.material_slots[used.pop()].material.name
+def body_occluder(mesh):
+ bm=bmesh.new();bm.from_mesh(mesh.data);bmesh.ops.remove_doubles(bm,verts=list(bm.verts),dist=.0001)
+ bm.normal_update();bm.verts.ensure_lookup_table();bm.faces.ensure_lookup_table()
+ for i,v in enumerate(bm.verts):v.index=i
+ vs=[v.co.copy() for v in bm.verts]
+ fs=[[v.index for v in f.verts] for f in bm.faces]
+ tree=BVHTree.FromPolygons(vs,fs,all_triangles=False)
+ boundary=[v.co.copy() for v in bm.verts if any(e.is_boundary for e in v.link_edges)]
+ kd=KDTree(max(1,len(boundary)))
+ for i,co in enumerate(boundary):kd.insert(co,i)
+ if not boundary:kd.insert((100,100,100),0)
+ kd.balance();bm.free()
+ return tree,kd
+def inside_body(v,trees):
+ for tree,boundary in trees:
+  near,norm,face,distance=tree.find_nearest(v,.095)
+  if near is None:continue
+  if (v-near).dot(norm)>.004:continue
+  if boundary.find(near)[2]<.023:continue
+  return True
+ return False
+parts=[];quality_details={}
+if quality:
+ meshes=[o for o in bpy.context.scene.objects if o.type=='MESH']
+ body=next(o for o in meshes if material_name(o)=='atelier_mat_00')
+ clothes=[o for o in meshes if material_name(o) in ('atelier_mat_03','atelier_mat_04')]
+ trees=[body_occluder(o) for o in clothes]
+ bm=bmesh.new();bm.from_mesh(body.data)
+ covered={v:inside_body(v.co,trees) for v in bm.verts}
+ hide=[f for f in bm.faces if all(covered[v] for v in f.verts) or(sum(covered[v] for v in f.verts)>=2 and inside_body(f.calc_center_median(),trees))]
+ quality_details['removedOccultedBodyFaces']=len(hide)
+ bmesh.ops.delete(bm,geom=hide,context='FACES')
+ unused=[v for v in bm.verts if not v.link_faces]
+ if unused:bmesh.ops.delete(bm,geom=unused,context='VERTS')
+ bm.to_mesh(body.data);bm.free();body.data.update()
+ # Actual hiveWorker garment has a distinct inner shirt component and
+ # outer overalls/bib and strap components. Preserve UV-tied geometry,
+ # detect connected parts across welded UV seams, remove only physically
+ # occluded inner shirt faces and restore clearance of the outer bib.
+ for ob in clothes:
+  if material_name(ob)!='atelier_mat_03':continue
+  data=ob.data
+  keys=[tuple(round(x,5) for x in v.co) for v in data.vertices]
+  vertex_faces={}
+  for p in data.polygons:
+   for v in p.vertices:vertex_faces.setdefault(keys[v],set()).add(p.index)
+  rem=set(range(len(data.polygons)));components=[]
+  while rem:
+   n=rem.pop();group={n};stack=[n]
+   while stack:
+    f=stack.pop()
+    for v in data.polygons[f].vertices:
+     for face in vertex_faces[keys[v]]:
+      if face in rem:rem.remove(face);group.add(face);stack.append(face)
+   components.append(group)
+  components.sort(key=len,reverse=True)
+  assert len(components)>2 and len(components[1])>800
+  outer,shirt=components[0],components[1]
+  # Excluding unrelated button components from the occlusion shell.
+  exterior=outer.union(*(c for c in components[2:] if len(c)>=35))
+  b=bpy.data.meshes.new('QA garment occlusion surface')
+  b.from_pydata([v.co.copy() for v in data.vertices],[],[tuple(data.polygons[i].vertices) for i in exterior]);b.update()
+  temp=bpy.data.objects.new('QA garment occlusion surface',b)
+  trees=[body_occluder(temp)];bpy.data.objects.remove(temp,do_unlink=True);bpy.data.meshes.remove(b)
+  innerbad=[]
+  for i in shirt:
+   f=data.polygons[i]
+   if all(inside_body(data.vertices[v].co,trees) for v in f.vertices) and inside_body(f.center,trees):innerbad.append(i)
+  # Actual outer bib / straps get 12mm breathing space at upper torso
+  # and 4mm elsewhere; inner shirt remains unchanged.
+  ids={v for i in exterior for v in data.polygons[i].vertices}
+  for i in ids:
+   v=data.vertices[i];v.co+=v.normal*(.012 if v.co.z>1.06 else .004)
+  data.update()
+  bm=bmesh.new();bm.from_mesh(data);bm.faces.ensure_lookup_table()
+  bmesh.ops.delete(bm,geom=[bm.faces[i] for i in innerbad],context='FACES')
+  bm.to_mesh(data);bm.free();data.update()
+  quality_details.update(garmentComponents=[len(c) for c in components],removedOccludedShirtFaces=len(innerbad),outerChestClearanceMeters=.012)
 for j,mesh in enumerate(sorted([x for x in bpy.context.scene.objects if x.type=='MESH'],key=lambda x:x.name)):
  bpy.ops.object.select_all(action='DESELECT');mesh.select_set(True);bpy.context.view_layer.objects.active=mesh
  # Keep silhouette and UVs, avoid exceeding native per-part resource budget.
- if len(mesh.data.polygons)>2500:
-  dec=mesh.modifiers.new('Bounded Studio mesh','DECIMATE');dec.ratio=2500/len(mesh.data.polygons);bpy.ops.object.modifier_apply(modifier=dec.name)
+ limit=({'atelier_mat_00':4400,'atelier_mat_03':4200}.get(material_name(mesh),2500) if quality else 2500)
+ if len(mesh.data.polygons)>limit:
+  dec=mesh.modifiers.new('Bounded Studio mesh','DECIMATE');dec.ratio=limit/len(mesh.data.polygons);bpy.ops.object.modifier_apply(modifier=dec.name)
  # The original mask must stay associated with each part.
  for slot in reversed(range(len(mesh.material_slots))):
   if not any(p.material_index==slot for p in mesh.data.polygons):
@@ -36,5 +127,6 @@ for j,mesh in enumerate(sorted([x for x in bpy.context.scene.objects if x.type==
  f=O/f'body-{j}.glb'
  bpy.ops.export_scene.gltf(filepath=str(f.resolve()),export_format='GLB',use_selection=True,export_animations=False,export_skins=True,export_image_format='AUTO')
  parts.append({'file':str(f.relative_to(P)),'vertices':len(mesh.data.vertices),'triangles':len(mesh.data.polygons)})
-print(parts)
+print('QA',quality_details,parts)
+(P/'parts-quality.json').write_text(json.dumps({'quality':quality,'details':quality_details,'parts':parts},indent=2))
 (P/'parts-report.json').write_text(json.dumps(parts,indent=2))

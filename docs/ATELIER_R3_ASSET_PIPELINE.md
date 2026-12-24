@@ -285,3 +285,45 @@ deck with no wedge and visible panel structure. Verified three native
 screenshots (entry, plaza, shrine) and physical approach via keyboard;
 original source texture is unchanged. Art quality remains OPEN despite
 meaningful lore and material improvements. No release.
+
+### Recorded turn and cloth-stack work (native prototype)
+Quaternius UAL2 Standard was retrieved from the author's OpenGameArt
+upload, archive SHA ec0e40d6d78fe9aaad59e322f40865a8675c22f0745e291622e54520391a9217,
+bundled CC0 license, exact GLB SHA
+0815dd05531cae9bc313fc9c0ba81330bc72f8e19ec45f73738e74ddc5796a43.
+The free edition contains useful new idle/gesture/carry actions, but no
+turn-in-place clip. For a real turn use CMU Graphics Lab take 69_17:
+[CMU dataset terms](https://mocap.cs.cmu.edu/) (use in products allowed,
+no resale of the raw data); [cgspeed BVH conversion](https://sites.google.com/a/cgspeed.com/cgspeed/motion-capture/the-motionbuilder-friendly-bvh-conversion-release-of-cmus-motion-capture-database).
+Public mirror Shriinivas/cmubvh Sequence-060-075/69/Data/69_17.zip
+blob fb4768e19c63f63373cb7de1455b96a959929439 / SHA256
+c159fdf3a7bb32663fffe7840928ab22d48335727d013ead10bc10579fb3eb14.
+File contains the actual 120Hz recording of repeated 90° turns. At 24
+fps, sampled frames 15–57 yield a 1.75s recorded left quarter-turn,
+97.308° measured shoulder heading in actual retarget. Reuse the existing
+Blender retarget add-on and clip samples, remove captured heading from
+root while retaining foot lift and pose, native yaw follows sampled
+heading so the model doesn't rotate twice. Right turn uses reversed
+captured motion. Do not distribute raw BVH in repository.
+
+Quality pass keeps more original body and garment geometry in separate
+bounded Studio parts. Actual Blender BVH removal of 102 occluded skin
+faces, preserve garment topology and mesh weights, eye/hair masks
+explicitly enabled using upstream QC texrendermode, 512px skin/garment,
+original tiny numbered duty emblem, actual separated overalls and inner
+shirt layers (19 covered shirt faces removed and .012m outer bib
+clearance). Not a brand-new character. Visual costume intersection/face
+quality still needs iteration.
+
+Actual native first real recorded turn model
+ffcf0c759692fc11a3a6650d7818d6060af3604728872999e24e5ccf710849e0,
+report 2be060a9340d0abb4c3df2e9b6a6317afa2fa12e567680c38cd3b18cf387df66.
+Native sequence 13 then walk 1, real schedule and actual captured frames,
+position unchanged during turning, native body moves. Second layer model
+7ac0e410bc7e860070d088b39e42175b2a81afecb7deaa1889c73fd6aab6c21f
+also loaded and rendered, screenshots still require human quality review.
+Controller checks exact native turn name, duration and measured source
+curve; stationary turn ends before path traversal; old cast and
+non-art behavior remain unchanged. 15 related deterministic route/brain/
+intro/interaction and cast/turn tests pass. Full cast scale-out and
+visual motion signoff remain OPEN.

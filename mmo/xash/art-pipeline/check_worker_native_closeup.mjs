@@ -18,6 +18,12 @@ try{
  const initial=await snap();console.log('initial',JSON.stringify(initial));await p.screenshot({path:out+'/native-closeup.png',timeout:60000});
  // Capture actual schedule movement rather than injected pose/handmade clip.
  const frames=[initial];
+ if(process.env.HIVE_CHECK_TURN==='1'){
+  await p.waitForFunction(()=>{const s=JSON.parse(document.body.dataset.shiftNpcSnapshot||'[]').find(x=>x.id==='worker');return !!s?.turn&&JSON.parse(document.body.dataset.shiftNpcNative||'{}')['1']?.sequence===13;},{},{timeout:120000});
+  frames.push(await snap());await p.screenshot({path:out+'/turn.png',timeout:60000});
+  await p.waitForFunction(()=>JSON.parse(document.body.dataset.shiftNpcNative||'{}')['1']?.sequence===1,{},{timeout:30000});
+  frames.push(await snap());await p.screenshot({path:out+'/walk.png',timeout:60000});
+ }
  for(let i=0;i<5;i++){await p.waitForTimeout(3000);frames.push(await snap());await p.screenshot({path:out+'/native-'+(i+1)+'.png',timeout:40000});}
  assert(events.some(t=>t.includes('HIVE_ACTOR_LOADED models/hive/'+model+'.mdl')));assert(events.some(t=>/HIVE_NPC_RENDER 1 .* 1$/.test(t)));assert.deepEqual(errors,[]);
  await writeFile(out+'/report.json',JSON.stringify({status:'pass',model,frames,errors,events,scope:'native QA-only spawn; no appearance claim until human review'},null,2));

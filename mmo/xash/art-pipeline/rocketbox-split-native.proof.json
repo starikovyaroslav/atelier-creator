@@ -1,0 +1,25 @@
+{
+  "scope": "Real Xash/WASM gallery entity-only guard fixture, original Rocketbox uniform; not final theme or walk proof",
+  "status": "pass",
+  "modelSha256": "5a44980072f8e8d842c704e5a2f1a6c7a5dbaa0af40988c7311c87a0c6526e34",
+  "fixtureBspSha256": "1b4ec3dc608f24c32d4186eb4c5cb3118f4e58a3bb4c4e710053a945caa9426c",
+  "reportSha256": "e0cd3b7860eb16eeeeae1d1fb9ffc11e558553295147110bd805b27ad9bb4506",
+  "positions": [
+    2.1888959390749405,
+    2.1888959390749405,
+    2.1888959390749405
+  ],
+  "sequence": [
+    0,
+    0,
+    0
+  ],
+  "shots": {
+    "frame-2.png": "cd39e346fe31c546ce9fbc521069f7e4c274512c3867aac4e182d4ca596c1fbb",
+    "frame-1.png": "ba7aaf84a62edf3c73c3b8bc5b4a4bd184104b48f8683c46de51feb305848167",
+    "frame-0.png": "c32842cdc0792dc258f5806e5b1cba232ef14062ec5ffe748fe7dc44c17f4454"
+  },
+  "nativeStatus": "pass",
+  "visualStatus": "coherent idle shell, thematic styling and locomotion pending",
+  "visualFinding": "Actual in-game image shows intact arms, legs, respirator and uniform, no former shredded skin/coat. Current firefighter styling does not pass Hive role art. Need movement close-up, role-specific grime and redesign, actual route re-test."
+}

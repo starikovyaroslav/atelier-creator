@@ -1,0 +1,38 @@
+[
+  {
+    "file": "parts/m135_opacity.glb",
+    "material": "m135_opacity",
+    "vertices": 237,
+    "triangles": 366
+  },
+  {
+    "file": "parts/m135_body.glb",
+    "material": "m135_body",
+    "vertices": 2802,
+    "triangles": 5508
+  },
+  {
+    "file": "parts/m135_head.glb",
+    "material": "m135_head",
+    "vertices": 1557,
+    "triangles": 3052
+  },
+  {
+    "file": "parts/m135_mask.glb",
+    "material": "m135_mask",
+    "vertices": 893,
+    "triangles": 1776
+  },
+  {
+    "file": "parts/m135_helmet.glb",
+    "material": "m135_helmet",
+    "vertices": 1164,
+    "triangles": 2279
+  },
+  {
+    "file": "parts/m135_flashlight.glb",
+    "material": "m135_flashlight",
+    "vertices": 116,
+    "triangles": 216
+  }
+]

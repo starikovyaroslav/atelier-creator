@@ -1,0 +1,7 @@
+{
+  "status": "failed-native-compatibility",
+  "modelSha256": "2925eaf8d1d79b0a9097d33eafde9d6475ddf70e284df4af7653847f39526e78",
+  "fixtureBspSha256": "1b4ec3dc608f24c32d4186eb4c5cb3118f4e58a3bb4c4e710053a945caa9426c",
+  "observation": "All manifest-listed cast assets HTTP 200. Playwright Target crashed while checking native load. No screenshot or completed native sequence witness. Root cause not yet isolated.",
+  "next": "Retain exact 13197 triangles and split into six original material body parts, separately re-test native."
+}

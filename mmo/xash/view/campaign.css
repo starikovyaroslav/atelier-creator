@@ -294,3 +294,20 @@ body.shift-intro-loading .arrival-skip{pointer-events:auto;z-index:100}
 .shift-consequence-overlay::backdrop{background:linear-gradient(transparent 60%,#05080c70)}
 .shift-consequence-overlay .arrival-intro-caption{position:static;transform:none;margin:0 0 10px;text-align:center;font-size:clamp(16px,1.2vw,22px);line-height:1.45}
 .shift-consequence-overlay .arrival-skip{position:static;display:block;margin-left:auto}
+/* R4.04 opt-in desktop presentation, no mock game view. */
+body.shift-production #launch{background:radial-gradient(ellipse at 73% 25%,#34413f55,transparent 55%),linear-gradient(118deg,#080e12 0%,#111b21 65%,#090d10 100%);justify-content:flex-start;padding:clamp(28px,8vw,120px)}
+body.shift-production #launch .panel{width:min(520px,94vw);max-width:100%;border:0;border-left:2px solid #9b855b;background:#10181ce8;box-shadow:none;border-radius:0;padding:clamp(22px,3vw,42px);max-height:calc(100vh - 48px);overflow:auto}
+body.shift-production #launch h1{font:750 clamp(60px,8vw,112px)/.95 system-ui,sans-serif;letter-spacing:.05em;color:#f1dfb8;margin:18px 0 0}
+.shift-title-sub{font:500 clamp(17px,2vw,24px) system-ui;letter-spacing:.22em;color:#bca778;margin:10px 0 22px}
+.shift-title-save{font-size:12px;color:#a9c9c5;border-top:1px solid #786e54;padding-top:10px}
+body.shift-production #demo.primary{width:100%;background:#d3b47a;color:#101619;font-weight:680;padding:14px 18px;text-align:left;border:1px solid #eadbaa;border-radius:0}
+.shift-title-actions{display:grid;gap:6px;margin-top:8px}
+.shift-title-actions .shift-secondary{display:block;text-align:left;border-radius:0;border:1px solid #67716c;background:#172128;color:#dfdcd0;padding:10px 14px}
+.shift-title-dialog{width:min(540px,94vw);max-height:85vh;overflow:auto;background:#172126;color:#e8e3d7;border:1px solid #8e7b52;padding:24px}
+.shift-title-dialog::backdrop{background:#060b0ed9}
+body.shift-production .arrival-hud{top:60px;max-width:min(390px,34vw);border-left:2px solid #bca778;padding:9px 14px;background:linear-gradient(90deg,#0a1117da,transparent);filter:none}
+body.shift-production .arrival-goal{font-size:clamp(15px,1.15vw,20px);line-height:1.4;color:#f6eddd}
+body.shift-production .arrival-save{font-size:10px;letter-spacing:.09em;color:#a3bcb8}
+body.shift-production .fps-use{border:0;border-bottom:1px solid #c8af75;background:#0b131bdc;letter-spacing:.04em;padding:8px 12px}
+body.shift-production .shift-quick-toast{border-radius:0;bottom:14%}
+@media(max-width:720px){body.shift-production #launch{padding:18px;justify-content:center}body.shift-production .arrival-hud{max-width:75vw;top:56px}.shift-title-sub{margin:6px 0 12px}}

@@ -6,7 +6,7 @@ import {movementSettingsControls} from './native-movement-profile.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 export function shiftGoal(state,options,gateNative){
  const used=state.used??{},ids=new Set(options.map(o=>o.id));
- if(state.finished)return 'Смена завершена. Ваши решения сохранены.';
+ if(state.finished)return 'Смена завершена. Решения сохранены. Esc — меню и новая смена.';
  if(state.decision)return used.ration?'Пройдите к выходу из сектора.':gateNative?'Пройдите через ворота к окну пайка.':'Ожидайте открытия прохода.';
  if(!used.accept)return 'Получите временный наряд у регистратора.';
  if(ids.has('legal')||ids.has('witness'))return 'Предъявите собранные сведения регистратору. Можно продолжить сверку перед решением.';

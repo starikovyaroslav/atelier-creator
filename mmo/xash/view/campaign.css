@@ -372,3 +372,20 @@ body.shift-player-launch #launch .panel .shift-launch-keys{font-size:12px;line-h
 .shift-journal-open>.arrival-close{position:sticky;bottom:0;background:#1d292d;box-shadow:0 -4px 8px #111b20bb}
 @media(max-height:620px){.shift-journal-open{padding:14px}.shift-journal-open .arrival-dialog-title{margin:0 0 4px}.shift-journal-open .arrival-dialog-text{margin:4px 0 8px}.shift-journal-open .shift-evidence-records{max-height:35vh}.shift-journal-open .shift-map-panel svg{height:clamp(190px,42vh,260px)}}
 @media(max-width:580px){.shift-journal-open .shift-evidence-journal{grid-template-columns:1fr;grid-template-areas:'map' 'records' 'status' 'hints';gap:9px}.shift-journal-open .shift-evidence-records{max-height:28vh}.shift-journal-open .shift-map-panel svg{height:clamp(210px,42vh,320px)}}
+
+/* Normal player replay: secondary controls must not compete with start. */
+.shift-replay-actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.shift-replay-actions .shift-secondary{flex:1 1 11rem;background:#182327;border:1px solid #738079;color:#eee0c2;padding:8px 10px;font-size:13px;font-weight:600}
+.shift-replay-dialog{box-sizing:border-box}
+.shift-replay-dialog .shift-slot-list{max-height:42vh;overflow:auto}
+.shift-replay-dialog .arrival-option{text-align:left}
+.shift-replay-dialog .arrival-close{margin-top:8px}
+.shift-replay-dialog p[role=status]{min-height:1em}
+.shift-skill-row{display:grid;gap:2px;margin:8px 0}
+.shift-skill-row .shift-map-note{margin:0 6px}
+@media(max-height:500px){body.shift-player-launch .arrival-origin-label{margin:8px 0 4px;gap:3px}body.shift-player-launch .arrival-origin-label select{min-height:32px;padding:4px 8px}body.shift-player-launch .shift-replay-actions{margin:4px 0;gap:5px}}
+
+body.shift-player-launch #launch .panel{max-height:calc(100vh - 24px);overflow:auto}
+body.shift-player-launch #launch .panel .shift-replay-summary{font-size:12px;line-height:1.35;color:#e3c88f;border-top:1px solid #61706b;padding-top:6px;margin:6px 0 2px}
+.shift-skill-row:focus-visible{outline:2px solid #d2b579;outline-offset:3px}
+.shift-training-confirmed{margin:4px 6px;color:#edce90;font-size:13px;font-weight:600;line-height:1.45}

@@ -71,7 +71,7 @@
 | R2.04 | M | Quick interaction: привет/вопрос/ответ на поступок без модального экрана, обычный NPC продолжает дело | 2.02/2.03 | [x] Six native F replies (clerk/worker/queue resident/witness/guard/engineer), pointer lock retained, zero progression on quick talk. Seven roles, witnessed choice/cooldown/retry unit tests. |
 | R2.05 | L | NPC dialogue director для важных сцен: camera focus и взгляд/turn, компактные choices, история фактов | 2.03/2.04 | [x] Three native authored role conversations, eye anchor unchanged, skip focus without choosing reward, actor freeze, readable lower choices, reduced-motion/Esc support. Native captures; final art R3. |
 | R2.06 | L | World consequence projections: Иво получает/не получает паёк; очередь/guard реагируют; ворота/объекты/следующая услуга | 2.03/R1.09 | [x] Native both outcomes gate + Ivo waiting/admitted, distinct actual ration indicator MDL “ИВО — УДЕРЖАН” / “ДВА ПАЙКА”, journal/player outcomes, reload retained. Two full actual routes and captures. |
-| R2.07 | M | Native actor perf/regression: 6–8 активных и дальние NPC, state transition, bounded memory | 2.01–2.06 | 2 min idle/walk/work/talk/recovery; нет повторного reward, провалов кадров из-за unbounded list, target reachable. |
+| R2.07 | M | Native actor perf/regression: 6–8 активных и дальние NPC, state transition, bounded memory | 2.01–2.06 | [x] 120.09 s native final district, 7 actors / 9 states / 1,533 submitted samples, F retry no extra reward, min separation 0.566m; bounded heap coarse sample unchanged. Software headless ~39ms avg, no hardware GPU claim; actual GPU R5. |
 
 ## R3 — арт, анимация, карта и свет Улья
 

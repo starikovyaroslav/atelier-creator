@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stage verified derived Studio cast into an isolated native candidate.
-No upload/publication. Requires seven compiled role output directories.
+No upload/publication. Defaults to seven roles; an explicit subset preserves verified unaffected models.
 """
 import argparse, hashlib, json, pathlib, shutil, statistics
 
@@ -10,13 +10,20 @@ def write(path, body): path.write_text(json.dumps(body, ensure_ascii=False, inde
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('candidate',type=pathlib.Path); p.add_argument('cast_build',type=pathlib.Path)
+    p.add_argument('--roles',nargs='+',help='Explicit verified subset; preserve all other roles')
     opts=p.parse_args(); root=opts.candidate
     cast=root/'xash/shift/cast'; manifest=cast/'manifest.json'
     roster=read(manifest); proof=[]
     assert len(roster)==8 and len({r['style'] for r in roster})==8
+    available={r['style'] for r in roster if r['style']!='default'}
+    roles=set(opts.roles) if opts.roles else available
+    assert roles and roles<=available and (not opts.roles or len(roles)==len(opts.roles))
+    for existing in roster:
+        path=cast/existing['file']
+        assert path.is_file() and path.stat().st_size==existing['bytes'] and sha(path)==existing['sha'], f'Unverified existing role {existing["style"]}'
     for i,old in enumerate(roster):
         role=old['style']
-        if role=='default': continue
+        if role not in roles: continue
         source=opts.cast_build/role
         compiled=read(source/'compile-report.json')
         clean=read(source/'clean-report.json')

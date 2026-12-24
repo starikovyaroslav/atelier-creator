@@ -149,3 +149,18 @@ For full witness/legal regression, `check_shift_npc_ending_browser.mjs`
 now accepts optional `HIVE_CAST_MANIFEST` and verifies every exact
 weighted cast file and stride marker both initially and after save
 reload. Use only the original verified art BSP (not any QA spawn BSP).
+
+### Full-route attempt under software-render load
+
+The combined-cast witness run reached the actual finished/admitted outcome,
+then reloaded, restored native gate and witness-paid ration model, and
+passed the cast/memory/ration assertions before the final cinematic-state
+DOM read timed out. Its complete save was not exported before the reload,
+so this is **not** a full-route PASS. The subsequent legal run stalled
+after asset download and was stopped to free the shared software renderer
+for the independent game project. No legal gameplay acceptance is claimed.
+The runner now persists a verified finished-gameplay checkpoint before
+reload, performs the restored-state read atomically with bounded slow-
+software timeout, and persists the final report before the last screenshot.
+See `rocketbox-four-role-route-attempt.proof.json`. Both complete fresh
+runs remain required.

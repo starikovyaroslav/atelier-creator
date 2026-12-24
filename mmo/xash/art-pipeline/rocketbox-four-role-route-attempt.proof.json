@@ -1,0 +1,41 @@
+{
+  "status": "full-route-acceptance-open",
+  "witness": {
+    "status": "actual-gameplay-finished-reloaded-final-scene-poll-timeout",
+    "evidence": "Failure stack is at line107 column648 after actual finished state, admission, save reload, restored exact weighted cast, memory equality and paid ration assertions in source order. The log shows native gate and paid ration model restored. The previous runner did not export the completed save before reload; full repeat required.",
+    "error": "TimeoutError: locator.getAttribute: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('body')\u001b[22m\n",
+    "failureReportSHA256": "7d6f323d5229358095d74b3e6e209df6ae9ae1bff84e1a9f32985fa7660730d7",
+    "actualScreenshotSHA256": {
+      "quick-clerk.png": "5f426aca4b8f915fbd09e007c98d195752a92ec1cfd657a3c2ee016ebce2179a",
+      "scene-witness-second.png": "ab743fa638d0737ea75b006e7d631e8a420373d0c2df55afb82d8a491d9083d2",
+      "scene-ration-second.png": "d217129d64c577e7231d574540ce58bbabd4d657b305b5f2417724f51c83fadd",
+      "decision-reaction.png": "91512181536875826ed80ea245587d4ddb0679e05857f89706f3978402cc68da",
+      "dialogue-worker.png": "5cfa78e513aea6aaa38821b8ec19038787d6abc5aae3dae7d862d723e19ff390",
+      "scene-witness-start.png": "c4fa1de9b02eae1beac3f863ae383a8b2729085f35f48ea1e4692a2878f13e6f",
+      "dialogue-clerk.png": "af409e972d3d6a70206fc509bed9a5df83c237b621afe3bf42d57aeb31b0a1c1",
+      "scene-ration-start.png": "010f3830506906869e1ba935d546b929bfbe606e1a7b00beb835ca67dedf0911",
+      "ration-consequence.png": "5b729a62d6da3ad68d6660f0ce5bdaa681a4197c5a649a86d526a36c0b86c221"
+    },
+    "restoredNativePose": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "javascriptErrors": [],
+    "externalRequests": []
+  },
+  "legal": {
+    "status": "aborted-stalled-software-render-run",
+    "evidence": "Native fixture HTTP downloads reached cast, panel and ration data, no gameplay screenshots were produced for approximately five minutes. Own browser session was stopped to free shared cloud browser for another project. No gameplay or load acceptance claimed.",
+    "logSHA256": "02be8b4af96bb73c44d48ab12ec53616c17fbf693131476430d09ccd6a0f8364"
+  },
+  "fixture": {
+    "actualOriginalBspSHA256": "20f01c7111afd6ff6d22dc9680b5d9e6364a325c250ffd9ca25fb67af0ab4f67",
+    "castManifestSHA256": "0c2e697ad32892d67ad14ba39e7fa9bdf641089893e1da4834974bfeca74ef97"
+  },
+  "next": "Fresh full witness rerun with pre-reload gameplay checkpoint and atomic restored state; fresh legal retry. No route PASS claimed."
+}

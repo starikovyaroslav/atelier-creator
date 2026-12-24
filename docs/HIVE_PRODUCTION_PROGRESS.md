@@ -802,3 +802,67 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   `hive-standalone-probe2/report.json` and `hive-standalone-probe2.log`
   in the cloud workspace if retained. Resume with authored bootstrap,
   not by restoring proprietary demo assets.
+
+### P3 integrated original launch · v13, 2026-12-24 01:12 UTC
+
+- Original data boot issue diagnosed, not bypassed: SDK required a
+  numeric HUD sprite even with our web HUD. Generated small original
+  numeric IDSP atlas and compatibility entries, corrected `mp_footsteps`,
+  and initialize the cinematic clock on the first actual RAF timestamp.
+  Probe 5 PASS: original marker, BSP, native client/server, 9 NPCs,
+  delta 162 native lift, 46 camera samples, zero external requests and
+  JS errors. Story default now original/no mandatory Uplink; lab/legacy
+  fallback separate. Source `c29216608dd201070dc3969f368c7e4928063ba8`.
+- Unified authoring: zone layout includes decks, 7 interaction anchors,
+  9 actor slot definitions. Build-time and runtime validation, journal
+  and actors use same geometry, no physical trace bypass.
+  `fa86a08da6a88f54a0a4a8f69dd8711401dda6fc`. 23 arrival tests PASS.
+- v13 exact candidate `hive-standalone-spike`, all 270 assets and 39
+  nested hashes verified. Legal and witness both played to complete
+  and Continue with zero external requests (legal had a final test
+  harness typo passing textContent function, not string, to assert;
+  previous substantive assertions passed, failed.json confirms legal
+  complete, gate, ration, lift landed, saved decision, no error).
+  Witness rerun with corrected harness PASS, report records external
+  [], errors [], sockets 0. Ivo reached -6.4; native kiosk collision
+  x=-435.97. Repeat legal on v14 with corrected test. Private deployment
+  `appgdep_6b2c715552e881919860c8949711adfd`, source
+  `6a4a8dd88c7bd89aaecc959d5bb15fc91ff33a87`, archive SHA
+  `59e600958c3d10405cd10e0e651580ca849974ce3ca681f06799e5b3d847dbec`;
+  owner-only v13 confirmed. No borrowed game archive.
+- P4 implementation `93b81c16ef24ecc9857d1f64c381ea89b7034efc`:
+  four origins and skills, alternative evidence checks via physical
+  native trace, points from earned XP and journal training, v1/v2/v3
+  → v4 migration, atomic skill history. 27 arrival/skill tests PASS.
+  Exact v14 candidate is local `hive-v14-candidate` (NOT published).
+  Test harness `afb1780d7d018a24d778c12cbf885264fea3e7e4` adds concise
+  evidence-only native proofs. Protocol origin/registrar alternate
+  already PASS actual WASM, no external requests or errors; observation
+  and communication running; mechanic full route with technical audit
+  and actual journal training still to run. Also rerun v2 migration in
+  original standalone mode with expected v4.
+- P5 partial foundation `46ef2930a6c12ba7785d0bcfa463c61aa3262d26`:
+  connected campaign state (3×2×3=18 decision combinations to epilogue
+  in domain tests), original Tithe warehouse layout/nave/solid crates,
+  five inhabitants, actual sealed BSP v30 compiled with CSG/BSP/VIS/RAD,
+  SHA `053297cb1b937e1ef0214000285c2c61a8e40f84d9cc27cdfceccf1ca44e77d9`,
+  934 faces, 10 entities, no leak file. BSP at
+  `mmo/xash/.build/tithe/hive_tithe.bsp` in local checkout; reproduce
+  with `build_tithe.py --materials <original verified atrium folder>
+  --tools <pinned v hlt bin> --output mmo/xash/.build/tithe`.
+  Domain tests do not prove real map navigation. Tithe native bridge
+  `hive-native-chapter.mjs` now unit-tested for physical target trace,
+  invalid/blocked choice, reward idempotency and storage failure.
+  Still needs actual game UI/load integration and in-engine tests,
+  and later maps Vox, Verdict, Epilogue; no P5 completion claim.
+- Next iteration: inspect `hive-v14-test-{protocol,observation,communication}`
+  reports/logs. Run mechanic full via `HIVE_STANDALONE=1 HIVE_SKILL_ROUTE=technique
+  HIVE_ARRIVAL_APPROACH=legal` on v14 candidate and native v2 migrations.
+  Candidate manifest source `93b81c16...`; verify exact and publish
+  owner-only if tests pass. Then wire Tithe via original bootstrap
+  (separate map whitelist in server, native chapter-enable with
+  telemetry/trace/look-gate but no Atrium FX, chapter-specific loader,
+  actual interaction UI, continuation from completed arrival save).
+  Test native traversal and outcomes; proceed to all remaining chapters
+  and Arrakis after proven integration. Owner has deferred all personal
+  feedback to P10, do not block on intermediate approvals.

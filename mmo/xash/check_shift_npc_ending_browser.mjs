@@ -64,7 +64,7 @@ async function objectAction(id,action,steps,moving=true){
 async function simple(id,action){await openTarget(id,action);await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:6000});}
 const saveNow=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('hive.shift-vii.lab.v1')));
 try{
- await p.goto(new URL('/xash/?shift-story=1&npc=1&npcProbe=1&quality=0.6&materials=0&debug=1',base).href);await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftNpcSnapshot,{},{timeout:120000});
+ await p.goto(new URL('/xash/?shift-story=1&npc=1&npcProbe=1&quality=0.6&debug=1'+(process.env.HIVE_SHIFT_ART==='1'?'&art-pass=1&cast=1':'&materials=0'),base).href);await p.locator('#demo').click();await p.locator('.arrival-skip').click({timeout:120000});await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftNpcSnapshot,{},{timeout:120000});
  await grab();await walk(0,4);await directed('clerk','accept');
  if(outcome==='witness'){
   await walk(0,9);await directed('worker','listen');await objectAction('worker','worker-copy',[['inspect','number'],['flip','back'],['inspect','stamp'],['take','copy']]);

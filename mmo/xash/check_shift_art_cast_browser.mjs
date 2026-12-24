@@ -23,7 +23,12 @@ try{
  assert.equal(await p.locator('body').getAttribute('data-shift-cast-art'),'true');
  await grab();await walk(0,4,12);await face(0,2);await p.waitForTimeout(500);await shot('clerk-close');
  await walk(0,15,12);await faceExact(90);await p.waitForTimeout(800);await shot('plaza');
- await p.keyboard.press('v');await p.waitForFunction(()=>document.body.dataset.cameraMode==='third',{},{timeout:10000});await p.waitForTimeout(750);await shot('player-third');assert.match(await log(),/HIVE_ACTOR_LOADED models\/hive\/hive_player.mdl/);await p.keyboard.press('v');await p.waitForFunction(()=>document.body.dataset.cameraMode==='first',{},{timeout:10000});
+ await p.keyboard.press('v');await p.waitForFunction(()=>document.body.dataset.cameraMode==='third',{},{timeout:10000});await p.waitForTimeout(750);await shot('player-third');assert.match(await log(),/HIVE_ACTOR_LOADED models\/hive\/hive_player.mdl/);
+ if(process.env.HIVE_PLAYER_MOTION==='1'){
+  await p.keyboard.down('Control');await p.waitForFunction(()=>Number(document.body.dataset.nativePose.split(',')[5])<=14,{},{timeout:8000});await shot('player-crouch');assert.match(await log(),/HIVE_PLAYER_ANIM 5 /);await p.keyboard.up('Control');await p.waitForFunction(()=>Number(document.body.dataset.nativePose.split(',')[5])>=24,{},{timeout:8000});
+  await p.keyboard.press('Space',{delay:130});await p.waitForFunction(()=>Number(document.body.dataset.nativePose.split(',')[6])===1,{},{timeout:8000});await p.waitForTimeout(500);assert.match(await log(),/HIVE_PLAYER_ANIM [678] /);report.playerMotion='native duck and airborne sequence';
+ }
+ await p.keyboard.press('v');await p.waitForFunction(()=>document.body.dataset.cameraMode==='first',{},{timeout:10000});
  const enabled=await log();assert.match(enabled,/HIVE_SHIFT_FX_MODE 1/);assert([...enabled.matchAll(/HIVE_SHIFT_FX (\d+) (\d+)/g)].some(m=>Number(m[1])>0&&Number(m[2])<=18));report.effects.push('native particles visible');
  const loaded=[...new Set([...enabled.matchAll(/HIVE_ACTOR_LOADED (\S+)/g)].map(m=>m[1]))];report.loaded=loaded;console.log('loaded models',loaded);assert(loaded.filter(x=>x.includes('shift_hero')).length>=6);assert(loaded.filter(x=>/a_[a-f0-9]{20}/.test(x)).length>=7);
  for(let i=0;i<24;i++){report.samples.push(await snap());await p.waitForTimeout(500);}

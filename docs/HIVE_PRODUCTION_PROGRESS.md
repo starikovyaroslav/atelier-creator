@@ -1175,3 +1175,50 @@ Do not mark unverified human/GPU/AAA-quality criteria as passed.
   `sha256:3b3b69cf06502f4c9ba4ff8dbd156a673c2b2c464849523d728bc1200313fd8a`.
   Existing live v13 remains available; previous v14 deliberately not
   published. Await v25 full Arrakis skip and corrected desktop smoke.
+
+### Private release v15 · 24 Dec 02:29 UTC — developer QA and deployment
+
+**Published** at https://hive-production-lab.notablehawthorn128.chatgpt.site
+with owner-only audience (one owner, zero external viewers). Existing
+stable older game Site untouched. Deployment returned succeeded and
+version 15/source commit `c275242e28507db82b1a34cc3826e5db2aac1566`
+was re-read after publication. Archive saved content hash
+`sha256:3b3b69cf06502f4c9ba4ff8dbd156a673c2b2c464849523d728bc1200313fd8a`.
+Archive has 324 manifest assets, 72 nested hashes, 111320294 asset bytes;
+manifest SHA `e779a18080c089001e00b13e4281fa975b4244efb1bad3634da703999a269311`.
+Exact game build source `797fdbff0ad300cefc8b585b7079417760bfa26e`.
+Prior v13 archive retained for rollback; v14 was intentionally never
+published (found a real launch defect during QA).
+
+Final verification:
+- v25 **PASS** desktop world selector, actual 1280×720 fullscreen entry
+  and exit, original bootstrap, measured native first-person movement
+  58.56 units, resident close-up and journal; software WebGL mean 138.77ms,
+  p95 250ms at this resolution (not actual GPU benchmark).
+- v25 **PASS** default player-facing v2→v4 witness migration: actual
+  native lift/gate, permit, ration ledger/collision, completion/Continue.
+- v25 **PASS** direct Arrakis route, 6 segments/261 samples, native dust,
+  explicit Skip, expedition reserve, independent save, finish/reload, no
+  external/JS errors/sockets. v23 complete scene route/independent reset
+  verified; all world assets unchanged in v25.
+- v25 **PASS** full legal/technique Arrival: actual keyboard movement,
+  independent audit puzzle, wrong-answer rejection, earned skill
+  training, gate, native ration, completion and Continue. v24 full
+  witness pass, plus v25 default witness migration pass.
+- v23 genuine native complete alternative Hive path through captured
+  checkpoint with later skills/training, visible zone transitions,
+  camera/skip and resident ending, finished reload. v16 first native
+  path with bargain/truth/compromise; domain tests cover 18 endings.
+  All world assets byte-identical v23→v25; only JS fullscreen/pointer
+  release and server authored log transport changed.
+- All cited native path reports zero JS errors/external requests/sockets.
+  97 editor tests, 27 arrival unit tests, 3 rig tests, 11 chapter/
+  Arrakis/scene tests, 18 other core tests, lint passed. Private bundle
+  manifest and tar archive verified byte-for-byte before deployment.
+- First-person screenshots are real WebGL captures, not concept art.
+
+Owner review remains: artistic acceptance of P6, texture and map refinement,
+actual 2–4 h / 45–90 min content duration and three human playtests, RTX /
+desktop hardware, browser compatibility beyond software Chromium, and
+new sound/voice/music (audio generator not available). This is a playable
+noncommercial prototype release, not AAA or a final public product.

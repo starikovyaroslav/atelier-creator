@@ -1,7 +1,10 @@
-# Atelier / Улей — release candidate
+# Atelier / Улей — private release v15
 
-**Private, noncommercial, desktop-first fan prototype.** Candidate until
-the exact package passes the release routes below. Not an official product,
+**Private, noncommercial, desktop-first fan prototype.** Published on 24 Dec
+after automated native release checks: https://hive-production-lab.notablehawthorn128.chatgpt.site.
+Exact game source `797fdbff0ad300cefc8b585b7079417760bfa26e`;
+private Site source `c275242e28507db82b1a34cc3826e5db2aac1566`.
+Manual artistic/duration/hardware review remains. Not an official product,
 not a claim of AAA production quality or commercial distribution rights.
 
 ## Start

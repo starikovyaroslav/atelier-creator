@@ -1,5 +1,7 @@
 // Shift VII onboarding: a real native trace opens one grounded conversation
 // or inspection. Only fully implemented verbs are exposed during R1.04/05.
+import {createShiftAudio} from './shift-audio.mjs';
+import {readSettings} from './campaign-settings.mjs';
 import {SHIFT_SIDE_SCENES} from './shift-side-scenes.mjs';
 import {shiftAreaAt} from './shift-map.mjs';
 import {shiftGoal} from './shift-ui.mjs';
@@ -43,7 +45,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,pre
  const activeDomain={...domain,options:(s,t)=>domain.options(s,t).filter(a=>presentation||!a.optional)};
  const body=document.body,command=c=>engine.em.command(c),saved=fresh?{status:'empty'}:readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
- const panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine,{onApply:s=>{if(art)engine.em.command('hive_shift_fx '+(s.atriumEffects?'1':'0'));}}),brain=npc&&presenter?new ShiftNpcBrain(presenter.artCast?SHIFT_ART_NPCS:undefined):null;let frozenNpc=null,frozenAt=0,dialogueFocus=null;const visitedAreas=new Set();const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
+ const soundSettings=readSettings(),sound=createShiftAudio(soundSettings),panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine,{soundAvailable:presentation?sound.available:null,onApply:s=>{Object.assign(soundSettings,s);sound.apply();if(art)engine.em.command('hive_shift_fx '+(s.atriumEffects?'1':'0'));}}),brain=npc&&presenter?new ShiftNpcBrain(presenter.artCast?SHIFT_ART_NPCS:undefined):null;let frozenNpc=null,frozenAt=0,dialogueFocus=null;const visitedAreas=new Set();const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
  const rationIndicator=brain?await loadShiftRation(engine):null;
  let chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false,scene=null,rationPresented=!!saved.state?.used.ration;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');

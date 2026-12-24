@@ -1,0 +1,110 @@
+{
+  "status": "pass-structural-not-native-visual",
+  "inventoryEntries": 427,
+  "inputs": {
+    "baseBsp": "20f01c7111afd6ff6d22dc9680b5d9e6364a325c250ffd9ca25fb67af0ab4f67",
+    "sourceProof": "fitted-role-source.proof.json"
+  },
+  "unchangedRoles": [
+    "default",
+    "shift-clerk",
+    "shift-ivo",
+    "shift-rem",
+    "shift-resident"
+  ],
+  "roles": [
+    {
+      "style": "shift-witness",
+      "sha": "22f2f5d65aa11765fa1dcf38b6519c732cca54405104f7fe7bf9f5b3af0a9a46",
+      "bytes": 1598920,
+      "stride": 1.358,
+      "contactSamples": 32,
+      "weightedVertices": 4569,
+      "bones": 53,
+      "sequences": 17,
+      "triangles": 11280,
+      "sources": {
+        "idle": "Idle_Loop",
+        "walk": "Walk_Loop",
+        "run": "Jog_Fwd_Loop",
+        "gesture": "Idle_Talking_Loop",
+        "crouch": "Crouch_Fwd_Loop",
+        "crouch_idle": "Crouch_Idle_Loop",
+        "hop": "Jump_Start",
+        "leap": "Jump_Loop",
+        "fall": "Jump_Loop",
+        "land": "Jump_Land",
+        "kneel": "Fixing_Kneeling",
+        "work": "Interact",
+        "listen": "UAL2_Idle_No_Loop",
+        "turn": "CMU_Turn_90",
+        "sit": "Sitting_Idle_Loop",
+        "rise": "Sitting_Exit",
+        "sitdown": "Sitting_Enter"
+      },
+      "proofSha256": "34fa12a450043b52548f88c8ba7db4d3d25dab844bcd9024b646c1aa9465da9e"
+    },
+    {
+      "style": "shift-guard",
+      "sha": "0005165c6ff7d41a51acfbd5565dd4de4fac303f4f059a9ada531e789ba13862",
+      "bytes": 1683784,
+      "stride": 1.496,
+      "contactSamples": 32,
+      "weightedVertices": 3959,
+      "bones": 53,
+      "sequences": 17,
+      "triangles": 17536,
+      "sources": {
+        "idle": "UAL2_Idle_FoldArms_Loop",
+        "walk": "Walk_Loop",
+        "run": "Jog_Fwd_Loop",
+        "gesture": "Idle_Talking_Loop",
+        "crouch": "Crouch_Fwd_Loop",
+        "crouch_idle": "Crouch_Idle_Loop",
+        "hop": "Jump_Start",
+        "leap": "Jump_Loop",
+        "fall": "Jump_Loop",
+        "land": "Jump_Land",
+        "kneel": "Fixing_Kneeling",
+        "work": "Interact",
+        "listen": "UAL2_Idle_FoldArms_Loop",
+        "turn": "CMU_Turn_90",
+        "sit": "Sitting_Idle_Loop",
+        "rise": "Sitting_Exit",
+        "sitdown": "Sitting_Enter"
+      },
+      "proofSha256": "65d98ee287fcc5a7016a92939382f948a58cc9ab296d7acd6496204cade16bec"
+    },
+    {
+      "style": "shift-ration",
+      "sha": "bd116ed4f380c01cb951e5579c282d0e77b36d335f278dfee395932f76aeea43",
+      "bytes": 1677216,
+      "stride": 1.361,
+      "contactSamples": 32,
+      "weightedVertices": 4563,
+      "bones": 53,
+      "sequences": 17,
+      "triangles": 13366,
+      "sources": {
+        "idle": "Idle_Loop",
+        "walk": "Walk_Loop",
+        "run": "Jog_Fwd_Loop",
+        "gesture": "Idle_Talking_Loop",
+        "crouch": "Crouch_Fwd_Loop",
+        "crouch_idle": "Crouch_Idle_Loop",
+        "hop": "Jump_Start",
+        "leap": "Jump_Loop",
+        "fall": "Jump_Loop",
+        "land": "Jump_Land",
+        "kneel": "Fixing_Kneeling",
+        "work": "UAL2_Chest_Open",
+        "listen": "Idle_Talking_Loop",
+        "turn": "CMU_Turn_90",
+        "sit": "Sitting_Idle_Loop",
+        "rise": "Sitting_Exit",
+        "sitdown": "Sitting_Enter"
+      },
+      "proofSha256": "ceae6bc3bccf3c5fd0216dd70404233f62fc3714bc5897df8fc1ef17a7536cc3"
+    }
+  ]
+}

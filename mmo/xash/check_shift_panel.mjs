@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {PanelSession,verifyPanelProof} from './view/shift-panel-contract.mjs';
+test('wrong line and wrong multiplicity show mismatch, never create a receipt',()=>{const p=new PanelSession();assert.equal(p.confirm(),false);assert.equal(p.result,'mismatch');assert.equal(p.proof(),null);p.select('B');p.turn(3);assert.equal(p.confirm(),false);assert.equal(p.proof(),null);});
+test('matching independent reading requires actual selection and confirmation, and retry works',()=>{const p=new PanelSession();assert(p.select('B'));assert(p.turn(2));assert.equal(p.reading.measured,6);assert.equal(p.proof(),null);assert(p.confirm());assert(verifyPanelProof(p.proof()));p.turn(4);assert.equal(p.proof(),null);p.turn(2);assert(p.confirm());p.close();assert.equal(p.proof(),null);});
+test('invalid/malformed proof and alternative line cannot replay a matched reading',()=>{assert(!verifyPanelProof({channel:'A',multiplier:2,confirmed:true}));assert(!verifyPanelProof({channel:'B',multiplier:2}));assert(!verifyPanelProof({channel:'B',multiplier:2,confirmed:true,extra:true}));});

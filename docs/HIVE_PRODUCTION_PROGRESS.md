@@ -1288,3 +1288,8 @@ regression run underway. Separate candidate only, not deployed.
 ### R1.02: native regression pass · 24.12.2026 10:17 НСК
 - `120c3df2df031fba50bc02fc3d876d9880f05d1e`: shared NativeInteraction; Tithe route pass (6 signed actions), Arrival witness standalone pass through native floor/upper archive, lift 162, gate, witness walk, ration, exit and reload. Zero external requests, JS errors and sockets. Retry with bounded real key presses required; no teleport or direct state mutation. Reports `hive-r1-adapter-tithe/report.json`, `hive-r1-adapter-arrival-retry2/report.json`.
 - R1.03 candidate BSP separately built and validator passed 2 decks/10 interactions/7 actors; walking test running. R1.04 incident timeline authored with 2 unit tests, still needs visual native acceptance. Production v16 unchanged.
+
+
+### R1.03: real Shift VII greybox traversal passed · 24.12.2026 10:20 НСК
+- `008ff9fca8438b45b41524e5901a765ab43c0520` exact candidate: passed native plaza/clerk/witness/regulation, staircase 0→3→0 m and public archive, public return, engineer/service panel/return, lab closed door blocked hull (y=267.97) then actual E button, ration passage and exit. Zero errors/externals/sockets. Report `hive-r1-greybox-test/report.json`. This is internal geometry proof, no rewards/production release.
+- New explicit owner requirement (10:18 НСК): native classic GoldSrc movement, jumps, crouch, known tricks. Added R1.03a scope, independent movement course and native profile (actual input commands, stock SDK physics + cap); browser proof pending. No weapon systems, no synthetic impulses or auto-bhop.

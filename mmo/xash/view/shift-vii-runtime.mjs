@@ -9,12 +9,17 @@ import {shiftDomain,readShift,newShiftSave,shiftAvailable} from './shift-vii-dom
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT} from './native-movement-profile.mjs';
 import layout from './shift-vii-layout.json' with {type:'json'};
 
-const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy','record-signal','print-counter-copy']);
-const domain={...shiftDomain,options:(s,t)=>shiftAvailable(s,t).filter(a=>allowed.has(a.id)),append:(s,e)=>allowed.has(e.action)?shiftDomain.append(s,e):null};
+const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy','record-signal','print-counter-copy','confirm-witness']);
+const domain={...shiftDomain,options:(s,t)=>{
+ const options=shiftAvailable(s,t).filter(a=>allowed.has(a.id));
+ if((!t||t==='queue-witness')&&s.used.accept&&!s.used['confirm-witness']&&(!s.used.listen||!s.used['worker-copy']))options.push({id:'witness-refusal',target:'queue-witness',label:'Спросить свидетеля'});
+ return options;
+},append:(s,e)=>allowed.has(e.action)?shiftDomain.append(s,e):null};
 const el=(tag,cls,text='')=>Object.assign(document.createElement(tag),{className:cls,textContent:text});
 const fmt=n=>Number(n).toFixed(3);
 const lines={
  clerk:['Регистратор','Временный наряд даёт право сверить запись, а не пройти ворота. Выберите, откуда начать: очередь, служебная панель или публичный реестр.'],
+ 'queue-witness':['Свидетель','Я был рядом. Вот моя независимая копия. Сопоставьте её с записью Иво.'],
  worker:['Иво','Я пришёл до сигнала, но мой номер не отразился в ведомости. Копия наряда осталась у меня.'],
  engineer:['Рем','Смотрите на сигнальный узел. Сначала допуск к панели, затем проверка независимой отметки.'],
  'service-panel':['Сигнальный узел','Проверьте независимую отметку счётчика по линии своей смены.'],
@@ -51,8 +56,8 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage}={}
  chapter=new NativeHiveChapter(layout,saved.save??newShiftSave(),{storage,domain,emit:packet=>{
   if(packet.type==='chapter-modal'){
    modal=!!packet.target;
-   if(modal){release();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=content[1];choices.replaceChildren();
-    for(const option of packet.options){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(option.id==='record-signal'){object?.close();object=createPanelUI(proof=>chapter.answer(option.id,proof),mode=>panel.show(mode));choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>chapter.answer(option.id,proof),chapter.state);choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else chapter.answer(option.id);};choices.append(b);}
+   if(modal){release();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=packet.options.some(o=>o.id==='witness-refusal')?'Я не могу подтвердить чужой наряд вслепую. Сначала поговорите с Иво и принесите его копию, затем я дам свою отметку.':content[1];choices.replaceChildren();
+    for(const option of packet.options.filter(o=>o.id!=='witness-refusal')){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(option.id==='record-signal'){object?.close();object=createPanelUI(proof=>chapter.answer(option.id,proof),mode=>panel.show(mode));choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>chapter.answer(option.id,proof),chapter.state);choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else chapter.answer(option.id);};choices.append(b);}
     if(!dialog.open)dialog.showModal();choices.querySelector('button')?.focus();
    }else{object?.close();object=null;panel.show(chapter.state.used['record-signal']?'matched':'idle');if(dialog.open)dialog.close();}
   }else if(packet.type==='chapter-error')text.textContent=packet.message;

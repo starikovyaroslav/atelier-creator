@@ -322,3 +322,7 @@ body.shift-production .shift-quick-toast{border-radius:0;bottom:14%}
 .arrival-dialog-text{font-size:calc(16px * var(--story-subtitle-scale,1))}
 body.story-high-contrast :is(.arrival-intro-caption,.shift-quick-toast,.arrival-dialog,.shift-action-dialog,.arrival-hud,.fps-use){background:#080b10!important;color:#fff!important;border-color:#e3d9bc!important;text-shadow:none}
 body.story-high-contrast :is(.arrival-goal,.arrival-dialog-title,.arrival-dialog-text,.arrival-save){color:#fff!important}
+body.shift-consequence-active :is(.arrival-hud,.fps-use,.shift-quick-toast,header){visibility:hidden}
+.shift-consequence-overlay{width:min(790px,92vw);margin-bottom:18px;padding:10px 16px;background:#0c151bd9;box-shadow:0 6px 26px #0006;border:1px solid #8d7852}
+.shift-consequence-overlay .arrival-intro-caption{background:transparent;border:0;padding:4px 8px;margin:0;text-shadow:0 2px 5px #000}
+.shift-consequence-overlay .arrival-skip{font-size:12px;padding:6px 10px;margin-top:5px}

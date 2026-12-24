@@ -62,7 +62,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
  if(!['forward','back','left','right','jump','crouch','slow'].some(k=>activeBindings[k]==='KeyE'))command('unbind e');
  function finishScene(mode='complete'){
   if(!scene)return;const id=scene.plan.id;scene=null;modal=false;chapter.pause(false);
-  if(sceneOverlay.open)sceneOverlay.close();prefs.camera.resume();body.dataset.shiftSceneState=mode;body.dataset.shiftSceneId=id;update();
+  if(sceneOverlay.open)sceneOverlay.close();body.classList.remove('shift-consequence-active');prefs.camera.resume();body.dataset.shiftSceneState=mode;body.dataset.shiftSceneId=id;update();
  }
  function startConsequence(kind){
   if(!cinematic||!brain||scene||document.hidden)return;
@@ -70,7 +70,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
   body.dataset.shiftSceneId=plan.id;body.dataset.shiftSceneState='playing';
   if(prefs.settings.reduceMotion){body.dataset.shiftSceneState='reduced';return;}
   releaseNpc();quickTalk?.cancel();quickTrace?.cancel();quickToast.hidden=true;
-  scene={plan,start:performance.now(),index:-1};body.dataset.shiftDialogueFocus='false';modal=true;chapter.pause(true);prefs.camera.suspend();release();
+  scene={plan,start:performance.now(),index:-1};body.classList.add('shift-consequence-active');body.dataset.shiftDialogueFocus='false';modal=true;chapter.pause(true);prefs.camera.suspend();release();
   sceneCaption.textContent=plan.sample(0,brain.snapshot()).caption;sceneOverlay.showModal();sceneSkip.focus({preventScroll:true});update();
  }
  sceneSkip.onclick=()=>finishScene('skipped');sceneOverlay.addEventListener('cancel',e=>{e.preventDefault();finishScene('skipped');});

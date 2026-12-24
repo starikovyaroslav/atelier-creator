@@ -82,7 +82,7 @@ try{
   await walk(-3.8,9);await crossOpening(-3.8,9,-8.8);await objectAction('queue-witness','confirm-witness',[['inspect','number'],['inspect','witness'],['take','copy']]);
   await crossOpening(-10.3,9,0);
  }else{
-  await walk(0,9);await walk(11.5,9);await directed('engineer','service-access');
+  await walk(0,9.4);await crossOpening(0,9.4,11.5);await directed('engineer','service-access');
   await walk(11.5,-3.9);await walk(14,-3);await face(14,-3.9);await openTarget('service-panel','record-signal');
   await p.locator('[data-panel-channel="B"]').click();await p.locator('[data-panel-multiplier="2"]').click();await p.locator('[data-panel-confirm]').click();await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:6000});
   await grab();await face(14,-3.9);await objectAction('service-panel','print-counter-copy',[['inspect','number'],['take','copy']],false);

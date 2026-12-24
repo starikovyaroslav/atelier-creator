@@ -1,0 +1,45 @@
+{
+  "scope": "Actual authorized Atelier capture with current source role appearance module; capture host only, not release",
+  "presetSha256": "d6b0e10c5e1c581d3e619f1afc496f5ab252939e8d6c699cf98fed53f6ece6f9",
+  "roles": [
+    {
+      "role": "shift-guard",
+      "sourceRevision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "sha256": "10333461b6bd3d91166264960c81ec7b50eda144bf12b6c9ac86eda408326e28",
+      "bytes": 31011084,
+      "meshGroups": 6,
+      "textures": 6,
+      "palette": {
+        "skin": "#805b45",
+        "hair": "#201d19",
+        "eyes": "#736b52"
+      }
+    },
+    {
+      "role": "shift-ration",
+      "sourceRevision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "sha256": "94e6aa479634b24f892ba335b02cdb5da4f912ca47de2ac8f31713cec4f3e7fd",
+      "bytes": 37707538,
+      "meshGroups": 9,
+      "textures": 9,
+      "palette": {
+        "skin": "#b39170",
+        "hair": "#57483c",
+        "eyes": "#88734c"
+      }
+    },
+    {
+      "role": "shift-witness",
+      "sourceRevision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "sha256": "3bd78ac3e27231b0cb608f15fa7f102b5314047b8bcdf38a517135850fd0b07f",
+      "bytes": 36626582,
+      "meshGroups": 9,
+      "textures": 9,
+      "palette": {
+        "skin": "#b18c71",
+        "hair": "#887e70",
+        "eyes": "#746b53"
+      }
+    }
+  ]
+}

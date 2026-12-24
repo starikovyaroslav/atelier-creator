@@ -10,6 +10,7 @@
 #include "event_api.h"
 #include "pmtrace.h"
 #include "pm_defs.h"
+#include "triangleapi.h"
 extern engine_studio_api_t IEngineStudio;
 #include <cmath>
 #include <algorithm>
@@ -333,7 +334,7 @@ void drawArrakisDust(){
 constexpr int kShiftPuffs=18;
 struct ShiftPuff{float born=-100,life=0,scale=0,origin[3]={},velocity[3]={};bool dust=false;};
 ShiftPuff shiftPuffs[kShiftPuffs];cl_entity_t shiftPuffEntities[kShiftPuffs];
-float shiftEmitAt[4]={-100,-100,-100,-100},shiftFxClock=-100,shiftFxReport=-100;
+float shiftEmitAt[5]={-100,-100,-100,-100,-100},shiftFxClock=-100,shiftFxReport=-100;
 void shiftFxControl(){if(!chapterMode||gEngfuncs.Cmd_Argc()!=2)return;float x;if(!number(arg(1),x)||(x!=0&&x!=1))return;shiftFxMode=true;shiftFxEnabled=x!=0;if(!shiftFxEnabled)for(auto &p:shiftPuffs)p=ShiftPuff();hiveTelemetry("HIVE_SHIFT_FX_MODE %d\n",shiftFxEnabled?1:0);}
 void drawShiftFx(){
     if(!chapterMode||!shiftFxMode||!shiftFxEnabled||!gEngfuncs.pEfxAPI)return;
@@ -343,16 +344,16 @@ void drawShiftFx(){
     if(!steamAttempted){steamAttempted=true;steamModel=gEngfuncs.CL_LoadModel("sprites/hive/atrium_steam.spr",&steamIndex);if(!steamModel&&IEngineStudio.Mod_ForName)steamModel=IEngineStudio.Mod_ForName("sprites/hive/atrium_steam.spr",0);}
     if(!steamModel)return;
     // Service vent, upper archive duct, ration wall vent, and tiny plaza dust.
-    constexpr float emitters[4][3]={{599,126,42},{-603,-36,132},{-604,684,45},{0,-375,158}};
+    constexpr float emitters[5][3]={{599,126,42},{-603,-36,132},{-604,684,45},{0,-375,158},{186,-351,16}};
     int active=0,submitted=0;
-    for(int i=0;i<4;i++){
+    for(int i=0;i<5;i++){
       if(distanceSquared(emitters[i],eye)>650*650)continue;active++;
       if(now-shiftEmitAt[i]<(i==3?.42f:.65f))continue;shiftEmitAt[i]=now;
-      for(auto &p:shiftPuffs){if(now<p.born+p.life)continue;p.born=now;p.dust=i==3;p.life=p.dust?3.6f:2.5f;p.scale=p.dust?.045f:.55f;
+      for(auto &p:shiftPuffs){if(now<p.born+p.life)continue;p.born=now;p.dust=i==3;p.life=p.dust?3.6f:(i==4?4.f:3.2f);p.scale=p.dust?.045f:(i==4?1.35f:.75f);
        for(int k=0;k<3;k++){p.origin[k]=emitters[i][k]+gEngfuncs.pfnRandomFloat(p.dust?-70.f:-5.f,p.dust?70.f:5.f);p.velocity[k]=gEngfuncs.pfnRandomFloat(-5,5);}
-       p.velocity[2]+=p.dust?-2.f:28.f;break;}
+       p.velocity[2]+=p.dust?-2.f:(i==4?8.f:22.f);if(i==4)p.velocity[0]-=12.f;break;}
     }
-    for(int i=0;i<kShiftPuffs;i++){const auto &p=shiftPuffs[i];float age=now-p.born;if(age<0||age>=p.life)continue;float u=age/p.life;auto &e=shiftPuffEntities[i];e=cl_entity_t{};e.model=steamModel;e.index=1450+i;e.curstate.modelindex=steamIndex;e.curstate.rendermode=kRenderTransTexture;e.curstate.renderamt=static_cast<int>((p.dust?95.f:155.f)*std::min(1.f,u*7.f)*(1-u)*(1-u));e.curstate.rendercolor.r=174;e.curstate.rendercolor.g=192;e.curstate.rendercolor.b=183;e.curstate.scale=p.scale+(p.dust?.025f:1.25f)*u;e.curstate.frame=0;e.curstate.framerate=0;
+    for(int i=0;i<kShiftPuffs;i++){const auto &p=shiftPuffs[i];float age=now-p.born;if(age<0||age>=p.life)continue;float u=age/p.life;auto &e=shiftPuffEntities[i];e=cl_entity_t{};e.model=steamModel;e.index=1450+i;e.curstate.modelindex=steamIndex;e.curstate.rendermode=kRenderTransTexture;e.curstate.renderamt=static_cast<int>((p.dust?95.f:155.f)*std::min(1.f,u*7.f)*(1-u)*(1-u));e.curstate.rendercolor.r=174;e.curstate.rendercolor.g=192;e.curstate.rendercolor.b=183;e.curstate.scale=p.scale+(p.dust?.025f:1.65f)*u;e.curstate.frame=0;e.curstate.framerate=0;
       for(int k=0;k<3;k++){e.origin[k]=p.origin[k]+p.velocity[k]*age;e.curstate.origin[k]=e.origin[k];}if(gEngfuncs.CL_CreateVisibleEntity(ET_NORMAL,&e))submitted++;
     }
     if(now-shiftFxReport>=1.f){shiftFxReport=now;hiveTelemetry("HIVE_SHIFT_FX %d %d\n",submitted,active);}
@@ -436,6 +437,37 @@ void drawArrivalPermit(){
 }
 void clear(){chapterMode=false;npcProbe=false;shiftFxMode=shiftFxEnabled=false;resetAtriumFx();resetPermit();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
+
+// Depth-tested world-space light shafts, not screen overlays or a claim
+// of physically accurate volumetric scattering. Two crossed textured
+// surfaces per fixture, bounded by authored lamp/floor coordinates.
+void Hive_DrawShiftAtmosphere(){
+    if(!chapterMode||!shiftFxMode||!shiftFxEnabled||!steamModel||!gEngfuncs.pTriAPI)return;
+    auto *tri=gEngfuncs.pTriAPI;if(!tri->SpriteTexture(steamModel,0))return;
+    struct Shaft{float top[3],bottom[3],wide;float r,g,b;};
+    static const Shaft shafts[]={
+      {{0,-424.8f,237.6f},{0,-432.f,15.f},68.f,.55f,.83f,.91f},
+      {{0,-748.8f,237.6f},{0,-720.f,15.f},67.f,.54f,.75f,.88f},
+      {{0,-115.2f,237.6f},{0,-72.f,18.f},58.f,.95f,.70f,.36f},
+      {{504,108,183.6f},{504,140.4f,18.f},52.f,.38f,.83f,.72f}
+    };
+    const float *eye=renderEye();int submitted=0;
+    tri->RenderMode(kRenderTransAdd);tri->CullFace(TRI_NONE);
+    for(const auto &s:shafts){
+      if(distanceSquared(s.bottom,eye)>740.f*740.f)continue;
+      for(int axis=0;axis<2;axis++){
+        float a[3]={s.top[0],s.top[1],s.top[2]},b[3]={s.top[0],s.top[1],s.top[2]},c[3]={s.bottom[0],s.bottom[1],s.bottom[2]},d[3]={c[0],c[1],c[2]};
+        a[axis]-=9.f;b[axis]+=9.f;c[axis]+=s.wide;d[axis]-=s.wide;
+        tri->Begin(TRI_QUADS);
+        tri->Color4f(s.r,s.g,s.b,.22f);tri->TexCoord2f(0,0);tri->Vertex3fv(a);tri->TexCoord2f(1,0);tri->Vertex3fv(b);
+        tri->Color4f(s.r,s.g,s.b,.025f);tri->TexCoord2f(1,1);tri->Vertex3fv(c);tri->TexCoord2f(0,1);tri->Vertex3fv(d);tri->End();
+      }
+      submitted++;
+    }
+    tri->CullFace(TRI_FRONT);tri->RenderMode(kRenderNormal);
+    static float report=-100.f;const float now=gEngfuncs.GetClientTime();
+    if(now-report>=1.f||now<report){report=now;hiveTelemetry("HIVE_SHIFT_SHAFTS %d\n",submitted);}
+}
 
 void Hive_Init(){
     gEngfuncs.pfnAddCommand("hive_ping",ping);

@@ -29,7 +29,7 @@ try{
   await p.keyboard.press('Space',{delay:130});await p.waitForFunction(()=>Number(document.body.dataset.nativePose.split(',')[6])===1,{},{timeout:8000});await p.waitForTimeout(500);assert.match(await log(),/HIVE_PLAYER_ANIM [678] /);report.playerMotion='native duck and airborne sequence';
  }
  await p.keyboard.press('v');await p.waitForFunction(()=>document.body.dataset.cameraMode==='first',{},{timeout:10000});
- const enabled=await log();assert.match(enabled,/HIVE_SHIFT_FX_MODE 1/);assert([...enabled.matchAll(/HIVE_SHIFT_FX (\d+) (\d+)/g)].some(m=>Number(m[1])>0&&Number(m[2])<=18));report.effects.push('native particles visible');
+ const enabled=await log();assert.match(enabled,/HIVE_SHIFT_FX_MODE 1/);assert([...enabled.matchAll(/HIVE_SHIFT_FX (\d+) (\d+)/g)].some(m=>Number(m[1])>0&&Number(m[2])<=18));report.effects.push('native particles visible');if(process.env.HIVE_EXPECT_SHAFTS==='1'){assert([...enabled.matchAll(/HIVE_SHIFT_SHAFTS (\d+)/g)].some(m=>Number(m[1])>0&&Number(m[1])<=4));report.effects.push('world-space light shafts submitted');}
  const loaded=[...new Set([...enabled.matchAll(/HIVE_ACTOR_LOADED (\S+)/g)].map(m=>m[1]))];report.loaded=loaded;console.log('loaded models',loaded);assert(loaded.filter(x=>x.includes('shift_hero')).length>=6);assert(loaded.filter(x=>/a_[a-f0-9]{20}/.test(x)).length>=7);
  for(let i=0;i<24;i++){report.samples.push(await snap());await p.waitForTimeout(500);}
  assert(report.samples.some(f=>Object.values(f.native).some(a=>a.sequence>=11&&a.submitted)));

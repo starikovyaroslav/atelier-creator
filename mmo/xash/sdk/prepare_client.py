@@ -37,10 +37,11 @@ def main():
     cl=sdk/"cl_dll"
     for file in ("hive_client.cpp","hive_client.h"):shutil.copyfile(HERE/file,cl/file)
     (cl/'hive_atrium_fx_layout.h').write_text(fx_header(json.loads((HERE.parent/'view/atrium-layout.json').read_text())))
-    for file in ("cdll_int.cpp","entity.cpp","view.cpp"):
+    for file in ("cdll_int.cpp","entity.cpp","view.cpp","tri.cpp"):
         edit(cl/file,'#include "hud.h"','#include "hud.h"\n#include "hive_client.h"')
     edit(cl/"cdll_int.cpp",'\tEV_HookEvents();','\tEV_HookEvents();\n\tHive_Init();')
     edit(cl/"entity.cpp",'void DLLEXPORT HUD_CreateEntities( void )\n{','void DLLEXPORT HUD_CreateEntities( void )\n{\n\tHive_DrawActors();')
+    edit(cl/"tri.cpp",'void DLLEXPORT HUD_DrawTransparentTriangles( void )\n{','void DLLEXPORT HUD_DrawTransparentTriangles( void )\n{\n\tHive_DrawShiftAtmosphere();')
     edit(cl/"view.cpp",'void DLLEXPORT V_CalcRefdef( struct ref_params_s *pparams )\n{','void DLLEXPORT V_CalcRefdef( struct ref_params_s *pparams )\n{\n\tHive_LabTelemetry(pparams);\n\tif (Hive_Active()) { Hive_ApplyCamera(pparams); return; }')
     edit(cl/"view.cpp",'\t\tV_CalcNormalRefdef( pparams );\n\t}\n/*','\t\tV_CalcNormalRefdef( pparams );\n\t\tHive_ApplyThirdPerson(pparams);\n\t}\n/*')
     # FWGS accumulates relative look events outside the DOM event system.

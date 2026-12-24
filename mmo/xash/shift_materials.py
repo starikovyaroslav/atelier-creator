@@ -12,7 +12,7 @@ MATS={
  'AT_STEEL':('steel',1024,(26,33,36),(105,121,119),'steel'),
  'AT_FLOOR':('stone',512,(27,31,29),(88,95,88),'floor'),
  'AT_PAINT':('steel',512,(26,44,45),(83,124,113),'paint'),
- 'AT_BRASS':('steel',512,(42,30,18),(158,125,73),'brass'),
+ 'AT_BRASS':('steel',512,(26,22,16),(109,84,48),'brass'),
  'AT_RAIL':('steel',256,(20,28,31),(93,107,111),'rail'),
  'AT_GLASS':('steel',256,(12,29,32),(71,113,112),'glass'),
  'AT_FABRIC':('stone',256,(37,23,22),(106,61,56),'fabric'),
@@ -21,7 +21,9 @@ MATS={
  'AT_RIB':('stone',512,(32,36,34),(112,116,99),'rib'),
  'AT_ARCHIVE':('stone',512,(28,38,39),(96,116,113),'archive'),
  'AT_SERVICE':('steel',512,(20,37,38),(75,117,108),'service'),
- 'AT_MARK':('steel',256,(30,30,25),(137,118,73),'mark')
+ 'AT_MARK':('steel',256,(24,25,24),(125,106,57),'mark'),
+ 'AT_GRATE':('steel',512,(22,29,30),(79,98,100),'grate'),
+ 'AT_IRON':('steel',256,(11,17,19),(55,66,64),'iron')
 }
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def make(name):
@@ -68,6 +70,22 @@ def make(name):
     elif style=='mark':
         for x in range(-size,size*2,size//4):d.polygon([(x,0),(x+size//9,0),(x+size//3,size-1),(x+size//3-size//9,size-1)],fill=(116,89,48))
         groove(0,size//16,size-1,size//16,w);groove(0,size*15//16,size-1,size*15//16,w)
+    elif style=='grate':
+        # Original industrial deck plates: inset vents, bolt heads and
+        # anti-slip bars on the steel substrate, no baked directional light.
+        for v in (0,size//2,size-1):
+            groove(0,v,size-1,v,w*2,45);groove(v,0,v,size-1,w*2,45)
+        for ox in (0,size//2):
+            for oy in (0,size//2):
+                left,right=ox+size//12,ox+size//2-size//12
+                top,bottom=oy+size//10,oy+size//2-size//10
+                for y in range(top,bottom,size//30):
+                    h.rectangle((left,y,right,y+size//72),fill=43);d.rectangle((left,y,right,y+size//72),fill=(16,23,24))
+                for x in (ox+size//28,ox+size//2-size//28):
+                    for y in (oy+size//28,oy+size//2-size//28):bolt(x,y,size//95)
+    elif style=='iron':
+        for v in (0,size//2,size-1):groove(0,v,size-1,v,w*2)
+        for y in (size//10,size//2,9*size//10):bolt(size//10,y,size//25);bolt(9*size//10,y,size//25)
     elif style=='fabric':
         for v in range(0,size,8):groove(v,0,v,size-1,1,116);groove(0,v,size-1,v,1,140)
     elif style=='glass':

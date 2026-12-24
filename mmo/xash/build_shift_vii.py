@@ -2,12 +2,12 @@
 assets: use the verified Atrium material palette as blockout orientation.
 The lab-only gate button is physically used in the engine, not quest reward.
 """
-import argparse,hashlib,json,subprocess
+import argparse,hashlib,json,subprocess,math
 from pathlib import Path
 from struct import pack
 from PIL import Image
 from build_map import entity,point
-from build_atrium import brush,arch
+from build_atrium import brush,arch,prism
 from build_material_lab import miptex
 ROOT=Path(__file__).resolve().parent
 LAYOUT=ROOT/'view/shift-vii-layout.json'
@@ -17,7 +17,7 @@ def generate(out,materials,story=False,art=False):
     l=json.loads(LAYOUT.read_text());map_name="hive_shift_vii_art" if art else "hive_shift_vii_story" if story else l["map"];out.mkdir(parents=True,exist_ok=True)
     declared=json.loads((materials/'manifest.json').read_text());hashes={f['name']:f['sha256'] for entry in declared for f in entry['files']}
     chunks=[];entries=[];pos=12
-    for name in (MATS+('AT_RIB','AT_ARCHIVE','AT_SERVICE','AT_MARK','AT_FABRIC') if art else MATS):
+    for name in (MATS+('AT_RIB','AT_ARCHIVE','AT_SERVICE','AT_MARK','AT_FABRIC','AT_GRATE','AT_IRON') if art else MATS):
         p=materials/(name+'.tga');raw=p.read_bytes()
         if hashlib.sha256(raw).hexdigest()!=hashes[p.name]:raise ValueError('Unverified material '+name)
         data=miptex(name,Image.open(p).convert('RGB'));chunks.append(data);entries.append(pack('<iiiBBH16s',pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
@@ -26,7 +26,10 @@ def generate(out,materials,story=False,art=False):
     def B(x,z,y,mat='AT_STONE'):world.append(brush(x,z,y,mat))
     # Sealed space with one continuous ground floor; landmark arch and
     # side galleries at different heights. Real native hulls, no teleport.
-    B([-19,19],[-29,29],[-1,0],'AT_FLOOR');B([-19,19],[-29,29],[16,17],'AT_STEEL')
+    if art:
+        for lo,hi,material in [(-19,-6.2,'AT_FLOOR'),(-6.2,6.2,'AT_GRATE'),(6.2,19,'AT_FLOOR')]:B([lo,hi],[-29,29],[-1,0],material)
+    else:B([-19,19],[-29,29],[-1,0],'AT_FLOOR')
+    B([-19,19],[-29,29],[16,17],'AT_STEEL')
     for x in ([-19,-18],[18,19]):B(x,[-29,29],[0,16])
     for z in ([-29,-28],[28,29]):B([-18,18],z,[0,16])
     # Entry porch frames the plaza; visual axes deliberately remain open.
@@ -100,6 +103,38 @@ def generate(out,materials,story=False,art=False):
             for z in (2.1,12.6,21.7):
                 B(xx(6.08,6.34),[z-.21,z+.21],[3.7,4.65],'AT_STEEL')
                 B(xx(5.98,6.08),[z-.15,z+.15],[3.86,4.46],'AT_LIGHT')
+        # Reference atmosphere: overhead pipe banks and cables with genuine
+        # cross section, wall-integrated machine panels and hazard edges.
+        # All above 4m or within the wall, so authored lanes stay clear.
+        for side in (-1,1):
+            def xx(a,b):return [a,b] if side>0 else [-b,-a]
+            for y,x,r in [(6.75,4.92,.18),(7.32,5.42,.26),(8.1,5.85,.13)]:
+                poly=[(side*x+math.cos(i*math.tau/8)*r,y+math.sin(i*math.tau/8)*r) for i in range(8)]
+                detail.append(prism(poly,-6.6,24.9,'AT_IRON'))
+                for z in (-5,2.65,8.9,15.2,22.6):
+                    collar=[(side*x+math.cos(i*math.tau/8)*(r+.07),y+math.sin(i*math.tau/8)*(r+.07)) for i in range(8)]
+                    detail.append(prism(collar,z-.18,z+.18,'AT_STEEL'))
+            for z in (-6.5,2.2,4.8,12.6,21.7):
+                B(xx(6.30,6.58),[z-.5,z+.5],[.8,3.38],'AT_IRON')
+                B(xx(6.20,6.58),[z-.52,z+.52],[2.91,3.10],'AT_STEEL')
+                for y in (1.05,1.55,2.1,2.65):B(xx(6.22,6.40),[z-.36,z+.36],[y,y+.07],'AT_RAIL')
+            for z in (11.8,20.8):B(xx(5.65,6.0),[z-.14,z+.14],[4.8,8.9],'AT_IRON')
+        for z in (5.6,14.3,22.4):
+            for k in range(2):
+                # Sagging cable along a cross-section of the actual nave.
+                pts=[(-5.8,9.15+k*.3),(-4.3,8.2+k*.3),(-2.2,7.45+k*.3),(0,7.15+k*.3),(2.2,7.45+k*.3),(4.3,8.2+k*.3),(5.8,9.15+k*.3)]
+                for (x,y),(u,v) in zip(pts,pts[1:]):
+                    dx,dy=u-x,v-y;length=math.hypot(dx,dy);nx,ny=-dy/length*.09,dx/length*.09
+                    detail.append(prism([(x+nx,y+ny),(u+nx,v+ny),(u-nx,v-ny),(x-nx,y-ny)],z+k*.22-.10,z+k*.22+.10,'AT_IRON'))
+        for z in (-3.5,8.8,17.8):
+            for side in (-1,1):
+                x=side*5.95
+                B([x-.18,x+.18],[z-.32,z+.32],[4.5,4.78],'AT_IRON')
+                B([x-.07,x+.07],[z-.10,z+.10],[4.76,7.3],'AT_RAIL')
+        # Flanking warning bands remain almost flush (one GoldSrc unit).
+        for x in (-5.45,5.45):
+            for za,zb in [(10.8,17.0),(-5.5,-2.0)]:
+                B([x-.20,x+.20],[za,zb],[0,.028],'AT_MARK')
         # Public archive: coppergrey rail accents, upper inset records bays and
         # repeatable storage alcoves along the outer wall, never across stairs.
         for z in (-5.8,-3.8,-1.8,4.6,10.8,15.0,20.5):
@@ -142,7 +177,15 @@ def generate(out,materials,story=False,art=False):
     if not (story or art):world+=['{','"classname" "func_button"','"target" "'+gate+'"','"spawnflags" "1"','"wait" "-1"',brush([2.9,3.5],[-7.85,-7.5],[1.1,2.0],'AT_LIGHT'),'}']
     x,y,z=l['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
     lights=[(0,21,6,'240 194 129',600),(0,10,10,'255 192 120',730),(0,0,10,'242 200 138',740),(-13,13,4,'181 222 222',430),(-13,3,7,'150 205 228',450),(-12,-3,7,'150 202 230',420),(12,12,5,'255 180 105',430),(14,-3,4,'155 218 196',420),(0,-12,6,'233 190 119',540),(0,-23,5,'157 207 225',510),(-4,-15,4,'238 192 116',320)]
-    if art:lights=[(0,20.8,6.65,'217 202 159',650),(0,11.8,6.65,'222 209 181',650),(0,3.2,6.65,'255 203 131',920),(-2.4,1.7,3.4,'249 194 112',420),(2.4,1.7,3.4,'249 194 112',420),(-5,4,5.3,'226 176 106',440),(5,4,5.3,'220 177 112',420),(-13,13,4,'164 209 205',540),(-13,3,7,'151 208 194',660),(-13,-3,7,'170 217 204',560),(12,12,4.4,'147 206 218',580),(14,-3,3.8,'139 214 195',710),(0,-6,5.4,'220 174 102',450),(0,-12,6,'218 187 146',520),(-4,-15,4,'252 210 140',760),(0,-23,5,'151 193 202',430)]
+    if art:
+        # Restrained fill plus real spotlights from visible fixtures. The
+        # same world collision and target locations are maintained.
+        lights=[(0,21,5,'91 113 119',200),(0,12,8,'94 116 122',145),(0,2,5.8,'147 129 99',235),(-2.4,1.7,3.4,'249 194 112',390),(2.4,1.7,3.4,'249 194 112',390),(-5,4,5.3,'182 139 91',120),(5,4,5.3,'168 139 104',120),(-13,13,4,'133 198 200',290),(-13,3,6.8,'132 198 183',325),(-13,-3,6.8,'107 168 164',290),(12,12,4.4,'132 185 211',240),(14,-3,3.8,'116 204 171',440),(0,-6,5.4,'222 160 81',245),(0,-12,6,'138 153 142',210),(-4,-15,4,'252 210 140',430),(0,-23,5,'128 174 200',240)]
+        spots=[((0,11.8,6.60),(0,12,0),'165 219 231',1400),((0,20.8,6.60),(0,20,0),'174 214 225',1250),((0,3.2,6.60),(0,2,0),'252 204 132',1250),((-13,3,6.4),(-12,.3,3),'133 208 200',1000),((14,-3,5.1),(14,-3.9,0),'122 220 201',1150),((-4,-15,5.5),(-4,-15,0),'255 203 125',1200)]
+        for i,(origin,target,color,power) in enumerate(spots):
+            name='shift_spot_'+str(i)
+            world.append(entity('info_target',targetname=name,origin=' '.join(map(str,point(*target)))))
+            world.append(entity('light_spot',origin=' '.join(map(str,point(*origin))),target=name,_light=f'{color} {power}',_cone='24',_cone2='43'))
     for x,z,y,c,p in lights:
         world.append(entity('light',origin=' '.join(map(str,point(x,z,y))),_light=f'{c} {p}'))
     (out/(map_name+'.map')).write_text('\n'.join(world)+'\n',encoding='ascii');(out/'shift-vii-layout.json').write_text(json.dumps(l,indent=2,ensure_ascii=False)+'\n')

@@ -84,7 +84,8 @@
 | R3.05 | L | Cast pass: 6–8 различимых лиц/силуэтов, одежда под роль; player avatar и native export | 3.01/R2.02 | 1080p close-up, корректное масштабирование/rig, уникальные силуэты; все модели проходят hash/triangle budget, no T-pose. |
 | R3.06 | L | Animation library: idle, walk, turn, work, listen, hand gesture, sit/rise; native blend и foot placement | 3.05/R2.02 | Натуральная скорость, сцепление ног, head tracking/жесты, плавный state transition; видео движения и close-up, не screenshot T-позы. |
 | R3.07 | L | Lighting & FX: зоны свет/тень, локальные акценты, пар, пыль, сигнал, depth/haze, Low/High | 3.02–3.04 | Силуэт и маршруты читаемы; эффект реально отрисован, particle budget и настройка. Не рисовать фальшивую картинку поверх игры. |
-| R3.08 | M | Visual/level QA в одинаковых камерах и при разных quality settings | 3.01–3.07 | Gallery before/after с реального движка, shadow/light bounds, native 3 routes, GPU budget и issues в журнале. |
+| R3.08a | L | Reference atmosphere pass: индустриальный собор, металл под ногами, кабели/трубы сверху, контрастные световые акценты, spatial haze и лучи | 3.01–3.07 | Присланные владельцем Warhammer/Darktide кадры как ориентир атмосферы, не копировать чужие ассеты; три реальных кадра, читаемость, FX budget, без имитации полноценного volumetric rendering. Если не достигнуто — E1 сравнение технического потолка перед миграцией. |
+| R3.08 | M | Visual/level QA в одинаковых камерах и при разных quality settings | 3.01–3.07 | Gallery before/after с реального движка, shadow/light bounds, native 3 routes, GPU budget и issues в журнале; reference gate R3.08a. |
 
 ## R4 — драматургия, звук, интерфейс вертикального среза
 

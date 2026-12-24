@@ -80,3 +80,24 @@ Original generated flat material swatches `shift-basalt-v2.jpg` and
 JPEG conversion. Flat, even illumination, no lettering/franchise insignia,
 no directional baked highlights. See art-source README for provenance.
 These are working art source, not gameplay screenshots or finished geometry.
+
+## Reference gate · 24 Dec 11:52 Nsk
+Owner supplied two Warhammer/Darktide atmosphere frames. Interpret, do not
+copy game assets or logos: dark industrial cathedral, ceiling cable bundles,
+ribbed vents/metal floors, layered monumental architecture, warm task lights,
+cold industrial shafts, haze in world space. Current R3 images are too sparse,
+uniformly bright and stone-dominant. Before final R3 visual acceptance:
+- At the same native eye-level camera, strong dark recesses and one/few
+  dominant light pools, recognisable lit signage and silhouette.
+- Metal deck/grating and pipe/duct silhouettes break up the stone box; dense
+  overhead composition and recess frames, not clutter that breaks movement.
+- Visible spatial steam and depth-tested light shafts (old engine
+  approximations, no claim of physically correct volumetrics). FX toggle and
+  bounded draws, no image overlays posing as game frames.
+- Three actual native frames at 1080p (plaza/archives/service), compare to
+  previous art pass and these atmosphere goals, disclose texture/geometry
+  limitations and software renderer timings. Empty flat corridors fail gate.
+- E1 benchmark and technical ceiling remain independent. A sincere match
+  in atmosphere is attainable; AAA asset density/lighting fidelity is not
+  guaranteed in Xash. If GPU/visual acceptance fails, compare same scene
+  in the agreed alternative engine spike before requesting migration.

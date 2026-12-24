@@ -42,6 +42,8 @@ def build(release, output, tools, native_sdk_build=None, art=False, cast_dir=Non
             from shift_materials import generate as generate_materials
             art_materials=Path(tmp)/'art-materials';art_bsp=Path(tmp)/'art-bsp';hero=Path(tmp)/'hero'
             generate_materials(art_materials)
+            from pack_shift_materials import pack as pack_materials
+            pack_materials(art_materials)
             generate(art_bsp,art_materials,True,True)
             compile_map(art_bsp,tools,True,True)
             subprocess.run(['node',str(ROOT/'build_shift_hero.mjs')],cwd=ROOT.parent.parent,env={**os.environ,'HIVE_SHIFT_HERO_OUT':str(hero)},check=True)

@@ -72,3 +72,15 @@ node mmo/xash/build_campaign_avatars.mjs
 The output includes the player and seven NPC Studio v10 MDLs and manifest (hashes checked at
 runtime). Pass --art --cast-dir <output> to build_shift_lab.py. Test using
 ?shift-story=1&art-pass=1&cast=1&npc=1, not a published entry point.
+
+### Lossless Shift material transport (R5.03 experimental)
+`build_shift_lab.py --art` also builds `xash/shift/materials/textures.zip`
+from the exact verified generated 34 runtime TGA textures. Individual TGA
+records remain in the full inventory. Opt in with `integrity=1&pack=1`;
+the loader verifies transport SHA, bounded ZIP membership/individual decoded
+size + SHA before mounting byte-identical data, no normal-map reduction.
+`node --test mmo/xash/check_shift_material_pack.mjs` exercises corruption,
+extra/missing entries and exact decode. The individual path remains default
+until measured browser acceptance. `HIVE_PACK=1 HIVE_NETWORK_MODE=50Mbps`
+with `check_shift_integrity_browser.mjs` compares actual resource bytes and
+stage timings; no hardware-performance claim.

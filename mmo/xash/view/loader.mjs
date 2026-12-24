@@ -1,3 +1,4 @@
+import {SHIFT_MATERIALS,loadShiftMaterialPack} from './shift-material-pack.mjs';
 import {createAssetGate,loadAssetInventory} from './asset-gate.mjs';
 import {canonicalStoryCode,normalizeStoryBindings} from './story-bindings.mjs';
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT,nativeMovementCommands} from './native-movement-profile.mjs';
@@ -148,10 +149,10 @@ if(bridgeRequested)mappings['cl_dlls/client_emscripten_wasm32.wasm']='hive_clien
 if(shiftRequested||storyRequested||chapterRequested)mappings['dlls/hl_emscripten_wasm32.wasm']='hive_arrival_server.wasm';
 function append(s){const log=$('log');log.textContent=(log.textContent+'\n'+s).slice(-180000);log.scrollTop=log.scrollHeight;}
 // Story launch progress represents stages and completed transfers, never an invented percentage.
-let loadPanel=null,loadLabel=null,loadBytes=null,received=0,loadStarted=0;
-function beginLoad(){if(!storyRequested&&!chapterRequested&&!shiftPresentationRequested)return;received=0;loadStarted=performance.now();loadPanel=document.createElement('div');loadPanel.className='story-load';loadPanel.setAttribute('role','status');loadLabel=document.createElement('strong');loadBytes=document.createElement('small');const track=document.createElement('progress');track.setAttribute('aria-label','Подготовка игры');loadPanel.append(loadLabel,track,loadBytes);$('demo').after(loadPanel);loadPhase(1,'Карта и базовые данные');}
-function loadPhase(stage,label){if(!loadPanel)return;document.body.dataset.loadPhase=String(stage);loadLabel.textContent=stage+' / 4 · '+label;}
-function finishLoad(){if(assetGate)document.body.dataset.integrityStats=JSON.stringify(assetGate.stats);if(!loadPanel)return;loadPanel.remove();loadPanel=null;document.body.dataset.loadPhase='ready';document.body.dataset.loadMs=String(Math.round(performance.now()-loadStarted));$('launch').hidden=true;}
+let loadPanel=null,loadLabel=null,loadBytes=null,received=0,loadStarted=0,loadTimings=[];
+function beginLoad(){if(!storyRequested&&!chapterRequested&&!shiftPresentationRequested)return;received=0;loadTimings=[];loadStarted=performance.now();loadPanel=document.createElement('div');loadPanel.className='story-load';loadPanel.setAttribute('role','status');loadLabel=document.createElement('strong');loadBytes=document.createElement('small');const track=document.createElement('progress');track.setAttribute('aria-label','Подготовка игры');loadPanel.append(loadLabel,track,loadBytes);$('demo').after(loadPanel);loadPhase(1,'Карта и базовые данные');}
+function loadPhase(stage,label){if(!loadPanel)return;loadTimings.push({stage,ms:Math.round(performance.now()-loadStarted)});document.body.dataset.loadPhase=String(stage);loadLabel.textContent=stage+' / 4 · '+label;}
+function finishLoad(){if(assetGate)document.body.dataset.integrityStats=JSON.stringify(assetGate.stats);if(!loadPanel)return;loadPanel.remove();loadPanel=null;loadTimings.push({stage:'ready',ms:Math.round(performance.now()-loadStarted)});document.body.dataset.loadTimings=JSON.stringify(loadTimings);document.body.dataset.loadPhase='ready';document.body.dataset.loadMs=String(Math.round(performance.now()-loadStarted));$('launch').hidden=true;}
 function failLoad(){if(loadPanel){loadPanel.remove();loadPanel=null;}document.body.dataset.loadPhase='error';$('launch').hidden=false;}
 async function bytes(url){if(assetGate){const data=await assetGate.bytes(url);if(loadPanel){received+=data.length;loadBytes.textContent=(received/1048576).toFixed(1)+' МБ проверено · подготовка ресурсов';}return data;}const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(90000):undefined});if(!r.ok)throw Error('HTTP '+r.status+' '+url);const data=new Uint8Array(await r.arrayBuffer());if(loadPanel){received+=data.length;loadBytes.textContent=(received/1048576).toFixed(1)+' МБ получено · подготовка ресурсов';}return data;}
 async function batches(entries,fn,limit=4){for(let i=0;i<entries.length;i+=limit){await Promise.all(entries.slice(i,i+limit).map(fn));}}
@@ -175,10 +176,7 @@ async function loadDemo(){
   if(raw.length>2**21||String.fromCharCode(...raw.slice(0,4))!=='IDST'||hash!==model.sha)throw Error('Неверная контрольная сумма модели игрока');
   files['valve/models/player.mdl']=asPlayerModel(raw);
   files['valve/models/hive/hive_player.mdl']=raw;
-  files['valve/gfx.wad']=await bytes('/xash/bootstrap/gfx.wad');
-  files['valve/gfx/conchars.lmp']=await bytes('/xash/bootstrap/conchars.lmp');
-  files['valve/sprites/hud.txt']=await bytes('/xash/bootstrap/hud.txt');
-  files['valve/sprites/hive_hud.spr']=await bytes('/xash/bootstrap/hive_hud.spr');
+  await Promise.all(['gfx.wad','gfx/conchars.lmp','sprites/hud.txt','sprites/hive_hud.spr'].map(async name=>{files['valve/'+name]=await bytes('/xash/bootstrap/'+name.split('/').at(-1));}));
   document.body.dataset.bootstrap='original';
   return zipSync(files,{level:0});
  }
@@ -257,16 +255,18 @@ async function start(load){
   for(const [name,data] of Object.entries(files))write(fs,'/rodir/'+clean(name),data);
   if(appearance){const player=asPlayerModel(appearance.bytes);write(fs,'/rodir/valve/models/player.mdl',player);write(fs,'/rodir/valve/models/player/hive/hive.mdl',player);if(bridgeRequested)write(fs,'/rodir/valve/models/hive/local.mdl',appearance.bytes);if(shiftArtRequested)write(fs,'/rodir/valve/models/hive/hive_player.mdl',appearance.bytes);document.body.dataset.avatar=appearance.state.head;}
   if(spaceRequested&&params.get('materials')!=='0'){
-   const materials=shiftArtRequested?['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL','AT_RIB','AT_ARCHIVE','AT_SERVICE','AT_MARK','AT_GRATE','AT_IRON']:arrakisRequested?['AR_SAND','AR_ROCK','AR_PLASTER','AR_COPPER','AR_DARK']:labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL'];
+   const materials=shiftArtRequested?SHIFT_MATERIALS:arrakisRequested?['AR_SAND','AR_ROCK','AR_PLASTER','AR_COPPER','AR_DARK']:labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL'];
    const textures=materials.flatMap(name=>((name==='LAB_SIGNAL'||name==='AT_LIGHT'||name==='AT_COOL')?['','_normal','_luma']:['','_normal']).filter(suffix=>suffix!=='_normal'||params.get('normals')!=='0').map(suffix=>name+suffix+'.tga'));
-   await batches(textures,async file=>{const data=await bytes(new URL(shiftArtRequested?'../shift/materials/'+file:arrakisRequested?'../worlds/arrakis/basin/materials/'+file:'../'+(labRequested?'lab':'atrium')+'/materials/'+file,import.meta.url));
+   const packed=shiftArtRequested&&assetGate&&params.get('pack')==='1'&&params.get('normals')!=='0'?await loadShiftMaterialPack(assetGate,bytes):null;
+   document.body.dataset.materialTransport=packed?'verified-pack':'individual';
+   await batches(textures,async file=>{const data=packed?packed[file]:await bytes(new URL(shiftArtRequested?'../shift/materials/'+file:arrakisRequested?'../worlds/arrakis/basin/materials/'+file:'../'+(labRequested?'lab':'atrium')+'/materials/'+file,import.meta.url));
     if(data.length>4*1024*1024)throw Error('Слишком большая текстура '+file);
     write(fs,'/rodir/valve/materials/maps/'+mapName+'.bsp/'+file,data);
    });
   }
   if(arrakisRequested){await batches(['bk','dn','ft','lf','rt','up'],async face=>write(fs,'/rodir/valve/gfx/env/arrakis'+face+'.tga',await bytes('/xash/worlds/arrakis/basin/sky/arrakis'+face+'.tga')));await loadArrakisWorm(fs);await loadAtriumFx(fs);chapterHero=await loadChapterHero(fs,chapterLayout);}
   else if(chapterRequested){chapterHero=await loadChapterHero(fs,chapterLayout);await loadAtriumDecor(fs);}
-  if(shiftArtRequested){shiftHero=await loadShiftHero(fs);await loadAtriumFx(fs);}
+  if(shiftArtRequested){[shiftHero]=await Promise.all([loadShiftHero(fs),loadAtriumFx(fs)]);}
   if(atriumRequested){atriumHero=await loadAtriumHero(fs);await loadAtriumFx(fs);atriumDecor=await loadAtriumDecor(fs);if(storyRequested)await loadArrivalPermit(fs);}
   write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);document.body.dataset.hiveMap=mapName;
   write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'+(spaceRequested?'bind e +use\nbind l hive_lab_light\n':'')));

@@ -1,0 +1,19 @@
+{
+  "status": "exact-role-isolation-pass",
+  "nativeQa": "pending",
+  "physicalFileCount": 480,
+  "changed": [
+    "hive-build-manifest.json",
+    "licenses/THIRD_PARTY.md",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js"
+  ],
+  "added": [
+    "xash/worlds/arrakis/basin/cast/a_ed1a66066c4bbc0ae56d.mdl",
+    "xash/worlds/arrakis/basin/cast/manifest.json"
+  ],
+  "manifestSha256": "b2767589cc399b2d63229618b4baf537b70cbdf3c4b8dba084f943509387671f",
+  "runtimeSha256": "08c2b6213b21755e390da846e8cb480547310f65b19b72ecb00bcf8238e3dd68",
+  "roleManifestSha256": "4f0569ab732e673a2d809ee09d67dc234ec33c08564c6c87bba9676a1fad0958",
+  "modelSha256": "ed1a66066c4bbc0ae56d42066ef0675b81b1b204eaa820cab9baf424ae0e06b1"
+}

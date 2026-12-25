@@ -110,10 +110,10 @@ if args.include_campaign_worlds:
     for d in ('materials','sky'):
         for f in sorted((arr/d).iterdir()):
             if f.suffix in ('.tga','.json'):put(f,'xash/worlds/arrakis/basin/'+d+'/'+f.name)
-    for d,source in [('worm',XASH/'.build/arrakis/worm'),('hero',XASH/'.build/chapter-hero/basin'),('r4-objects',XASH/'art-pipeline/arrakis-r4/objects')]:
+    for d,source in [('worm',XASH/'.build/arrakis/worm'),('hero',XASH/'.build/chapter-hero/basin'),('r4-objects',XASH/'art-pipeline/arrakis-r4/objects'),('cast',XASH/'art-pipeline/arrakis-surveyor/asset')]:
         m=json.loads((source/'manifest.json').read_text())
         put(source/'manifest.json','xash/worlds/arrakis/basin/'+d+'/manifest.json')
-        for entry in m['models'] if d=='worm' else m['entries']:put(source/entry['file'],'xash/worlds/arrakis/basin/'+d+'/'+entry['file'])
+        for entry in m['models'] if d in ('worm','cast') else m['entries']:put(source/entry['file'],'xash/worlds/arrakis/basin/'+d+'/'+entry['file'])
     for f in sorted((XASH/'licenses').iterdir()):
         if f.is_file():put(f,'licenses/'+f.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
@@ -121,4 +121,5 @@ source_commit = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text
 manifest = write_manifest(out, source_commit)
 verify_manifest(out)
 print('Solo site prepared:', out, manifest['fileCount'], 'files;', manifest['declaredAssetHashesVerified'], 'declared asset hashes verified')
+
 

@@ -1,0 +1,51 @@
+{
+  "repository": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "sourceCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "license": "MIT",
+  "role": "arrakis-surveyor",
+  "originalBody": "Construction_Male_03",
+  "files": [
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_03/Export/Construction_Male_03.fbx",
+      "file": "Construction_Male_03.fbx",
+      "bytes": 629920,
+      "gitBlob": "cd8e28acb2fe5af5483b1f83ddb3db90f56ea36d",
+      "sha256": "2526789e8fba729d71c7faae22130a73fe89800578ba5171165805db97ae696d"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_03/Textures/m102_body_color.tga",
+      "file": "m102_body_color.tga",
+      "bytes": 12582956,
+      "gitBlob": "72ab212168030695e77020e209435527bb132ddb",
+      "sha256": "b12140e2779ead0a02bae99e6aa8eb0cd380286800f92e3c7acb73200f046189"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_03/Textures/m102_head_color.tga",
+      "file": "m102_head_color.tga",
+      "bytes": 12582956,
+      "gitBlob": "98a6141e24e4653b8046d3d35b3f5e4a225d896a",
+      "sha256": "243f0cf421a8c8f150284d50a4095f8f5e9ac7f4097b538f22d2fe40b030f696"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_03/Textures/m102_helmet_color.tga",
+      "file": "m102_helmet_color.tga",
+      "bytes": 6291500,
+      "gitBlob": "3f51f17cc0b7f783993b132463a17391fecd04e2",
+      "sha256": "5b9f70e2cefb06ad4fdc76a5e3e84b35f9c72f07f397100c2ecc7eeccc3ea5b2"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_03/Textures/m102_tools_color.tga",
+      "file": "m102_tools_color.tga",
+      "bytes": 3145772,
+      "gitBlob": "ae5872a6808aa115c84aff5a5d8859ac7bedab6f",
+      "sha256": "a2c99065c0abbc80edd4f509101c003cd1c564c9887b5ec60755c0772d4466e1"
+    },
+    {
+      "path": "LICENSE.md",
+      "file": "LICENSE.md",
+      "bytes": 1066,
+      "gitBlob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    }
+  ]
+}

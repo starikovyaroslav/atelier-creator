@@ -1,0 +1,26 @@
+[
+  {
+    "file": "parts/m102_tools.glb",
+    "material": "m102_tools",
+    "vertices": 830,
+    "triangles": 1604
+  },
+  {
+    "file": "parts/m102_body.glb",
+    "material": "m102_body",
+    "vertices": 1955,
+    "triangles": 3886
+  },
+  {
+    "file": "parts/m102_head.glb",
+    "material": "m102_head",
+    "vertices": 1555,
+    "triangles": 3046
+  },
+  {
+    "file": "parts/m102_helmet.glb",
+    "material": "m102_helmet",
+    "vertices": 424,
+    "triangles": 840
+  }
+]

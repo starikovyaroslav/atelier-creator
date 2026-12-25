@@ -1,0 +1,47 @@
+{
+  "status": "source-import-pass",
+  "role": "Construction_Male_03",
+  "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "originalTopology": true,
+  "bindWorldMaxErrorMeters": 6.698595548719403e-05,
+  "meshCount": 1,
+  "vertices": 4742,
+  "triangles": 9376,
+  "bones": 80,
+  "skinnedVertices": 4742,
+  "multiweightVertices": 2444,
+  "heightMeters": 1.8477649639826268,
+  "materials": [
+    {
+      "name": "m102_body",
+      "source": "m102_body_color.tga",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false
+    },
+    {
+      "name": "m102_head",
+      "source": "m102_head_color.tga",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false
+    },
+    {
+      "name": "m102_helmet",
+      "source": "m102_helmet_color.tga",
+      "width": 2048,
+      "height": 1024,
+      "alpha": false
+    },
+    {
+      "name": "m102_tools",
+      "source": "m102_tools_color.tga",
+      "width": 1024,
+      "height": 1024,
+      "alpha": false
+    }
+  ],
+  "glbSha256": "736f4c902699a8c198c1e734775d9086d339fa63a2e529de2e53f1809fac550c",
+  "nativeStatus": "pending",
+  "visualStatus": "pending"
+}

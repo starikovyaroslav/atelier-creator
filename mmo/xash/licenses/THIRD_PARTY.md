@@ -176,3 +176,5 @@ do not represent a trademark or content licence.
   original ear/tail attachment and actual native role acceptance in
   `mmo/xash/art-pipeline/tithe-sari-original/`. No original raw captures
   or unrelated music are redistributed.
+
+- Arrakis surveyor: independent original Construction_Male_03 role body from the same pinned Microsoft Rocketbox MIT source (source and full MIT copyright in ROCKETBOX-MIT.txt). New desert clothing/helmet/tool material authored separately, actual noncombat Quaternius CC0 and CMU 07_04 / 69_17 derived retarget. No raw captures, franchise art or protected music in release. Exact role manifest and source proof in mmo/xash/art-pipeline/arrakis-surveyor.

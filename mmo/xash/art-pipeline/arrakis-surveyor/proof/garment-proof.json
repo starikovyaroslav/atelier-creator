@@ -1,0 +1,31 @@
+[
+  {
+    "material": "m102_body",
+    "changedPixels": 2657833,
+    "outsideMaskExact": true,
+    "sourceSHA256": "b12140e2779ead0a02bae99e6aa8eb0cd380286800f92e3c7acb73200f046189",
+    "authoredSHA256": "2084961d38aa87370a6822685dc3761c047b02883f5ce26b32d322a8a179dc64",
+    "protectedUV": "all hand/foot >50% source triangle masks dilated four texels and exact restoration"
+  },
+  {
+    "material": "m102_head",
+    "changedPixels": 0,
+    "outsideMaskExact": true,
+    "sourceSHA256": "243f0cf421a8c8f150284d50a4095f8f5e9ac7f4097b538f22d2fe40b030f696",
+    "authoredSHA256": "0ea9e679880f8f8028e7ebe7e57c7ac45beb8847b42ccdb2268095180b851a86"
+  },
+  {
+    "material": "m102_helmet",
+    "changedPixels": 936915,
+    "outsideMaskExact": true,
+    "sourceSHA256": "5b9f70e2cefb06ad4fdc76a5e3e84b35f9c72f07f397100c2ecc7eeccc3ea5b2",
+    "authoredSHA256": "2dceec070734242bf69758978e6785d4f17763dd11f8fce914d7357782467071"
+  },
+  {
+    "material": "m102_tools",
+    "changedPixels": 95033,
+    "outsideMaskExact": true,
+    "sourceSHA256": "a2c99065c0abbc80edd4f509101c003cd1c564c9887b5ec60755c0772d4466e1",
+    "authoredSHA256": "863228e47f7d79e61871bd187abb82fdb1343569992d5480a783329c34b0b5b4"
+  }
+]

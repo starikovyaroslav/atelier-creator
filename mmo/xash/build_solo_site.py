@@ -110,10 +110,19 @@ if args.include_campaign_worlds:
     for d in ('materials','sky'):
         for f in sorted((arr/d).iterdir()):
             if f.suffix in ('.tga','.json'):put(f,'xash/worlds/arrakis/basin/'+d+'/'+f.name)
-    for d,source in [('worm',XASH/'.build/arrakis/worm'),('hero',XASH/'.build/chapter-hero/basin'),('r4-objects',XASH/'art-pipeline/arrakis-r4/objects'),('cast',XASH/'art-pipeline/arrakis-surveyor/asset')]:
+    for d,source in [('worm',XASH/'.build/arrakis/worm'),('hero',XASH/'.build/chapter-hero/basin'),('r4-objects',XASH/'art-pipeline/arrakis-r4/objects')]:
         m=json.loads((source/'manifest.json').read_text())
         put(source/'manifest.json','xash/worlds/arrakis/basin/'+d+'/manifest.json')
         for entry in m['models'] if d in ('worm','cast') else m['entries']:put(source/entry['file'],'xash/worlds/arrakis/basin/'+d+'/'+entry['file'])
+    # Distinct exact role assets; combined cast manifest preserves Surveyor bytes.
+    surveyor=XASH/'art-pipeline/arrakis-surveyor/asset'
+    waterkeeper=XASH/'art-pipeline/arrakis-waterkeeper/asset'
+    previous=json.loads((surveyor/'manifest.json').read_text())
+    cast=json.loads((waterkeeper/'manifest.json').read_text())
+    assert cast['version']==1 and [e['id'] for e in cast['models']]==['surveyor','waterkeeper'] and cast['models'][0]==previous['models'][0]
+    put(waterkeeper/'manifest.json','xash/worlds/arrakis/basin/cast/manifest.json')
+    for entry,source in zip(cast['models'],[surveyor,waterkeeper]):
+        put(source/entry['file'],'xash/worlds/arrakis/basin/cast/'+entry['file'])
     for f in sorted((XASH/'licenses').iterdir()):
         if f.is_file():put(f,'licenses/'+f.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'

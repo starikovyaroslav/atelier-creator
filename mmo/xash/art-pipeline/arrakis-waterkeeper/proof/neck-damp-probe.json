@@ -1,0 +1,38 @@
+[
+  {
+    "sequence": "walk",
+    "neckHeadLocalDamp": 1,
+    "max": 70,
+    "sum": 4224
+  },
+  {
+    "sequence": "walk",
+    "neckHeadLocalDamp": 0.75,
+    "max": 18,
+    "sum": 1200
+  },
+  {
+    "sequence": "walk",
+    "neckHeadLocalDamp": 0.5,
+    "max": 0,
+    "sum": 0
+  },
+  {
+    "sequence": "turn",
+    "neckHeadLocalDamp": 1,
+    "max": 87,
+    "sum": 5676
+  },
+  {
+    "sequence": "turn",
+    "neckHeadLocalDamp": 0.75,
+    "max": 31,
+    "sum": 1803
+  },
+  {
+    "sequence": "turn",
+    "neckHeadLocalDamp": 0.5,
+    "max": 0,
+    "sum": 0
+  }
+]

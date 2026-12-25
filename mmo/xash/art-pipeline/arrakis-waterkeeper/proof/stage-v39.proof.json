@@ -1,0 +1,33 @@
+{
+  "status": "exact-role-isolation-pass",
+  "nativeQa": "pending",
+  "physicalFileCount": 481,
+  "changed": [
+    "hive-build-manifest.json",
+    "licenses/THIRD_PARTY.md",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js",
+    "xash/worlds/arrakis/basin/cast/manifest.json"
+  ],
+  "added": [
+    "xash/worlds/arrakis/basin/cast/a_4bb20473db73c8ffc3a5.mdl"
+  ],
+  "manifestSha256": "4febab0bc91e0ddf79183832f5bd41d3cf6175805072ef8075b893032439b95a",
+  "scope": "native Arrakis waterkeeper only; preserve Surveyor, R4 gameplay, map, props, worm, camera, CSS, all Tithe cast. Candidate, actual review pending.",
+  "baseManifestSha256": "ffb5ad63af99791311ceb96926fdb5c0448b62391f7c98fb15d66a43efcd4841",
+  "runtimeSha256": "ac8743e1ad54943fb5b857040c01a59ed088edb614233572a25ccb03ad848dde",
+  "roleManifestSha256": "1e5552961ed9107a7fcd341e202c8033d37caba8ec07b6fcdb7c4d41dd9c8f78",
+  "mdlSha256": "4bb20473db73c8ffc3a59feff6344681aa00e548524e275406fd3f0fe900e2e4",
+  "lane": [
+    [
+      -16,
+      0,
+      27
+    ],
+    [
+      -16,
+      0,
+      24
+    ]
+  ]
+}

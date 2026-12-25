@@ -1,0 +1,25 @@
+{
+  "materials": [
+    {
+      "name": "m106_body",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m106_head",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m106_opacity",
+      "masked": true,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "bindNormalizationErrorMeters": 7.152945413593644e-07,
+  "originalTopology": true,
+  "heightMeters": 1.8124673899146728
+}

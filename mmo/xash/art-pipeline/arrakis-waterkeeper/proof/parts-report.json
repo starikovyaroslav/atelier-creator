@@ -1,0 +1,20 @@
+[
+  {
+    "file": "parts/m106_opacity.glb",
+    "material": "m106_opacity",
+    "vertices": 428,
+    "triangles": 380
+  },
+  {
+    "file": "parts/m106_body.glb",
+    "material": "m106_body",
+    "vertices": 2014,
+    "triangles": 4006
+  },
+  {
+    "file": "parts/m106_head.glb",
+    "material": "m106_head",
+    "vertices": 1573,
+    "triangles": 3084
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "material": "m106_body",
+    "changedPixels": 2860382,
+    "sourceSHA256": "12502994c1cac0dabe9243a5da55cb8c5252d6c1abe0936acdd67dbd8c59f992",
+    "authoredSHA256": "9944858c5e44bf9648dfae1327ea55703714ce4a3e62ff5809f94432664e1afe",
+    "originalGloveShoeUvProtectedPixels": 312457,
+    "protectedChangedPixels": 0,
+    "protectedTriangleCounts": {
+      "glove": 1518,
+      "shoe": 511
+    },
+    "clothChangedPixels": 2634228,
+    "serviceBandChangedPixels": 226154,
+    "palette": "dusty olive/taupe workwear and muted water-teal service bands; original geometry not altered"
+  },
+  {
+    "material": "m106_head",
+    "changedPixels": 0,
+    "sourceSHA256": "43c4dfb34ac7806a03410d589a60dce4c9cfff94423f3da48f1123e1ced30cf0",
+    "authoredSHA256": "c3c8b1a399ca58a0bd3a08d1d4f594446ddc0a024bbe6071d15bc7ee35509650",
+    "headPixelExact": true
+  },
+  {
+    "material": "m106_opacity",
+    "changedPixels": 0,
+    "sourceSHA256": "959801169cfd2274b72d8c7a052d4b83029c5f9a8afddf8d69837361fd411cf2",
+    "authoredSHA256": "8353aafdc9aa2653f3473e57ec4591e3f073ff0b31ee93515f5d335aedff6f88",
+    "sourceAlphaExact": true,
+    "sourceTransparentPixels": 2081714,
+    "sourceOpaquePixels": 1605129,
+    "sourcePartialPixels": 507461,
+    "nativeMaskedRequired": true
+  }
+]

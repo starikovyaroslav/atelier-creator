@@ -178,3 +178,5 @@ do not represent a trademark or content licence.
   or unrelated music are redistributed.
 
 - Arrakis surveyor: independent original Construction_Male_03 role body from the same pinned Microsoft Rocketbox MIT source (source and full MIT copyright in ROCKETBOX-MIT.txt). New desert clothing/helmet/tool material authored separately, actual noncombat Quaternius CC0 and CMU 07_04 / 69_17 derived retarget. No raw captures, franchise art or protected music in release. Exact role manifest and source proof in mmo/xash/art-pipeline/arrakis-surveyor.
+
+- Arrakis waterkeeper: independent original Gardener_Male_01, pinned Microsoft Rocketbox MIT (ROCKETBOX-MIT.txt). Original face, alpha hair, boots and gloves; independently authored desert garment palette. CC0 UAL Quaternius and CMU 07_04 / 69_17 noncombat rigid retarget. Technical proof in mmo/xash/art-pipeline/arrakis-waterkeeper. No protected music.

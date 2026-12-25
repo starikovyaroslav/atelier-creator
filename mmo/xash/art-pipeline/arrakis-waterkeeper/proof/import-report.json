@@ -1,0 +1,40 @@
+{
+  "status": "source-import-pass",
+  "role": "Gardener_Male_01",
+  "source": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "originalTopology": true,
+  "bindWorldMaxErrorMeters": 6.77717822456862e-05,
+  "meshCount": 1,
+  "vertices": 3995,
+  "triangles": 7470,
+  "bones": 80,
+  "skinnedVertices": 3995,
+  "multiweightVertices": 1628,
+  "heightMeters": 1.8124673935817555,
+  "materials": [
+    {
+      "name": "m106_body",
+      "source": "m106_body_color.tga",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false
+    },
+    {
+      "name": "m106_head",
+      "source": "m106_head_color.tga",
+      "width": 2048,
+      "height": 2048,
+      "alpha": false
+    },
+    {
+      "name": "m106_opacity",
+      "source": "m106_opacity_color.tga",
+      "width": 2048,
+      "height": 2048,
+      "alpha": true
+    }
+  ],
+  "glbSha256": "cda286480744b6a74a425951b0db90a4c3634038d863f2530ade27dfb2a1219f",
+  "nativeStatus": "pending",
+  "visualStatus": "pending"
+}

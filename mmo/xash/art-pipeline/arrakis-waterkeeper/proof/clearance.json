@@ -1,0 +1,83 @@
+{
+  "Idle_Loop": {
+    "left": {
+      "offset": 0.015,
+      "pole": 0.02,
+      "forward": 0,
+      "wristAlignment": 0
+    },
+    "right": {
+      "offset": 0.025,
+      "pole": 0.02,
+      "forward": 0,
+      "wristAlignment": 0
+    }
+  },
+  "Walk_Loop": {
+    "pelvisLowerM": 0.035,
+    "legClearance": 0.1,
+    "legClearancePole": 0.05,
+    "left": {
+      "offset": 0.16,
+      "pole": 0.065,
+      "forward": 0,
+      "wristAlignment": 0.75
+    },
+    "right": {
+      "offset": 0.15,
+      "pole": 0.06,
+      "forward": 0,
+      "wristAlignment": 0.75
+    },
+    "thighAxialLeftDeg": -5,
+    "neckDamp": 0.5
+  },
+  "CMU_Turn_90": {
+    "pelvisLowerM": 0.035,
+    "legClearance": 0.14,
+    "legClearancePole": 0.145,
+    "left": {
+      "offset": 0.12,
+      "pole": 0.065,
+      "forward": 0,
+      "wristAlignment": 0.75
+    },
+    "right": {
+      "offset": 0.18,
+      "pole": 0.08,
+      "forward": 0,
+      "wristAlignment": 0.75
+    },
+    "thighAxialLeftDeg": 5,
+    "extraKneePoleM": 0.18,
+    "neckDamp": 0.5
+  },
+  "Idle_Talking_Loop": {
+    "left": {
+      "offset": 0.025,
+      "pole": 0.025,
+      "forward": 0,
+      "wristAlignment": 0
+    },
+    "right": {
+      "offset": 0.025,
+      "pole": 0.025,
+      "forward": 0,
+      "wristAlignment": 0
+    }
+  },
+  "Interact": {
+    "left": {
+      "offset": 0.11,
+      "pole": 0.05,
+      "forward": 0.025,
+      "wristAlignment": 0
+    },
+    "right": {
+      "offset": 0.06,
+      "pole": 0.04,
+      "forward": 0.015,
+      "wristAlignment": 0
+    }
+  }
+}

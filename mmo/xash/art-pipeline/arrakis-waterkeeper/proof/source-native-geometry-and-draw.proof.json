@@ -1,0 +1,123 @@
+{
+  "status": "pass-source-native-exact-geometry-uv-weights-and-draw-budget",
+  "sha256": "4bb20473db73c8ffc3a59feff6344681aa00e548524e275406fd3f0fe900e2e4",
+  "sourceReferenceSha256": "5e2b57fd8b01f3e183e3fbf0a903b8418b79ba78b288b3b139d439bd66f71380",
+  "originalNativeBaselineExactGeometryWeightsUV": true,
+  "sourceCorrespondence": [
+    {
+      "material": "m106_body",
+      "sourceTriangles": 4006,
+      "nativeTriangles": 4006,
+      "sourceExportVertices": 2602,
+      "nativeVertices": 2014,
+      "nativeSourceVertexMaxErrorM": 4.6064984299929654e-05,
+      "exactQuantizedSourceTriangleUV": true,
+      "nativeSourceSkinWeightMaxError": 0.003659010751574654
+    },
+    {
+      "material": "m106_head",
+      "sourceTriangles": 3084,
+      "nativeTriangles": 3084,
+      "sourceExportVertices": 1714,
+      "nativeVertices": 1573,
+      "nativeSourceVertexMaxErrorM": 4.418974708576916e-05,
+      "exactQuantizedSourceTriangleUV": true,
+      "nativeSourceSkinWeightMaxError": 0.00392154478559309
+    },
+    {
+      "material": "m106_opacity",
+      "sourceTriangles": 380,
+      "nativeTriangles": 380,
+      "sourceExportVertices": 432,
+      "nativeVertices": 170,
+      "nativeSourceVertexMaxErrorM": 4.375513896172408e-05,
+      "exactQuantizedSourceTriangleUV": true,
+      "nativeSourceSkinWeightMaxError": 0.0
+    }
+  ],
+  "nativeMaskedHairSourceThresholdExact": true,
+  "texture": [
+    {
+      "name": "m106_opacity.tga",
+      "width": 512,
+      "height": 512,
+      "masked": true,
+      "transparentIndex255Pixels": 140937,
+      "nativePaletteSha256": "0d1458acd8be49f8a279e4252c0a99bbe62a96052b016a2d3e8e355124e58b1b"
+    },
+    {
+      "name": "m106_body.tga",
+      "width": 512,
+      "height": 512,
+      "masked": false,
+      "transparentIndex255Pixels": 0,
+      "nativePaletteSha256": "81680b824be2b046e87ac785e8c9278073c1c0b9cf2e9787221f1cf153d45f82"
+    },
+    {
+      "name": "m106_head.tga",
+      "width": 512,
+      "height": 512,
+      "masked": false,
+      "transparentIndex255Pixels": 0,
+      "nativePaletteSha256": "a898a5664e1933a92028a8a0b5fd698c6755ec97b31a5d0bd1cdb40116787a86"
+    }
+  ],
+  "drawBudgetLimit": 16384,
+  "parts": [
+    {
+      "bodypart": 0,
+      "submodels": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 170,
+      "nativeNormals": 242,
+      "triangleCount": 380,
+      "drawCommandVertices": 490,
+      "safetyMargin": 15894,
+      "meshes": [
+        {
+          "triangles": 380,
+          "emitted": 490,
+          "strips": 55,
+          "skin": 0
+        }
+      ]
+    },
+    {
+      "bodypart": 1,
+      "submodels": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 2014,
+      "nativeNormals": 2077,
+      "triangleCount": 4006,
+      "drawCommandVertices": 5324,
+      "safetyMargin": 11060,
+      "meshes": [
+        {
+          "triangles": 4006,
+          "emitted": 5324,
+          "strips": 659,
+          "skin": 1
+        }
+      ]
+    },
+    {
+      "bodypart": 2,
+      "submodels": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 1573,
+      "nativeNormals": 1491,
+      "triangleCount": 3084,
+      "drawCommandVertices": 3866,
+      "safetyMargin": 12518,
+      "meshes": [
+        {
+          "triangles": 3084,
+          "emitted": 3866,
+          "strips": 391,
+          "skin": 2
+        }
+      ]
+    }
+  ],
+  "scope": "Source-derived original geometry and weights preserved within native quantization; palette alpha mask exact 512 threshold, three simultaneous material parts below pinned native Xash draw buffers."
+}

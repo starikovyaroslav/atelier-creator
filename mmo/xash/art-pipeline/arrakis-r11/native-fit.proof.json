@@ -1,0 +1,284 @@
+{
+  "status": "native-compound-blender-fit-pass",
+  "scope": "Original Blender station facades and rooftop collector, exact native visual BSP preserved, roof-only modeled clip hulls. All dense model surface samples within existing player hulls or new rooftop collision, no free standing ghost ground props, routes untouched. Actual pending.",
+  "sourceBaseBspSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3",
+  "sourceBspSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+  "models": [
+    {
+      "id": "hive_arrakis_r11_roof_main",
+      "file": "hive_arrakis_r11_roof_main.mdl",
+      "slot": 38,
+      "anchorNative": [
+        832.0,
+        568.0,
+        255.0
+      ],
+      "sha256": "fe92b56a2b72feae97423ada1c9f32ea0b51133ae1a4f617be4bae5985701cb3",
+      "bytes": 1213812,
+      "triangles": 2424,
+      "uniqueNativeVertices": 3748,
+      "bspSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+      "nativeBounds": [
+        [
+          778.6799697875977,
+          520.4210243225098,
+          175.31999588012695
+        ],
+        [
+          886.3200302124023,
+          617.0399780273438,
+          339.3863868713379
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.41090140015611154,
+      "decodedNativePositionMaxError": 3.8146972514141453e-06,
+      "visibleHull0Samples": 60053,
+      "denseSurfaceSamples": 61147,
+      "surfaceInsideExistingOrNewRoofPlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 61147,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 61147,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 61147,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 1720,
+          "triangles": 824,
+          "emittedStripVertices": 2472
+        },
+        {
+          "vertices": 1488,
+          "triangles": 1164,
+          "emittedStripVertices": 3492
+        },
+        {
+          "vertices": 540,
+          "triangles": 436,
+          "emittedStripVertices": 1308
+        }
+      ],
+      "objects": 39
+    },
+    {
+      "id": "hive_arrakis_r11_roof_secondary",
+      "file": "hive_arrakis_r11_roof_secondary.mdl",
+      "slot": 39,
+      "anchorNative": [
+        704.0,
+        568.0,
+        218.0
+      ],
+      "sha256": "3ac24347a2719b2e5f179d1fba3862c04db19a1b8fcd9522f23483a928b25d02",
+      "bytes": 1187012,
+      "triangles": 2224,
+      "uniqueNativeVertices": 2918,
+      "bspSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+      "nativeBounds": [
+        [
+          604.4400329589844,
+          521.1960411071777,
+          175.31999588012695
+        ],
+        [
+          801.7587432861328,
+          617.0399780273438,
+          255.9887924194336
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.8952239876288888,
+      "decodedNativePositionMaxError": 1.9073486257070726e-06,
+      "visibleHull0Samples": 58602,
+      "denseSurfaceSamples": 60886,
+      "surfaceInsideExistingOrNewRoofPlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 60886,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 60886,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 60886,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 544,
+          "triangles": 360,
+          "emittedStripVertices": 1080
+        },
+        {
+          "vertices": 1406,
+          "triangles": 1344,
+          "emittedStripVertices": 4032
+        },
+        {
+          "vertices": 968,
+          "triangles": 520,
+          "emittedStripVertices": 1560
+        }
+      ],
+      "objects": 30
+    },
+    {
+      "id": "hive_arrakis_r11_wall_west",
+      "file": "hive_arrakis_r11_wall_west.mdl",
+      "slot": 40,
+      "anchorNative": [
+        535.0,
+        522.0,
+        90.0
+      ],
+      "sha256": "5874b61431b7380de1af1775c967039d7f393a2fb7262af50686e2a6191ebb89",
+      "bytes": 1181160,
+      "triangles": 1606,
+      "uniqueNativeVertices": 3310,
+      "bspSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+      "nativeBounds": [
+        [
+          530.4599876403809,
+          398.1600151062012,
+          1.0800000429153442
+        ],
+        [
+          539.4600219726562,
+          645.8400192260742,
+          174.38399505615234
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.4131201495063819,
+      "decodedNativePositionMaxError": 3.814697265625e-06,
+      "visibleHull0Samples": 102784,
+      "denseSurfaceSamples": 102784,
+      "surfaceInsideExistingOrNewRoofPlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 102784,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 102784,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 102784,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 652,
+          "triangles": 318,
+          "emittedStripVertices": 954
+        },
+        {
+          "vertices": 1448,
+          "triangles": 664,
+          "emittedStripVertices": 1992
+        },
+        {
+          "vertices": 1210,
+          "triangles": 624,
+          "emittedStripVertices": 1872
+        }
+      ],
+      "objects": 34
+    },
+    {
+      "id": "hive_arrakis_r11_wall_east_entry",
+      "file": "hive_arrakis_r11_wall_east_entry.mdl",
+      "slot": 41,
+      "anchorNative": [
+        738.0,
+        522.0,
+        90.0
+      ],
+      "sha256": "19b37e6efe76932953248de3e0ccdd304e96aa05df02c669c1fd8e4023e082dd",
+      "bytes": 1195040,
+      "triangles": 1726,
+      "uniqueNativeVertices": 3724,
+      "bspSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+      "nativeBounds": [
+        [
+          541.439998626709,
+          387.18000411987305,
+          1.2599998712539673
+        ],
+        [
+          944.8199615478516,
+          645.8400192260742,
+          174.74400329589844
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.9999999441124053,
+      "decodedNativePositionMaxError": 7.62939453125e-06,
+      "visibleHull0Samples": 116011,
+      "denseSurfaceSamples": 116976,
+      "surfaceInsideExistingOrNewRoofPlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 116976,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 116976,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 116976,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 1036,
+          "triangles": 494,
+          "emittedStripVertices": 1482
+        },
+        {
+          "vertices": 1448,
+          "triangles": 664,
+          "emittedStripVertices": 1992
+        },
+        {
+          "vertices": 1240,
+          "triangles": 568,
+          "emittedStripVertices": 1704
+        }
+      ],
+      "objects": 38
+    }
+  ],
+  "totalBytes": 4777024,
+  "totalTriangles": 7980,
+  "fixedCommandsPerFrame": 4,
+  "sceneSeparation": {
+    "maxCompoundY": 645.8400192260742,
+    "minCompoundX": 530.4599876403809,
+    "maxAllWormRayXAtY660": 367.40306138882534,
+    "minimumSeparatedXNative": 163.05692625155552,
+    "allWormVertices": 4415427,
+    "poseSamples": 621
+  },
+  "signClearance": "central station existing sign x648\u2013828, y388, z142\u2013177; new front fascia only x<=622.8 or x>=853.2, entry endcaps remain x15\u201316 and25\u201326."
+}

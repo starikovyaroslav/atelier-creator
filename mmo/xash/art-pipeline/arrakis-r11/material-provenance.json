@@ -1,0 +1,50 @@
+{
+  "status": "original-blender-material-family",
+  "sourceCC0Photos": {
+    "clay_plaster_diffuse.jpg": "82e43c68bddebb55a18577ae3cb0d01c02c23f086d342a854ff8a174d9f4fd73",
+    "worn_rock_natural_01_diffuse.jpg": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e",
+    "dry_ground_01_diffuse.jpg": "75222fc97a82b635a09cf8f2891dd58bc42e49599b9fda920b2c50193fe85e9f"
+  },
+  "priorOriginal": {
+    "copper_patina.png": "e8947d21d1d05636d7d39e0d1cc948a65a696850bfda7b3d1d3d68b20b7f41ec"
+  },
+  "materials": {
+    "stone_field": {
+      "albedo": "1056dced40607eee587be82499c4992b8fbe36f9fba8d8e4e06b87cfd10cd7d9",
+      "normal": "81101be4a7b8d68a2bd12f7f001f7e22f9d253c8c7cbaffcfec6672468442dd3",
+      "roughness": "6f0aeedb98e8874b7a4f3d9deebc3980dbf77b915a3bfdb797b9ec0dd5b273e1",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "stone_tower": {
+      "albedo": "1ca8757d5a116842b05a3b15d153703e060c2c3b7184eee57d9937ce720bf8d5",
+      "normal": "0abdc66373a0cfa6c30be8fa1b0bd07a26e8bcf294b359d180dee55b304fcb5c",
+      "roughness": "d870a67f842f74a4b559bb5d94ad33dd1555056ed338faeaeab1e06234e61d06",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "copper": {
+      "albedo": "179b02debd3f24f496db5b8031b7595bcd1adc07faacd21ed6265ac631aec060",
+      "normal": "718747d219792dea0335b05e8a5986fa083f862c932015d2319395818aa501fc",
+      "roughness": "1bcb97211d74f8409242a800d3f6e9fa47bfdd0ebf5ca41c32e3b3c1b41b6a8f",
+      "size": [
+        512,
+        512
+      ]
+    },
+    "utility": {
+      "albedo": "9d458e35ff3973df4e3c5ce2ade78822fd8c85d077d4f1c616bb716548b09cc7",
+      "normal": "b3ef80f070131cee081994f39865c2e227418f7f12430b2a50846024340d8f21",
+      "roughness": "1f3b8a5be401f11a60a17b0b4517f6a56918d12f620b690c3d879d70c4775754",
+      "size": [
+        512,
+        512
+      ]
+    }
+  },
+  "native": "albedo only native Studio; Blender source retains normal and roughness for authored PBR material"
+}

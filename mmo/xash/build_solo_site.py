@@ -40,7 +40,15 @@ def require_verified_wind_client(client, proof_file):
         raise SystemExit('Rebuild the pinned Hive client SDK with the accepted Arrakis wind source before packaging campaign worlds')
     return actual
 
+def require_verified_compound_bsp(bsp, proof_file):
+    proof=json.loads(proof_file.read_text())
+    actual=hashlib.sha256(bsp.read_bytes()).hexdigest()
+    if proof.get('status')!='pass' or not proof.get('deterministicClipRebuild') or actual!=proof.get('newBsp'):
+        raise SystemExit('Rebuild and verify the accepted Blender-derived Arrakis roof clip merge before packaging campaign worlds')
+    return actual
+
 if args.include_campaign_worlds:
+    require_verified_compound_bsp(XASH / 'art-pipeline/arrakis-r11/arrakis_basin.bsp', XASH / 'art-pipeline/arrakis-r11/clip-rebuild.proof.json')
     require_verified_wind_client(XASH / 'view/runtime/hive_client.wasm', XASH / 'art-pipeline/arrakis-r10/native-build.proof.json')
 
 out = args.output.resolve()
@@ -118,7 +126,7 @@ if args.include_campaign_worlds:
         put(hero/'manifest.json',dest+'/hero/manifest.json')
         for entry in m['entries']:put(hero/entry['file'],dest+'/hero/'+entry['file'])
     arr=XASH/'.build/arrakis-textured'
-    put(arr/'arrakis_basin.bsp','xash/worlds/arrakis/basin/arrakis_basin.bsp')
+    put(XASH/'art-pipeline/arrakis-r11/arrakis_basin.bsp','xash/worlds/arrakis/basin/arrakis_basin.bsp')
     for d in ('materials','sky'):
         for f in sorted((arr/d).iterdir()):
             if f.suffix in ('.tga','.json'):put(f,'xash/worlds/arrakis/basin/'+d+'/'+f.name)
@@ -153,6 +161,11 @@ if args.include_campaign_worlds:
     assert m['version']==1 and m['file']=='arrakis_wind.spr' and m['frames']==3 and m['size']==[128,32]
     put(wind/'manifest.json','xash/worlds/arrakis/basin/wind/manifest.json')
     put(wind/m['file'],'xash/worlds/arrakis/basin/wind/'+m['file'])
+    compound=XASH/'art-pipeline/arrakis-r11/compound'
+    m=json.loads((compound/'manifest.json').read_text())
+    assert m['version']==1 and [e['slot'] for e in m['entries']]==[38,39,40,41]
+    put(compound/'manifest.json','xash/worlds/arrakis/basin/compound/manifest.json')
+    for e in m['entries']:put(compound/e['file'],'xash/worlds/arrakis/basin/compound/'+e['file'])
     for f in sorted((XASH/'licenses').iterdir()):
         if f.is_file():put(f,'licenses/'+f.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'

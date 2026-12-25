@@ -1,0 +1,303 @@
+{
+  "status": "actual-art-and-ground-physical-diagnostic-only",
+  "compoundProof": [
+    {
+      "mode": "native-compound-ack",
+      "frames": 23,
+      "commands": 92,
+      "loaded": 4
+    },
+    {
+      "label": "native-wall-and-ground-jump-crouch",
+      "points": [
+        [
+          468.19,
+          519.69,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          490.28,
+          518.34,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          515.06,
+          516.81,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          523.97,
+          515.81,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          523.97,
+          514.41,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          523.97,
+          513.88,
+          36.03,
+          0,
+          356.52,
+          1
+        ]
+      ],
+      "stopped": 2,
+      "jump": [
+        [
+          465.53,
+          477.38,
+          53.25,
+          0,
+          356.52,
+          0
+        ],
+        [
+          473.94,
+          476.84,
+          76.5,
+          0,
+          356.52,
+          0
+        ],
+        [
+          473.94,
+          476.84,
+          76.5,
+          0,
+          356.52,
+          0
+        ],
+        [
+          483.12,
+          476.28,
+          79.28,
+          0,
+          356.52,
+          0
+        ],
+        [
+          483.12,
+          476.28,
+          79.28,
+          0,
+          356.52,
+          0
+        ],
+        [
+          493.25,
+          475.69,
+          55.09,
+          0,
+          356.52,
+          0
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ],
+        [
+          500,
+          475.28,
+          36.03,
+          0,
+          356.52,
+          1
+        ]
+      ],
+      "crouch": [
+        500,
+        475.28,
+        18.03,
+        0,
+        356.52,
+        1
+      ],
+      "standing": [
+        500,
+        475.28,
+        36.03,
+        0,
+        356.52,
+        1
+      ],
+      "roofAccess": "not attempted as normal reachable surface; no rooftop contact claim; static clip proof only",
+      "actual": true
+    }
+  ],
+  "compoundResponses": [
+    {
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "bytes": 3452184,
+      "sha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/compound/hive_arrakis_r11_roof_main.mdl",
+      "bytes": 1213812,
+      "sha256": "fe92b56a2b72feae97423ada1c9f32ea0b51133ae1a4f617be4bae5985701cb3"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/compound/hive_arrakis_r11_roof_secondary.mdl",
+      "bytes": 1187012,
+      "sha256": "3ac24347a2719b2e5f179d1fba3862c04db19a1b8fcd9522f23483a928b25d02"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/compound/hive_arrakis_r11_wall_west.mdl",
+      "bytes": 1181160,
+      "sha256": "5874b61431b7380de1af1775c967039d7f393a2fb7262af50686e2a6191ebb89"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/compound/hive_arrakis_r11_wall_east_entry.mdl",
+      "bytes": 1195040,
+      "sha256": "19b37e6efe76932953248de3e0ccdd304e96aa05df02c669c1fd8e4023e082dd"
+    }
+  ],
+  "windResponses": [
+    {
+      "url": "/xash/runtime/hive_client.wasm",
+      "bytes": 258197,
+      "sha256": "2f93892169cef3a510bb8c6470e85b670ce251617f63e52364503db0c54c4869"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/wind/arrakis_wind.spr",
+      "bytes": 13158,
+      "sha256": "3e28f1d4a5b716eac330bef5750808021d0e62fa15103ba8532532156177ade3"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

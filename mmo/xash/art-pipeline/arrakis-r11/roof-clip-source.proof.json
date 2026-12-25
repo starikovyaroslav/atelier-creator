@@ -1,0 +1,276 @@
+{
+  "status": "Blender-roof-clip-source-only",
+  "baseMapSha256": "04f45880472b10f95d95aa1cc8d2e373eb114d3bfa08524fe8d49f20ef4dadfa",
+  "baseWadSha256": "aefc5b73c508af53e794b47200ef89d34579942497ff7c7a3cffad51a90e5402",
+  "blenderClipSourceSha256": "44ffe9a8ebd11ce676c1843798d870b95ea2d2a10d2cc1b5a858f928266df830",
+  "candidateMapSha256": "df200b9c0bde25cbfb35d80aec5441d2ca8ab94507066d53b1ed8249f63e1980",
+  "clipBrushes": [
+    {
+      "name": "Windcatcher octagonal foot anchored to solid copper roof",
+      "group": "roof_main",
+      "boundsNative": [
+        [
+          783,
+          529,
+          175
+        ],
+        [
+          886,
+          617,
+          189
+        ]
+      ],
+      "vertices": 24,
+      "planes": 18,
+      "volumeNative": 113634.00000000003
+    },
+    {
+      "name": "Tapered mineral support shaft",
+      "group": "roof_main",
+      "boundsNative": [
+        [
+          793,
+          538,
+          186
+        ],
+        [
+          881,
+          614,
+          237
+        ]
+      ],
+      "vertices": 24,
+      "planes": 14,
+      "volumeNative": 303229.0
+    },
+    {
+      "name": "Broad compression assembly foot",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          604,
+          522,
+          175
+        ],
+        [
+          776,
+          617,
+          188
+        ]
+      ],
+      "vertices": 24,
+      "planes": 22,
+      "volumeNative": 194896.6666666667
+    },
+    {
+      "name": "Horizontal collector pressure vessel",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          626,
+          538,
+          187
+        ],
+        [
+          754,
+          601,
+          248
+        ]
+      ],
+      "vertices": 50,
+      "planes": 22,
+      "volumeNative": 377856.0
+    },
+    {
+      "name": "Collector dark exchange core",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          632,
+          533,
+          195
+        ],
+        [
+          748,
+          541,
+          240
+        ]
+      ],
+      "vertices": 24,
+      "planes": 26,
+      "volumeNative": 41017.5
+    },
+    {
+      "name": "West pressure relief base",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          606,
+          574,
+          181
+        ],
+        [
+          645,
+          614,
+          220
+        ]
+      ],
+      "vertices": 16,
+      "planes": 12,
+      "volumeNative": 49737.999999999985
+    },
+    {
+      "name": "Relief ceramic vent neck",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          616,
+          582,
+          219
+        ],
+        [
+          640,
+          606,
+          245
+        ]
+      ],
+      "vertices": 44,
+      "planes": 17,
+      "volumeNative": 11856.000000000005
+    },
+    {
+      "name": "Continuous paired water transfer conduit segment 0",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          749,
+          578,
+          206
+        ],
+        [
+          760,
+          587,
+          215
+        ]
+      ],
+      "vertices": 20,
+      "planes": 17,
+      "volumeNative": 672.1666666666682
+    },
+    {
+      "name": "Continuous paired water transfer conduit segment 1",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          759,
+          578,
+          206
+        ],
+        [
+          770,
+          587,
+          217
+        ]
+      ],
+      "vertices": 20,
+      "planes": 33,
+      "volumeNative": 523.6666666666658
+    },
+    {
+      "name": "Continuous paired water transfer conduit segment 2",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          765,
+          579,
+          208
+        ],
+        [
+          778,
+          593,
+          217
+        ]
+      ],
+      "vertices": 20,
+      "planes": 29,
+      "volumeNative": 558.9999999999993
+    },
+    {
+      "name": "Continuous paired water transfer conduit segment 3",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          770,
+          586,
+          201
+        ],
+        [
+          785,
+          604,
+          217
+        ]
+      ],
+      "vertices": 20,
+      "planes": 31,
+      "volumeNative": 1049.8333333333337
+    },
+    {
+      "name": "Continuous paired water transfer conduit segment 4",
+      "group": "roof_secondary",
+      "boundsNative": [
+        [
+          779,
+          597,
+          196
+        ],
+        [
+          799,
+          611,
+          209
+        ]
+      ],
+      "vertices": 20,
+      "planes": 33,
+      "volumeNative": 1100.6666666666663
+    },
+    {
+      "name": "Unified windcatcher cowl and crown collision core",
+      "group": "roof_main",
+      "boundsNative": [
+        [
+          780,
+          525,
+          235
+        ],
+        [
+          885,
+          613,
+          331
+        ]
+      ],
+      "vertices": 56,
+      "planes": 58,
+      "volumeNative": 673121.3333333333
+    }
+  ],
+  "boundsNative": [
+    [
+      604,
+      522,
+      175
+    ],
+    [
+      886,
+      617,
+      331
+    ]
+  ],
+  "originalOtherMapTextExact": true,
+  "combinedUpperCoreProof": {
+    "method": "single convex union of two exact Blender visual cores, 2u grid extra points exact closest triangle Euclidean distance",
+    "gridSamples": 116865,
+    "sampledExtraPoints": 2635,
+    "maxDistanceNative": 3.4979829955900104,
+    "p99DistanceNative": 2.299203140918999
+  }
+}

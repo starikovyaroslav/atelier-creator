@@ -1,0 +1,236 @@
+[
+  {
+    "name": "Windcatcher octagonal foot anchored to solid copper roof",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": true
+  },
+  {
+    "name": "Tapered mineral support shaft",
+    "material": 1,
+    "triangles": 44,
+    "clipCore": true
+  },
+  {
+    "name": "Aged copper transition collar",
+    "material": 2,
+    "triangles": 28,
+    "clipCore": false
+  },
+  {
+    "name": "Windcatcher ram intake outer shell",
+    "material": 1,
+    "triangles": 60,
+    "clipCore": true
+  },
+  {
+    "name": "Swept dark bronze crown",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": true
+  },
+  {
+    "name": "Deep graphite intake recess appearance",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "South intake flared aged bronze frame",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "South intake flared aged bronze frame.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "South intake upper and lower collar",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "South intake upper and lower collar.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Angled mechanical intake vane 0",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Angled mechanical intake vane 1",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Angled mechanical intake vane 2",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Angled mechanical intake vane 3",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Angled mechanical intake vane 4",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Angled mechanical intake vane 5",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Angled mechanical intake vane 6",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West intake graphite field",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West intake diagonal slat 0",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West intake diagonal slat 1",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West intake diagonal slat 2",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West intake diagonal slat 3",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West intake diagonal slat 4",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West grille frame",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West grille frame.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Main shaft external ceramic cooling channel 0",
+    "material": 3,
+    "triangles": 116,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze channel termination",
+    "material": 2,
+    "triangles": 112,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze channel termination.001",
+    "material": 2,
+    "triangles": 112,
+    "clipCore": false
+  },
+  {
+    "name": "Main shaft external ceramic cooling channel 1",
+    "material": 3,
+    "triangles": 116,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze channel termination.002",
+    "material": 2,
+    "triangles": 112,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze channel termination.003",
+    "material": 2,
+    "triangles": 112,
+    "clipCore": false
+  },
+  {
+    "name": "Main shaft external ceramic cooling channel 2",
+    "material": 3,
+    "triangles": 116,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze channel termination.004",
+    "material": 2,
+    "triangles": 116,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze channel termination.005",
+    "material": 2,
+    "triangles": 116,
+    "clipCore": false
+  },
+  {
+    "name": "Main shaft copper transfer trunk",
+    "material": 2,
+    "triangles": 60,
+    "clipCore": false
+  },
+  {
+    "name": "Integrated brace to main shaft",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Integrated brace to main shaft.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Upper short exhaust neck",
+    "material": 2,
+    "triangles": 120,
+    "clipCore": false
+  },
+  {
+    "name": "Swept exhaust hood",
+    "material": 2,
+    "triangles": 28,
+    "clipCore": false
+  }
+]

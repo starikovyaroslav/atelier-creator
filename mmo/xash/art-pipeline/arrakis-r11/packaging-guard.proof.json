@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "accepted": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+  "rejected": [
+    "e345a1c8ca3bbffcee77a3a83bfcba327e83b0e8e35c72824bf050518b1a31aa",
+    "c3caabfe25aed91065ed50059f96e9083705b212944f2a8d6e973611981e7bf4",
+    "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3"
+  ],
+  "checkedPackagingInput": "art-pipeline/arrakis-r11/arrakis_basin.bsp",
+  "source": "deterministic native surgical merge, package never chooses stale previous .build map",
+  "nativeClientV51GuardPreserved": true
+}

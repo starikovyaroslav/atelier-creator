@@ -1,0 +1,206 @@
+[
+  {
+    "name": "West unique sandstone cladding field",
+    "material": 0,
+    "triangles": 2,
+    "clipCore": false
+  },
+  {
+    "name": "West tapered masonry rib",
+    "material": 1,
+    "triangles": 76,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze rib shoe",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze rib capital",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West tapered masonry rib.001",
+    "material": 1,
+    "triangles": 76,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze rib shoe.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze rib capital.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West tapered masonry rib.002",
+    "material": 1,
+    "triangles": 76,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze rib shoe.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Bronze rib capital.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West continuous stone base",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West upper ocher cornice",
+    "material": 1,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West roof copper line",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West dark service vent body",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West vent frame",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West vent frame.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West vent frame.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West vent frame.003",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West low profile vent louver 0",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West low profile vent louver 1",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West low profile vent louver 2",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West low profile vent louver 3",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West low profile vent louver 4",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West low profile vent louver 5",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West original collector service label",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Label bronze edging",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Label bronze edging.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Label bronze edging.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Label bronze edging.003",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West outer supply pipe",
+    "material": 2,
+    "triangles": 100,
+    "clipCore": false
+  },
+  {
+    "name": "West pipe anchor",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West pipe anchor.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West pipe anchor.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West pipe anchor.003",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  }
+]

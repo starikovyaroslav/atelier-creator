@@ -1,0 +1,76 @@
+[
+  {
+    "mode": "native-compound-ack",
+    "frames": 24,
+    "commands": 96,
+    "loaded": 4
+  },
+  {
+    "label": "compound-mid-approach",
+    "pose": [
+      171.28,
+      -338.56,
+      36.03,
+      0,
+      58.49,
+      1
+    ],
+    "lookAt": [
+      20.5,
+      -14.5
+    ],
+    "actual": true,
+    "rawSaveUnchanged": true
+  },
+  {
+    "label": "compound-wide-full-silhouette",
+    "pose": [
+      501.75,
+      -10.09,
+      36.03,
+      0,
+      58.49,
+      1
+    ],
+    "lookAt": [
+      20.5,
+      -14.5
+    ],
+    "actual": true,
+    "rawSaveUnchanged": true
+  },
+  {
+    "label": "compound-west-close",
+    "pose": [
+      474.09,
+      475.41,
+      36.03,
+      0,
+      38.74,
+      1
+    ],
+    "lookAt": [
+      15,
+      -14.5
+    ],
+    "actual": true,
+    "rawSaveUnchanged": true
+  },
+  {
+    "label": "compound-front-sign-near",
+    "pose": [
+      735.25,
+      254.53,
+      36.03,
+      0,
+      92.89,
+      1
+    ],
+    "lookAt": [
+      20,
+      -14
+    ],
+    "actual": true,
+    "rawSaveUnchanged": true
+  }
+]

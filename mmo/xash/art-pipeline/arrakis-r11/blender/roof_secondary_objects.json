@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Broad compression assembly foot",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": true
+  },
+  {
+    "name": "Horizontal collector pressure vessel",
+    "material": 1,
+    "triangles": 156,
+    "clipCore": true
+  },
+  {
+    "name": "Rounded collector endcap",
+    "material": 2,
+    "triangles": 156,
+    "clipCore": false
+  },
+  {
+    "name": "Rounded collector endcap.001",
+    "material": 2,
+    "triangles": 156,
+    "clipCore": false
+  },
+  {
+    "name": "Collector bronze circular retaining band",
+    "material": 2,
+    "triangles": 156,
+    "clipCore": false
+  },
+  {
+    "name": "Collector bronze circular retaining band.001",
+    "material": 2,
+    "triangles": 156,
+    "clipCore": false
+  },
+  {
+    "name": "Collector bronze circular retaining band.002",
+    "material": 2,
+    "triangles": 156,
+    "clipCore": false
+  },
+  {
+    "name": "Collector bronze circular retaining band.003",
+    "material": 2,
+    "triangles": 156,
+    "clipCore": false
+  },
+  {
+    "name": "Cast collector support saddle",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Cast collector support saddle.001",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Cast collector support saddle.002",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Collector dark exchange core",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": true
+  },
+  {
+    "name": "Exchanger ceramic vertical fin 0",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Exchanger ceramic vertical fin 1",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Exchanger ceramic vertical fin 2",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Exchanger ceramic vertical fin 3",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Exchanger ceramic vertical fin 4",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Exchanger ceramic vertical fin 5",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Exchanger ceramic vertical fin 6",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Exchanger ceramic vertical fin 7",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Exchange bank bronze framing",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Exchange bank bronze framing.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "West pressure relief base",
+    "material": 1,
+    "triangles": 28,
+    "clipCore": true
+  },
+  {
+    "name": "Relief ceramic vent neck",
+    "material": 3,
+    "triangles": 124,
+    "clipCore": true
+  },
+  {
+    "name": "Raised relief cowl",
+    "material": 2,
+    "triangles": 28,
+    "clipCore": false
+  },
+  {
+    "name": "Continuous paired water transfer conduit",
+    "material": 2,
+    "triangles": 100,
+    "clipCore": false
+  },
+  {
+    "name": "Parallel return line",
+    "material": 2,
+    "triangles": 60,
+    "clipCore": false
+  },
+  {
+    "name": "Grounded bronze manifold saddle",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Grounded bronze manifold saddle.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Grounded bronze manifold saddle.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  }
+]

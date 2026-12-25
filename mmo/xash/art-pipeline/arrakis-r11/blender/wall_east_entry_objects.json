@@ -1,0 +1,230 @@
+[
+  {
+    "name": "East unique lighter mineral cladding",
+    "material": 1,
+    "triangles": 2,
+    "clipCore": false
+  },
+  {
+    "name": "East anchored base line",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East attached cornice",
+    "material": 1,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East bronze roof ribbon",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East masonry structural relief",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East bronze rib shoe",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East bronze rib capital",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East masonry structural relief.001",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East bronze rib shoe.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East bronze rib capital.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East masonry structural relief.002",
+    "material": 0,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East bronze rib shoe.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East bronze rib capital.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East utility service casing",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East casing bronze frame",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East casing bronze frame.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East casing bronze frame.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East casing bronze frame.003",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East ceramic case vertical band",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East ceramic case vertical band.001",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East ceramic case vertical band.002",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "East ceramic case vertical band.003",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front tapered entry column",
+    "material": 0,
+    "triangles": 92,
+    "clipCore": false
+  },
+  {
+    "name": "Front entry bronze base",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front entry bronze crown",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front entry ceramic inset",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front column copper seam",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front column copper seam.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front tapered entry column.001",
+    "material": 0,
+    "triangles": 92,
+    "clipCore": false
+  },
+  {
+    "name": "Front entry bronze base.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front entry bronze crown.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front entry ceramic inset.001",
+    "material": 3,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front column copper seam.002",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front column copper seam.003",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front fascia sandstone shoulder",
+    "material": 1,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front fascia bronze trim",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front fascia sandstone shoulder.001",
+    "material": 1,
+    "triangles": 44,
+    "clipCore": false
+  },
+  {
+    "name": "Front fascia bronze trim.001",
+    "material": 2,
+    "triangles": 44,
+    "clipCore": false
+  }
+]

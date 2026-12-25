@@ -1,0 +1,779 @@
+{
+  "status": "support-grid-precheck",
+  "bspSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3",
+  "boundsNativeXY": [
+    [
+      252,
+      1224
+    ],
+    [
+      108,
+      936
+    ]
+  ],
+  "results": [
+    {
+      "hull": 1,
+      "horizontalGrid": 10137,
+      "verticalSamples": 1480002,
+      "surfaceTransitions": [
+        {
+          "surfaceHeightUpperBound": 0,
+          "count": 9446
+        },
+        {
+          "surfaceHeightUpperBound": 2,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 6,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 10,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 14,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 16,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 18,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 22,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 24,
+          "count": 4
+        },
+        {
+          "surfaceHeightUpperBound": 28,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 34,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 42,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 46,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 50,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 52,
+          "count": 140
+        },
+        {
+          "surfaceHeightUpperBound": 54,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 56,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 58,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 62,
+          "count": 3
+        },
+        {
+          "surfaceHeightUpperBound": 66,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 70,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 74,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 76,
+          "count": 3
+        },
+        {
+          "surfaceHeightUpperBound": 78,
+          "count": 4
+        },
+        {
+          "surfaceHeightUpperBound": 80,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 82,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 90,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 104,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 108,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 110,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 112,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 116,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 118,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 120,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 124,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 126,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 128,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 132,
+          "count": 4
+        },
+        {
+          "surfaceHeightUpperBound": 136,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 142,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 146,
+          "count": 10
+        },
+        {
+          "surfaceHeightUpperBound": 148,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 150,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 152,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 154,
+          "count": 4
+        },
+        {
+          "surfaceHeightUpperBound": 156,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 158,
+          "count": 3
+        },
+        {
+          "surfaceHeightUpperBound": 160,
+          "count": 3
+        },
+        {
+          "surfaceHeightUpperBound": 162,
+          "count": 5
+        },
+        {
+          "surfaceHeightUpperBound": 164,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 166,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 168,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 170,
+          "count": 6
+        },
+        {
+          "surfaceHeightUpperBound": 174,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 176,
+          "count": 1461
+        }
+      ],
+      "intermediateExamples": [
+        [
+          1179.0,
+          612.0,
+          10.0
+        ],
+        [
+          1188.0,
+          684.0,
+          10.0
+        ],
+        [
+          1179.0,
+          621.0,
+          14.0
+        ],
+        [
+          1188.0,
+          567.0,
+          16.0
+        ],
+        [
+          1179.0,
+          630.0,
+          18.0
+        ],
+        [
+          1215.0,
+          693.0,
+          18.0
+        ],
+        [
+          1179.0,
+          639.0,
+          22.0
+        ],
+        [
+          1197.0,
+          549.0,
+          22.0
+        ],
+        [
+          1179.0,
+          648.0,
+          24.0
+        ],
+        [
+          1179.0,
+          657.0,
+          24.0
+        ],
+        [
+          1179.0,
+          666.0,
+          24.0
+        ],
+        [
+          1179.0,
+          675.0,
+          24.0
+        ],
+        [
+          1197.0,
+          684.0,
+          28.0
+        ],
+        [
+          1206.0,
+          531.0,
+          28.0
+        ],
+        [
+          1224.0,
+          693.0,
+          34.0
+        ],
+        [
+          1188.0,
+          576.0,
+          42.0
+        ],
+        [
+          1206.0,
+          684.0,
+          46.0
+        ],
+        [
+          1197.0,
+          558.0,
+          50.0
+        ],
+        [
+          594.0,
+          441.0,
+          52.0
+        ],
+        [
+          594.0,
+          450.0,
+          52.0
+        ],
+        [
+          594.0,
+          459.0,
+          52.0
+        ],
+        [
+          594.0,
+          468.0,
+          52.0
+        ],
+        [
+          594.0,
+          477.0,
+          52.0
+        ],
+        [
+          594.0,
+          486.0,
+          52.0
+        ],
+        [
+          594.0,
+          495.0,
+          52.0
+        ],
+        [
+          594.0,
+          504.0,
+          52.0
+        ],
+        [
+          594.0,
+          513.0,
+          52.0
+        ],
+        [
+          594.0,
+          522.0,
+          52.0
+        ],
+        [
+          1188.0,
+          585.0,
+          54.0
+        ],
+        [
+          1188.0,
+          675.0,
+          56.0
+        ]
+      ]
+    },
+    {
+      "hull": 3,
+      "horizontalGrid": 10137,
+      "verticalSamples": 1480002,
+      "surfaceTransitions": [
+        {
+          "surfaceHeightUpperBound": 0,
+          "count": 9464
+        },
+        {
+          "surfaceHeightUpperBound": 2,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 6,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 10,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 14,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 16,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 18,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 22,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 24,
+          "count": 4
+        },
+        {
+          "surfaceHeightUpperBound": 28,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 34,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 42,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 46,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 50,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 52,
+          "count": 158
+        },
+        {
+          "surfaceHeightUpperBound": 54,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 56,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 58,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 62,
+          "count": 3
+        },
+        {
+          "surfaceHeightUpperBound": 66,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 70,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 74,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 76,
+          "count": 3
+        },
+        {
+          "surfaceHeightUpperBound": 78,
+          "count": 4
+        },
+        {
+          "surfaceHeightUpperBound": 80,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 82,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 90,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 100,
+          "count": 18
+        },
+        {
+          "surfaceHeightUpperBound": 104,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 108,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 110,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 112,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 116,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 118,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 120,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 124,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 126,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 128,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 132,
+          "count": 4
+        },
+        {
+          "surfaceHeightUpperBound": 136,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 142,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 146,
+          "count": 10
+        },
+        {
+          "surfaceHeightUpperBound": 148,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 150,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 152,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 154,
+          "count": 4
+        },
+        {
+          "surfaceHeightUpperBound": 156,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 158,
+          "count": 3
+        },
+        {
+          "surfaceHeightUpperBound": 160,
+          "count": 3
+        },
+        {
+          "surfaceHeightUpperBound": 162,
+          "count": 5
+        },
+        {
+          "surfaceHeightUpperBound": 164,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 166,
+          "count": 2
+        },
+        {
+          "surfaceHeightUpperBound": 168,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 170,
+          "count": 6
+        },
+        {
+          "surfaceHeightUpperBound": 174,
+          "count": 1
+        },
+        {
+          "surfaceHeightUpperBound": 176,
+          "count": 1461
+        }
+      ],
+      "intermediateExamples": [
+        [
+          1179.0,
+          612.0,
+          10.0
+        ],
+        [
+          1188.0,
+          684.0,
+          10.0
+        ],
+        [
+          1179.0,
+          621.0,
+          14.0
+        ],
+        [
+          1188.0,
+          567.0,
+          16.0
+        ],
+        [
+          1179.0,
+          630.0,
+          18.0
+        ],
+        [
+          1215.0,
+          693.0,
+          18.0
+        ],
+        [
+          1179.0,
+          639.0,
+          22.0
+        ],
+        [
+          1197.0,
+          549.0,
+          22.0
+        ],
+        [
+          1179.0,
+          648.0,
+          24.0
+        ],
+        [
+          1179.0,
+          657.0,
+          24.0
+        ],
+        [
+          1179.0,
+          666.0,
+          24.0
+        ],
+        [
+          1179.0,
+          675.0,
+          24.0
+        ],
+        [
+          1197.0,
+          684.0,
+          28.0
+        ],
+        [
+          1206.0,
+          531.0,
+          28.0
+        ],
+        [
+          1224.0,
+          693.0,
+          34.0
+        ],
+        [
+          1188.0,
+          576.0,
+          42.0
+        ],
+        [
+          1206.0,
+          684.0,
+          46.0
+        ],
+        [
+          1197.0,
+          558.0,
+          50.0
+        ],
+        [
+          558.0,
+          378.0,
+          52.0
+        ],
+        [
+          567.0,
+          378.0,
+          52.0
+        ],
+        [
+          576.0,
+          378.0,
+          52.0
+        ],
+        [
+          585.0,
+          378.0,
+          52.0
+        ],
+        [
+          594.0,
+          378.0,
+          52.0
+        ],
+        [
+          594.0,
+          387.0,
+          52.0
+        ],
+        [
+          594.0,
+          396.0,
+          52.0
+        ],
+        [
+          594.0,
+          405.0,
+          52.0
+        ],
+        [
+          594.0,
+          414.0,
+          52.0
+        ],
+        [
+          594.0,
+          441.0,
+          52.0
+        ],
+        [
+          1188.0,
+          585.0,
+          54.0
+        ],
+        [
+          1188.0,
+          675.0,
+          56.0
+        ]
+      ]
+    }
+  ],
+  "method": "2u vertical empty-after-solid support transitions in standing/crouched native hulls; no assertion yet if an intermediate support is discovered."
+}

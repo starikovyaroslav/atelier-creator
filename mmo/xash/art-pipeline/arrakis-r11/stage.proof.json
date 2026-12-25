@@ -1,0 +1,24 @@
+{
+  "status": "exact-R11-Blender-compound-isolated-offline",
+  "actual": "pending",
+  "physicalFiles": 509,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp"
+  ],
+  "added": [
+    "xash/worlds/arrakis/basin/compound/hive_arrakis_r11_roof_main.mdl",
+    "xash/worlds/arrakis/basin/compound/hive_arrakis_r11_roof_secondary.mdl",
+    "xash/worlds/arrakis/basin/compound/hive_arrakis_r11_wall_east_entry.mdl",
+    "xash/worlds/arrakis/basin/compound/hive_arrakis_r11_wall_west.mdl",
+    "xash/worlds/arrakis/basin/compound/manifest.json"
+  ],
+  "manifestSha256": "ea5a20ad7bd0d98922b6f0009d1562000f13f0e80be3be9253005e78c42293c7",
+  "runtimeSha256": "c748a6cfde6a202be4238255c3deb0168527dfa18fa0dec1fcffdf55bbbf6619",
+  "bspSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+  "compoundManifestSha256": "ec193d05c2cc1ddfabacfffd6ccffb1b166ef1f14efc4bb5220b4a730fd9969a",
+  "nativeClientSha256": "2f93892169cef3a510bb8c6470e85b670ce251617f63e52364503db0c54c4869",
+  "nestedHashes": 234
+}

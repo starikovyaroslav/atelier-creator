@@ -1,0 +1,49 @@
+{
+  "status": "exact-visual-BSP-clip-merge-pass",
+  "baseSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3",
+  "compiledSha256": "c3caabfe25aed91065ed50059f96e9083705b212944f2a8d6e973611981e7bf4",
+  "mergedSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+  "changedLumps": [
+    1,
+    9,
+    14
+  ],
+  "exactVisualLumps": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13
+  ],
+  "basePlanePrefixExact": true,
+  "oldPlanes": 2157,
+  "appendedClipPlanes": 447,
+  "compiledClipNodes": 2228,
+  "mergedHullRoots": [
+    0,
+    696,
+    1410
+  ],
+  "compiledAndMergedCanonicalHulls": {
+    "1": {
+      "compiled": "845f1977b7fddf00ba2b93868715e09215c3c4a47c9c359b0b511f70ec05a8c6",
+      "merged": "845f1977b7fddf00ba2b93868715e09215c3c4a47c9c359b0b511f70ec05a8c6"
+    },
+    "2": {
+      "compiled": "66b35ba5ee5d771c1fbf90d87f77fca00eb520817200bd2ff96b2671bb708e5c",
+      "merged": "66b35ba5ee5d771c1fbf90d87f77fca00eb520817200bd2ff96b2671bb708e5c"
+    },
+    "3": {
+      "compiled": "0a135defe73ebf546443bfb75152165f3f49b7c41ab6992c143b8a2e499dd76b",
+      "merged": "0a135defe73ebf546443bfb75152165f3f49b7c41ab6992c143b8a2e499dd76b"
+    }
+  },
+  "allTexturesLightmapsEntitiesVerticesFacesNodesLeavesExact": true
+}

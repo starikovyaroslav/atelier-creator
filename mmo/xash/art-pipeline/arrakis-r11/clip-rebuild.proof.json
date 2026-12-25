@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "deterministicClipRebuild": true,
+  "officialVhltCommit": "13b83f91d093ef146a9a78834578994d85f99d96",
+  "pinnedToolBinaries": {
+    "hlcsg": "1b36ab57090a0fe6a2638bb2e45cfede3dc4293f031c78f880df2e3976414fb1",
+    "hlbsp": "0b5c943e4814521a04a8589aa8e35168576f33acd057913ce3986e7ad59bb397",
+    "hlvis": "71c812c71bc1c6dd3c98185cec50f760813c9846c5f0fd309d7fd8522d6e45d1",
+    "hlrad": "86a0a17ac48a238e86f594a42589adf9f5c21e0c129bf081e4628545d9d2f952"
+  },
+  "flags": [
+    "hlcsg -threads 1 -wadinclude arrakis.wad",
+    "hlbsp -threads 1",
+    "hlvis -threads 1 -full",
+    "hlrad -threads 1 -extra"
+  ],
+  "independentExactMap": "df200b9c0bde25cbfb35d80aec5441d2ca8ab94507066d53b1ed8249f63e1980",
+  "independentExactCompiled": "c3caabfe25aed91065ed50059f96e9083705b212944f2a8d6e973611981e7bf4",
+  "newBsp": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+  "exactMergedTwice": true,
+  "exactCompiledTwice": true,
+  "warnings": 0,
+  "multithreadRejected": true,
+  "previousMultithreadBsp": "e345a1c8ca3bbffcee77a3a83bfcba327e83b0e8e35c72824bf050518b1a31aa",
+  "materialMapsExact": 12,
+  "blenderEvaluatedMeshesExact": true,
+  "nativeMdlByteExact": 4
+}

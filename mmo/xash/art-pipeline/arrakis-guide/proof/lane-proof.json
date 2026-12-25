@@ -1,0 +1,250 @@
+{
+  "status": "static-native-lane-pass",
+  "basis": "standing,crouch,eye and support sampled at exact production BSP; no rendering",
+  "bspSha256": "5516a378ad47c1ccf593c0ac3a846a63ac538312f2e4be8a1e471ffb533f0d91",
+  "anchor": [
+    13,
+    0,
+    25
+  ],
+  "laneEnd": [
+    14.2,
+    0,
+    25
+  ],
+  "metres": 1.1999999999999993,
+  "samples": 1485,
+  "rows": [
+    {
+      "hull": 1,
+      "offsetUnits": 0,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": -3,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": 3,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": -6,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": 6,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": -9,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": 9,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": -12,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": 12,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": -15,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 1,
+      "offsetUnits": 15,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": 0,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": -3,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": 3,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": -6,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": 6,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": -9,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": 9,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": -12,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": 12,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": -15,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 3,
+      "offsetUnits": 15,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": 0,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": -3,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": 3,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": -6,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": 6,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": -9,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": 9,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": -12,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": 12,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": -15,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "hull": 0,
+      "offsetUnits": 15,
+      "samples": 45,
+      "blocked": 0,
+      "unsupported": 0
+    }
+  ]
+}

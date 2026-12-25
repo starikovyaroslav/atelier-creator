@@ -1,0 +1,80 @@
+{
+  "repository": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "sourceCommit": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "license": "MIT",
+  "role": "arrakis-guide",
+  "originalBody": "Fire_Female_02",
+  "files": [
+    {
+      "path": "Assets/Avatars/Professions/Fire_Female_02/Export/Fire_Female_02.fbx",
+      "file": "Fire_Female_02.fbx",
+      "bytes": 761296,
+      "gitBlob": "6b7e2863a73ffe51698b24ef5d41b09ccde594da",
+      "sha256": "4af749573a87f021123ab501910e673e7fbe5091ef0ce068fe9695da5927ba4b"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Fire_Female_02/Textures/m133_body_color.tga",
+      "file": "m133_body_color.tga",
+      "bytes": 12582956,
+      "gitBlob": "635f54cca420027b23f3b52ef746f31cfd5ab0c7",
+      "sha256": "7544b11439ef7d609a97fb80659a4adba84f6ce05b06d4e61d37e623faa8d304"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Fire_Female_02/Textures/m133_flashlight_color.tga",
+      "file": "m133_flashlight_color.tga",
+      "bytes": 786476,
+      "gitBlob": "ccbf661b8fa2974c48f9130021182b18c82512d0",
+      "sha256": "ce7c852a4b667d85827f2d29833238b4c5b88f42a182aa390c39cdc966dae7b4"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Fire_Female_02/Textures/m133_head_color.tga",
+      "file": "m133_head_color.tga",
+      "bytes": 12582956,
+      "gitBlob": "7cf8eaf639a3e61070a4f9b265a76c165ecac56b",
+      "sha256": "434a23e9629ec842ce7cdaf26e1cd3d453de101b130309391df21a165ee4739d"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Fire_Female_02/Textures/m133_helmet_color.tga",
+      "file": "m133_helmet_color.tga",
+      "bytes": 3145772,
+      "gitBlob": "b0bde198e037f373141fb9dcc7a912bc9aecea27",
+      "sha256": "8ff1b002b77296db48eb5b73417ceaa97cee8960ccb06e4a5a42287526fdb617"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Fire_Female_02/Textures/m133_mask_color.tga",
+      "file": "m133_mask_color.tga",
+      "bytes": 6291500,
+      "gitBlob": "4b1b834482822b72d64990675d7cd260d1b3c78d",
+      "sha256": "208cbc79b4b8883702befcad91167b6f037d13eeae63ecbbd76ecb53f88cddec"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Fire_Female_02/Textures/m133_opacity_color.tga",
+      "file": "m133_opacity_color.tga",
+      "bytes": 1048620,
+      "gitBlob": "a9feb2458398b7266776e62da3cc6b0856235e8d",
+      "sha256": "0062b5f119f8018eed395057f997813d49843e343453a76e8182356fb101ced9"
+    },
+    {
+      "path": "LICENSE.md",
+      "file": "LICENSE.md",
+      "bytes": 1066,
+      "gitBlob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+    }
+  ],
+  "officialMotion": [
+    {
+      "path": "Assets/Animations/all_animations_max_motextr_xy/f_walk_neutral.max.fbx",
+      "gitBlob": "94d6f50765e0865eee6dd439b1ab0ca3511c784e",
+      "sha256": "e210c9e34949a4eacad0a85021d4d1a59aab177ca1737e6038309896147ebae2",
+      "bytes": 1002832
+    },
+    {
+      "path": "Assets/Animations/all_animations_max_motextr_xyz/f_turn_left_90.max.fbx",
+      "gitBlob": "11d36f20f09571a8ed0b31cd7ed7e6303e5c2b54",
+      "sha256": "240d68bd4ef3ab65a7307256fb733b16bd66b8e2c0e6a437d412cd157e1096c9",
+      "bytes": 1299280
+    }
+  ],
+  "derivedScope": "original licensed source body, authentic motion direction/root extraction, role-specific native clearance; no raw capture redistribution"
+}

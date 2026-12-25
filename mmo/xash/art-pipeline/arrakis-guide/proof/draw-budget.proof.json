@@ -1,0 +1,116 @@
+{
+  "status": "pass",
+  "sha256": "cb1f47ff3c575d4e71f6ccab7ecea37e45c04a5f12e52e189cf4db8e298103ad",
+  "limit": 16384,
+  "parts": [
+    {
+      "bodypart": 0,
+      "submodels": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 116,
+      "nativeNormals": 89,
+      "triangleCount": 216,
+      "drawCommandVertices": 284,
+      "safetyMargin": 16100,
+      "meshes": [
+        {
+          "triangles": 216,
+          "emitted": 284,
+          "strips": 34,
+          "skin": 0
+        }
+      ]
+    },
+    {
+      "bodypart": 1,
+      "submodels": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 3090,
+      "nativeNormals": 3451,
+      "triangleCount": 6088,
+      "drawCommandVertices": 8272,
+      "safetyMargin": 8112,
+      "meshes": [
+        {
+          "triangles": 6088,
+          "emitted": 8272,
+          "strips": 1092,
+          "skin": 1
+        }
+      ]
+    },
+    {
+      "bodypart": 2,
+      "submodels": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 1544,
+      "nativeNormals": 1494,
+      "triangleCount": 3026,
+      "drawCommandVertices": 3744,
+      "safetyMargin": 12640,
+      "meshes": [
+        {
+          "triangles": 3026,
+          "emitted": 3744,
+          "strips": 359,
+          "skin": 2
+        }
+      ]
+    },
+    {
+      "bodypart": 3,
+      "submodels": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 457,
+      "nativeNormals": 487,
+      "triangleCount": 906,
+      "drawCommandVertices": 1152,
+      "safetyMargin": 15232,
+      "meshes": [
+        {
+          "triangles": 906,
+          "emitted": 1152,
+          "strips": 123,
+          "skin": 3
+        }
+      ]
+    },
+    {
+      "bodypart": 4,
+      "submodels": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 859,
+      "nativeNormals": 891,
+      "triangleCount": 1660,
+      "drawCommandVertices": 2260,
+      "safetyMargin": 14124,
+      "meshes": [
+        {
+          "triangles": 1660,
+          "emitted": 2260,
+          "strips": 300,
+          "skin": 4
+        }
+      ]
+    },
+    {
+      "bodypart": 5,
+      "submodels": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 40,
+      "nativeNormals": 22,
+      "triangleCount": 36,
+      "drawCommandVertices": 48,
+      "safetyMargin": 16336,
+      "meshes": [
+        {
+          "triangles": 36,
+          "emitted": 48,
+          "strips": 6,
+          "skin": 5
+        }
+      ]
+    }
+  ],
+  "scope": "Actual same pinned Xash R_StudioDrawPoints emitted strip-command vertices per submodel; six simultaneous original material partitions, not unique vertex-only estimate."
+}

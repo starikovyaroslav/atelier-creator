@@ -1,0 +1,51 @@
+[
+  {
+    "material": "m133_body",
+    "changedPixels": 2662691,
+    "outsideMaskExact": true,
+    "sourceSHA256": "7544b11439ef7d609a97fb80659a4adba84f6ce05b06d4e61d37e623faa8d304",
+    "authoredSHA256": "2bdba84d92002563055d72ff6bd33b8cf709797ad4ff23080df1af0392f80594",
+    "nativeOpaqueLens": false,
+    "protectedUV": "all hand/foot >50% source triangle masks dilated four texels and exact restoration"
+  },
+  {
+    "material": "m133_flashlight",
+    "changedPixels": 0,
+    "outsideMaskExact": true,
+    "sourceSHA256": "ce7c852a4b667d85827f2d29833238b4c5b88f42a182aa390c39cdc966dae7b4",
+    "authoredSHA256": "224cc5bb244b25aeede0d4e0a807f53c14ab3508c555c34e6ac95f80a1119d07",
+    "nativeOpaqueLens": false
+  },
+  {
+    "material": "m133_head",
+    "changedPixels": 0,
+    "outsideMaskExact": true,
+    "sourceSHA256": "434a23e9629ec842ce7cdaf26e1cd3d453de101b130309391df21a165ee4739d",
+    "authoredSHA256": "deb82e5ac2fa3c5ae6e79c4fc722ad820ea9f1f4e41a8b01b1bac26035200e6a",
+    "nativeOpaqueLens": false
+  },
+  {
+    "material": "m133_helmet",
+    "changedPixels": 369528,
+    "outsideMaskExact": true,
+    "sourceSHA256": "8ff1b002b77296db48eb5b73417ceaa97cee8960ccb06e4a5a42287526fdb617",
+    "authoredSHA256": "c63d25a37658b3079463a44e9247f466c752ec123e0892a75913adf4e8fc42dd",
+    "nativeOpaqueLens": false
+  },
+  {
+    "material": "m133_mask",
+    "changedPixels": 1424140,
+    "outsideMaskExact": true,
+    "sourceSHA256": "208cbc79b4b8883702befcad91167b6f037d13eeae63ecbbd76ecb53f88cddec",
+    "authoredSHA256": "397047ff7d1f139613de5ee412cf82f0f3adfe26c66922618956ed3393b92800",
+    "nativeOpaqueLens": false
+  },
+  {
+    "material": "m133_opacity",
+    "changedPixels": 262144,
+    "outsideMaskExact": true,
+    "sourceSHA256": "0062b5f119f8018eed395057f997813d49843e343453a76e8182356fb101ced9",
+    "authoredSHA256": "041ba3f74804dbb5b9f1d07e0cdfa64e856db2f56846de2c32423bd0338fc3cd",
+    "nativeOpaqueLens": true
+  }
+]

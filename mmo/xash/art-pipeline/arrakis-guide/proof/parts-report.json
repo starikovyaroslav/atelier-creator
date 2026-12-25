@@ -1,0 +1,38 @@
+[
+  {
+    "file": "parts/m133_flashlight.glb",
+    "material": "m133_flashlight",
+    "vertices": 116,
+    "triangles": 216
+  },
+  {
+    "file": "parts/m133_body.glb",
+    "material": "m133_body",
+    "vertices": 3100,
+    "triangles": 6088
+  },
+  {
+    "file": "parts/m133_head.glb",
+    "material": "m133_head",
+    "vertices": 1544,
+    "triangles": 3026
+  },
+  {
+    "file": "parts/m133_helmet.glb",
+    "material": "m133_helmet",
+    "vertices": 482,
+    "triangles": 906
+  },
+  {
+    "file": "parts/m133_mask.glb",
+    "material": "m133_mask",
+    "vertices": 859,
+    "triangles": 1660
+  },
+  {
+    "file": "parts/m133_opacity.glb",
+    "material": "m133_opacity",
+    "vertices": 40,
+    "triangles": 36
+  }
+]

@@ -1,0 +1,217 @@
+{
+  "status": "pass",
+  "mdlSha256": "cb1f47ff3c575d4e71f6ccab7ecea37e45c04a5f12e52e189cf4db8e298103ad",
+  "bytes": 2045536,
+  "bones": 80,
+  "sequences": [
+    {
+      "index": 0,
+      "name": "idle",
+      "source": "Idle_Loop",
+      "fps": 24.0,
+      "frames": 61,
+      "duration": 2.5
+    },
+    {
+      "index": 1,
+      "name": "walk",
+      "source": "Rocketbox_Female_Walk_Neutral",
+      "fps": 24.0,
+      "frames": 31,
+      "duration": 1.25
+    },
+    {
+      "index": 2,
+      "name": "run",
+      "source": "Jog_Fwd_Loop",
+      "fps": 24.0,
+      "frames": 23,
+      "duration": 0.9166666666666666
+    },
+    {
+      "index": 3,
+      "name": "gesture",
+      "source": "Idle_Talking_Loop",
+      "fps": 24.0,
+      "frames": 71,
+      "duration": 2.9166666666666665
+    },
+    {
+      "index": 4,
+      "name": "crouch",
+      "source": "Crouch_Fwd_Loop",
+      "fps": 24.0,
+      "frames": 49,
+      "duration": 2.0
+    },
+    {
+      "index": 5,
+      "name": "crouch_idle",
+      "source": "Crouch_Idle_Loop",
+      "fps": 24.0,
+      "frames": 71,
+      "duration": 2.9166666666666665
+    },
+    {
+      "index": 6,
+      "name": "hop",
+      "source": "Jump_Start",
+      "fps": 24.0,
+      "frames": 33,
+      "duration": 1.3333333333333333
+    },
+    {
+      "index": 7,
+      "name": "leap",
+      "source": "Jump_Loop",
+      "fps": 24.0,
+      "frames": 61,
+      "duration": 2.5
+    },
+    {
+      "index": 8,
+      "name": "fall",
+      "source": "Jump_Loop",
+      "fps": 24.0,
+      "frames": 61,
+      "duration": 2.5
+    },
+    {
+      "index": 9,
+      "name": "land",
+      "source": "Jump_Land",
+      "fps": 24.0,
+      "frames": 31,
+      "duration": 1.25
+    },
+    {
+      "index": 10,
+      "name": "kneel",
+      "source": "Fixing_Kneeling",
+      "fps": 24.0,
+      "frames": 125,
+      "duration": 5.166666666666667
+    },
+    {
+      "index": 11,
+      "name": "work",
+      "source": "Interact",
+      "fps": 24.0,
+      "frames": 49,
+      "duration": 2.0
+    },
+    {
+      "index": 12,
+      "name": "listen",
+      "source": "Idle_Talking_Loop",
+      "fps": 24.0,
+      "frames": 71,
+      "duration": 2.9166666666666665
+    },
+    {
+      "index": 13,
+      "name": "turn",
+      "source": "Rocketbox_Female_Turn_90",
+      "fps": 24.0,
+      "frames": 57,
+      "duration": 2.3333333333333335
+    },
+    {
+      "index": 14,
+      "name": "sit",
+      "source": "Sitting_Idle_Loop",
+      "fps": 24.0,
+      "frames": 41,
+      "duration": 1.6666666666666667
+    },
+    {
+      "index": 15,
+      "name": "rise",
+      "source": "Sitting_Exit",
+      "fps": 24.0,
+      "frames": 25,
+      "duration": 1.0
+    },
+    {
+      "index": 16,
+      "name": "sitdown",
+      "source": "Sitting_Enter",
+      "fps": 24.0,
+      "frames": 32,
+      "duration": 1.2916666666666667
+    }
+  ],
+  "vertices": 6106,
+  "multiweightVertices": 3059,
+  "flags": "0xc0000000",
+  "bindPelvisUnits": 32.226654052734375,
+  "bodyParts": 6,
+  "textures": [
+    {
+      "name": "m133_flashlight.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m133_body.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m133_head.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m133_helmet.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m133_mask.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 256
+    },
+    {
+      "name": "m133_opacity.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "compilerSha256": "c0f709b13408995f4e760fabbb4beed3fa6d90d90df95d75b91504565c97ba82",
+  "weightNormalization": {
+    "status": "pass",
+    "beforeSHA256": "8a98f075ea37f7704034b97849560eada02c1066966b25be144354dc241f391f",
+    "afterSHA256": "cb1f47ff3c575d4e71f6ccab7ecea37e45c04a5f12e52e189cf4db8e298103ad",
+    "weightRows": {
+      "vertex": 6106,
+      "normal": 6434
+    },
+    "changedRows": {
+      "vertex": 863,
+      "normal": 1015
+    },
+    "priorSums": {
+      "vertex": {
+        "255": 5243,
+        "256": 761,
+        "254": 102
+      },
+      "normal": {
+        "255": 5419,
+        "256": 904,
+        "254": 111
+      }
+    },
+    "maxByteDelta": 1,
+    "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+  },
+  "turnDuration": 2.3333333333333335,
+  "note": "Actual weighted body and source retargeted animations; turn source Rocketbox_Female_Turn_90"
+}

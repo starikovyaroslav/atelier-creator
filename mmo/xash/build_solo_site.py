@@ -114,14 +114,17 @@ if args.include_campaign_worlds:
         m=json.loads((source/'manifest.json').read_text())
         put(source/'manifest.json','xash/worlds/arrakis/basin/'+d+'/manifest.json')
         for entry in m['models'] if d in ('worm','cast') else m['entries']:put(source/entry['file'],'xash/worlds/arrakis/basin/'+d+'/'+entry['file'])
-    # Distinct exact role assets; combined cast manifest preserves Surveyor bytes.
+    # Three distinct exact role assets; composite manifest preserves the two accepted entries.
     surveyor=XASH/'art-pipeline/arrakis-surveyor/asset'
     waterkeeper=XASH/'art-pipeline/arrakis-waterkeeper/asset'
-    previous=json.loads((surveyor/'manifest.json').read_text())
-    cast=json.loads((waterkeeper/'manifest.json').read_text())
-    assert cast['version']==1 and [e['id'] for e in cast['models']]==['surveyor','waterkeeper'] and cast['models'][0]==previous['models'][0]
-    put(waterkeeper/'manifest.json','xash/worlds/arrakis/basin/cast/manifest.json')
-    for entry,source in zip(cast['models'],[surveyor,waterkeeper]):
+    guide=XASH/'art-pipeline/arrakis-guide/asset'
+    first=json.loads((surveyor/'manifest.json').read_text())
+    previous=json.loads((waterkeeper/'manifest.json').read_text())
+    cast=json.loads((guide/'manifest.json').read_text())
+    assert previous['version']==1 and previous['models'][0]==first['models'][0]
+    assert cast['version']==1 and [e['id'] for e in cast['models']]==['surveyor','waterkeeper','guide'] and cast['models'][:2]==previous['models']
+    put(guide/'manifest.json','xash/worlds/arrakis/basin/cast/manifest.json')
+    for entry,source in zip(cast['models'],[surveyor,waterkeeper,guide]):
         put(source/entry['file'],'xash/worlds/arrakis/basin/cast/'+entry['file'])
     for f in sorted((XASH/'licenses').iterdir()):
         if f.is_file():put(f,'licenses/'+f.name)

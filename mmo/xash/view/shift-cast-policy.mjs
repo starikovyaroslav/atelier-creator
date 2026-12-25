@@ -2,7 +2,7 @@
 // manifest provenance and strict native format bounds match. Old roster
 // remains capped. Native motion stride is measured from the imported clip.
 export function validateCastBytes(item,bytes,{artCast=false}={}){
- const weighted=artCast&&['ual-retarget-v1','cmu-07-04-retarget-v1','cmu-07-04-planted-v1'].includes(item.motion);
+ const weighted=artCast&&(['ual-retarget-v1','cmu-07-04-retarget-v1','cmu-07-04-planted-v1'].includes(item.motion)||(item.style==='arrakis-guide'&&item.motion==='rocketbox-female-neutral-v1'&&item.walkSourceSHA==='e210c9e34949a4eacad0a85021d4d1a59aab177ca1737e6038309896147ebae2'));
  const max=weighted?4*1024*1024:2**21;
  if(!(bytes instanceof Uint8Array)||bytes.length<244||bytes.length>max||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');
  const v=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength),flags=v.getUint32(136,true);
@@ -23,7 +23,7 @@ export function validateCastBytes(item,bytes,{artCast=false}={}){
   });
  }
  if(weighted&&item.turnMotion&& !['cmu-69-17','rocketbox-female-left-90'].includes(item.turnMotion))throw Error('Неизвестный клип поворота');
- if(weighted&&item.turnMotion==='rocketbox-female-left-90'&&(item.style!=='shift-ration'||item.turnSourceSHA!=='240d68bd4ef3ab65a7307256fb733b16bd66b8e2c0e6a437d412cd157e1096c9'))throw Error('Неверный источник поворота');
+ if(weighted&&item.turnMotion==='rocketbox-female-left-90'&&(!['shift-ration','arrakis-guide'].includes(item.style)||item.turnSourceSHA!=='240d68bd4ef3ab65a7307256fb733b16bd66b8e2c0e6a437d412cd157e1096c9'))throw Error('Неверный источник поворота');
  if(weighted&&['cmu-69-17','rocketbox-female-left-90'].includes(item.turnMotion)){
   const off=v.getInt32(168,true)+13*176;
   if(off<244||off+176>bytes.length)throw Error('Неверный указатель анимации поворота');

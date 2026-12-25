@@ -1,0 +1,27 @@
+{
+  "status": "offline-pass",
+  "baseManifestSha256": "0ec44befeab3b6aa60f83f331a2a422398d02dc96cc2c86d6fdeb230625b5952",
+  "baseSource": "03cbe3f2ce57bf4199d0f82c43131f222c8ccb1a",
+  "candidate": {
+    "scope": "separate local east-bay witness/receiving original industrial-gothic wall facade; 267 noclip brushes, 8 embedded new original materials, 2 points + 5 spots, no changed physical planes/actors/story/stair/runtime. Actual art and gameplay pending.",
+    "nativeQa": "pending",
+    "oldBsp": "d27394b76e31aaf2cb0eee50a2051259e365659076d925eb276a7e9f4f63e9de",
+    "newBsp": "829249de97f6c5cef9d6d49911a82307a681ac6d68b7ed3313f3776cc232fae9",
+    "staticProofSHA256": "4053889b131c84eb3f90dc22800f02f903ac0912e2635343fbf93fbd114a8532",
+    "sourcePatchProofSHA256": "25102e3ce866e3d05912c98ce3df97a5adf40dfff1b4e21ea8674b2b171c5b67",
+    "gridSamples": 833520,
+    "gridDiff": 0,
+    "denseRouteActorStairEyeSamples": 628295,
+    "denseDiff": 0,
+    "pointHullSamples": 189660,
+    "pointHullChangesOnlyWallEnvelope": true
+  },
+  "fileCount": 482,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/worlds/hive/tithe/hive_tithe.bsp"
+  ],
+  "manifestSha256": "f22d1ff854f26d8737a95902f8bdb30c7fb947ea5910da592d08a4054eb962b6",
+  "runtimeSha256": "dc219ae34cca50ea11900884cb6d5b1645e86301335eb232fd7c32aac44c9308"
+}

@@ -1,0 +1,3972 @@
+{
+  "status": "static-pass-exact-world-hulls-and-actor-routes",
+  "baseSha": "d27394b76e31aaf2cb0eee50a2051259e365659076d925eb276a7e9f4f63e9de",
+  "candidateSha": "829249de97f6c5cef9d6d49911a82307a681ac6d68b7ed3313f3776cc232fae9",
+  "bytes": 2866184,
+  "exactPhysicalPlaneCount": 606,
+  "oldTexturesByteExact": true,
+  "oldEntitiesExact": true,
+  "addedEntities": [
+    {
+      "_light": "124 172 162 125",
+      "classname": "light",
+      "origin": "441 -788 157"
+    },
+    {
+      "_light": "176 139 92 105",
+      "classname": "light",
+      "origin": "585 -475 154"
+    },
+    {
+      "classname": "info_target",
+      "origin": "441 -842 124",
+      "targetname": "tithe_witness_spot_0"
+    },
+    {
+      "_cone": "28",
+      "_cone2": "50",
+      "_light": "135 208 200 920",
+      "classname": "light_spot",
+      "origin": "441 -761 212",
+      "target": "tithe_witness_spot_0"
+    },
+    {
+      "classname": "info_target",
+      "origin": "319 -846 160",
+      "targetname": "tithe_witness_spot_1"
+    },
+    {
+      "_cone": "28",
+      "_cone2": "50",
+      "_light": "218 167 97 680",
+      "classname": "light_spot",
+      "origin": "313 -783 275",
+      "target": "tithe_witness_spot_1"
+    },
+    {
+      "classname": "info_target",
+      "origin": "563 -846 159",
+      "targetname": "tithe_witness_spot_2"
+    },
+    {
+      "_cone": "28",
+      "_cone2": "50",
+      "_light": "123 188 190 660",
+      "classname": "light_spot",
+      "origin": "562 -780 274",
+      "target": "tithe_witness_spot_2"
+    },
+    {
+      "classname": "info_target",
+      "origin": "627 -475 131",
+      "targetname": "tithe_witness_spot_3"
+    },
+    {
+      "_cone": "28",
+      "_cone2": "50",
+      "_light": "157 206 194 870",
+      "classname": "light_spot",
+      "origin": "558 -475 220",
+      "target": "tithe_witness_spot_3"
+    },
+    {
+      "classname": "info_target",
+      "origin": "628 -742 162",
+      "targetname": "tithe_witness_spot_4"
+    },
+    {
+      "_cone": "28",
+      "_cone2": "50",
+      "_light": "221 168 105 690",
+      "classname": "light_spot",
+      "origin": "576 -742 261",
+      "target": "tithe_witness_spot_4"
+    }
+  ],
+  "canonical": {
+    "1": {
+      "old": "28a7c3e89c8171e494be89c5827cab07536b2b7fabf8172957534d5285bf0c33",
+      "new": "a9aeb15a42c857754cd874c325505c6d4a223765665a89b3bd1e4d5a6020c089"
+    },
+    "2": {
+      "old": "41f480633bfbaf9265d72d0e50124343bbcd0cd096a482d245f8817de7f58065",
+      "new": "42779c4c63d92faee932c2ea08434e117582446582f842e4a7830d54d264cd4c"
+    },
+    "3": {
+      "old": "3986686af28f22be060f597ac406759989a221c458409a93f5f36b2badd8b5ab",
+      "new": "3497bcbfbdf9b772a5fa222b399b119a5f14509c11a292c70b1671e42febfd80"
+    }
+  },
+  "gridSamples": 833520,
+  "gridDiff": 0,
+  "grid": [
+    {
+      "hull": 1,
+      "z": 18,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 35,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 36,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 37,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 48,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 64,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 72,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 108,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 144,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 180,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 216,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 252,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 288,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 360,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 432,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "z": 480,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 18,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 35,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 36,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 37,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 48,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 64,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 72,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 108,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 144,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 180,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 216,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 252,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 288,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 360,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 432,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "z": 480,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 18,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 35,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 36,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 37,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 48,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 64,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 72,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 108,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 144,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 180,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 216,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 252,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 288,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 360,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 432,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "z": 480,
+      "samples": 17365,
+      "diff": 0,
+      "examples": []
+    }
+  ],
+  "denseSamples": 628295,
+  "denseDiff": 0,
+  "denseRoutes": [
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 20, 0), (0, 9, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 397,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (-10, 9, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (-12, 3.3, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-12, 3.3, 0), (-10, 9, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((-10, 9, 0), (0, 9, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 9, 0), (10, 9, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 9, 0), (12, 3.3, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 219,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((12, 3.3, 0), (0, 3.3, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 433,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, 3.3, 0), (0, -8.2, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 415,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((0, -8.2, 0), (4, -8, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -8, 0), (4, -18, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 361,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((4, -18, 0), (0, -18.2, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 146,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 1, 0), (14, -2, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 181,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -2, 0), (14, -3, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 37,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 0, 36.03)",
+      "hull": 1,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), -3, 36.03)",
+      "hull": 1,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 3, 36.03)",
+      "hull": 1,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), -6, 36.03)",
+      "hull": 1,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 6, 36.03)",
+      "hull": 1,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 0, 18.03)",
+      "hull": 3,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), -3, 18.03)",
+      "hull": 3,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 3, 18.03)",
+      "hull": 3,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), -6, 18.03)",
+      "hull": 3,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 6, 18.03)",
+      "hull": 3,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 0, 64.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), -3, 64.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 3, 64.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), -6, 64.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 6, 64.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 0, 36.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), -3, 36.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 3, 36.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), -6, 36.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((14, -11, 3), (16, -17, 3), 6, 36.03)",
+      "hull": 0,
+      "samples": 229,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 0, 36.03)",
+      "hull": 1,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), -3, 36.03)",
+      "hull": 1,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 3, 36.03)",
+      "hull": 1,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), -6, 36.03)",
+      "hull": 1,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 6, 36.03)",
+      "hull": 1,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 0, 18.03)",
+      "hull": 3,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), -3, 18.03)",
+      "hull": 3,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 3, 18.03)",
+      "hull": 3,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), -6, 18.03)",
+      "hull": 3,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 6, 18.03)",
+      "hull": 3,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 0, 64.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), -3, 64.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 3, 64.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), -6, 64.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 6, 64.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 0, 36.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), -3, 36.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 3, 36.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), -6, 36.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((16, -17, 3), (14, -21, 3), 6, 36.03)",
+      "hull": 0,
+      "samples": 162,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10, 5.86, 0), (10.22, 7.99, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 79,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.22, 7.99, 0), (6.9, 8.43, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 122,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((6.9, 8.43, 0), (10.31, 13.89, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 233,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 0, 36.03)",
+      "hull": 1,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), -3, 36.03)",
+      "hull": 1,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 3, 36.03)",
+      "hull": 1,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), -6, 36.03)",
+      "hull": 1,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 6, 36.03)",
+      "hull": 1,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 0, 18.03)",
+      "hull": 3,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), -3, 18.03)",
+      "hull": 3,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 3, 18.03)",
+      "hull": 3,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), -6, 18.03)",
+      "hull": 3,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 6, 18.03)",
+      "hull": 3,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 0, 64.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), -3, 64.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 3, 64.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), -6, 64.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 6, 64.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 0, 36.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), -3, 36.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 3, 36.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), -6, 36.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "((10.31, 13.89, 0), (10.02, 11.95, 0), 6, 36.03)",
+      "hull": 0,
+      "samples": 72,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "stair-volume",
+      "hull": 1,
+      "samples": 109125,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "stair-volume",
+      "hull": 2,
+      "samples": 109125,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "stair-volume",
+      "hull": 3,
+      "samples": 109125,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "stair-volume",
+      "hull": 0,
+      "samples": 109125,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara lane",
+      "hull": 1,
+      "samples": 242,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara lane",
+      "hull": 3,
+      "samples": 242,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara lane",
+      "hull": 0,
+      "samples": 242,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "clerk lane",
+      "hull": 1,
+      "samples": 242,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "clerk lane",
+      "hull": 3,
+      "samples": 242,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "clerk lane",
+      "hull": 0,
+      "samples": 242,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "shift-worker lane",
+      "hull": 1,
+      "samples": 12342,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "shift-worker lane",
+      "hull": 3,
+      "samples": 12342,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "shift-worker lane",
+      "hull": 0,
+      "samples": 12342,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "watchman lane",
+      "hull": 1,
+      "samples": 17545,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "watchman lane",
+      "hull": 3,
+      "samples": 17545,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "watchman lane",
+      "hull": 0,
+      "samples": 17545,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari lane",
+      "hull": 1,
+      "samples": 242,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari lane",
+      "hull": 3,
+      "samples": 242,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari lane",
+      "hull": 0,
+      "samples": 242,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "mara eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-west eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "cargo-east eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "sari eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "ledger eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 71,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 66,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 70,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "name": "freight-lift eye-use",
+      "hull": 0,
+      "samples": 64,
+      "diff": 0,
+      "examples": []
+    }
+  ],
+  "pointHullSamples": 189660,
+  "pointHullChangesOnlyWallEnvelope": true,
+  "pointHull": [
+    {
+      "z": 18,
+      "samples": 15805,
+      "diff": 78,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 36,
+      "samples": 15805,
+      "diff": 37,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 64,
+      "samples": 15805,
+      "diff": 37,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 96,
+      "samples": 15805,
+      "diff": 37,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 144,
+      "samples": 15805,
+      "diff": 37,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 180,
+      "samples": 15805,
+      "diff": 43,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 216,
+      "samples": 15805,
+      "diff": 40,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 270,
+      "samples": 15805,
+      "diff": 40,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 324,
+      "samples": 15805,
+      "diff": 32,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 378,
+      "samples": 15805,
+      "diff": 5,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 432,
+      "samples": 15805,
+      "diff": 0,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "z": 480,
+      "samples": 15805,
+      "diff": 0,
+      "outside": 0,
+      "examples": []
+    }
+  ],
+  "faceCount": 9142,
+  "lightmapBytes": 512400,
+  "scope": "Static source/real BSP only, not visual or in-game route evidence."
+}

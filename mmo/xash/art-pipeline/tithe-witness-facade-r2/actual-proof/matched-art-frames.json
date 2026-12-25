@@ -1,0 +1,129 @@
+{
+  "status": "partial-actual-native",
+  "bspSha": "829249de97f6c5cef9d6d49911a82307a681ac6d68b7ed3313f3776cc232fae9",
+  "frames": [
+    {
+      "name": "entry-native",
+      "pose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "actual": true
+    },
+    {
+      "name": "sari-north-range4m",
+      "pose": [
+        370.19,
+        -206.28,
+        36.03,
+        0,
+        265.3,
+        28,
+        1
+      ],
+      "requestedStand": [
+        10,
+        5.86,
+        36.03
+      ],
+      "aim": [
+        10,
+        10
+      ],
+      "actual": true
+    },
+    {
+      "name": "sari-north-close",
+      "pose": [
+        363.84,
+        -283.12,
+        36.03,
+        0,
+        265.3,
+        28,
+        1
+      ],
+      "requestedStand": [
+        10.22,
+        7.99,
+        36.03
+      ],
+      "aim": [
+        10,
+        10
+      ],
+      "actual": true
+    },
+    {
+      "name": "sari-south-close",
+      "pose": [
+        352.62,
+        -419.69,
+        36.03,
+        0,
+        81.13,
+        28,
+        1
+      ],
+      "requestedStand": [
+        10.02,
+        11.95,
+        36.03
+      ],
+      "aim": [
+        10,
+        10
+      ],
+      "actual": true
+    },
+    {
+      "name": "facade-south-wide",
+      "pose": [
+        372.44,
+        -422.78,
+        36.03,
+        0,
+        273.16,
+        28,
+        1
+      ],
+      "requestedStand": [
+        10.8,
+        12,
+        36.03
+      ],
+      "aim": [
+        12.25,
+        24
+      ],
+      "actual": true
+    },
+    {
+      "name": "facade-east-wide",
+      "pose": [
+        425.62,
+        -522.44,
+        36.03,
+        0,
+        10.56,
+        28,
+        1
+      ],
+      "requestedStand": [
+        11.8,
+        14,
+        36.03
+      ],
+      "aim": [
+        18,
+        14
+      ],
+      "actual": true
+    }
+  ]
+}

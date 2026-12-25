@@ -1,0 +1,91 @@
+{
+  "status": "original-source-noclip-wall-facade-only",
+  "baseMapSha256": "4914c87e0f07c52000b72290833751478e2b9f637eba8c9020cc13596a6bd23b",
+  "mapSha256": "c041c9d11a80eb3157c266d26ea6f5914286a71d3bc820f7dfdc59aca7ea76fa",
+  "baseWadSha256": "872e02c3cd1a5a4d934b9fd2799ba875639b89ead37bb8f82ff99efd69836c8f",
+  "wadSha256": "d9ec3a0b6b385523eb1771b02d802be9e220720d63ca68d4aa3350779f475c66",
+  "allOriginalSourceLinesExact": true,
+  "worldspawnExact": true,
+  "allExistingTexturePayloadDirectoryExact": true,
+  "addedDetailBrushes": 267,
+  "addedLightEntities": 12,
+  "addedTextures": [
+    {
+      "name": "TT2_CAST",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "4bcd745429bdfb691a8614ca6dfff73c0552d53846f1fdb4d1395ca4c4d46d37",
+      "bytes": 87852
+    },
+    {
+      "name": "TT2_OXIDE",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "de30ec8a9cc2899ff114aeb7363a3be6e9aa30b44bec696f649bfbeb8a10010b",
+      "bytes": 87852
+    },
+    {
+      "name": "TT2_RECESS",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "9a061edba81cf1b735d6da42803b98a87aba24c504609ae081644da4de3784bd",
+      "bytes": 87852
+    },
+    {
+      "name": "TT2_STONE",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "83bcd72481b7c54aa57f3a40e4c395e7c4cc87bce0023db8a5c820b2dba8d4eb",
+      "bytes": 87852
+    },
+    {
+      "name": "TT2_PIPE",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "eb2e95c860decafbdbc94376322f46e8bf594913e6499291c53a3fa0413ae475",
+      "bytes": 87852
+    },
+    {
+      "name": "TT2_VENT",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "ae36ca7e6b56c887162befc8733b0bd9809ce2a7ba2c1626990d386d9d79d61b",
+      "bytes": 87852
+    },
+    {
+      "name": "TT2_INSPECT",
+      "size": [
+        512,
+        512
+      ],
+      "sha256": "819f8e4e4a2407421299d3ff6d9f19ee4c8099a598d99a1e6ada7165c37f7d5f",
+      "bytes": 348972
+    },
+    {
+      "name": "TT2_PANEL",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "752b6d3fe618cd3b758ce13d1925cd10841a1f85d257524974d0d0d5b889240a",
+      "bytes": 87852
+    }
+  ],
+  "source": "Original deterministic textures/geometry derived only from prior authored project material. Developer-supplied art reference not copied.",
+  "envelope": [
+    "south x7.1..17.82,z23.45..24",
+    "east x17.45..18,z7.6..23.45"
+  ]
+}

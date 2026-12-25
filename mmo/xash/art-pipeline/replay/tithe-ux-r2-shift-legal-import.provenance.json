@@ -1,0 +1,12 @@
+{
+  "scope": "genuine prior native save verbatim; undecided accepted+worker-listen prefix; no history edits",
+  "sourceArchive": "Hive-V26-hall-fresh-witness-R1-failure.tar.gz",
+  "sourceArchiveSha256": "e5bfeda5583817e7a13113cd322d20d089d7eaa02af90354736d226692491fbd",
+  "sourceFailureMember": "hall-v26-witness-proof/failure.json",
+  "sourceFailureSha256": "84982ac069cd9ce0d0095ed463223ac2ea9d53037c8a24dc1e62022a6b6e048d",
+  "priorActions": [
+    "accept",
+    "listen"
+  ],
+  "importFileSha256": "10ab7e3e64f8f4912ad7a9ea246fbf30eccc1e54430d5b58ffdf98bfe7218e7b"
+}

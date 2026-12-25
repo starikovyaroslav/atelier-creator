@@ -1,0 +1,267 @@
+{
+  "status": "pass-targeted-regression",
+  "scope": "Tithe three complete native runs, Shift witness/legal genuine action segments and normal save imports/reloads; not single uninterrupted fresh R2 routes; V27 baseline both full prior",
+  "baseSourceCommit": "75de9a985dcc17bfb9d81d37f26136855353dce3",
+  "candidateManifestSha256": "71dc5d57b8859e065da3df2583aa64f9d7d01e9a168c26c300cd9b2e3f7b46e9",
+  "candidateRuntimeSha256": "42772af1e905e3e39575ae24112be84a7d8b1c314f62ac28acd482e09584d876",
+  "tithe": {
+    "status": "all-three-native-pass",
+    "candidateManifest": "71dc5d57b8859e065da3df2583aa64f9d7d01e9a168c26c300cd9b2e3f7b46e9",
+    "rows": [
+      {
+        "choice": "negotiated",
+        "upstream": "witness",
+        "actualActions": 10,
+        "reportSha256": "78d6bc9f4b318e2678897898a307373746c2de52ca43cbfbe1175e48aa659878",
+        "archiveSha256": "2426000c3eb935e4180dc7f081d148ba20551ac957e5be403d95763eb819af32",
+        "visualReviewSha256": "08e070bbabc9f3783dfbca13a6a419f5ff8bb635e616c839ce065e96a870379b",
+        "visualReview": {
+          "technicalStatus": "pass",
+          "artStatus": "PASS 720x480 scope",
+          "reason": "Native scale 0.00/1.00 physical digital indicator and dial visible in compact observation mode; all control fields visible; complete first-view known map and legend, no overlapping cargo labels.",
+          "manifestSha256": "71dc5d57b8859e065da3df2583aa64f9d7d01e9a168c26c300cd9b2e3f7b46e9",
+          "actualActions": 10,
+          "screens": {
+            "tithe-measure-after.png": "3895ef9d620bfc1e36e5198d3dfb71b6db06b9ba77e84e811d182ad4c3725878",
+            "tithe-negotiate-native-target.png": "493f1b7b3ef7330ab9e480ec25ad1b812ec08ed1fec68d8ead3754752fdd5862",
+            "tithe-reconcile-native-target.png": "ea7fcfb51b958d7abd377df32c90a8a7bc218e3a4921ecdd78086af5f5cef070",
+            "tithe-measure-actual-zero.png": "2d2be183a2e9dcfb41e3ae414d9854267aa1ca5db7190c03cce5e60b85e1649e",
+            "tithe-observe-allocation-target.png": "44352101d1ec42da71406440cc1563fa1741ba58abd29e5ef3640f8e753bcc9d",
+            "tithe-observe-stock-target.png": "2caa82e98b07ca4a3f553983ba76dc92976e3ea08495ed6539b83ee493c789b2",
+            "tithe-reconcile-target.png": "e895d999500f58994668e56c665823bedc48917c1cebde0b347d2a7a2fc48fbc",
+            "tithe-observe-stock-device-outcome.png": "aacd0c5bb767b74c5351c1a2b6331b40bae79e7c2c9f980cee2a9653780e639e",
+            "tithe-exit-target.png": "acb31372e23f9afdaa652cf535396128f7c3bf57bfcc04cf654f9071e3fd0434",
+            "tithe-exit-after.png": "62e6882a205fdbc0bee5617d23a7281d9de4ccf1bdea5687c000e77c7c813e79",
+            "resume-5.png": "1a4a6b17ae4676f75b931fb54db9834813a0397e03c47205c448e2cab37ef757",
+            "tithe-measure-native-target.png": "dbec7c1c391fa81c11d17c1369e5a1f7c0c242a165b3bdba924865fdd819b205",
+            "tithe-reconcile-wrong.png": "9c26aad2629d415d04491063465d2a0bdaef266153c15b943ffdf4c78a45ceda",
+            "tithe-measure-device-zero.png": "a4e1ba67665d4d4954c2e4f887c075854dffbb8b88d95b1e6e251aed0b4ac3a0",
+            "tithe-observe-allocation-after.png": "f32e632d8851b4eb322603f8c5815e686049ebd860ce2cd12b265a3ebf54c76e",
+            "finished-reload.png": "ec9499ddad58f5fbaa334b36ed9b0ae40db6103d6c824c56b055db9b5cfe8d72",
+            "tithe-observe-allocation-native-target.png": "0dfe56875be852278f4030573bb770a721ca7a6ee26e74292cd2ffdddc99ef46",
+            "tithe-negotiate-after.png": "cc635a324f2c90f7b9a890d1a75f0e3f96bfc8201626524c9933c2f9c6a43bc2",
+            "journal-verified-allocation.png": "67a8d27f66727910ed21de15bdda456c23027f5d413f570e4d592d87fa2d4d7c",
+            "tithe-observe-allocation-device-outcome.png": "2865763faf2471c2424cd66ee5d7c637ddbb5919933e21eef2d2ff133f16bf46",
+            "tithe-observe-stock-after.png": "e78293c005fc7d49e0ea3cf0a91f7aa2cd848f1ea56facc1537ed06e1e928ce6",
+            "tithe-observe-stock-native-target.png": "b9084176f086d8f634c76113adb32ba4278994a4c5b01b2311895ec8b038d354",
+            "tithe-exit-native-target.png": "0e66223393b7e18e9d19b6923c7290e68721a972cf157ad70e55d1fa86ef8fa6",
+            "tithe-reconcile-after.png": "987c9d574e6b4199ff68e8a5ea939ee6de4bc6355c5999511f12b4b2e93a6f74",
+            "tithe-measure-actual-reading.png": "d795579925ee7796d929b2959d89d88a4bea7614e8f98ba804d86885fc9db570",
+            "tithe-measure-device-reading.png": "e312e5c25eab5f0c22fe1f0add48dfe8647a816176f1871bc144a4cf7b289886",
+            "entry.png": "89d9ec2ea2407565fc941e0f1b3929a328fb87a683ad026837ebc63b05c0f092",
+            "tithe-negotiate-target.png": "0d1e21951cb560b6cfcc9589776ae6045724b0e172abcc0a3597185b77a3ec44",
+            "tithe-measure-target.png": "2731ec997fbac72f6a56821c04c0e60ff8f8b37e9937ef7c4bfa19fe593b1c87",
+            "tithe-open-wrong.png": "6e63a6fa2af2b5b270b6fe49e936fb22315bc1b74b3ba29b3fc344fc73167056"
+          }
+        },
+        "sourceArchive": "Hive-Tithe-UX-R2-negotiated-720-full-PASS.tar.gz",
+        "errors": [],
+        "external": [],
+        "sockets": 0
+      },
+      {
+        "choice": "redistribute",
+        "upstream": "witness",
+        "actualActions": 9,
+        "reportSha256": "9fe5a20ad7152fde8bbc18bcae0220cc10198f6c871c217c83270150a17dad03",
+        "archiveSha256": "491c38aa614d73233e22ecca11eaa57c10d02e1a057f07172c79f91eceabb985",
+        "visualReviewSha256": "70c3104d0e6c8bde3ddf376671f22ba2a710a8a05826b74e58f044c7a9137f47",
+        "visualReview": {
+          "technicalStatus": "pass",
+          "artStatus": "PASS 1280x720 scope",
+          "reason": "Native scale 0.00/1.00 physical digital indicator and dial visible in compact observation mode; all controls visible; full known first-view map and legend, no overlapping cargo labels; ledger physical green disposition visible.",
+          "manifestSha256": "71dc5d57b8859e065da3df2583aa64f9d7d01e9a168c26c300cd9b2e3f7b46e9",
+          "actualActions": 9,
+          "screens": {
+            "tithe-measure-after.png": "f2274cfc60b6ab5708bb03ead5da73e54392898966557c597b02d0fc79d225e5",
+            "tithe-measure-actual-zero.png": "cb87a6f7aac9cfaed194bdbfc671f819c6fea219b1c965966dc53153863f0ddb",
+            "tithe-observe-allocation-target.png": "65f9dd46255fd70272663028864211d53d49e0418afaf9ced2a575b2bc3f9a12",
+            "tithe-redistribute-target.png": "480cd36fd617cabbae5f66d1e9bc292e0b4cb7a8c4dd5d9293e3f3cdd2c433f4",
+            "tithe-observe-stock-target.png": "713d6ca8b78b7a62010bb85fccc21220a31809c9e6d00bdc92d105bafcff368a",
+            "tithe-observe-stock-device-outcome.png": "024d9c2f79691c97fab766c49f9fb6684b78d4b4d1547cd1851cf37e12feaad7",
+            "tithe-exit-target.png": "381590344118711804a8728b7db3a8788604e18fc381467ab6b4e0061e0b78bd",
+            "tithe-exit-after.png": "1e5c85a776a7603456084506c6e774ba516bb33bd6a699c1da23f5f170bccb22",
+            "resume-5.png": "f6ea6dc5a96712d37f82fdc08c9dd6b5f70fcf866fabb8d7040c3b2a30abadae",
+            "tithe-measure-native-target.png": "339831f665aee89acb921c0f43d9ae5a991d01174aae7b72c260ebcafa3a0658",
+            "tithe-measure-device-zero.png": "7db853925e8909c07fefab38915a72b6217dd665c701b30c9f2ec6d2cb48a84a",
+            "tithe-redistribute-native-target.png": "f938b4cfab9d29bd9d24a9688e9873caaad39993169898a7cf68c09b3b4206fe",
+            "tithe-observe-allocation-after.png": "fc2121ae814054d25b43638a1bb727769eb85c1306f2783c188dfd6a9538bac3",
+            "finished-reload.png": "0483a5da9a4fb5302110198b5f5af567ffdf6a1b469b9fa3993e47fae24673f9",
+            "tithe-observe-allocation-native-target.png": "2624a3e758d53594a5e52fb7453c13d8f6f2e5f8b2b350d8d515eeeb28c4908c",
+            "journal-verified-allocation.png": "ac98de2e822b28f313bb361af9e6b953d49eb414a659c37b8c51697c3215f10c",
+            "tithe-redistribute-after.png": "3dbcee30dae2f5286c3f6f559b4e98b9a1c13f0ff8d15a3e8f9b59c624dfbe5f",
+            "tithe-observe-allocation-device-outcome.png": "48ea0625946c32c832bb373601a22dca16393efccab95efa8044bda4f6be5caf",
+            "tithe-observe-stock-after.png": "08591ad223c46f19bac15dff662b53a43683982ff73d8c6c40f039092427e952",
+            "tithe-observe-stock-native-target.png": "8b3df4fbf77539ab86ba19ea95d438bc8904a2f348fa58c1abfa0f3acf8e8631",
+            "tithe-exit-native-target.png": "9948828652b9f7bcb16ed4ba20a335bb9ba4a3bed4da56f1339ed496b7f4a730",
+            "tithe-measure-actual-reading.png": "ee3770233a52364dd81844d9f23ae412e14dac1a2bd6e8ea2050ee0cdff563dc",
+            "tithe-measure-device-reading.png": "b0bc329da9a23b072b163e4635bd10cd3e2731cd31004cd6229d6495a82891e1",
+            "entry.png": "ff34d938fe8e690b498dc9eb78bfda03673500a524bde9efd6bfaa742d75ef3c",
+            "tithe-measure-target.png": "d11e0c8f84e7dd879741928b7cc4da9c1a0612a4349f35f4737b027d74d0e189",
+            "tithe-open-wrong.png": "8b2e65e726084f93610a240844b696a6394f10896d4d91afd8922e7d158f3a0f"
+          }
+        },
+        "sourceArchive": "Hive-Tithe-UX-R2-redistribute-desktop-full-PASS.tar.gz",
+        "errors": [],
+        "external": [],
+        "sockets": 0
+      },
+      {
+        "choice": "report",
+        "upstream": "legal",
+        "actualActions": 8,
+        "reportSha256": "100a7aef1245dad5e2dbda84f1082cdd06d89ac9ea7285cbd205eadd14674171",
+        "archiveSha256": "851d1f2d1fce3ea6a6dd2496006b89ca21818542e77d447622b8641488b75042",
+        "visualReviewSha256": "71d074340241799454f48e613231ca9cffe929f6695c2ada10e043abc35f1db5",
+        "visualReview": {
+          "technicalStatus": "pass",
+          "artStatus": "PASS 720x480 documentary route",
+          "reason": "Documentary-only branch preserves no invented measurement; red official hold state, native stock/ledger observations, known map excludes unseen Sari and future exit before observation.",
+          "manifestSha256": "71dc5d57b8859e065da3df2583aa64f9d7d01e9a168c26c300cd9b2e3f7b46e9",
+          "actualActions": 8,
+          "screens": {
+            "tithe-reconcile-native-target.png": "4aadc097b6ebd9c069954563b6977592c21860d66a9e66a2abf1c1d43ed925db",
+            "tithe-observe-allocation-target.png": "376636446d58c8e20a31198203ff7fdb12bc84e4bd8d366c0994afb6bcae710d",
+            "resume-3.png": "4b3a0620ad27ea6fb06a8eb48b4a78d26814dd9a0630617e334c9744e1dc1454",
+            "tithe-observe-stock-target.png": "cb5373c227681180f4c85099480885899b0ca586db80a9ec6482cdee64201f2a",
+            "tithe-reconcile-target.png": "ecbc5ef1d6a3e27d42f32bcd01ff35c1566768d83542153e88ba2724125af144",
+            "tithe-observe-stock-device-outcome.png": "db0657870c1b6ff8f949b26eeb05f6f4858b5e73533f9ec916b329d401624fb5",
+            "tithe-exit-target.png": "abb6b561050bc2e4f32ad203a974d35cccc31bb5d946dd5b5b5f9547cb312f83",
+            "tithe-exit-after.png": "aa35b1396737b9ad327eebafb7c534bde51860bf1a99cf5a2cb75651a3195613",
+            "tithe-reconcile-wrong.png": "6aba790a54de79c20f08f21c33da6032cd39b85d3770b21831efbdcb5df74118",
+            "tithe-report-after.png": "11c45ebe471c027db33139d9a16015a472b5a7f465276b437e59b3d286b24358",
+            "tithe-observe-allocation-after.png": "f4ee7afaf0cf1f3bc7d19cc31547ff2b655511554fa9eeefc99dabaa15d11e10",
+            "finished-reload.png": "052db5943365805af3e34581221da53ed60206449bbfdbcb7eb32e74315f9929",
+            "tithe-observe-allocation-native-target.png": "58f08e417166517eb476ba1c8e5c1556288e012561ed64e958c84f9d5429dd57",
+            "journal-verified-allocation.png": "3376a9058d67df962a273d38d40fea385b9264174ed2fffb0447a35128e2298d",
+            "tithe-observe-allocation-device-outcome.png": "e4277a79e403bb802761b60a7ded7b99167b91ce6d1ad00fc1ae5bfdc5273ef4",
+            "tithe-observe-stock-after.png": "b7ee954b64b866967b30fefa83b3d795fd4b22413615f23cc2866afc3fd4a171",
+            "tithe-observe-stock-native-target.png": "61b035145941f8c6a222a6f670dee15eb594f87cfbf1a959722ec31577a8d9cb",
+            "tithe-exit-native-target.png": "92a21ed434ff797537365bcb2b760b49ed05762ab2147c19f4e676f4df1205cd",
+            "tithe-reconcile-after.png": "fd17ff9749ca13b14f4cd946b0e38f2b9df3a2966e26a228fe2b5cb33826b0ff",
+            "entry.png": "a32fc3b356cc0323143fd22f76fa21e9c4a6295922417080590e043f1deebb14",
+            "tithe-report-target.png": "3078d86b0083b03739fde1852ae02c8ffb4b14b18c6cff6413abb513534ac2dc",
+            "tithe-report-native-target.png": "2630b9bf7343e0e3a8cb2952115b747417d8853fc40e41bfb82ae5ad82fe5f7d",
+            "tithe-open-wrong.png": "c02a50d71ce1a3c3740fab18c719b7017eb2c63855ae2759dd880c40c734ba7a"
+          }
+        },
+        "sourceArchive": "Hive-Tithe-UX-R2-report-legal-full-PASS.tar.gz",
+        "errors": [],
+        "external": [],
+        "sockets": 0
+      }
+    ]
+  },
+  "shiftStatic": {
+    "status": "pass",
+    "proofSha256": "2e704e96a0995392f9e2ef367c5c4c78a4c2864a7ff9eb48a5a94ebba0091b5b",
+    "modules": 40,
+    "exact": 35,
+    "alphaRenameOnly": 5,
+    "titheScopedCssSelectors": 53
+  },
+  "sourceRebuild": {
+    "status": "pass",
+    "scope": "pinned source rebuild; R2 bundle executable bytes exact after standalone module-path comment normalization only; tested bundle unchanged",
+    "baseCommit": "75de9a985dcc17bfb9d81d37f26136855353dce3",
+    "baselineRuntimeSha256": "c030acff5c84a2c09a50c0761693ae2d6c21667032a6195d567e0fcffd5078c9",
+    "testedR2Sha256": "42772af1e905e3e39575ae24112be84a7d8b1c314f62ac28acd482e09584d876",
+    "normalPathR2Sha256": "c2d25cb9dd60cb218f327e61d4dab94d45b04bbf67ee1d9a5af646c81ded0c52",
+    "normalizedExecutableSha256": "1932750bf3f9e621d0eccf0ac5566ac5435d69cafa486cdaed7d6fc3e04b8c4d",
+    "tools": {
+      "esbuild": "0.28.1",
+      "fflate": "0.8.2",
+      "pinnedWebXash": "c8ad29e278d18572d24f56aebd51259423180962"
+    }
+  },
+  "shiftWitnessFreshPartial": {
+    "proofSha256": "f16ee259989ab7aef35757b142beb3dedc7dc66ba2557653a84cf537fbaf06cf",
+    "actualObserved": [
+      "real clerk accept, worker dialogue, worker-copy, queue witness copy via actual interaction flow",
+      "both west openings physical movement",
+      "clerk witness decision, natural consequence, quick memory response"
+    ],
+    "notVerified": [
+      "ration",
+      "exit",
+      "restored save",
+      "complete final report"
+    ]
+  },
+  "shiftLegalUniquePriorActual": {
+    "checkpointSha256": "37e200e84333314bccc98b68f9bd2342e971f8c73022104b395938ca2bc80ec1",
+    "originalImportedPrefix": 2,
+    "actualNewActions": [
+      "service-access",
+      "record-signal",
+      "print-counter-copy",
+      "legal"
+    ],
+    "scope": "Earlier genuine R2 early-import segment completed unique actions; final segment imported its exact unmodified checkpoint."
+  },
+  "shiftTargeted": [
+    {
+      "status": "pass-segment",
+      "outcome": "witness",
+      "reportSha256": "207bc380514caf9a9220ad39c1c11aedd3a2a8bfb7bbe62ab2bc74a01a5f5eb7",
+      "priorActions": [
+        "accept",
+        "listen",
+        "worker-copy",
+        "confirm-witness"
+      ],
+      "actualNewActions": [
+        "witness",
+        "ration",
+        "exit"
+      ],
+      "finishedHistoryCount": 7,
+      "restoredGate": "true",
+      "restoredRationMode": "witness_paid",
+      "bspSha256": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b",
+      "nativeRequests": [
+        {
+          "status": 200,
+          "size": "4999784"
+        },
+        {
+          "status": 200,
+          "size": "4999784"
+        }
+      ],
+      "noJsExternalSocketErrors": true
+    },
+    {
+      "status": "pass-segment",
+      "outcome": "legal",
+      "reportSha256": "022b67adad4ade25b47fdb7b01010fda51f08fe47b6e340c5a3c89424c8a7516",
+      "priorActions": [
+        "accept",
+        "listen",
+        "service-access",
+        "record-signal",
+        "print-counter-copy",
+        "legal"
+      ],
+      "actualNewActions": [
+        "ration",
+        "exit"
+      ],
+      "finishedHistoryCount": 8,
+      "restoredGate": "true",
+      "restoredRationMode": "legal_paid",
+      "bspSha256": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b",
+      "nativeRequests": [
+        {
+          "status": 200,
+          "size": "4999784"
+        },
+        {
+          "status": 200,
+          "size": "4999784"
+        }
+      ],
+      "noJsExternalSocketErrors": true
+    }
+  ]
+}

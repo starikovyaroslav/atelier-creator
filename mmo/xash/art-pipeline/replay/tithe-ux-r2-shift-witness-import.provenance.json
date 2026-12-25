@@ -1,0 +1,14 @@
+{
+  "scope": "genuine prior native save verbatim, merely wrapped in supported import format; no history edits",
+  "sourceArchive": "Hive-V25-hall-witness-R1-failure.tar.gz",
+  "sourceArchiveSha256": "055e30f629e8de64d04fdbcc6249027d2abe734a8d652d5640594bac3e95f060",
+  "sourceFailureMember": "hall-witness-proof/failure.json",
+  "sourceFailureSha256": "991ddc91ed5521ae3aa7ef9d43c0ee67e5f1cd50abc6dfb4177b582ab2e0efa1",
+  "priorActions": [
+    "accept",
+    "listen",
+    "worker-copy",
+    "confirm-witness"
+  ],
+  "importFileSha256": "dcee18e8a8c85ae20d3feb44fdcbc7ebf503e33142c4f7a73bc75bfdd0e8a5cd"
+}

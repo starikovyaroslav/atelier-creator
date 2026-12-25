@@ -5,7 +5,7 @@ import {NativeHiveChapter} from './hive-native-chapter.mjs';
 import {actorRoster} from './zone-contract.mjs';
 import {actorAnimation} from './arrival-ambient.mjs';
 import {chapterActor} from './hive-chapter-ambient.mjs';
-import {createZoneJournalMap} from './hive-zone-map.mjs';
+import {createTitheJournalMap} from './tithe-journal-map.mjs';
 import {personaSnapshot} from './rpg-persona.mjs';
 import {TITHE_ACTIONS,titheAvailable} from './tithe-shift-domain.mjs';
 import {requiresFreightProof} from './tithe-freight-proof.mjs';
@@ -58,13 +58,13 @@ export async function createTitheShiftRuntime(engine,canvas,save,storage,{visual
  if(!visuals)throw Error('Весы/ведомость не загружены');
  const domain=createNativeTitheDomain(visuals),body=document.body,command=c=>engine.em.command(c),prefs=nativeStorySettings(engine),bindings=normalizeStoryBindings(prefs.settings.bindings);
  const {roster,models}=await loadRoster(engine);
- let chapter,modal=false,journal=false,pause=false,ready=false,object=null,focusSkill=null,wasLocked=false;
+ let chapter,modal=false,journal=false,pause=false,ready=false,object=null,focusSkill=null,wasLocked=false,mapDeck=null;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','ДЕСЯТИНА'),goal=el('div','arrival-goal'),saveText=el('small','arrival-save');
  hud.append(zone,goal,saveText);
- const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Кликните для управления');capture.type='button';
- const dialog=el('dialog','shift-action-dialog'),title=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),feedback=el('p','shift-evidence-status'),close=el('button','arrival-close','Закрыть');close.type='button';feedback.setAttribute('role','status');
+ const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Вернуться к управлению · клик');capture.type='button';
+ const dialog=el('dialog','shift-action-dialog tithe-action-dialog'),title=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),feedback=el('p','shift-evidence-status'),close=el('button','arrival-close','Закрыть');close.type='button';feedback.setAttribute('role','status');
  dialog.setAttribute('aria-label','Взаимодействие в складе');dialog.append(title,text,choices,feedback,close);
- body.classList.add('arrival-story');body.append(hud,reticle,prompt,capture,dialog);
+ body.classList.add('arrival-story','tithe-story');body.append(hud,reticle,prompt,capture,dialog);
  const release=()=>{command('hive_arrival_look 0');for(const c of RELEASE_NATIVE_MOVEMENT)command(c);if(document.pointerLockElement)document.exitPointerLock();};
  if(!['forward','back','left','right','jump','crouch','slow'].some(k=>bindings[k]==='KeyE'))command('unbind e');
  const button=(label,fn)=>{const b=el('button','arrival-option',label);b.type='button';b.onclick=fn;choices.append(b);return b;};
@@ -83,18 +83,18 @@ export async function createTitheShiftRuntime(engine,canvas,save,storage,{visual
   records.append(el('article','shift-evidence-record','Предыдущая смена: '+(s.upstream==='witness'?'дело Иво подтверждено':'личный допуск')));
   for(const a of TITHE_ACTIONS.filter(a=>s.used[a.id]))records.append(el('article','shift-evidence-record','✓ '+a.label));
   section.append(records,el('p','shift-evidence-status',s.decision&&visuals.outcomeReady(s)?outcome[s.decision]:'Сведения складываются из фактически принятых действий.'));
-  const map=el('section','shift-map-panel');map.append(el('h3','','Схема склада'),createZoneJournalMap(layout,chapter.motion.current(),chapter.targets()));section.append(map);choices.replaceChildren(section,el('p','shift-evidence-status','Кредиты: '+p.credits+' · ОП: '+p.xp+' · ведомство '+p.reputation.authority+' / жители '+p.reputation.residents));
+  const map=el('section','shift-map-panel');map.append(el('h3','','Схема склада'),createTitheJournalMap(layout,chapter.motion.current(),s,chapter.targets(),{selectedDeck:mapDeck,onDeck:id=>{mapDeck=id;}}));section.append(map);choices.replaceChildren(section,el('p','shift-evidence-status','Кредиты: '+p.credits+' · ОП: '+p.xp+' · ведомство '+p.reputation.authority+' / жители '+p.reputation.residents));
   const training=el('section','shift-persona-section');
   if(s.persona){const profile=personaSnapshot(s.persona,p.xp);training.append(el('h3','',profile.originName+' · очки навыков: '+profile.points));for(const sk of profile.skills){const row=el('div','shift-skill-row'),b=el('button','arrival-option',sk.label+' '+sk.level+'/3'+(!s.finished&&sk.canTrain?' · развить':''));b.type='button';b.dataset.titheTrain=sk.id;b.disabled=s.finished||!sk.canTrain;b.onclick=()=>{focusSkill=sk.id;if(!chapter.train(sk.id))focusSkill=null;};row.append(b,el('small','shift-map-note',sk.description));if(skill===sk.id)row.append(el('p','shift-training-confirmed','Навык развит: '+sk.label+' '+sk.level+'/3. Осталось очков: '+profile.points));training.append(row);}}
   else training.append(el('h3','','Без специализации'),el('p','shift-map-note','Все базовые пути доступны. Дополнительные навыки требуют выбранной предыстории.'));
   choices.append(training);if(skill){const row=training.querySelector('[data-tithe-train="'+skill+'"]')?.closest('.shift-skill-row');if(row){row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center',behavior:'instant'});}}
  }
- function openJournal(){if(modal||journal||pause)return;journal=true;chapter.pause(true);dialog.classList.add('shift-journal-open');show('Личное дело','Принятые записи и подтверждённые предметные действия.');renderJournal();close.focus({preventScroll:true});}
+ function openJournal(){if(modal||journal||pause)return;journal=true;mapDeck=null;chapter.pause(true);dialog.classList.add('shift-journal-open');show('Личное дело','Принятые записи и подтверждённые предметные действия.');renderJournal();title.tabIndex=-1;title.focus({preventScroll:true});dialog.scrollTop=0;}
  function openPause(){if(modal||journal||pause)return;pause=true;chapter.pause(true);show('Пауза',storyBindingLegend(bindings));choices.append(prefs.panel(),prefs.fullscreen());button('Вернуться к Смене VII',()=>location.assign(SHIFT_R7_URL));close.focus({preventScroll:true});}
  chapter=new NativeHiveChapter(layout,save,{storage,domain,emit(packet){
   if(packet.type==='chapter-modal'){
    modal=Boolean(packet.target);if(modal){const [h,p]=lines[packet.target]??[packet.target,''];show(h,p+(packet.target==='ledger'&&chapter.state.decision&&visuals.outcomeReady(chapter.state)?' '+outcome[chapter.state.decision]:''));
-    for(const action of packet.options){const b=button(action.label,()=>{if(requiresFreightProof(action.id)){object?.close();object=createFreightObjectUI(action.id,chapter.state,visuals,proof=>chapter.answer(action.id,proof));choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else chapter.answer(action.id);});b.dataset.titheAction=action.id;}
+    for(const action of packet.options){const b=button(action.label,()=>{if(requiresFreightProof(action.id)){object?.close();object=createFreightObjectUI(action.id,chapter.state,visuals,proof=>chapter.answer(action.id,proof));choices.replaceChildren(object.element);(object.element.querySelector('[data-tithe-verb]')??object.element.querySelector('button'))?.focus();}else chapter.answer(action.id);});b.dataset.titheAction=action.id;}
     (choices.querySelector('button')??close).focus();
    }else{object?.close();object=null;if(dialog.open)dialog.close();update();}
   }else if(packet.type==='chapter-state'){

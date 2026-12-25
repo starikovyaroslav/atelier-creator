@@ -399,3 +399,56 @@ body.shift-player-launch #launch .panel .shift-replay-summary{font-size:12px;lin
 .tithe-freight-workbench p{margin:0;line-height:1.45}
 .tithe-freight-workbench .shift-object-field[aria-pressed=true]{background:#cdd6ad;outline:2px solid #4c6550}
 @media(max-height:620px){.shift-action-dialog:has(.tithe-freight-workbench){padding:12px}.shift-action-dialog:has(.tithe-freight-workbench)>.arrival-dialog-title{font-size:18px;margin:0 0 6px}.shift-action-dialog:has(.tithe-freight-workbench)>.arrival-dialog-text{font-size:13px;margin:0 0 8px;line-height:1.4}.tithe-freight-workbench{gap:8px}.tithe-freight-workbench .shift-object-title{font-size:16px}.tithe-freight-workbench .shift-object-paper{padding:10px;gap:4px}.tithe-freight-workbench .shift-object-field{padding:7px;font-size:14px}.tithe-freight-workbench .shift-object-feedback{min-height:1em}}
+
+/* R7.2 Tithe-only physical workbench and local known-place journal. All
+   native evidence/recording remains in the domain and exact renderer ACK. */
+body.tithe-story .fps-capture{top:auto;bottom:14px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 28px);padding:10px 16px;font-size:13px;white-space:normal}
+body.tithe-story .fps-use{top:auto;bottom:14px;left:50%;transform:translateX(-50%);max-width:min(86vw,440px);padding:7px 12px;font-size:13px;white-space:normal;text-align:center}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-physical]){position:fixed;inset:auto;left:12px;right:auto;top:50%;bottom:auto;transform:translateY(-50%);margin:0;box-sizing:border-box;width:min(380px,calc(44vw - 12px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:14px;overflow:auto;overscroll-behavior:contain}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-physical])::backdrop{background:linear-gradient(90deg,#03060964 0%,#0306090c 46%,transparent 100%)}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-physical])>.arrival-dialog-title{font-size:18px;margin:0 0 6px}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-physical])>.arrival-dialog-text{font-size:13px;line-height:1.35;margin:0 0 8px}
+.tithe-freight-workbench[data-tithe-physical]{gap:7px}
+.tithe-freight-workbench[data-tithe-physical] .shift-object-title{font-size:16px}
+.tithe-freight-workbench[data-tithe-physical] .tithe-workbench-guidance{font-size:13px;line-height:1.35}
+.tithe-freight-workbench[data-tithe-physical] .shift-panel-reading{font-size:13px;line-height:1.4;padding:8px;overflow-wrap:anywhere}
+.tithe-freight-workbench[data-tithe-physical] .shift-object-controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.tithe-freight-workbench[data-tithe-physical] .shift-object-field{font-size:12px;padding:7px;line-height:1.25;min-width:0}
+.tithe-freight-workbench[data-tithe-physical] .shift-object-feedback{font-size:12px;min-height:1em}
+.tithe-observe-device{font:600 13px system-ui;text-align:left;background:#203036;color:#f3dec0;border:1px solid #a48b5d;padding:7px 10px;cursor:pointer}
+.tithe-observe-device:focus-visible{outline:2px solid #e4ce91;outline-offset:2px}
+.tithe-freight-workbench [hidden]{display:none!important}
+/* An observation view keeps the exact modal/session alive, but frees the
+   device in the 3D viewport. No movement, answer or close is triggered. */
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-view="observe"]){left:12px;right:auto;top:auto;bottom:12px;transform:none;width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-view="observe"])>.arrival-dialog-text{display:none}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-view="observe"])::backdrop{background:transparent}
+@media(max-width:540px){.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-physical]){inset:0;transform:none;margin:auto;width:calc(100vw - 24px)}.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-view="observe"]){inset:auto 12px 12px;transform:none;margin:0;width:calc(100vw - 24px)}}
+.tithe-action-dialog.shift-journal-open{width:min(920px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+.tithe-action-dialog.shift-journal-open .shift-evidence-journal{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:10px;align-items:start}
+.tithe-action-dialog.shift-journal-open .tithe-journal-map svg{display:block;width:100%;height:auto;max-height:none;aspect-ratio:3/4;box-sizing:border-box;margin:0}
+.tithe-journal-map .chapter-map-tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.tithe-journal-map .chapter-map-tabs button{font-size:12px;padding:5px 8px;flex:1 1 7rem}
+.tithe-map-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0 0;font-size:12px;color:#eddfca}
+.tithe-map-key::before{display:inline-block;content:'';width:9px;height:9px;border-radius:50%;margin-right:5px;border:1px solid #b0c1a8}
+.tithe-map-key.active::before{background:#edc67b;border-color:#edc67b}.tithe-map-key.visited::before{background:#243a3a}.tithe-map-key.player::before{background:#a6e7d5;border-color:#a6e7d5}
+@media(max-width:580px){.tithe-action-dialog.shift-journal-open .shift-evidence-journal{grid-template-columns:1fr;grid-template-areas:'map' 'records' 'status' 'hints'}}
+
+/* R7.2 R2: actual 720px device/map review. Keep the physical dial and
+   digital indicator uncovered, and fit known places in the first journal view. */
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-physical])>.arrival-dialog-text{display:none}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-physical]) .shift-object-field:last-child:nth-child(odd){grid-column:1/-1}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-view="observe"]){left:12px;right:auto;top:auto;bottom:12px;inset:auto auto 12px 12px;margin:0;transform:none;width:min(280px,36vw);min-width:0;max-width:calc(100vw - 24px);padding:10px}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-view="observe"])>.arrival-dialog-title,.tithe-freight-workbench[data-tithe-view="observe"]>.shift-object-title{display:none}
+.tithe-freight-workbench[data-tithe-view="observe"]{gap:5px}
+.tithe-freight-workbench[data-tithe-view="observe"] .shift-panel-reading{font-size:12px;line-height:1.3;padding:6px;min-width:0}
+.tithe-freight-workbench[data-tithe-view="observe"] .shift-object-feedback{font-size:11px;line-height:1.3;min-height:0}
+.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-view="observe"])>.arrival-close{font-size:12px;padding:5px 8px;margin-top:3px}
+@media(max-width:540px){.tithe-action-dialog:has(.tithe-freight-workbench[data-tithe-view="observe"]){width:min(245px,60vw);min-width:0;inset:auto auto 12px 12px}}
+.tithe-action-dialog.shift-journal-open .arrival-dialog-title:focus{outline:none}
+.tithe-action-dialog.shift-journal-open .shift-map-panel{padding:8px}
+.tithe-action-dialog.shift-journal-open .shift-map-panel h3{margin:0 0 5px;font-size:14px}
+.tithe-action-dialog.shift-journal-open .tithe-journal-map svg{width:100%;height:clamp(240px,calc(100dvh - 220px),410px);aspect-ratio:auto;max-height:none;box-sizing:border-box}
+.tithe-action-dialog.shift-journal-open .tithe-map-legend{font-size:11px;gap:4px 8px;margin-top:4px}
+.tithe-action-dialog.shift-journal-open .tithe-journal-map .chapter-map-tabs{margin-bottom:4px}
+@media(max-height:620px){.tithe-action-dialog.shift-journal-open{padding:10px}.tithe-action-dialog.shift-journal-open>.arrival-dialog-title{font-size:19px;margin:0 0 2px}.tithe-action-dialog.shift-journal-open>.arrival-dialog-text{font-size:13px;margin:0 0 5px}.tithe-action-dialog.shift-journal-open .shift-evidence-journal{gap:7px}.tithe-action-dialog.shift-journal-open .tithe-journal-map .chapter-map-tabs button{font-size:11px;padding:4px 6px}.tithe-action-dialog.shift-journal-open>.arrival-close{margin-top:4px;font-size:12px;padding:5px 8px}}

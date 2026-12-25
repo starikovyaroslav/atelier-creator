@@ -80,3 +80,19 @@ do not represent a trademark or content licence.
   Exact pinned source-file hashes, original MIT notice, measured motion
   and native visual receipts are in
   `mmo/xash/art-pipeline/rocketbox-ration-uniform-r2-native.proof.json`.
+
+## Tithe warehouse cast: Mara R6
+
+- Mara uses Microsoft Rocketbox `Construction_Female_01` (MIT, copyright
+  (c) 2020 Microsoft), pinned revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`.
+  The full permission notice remains in `ROCKETBOX-MIT.txt`. The derived
+  material is original warehouse workwear; the native model retains the
+  licensed body/face/rig. Quaternius Universal Animation Library Standard
+  (CC0) and CMU mocap takes 07_04 and 69_17 are retargeted in-game clips;
+  the original CMU recording data is not redistributed. The database was
+  created with NSF funding EIA-0196217 (https://mocap.cs.cmu.edu/).
+  Source-file hashes, rigid transform/skin checks, authored conversion
+  scripts and actual native role integration receipts are in
+  `mmo/xash/art-pipeline/tithe-mara-r6/`. The prior candidate provenance
+  wording remains unchanged in the byte-exact tested role manifest;
+  the release receipt records the later actual acceptance.

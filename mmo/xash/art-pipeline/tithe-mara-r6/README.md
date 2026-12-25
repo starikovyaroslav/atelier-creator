@@ -1,0 +1,9 @@
+# Mara R6: native Tithe warehouse role
+
+One role only, based on Microsoft Rocketbox Construction_Female_01 (MIT, full notice included), original workwear, Quaternius UAL CC0 and CMU captured 07_04/69_17 retargeting. The raw original motion files are not included. `source-provenance.json` records exact source revisions/hashes and original license notices; CMU database created with NSF funding EIA-0196217.
+
+The native model is the verified, weighted IDST v10 product; its exact SHA-256 is `b0d3739efb36fc6d20efc9b743ea3dca55c0bf295af61db6d5dde1aa0ae09e37`. Source calibration scripts in `source/` require the original clean pre-clearance retarget inputs and pinned native compiler identified by provenance; those large working inputs and compiler executable are not duplicated in the repository. The working recovery was preserved separately. The packaged native product can be checked directly with the included Studio decoder/audits, source-stage policy, and motion fixtures.
+
+The R5 stretch was reproduced using native triangle/bone decoding; R6 uses rigid joint locals with exact bind lengths. Native all-frame, contacts, and intersection evidence is in `proof/`. Earlier preflight provenance and the source manifest-entry intentionally retain their original wording for exact reconstruction. They are superseded by `proof/isolated-native-visual-review.json` and `proof/combined-native-visual-review.json`: both the isolated V27 and exact combined V28 runtime passed actual model loading, static/turn and explicitly debug-only gait fixtures. The V28 known-only journal UI was also observed. The gameplay anchor stays static; the movement fixture is debug-only, not a new game route. No new complete quest-route or all-cast visual claim; isolated role and integration only.
+
+Private distribution only. No raw CMU data, new audio, or unrelated game assets were added.

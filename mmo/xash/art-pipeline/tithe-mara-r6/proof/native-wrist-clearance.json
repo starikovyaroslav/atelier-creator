@@ -1,0 +1,92 @@
+{
+  "Idle_Loop": {
+    "leg": {
+      "offset": 0,
+      "pole": 0
+    },
+    "left": {
+      "offset": 0.025,
+      "pole": 0.025,
+      "forward": 0,
+      "wristAlignment": 0
+    },
+    "right": {
+      "offset": 0.025,
+      "pole": 0.025,
+      "forward": 0,
+      "wristAlignment": 0
+    }
+  },
+  "Walk_Loop": {
+    "leg": {
+      "offset": 0.035,
+      "pole": 0.02
+    },
+    "left": {
+      "offset": 0.225,
+      "pole": 0.07,
+      "forward": 0,
+      "wristAlignment": 0.8
+    },
+    "right": {
+      "offset": 0.045,
+      "pole": 0.025,
+      "forward": 0,
+      "wristAlignment": 0.8
+    }
+  },
+  "Idle_Talking_Loop": {
+    "leg": {
+      "offset": 0,
+      "pole": 0
+    },
+    "left": {
+      "offset": 0.025,
+      "pole": 0.025,
+      "forward": 0,
+      "wristAlignment": 0
+    },
+    "right": {
+      "offset": 0,
+      "pole": 0,
+      "forward": 0,
+      "wristAlignment": 0
+    }
+  },
+  "Interact": {
+    "leg": {
+      "offset": 0,
+      "pole": 0
+    },
+    "left": {
+      "offset": 0.065,
+      "pole": 0.035,
+      "forward": 0,
+      "wristAlignment": 0
+    },
+    "right": {
+      "offset": 0.025,
+      "pole": 0.025,
+      "forward": 0,
+      "wristAlignment": 0
+    }
+  },
+  "CMU_Turn_90": {
+    "leg": {
+      "offset": 0.065,
+      "pole": 0.035
+    },
+    "left": {
+      "offset": 0.205,
+      "pole": 0.065,
+      "forward": 0,
+      "wristAlignment": 0.8
+    },
+    "right": {
+      "offset": 0.105,
+      "pole": 0.045,
+      "forward": 0,
+      "wristAlignment": 0.8
+    }
+  }
+}

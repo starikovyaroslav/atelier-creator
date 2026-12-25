@@ -1,0 +1,30 @@
+{
+  "status": "narrow-art-accepted",
+  "scope": "one corrected Mara weighted role on isolated V27, actual in-engine normal static/turn and explicitly debug-only gait; no claim complete cast/warehouse or continuous rendered foot sliding analysis",
+  "reason": "All five actual screenshots reviewed; severe stretched hand/forearm triangle seen in R5 absent in captured R6 normal turn, native gait and fixture turn. Proportions and hands coherent, workwear silhouette readable. Model remains stylized low-poly; UI covers some torso in close views. Offline measured contact is separate from visual frame review.",
+  "reportSha256": "a79d6c2a221ae7e749067ca2a709bac84ed8ba1c59c84a4195a17f48e1af19d9",
+  "manifestSha256": "9d38b4a8c78a102d86d4747dad5fb99479f115f9d4c4ad7c516beade4311e487",
+  "nativeModelRequests": [
+    {
+      "status": 200,
+      "size": 1134912
+    },
+    {
+      "status": 200,
+      "size": 1134912
+    }
+  ],
+  "totalSamples": 144,
+  "normalSamples": 67,
+  "normalNativeTurnSamples": 7,
+  "fixtureSamples": 77,
+  "nativeWalkSamples": 41,
+  "actualNativeWalkTranslationM": 2.5986111111111114,
+  "screens": {
+    "mara-front-static.png": "5e1ad99d700de4b2a78ee84f6018816c89c5db8bdca8e7318ffc54cfdcfa5daf",
+    "mara-native-turn.png": "cba1d43a3b70577448dad1ff148ce7bbfb7393bea2293375f665a246ce6d040d",
+    "mara-native-walk.png": "2584741558eda9cc29a7219967ae05850f4a2a109aae152dac10e10d3e6dca96",
+    "mara-normal-turn-native.png": "240159ebd66702669b54604ebf92e0e9622c4c6fc2b7e6a89b071a8edcacd921",
+    "mara-side-static.png": "1a3f5aff480f4859bb92c5a28b0a87add789232d35615500e32f40bfbab697c4"
+  }
+}

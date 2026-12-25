@@ -1,0 +1,15 @@
+✔ exact weighted actual role and reject substitution (1.176924ms)
+✔ normal static turns using actual phase and no motion away from anchor (1.027434ms)
+✔ isolated measured gait has 3m lane, stationary turn and distance-coupled phase (1.315759ms)
+✔ measurement status is truthful: idle or pending, real ACK required for 0.00 and 1.00, stale model cannot pretend measurement (1.102905ms)
+✔ map labels only available/accepted native places, and never leak future lift/decision; fitted floor geometry occupies >80% (1.842856ms)
+✔ observation toggle leaves typed progress and native mode unchanged, real ACK before zero/read, failed storage commit retry without duplicate (1.797158ms)
+✔ closing unfinished device observation rolls back native model and awards nothing (0.40707ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 165.998165

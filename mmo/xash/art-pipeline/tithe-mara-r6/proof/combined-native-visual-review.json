@@ -1,0 +1,33 @@
+{
+  "status": "narrow-art-accepted",
+  "scope": "one corrected Mara weighted role on exact combined V28 R2 runtime; native normal static/turn and explicitly debug-only gait; no claim complete cast/warehouse or continuous rendered foot sliding analysis",
+  "reason": "Actual R6 turning and walking remain anatomically coherent in combined build; no severe stretched hand/forearm, actual journal known-only map and 3-item legend at 720x480 preserved. Stylized low-poly; other roles/warehouse unchanged. This is a targeted integration test, not a new complete quest route.",
+  "reportSha256": "12cf49ec4725eb7caad39a26509ecaa56ea581ad976e3babf6048ad127f4ce39",
+  "manifestSha256": "54193abaa7515b22deb6737af484234938a0d8e9b7f89eda722aa7158b0d1e5b",
+  "runtimeSha256": "04d4f7de058e09c8db8d6714e60585c4a89daa1d8897cdb71a831c8fa6ba0104",
+  "cssSha256": "696bbecd8517e2c1a2f35a9f8b1c20a7fdd7064a9ce97fa893abf39e97711f98",
+  "nativeModelRequests": [
+    {
+      "status": 200,
+      "size": 1134912
+    },
+    {
+      "status": 200,
+      "size": 1134912
+    }
+  ],
+  "totalSamples": 129,
+  "normalSamples": 55,
+  "normalNativeTurnSamples": 7,
+  "fixtureSamples": 74,
+  "nativeWalkSamples": 23,
+  "actualNativeWalkTranslationM": 2.489166666666667,
+  "screens": {
+    "mara-front-static.png": "4d494c24ffea1a70ddf7310257bbd60920eab54c54ff786a2948826215226adb",
+    "mara-native-turn.png": "46b83b755a48c0b754007a55bc9eefb23aa698455e832eb80ce5d67139cda3f6",
+    "mara-native-walk.png": "640cc181c8c4d3adb15cd24db0204ddfef355845fd6b996582229c362af89ee0",
+    "mara-normal-turn-native.png": "144457af62f56837bab5ba91347e80c9b86adb614dc599fef76efacc2c1e9293",
+    "mara-side-static.png": "445a8c280802502ee3db88d9622113364c330804c5086e6cc0fcfcc166c9c382",
+    "v28-known-map-preserved.png": "17884ec6489cdf302723ae89b6991d1db3d0429179266afc9dde55decd182f84"
+  }
+}

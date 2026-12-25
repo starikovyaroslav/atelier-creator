@@ -1,0 +1,25 @@
+{
+  "scope": "Large intermediary diagnostics retained in the verified working source/calibration archive, not duplicated in the product repo. Final all-native/overlap/contact proofs and authored parameter JSON included.",
+  "files": [
+    {
+      "file": "source-rigid-proof.json",
+      "sha256": "bdd0e468c797992ded0f09cc707a05a27398d0e03e923532c7d86b8a94e7a2a1",
+      "bytes": 566335
+    },
+    {
+      "file": "native-wrist-clearance.proof.json",
+      "sha256": "2daf7f5bce130e622ff2563b2db0815cc79f73adae9cd670ca1161d30e9177d3",
+      "bytes": 445410
+    },
+    {
+      "file": "all-native-frames-r6.proof.json",
+      "sha256": "31ce9cf73e781ed964ace149e989f2445e5a2dd96e70345c9c1ccbec5b1ba8b1",
+      "bytes": 165977
+    },
+    {
+      "file": "mara-native-skin.proof.json",
+      "sha256": "dff6098160df1f90e3ac09e1e037d0fd41f721de7e8c7a2dec99d559d6820146",
+      "bytes": 76797
+    }
+  ]
+}

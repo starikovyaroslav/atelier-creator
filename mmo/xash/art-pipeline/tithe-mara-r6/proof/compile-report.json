@@ -1,0 +1,199 @@
+{
+  "status": "pass",
+  "mdlSha256": "b0d3739efb36fc6d20efc9b743ea3dca55c0bf295af61db6d5dde1aa0ae09e37",
+  "bytes": 1134912,
+  "bones": 80,
+  "sequences": [
+    {
+      "index": 0,
+      "name": "idle",
+      "source": "Idle_Loop",
+      "fps": 24.0,
+      "frames": 61,
+      "duration": 2.5
+    },
+    {
+      "index": 1,
+      "name": "walk",
+      "source": "Walk_Loop",
+      "fps": 24.0,
+      "frames": 36,
+      "duration": 1.4583333333333333
+    },
+    {
+      "index": 2,
+      "name": "run",
+      "source": "Jog_Fwd_Loop",
+      "fps": 24.0,
+      "frames": 23,
+      "duration": 0.9166666666666666
+    },
+    {
+      "index": 3,
+      "name": "gesture",
+      "source": "Idle_Talking_Loop",
+      "fps": 24.0,
+      "frames": 71,
+      "duration": 2.9166666666666665
+    },
+    {
+      "index": 4,
+      "name": "crouch",
+      "source": "Crouch_Fwd_Loop",
+      "fps": 24.0,
+      "frames": 49,
+      "duration": 2.0
+    },
+    {
+      "index": 5,
+      "name": "crouch_idle",
+      "source": "Crouch_Idle_Loop",
+      "fps": 24.0,
+      "frames": 71,
+      "duration": 2.9166666666666665
+    },
+    {
+      "index": 6,
+      "name": "hop",
+      "source": "Jump_Start",
+      "fps": 24.0,
+      "frames": 33,
+      "duration": 1.3333333333333333
+    },
+    {
+      "index": 7,
+      "name": "leap",
+      "source": "Jump_Loop",
+      "fps": 24.0,
+      "frames": 61,
+      "duration": 2.5
+    },
+    {
+      "index": 8,
+      "name": "fall",
+      "source": "Jump_Loop",
+      "fps": 24.0,
+      "frames": 61,
+      "duration": 2.5
+    },
+    {
+      "index": 9,
+      "name": "land",
+      "source": "Jump_Land",
+      "fps": 24.0,
+      "frames": 31,
+      "duration": 1.25
+    },
+    {
+      "index": 10,
+      "name": "kneel",
+      "source": "Fixing_Kneeling",
+      "fps": 24.0,
+      "frames": 125,
+      "duration": 5.166666666666667
+    },
+    {
+      "index": 11,
+      "name": "work",
+      "source": "Interact",
+      "fps": 24.0,
+      "frames": 49,
+      "duration": 2.0
+    },
+    {
+      "index": 12,
+      "name": "listen",
+      "source": "Idle_Talking_Loop",
+      "fps": 24.0,
+      "frames": 71,
+      "duration": 2.9166666666666665
+    },
+    {
+      "index": 13,
+      "name": "turn",
+      "source": "CMU_Turn_90",
+      "fps": 24.0,
+      "frames": 43,
+      "duration": 1.75
+    },
+    {
+      "index": 14,
+      "name": "sit",
+      "source": "Sitting_Idle_Loop",
+      "fps": 24.0,
+      "frames": 41,
+      "duration": 1.6666666666666667
+    },
+    {
+      "index": 15,
+      "name": "rise",
+      "source": "Sitting_Exit",
+      "fps": 24.0,
+      "frames": 25,
+      "duration": 1.0
+    },
+    {
+      "index": 16,
+      "name": "sitdown",
+      "source": "Sitting_Enter",
+      "fps": 24.0,
+      "frames": 32,
+      "duration": 1.2916666666666667
+    }
+  ],
+  "vertices": 4398,
+  "multiweightVertices": 1613,
+  "flags": "0xc0000000",
+  "bindPelvisUnits": 31.30929946899414,
+  "bodyParts": 3,
+  "textures": [
+    {
+      "name": "f101_helmet.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 256
+    },
+    {
+      "name": "f101_body.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "f101_head.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "compilerSha256": "04c8ad6e581e309a27246238d41279576d4b4de874b5e7be5b1030b77ae6ba68",
+  "weightNormalization": {
+    "status": "pass",
+    "beforeSHA256": "8bb46509bb1faa32335a2a7a096d6c0909f4c0ab9909ef691a198c7632996997",
+    "afterSHA256": "b0d3739efb36fc6d20efc9b743ea3dca55c0bf295af61db6d5dde1aa0ae09e37",
+    "weightRows": {
+      "vertex": 4398,
+      "normal": 4448
+    },
+    "changedRows": {
+      "vertex": 330,
+      "normal": 355
+    },
+    "priorSums": {
+      "vertex": {
+        "255": 4068,
+        "256": 252,
+        "254": 78
+      },
+      "normal": {
+        "255": 4093,
+        "256": 273,
+        "254": 82
+      }
+    },
+    "maxByteDelta": 1,
+    "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+  },
+  "turnDuration": 1.75,
+  "note": "Actual weighted body and source retargeted animations; turn source CMU_Turn_90"
+}

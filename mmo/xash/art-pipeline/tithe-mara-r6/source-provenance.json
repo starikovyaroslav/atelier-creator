@@ -1,0 +1,69 @@
+{
+  "rocketbox": {
+    "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+    "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+    "license": "MIT",
+    "role": "Construction_Female_01",
+    "files": [
+      {
+        "path": "Assets/Avatars/Professions/Construction_Female_01/Export/Construction_Female_01.fbx",
+        "sha256": "17d236c4e880bc10742a48dba643dc4cc13cd408bc10a18608de7a6cdb8b1e3b",
+        "size": 603248,
+        "gitBlob": "93f554c55a7ef294c5d274b0430d6f6384022ca3"
+      },
+      {
+        "path": "Assets/Avatars/Professions/Construction_Female_01/Textures/f101_body_color.tga",
+        "sha256": "1d7cc8b2e04c1664de8243642ffdbb21b97ddc8d004819b13a2bba0123f53145",
+        "size": 12582956,
+        "gitBlob": "50d49e1d549ba369d1a69964b584b7d1c83248f3"
+      },
+      {
+        "path": "Assets/Avatars/Professions/Construction_Female_01/Textures/f101_head_color.tga",
+        "sha256": "2c97fa8deac807f40ddb43b628f5ac6ec6866dc9429d17ade1a54a4323ab2e4a",
+        "size": 12582956,
+        "gitBlob": "79c9c380b8496a3a839ba9fe6900c23d57413599"
+      },
+      {
+        "path": "Assets/Avatars/Professions/Construction_Female_01/Textures/f101_helmet_color.tga",
+        "sha256": "5b9f70e2cefb06ad4fdc76a5e3e84b35f9c72f07f397100c2ecc7eeccc3ea5b2",
+        "size": 6291500,
+        "gitBlob": "3f51f17cc0b7f783993b132463a17391fecd04e2"
+      },
+      {
+        "path": "LICENSE.md",
+        "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+        "size": 1066,
+        "gitBlob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+      }
+    ]
+  },
+  "CC0_ual": {
+    "revision": "e24c23cf2a1323488a3faa226ea7ea21f644b73e",
+    "gltfSHA256": "0ff075c7ad6855c5c2c37a171592ee8f0d6ab2f58259e2be77a9b63dd8027765",
+    "binSHA256": "6e65377d81558333c4093dbb144a48fd19019343d82b1a3a7992a98ec0e0543c",
+    "licenseSHA256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+  },
+  "CMU": {
+    "walkTake": "07_04",
+    "walkBVHSHA256": "320fceb9f8269b8d44f5142385e98e236eccc24cee3728d8227a4933abb82564",
+    "turnTake": "69_17",
+    "turnArchiveSHA256": "c159fdf3a7bb32663fffe7840928ab22d48335727d013ead10bc10579fb3eb14",
+    "turnBVHSHA256": "0e95314b76aa94fdb56e600995b19b84572820f55485ddae03221bf828897ee0",
+    "rights": "Product use, no resale raw data; raw files not archived here. mocap.cs.cmu.edu NSF EIA-0196217."
+  },
+  "retarget_bake": {
+    "revision": "9c9ae414ae9896dfc08c564ae6bdfb14e36f324e",
+    "archiveSHA256": "4c6c4c0dcbd05cb2c6621528099d5748e89258e8e04c7a9d4cfcba02c4c82cfb",
+    "license": "GPL local conversion tool, not distributed"
+  },
+  "compiler": {
+    "revisions": {
+      "hive-primext": "a17cb63cd8e7d77af941fe4650f9a1c10e9f5c45",
+      "hive-cgltf": "360db1a95480fe102ae9c69b27c5d101167ff5ba",
+      "hive-miniz": "293d4db1b7d0ffee9756d035b9ac6f7431ef8492"
+    },
+    "compilerSHA256": "2e377b2d322f0168ff338edd4ee91cd6223e08b874d88c3a97bf7ef0a1e310fa",
+    "cmake": "3.31.6",
+    "license": "GPL local conversion only; executable not distributed"
+  }
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "file": "parts/f101_helmet.glb",
+    "material": "f101_helmet",
+    "vertices": 424,
+    "triangles": 840
+  },
+  {
+    "file": "parts/f101_body.glb",
+    "material": "f101_body",
+    "vertices": 2333,
+    "triangles": 4609
+  },
+  {
+    "file": "parts/f101_head.glb",
+    "material": "f101_head",
+    "vertices": 1641,
+    "triangles": 3213
+  }
+]

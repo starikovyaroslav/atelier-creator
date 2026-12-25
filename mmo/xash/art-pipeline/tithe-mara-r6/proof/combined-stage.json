@@ -1,0 +1,22 @@
+{
+  "status": "offline-pass",
+  "candidate": {
+    "scope": "Mara R6 combined candidate on exact V28 R2; production static target, explicit debug visual gait fixture only",
+    "nativeQa": "pending",
+    "roleSha256": "b0d3739efb36fc6d20efc9b743ea3dca55c0bf295af61db6d5dde1aa0ae09e37",
+    "staticFixtureHullSamples": 2525
+  },
+  "fileCount": 445,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js"
+  ],
+  "added": [
+    "xash/worlds/hive/tithe/cast/a_b0d3739efb36fc6d20ef.mdl",
+    "xash/worlds/hive/tithe/cast/manifest.json"
+  ],
+  "manifestSha256": "54193abaa7515b22deb6737af484234938a0d8e9b7f89eda722aa7158b0d1e5b",
+  "runtimeSha256": "04d4f7de058e09c8db8d6714e60585c4a89daa1d8897cdb71a831c8fa6ba0104",
+  "bspSha256": "053297cb1b937e1ef0214000285c2c61a8e40f84d9cc27cdfceccf1ca44e77d9"
+}

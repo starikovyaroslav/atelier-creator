@@ -1,0 +1,23 @@
+{
+  "materials": [
+    {
+      "name": "f101_body",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "f101_head",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "f101_helmet",
+      "masked": false,
+      "width": 512,
+      "height": 256
+    }
+  ],
+  "bindNormalizationErrorMeters": 4.805482347927907e-07
+}

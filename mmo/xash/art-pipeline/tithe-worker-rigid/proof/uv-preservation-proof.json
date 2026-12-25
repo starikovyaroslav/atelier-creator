@@ -1,0 +1,30 @@
+[
+  {
+    "region": "hands",
+    "weightThreshold": 0.95,
+    "triangles": 1623,
+    "pixels": 158127,
+    "changedPixels": 0
+  },
+  {
+    "region": "hands",
+    "weightThreshold": 0.5,
+    "triangles": 1698,
+    "pixels": 189929,
+    "changedPixels": 0
+  },
+  {
+    "region": "shoes",
+    "weightThreshold": 0.95,
+    "triangles": 474,
+    "pixels": 135231,
+    "changedPixels": 0
+  },
+  {
+    "region": "shoes",
+    "weightThreshold": 0.5,
+    "triangles": 560,
+    "pixels": 187543,
+    "changedPixels": 0
+  }
+]

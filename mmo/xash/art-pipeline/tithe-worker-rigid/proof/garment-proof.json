@@ -1,0 +1,60 @@
+[
+  {
+    "material": "m105_body",
+    "changedPixels": 2591804,
+    "outsideMaskExact": true,
+    "sourceSHA256": "aabc3b8184f2363e1a80b6b0b92df78e4165c92c267ad6dd5596144b31e96d0b",
+    "authoredSHA256": "5b82a78ca9a64a9959ec12c88477e649a57018830762f45bb2ff9a67366df0f9",
+    "uvPreservation": [
+      {
+        "region": "hands",
+        "weightThreshold": 0.95,
+        "triangles": 1623,
+        "pixels": 158127,
+        "changedPixels": 0
+      },
+      {
+        "region": "hands",
+        "weightThreshold": 0.5,
+        "triangles": 1698,
+        "pixels": 189929,
+        "changedPixels": 0
+      },
+      {
+        "region": "shoes",
+        "weightThreshold": 0.95,
+        "triangles": 474,
+        "pixels": 135231,
+        "changedPixels": 0
+      },
+      {
+        "region": "shoes",
+        "weightThreshold": 0.5,
+        "triangles": 560,
+        "pixels": 187543,
+        "changedPixels": 0
+      }
+    ]
+  },
+  {
+    "material": "m105_head",
+    "changedPixels": 0,
+    "outsideMaskExact": true,
+    "sourceSHA256": "229c2a784c9dc160edfc570d7d0d29deed4702e2f3a0163770b79571280f85d2",
+    "authoredSHA256": "3852d515cb04826f55ac7fd4bd9df3bb7172ccc14442766bfb7622a031fd4ae9"
+  },
+  {
+    "material": "m105_helmet",
+    "changedPixels": 936915,
+    "outsideMaskExact": true,
+    "sourceSHA256": "5b9f70e2cefb06ad4fdc76a5e3e84b35f9c72f07f397100c2ecc7eeccc3ea5b2",
+    "authoredSHA256": "f335ba08de22d0e923f9491cd4d396eae3b50177989c88f0eb38b29d971f61ca"
+  },
+  {
+    "material": "m105_tools",
+    "changedPixels": 343500,
+    "outsideMaskExact": true,
+    "sourceSHA256": "a2c99065c0abbc80edd4f509101c003cd1c564c9887b5ec60755c0772d4466e1",
+    "authoredSHA256": "70e34926b11e37a7428ea4a1d84f36d09252f777dbe98c326ac289922c47d3d2"
+  }
+]

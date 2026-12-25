@@ -1,0 +1,31 @@
+{
+  "materials": [
+    {
+      "name": "m105_body",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m105_head",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m105_helmet",
+      "masked": false,
+      "width": 512,
+      "height": 256
+    },
+    {
+      "name": "m105_tools",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "bindNormalizationErrorMeters": 5.963374150388733e-07,
+  "originalTopology": true,
+  "heightMeters": 1.8518667372409254
+}

@@ -1,0 +1,255 @@
+{
+  "status": "pass-narrow-native-art",
+  "base": "V31 exact accepted clerk and warehouse",
+  "baseCommit": "51c678a8972515170c6d4d4d09bef50f32fdcfb1",
+  "candidateManifestSha256": "62a9d18af5b839a12c669ee9c8d9ba1fc23d02ad551a91d9aea4da60ef082531",
+  "runtimeSha256": "c64f568c05e2983d2e5a320e25a48bc06ff12926a4f020c2fe3cd1a9a73a8e68",
+  "nativeReportSha256": "582146115473f93f8647633016bf23c3eae758a3fda69bc1d2abb79817df4e0c",
+  "roleSha256": "296213445ffb004b9f9a3319bee24f5a39b4ff03c33ac448b366e6373db6a130",
+  "requests": {
+    "worker": [
+      {
+        "status": 200,
+        "size": 1425912
+      },
+      {
+        "status": 200,
+        "size": 1425912
+      }
+    ],
+    "mara": [
+      {
+        "status": 200,
+        "size": 1134912
+      },
+      {
+        "status": 200,
+        "size": 1134912
+      }
+    ],
+    "clerk": [
+      {
+        "status": 200,
+        "size": 954676
+      },
+      {
+        "status": 200,
+        "size": 954676
+      }
+    ]
+  },
+  "lane": [
+    [
+      -8,
+      0,
+      -5
+    ],
+    [
+      -10.8,
+      0,
+      -5
+    ]
+  ],
+  "oldAnchor": [
+    -7.5,
+    0,
+    -5
+  ],
+  "exactSaveUnchanged": true,
+  "existingMaraDialogue": true,
+  "existingJournalMap": true,
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "images": [
+    {
+      "name": "v31-journal-preserved",
+      "sha256": "b7f27d1ab3fc0865215f226d9b35dc91ea68646e0cd3a1917c3a1e2571a90e80",
+      "nativeBefore": null,
+      "nativeAfter": [
+        -342.54,
+        180,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "mara-dialogue-unchanged",
+      "sha256": "ab001e68ee370ddfa98122a9ab7be5fdc21c8ad649ab27b7d473097de91f19a7",
+      "nativeBefore": null,
+      "nativeAfter": [
+        -388.8,
+        180,
+        0,
+        13,
+        1
+      ]
+    },
+    {
+      "name": "normal-turn-native",
+      "sha256": "d487fdc5f94feae0b3953d744635f8e0bdad4c3a7202ad97a5bd333f90d7bb42",
+      "nativeBefore": [
+        -388.8,
+        180,
+        0,
+        13,
+        1
+      ],
+      "nativeAfter": [
+        -388.8,
+        180,
+        0,
+        13,
+        1
+      ]
+    },
+    {
+      "name": "normal-idle-native",
+      "sha256": "61d0145c202f9fdf2fd77384e88b1f1fb603dd34424c95d217360575a0039ecf",
+      "nativeBefore": [
+        -388.8,
+        180,
+        0,
+        0,
+        1
+      ],
+      "nativeAfter": [
+        -353.75,
+        180,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "normal-walk-1",
+      "sha256": "306f4dd7e9e794763ca84f221237e542e3b63aa805e099928539ab880bc887e3",
+      "nativeBefore": [
+        -353.75,
+        180,
+        0,
+        1,
+        1
+      ],
+      "nativeAfter": [
+        -317.62,
+        180,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "normal-walk-2",
+      "sha256": "8ffaee6f0c9a9b6ae32e7d54dd34809fc4106cb43a4d8ccbed36b02a8bc34adf",
+      "nativeBefore": [
+        -297.42,
+        180,
+        0,
+        1,
+        1
+      ],
+      "nativeAfter": [
+        -350.51,
+        180,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "fixture-turn-native",
+      "sha256": "f0e3d1701b60169b87b50a4e2758b9b99292ac69c14221a7c5e098dd47dad19d",
+      "nativeBefore": [
+        -288,
+        180,
+        0,
+        13,
+        1
+      ],
+      "nativeAfter": [
+        -288,
+        180,
+        0,
+        13,
+        1
+      ]
+    },
+    {
+      "name": "fixture-idle-native",
+      "sha256": "d243c315c9f5ad35bf5433b080fa34b81f1a4a84f7b29c818c5a79000853d7d1",
+      "nativeBefore": [
+        -288,
+        180,
+        0,
+        0,
+        1
+      ],
+      "nativeAfter": [
+        -317.8,
+        180,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "fixture-walk-1",
+      "sha256": "65967625d9597cb0a5968b555bd06ecb89771f61d5daec07757f8b35be345ffa",
+      "nativeBefore": [
+        -317.8,
+        180,
+        0,
+        1,
+        1
+      ],
+      "nativeAfter": [
+        -353.15,
+        180,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "fixture-walk-2",
+      "sha256": "1871681754d6615a88168410b9b4f7cf2d2cd626770d8183aeaf524c742d6392",
+      "nativeBefore": [
+        -371.92,
+        180,
+        0,
+        1,
+        1
+      ],
+      "nativeAfter": [
+        -388.8,
+        180,
+        0,
+        13,
+        1
+      ]
+    }
+  ],
+  "artReview": "Real normal side gait frames and actual diagnostic side/rear turn inspect as ordinary distinct worker, original face and bare hands, practical tool belt and muted warm workwear/helmet. No visible severe stretching or limb crossing; original blue protected cuffs/shoe trim remain. Modest industrial-Gothic GoldSrc environment and texture density, not AAA. Worker is ambient patrol with no direct story dialogue target; existing genuine Mara dialogue opened and dismissed unchanged, journal map untouched. Native animation sequence and actor position logged before/after screenshots; idle screenshot may have advanced to walk, not claimed as exact idle frame. No normal route save mutation.",
+  "normal": {
+    "samples": 56,
+    "walkNative": 14,
+    "turnNative": 35,
+    "walkSpanMeters": 2.4797222222222235,
+    "maraNative": 56,
+    "clerkNative": 56,
+    "walkMinNativeX": -385.41,
+    "walkMaxNativeX": -296.14
+  },
+  "fixture": {
+    "samples": 59,
+    "walkNative": 20,
+    "turnNative": 38,
+    "walkSpanMeters": 2.50111111111111,
+    "maraNative": 59,
+    "clerkNative": 59,
+    "walkMinNativeX": -382.2,
+    "walkMaxNativeX": -292.16
+  }
+}

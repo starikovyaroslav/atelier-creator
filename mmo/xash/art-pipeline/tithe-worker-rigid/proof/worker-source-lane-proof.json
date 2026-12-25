@@ -1,0 +1,460 @@
+{
+  "status": "source-and-proposed-lane-only-pass",
+  "sourceGlbSha256": "aa1fb06455bcf169522a4cf26a82de6f3eaeb0929f93bdd484dea478e28b93b5",
+  "materials": [
+    {
+      "material": "m105_body",
+      "exportVertices": 2538,
+      "triangles": 4044,
+      "boundsMin": [
+        -0.6741140484809875,
+        -0.0009260757942683995,
+        -0.16036252677440643
+      ],
+      "boundsMax": [
+        0.6741140484809875,
+        1.5876868963241577,
+        0.20048359036445618
+      ],
+      "maxWeightSumError": 1.1920928955078125e-07,
+      "weightedBones": {
+        "Bip01 Spine2": 378.84716918319464,
+        "Bip01 R Foot": 158.5089763700962,
+        "Bip01 L Hand": 151.9956291243434,
+        "Bip01 L Foot": 151.3000000193715,
+        "Bip01 R Hand": 149.89189399033785,
+        "Bip01 Spine1": 86.71733321249485,
+        "Bip01 Spine": 77.81993442028761,
+        "Bip01 R Forearm": 64.80200009047985,
+        "Bip01 R Calf": 63.19102380052209,
+        "Bip01 L Forearm": 63.13400664180517,
+        "Bip01 Pelvis": 51.827940531075,
+        "Bip01 L UpperArm": 49.04951998591423,
+        "Bip01 R UpperArm": 48.59211158007383,
+        "Bip01 L Calf": 44.69999975711107,
+        "Bip01 R Clavicle": 43.94421434402466,
+        "Bip01 L Clavicle": 39.2267091833055,
+        "Bip01 L Thigh": 38.47427235543728,
+        "Bip01 R Thigh": 37.503901578485966,
+        "Bip01 R Toe0": 34.80000065267086,
+        "Bip01 R Finger3": 34.46534040570259,
+        "Bip01 L Finger3": 34.46534040570259,
+        "Bip01 R Finger1": 34.40999995172024,
+        "Bip01 L Finger1": 34.40999995172024,
+        "Bip01 L Toe0": 33.300000332295895,
+        "Bip01 R Finger2": 32.18566531687975,
+        "Bip01 L Finger2": 32.18566531687975,
+        "Bip01 Neck": 30.81003601104021,
+        "Bip01 R Finger02": 29.61999997496605,
+        "Bip01 L Finger02": 29.61999997496605,
+        "Bip01 R Finger01": 27.060000002384186,
+        "Bip01 L Finger01": 27.060000002384186,
+        "Bip01 R Finger4": 24.19999960064888,
+        "Bip01 L Finger4": 24.19999960064888,
+        "Bip01 R Finger31": 23.300000071525574,
+        "Bip01 L Finger31": 23.300000071525574,
+        "Bip01 R Finger21": 22.600000217556953,
+        "Bip01 L Finger21": 22.600000217556953,
+        "Bip01 R Finger42": 22.50000011920929,
+        "Bip01 L Finger42": 22.50000011920929,
+        "Bip01 R Finger11": 22.100000023841858,
+        "Bip01 L Finger11": 22.100000023841858,
+        "Bip01 R Finger32": 20.699999928474426,
+        "Bip01 L Finger32": 20.699999928474426,
+        "Bip01 R Finger22": 20.300000071525574,
+        "Bip01 L Finger22": 20.300000071525574,
+        "Bip01 R Finger12": 20.200000047683716,
+        "Bip01 L Finger12": 20.200000047683716,
+        "Bip01 R Finger0": 20.067099828273058,
+        "Bip01 L Finger0": 19.633358344435692,
+        "Bip01 Head": 11.980861499905586,
+        "Bip01 R Finger41": 10.300000071525574,
+        "Bip01 L Finger41": 10.300000071525574
+      }
+    },
+    {
+      "material": "m105_head",
+      "exportVertices": 1665,
+      "triangles": 3010,
+      "boundsMin": [
+        -0.09849471598863602,
+        1.4398789405822754,
+        -0.11208172142505646
+      ],
+      "boundsMax": [
+        0.09951865673065186,
+        1.8139690160751343,
+        0.15399880707263947
+      ],
+      "maxWeightSumError": 1.1920928955078125e-07,
+      "weightedBones": {
+        "Bip01 Head": 988.9678507186472,
+        "Bip01 MJaw": 172.80080343037844,
+        "Bip01 LEye": 76.46557784453034,
+        "Bip01 REye": 76.44634985923767,
+        "Bip01 Spine2": 64.79847671836615,
+        "Bip01 Neck": 56.22896050661802,
+        "Bip01 MTongue": 36.54999989271164,
+        "Bip01 MNose": 18.389889273792505,
+        "Bip01 MBottomLip": 16.23184895515442,
+        "Bip01 LMouthCorner": 14.495521161705256,
+        "Bip01 MUpperLip": 13.911661751568317,
+        "Bip01 RMouthCorner": 13.4646853543818,
+        "Bip01 MMiddleEyebrow": 8.846920102834702,
+        "Bip01 REyeBlinkTop": 8.830769274383783,
+        "Bip01 LEyeBlinkTop": 8.730769101530313,
+        "Bip01 ROuterEyebrow": 7.895918868482113,
+        "Bip01 LOuterEyebrow": 7.734062261879444,
+        "Bip01 REyeBlinkBottom": 7.43811959028244,
+        "Bip01 LEyeBlinkBottom": 7.43811959028244,
+        "Bip01 LMouthBottom": 6.666791163384914,
+        "Bip01 RMouthBottom": 6.521029062569141,
+        "Bip01 LMasseter": 5.537961646914482,
+        "Bip01 LInnerEyebrow": 5.509369887411594,
+        "Bip01 RMasseter": 5.462207339704037,
+        "Bip01 RInnerEyebrow": 5.409369893372059,
+        "Bip01 RUpperlip": 4.886302001774311,
+        "Bip01 LUpperlip": 4.886302001774311,
+        "Bip01 RCheek": 4.123656809329987,
+        "Bip01 LCheek": 4.118567451834679,
+        "Bip01 LCaninus": 3.030157022178173,
+        "Bip01 RCaninus": 2.8318079486489296,
+        "Bip01 Spine1": 0.35017677396535873
+      }
+    },
+    {
+      "material": "m105_helmet",
+      "exportVertices": 601,
+      "triangles": 840,
+      "boundsMin": [
+        -0.11508401483297348,
+        1.6397480964660645,
+        -0.14421679079532623
+      ],
+      "boundsMax": [
+        0.11586925387382507,
+        1.8509434461593628,
+        0.1752534806728363
+      ],
+      "maxWeightSumError": 0.0,
+      "weightedBones": {
+        "Bip01 Head": 601.0
+      }
+    },
+    {
+      "material": "m105_tools",
+      "exportVertices": 1679,
+      "triangles": 1604,
+      "boundsMin": [
+        -0.2419077754020691,
+        0.6136970520019531,
+        -0.16173988580703735
+      ],
+      "boundsMax": [
+        0.2364582121372223,
+        1.1235350370407104,
+        0.15773285925388336
+      ],
+      "maxWeightSumError": 0.0,
+      "weightedBones": {
+        "Bip01 Spine": 1240.5347226634622,
+        "Bip01 Pelvis": 421.50393441319466,
+        "Bip01 Spine1": 15.96190195158124,
+        "Bip01 L Thigh": 0.9994331896305084
+      }
+    }
+  ],
+  "proposedAnchor": [
+    -8.0,
+    0,
+    -5.0
+  ],
+  "oldAnchor": [
+    -7.5,
+    0,
+    -5.0
+  ],
+  "debugLaneEnd": [
+    -10.8,
+    0,
+    -5.0
+  ],
+  "separationM": {
+    "westBox": 3.905124837953327,
+    "eastBox": 19.39613363534083,
+    "ledger": 8.59127464349732,
+    "mara": 14.000005142856198,
+    "sari": 23.430749027719962,
+    "clerk": 12.006664815842909,
+    "watchman": 27.0
+  },
+  "maps": [
+    {
+      "sha256": "053297cb1b937e1ef0214000285c2c61a8e40f84d9cc27cdfceccf1ca44e77d9",
+      "samples": [
+        {
+          "startX": -7.5,
+          "extentNative": 6,
+          "hull": 1,
+          "samples": 2525,
+          "blocked": 35,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 6,
+          "hull": 3,
+          "samples": 2525,
+          "blocked": 35,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 9,
+          "hull": 1,
+          "samples": 4949,
+          "blocked": 98,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 9,
+          "hull": 3,
+          "samples": 4949,
+          "blocked": 98,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 12,
+          "hull": 1,
+          "samples": 8181,
+          "blocked": 216,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 12,
+          "hull": 3,
+          "samples": 8181,
+          "blocked": 216,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 15,
+          "hull": 1,
+          "samples": 12221,
+          "blocked": 396,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 15,
+          "hull": 3,
+          "samples": 12221,
+          "blocked": 396,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 6,
+          "hull": 1,
+          "samples": 2525,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 6,
+          "hull": 3,
+          "samples": 2525,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 9,
+          "hull": 1,
+          "samples": 4949,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 9,
+          "hull": 3,
+          "samples": 4949,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 12,
+          "hull": 1,
+          "samples": 8181,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 12,
+          "hull": 3,
+          "samples": 8181,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 15,
+          "hull": 1,
+          "samples": 12221,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 15,
+          "hull": 3,
+          "samples": 12221,
+          "blocked": 0,
+          "unsupported": 0
+        }
+      ]
+    },
+    {
+      "sha256": "2896abcfc239452515963f41eae0018a38c767bbfdc81548ac8da35ce60da1d2",
+      "samples": [
+        {
+          "startX": -7.5,
+          "extentNative": 6,
+          "hull": 1,
+          "samples": 2525,
+          "blocked": 35,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 6,
+          "hull": 3,
+          "samples": 2525,
+          "blocked": 35,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 9,
+          "hull": 1,
+          "samples": 4949,
+          "blocked": 98,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 9,
+          "hull": 3,
+          "samples": 4949,
+          "blocked": 98,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 12,
+          "hull": 1,
+          "samples": 8181,
+          "blocked": 216,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 12,
+          "hull": 3,
+          "samples": 8181,
+          "blocked": 216,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 15,
+          "hull": 1,
+          "samples": 12221,
+          "blocked": 396,
+          "unsupported": 0
+        },
+        {
+          "startX": -7.5,
+          "extentNative": 15,
+          "hull": 3,
+          "samples": 12221,
+          "blocked": 396,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 6,
+          "hull": 1,
+          "samples": 2525,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 6,
+          "hull": 3,
+          "samples": 2525,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 9,
+          "hull": 1,
+          "samples": 4949,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 9,
+          "hull": 3,
+          "samples": 4949,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 12,
+          "hull": 1,
+          "samples": 8181,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 12,
+          "hull": 3,
+          "samples": 8181,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 15,
+          "hull": 1,
+          "samples": 12221,
+          "blocked": 0,
+          "unsupported": 0
+        },
+        {
+          "startX": -8.0,
+          "extentNative": 15,
+          "hull": 3,
+          "samples": 12221,
+          "blocked": 0,
+          "unsupported": 0
+        }
+      ]
+    }
+  ],
+  "nativeStatus": "not compiled; no renderer used"
+}

@@ -1,0 +1,60 @@
+{
+  "status": "offline-pass",
+  "candidate": {
+    "scope": "Worker isolated exact V31, existing Mara/Clerk preserved; ambient normal patrol and recorded turn, debug-only diagnostic test on same clear lane",
+    "nativeQa": "pending",
+    "roleSha256": "296213445ffb004b9f9a3319bee24f5a39b4ff03c33ac448b366e6373db6a130",
+    "maraSha256": "b0d3739efb36fc6d20efc9b743ea3dca55c0bf295af61db6d5dde1aa0ae09e37",
+    "clerkSha256": "ed296f38ceb4fb63feec95193a31c7595eb36267ee7c771980936e79b71bdb31",
+    "lane": [
+      [
+        -8.0,
+        0,
+        -5.0
+      ],
+      [
+        -10.8,
+        0,
+        -5.0
+      ]
+    ],
+    "oldAnchor": [
+      -7.5,
+      0,
+      -5.0
+    ],
+    "staticFixtureHullSamples": {
+      "1": {
+        "openSamples": 12221,
+        "supportSamples": 12221
+      },
+      "3": {
+        "openSamples": 12221,
+        "supportSamples": 12221
+      }
+    },
+    "fixtureSeparationM": {
+      "westBox": 3.905124837953327,
+      "eastBox": 19.39613363534083,
+      "ledger": 8.59127464349732,
+      "mara": 14.000005142856198,
+      "sari": 23.430749027719962,
+      "clerk": 12.006664815842909,
+      "watchman": 27.0
+    },
+    "viewerPathHullSamples": 6363
+  },
+  "fileCount": 447,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js",
+    "xash/worlds/hive/tithe/cast/manifest.json"
+  ],
+  "added": [
+    "xash/worlds/hive/tithe/cast/a_296213445ffb004b9f9a.mdl"
+  ],
+  "manifestSha256": "62a9d18af5b839a12c669ee9c8d9ba1fc23d02ad551a91d9aea4da60ef082531",
+  "runtimeSha256": "c64f568c05e2983d2e5a320e25a48bc06ff12926a4f020c2fe3cd1a9a73a8e68",
+  "bspSha256": "2896abcfc239452515963f41eae0018a38c767bbfdc81548ac8da35ce60da1d2"
+}

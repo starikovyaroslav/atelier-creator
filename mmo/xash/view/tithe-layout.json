@@ -30,7 +30,7 @@
     {"id":"mara","style":"merchant","target":"mara","yaw":0},
     {"id":"sari","style":"felinid","target":"sari","yaw":0},
     {"id":"clerk","style":"prefect","position":[2.4,0,-11],"yaw":0},
-    {"id":"shift-worker","style":"worker","position":[-7.5,0,-5.0],"yaw":90},
+    {"id":"shift-worker","style":"worker","position":[-8.0,0,-5.0],"yaw":90},
     {"id":"watchman","style":"guard","position":[16,3,-17],"yaw":180}
   ],
   "heroProps":{

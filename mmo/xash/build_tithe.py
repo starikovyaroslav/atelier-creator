@@ -64,7 +64,7 @@ def generate(out,materials,atmosphere=False):
         for x in (f['x'][0],f['x'][1]-.12):B([x,x+.12],f['z'],[0,f['y'][1]],'AT_STEEL')
     # Storage masses beyond the intended walkable paths; intentional
     # negative space in the nave, not a grid of identical boxes.
-    for x,z in [(-15,-7),(-15,-10),(-11,-12),(15,-6),(15,7),(15,12)]:
+    for x,z in [(-15,-7),(-15,-10),(-11,-12),(16.65,-6),(15,7),(15,12)]:
         B([x-1.3,x+1.3],[z-1.2,z+1.2],[0,2.1],'AT_PAINT')
         B([x-1.35,x+1.35],[z-1.25,z+1.25],[2.06,2.15],'AT_STEEL')
     # Freight destination: real recessed architectural doorway, transition

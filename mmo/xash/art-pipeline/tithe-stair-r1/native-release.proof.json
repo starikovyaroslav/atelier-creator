@@ -1,0 +1,375 @@
+{
+  "status": "pass-actual-native-bidirectional-stair",
+  "base": "V33 exact accepted Arrakis and V32 cast",
+  "baseCommit": "956651d99631b8ab9d9f2bfc6803960ecd42acdf",
+  "candidateManifestSha256": "849ee33290a7c040581fb84c69f7859ea488591b7852043964f82537ce96a631",
+  "runtimeSha256": "c7d02aa11f434d7c9fdb7d4c498322d79e869ccf4f9e3554085abf1cbcde4c6c",
+  "nativeReportSha256": "16aa74ff934bdfc9c16882e6ceeacbd0d33b0a4d8d34db489c8d6b421e7baafa",
+  "bspSha256": "d27394b76e31aaf2cb0eee50a2051259e365659076d925eb276a7e9f4f63e9de",
+  "actualBspRequests": [
+    {
+      "status": 200,
+      "size": 1393756
+    }
+  ],
+  "samples": 459,
+  "ascentWaypoints": [
+    {
+      "tag": "ascent-waypoint",
+      "requested": [
+        14,
+        -2
+      ],
+      "pose": [
+        502,
+        69.12,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "ascent-waypoint",
+      "requested": [
+        14,
+        -3.3
+      ],
+      "pose": [
+        502,
+        115.16,
+        47.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "ascent-waypoint",
+      "requested": [
+        14,
+        -4.5
+      ],
+      "pose": [
+        502,
+        157.62,
+        68.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "ascent-waypoint",
+      "requested": [
+        14,
+        -5.7
+      ],
+      "pose": [
+        502,
+        207.34,
+        90.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "ascent-waypoint",
+      "requested": [
+        14,
+        -6.9
+      ],
+      "pose": [
+        502,
+        244.31,
+        112.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "ascent-waypoint",
+      "requested": [
+        14,
+        -8.1
+      ],
+      "pose": [
+        502,
+        288.12,
+        122.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "ascent-waypoint",
+      "requested": [
+        14,
+        -9.3
+      ],
+      "pose": [
+        502,
+        331.66,
+        144.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "ascent-waypoint",
+      "requested": [
+        14,
+        -11
+      ],
+      "pose": [
+        502,
+        392.47,
+        144.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    }
+  ],
+  "descentWaypoints": [
+    {
+      "tag": "descent-waypoint",
+      "requested": [
+        14,
+        -9.3
+      ],
+      "pose": [
+        505,
+        331.19,
+        144.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "descent-waypoint",
+      "requested": [
+        14,
+        -8.1
+      ],
+      "pose": [
+        504.03,
+        288.31,
+        122.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "descent-waypoint",
+      "requested": [
+        14,
+        -6.9
+      ],
+      "pose": [
+        502.28,
+        252.75,
+        112.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "descent-waypoint",
+      "requested": [
+        14,
+        -5.7
+      ],
+      "pose": [
+        505.34,
+        200.97,
+        90.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "descent-waypoint",
+      "requested": [
+        14,
+        -4.5
+      ],
+      "pose": [
+        504.09,
+        164.53,
+        68.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "descent-waypoint",
+      "requested": [
+        14,
+        -3.3
+      ],
+      "pose": [
+        502.66,
+        117.81,
+        58.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "descent-waypoint",
+      "requested": [
+        14,
+        -2
+      ],
+      "pose": [
+        505.06,
+        76.78,
+        36.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    }
+  ],
+  "actualUpperDeckHeight": 144.03,
+  "actualGroundReturnHeight": 36.03,
+  "exactSaveUnchanged": true,
+  "existingMaraDialogue": true,
+  "existingJournalMap": true,
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "images": [
+    {
+      "name": "v33-journal-preserved",
+      "sha256": "263b9760a5863b2aa32deb74820bcc25bdb9d39c9ac4548f52e5e7ddb46e3333",
+      "pose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "name": "ascent-z5.7",
+      "sha256": "81c9ec956c76f6827f6e3ea41d59f8a2f7bc87a60adc64e2d391b2c16c06888a",
+      "pose": [
+        502,
+        207.34,
+        90.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "name": "ascent-z11",
+      "sha256": "78cdb37c5e82be887bf81881bea1f1c68fe99d0482ff41ecd09681ff35a1ebf1",
+      "pose": [
+        502,
+        392.47,
+        144.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "name": "upper-deck-real-player",
+      "sha256": "0a88aee96ebe51cb083d4f7579dde815b50206dbba45d816abd900cfebbbc245",
+      "pose": [
+        484.94,
+        534.62,
+        144.03,
+        0,
+        354.82,
+        28,
+        1
+      ]
+    },
+    {
+      "name": "upper-watchman-old-render",
+      "sha256": "0820157ff8de67c7576bd16a1232414a41d333bae25974fb11d18928a283c0e0",
+      "pose": [
+        479.06,
+        619.59,
+        144.03,
+        0,
+        354.82,
+        28,
+        1
+      ]
+    },
+    {
+      "name": "descent-z5.7",
+      "sha256": "26fb5f22cb985c917877278137353e0eab3e5a1dc796ea9031615235adf66c23",
+      "pose": [
+        505.34,
+        200.97,
+        90.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    },
+    {
+      "name": "descent-z2",
+      "sha256": "8dda26dbee2ad336173abd501428c8515b25df2f92bdca12ed9742a9e2fdba10",
+      "pose": [
+        505.06,
+        76.78,
+        36.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    },
+    {
+      "name": "ground-return-real-player",
+      "sha256": "938af62158c8a3cff05bcec489963d085aac5bed0a6a163d4f6d6da2ed76cca7",
+      "pose": [
+        505.06,
+        76.78,
+        36.03,
+        0,
+        93.37,
+        28,
+        1
+      ]
+    }
+  ],
+  "scope": "Map-only. Prior old staircase obstruction eliminated by moving static storage mass 1.65m, source and native hull proof separate. Ordinary native movement slow WASD, no jump/teleport, up/down waypoint telemetry incl 3m height, upper deck walk and legacy guard view, actual ground return. Existing three role models loaded, genuine Mara dialogue opened and closed, journal intact and final save unchanged. No story action consumed; all-three historical V30 route native acceptance preserved by localized static all-core corridor equality. No claim improved legacy guard or AAA environment art."
+}

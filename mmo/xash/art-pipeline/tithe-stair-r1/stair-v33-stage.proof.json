@@ -1,0 +1,24 @@
+{
+  "status": "offline-pass",
+  "candidate": {
+    "scope": "separate local physical stair correction; move only static storage center x15 to16.65, original stair/quest/actor layout unchanged, V33 Arrakis runtime and all role assets preserved",
+    "nativeQa": "pending",
+    "oldBsp": "2896abcfc239452515963f41eae0018a38c767bbfdc81548ac8da35ce60da1d2",
+    "newBsp": "d27394b76e31aaf2cb0eee50a2051259e365659076d925eb276a7e9f4f63e9de",
+    "staticProofSHA256": "1c2a5c7c3c7a9875d70acb1d3b76017bccad39822012b39c6087ae6ac0278e26",
+    "gridSamples": 729330,
+    "outsidePatchChanges": 0,
+    "coreRouteSamples": 46920,
+    "coreRouteChanges": 0,
+    "oldMaxStepNative": 45,
+    "newMaxStepNative": 11
+  },
+  "fileCount": 447,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/worlds/hive/tithe/hive_tithe.bsp"
+  ],
+  "manifestSha256": "849ee33290a7c040581fb84c69f7859ea488591b7852043964f82537ce96a631",
+  "runtimeSha256": "c7d02aa11f434d7c9fdb7d4c498322d79e869ccf4f9e3554085abf1cbcde4c6c"
+}

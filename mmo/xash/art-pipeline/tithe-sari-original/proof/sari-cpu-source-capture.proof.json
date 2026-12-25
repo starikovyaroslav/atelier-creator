@@ -1,0 +1,204 @@
+{
+  "status": "pass-exact-source-capture-no-native-render",
+  "sourceRevision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "snapshotSha256": "c7f882f5d144381f9b0b24a8ef0aaa180ee32b516049a1393ff508a9ac0a645e",
+  "originalFelinidTailRestFlexExact": true,
+  "tailSnapshotUnitsConversionMaxErrorMeters": 5.0597720679945724e-08,
+  "meshGroups": [
+    {
+      "name": "MakeHuman adult avatar",
+      "vertices": 14517,
+      "triangles": 19828,
+      "texture": 0
+    },
+    {
+      "name": "eyes",
+      "vertices": 1076,
+      "triangles": 2040,
+      "texture": 1
+    },
+    {
+      "name": "hair-short04",
+      "vertices": 991,
+      "triangles": 1050,
+      "texture": 2
+    },
+    {
+      "name": "hiveTrader",
+      "vertices": 3917,
+      "triangles": 6568,
+      "texture": 3
+    },
+    {
+      "name": "casualBottom",
+      "vertices": 971,
+      "triangles": 1712,
+      "texture": 4
+    },
+    {
+      "name": "boots",
+      "vertices": 1744,
+      "triangles": 2560,
+      "texture": 5
+    },
+    {
+      "name": "felinid-tail",
+      "vertices": 664,
+      "triangles": 896,
+      "texture": 6
+    },
+    {
+      "name": "Atelier wardrobe kit: pelvis|leather",
+      "vertices": 540,
+      "triangles": 180,
+      "texture": 7
+    },
+    {
+      "name": "Atelier wardrobe kit: pelvis|metal",
+      "vertices": 76,
+      "triangles": 48,
+      "texture": 8
+    },
+    {
+      "name": "Atelier wardrobe kit: pelvis|cloth",
+      "vertices": 98,
+      "triangles": 144,
+      "texture": 9
+    }
+  ],
+  "textures": [
+    {
+      "name": "atelier_0",
+      "bytes": 1048576,
+      "rgbaSha256": "3c04a0977b5ff9ae86f10a8a63556617ccd71c55945d268e82d006283811e0ea",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_1",
+      "bytes": 1048576,
+      "rgbaSha256": "c85546c14211df378db745a0b671994a2d3b9dc8b8d40e4fe1de57a92a2427d2",
+      "masked": true,
+      "nonTransparent": 258893
+    },
+    {
+      "name": "atelier_2",
+      "bytes": 1048576,
+      "rgbaSha256": "c611df5f828d5f6d16b1cea655e83a3c5ec3df0a2f35d9726c77fd9c54e3b282",
+      "masked": true,
+      "nonTransparent": 138522
+    },
+    {
+      "name": "atelier_3",
+      "bytes": 1048576,
+      "rgbaSha256": "a493de8a74459987fcb89a6a81027a61adef92ad99e48aca23e0cb11ca3cb29c",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_4",
+      "bytes": 1048576,
+      "rgbaSha256": "d083cca94860948022b77999a51b4ce47c51c48c7f2cd1a98bf9444de47218d5",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_5",
+      "bytes": 1048576,
+      "rgbaSha256": "2d2210b8df8e4ee6e9040915fc8cc1052cba11b58d3f1b15983b1ddfd0ff33f9",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_6",
+      "bytes": 1048576,
+      "rgbaSha256": "0ae926609a4f5fed2b35cf472a695a12eacd4179972958ad5324428c2dad1bcc",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_7",
+      "bytes": 1048576,
+      "rgbaSha256": "4c649d92de983d6bd00c3a117bb555b21df4a4e37642fb0b7f775791a64a088b",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_8",
+      "bytes": 1048576,
+      "rgbaSha256": "89c1a1968b93acedf13ca67bc4de19a97b26a78cfe89eaf32a39213482c7fdd3",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_9",
+      "bytes": 1048576,
+      "rgbaSha256": "bca475483cb31a4c0ef098a726e922f14bd85e6a8df7e67bb2896793bd1277b6",
+      "masked": false,
+      "nonTransparent": 262144
+    }
+  ],
+  "tailAttribution": {
+    "author": "Elvaerwyn",
+    "asset": "Cat tail as clothes 1",
+    "license": "CC-BY"
+  },
+  "felinidAttribution": [
+    {
+      "author": "titleknown",
+      "asset": "catgirl ears",
+      "license": "CC0"
+    },
+    {
+      "author": "JALdMIC",
+      "asset": "feline ears v2 / feline mouth v4",
+      "license": "CC-BY"
+    }
+  ],
+  "rigLicense": "CC0",
+  "weightLicense": "CC0",
+  "rigSha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+  "weightSha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+  "sourceTailRigidFit": [
+    {
+      "pose": "idle",
+      "samples": 17,
+      "maxRmsMeters": 0.008052138818766605,
+      "maxMeters": 0.022482347167090005,
+      "maxEdgeChangeMeters": 0.009889036935701853,
+      "maxBoneLengthDeviationMeters": 8.326672684688674e-17
+    },
+    {
+      "pose": "walk",
+      "samples": 17,
+      "maxRmsMeters": 0.008052138818766605,
+      "maxMeters": 0.022482347167090005,
+      "maxEdgeChangeMeters": 0.009889036935701853,
+      "maxBoneLengthDeviationMeters": 8.326672684688674e-17
+    },
+    {
+      "pose": "run",
+      "samples": 17,
+      "maxRmsMeters": 0.009495406418779946,
+      "maxMeters": 0.02620993561347329,
+      "maxEdgeChangeMeters": 0.01235745295251739,
+      "maxBoneLengthDeviationMeters": 8.326672684688674e-17
+    },
+    {
+      "pose": "kneel",
+      "samples": 17,
+      "maxRmsMeters": 0.023852447225652395,
+      "maxMeters": 0.06853661616071809,
+      "maxEdgeChangeMeters": 0.044370724960500985,
+      "maxBoneLengthDeviationMeters": 9.71445146547012e-17
+    },
+    {
+      "pose": "jump",
+      "samples": 17,
+      "maxRmsMeters": 0.016268220985411003,
+      "maxMeters": 0.04893694467803122,
+      "maxEdgeChangeMeters": 0.029190126913055267,
+      "maxBoneLengthDeviationMeters": 8.326672684688674e-17
+    }
+  ]
+}

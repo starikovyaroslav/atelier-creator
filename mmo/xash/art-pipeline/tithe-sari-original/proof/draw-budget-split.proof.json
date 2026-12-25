@@ -1,0 +1,220 @@
+{
+  "status": "pass-exact-native-draw-budget-split",
+  "scope": "Actual pinned upstream R_StudioDrawPoints resets arrays per submodel and accumulates strip command vertices per material. 16,384 limit was exceeded by one bodypart (31,610). Four simultaneous bodyparts all one model and base1, exact triangle winding/position weights/UV/material palette and source animation preserved. No actual game acceptance yet.",
+  "engineSource": "https://raw.githubusercontent.com/x8BitRain/xash3d-fwgs/592e3e60d0b6ade50b2b71beb1aa93b2eddb00f4/ref/gl/gl_studio.c",
+  "engineHeader": "https://raw.githubusercontent.com/x8BitRain/xash3d-fwgs/592e3e60d0b6ade50b2b71beb1aa93b2eddb00f4/engine/studio.h",
+  "originalSha256": "16599b5d387d170ea45a2b6412ef9e3fd6f6df88b5aca9fc7535c411f7ff306f",
+  "splitSha256": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+  "original": [
+    {
+      "bodypart": 0,
+      "submodelCount": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 13398,
+      "nativeNormals": 11439,
+      "triangleCount": 24926,
+      "drawCommandVertices": 31610,
+      "drawArrayVertexLimit": 16384,
+      "safetyMargin": -15226,
+      "drawIndexCount": 74778,
+      "drawIndexLimit": 98304,
+      "meshes": [
+        {
+          "material": 0,
+          "triangles": 12490,
+          "emittedCommandVertices": 15014,
+          "strips": 1262
+        },
+        {
+          "material": 1,
+          "triangles": 2040,
+          "emittedCommandVertices": 2316,
+          "strips": 138
+        },
+        {
+          "material": 2,
+          "triangles": 1050,
+          "emittedCommandVertices": 1412,
+          "strips": 181
+        },
+        {
+          "material": 3,
+          "triangles": 4268,
+          "emittedCommandVertices": 5718,
+          "strips": 725
+        },
+        {
+          "material": 4,
+          "triangles": 1712,
+          "emittedCommandVertices": 2354,
+          "strips": 321
+        },
+        {
+          "material": 5,
+          "triangles": 2098,
+          "emittedCommandVertices": 2904,
+          "strips": 403
+        },
+        {
+          "material": 6,
+          "triangles": 896,
+          "emittedCommandVertices": 1308,
+          "strips": 206
+        },
+        {
+          "material": 7,
+          "triangles": 180,
+          "emittedCommandVertices": 360,
+          "strips": 90
+        },
+        {
+          "material": 8,
+          "triangles": 48,
+          "emittedCommandVertices": 56,
+          "strips": 4
+        },
+        {
+          "material": 9,
+          "triangles": 144,
+          "emittedCommandVertices": 168,
+          "strips": 12
+        }
+      ]
+    }
+  ],
+  "split": [
+    {
+      "bodypart": 0,
+      "submodelCount": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 6477,
+      "nativeNormals": 3908,
+      "triangleCount": 12126,
+      "drawCommandVertices": 14168,
+      "drawArrayVertexLimit": 16384,
+      "safetyMargin": 2216,
+      "drawIndexCount": 36378,
+      "drawIndexLimit": 98304,
+      "meshes": [
+        {
+          "material": 0,
+          "triangles": 9036,
+          "emittedCommandVertices": 10440,
+          "strips": 702
+        },
+        {
+          "material": 1,
+          "triangles": 2040,
+          "emittedCommandVertices": 2316,
+          "strips": 138
+        },
+        {
+          "material": 2,
+          "triangles": 1050,
+          "emittedCommandVertices": 1412,
+          "strips": 181
+        }
+      ]
+    },
+    {
+      "bodypart": 1,
+      "submodelCount": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 2026,
+      "nativeNormals": 2118,
+      "triangleCount": 3454,
+      "drawCommandVertices": 4632,
+      "drawArrayVertexLimit": 16384,
+      "safetyMargin": 11752,
+      "drawIndexCount": 10362,
+      "drawIndexLimit": 98304,
+      "meshes": [
+        {
+          "material": 0,
+          "triangles": 3454,
+          "emittedCommandVertices": 4632,
+          "strips": 589
+        }
+      ]
+    },
+    {
+      "bodypart": 2,
+      "submodelCount": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 4290,
+      "nativeNormals": 4789,
+      "triangleCount": 8078,
+      "drawCommandVertices": 10976,
+      "drawArrayVertexLimit": 16384,
+      "safetyMargin": 5408,
+      "drawIndexCount": 24234,
+      "drawIndexLimit": 98304,
+      "meshes": [
+        {
+          "material": 3,
+          "triangles": 4268,
+          "emittedCommandVertices": 5718,
+          "strips": 725
+        },
+        {
+          "material": 4,
+          "triangles": 1712,
+          "emittedCommandVertices": 2354,
+          "strips": 321
+        },
+        {
+          "material": 5,
+          "triangles": 2098,
+          "emittedCommandVertices": 2904,
+          "strips": 403
+        }
+      ]
+    },
+    {
+      "bodypart": 3,
+      "submodelCount": 1,
+      "bodygroupBase": 1,
+      "nativeVertices": 663,
+      "nativeNormals": 683,
+      "triangleCount": 1268,
+      "drawCommandVertices": 1892,
+      "drawArrayVertexLimit": 16384,
+      "safetyMargin": 14492,
+      "drawIndexCount": 3804,
+      "drawIndexLimit": 98304,
+      "meshes": [
+        {
+          "material": 6,
+          "triangles": 896,
+          "emittedCommandVertices": 1308,
+          "strips": 206
+        },
+        {
+          "material": 7,
+          "triangles": 180,
+          "emittedCommandVertices": 360,
+          "strips": 90
+        },
+        {
+          "material": 8,
+          "triangles": 48,
+          "emittedCommandVertices": 56,
+          "strips": 4
+        },
+        {
+          "material": 9,
+          "triangles": 144,
+          "emittedCommandVertices": 168,
+          "strips": 12
+        }
+      ]
+    }
+  ],
+  "exactTriangleWeightUvWinding": true,
+  "exactTextures": true,
+  "normalWeightMismatches": 0,
+  "maxNormalDirectionDelta": 0,
+  "differentNormalCorners": 0,
+  "allDecodedPoseSamples": 1749,
+  "maxNativeBoneGlobalMatrixDeviation": 0
+}

@@ -147,3 +147,32 @@ do not represent a trademark or content licence.
   `mmo/xash/art-pipeline/tithe-watchman-rigid/`. Original candidate
   provenance in tested manifest remains unchanged; release receipt
   records acceptance.
+
+## Tithe warehouse cast: Sari · original felinid (V38)
+
+- Existing original Atelier Sari merchant character, source body and
+  official MakeHuman marker rig and weights CC0 1.0, pinned revision
+  `a8bc2d54ff0ac92e78ff71431b1023eda42bf482`; exact source notices in
+  `atelier/v10/src/assets/LICENSE-CC0.txt`.
+- titleknown, Catgirl ears (CC0):
+  https://static.makehumancommunity.org/assets/assetpacks/animal01.html .
+- JALdMIC, Feline ears v2 / Furry mouth feline v4 (CC-BY):
+  https://static.makehumancommunity.org/assets/assetpacks/animal02.html .
+- Elvaerwyn, Cat tail as clothes 1 (CC-BY):
+  https://static.makehumancommunity.org/assets/assetpacks/bodyparts03.html .
+- Nyloseth, Yellow cat eyes (CC0):
+  https://static.makehumancommunity.org/assets/assetpacks/system_eye_materials02.html .
+- Existing original morph fitting, palette/texture changes and source
+  authored secondary tail waveform are retained in the native derivative;
+  exact source geometry, rigid 8-bone tail, pinned Xash draw-budget split
+  and body-specific skin corrections are documented. The CC-BY source pack
+  entries do not identify a version. Original names and source links are
+  retained here.
+- Quaternius Universal Animation Library Standard (CC0) and CMU mocap
+  takes 07_04 and 69_17 are retargeted to the distinct rigid body;
+  the original CMU recording data is not redistributed. The database
+  was created with NSF funding EIA-0196217 (https://mocap.cs.cmu.edu/).
+- Exact source hashes, generated model, draw-budget/rigid-skin evidence,
+  original ear/tail attachment and actual native role acceptance in
+  `mmo/xash/art-pipeline/tithe-sari-original/`. No original raw captures
+  or unrelated music are redistributed.

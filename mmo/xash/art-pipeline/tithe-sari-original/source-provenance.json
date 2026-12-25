@@ -1,0 +1,212 @@
+{
+  "role": "Sari",
+  "style": "original-felinid-merchant",
+  "scope": "Original project-owned felinid character captured from exact V35 source, not a reskinned Rocketbox human. No released gameplay/native visual claim.",
+  "sourceRevision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+  "projectSourceCommit": "6bf1d40e16b069463be60dd4c0fe191b2d3a9d08",
+  "sourceCaptureSha256": "c7f882f5d144381f9b0b24a8ef0aaa180ee32b516049a1393ff508a9ac0a645e",
+  "sourceCaptureMode": "World CharacterScene exact morph fitting and 2D texture bake, WebGL hard disabled",
+  "sourceRig": {
+    "repo": "https://github.com/makehumancommunity/makehuman",
+    "revision": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+    "license": "CC0 1.0",
+    "rigGitBlob": "b02cbecae00143856410d7561adf006d83bf9b3e",
+    "weightsGitBlob": "66185806afacf87749be8e5cf6dbf66496b2a6b0",
+    "rigSha256": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+    "weightsSha256": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625"
+  },
+  "derivedAssets": [
+    {
+      "author": "titleknown",
+      "asset": "Catgirl ears",
+      "license": "CC0",
+      "source": "https://static.makehumancommunity.org/assets/assetpacks/animal01.html"
+    },
+    {
+      "author": "JALdMIC",
+      "asset": "Feline ears v2 / Furry mouth feline v4",
+      "license": "CC-BY (source site does not specify version)",
+      "source": "https://static.makehumancommunity.org/assets/assetpacks/animal02.html"
+    },
+    {
+      "author": "Elvaerwyn",
+      "asset": "Cat tail as clothes 1",
+      "license": "CC-BY (source site does not specify version)",
+      "source": "https://static.makehumancommunity.org/assets/assetpacks/bodyparts03.html"
+    },
+    {
+      "author": "Nyloseth",
+      "asset": "Yellow cat eyes",
+      "license": "CC0",
+      "source": "https://static.makehumancommunity.org/assets/assetpacks/system_eye_materials02.html"
+    }
+  ],
+  "sourceBodyMotion": [
+    {
+      "name": "Quaternius Universal Animation Library Standard",
+      "license": "CC0"
+    },
+    {
+      "name": "CMU 07_04 locomotion and 69_17 turn source",
+      "source": "https://mocap.cs.cmu.edu/",
+      "note": "Derived retarget only, no raw capture. NSF EIA-0196217."
+    }
+  ],
+  "sourceTailMotion": "Existing project authored animateFelineTail pose-dependent waveform, approximated with rigid 8-bone fixed-length chain, source tail root exact; no captured tail claim.",
+  "sourceEarMotion": "Original source pinna morph shape retained with 100% native head influence for 704 fur-high source rows.",
+  "roleSha256": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+  "compilerSha256": "c0f709b13408995f4e760fabbb4beed3fa6d90d90df95d75b91504565c97ba82",
+  "sourceClipsSha256": "222100876d63b407440869efef68e53f3f3a8eee7a1d0021a6eb2899ab597ea0",
+  "nativeAttachmentsProofSha256": "9532ed4ca029d9e78c182d56677e21e842c20babf9b3c7c2e6c434df309102a9",
+  "originalTextureHashes": [
+    {
+      "name": "atelier_0",
+      "bytes": 1048576,
+      "rgbaSha256": "3c04a0977b5ff9ae86f10a8a63556617ccd71c55945d268e82d006283811e0ea",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_1",
+      "bytes": 1048576,
+      "rgbaSha256": "c85546c14211df378db745a0b671994a2d3b9dc8b8d40e4fe1de57a92a2427d2",
+      "masked": true,
+      "nonTransparent": 258893
+    },
+    {
+      "name": "atelier_2",
+      "bytes": 1048576,
+      "rgbaSha256": "c611df5f828d5f6d16b1cea655e83a3c5ec3df0a2f35d9726c77fd9c54e3b282",
+      "masked": true,
+      "nonTransparent": 138522
+    },
+    {
+      "name": "atelier_3",
+      "bytes": 1048576,
+      "rgbaSha256": "a493de8a74459987fcb89a6a81027a61adef92ad99e48aca23e0cb11ca3cb29c",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_4",
+      "bytes": 1048576,
+      "rgbaSha256": "d083cca94860948022b77999a51b4ce47c51c48c7f2cd1a98bf9444de47218d5",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_5",
+      "bytes": 1048576,
+      "rgbaSha256": "2d2210b8df8e4ee6e9040915fc8cc1052cba11b58d3f1b15983b1ddfd0ff33f9",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_6",
+      "bytes": 1048576,
+      "rgbaSha256": "0ae926609a4f5fed2b35cf472a695a12eacd4179972958ad5324428c2dad1bcc",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_7",
+      "bytes": 1048576,
+      "rgbaSha256": "4c649d92de983d6bd00c3a117bb555b21df4a4e37642fb0b7f775791a64a088b",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_8",
+      "bytes": 1048576,
+      "rgbaSha256": "89c1a1968b93acedf13ca67bc4de19a97b26a78cfe89eaf32a39213482c7fdd3",
+      "masked": false,
+      "nonTransparent": 262144
+    },
+    {
+      "name": "atelier_9",
+      "bytes": 1048576,
+      "rgbaSha256": "bca475483cb31a4c0ef098a726e922f14bd85e6a8df7e67bb2896793bd1277b6",
+      "masked": false,
+      "nonTransparent": 262144
+    }
+  ],
+  "nativeTextures": [
+    {
+      "name": "atelier_mat_00.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_01.tga",
+      "flags": 64,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_02.tga",
+      "flags": 64,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_03.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_04.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_05.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_06.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_07.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_08.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_09.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "geometryChanges": "Original head, eyes, hair, feline tail, trousers and rigid merchant kit vertices exact within native quantization; targeted body/robe/boots decimation and native palette conversion. Original robe retained; skin weights smoothed at sewing hem and underarms, exact pinna/head, native root about 180\u00b0 compiler compensation and body-specific clearance. Original source body and costume silhouette retained.",
+  "noProtectedMusic": true,
+  "priorNativeDrawOverflowSha256": "16599b5d387d170ea45a2b6412ef9e3fd6f6df88b5aca9fc7535c411f7ff306f",
+  "nativeDrawSplit": {
+    "bodyparts": 4,
+    "drawCommandVertices": [
+      14168,
+      4632,
+      10976,
+      1892
+    ],
+    "exactRawTriangleAndWeightUvWinding": true,
+    "exactNormalWeightsAndDirections": true,
+    "exactTextures": true,
+    "nativeBoneGlobalMatrixDeviation": 0,
+    "note": "No geometry, weights, UV, textures or motion edited by split, only simultaneous bodypart grouping."
+  }
+}

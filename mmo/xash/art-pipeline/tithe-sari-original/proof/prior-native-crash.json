@@ -1,0 +1,52 @@
+{
+  "error": "Error: page.waitForFunction: Target crashed ",
+  "hashes": {
+    "sari": "16599b5d387d170ea45a2b6412ef9e3fd6f6df88b5aca9fc7535c411f7ff306f",
+    "mara": "b0d3739efb36fc6d20efc9b743ea3dca55c0bf295af61db6d5dde1aa0ae09e37",
+    "clerk": "ed296f38ceb4fb63feec95193a31c7595eb36267ee7c771980936e79b71bdb31",
+    "worker": "296213445ffb004b9f9a3319bee24f5a39b4ff03c33ac448b366e6373db6a130",
+    "watchman": "5cb51c5ec820f25c8ae69ba5501c713e6ed6b5d249c304f2df162084b99d35ec"
+  },
+  "requests": {
+    "sari": [
+      {
+        "status": 200,
+        "size": 3638920
+      }
+    ],
+    "mara": [
+      {
+        "status": 200,
+        "size": 1134912
+      }
+    ],
+    "clerk": [
+      {
+        "status": 200,
+        "size": 954676
+      }
+    ],
+    "worker": [
+      {
+        "status": 200,
+        "size": 1425912
+      }
+    ],
+    "watchman": [
+      {
+        "status": 200,
+        "size": 1267084
+      }
+    ]
+  },
+  "samples": [],
+  "visuals": [],
+  "visits": [],
+  "ux": [],
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "save": null,
+  "pose": null,
+  "log": ""
+}

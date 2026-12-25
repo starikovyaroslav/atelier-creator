@@ -1,0 +1,41 @@
+[
+  {
+    "file": "parts/head-skin.glb",
+    "materials": [
+      0,
+      1,
+      2
+    ],
+    "vertices": 6812,
+    "triangles": 12126
+  },
+  {
+    "file": "parts/upper-body-skin.glb",
+    "materials": [
+      0
+    ],
+    "vertices": 2122,
+    "triangles": 3454
+  },
+  {
+    "file": "parts/merchant-clothes.glb",
+    "materials": [
+      3,
+      4,
+      5
+    ],
+    "vertices": 4889,
+    "triangles": 8078
+  },
+  {
+    "file": "parts/felinid-tail-kit.glb",
+    "materials": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "vertices": 1378,
+    "triangles": 1268
+  }
+]

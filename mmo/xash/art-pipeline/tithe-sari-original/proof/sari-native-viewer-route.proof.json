@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "scope": "exact native BSP standing viewer hull open/support; no actual player route claim",
+  "bspSha": "d27394b76e31aaf2cb0eee50a2051259e365659076d925eb276a7e9f4f63e9de",
+  "route": [
+    [
+      0,
+      9
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      10,
+      3
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      0,
+      9
+    ],
+    [
+      6,
+      9
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      10,
+      12
+    ]
+  ],
+  "samples": 8748
+}

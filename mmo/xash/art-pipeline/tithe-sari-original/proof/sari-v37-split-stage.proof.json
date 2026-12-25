@@ -1,0 +1,43 @@
+{
+  "status": "offline-pass",
+  "candidate": {
+    "scope": "Original Sari felinid, exact V37, same anchored story target, normal recorded turn and original dialogue; exact simultaneous native bodypart split corrects Xash draw-array overflow; previous four roles, all maps and Arrakis environment preserved",
+    "nativeQa": "pending",
+    "roleSha256": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+    "previousRoles": [
+      "b0d3739efb36fc6d20efc9b743ea3dca55c0bf295af61db6d5dde1aa0ae09e37",
+      "ed296f38ceb4fb63feec95193a31c7595eb36267ee7c771980936e79b71bdb31",
+      "296213445ffb004b9f9a3319bee24f5a39b4ff03c33ac448b366e6373db6a130",
+      "5cb51c5ec820f25c8ae69ba5501c713e6ed6b5d249c304f2df162084b99d35ec"
+    ],
+    "anchor": [
+      10,
+      0,
+      10
+    ],
+    "staticAnchorHullSamples": {
+      "1": {
+        "openSamples": 169,
+        "supportSamples": 169
+      },
+      "3": {
+        "openSamples": 169,
+        "supportSamples": 169
+      }
+    },
+    "viewerPathHullSamples": 8748
+  },
+  "fileCount": 478,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js",
+    "xash/worlds/hive/tithe/cast/manifest.json"
+  ],
+  "added": [
+    "xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl"
+  ],
+  "manifestSha256": "09bd09aebc7846ad93f161b0b492dadc31959d69f5b8586a0fca6cefd6a2a731",
+  "runtimeSha256": "1ef57224c752ab9837e0590aa915234657bffd39ca7f59e2c997ba89c5375cbe",
+  "bspSha256": "d27394b76e31aaf2cb0eee50a2051259e365659076d925eb276a7e9f4f63e9de"
+}

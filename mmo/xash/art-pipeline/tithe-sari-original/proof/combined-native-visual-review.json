@@ -1,0 +1,102 @@
+{
+  "status": "pass-narrow-native-art",
+  "scope": "Actual exact V37 split Sari normal gameplay, genuine prior Shift menu receipt and two actions Mara invoice and Sari witness. Real close front and full-body side/opposite-range visual inspection. No major sleeve fold or limb stretch visible; original feline ears, tail, hair, outfit and face preserved. Screenshot named rear-range4m is actually front-three-quarter because actor correctly tracked player; true back view not obtained, do not claim. Turn evidence native submission; close turn screenshots themselves not framed. Narrow character integration, not whole-game/AAA quality.",
+  "modelSha256": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+  "runtimeSha256": "1ef57224c752ab9837e0590aa915234657bffd39ca7f59e2c997ba89c5375cbe",
+  "normalNativeSamples": 228,
+  "nativeSequences": {
+    "0": 219,
+    "3": 1,
+    "13": 8
+  },
+  "exactAnchor": [
+    10,
+    0,
+    10
+  ],
+  "actualVisits": [
+    {
+      "action": "tithe-open",
+      "target": "mara",
+      "pose": [
+        -374.91,
+        -385,
+        36.03,
+        0,
+        75.82,
+        28,
+        1
+      ]
+    },
+    {
+      "action": "tithe-witness",
+      "target": "sari",
+      "pose": [
+        360.81,
+        -430.06,
+        36.03,
+        0,
+        98.24,
+        28,
+        1
+      ]
+    }
+  ],
+  "actualHistory": [
+    "tithe-open",
+    "tithe-witness"
+  ],
+  "exactOriginalMaraAndSariDialogue": true,
+  "exactPriorRolesLoaded": {
+    "sari": [
+      {
+        "status": 200,
+        "size": 3642496
+      }
+    ],
+    "mara": [
+      {
+        "status": 200,
+        "size": 1134912
+      }
+    ],
+    "clerk": [
+      {
+        "status": 200,
+        "size": 954676
+      }
+    ],
+    "worker": [
+      {
+        "status": 200,
+        "size": 1425912
+      }
+    ],
+    "watchman": [
+      {
+        "status": 200,
+        "size": 1267084
+      }
+    ]
+  },
+  "originalSaveUpstreamUnchanged": true,
+  "exactExpectedDisposableTestSaveEvents": true,
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "screenshots": {
+    "sari-original-side-range4m.png": "b6d80aab98a0652583f77886bebd854028760a52c9a7958db9f031cb670a7eee",
+    "north-native-turn-2.png": "6ad59731da3772c75c0b58222acf2e9ca9b169ad150ec10ee25d74914304b011",
+    "sari-native-south-full-body.png": "5425e7d0962e53992c459299899f6c6cc5a8a38a6bd136336905fed5920c0945",
+    "sari-original-witness-dialogue.png": "c2616417f786753cf25476d91ca29a02f296cfd9854659c0a3a7789be1ffda27",
+    "sari-native-rear-range4m.png": "9c156ce7d8bd486b9810c48deb917737028b366cb914e6eb97de5728a066b141",
+    "journal-preserved.png": "c406f964b3e3711db97116a0c9f742c90c6722cb76ce08502b8b5c195338b616",
+    "north-native-turn-1.png": "a326b5313ce54262247343dd05dede46bd9fb74085e496dff6624494cf7f95b2",
+    "sari-native-front-full-body.png": "bc13ff76f9ffe57d13afb918bdef4ba403f279ccd7ad5b21754e3c315cf3df02"
+  },
+  "actualReportSha256": "388099da8383eba450d0b27ac4797112080759e4a6991789ec4891aa8a3cae19",
+  "priorActualCrashSha256": "35f0ff6f760938f53de8bc31f155e927ffb5b8014d1578ba8d5b93c9ea37eea4",
+  "priorActualCrash": "Error: page.waitForFunction: Target crashed ",
+  "priorNativeModelSha256": "16599b5d387d170ea45a2b6412ef9e3fd6f6df88b5aca9fc7535c411f7ff306f",
+  "actualCorrectedNativeBoot": true
+}

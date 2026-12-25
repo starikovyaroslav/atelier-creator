@@ -1,0 +1,23 @@
+import argparse,shutil,json,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).parent))
+from check_shift_atmosphere_hulls import Bsp
+from stage_tithe_r7_candidate import inventory,sha,read,write
+p=argparse.ArgumentParser();p.add_argument('--base',type=Path,required=True);p.add_argument('--runtime',type=Path,required=True);p.add_argument('--assets',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+m=read(a.base/'hive-build-manifest.json');n=read(a.base/'shift-lab-manifest.json');assert sha(a.base/'hive-build-manifest.json')=='c1c64a8f8ee69a5631a5353d2c41e121df1cc6f419e92cb374f930ca06a09946';assert m['sourceCommit']=='5656e3c2cbf29c2764d04fc88aa7685a2594944a';assert m['files']==inventory(a.base,{'hive-build-manifest.json'});before={x['path']:x['sha256'] for x in inventory(a.base,set())};assert len(before)==477;assert sha(a.base/'xash/runtime/hive.js')=='86614c91772ef41000851ff244684dc934314127c7f661bbbf916344aab2e197';assert sha(a.runtime)=='1ef57224c752ab9837e0590aa915234657bffd39ca7f59e2c997ba89c5375cbe'
+item=read(a.assets/'sari-candidate-manifest-entry.json');assert item['id']=='sari' and item['anchor']==[10,0,10] and item['sha']=='6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c' and item['tailBones']==8 and item['originalFelinid'] is True and item['bodyparts']==4 and item['drawCommandVertices']==[14168,4632,10976,1892];assert sha(a.assets/item['file'])==item['sha'];assert (a.assets/item['file']).stat().st_size==item['bytes'];base='xash/worlds/hive/tithe/cast/';oldRoles=read(a.base/base/'manifest.json');assert len(oldRoles)==4 and [r['id'] for r in oldRoles]==['mara','clerk','shift-worker','watchman'];assert all(sha(a.base/base/r['file'])==r['sha'] for r in oldRoles)
+b=Bsp(a.base/'xash/worlds/hive/tithe/hive_tithe.bsp');assert b.sha256=='d27394b76e31aaf2cb0eee50a2051259e365659076d925eb276a7e9f4f63e9de'
+pts=[(10*36+dx,-10*36+dy) for dx in range(-18,19,3) for dy in range(-18,19,3)];hull={}
+for h,z in [(1,36.03),(3,18.03)]:
+ assert all(b.contents((x,y,z),h)==-1 and b.contents((x,y,z-.13),h)==-2 for x,y in pts);hull[str(h)]={'openSamples':len(pts),'supportSamples':len(pts)}
+viewer=0;route=[(0,9),(0,3),(10,3),(10,6),(10,8),(10,6),(10,3),(0,3),(0,9),(6,9),(6,14),(10,14),(10,12)]
+for (x,z),(xx,zz) in zip(route,route[1:]):
+ for i in range(81):
+  for dx in [-4,0,4]:
+   for dy in [-4,0,4]:
+    q=((x+(xx-x)*i/80)*36+dx,-(z+(zz-z)*i/80)*36+dy,36.03);assert b.contents(q,1)==-1 and b.contents((q[0],q[1],35.9),1)==-2;viewer+=1
+layout=read(Path(__file__).parent/'view/tithe-layout.json');assert next(o for o in layout['interactions'] if o['id']=='sari')['position']==item['anchor'];assert next(o for o in layout['actors'] if o['id']=='sari')['style']=='felinid'
+shutil.copytree(a.base,a.out);shutil.copy2(a.assets/item['file'],a.out/base/item['file']);write(a.out/base/'manifest.json',[*oldRoles,item]);shutil.copy2(a.runtime,a.out/'xash/runtime/hive.js')
+candidate={'scope':'Original Sari felinid, exact V37, same anchored story target, normal recorded turn and original dialogue; exact simultaneous native bodypart split corrects Xash draw-array overflow; previous four roles, all maps and Arrakis environment preserved','nativeQa':'pending','roleSha256':item['sha'],'previousRoles':[r['sha'] for r in oldRoles],'anchor':item['anchor'],'staticAnchorHullSamples':hull,'viewerPathHullSamples':viewer};n['kind']='private-tithe-sari-qa-NOT-RELEASED';n['sariCandidate']=candidate;n['changedFiles']['xash/runtime/hive.js']=sha(a.runtime);n['changedFiles'][base+item['file']]=item['sha'];n['changedFiles'][base+'manifest.json']=sha(a.out/base/'manifest.json');n['files']=inventory(a.out,{'hive-build-manifest.json','shift-lab-manifest.json'});write(a.out/'shift-lab-manifest.json',n);m['sariCandidate']=candidate;m['files']=inventory(a.out,{'hive-build-manifest.json'});m['fileCount']=len(m['files']);m['totalBytes']=sum(t['bytes'] for t in m['files']);write(a.out/'hive-build-manifest.json',m)
+after={x['path']:x['sha256'] for x in inventory(a.out,set())};changed=[k for k in before if before[k]!=after.get(k)];added=set(after)-set(before);assert set(changed)=={'hive-build-manifest.json','shift-lab-manifest.json','xash/runtime/hive.js',base+'manifest.json'};assert added=={base+item['file']};assert len(after)==478 and read(a.out/base/'manifest.json')[:4]==oldRoles
+print(json.dumps({'status':'offline-pass','candidate':candidate,'fileCount':len(after),'changed':changed,'added':sorted(added),'manifestSha256':sha(a.out/'hive-build-manifest.json'),'runtimeSha256':sha(a.runtime),'bspSha256':b.sha256},indent=2))

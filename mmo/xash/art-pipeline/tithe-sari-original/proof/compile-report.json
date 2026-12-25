@@ -1,0 +1,241 @@
+{
+  "status": "pass",
+  "mdlSha256": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+  "bytes": 3642496,
+  "bones": 61,
+  "sequences": [
+    {
+      "index": 0,
+      "name": "idle",
+      "source": "Idle_Loop",
+      "fps": 24.0,
+      "frames": 61,
+      "duration": 2.5
+    },
+    {
+      "index": 1,
+      "name": "walk",
+      "source": "Walk_Loop",
+      "fps": 24.0,
+      "frames": 36,
+      "duration": 1.4583333333333333
+    },
+    {
+      "index": 2,
+      "name": "run",
+      "source": "Jog_Fwd_Loop",
+      "fps": 24.0,
+      "frames": 23,
+      "duration": 0.9166666666666666
+    },
+    {
+      "index": 3,
+      "name": "gesture",
+      "source": "Idle_Talking_Loop",
+      "fps": 24.0,
+      "frames": 71,
+      "duration": 2.9166666666666665
+    },
+    {
+      "index": 4,
+      "name": "crouch",
+      "source": "Crouch_Fwd_Loop",
+      "fps": 24.0,
+      "frames": 49,
+      "duration": 2.0
+    },
+    {
+      "index": 5,
+      "name": "crouch_idle",
+      "source": "Crouch_Idle_Loop",
+      "fps": 24.0,
+      "frames": 71,
+      "duration": 2.9166666666666665
+    },
+    {
+      "index": 6,
+      "name": "hop",
+      "source": "Jump_Start",
+      "fps": 24.0,
+      "frames": 33,
+      "duration": 1.3333333333333333
+    },
+    {
+      "index": 7,
+      "name": "leap",
+      "source": "Jump_Loop",
+      "fps": 24.0,
+      "frames": 61,
+      "duration": 2.5
+    },
+    {
+      "index": 8,
+      "name": "fall",
+      "source": "Jump_Loop",
+      "fps": 24.0,
+      "frames": 61,
+      "duration": 2.5
+    },
+    {
+      "index": 9,
+      "name": "land",
+      "source": "Jump_Land",
+      "fps": 24.0,
+      "frames": 31,
+      "duration": 1.25
+    },
+    {
+      "index": 10,
+      "name": "kneel",
+      "source": "Fixing_Kneeling",
+      "fps": 24.0,
+      "frames": 125,
+      "duration": 5.166666666666667
+    },
+    {
+      "index": 11,
+      "name": "work",
+      "source": "Interact",
+      "fps": 24.0,
+      "frames": 49,
+      "duration": 2.0
+    },
+    {
+      "index": 12,
+      "name": "listen",
+      "source": "Idle_Talking_Loop",
+      "fps": 24.0,
+      "frames": 71,
+      "duration": 2.9166666666666665
+    },
+    {
+      "index": 13,
+      "name": "turn",
+      "source": "CMU_Turn_90",
+      "fps": 24.0,
+      "frames": 43,
+      "duration": 1.75
+    },
+    {
+      "index": 14,
+      "name": "sit",
+      "source": "Sitting_Idle_Loop",
+      "fps": 24.0,
+      "frames": 41,
+      "duration": 1.6666666666666667
+    },
+    {
+      "index": 15,
+      "name": "rise",
+      "source": "Sitting_Exit",
+      "fps": 24.0,
+      "frames": 25,
+      "duration": 1.0
+    },
+    {
+      "index": 16,
+      "name": "sitdown",
+      "source": "Sitting_Enter",
+      "fps": 24.0,
+      "frames": 32,
+      "duration": 1.2916666666666667
+    }
+  ],
+  "vertices": 13456,
+  "multiweightVertices": 6469,
+  "flags": "0xc0000000",
+  "bindPelvisUnits": 31.438729727900633,
+  "bodyParts": 4,
+  "textures": [
+    {
+      "name": "atelier_mat_00.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_01.tga",
+      "flags": 64,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_02.tga",
+      "flags": 64,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_03.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_04.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_05.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_06.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_07.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_08.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "atelier_mat_09.tga",
+      "flags": 0,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "compilerSha256": "c0f709b13408995f4e760fabbb4beed3fa6d90d90df95d75b91504565c97ba82",
+  "weightNormalization": {
+    "status": "pass",
+    "beforeSHA256": "33c7ca93a59af9b12bcf392795f9da7aa4aa29c56b35f65f17fa3cd0411f1c95",
+    "afterSHA256": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+    "weightRows": {
+      "vertex": 13456,
+      "normal": 11498
+    },
+    "changedRows": {
+      "vertex": 982,
+      "normal": 1098
+    },
+    "priorSums": {
+      "vertex": {
+        "255": 12474,
+        "256": 513,
+        "254": 469
+      },
+      "normal": {
+        "255": 10400,
+        "256": 575,
+        "254": 523
+      }
+    },
+    "maxByteDelta": 1,
+    "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+  },
+  "turnDuration": 1.75,
+  "note": "Actual weighted body and source retargeted animations; turn source CMU_Turn_90"
+}

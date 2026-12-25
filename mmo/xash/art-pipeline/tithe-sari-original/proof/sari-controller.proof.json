@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "scope": "pure source controller, no browser or runtime acceptance",
+  "turnNativeSequenceFrames": 13,
+  "anchor": [
+    10,
+    0,
+    10
+  ],
+  "duration": 1.75
+}

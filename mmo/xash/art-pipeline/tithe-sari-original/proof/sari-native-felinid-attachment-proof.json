@@ -1,0 +1,61 @@
+{
+  "status": "pass-native-original-felinid-secondary-motion-narrow-split",
+  "scope": "Actual decoded native skeleton and unified simultaneous bodypart skin, no browser visual acceptance; original authored secondary motion fit, not captured tail mocap",
+  "roleSha256": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+  "nativeRootRotationDeviationMax": 1.1102230246251565e-16,
+  "allRootPoseSamples": 1749,
+  "pinnaSourceVertices": 704,
+  "pinnaHeadWeight": 1.0,
+  "maxSourceEarVertexErrorMeters": 4.5018001998372837e-05,
+  "tailTipSourceVertexErrorMeters": 4.3972390263019714e-05,
+  "activeSequences": [
+    {
+      "sequence": "idle",
+      "samples": 121,
+      "tailTipVertices": 86,
+      "pelvisRelativeTailTipRangeMeters": [
+        0.0968599688681964,
+        0.006986924343663603,
+        0.046102820531630506
+      ],
+      "tailTipCycleClosureMeters": 5.162856129302047e-08,
+      "earRigidLocalDeviationMeters": 1.3094980740965423e-08
+    },
+    {
+      "sequence": "walk",
+      "samples": 71,
+      "tailTipVertices": 86,
+      "pelvisRelativeTailTipRangeMeters": [
+        0.09662511350050301,
+        0.0069044505868504635,
+        0.046138236176492486
+      ],
+      "tailTipCycleClosureMeters": 8.857754731396118e-08,
+      "earRigidLocalDeviationMeters": 1.2632632169592678e-08
+    },
+    {
+      "sequence": "gesture",
+      "samples": 141,
+      "tailTipVertices": 86,
+      "pelvisRelativeTailTipRangeMeters": [
+        0.09675924923447105,
+        0.006911861022303123,
+        0.046139548033422906
+      ],
+      "tailTipCycleClosureMeters": 4.436656315603068e-08,
+      "earRigidLocalDeviationMeters": 1.1774714019410317e-08
+    },
+    {
+      "sequence": "turn",
+      "samples": 85,
+      "tailTipVertices": 86,
+      "pelvisRelativeTailTipRangeMeters": [
+        0.05685171770108807,
+        0.0038961863323132007,
+        0.03436573391601694
+      ],
+      "tailTipCycleClosureMeters": 0.03132721074867514,
+      "earRigidLocalDeviationMeters": 1.9478773505089127e-08
+    }
+  ]
+}

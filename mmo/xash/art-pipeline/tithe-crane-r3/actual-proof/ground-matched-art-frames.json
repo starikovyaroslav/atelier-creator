@@ -1,0 +1,89 @@
+{
+  "status": "partial-actual-native",
+  "bspSha": "e139ff7ec0e96c5cd385b2eeadf7fb2112db157a03bfc4dbaff36bed2ca7f6ca",
+  "frames": [
+    {
+      "name": "entry-native",
+      "pose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "actual": true
+    },
+    {
+      "name": "crane-entry-back-default",
+      "pose": [
+        0,
+        -845.5,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "requestedStand": [
+        0,
+        23,
+        36.03
+      ],
+      "aim": [
+        0,
+        8.05
+      ],
+      "actual": true
+    },
+    {
+      "name": "crane-entry-back-fov110-user-setting",
+      "pose": [
+        0,
+        -845.5,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "actual": true
+    },
+    {
+      "name": "crane-task-pools-default",
+      "pose": [
+        0,
+        -516.5,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "requestedStand": [
+        0,
+        14,
+        36.03
+      ],
+      "aim": [
+        0,
+        8.05
+      ],
+      "actual": true
+    },
+    {
+      "name": "crane-task-pools-fov110-user-setting",
+      "pose": [
+        0,
+        -516.5,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "actual": true
+    }
+  ]
+}

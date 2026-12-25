@@ -15,7 +15,7 @@ MATS=('AT_STONE','AT_STEEL','AT_FLOOR','AT_PAINT','AT_BRASS','AT_LIGHT','AT_COOL
 def brush(x,z,y,mat):
     return box(point(x[0],z[1],y[0]),point(x[1],z[0],y[1]),mat)
 def generate(out,materials,atmosphere=False):
-    if atmosphere:import tithe_atmosphere,tithe_witness_facade
+    if atmosphere:import tithe_atmosphere,tithe_witness_facade,tithe_crane_landmark
     subprocess.run(['node',str(ROOT/'validate_zone.mjs'),str(LAYOUT)],check=True)
     l=json.loads(LAYOUT.read_text());out.mkdir(parents=True,exist_ok=True)
     declared=json.loads((materials/'manifest.json').read_text())
@@ -32,6 +32,9 @@ def generate(out,materials,atmosphere=False):
     if atmosphere:
         for name,im in tithe_witness_facade.materials(materials).items():
             data=tithe_witness_facade.miptex(name,im);chunks.append(data);entries.append(pack('<iiiBBH16s',pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
+    if atmosphere:
+        for name,im in tithe_crane_landmark.materials(materials).items():
+            data=tithe_crane_landmark.miptex(name,im);chunks.append(data);entries.append(pack('<iiiBBH16s',pos,len(data),len(data),67,0,0,name.encode()));pos+=len(data)
     (out/'tithe.wad').write_bytes(pack('<4sii',b'WAD3',len(entries),pos)+b''.join(chunks)+b''.join(entries))
     world=['{','"classname" "worldspawn"','"mapversion" "100"','"wad" "tithe.wad"','"message" "HIVE - TITHE WAREHOUSE"']
     def B(x,z,y,mat='AT_STONE'):
@@ -77,7 +80,7 @@ def generate(out,materials,atmosphere=False):
     B([-2.2,2.2],[-23.0,-22.5],[0,5],'AT_STEEL')
     world.append('}')
     if atmosphere:
-        detail=[];tithe_atmosphere.detail(detail);tithe_witness_facade.detail(detail);world.extend(['{','"classname" "func_detail"','"zhlt_detaillevel" "1"','"zhlt_noclip" "1"',*detail,'}'])
+        detail=[];tithe_atmosphere.detail(detail);tithe_witness_facade.detail(detail);tithe_crane_landmark.detail(detail);world.extend(['{','"classname" "func_detail"','"zhlt_detaillevel" "1"','"zhlt_noclip" "1"',*detail,'}'])
     x,y,z=l['spawn'];world.append(entity('info_player_start',origin=' '.join(map(str,point(x,z,y))),angle=90))
     for x,z,y,c,p in (tithe_atmosphere.ambient_lights() if atmosphere else [(0,19,5,'245 190 117',480),(0,5,10,'230 172 105',750),(0,-8,10,'148 205 220',880),(-12,3,4,'255 184 100',320),(12,3,4,'255 184 100',320),(0,-11,5,'140 211 184',430),(0,-20,5,'245 175 93',600),(14,-18,7,'130 185 209',340)]):
         world.append(entity('light',origin=' '.join(map(str,point(x,z,y))),_light=f'{c} {p}'))
@@ -91,6 +94,10 @@ def generate(out,materials,atmosphere=False):
         for i,(origin,target,color,power) in enumerate(tithe_witness_facade.spots()):
             name='tithe_witness_spot_'+str(i);world.append(entity('info_target',targetname=name,origin=' '.join(map(str,point(*target)))))
             world.append(entity('light_spot',origin=' '.join(map(str,point(*origin))),target=name,_light=f'{color} {power}',_cone=28,_cone2=50))
+    if atmosphere:
+        for i,(origin,target,color,power,cone,cone2) in enumerate(tithe_crane_landmark.spots()):
+            name='tithe_crane_spot_'+str(i);world.append(entity('info_target',targetname=name,origin=' '.join(map(str,point(*target)))))
+            world.append(entity('light_spot',origin=' '.join(map(str,point(*origin))),target=name,_light=f'{color} {power}',_cone=cone,_cone2=cone2))
     (out/'hive_tithe.map').write_text('\n'.join(world)+'\n',encoding='ascii')
     (out/'tithe-layout.json').write_text(json.dumps(l,indent=2,ensure_ascii=False)+'\n')
 def compile_map(out,tools):

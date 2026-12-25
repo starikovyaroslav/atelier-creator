@@ -1,0 +1,77 @@
+{
+  "status": "original-source-noclip-suspended-crane-only",
+  "baseMapSha256": "c041c9d11a80eb3157c266d26ea6f5914286a71d3bc820f7dfdc59aca7ea76fa",
+  "mapSha256": "d3f280ffcefbda7aaf1d70c94aeccd1b36c4edb560dc3972eb45822a7212d76f",
+  "baseWadSha256": "d9ec3a0b6b385523eb1771b02d802be9e220720d63ca68d4aa3350779f475c66",
+  "wadSha256": "fc13093c83f7e308a0187bca137b3d8dd18ad8b8fea4e87cb60d06efa4201746",
+  "allOriginalSourceLinesExact": true,
+  "worldspawnExact": true,
+  "allExistingTexturePayloadDirectoryExact": true,
+  "addedDetailBrushes": 257,
+  "addedLightEntities": 8,
+  "addedTextures": [
+    {
+      "name": "TT3_DARK",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "8931aa5a0175efc7a231133f6eba712c6856705566e1f6de865efdf951dd357c",
+      "bytes": 87852
+    },
+    {
+      "name": "TT3_CAST",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "b8ce58a437ccd18292d1f53b345fa467b74b4e7bbc14b11a0fbc2247fba70623",
+      "bytes": 87852
+    },
+    {
+      "name": "TT3_OXIDE",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "f57618009a3e6e48a2119bb6bbe6b6cffd11f7654c4e92ccf1effe0ba4014fc9",
+      "bytes": 87852
+    },
+    {
+      "name": "TT3_MOTOR",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "fd0a32c09bc556da84f259d465ee4849499e3072296b07269cdc09339023d77f",
+      "bytes": 87852
+    },
+    {
+      "name": "TT3_HAZARD",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "9fe0a435d66fd0b977137ce4998e1b53911dc3717b7053786f36fe3bc1f92402",
+      "bytes": 87852
+    }
+  ],
+  "nativeBounds": [
+    [
+      -184,
+      184
+    ],
+    [
+      -454,
+      410
+    ],
+    [
+      206,
+      504
+    ]
+  ],
+  "source": "Original deterministic geometry/material from prior project-authored tiles. Original freight function, no new interactions or animated claims.",
+  "envelope": [
+    "central x\u22125.2..+5.2,z\u221213..+14,y\u22655.7"
+  ]
+}

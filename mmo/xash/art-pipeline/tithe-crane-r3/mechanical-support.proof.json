@@ -1,0 +1,252 @@
+{
+  "status": "all ten original arch/roof structural attachments physically supported",
+  "priorBspSHA256": "829249de97f6c5cef9d6d49911a82307a681ac6d68b7ed3313f3776cc232fae9",
+  "supports": [
+    {
+      "type": "rail hanger through original arch",
+      "x": -2.42,
+      "z": -5,
+      "sourceHangerY": [
+        11.07,
+        12.16
+      ],
+      "solidExistingSamples": [
+        [
+          -2.42,
+          11.6,
+          -5,
+          -2
+        ],
+        [
+          -2.42,
+          11.8,
+          -5,
+          -2
+        ],
+        [
+          -2.42,
+          12.0,
+          -5,
+          -2
+        ]
+      ]
+    },
+    {
+      "type": "rail hanger through original arch",
+      "x": -2.42,
+      "z": 6,
+      "sourceHangerY": [
+        11.07,
+        12.16
+      ],
+      "solidExistingSamples": [
+        [
+          -2.42,
+          11.6,
+          6,
+          -2
+        ],
+        [
+          -2.42,
+          11.8,
+          6,
+          -2
+        ],
+        [
+          -2.42,
+          12.0,
+          6,
+          -2
+        ]
+      ]
+    },
+    {
+      "type": "rail hanger roof plate",
+      "x": -2.42,
+      "z": -10.65,
+      "sourceRoofPlateY": [
+        13.8,
+        14.0
+      ],
+      "solidExistingContact": [
+        -2.42,
+        14,
+        -10.65,
+        -2
+      ]
+    },
+    {
+      "type": "rail hanger roof plate",
+      "x": -2.42,
+      "z": 12.15,
+      "sourceRoofPlateY": [
+        13.8,
+        14.0
+      ],
+      "solidExistingContact": [
+        -2.42,
+        14,
+        12.15,
+        -2
+      ]
+    },
+    {
+      "type": "rail hanger through original arch",
+      "x": 2.42,
+      "z": -5,
+      "sourceHangerY": [
+        11.07,
+        12.16
+      ],
+      "solidExistingSamples": [
+        [
+          2.42,
+          11.6,
+          -5,
+          -2
+        ],
+        [
+          2.42,
+          11.8,
+          -5,
+          -2
+        ],
+        [
+          2.42,
+          12.0,
+          -5,
+          -2
+        ]
+      ]
+    },
+    {
+      "type": "rail hanger through original arch",
+      "x": 2.42,
+      "z": 6,
+      "sourceHangerY": [
+        11.07,
+        12.16
+      ],
+      "solidExistingSamples": [
+        [
+          2.42,
+          11.6,
+          6,
+          -2
+        ],
+        [
+          2.42,
+          11.8,
+          6,
+          -2
+        ],
+        [
+          2.42,
+          12.0,
+          6,
+          -2
+        ]
+      ]
+    },
+    {
+      "type": "rail hanger roof plate",
+      "x": 2.42,
+      "z": -10.65,
+      "sourceRoofPlateY": [
+        13.8,
+        14.0
+      ],
+      "solidExistingContact": [
+        2.42,
+        14,
+        -10.65,
+        -2
+      ]
+    },
+    {
+      "type": "rail hanger roof plate",
+      "x": 2.42,
+      "z": 12.15,
+      "sourceRoofPlateY": [
+        13.8,
+        14.0
+      ],
+      "solidExistingContact": [
+        2.42,
+        14,
+        12.15,
+        -2
+      ]
+    },
+    {
+      "type": "service cable bracket original arch",
+      "sourceBracketY": [
+        8.72,
+        9.04
+      ],
+      "solidExistingSamples": [
+        [
+          -4.98,
+          8.8,
+          6,
+          -2
+        ],
+        [
+          -4.98,
+          8.86,
+          6,
+          -2
+        ],
+        [
+          -4.98,
+          9.0,
+          6,
+          -2
+        ]
+      ]
+    },
+    {
+      "type": "service cable bracket original arch",
+      "sourceBracketY": [
+        8.72,
+        9.04
+      ],
+      "solidExistingSamples": [
+        [
+          4.98,
+          8.8,
+          6,
+          -2
+        ],
+        [
+          4.98,
+          8.86,
+          6,
+          -2
+        ],
+        [
+          4.98,
+          9.0,
+          6,
+          -2
+        ]
+      ]
+    }
+  ],
+  "wheelContact": {
+    "railUpperY": 11.06,
+    "wheelCenterY": 11.35,
+    "wheelRadiusM": 0.29,
+    "wheelBottomY": 11.06,
+    "contactGapM": 0
+  },
+  "drumChainYoke": {
+    "drumLowerY": 8.16,
+    "connectorUpperY": 8.17,
+    "lastLinkLowerY": 6.26,
+    "yokeUpperY": 6.29,
+    "minYokeY": 5.72,
+    "noLoad": true
+  },
+  "scope": "Native existing structural support samples and exact geometric mechanical contact; not engineering load simulation or actual visual approval."
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "phase": "mid",
+    "history": 5,
+    "sha": "ebfdcf3af96abe117fc27de107bf27e08aba7fa13b152e13e259a11456938cbb",
+    "exactRaw": true
+  },
+  {
+    "phase": "final",
+    "history": 10,
+    "sha": "74bbe664ff9e268fa0bf6cbe01b477c67dc158eed00a86b60de54e4ff47f6325",
+    "exactRaw": true
+  }
+]

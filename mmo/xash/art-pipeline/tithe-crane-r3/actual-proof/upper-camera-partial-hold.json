@@ -1,0 +1,31 @@
+{
+  "status": "partial",
+  "bspSha": "e139ff7ec0e96c5cd385b2eeadf7fb2112db157a03bfc4dbaff36bed2ca7f6ca",
+  "requests": [
+    {
+      "status": 200,
+      "size": 3975784
+    }
+  ],
+  "shots": [
+    {
+      "name": "v33-journal-preserved",
+      "pose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    }
+  ],
+  "samples": [],
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "dialogue": false,
+  "journal": true,
+  "rawSaveUnchanged": false
+}

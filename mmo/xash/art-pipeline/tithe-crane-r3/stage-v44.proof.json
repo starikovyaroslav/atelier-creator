@@ -1,0 +1,30 @@
+{
+  "status": "offline-pass",
+  "baseManifestSha256": "42246f638df8fe737aa7e9360c133b8eb6437bef45d52a6292283d53b2a02467",
+  "baseSource": "8e0f32674dcc459c9cacddab893e9ec6901468c1",
+  "candidate": {
+    "scope": "separate original central freight suspended crane landmark; 257 elevated noclip brushes, 5 new embedded original machine materials, 4 directional spots, 10 physically supported attachment points, no changed physical planes/actors/story/stair/runtime. Actual art and gameplay pending.",
+    "nativeQa": "pending",
+    "oldBsp": "829249de97f6c5cef9d6d49911a82307a681ac6d68b7ed3313f3776cc232fae9",
+    "newBsp": "e139ff7ec0e96c5cd385b2eeadf7fb2112db157a03bfc4dbaff36bed2ca7f6ca",
+    "staticProofSHA256": "ca569f5abcc33cb78ef66bbf61f118b7ece38b25d0fb6dc7c9f314b15f891c72",
+    "sourcePatchProofSHA256": "9e9e0cb0d04015995f079df4a1f43ff399aacb5291bc767a69553cab2554f5e6",
+    "mechanicalSupportProofSHA256": "4349219ffb185a9d229561675f5402b343c817bc9d6a7adfc6f09bde8362876d",
+    "nativeLightProofSHA256": "164b3e4a8a305fa52aecc30cdea6220578452fb7c14a862934c8167fecbd8c7b",
+    "lightCoordinateCorrectionProofSHA256": "8f8389e729a39eee5d667120df989fea42874a8c0e2221c0422dfa54c3bcea33",
+    "gridSamples": 833520,
+    "gridDiff": 0,
+    "denseRouteActorStairEyeSamples": 691870,
+    "denseDiff": 0,
+    "pointHullSamples": 252880,
+    "pointHullChangesOnlyElevatedEnvelope": true
+  },
+  "fileCount": 492,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/worlds/hive/tithe/hive_tithe.bsp"
+  ],
+  "manifestSha256": "dd5b862fcebf7d425b61cbf441e5b7f50a33213b4743f46918bc41ea6b0508a7",
+  "runtimeSha256": "dc219ae34cca50ea11900884cb6d5b1645e86301335eb232fd7c32aac44c9308"
+}

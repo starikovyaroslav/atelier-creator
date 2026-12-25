@@ -96,3 +96,19 @@ do not represent a trademark or content licence.
   `mmo/xash/art-pipeline/tithe-mara-r6/`. The prior candidate provenance
   wording remains unchanged in the byte-exact tested role manifest;
   the release receipt records the later actual acceptance.
+
+## Tithe warehouse cast: registry clerk (V31)
+
+- Registry clerk uses Microsoft Rocketbox `Business_Male_05` (MIT,
+  copyright (c) 2020 Microsoft), pinned revision
+  `0943055db6ec570bcef9f2c8b41c9e5467c808f9`. Full permission notice:
+  `ROCKETBOX-MIT.txt`. Independent original charcoal cloth and oxblood
+  collar; original source body, face, hands and rig preserved.
+- Quaternius Universal Animation Library Standard (CC0) and CMU mocap
+  takes 07_04 and 69_17 are retargeted to this distinct rigid body;
+  the original CMU recording data is not redistributed. The database
+  was created with NSF funding EIA-0196217 (https://mocap.cs.cmu.edu/).
+  Source hashes, exact generated native role asset, rigid skin
+  and movement checks, and actual native integration acceptance are in
+  `mmo/xash/art-pipeline/tithe-clerk-rigid/`. Original candidate provenance
+  in tested manifest remains unchanged; release receipt records acceptance.

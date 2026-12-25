@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "beforeSHA256": "a021e9257119e62e75eb6e9b21a1e2207adcc716a8020c83a7b385b2412c6ad1",
+  "afterSHA256": "ed296f38ceb4fb63feec95193a31c7595eb36267ee7c771980936e79b71bdb31",
+  "weightRows": {
+    "vertex": 3626,
+    "normal": 3702
+  },
+  "changedRows": {
+    "vertex": 290,
+    "normal": 317
+  },
+  "priorSums": {
+    "vertex": {
+      "255": 3336,
+      "256": 219,
+      "254": 71
+    },
+    "normal": {
+      "255": 3385,
+      "256": 237,
+      "254": 80
+    }
+  },
+  "maxByteDelta": 1,
+  "scope": "Every vertex and normal row sums exactly 255. Only one largest weight byte per affected row changed; all bone indices, geometry, animation and textures unchanged."
+}

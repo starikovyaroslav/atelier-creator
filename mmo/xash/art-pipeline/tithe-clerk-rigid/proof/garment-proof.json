@@ -1,0 +1,18 @@
+{
+  "status": "pass",
+  "originalBodySHA256": "2c4b2bae2ce46ba75516ee23d4e58e63c75183fde3b9336f079f071d33276a89",
+  "originalHeadSHA256": "fc70452d6916baa122078ffe759a1278b8ae44993b3aa570c250b5d40f0ea666",
+  "authoredBodySHA256": "ad917d3e200393169e7e54c265ccf558bd1c744bd382add2d725e37f0c426ad5",
+  "headPixelExact": true,
+  "bodyChangedPixels": 3125953,
+  "shirtPixels": 130969,
+  "coatPixels": 2994984,
+  "badgePixels": 1941,
+  "protectedLowerAtlasPixelExact": true,
+  "offMaskPixelExact": true,
+  "sourceBadgeUV": [
+    0.568,
+    0.582
+  ],
+  "scope": "charcoal cold-blue coat, oxblood inner collar and cuffs, small original engraved registry tally plate; preserve original UV, skin, head, shoes, geometry"
+}

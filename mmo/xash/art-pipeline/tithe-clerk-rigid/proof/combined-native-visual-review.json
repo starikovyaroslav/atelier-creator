@@ -1,0 +1,157 @@
+{
+  "status": "pass-narrow-native-art",
+  "base": "V30 exact accepted warehouse",
+  "baseCommit": "6e53eccea17ddeb82c317e200f6005876e25c28b",
+  "candidateManifestSha256": "0106bb4ea5300f57249825fdc89af4209de582bc9d88e50e455b8c3ab444ed78",
+  "runtimeSHA256": "6395df4c64b9c6cdf063cd7577808857c3f28ee997d5dec45bd564d30d7f0ba1",
+  "nativeReportSha256": "bb7a1c5cfa67690bcf1dbea2835dd30e437f671d0dab991a05fbf1187f704a61",
+  "roleSha256": "ed296f38ceb4fb63feec95193a31c7595eb36267ee7c771980936e79b71bdb31",
+  "actualClerkRequests": [
+    {
+      "status": 200,
+      "size": 954676
+    },
+    {
+      "status": 200,
+      "size": 954676
+    }
+  ],
+  "actualMaraRequests": [
+    {
+      "status": 200,
+      "size": 1134912
+    },
+    {
+      "status": 200,
+      "size": 1134912
+    }
+  ],
+  "normalSamples": 89,
+  "normalActualSeq13": [
+    {
+      "tag": "normal-walk",
+      "player": [
+        82.56,
+        274.56,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "clerk": {
+        "x": 2.4,
+        "y": 0,
+        "z": -11,
+        "yaw": 1.0971998680309374,
+        "sequence": 13,
+        "speed": 0,
+        "stride": 1.311094,
+        "sequenceDuration": 1.75,
+        "turnPhase": 0.5926970945149812,
+        "walkPhase": null,
+        "phase": 0.5926970945149812,
+        "rate": 0,
+        "fixture": false
+      },
+      "native": [
+        86.4,
+        396,
+        0,
+        13,
+        1
+      ],
+      "maraNative": [
+        -360,
+        -324,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "normalStaticAnchor": [
+    2.4,
+    0,
+    -11
+  ],
+  "maraNativeSamples": 89,
+  "fixtureSamples": 71,
+  "fixtureWalkNativeSamples": 29,
+  "fixtureTurnNativeSamples": 29,
+  "fixtureNativeWalkRangeMeters": 2.325555555555556,
+  "exactSaveUnchanged": true,
+  "existingJournalMap": true,
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "images": [
+    {
+      "name": "v28-known-map-preserved",
+      "sha256": "b7f27d1ab3fc0865215f226d9b35dc91ea68646e0cd3a1917c3a1e2571a90e80",
+      "nativeAtPostScreenshot": [
+        86.4,
+        396,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "clerk-normal-turn-native",
+      "sha256": "a248fa736ef88fce4a5b87db918a768923913fec3c521e23f9714d32f8bc14ff",
+      "nativeAtPostScreenshot": [
+        86.4,
+        396,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "clerk-front-static",
+      "sha256": "855ee21bb491bf467790daf1bd031a54cbab9d911b95a51804433cfc3f4f63a7",
+      "nativeAtPostScreenshot": [
+        86.4,
+        396,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "clerk-side-static",
+      "sha256": "0a1f01654e494ba14b9862862c204231febe53305f32c7f3ebbe18518763d5b1",
+      "nativeAtPostScreenshot": [
+        86.4,
+        396,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "name": "clerk-native-walk",
+      "sha256": "a99a45486ff5c7b94f2016123cc3ba535cedbdd2d899094461d4914d66af5dff",
+      "nativeAtPostScreenshot": [
+        114.25,
+        396,
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "clerk-native-turn",
+      "sha256": "2a60082ac6b2f3c1dc49ad380759a8135c3cff275a2f0ae2579a0d3e523f943b",
+      "nativeAtPostScreenshot": [
+        86.4,
+        396,
+        0,
+        13,
+        1
+      ]
+    }
+  ],
+  "artReview": "Actual normal and diagnostic close frames: original distinct face, readable oxblood collar, charcoal uniform; no stretched hands/limbs. Walking step natural and grounded in one observed side frame plus exact native sample/decoded validation. Legacy prior V30 warehouse register wide showed generic cap mannequin; actual new clerk is a distinguishable human. Environment illumination and texture density remain modest, not AAA. Normal-turn screenshot was taken after true seq13 submission but post-screenshot sample changed to seq0; separate fixture screenshot has native seq13, no false frame claim. Fixture is debug-only, no normal actor translation. No quests completed/mutated."
+}

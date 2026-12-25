@@ -1,0 +1,14 @@
+[
+  {
+    "file": "parts/m016_head.glb",
+    "material": "m016_head",
+    "vertices": 1523,
+    "triangles": 2982
+  },
+  {
+    "file": "parts/m016_body.glb",
+    "material": "m016_body",
+    "vertices": 2105,
+    "triangles": 4182
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "modelHash": "ed296f38ceb4fb63feec95193a31c7595eb36267ee7c771980936e79b71bdb31",
+  "normalAnchor": [
+    2.4,
+    0,
+    -11
+  ],
+  "normalActualRecordedTurnModelPolicy": true,
+  "normalNoPatrol": true,
+  "diagnosticUnitFixtureWalkSamples": 34,
+  "diagnosticUnitFixtureTurnSamples": 52,
+  "explicitNotBSP": "actual lane still requires native hull verification",
+  "tamperedRoleMetadataRejected": true
+}

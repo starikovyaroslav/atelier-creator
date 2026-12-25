@@ -1,0 +1,13 @@
+{
+  "status": "exact-map-only-isolation-pass",
+  "nativeQa": "pending",
+  "physicalFileCount": 492,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp"
+  ],
+  "manifestSha256": "ec1da56755e7ee78db6ce94b4df3ec524e224dea2dd31c037ef290cdfde3ed09",
+  "runtimeSha256": "dc219ae34cca50ea11900884cb6d5b1645e86301335eb232fd7c32aac44c9308",
+  "nativeBspSha256": "6d76aa6405dd5c00946534b28feac1f4f7c5a0e8535156ad3b752bdf2e815a57"
+}

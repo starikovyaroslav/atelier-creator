@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "oldBsp": "0af7707557dd850ba2ea7d8689ad2157996062e4b983c7f72e5ea99a33c1d5e9",
+  "newBsp": "6d76aa6405dd5c00946534b28feac1f4f7c5a0e8535156ad3b752bdf2e815a57",
+  "poseSamples": 156,
+  "segmentSamples": 1041,
+  "actualNativeModelSurfacePoints": 89613,
+  "oldAirPoints": 62064,
+  "newSolidSurfacePoints": 0,
+  "oldClearRaySamples": 5176906,
+  "newOcclusionSamples": 0,
+  "eyes": [
+    [
+      21.75,
+      190.59,
+      64.03
+    ],
+    [
+      -31.97,
+      209.22,
+      64.03
+    ],
+    [
+      0,
+      187.2,
+      64.03
+    ]
+  ],
+  "allUniqueNativeModelVertices": false,
+  "bad": []
+}

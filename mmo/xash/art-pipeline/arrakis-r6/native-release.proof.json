@@ -1,0 +1,89 @@
+{
+  "status": "genuine-native-shade-full-motion-macro-art-pass",
+  "baseSourceCommit": "04374706214ae70f265c595a8a3e6cdadd4ee42f",
+  "baseManifestSha256": "55eee6e5fe61f969c1553115f7dfab90ed0ca0826f307ec5934fa97ca28b0698",
+  "candidateManifestSha256": "ec1da56755e7ee78db6ce94b4df3ec524e224dea2dd31c037ef290cdfde3ed09",
+  "runtimeSha256": "dc219ae34cca50ea11900884cb6d5b1645e86301335eb232fd7c32aac44c9308",
+  "bspSha256": "6d76aa6405dd5c00946534b28feac1f4f7c5a0e8535156ad3b752bdf2e815a57",
+  "sourceMapSha256": "0166b2f9044056844520a38a44f93310a5846b7fa83bb62924436810a9e91b3c",
+  "sourceWadSha256": "aefc5b73c508af53e794b47200ef89d34579942497ff7c7a3cffad51a90e5402",
+  "actualReportSha256": "7f281a73395b62ba3cc90d4211a97e3e9f106a91215940a38c87058c26e02e7c",
+  "staticProofSha256": "d76628c449be1947d8e5d9ef4929c48e5e576aaf3225b0429cf392cc7f39c1b5",
+  "allUniqueModelVerticesProofSha256": "284355f8c12ef50bff0a6b19803409632cfbf36aa90af2b3445c4c8746a6a47c",
+  "cameraRayProofSha256": "6d78e0c8a264c41ff16193797df60b231add572603ba3baa45c5ad86bf296a9d",
+  "rejectedV1ProofSha256": "64d328815c6d03abe053109143910acbbda572a04ad58dfbd33e9f5ba8f08476",
+  "markerProofSha256": "5ef13215424f699e6046a7e26c4ca59f5b0699fdf6fae968d134e6e22aa36636",
+  "roleLanesProofSha256": "23a53960993cb0dab0392f49714ce73dfc009ad3732789d1e45f1fa825abf10f",
+  "actual": {
+    "actions": 8,
+    "history": 9,
+    "controls": 10,
+    "nativeAcks": 10,
+    "scene": {
+      "mode": "complete",
+      "samples": 357,
+      "segments": 12,
+      "airMax": 36
+    },
+    "midRawReload": true,
+    "finalRawReload": true,
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "nativeCastAndBspExactResourcesThreeTimes": true
+  },
+  "directRouteR6": {
+    "actual": false,
+    "priorV43R5Actual": true,
+    "exactUnchangedRuntimeProps": true,
+    "staticBothRoutesSamples": 61830,
+    "blocked": 0,
+    "unsupported": 0
+  },
+  "art": {
+    "status": "narrow-accepted",
+    "matchedRoot": "same normal spawn; more layered horizon, distant asymmetric peaks, retained architecture and lighting",
+    "closeHorizon": "actual native mid/lookout terrain depth, old near block collision deliberately untouched, one western saddle edge still abruptly faceted",
+    "worm": "native complete real early emergence/front/crest all readable, no new occlusion in discrete native surface/camera sweeps; original model/scene byte exact",
+    "notClaimed": "photoreal dune geology, AAA, native PBR, continuous all-pixel visibility, or full art completion",
+    "screens": [
+      {
+        "file": "entry.png",
+        "sha256": "2dff3b159710ca9bdfe6757fe6e4c3ca3086cf0928a890718b0a3b77f71be553"
+      },
+      {
+        "file": "native-horizon-mid.png",
+        "sha256": "e200fcbbde4fbce531518df14cb1fc21c526a83160512949212f00b8f070894a"
+      },
+      {
+        "file": "native-lookout-before-worm.png",
+        "sha256": "0b6570e06c65d90ddf56e267a1a00735ecfb4b99b7276e0586de4627dffccfee"
+      },
+      {
+        "file": "native-worm-emergence.png",
+        "sha256": "b15b54cbadc50502705a0e5e953c6cf81c41b4727d15b477f6e8f2d2ed6bdf2f"
+      },
+      {
+        "file": "native-worm-front.png",
+        "sha256": "bfa216b81462c24b75280f4c3a6bdfe636d90e657398b595929ae30d9f387b6b"
+      },
+      {
+        "file": "native-worm-crest.png",
+        "sha256": "9d2c5a4e0c18a9a11e8b908d8211c3f13edd53956e4e16776b7660307c44e61d"
+      },
+      {
+        "file": "native-exit-architecture.png",
+        "sha256": "ea3488eae8a197b927979d3904d38ba83e18943f54df6b6c59896fe605448b29"
+      },
+      {
+        "file": "finished.png",
+        "sha256": "6b35941a951c2bc53e48468f453dd816746defa03a14893ba670b20a60299a4a"
+      }
+    ]
+  },
+  "changedPaths": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp"
+  ]
+}

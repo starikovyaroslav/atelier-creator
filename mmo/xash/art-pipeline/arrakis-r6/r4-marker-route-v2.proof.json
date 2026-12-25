@@ -1,0 +1,323 @@
+{
+  "status": "static-branch-route-pass",
+  "bspSha256": "6d76aa6405dd5c00946534b28feac1f4f7c5a0e8535156ad3b752bdf2e815a57",
+  "paths": {
+    "shade": [
+      [
+        -18,
+        9.8
+      ],
+      [
+        -18,
+        15
+      ],
+      [
+        -28,
+        15
+      ],
+      [
+        -28,
+        0.8
+      ],
+      [
+        -28,
+        -1
+      ],
+      [
+        -28,
+        0.8
+      ],
+      [
+        0,
+        0.8
+      ],
+      [
+        0,
+        -5.2
+      ]
+    ],
+    "direct": [
+      [
+        -18,
+        9.8
+      ],
+      [
+        -18,
+        15
+      ],
+      [
+        -4,
+        15
+      ],
+      [
+        -4,
+        4.8
+      ],
+      [
+        -4,
+        3
+      ],
+      [
+        -4,
+        4.8
+      ],
+      [
+        0,
+        4.8
+      ],
+      [
+        0,
+        -5.2
+      ]
+    ]
+  },
+  "distanceMeters": {
+    "shade": 67.0,
+    "direct": 47.0
+  },
+  "samples": 61830,
+  "blocked": 0,
+  "unsupported": 0,
+  "rows": [
+    {
+      "branch": "shade",
+      "hull": 1,
+      "offset": 0,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 1,
+      "offset": -3,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 1,
+      "offset": 3,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 1,
+      "offset": -6,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 1,
+      "offset": 6,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 3,
+      "offset": 0,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 3,
+      "offset": -3,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 3,
+      "offset": 3,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 3,
+      "offset": -6,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 3,
+      "offset": 6,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 0,
+      "offset": 0,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 0,
+      "offset": -3,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 0,
+      "offset": 3,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 0,
+      "offset": -6,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "shade",
+      "hull": 0,
+      "offset": 6,
+      "samples": 2421,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 1,
+      "offset": 0,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 1,
+      "offset": -3,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 1,
+      "offset": 3,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 1,
+      "offset": -6,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 1,
+      "offset": 6,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 3,
+      "offset": 0,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 3,
+      "offset": -3,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 3,
+      "offset": 3,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 3,
+      "offset": -6,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 3,
+      "offset": 6,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 0,
+      "offset": 0,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 0,
+      "offset": -3,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 0,
+      "offset": 3,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 0,
+      "offset": -6,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    },
+    {
+      "branch": "direct",
+      "hull": 0,
+      "offset": 6,
+      "samples": 1701,
+      "blockedExamples": [],
+      "unsupportedExamples": []
+    }
+  ]
+}

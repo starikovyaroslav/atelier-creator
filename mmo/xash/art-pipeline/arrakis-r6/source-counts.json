@@ -1,0 +1,140 @@
+{
+  "detailBrushes": 638,
+  "priorDetailBrushes": 428,
+  "newDetailBrushes": 174,
+  "newDetailByMaterial": {
+    "AR_CERAMIC": 16,
+    "AR_DARK": 10,
+    "AR_COPPER": 40,
+    "AR_TRIM": 56,
+    "AR_BOLT": 14,
+    "AR_SERVICE": 4,
+    "AR_CARVE": 16,
+    "AR_FABRIC_O": 18
+  },
+  "newDetailByScope": {
+    "water ceramic cartridges": 6,
+    "water ceramic collars": 12,
+    "water roof pipes": 6,
+    "water wall anchor": 6,
+    "water roof circuit": 2,
+    "water ceiling suspension": 4,
+    "water station panel": 2,
+    "water panel edge": 4,
+    "shade textile sag": 18,
+    "shade tie anchor": 6,
+    "shade cord collar": 12,
+    "shade hem seam": 36,
+    "condenser fin backing": 2,
+    "condenser cool fins": 18,
+    "condenser fin frame": 4,
+    "condenser upper hose": 4,
+    "departure carved stone band": 2,
+    "departure carved glyph relief": 10,
+    "departure carved chevrons": 10,
+    "departure carved header": 2,
+    "departure visible stone fastener": 8
+  },
+  "exactOriginalWorldPhysicalBrushes": 141,
+  "lights": 8,
+  "spots": 4,
+  "nativeTextureDimensions": {
+    "AR_SAND": 512,
+    "AR_FLOOR": 512,
+    "AR_ROCK": 512,
+    "AR_PLASTER": 512,
+    "AR_COPPER": 256,
+    "AR_DARK": 256,
+    "AR_TRIM": 256,
+    "AR_FABRIC": 256,
+    "AR_GRATE": 128,
+    "AR_LAMP": 128,
+    "SKY": 128,
+    "AR_CERAMIC": 256,
+    "AR_FABRIC_O": 256,
+    "AR_SERVICE": 256,
+    "AR_CARVE": 256,
+    "AR_BOLT": 128,
+    "AR_SIGN_WATER": [
+      256,
+      128
+    ],
+    "AR_SIGN_SHADE": [
+      256,
+      128
+    ],
+    "AR_SIGN_STATION": [
+      256,
+      128
+    ],
+    "AR_SIGN_EXIT": [
+      256,
+      128
+    ]
+  },
+  "sourceAssetsSHA256": "e1427a4576f001ea2bc232c79ad2cb93c071d728784707374e5982965355d78f",
+  "scope": "Original distant terrain no-clip macro silhouettes only; exact prior physical brush planes, material/light/sky/layout and detail. Native art actual pending.",
+  "newMacroBrushes": 210,
+  "macroRegions": [
+    {
+      "region": "distant asymmetric dune ridge",
+      "material": "AR_SAND",
+      "triangles": 114,
+      "points": 80,
+      "worldBounds": [
+        [
+          -44.5,
+          44.5
+        ],
+        [
+          -61.791339280486504,
+          -58.07639245373941
+        ],
+        [
+          0.1075,
+          14.6
+        ]
+      ]
+    },
+    {
+      "region": "west wind-cut escarpment",
+      "material": "AR_ROCK",
+      "triangles": 48,
+      "points": 36,
+      "worldBounds": [
+        [
+          -44.65,
+          -36.8
+        ],
+        [
+          -57.7,
+          -31.0
+        ],
+        [
+          0.25,
+          11.1
+        ]
+      ]
+    },
+    {
+      "region": "east wind-cut escarpment",
+      "material": "AR_ROCK",
+      "triangles": 48,
+      "points": 36,
+      "worldBounds": [
+        [
+          36.8,
+          44.65
+        ],
+        [
+          -57.7,
+          -31.0
+        ],
+        [
+          0.25,
+          10.8
+        ]
+      ]
+    }
+  ]
+}

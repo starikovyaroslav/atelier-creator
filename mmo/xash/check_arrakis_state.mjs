@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {newArrakis,arrakisState,arrakisAppend,arrakisOptions,readArrakis,writeArrakis,ARRAKIS_KEY} from './view/arrakis-state.mjs';
+import {newLegacyArrakis as newArrakis,arrakisState,arrakisAppend,arrakisOptions,readArrakis,writeArrakis,ARRAKIS_KEY} from './view/arrakis-state.mjs';
 const take=(s,target,action)=>{const next=arrakisAppend(s,{type:'choice',target,action});assert(next,action);return next;};
 test('all four independent desert routes/decisions have a finish and bounded resources',()=>{
  for(const route of ['route-shade','route-short'])for(const decision of ['water-community','water-expedition']){

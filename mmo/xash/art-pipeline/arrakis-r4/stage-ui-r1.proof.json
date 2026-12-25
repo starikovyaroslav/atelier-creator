@@ -1,0 +1,30 @@
+{
+  "status": "exact-v2-gameplay-isolation-pass",
+  "nativeQa": "pending",
+  "physicalFileCount": 477,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/campaign.css",
+    "xash/runtime/hive.js"
+  ],
+  "added": [
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_community.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_expedition.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_idle.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_inspected.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_recovered.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_direct_marker.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_shade_marker.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_filled.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_open.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_sealed.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/manifest.json"
+  ],
+  "manifestSha256": "ca745fe3d442c4e84ad915933dd36a0c68340075b0e460ecd145d471ba39c086",
+  "runtimeSha256": "86614c91772ef41000851ff244684dc934314127c7f661bbbf916344aab2e197",
+  "cssSha256": "fc7e33750da462a93c8812073fba5ba7a0fce18886715534d0e87035cafa8cf5",
+  "bspSha256": "5516a378ad47c1ccf593c0ac3a846a63ac538312f2e4be8a1e471ffb533f0d91",
+  "wormManifestSha256": "a04adcd5f2dab68bc54ea00e96b41049870af870aa363092468eee06155457bc",
+  "objectManifestSha256": "52196779bd731a876ef80eed5270523e60ea93811585a578de7e9dabc43799c7"
+}

@@ -1,6 +1,6 @@
 // Read-only journal schematic generated from native zone contract and
 // last fresh native hull. It never supplies movement or quest authority.
-const LABELS={mara:'Мара',sari:'Сари','cargo-west':'А–17','cargo-east':'Б–04',ledger:'Учёт','freight-lift':'Лифт',sigma:'Сигма',diagnostic:'Диагностика',reserve:'Резерв','filter-rack':'Фильтры',distribution:'Питание',relay:'Ретранслятор',report:'Доклад',docket:'Дело',raven:'Равен',ivo:'Иво',allocation:'Резерв',council:'Совет',threshold:'Выход',square:'Ведомость',vista:'Галерея',water:'Вода',guide:'Проводник',shelter:'Укрытие',lookout:'Уступ',station:'Станция',exit:'Выход'};
+const LABELS={mara:'Мара',sari:'Сари','cargo-west':'А–17','cargo-east':'Б–04',ledger:'Учёт','freight-lift':'Лифт',sigma:'Сигма',diagnostic:'Диагностика',reserve:'Резерв','filter-rack':'Фильтры',distribution:'Питание',relay:'Ретранслятор',report:'Доклад',docket:'Дело',raven:'Равен',ivo:'Иво',allocation:'Резерв',council:'Совет',threshold:'Выход',square:'Ведомость',vista:'Галерея',water:'Вода',guide:'Проводник',shelter:'Укрытие','shade-route':'Метка в тени','direct-route':'Метка перехода',lookout:'Уступ',station:'Станция',exit:'Выход'};
 const NS='http://www.w3.org/2000/svg';
 const svg=(tag,attrs={},text)=>{const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));if(text)n.textContent=text;return n;};
 export function createZoneJournalMap(layout,pose,targets){

@@ -1,0 +1,277 @@
+{
+  "version": 1,
+  "zone": "basin",
+  "protocol": 2,
+  "entries": [
+    {
+      "kind": "water",
+      "mode": "sealed",
+      "id": "hive_arrakis_r4_water_sealed",
+      "file": "hive_arrakis_r4_water_sealed.mdl",
+      "anchor": [
+        -13,
+        1.47,
+        24.55
+      ],
+      "sha256": "f3f87e4012f4111f5b83d1e196c595ed5ecea9369229c8ea0e10d5f877e28373",
+      "bytes": 214384,
+      "triangles": 184,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -1.43,
+          -1.02,
+          -1.34
+        ],
+        [
+          1.43,
+          -0.72,
+          -0.16
+        ]
+      ]
+    },
+    {
+      "kind": "water",
+      "mode": "open",
+      "id": "hive_arrakis_r4_water_open",
+      "file": "hive_arrakis_r4_water_open.mdl",
+      "anchor": [
+        -13,
+        1.47,
+        24.55
+      ],
+      "sha256": "fbc50633ba8ddca4a7d4069b7e6ff30357bf0cb70cd729d260c695ee175ab0ae",
+      "bytes": 214384,
+      "triangles": 184,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -1.43,
+          -1.02,
+          -1.34
+        ],
+        [
+          1.43,
+          -0.72,
+          -0.16
+        ]
+      ]
+    },
+    {
+      "kind": "water",
+      "mode": "filled",
+      "id": "hive_arrakis_r4_water_filled",
+      "file": "hive_arrakis_r4_water_filled.mdl",
+      "anchor": [
+        -13,
+        1.47,
+        24.55
+      ],
+      "sha256": "8af8410f1e77e9df89f51294903d86e7b01ee27399b41a2e68ad738209d11a48",
+      "bytes": 214384,
+      "triangles": 184,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -1.43,
+          -1.02,
+          -1.34
+        ],
+        [
+          1.43,
+          -0.72,
+          -0.16
+        ]
+      ]
+    },
+    {
+      "kind": "condenser",
+      "mode": "idle",
+      "id": "hive_arrakis_r4_condenser_idle",
+      "file": "hive_arrakis_r4_condenser_idle.mdl",
+      "anchor": [
+        18,
+        1.47,
+        -13.5
+      ],
+      "sha256": "6a976c3c782b09699b1ba8ef9d541926fa8b1335045422cc304802d40d585a75",
+      "bytes": 214540,
+      "triangles": 186,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -1.43,
+          -1.025,
+          -1.34
+        ],
+        [
+          1.43,
+          -0.72,
+          -0.16
+        ]
+      ]
+    },
+    {
+      "kind": "condenser",
+      "mode": "inspected",
+      "id": "hive_arrakis_r4_condenser_inspected",
+      "file": "hive_arrakis_r4_condenser_inspected.mdl",
+      "anchor": [
+        18,
+        1.47,
+        -13.5
+      ],
+      "sha256": "5e281d6f50eb1ffb0e0c5796a7ce13a2d879eeb1a55832562cc10ddfc1e5d9c9",
+      "bytes": 214564,
+      "triangles": 186,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -1.43,
+          -1.025,
+          -1.34
+        ],
+        [
+          1.43,
+          -0.72,
+          -0.16
+        ]
+      ]
+    },
+    {
+      "kind": "condenser",
+      "mode": "recovered",
+      "id": "hive_arrakis_r4_condenser_recovered",
+      "file": "hive_arrakis_r4_condenser_recovered.mdl",
+      "anchor": [
+        18,
+        1.47,
+        -13.5
+      ],
+      "sha256": "93c03d207b2fcb64db0b1837c4155ea5ee54ad582ba4150ea63c1f1298007f75",
+      "bytes": 214564,
+      "triangles": 186,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -1.43,
+          -1.025,
+          -1.34
+        ],
+        [
+          1.43,
+          -0.72,
+          -0.16
+        ]
+      ]
+    },
+    {
+      "kind": "condenser",
+      "mode": "community",
+      "id": "hive_arrakis_r4_condenser_community",
+      "file": "hive_arrakis_r4_condenser_community.mdl",
+      "anchor": [
+        18,
+        1.47,
+        -13.5
+      ],
+      "sha256": "dddda21b25edecc8d1706dc1f0def83eb6be168ee1ea6646504a6852e3f3ef57",
+      "bytes": 214564,
+      "triangles": 186,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -1.43,
+          -1.025,
+          -1.34
+        ],
+        [
+          1.43,
+          -0.72,
+          -0.16
+        ]
+      ]
+    },
+    {
+      "kind": "condenser",
+      "mode": "expedition",
+      "id": "hive_arrakis_r4_condenser_expedition",
+      "file": "hive_arrakis_r4_condenser_expedition.mdl",
+      "anchor": [
+        18,
+        1.47,
+        -13.5
+      ],
+      "sha256": "ee602f482303aef32b22734919259f6b72281ce39b0ecfcc86ff535155631c8b",
+      "bytes": 214564,
+      "triangles": 186,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -1.43,
+          -1.025,
+          -1.34
+        ],
+        [
+          1.43,
+          -0.72,
+          -0.16
+        ]
+      ]
+    },
+    {
+      "kind": "shade",
+      "mode": "marker",
+      "id": "hive_arrakis_r4_shade_marker",
+      "file": "hive_arrakis_r4_shade_marker.mdl",
+      "anchor": [
+        -28,
+        0,
+        -1
+      ],
+      "sha256": "9a46fea9fa5b3731bf70b69eaa45d32134dd1608274eb8e124ba67af5ad42ec7",
+      "bytes": 205724,
+      "triangles": 50,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -0.49,
+          -0.22,
+          0.0
+        ],
+        [
+          0.49,
+          0.22,
+          1.68
+        ]
+      ]
+    },
+    {
+      "kind": "direct",
+      "mode": "marker",
+      "id": "hive_arrakis_r4_direct_marker",
+      "file": "hive_arrakis_r4_direct_marker.mdl",
+      "anchor": [
+        -4,
+        0,
+        3
+      ],
+      "sha256": "248fba6bbdb13ed674adad10d509146d8b9e93bb645d8145f0f90c33dd6e453f",
+      "bytes": 205724,
+      "triangles": 50,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -0.49,
+          -0.22,
+          0.0
+        ],
+        [
+          0.49,
+          0.22,
+          1.68
+        ]
+      ]
+    }
+  ]
+}

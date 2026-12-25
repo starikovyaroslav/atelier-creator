@@ -1,0 +1,169 @@
+{
+  "status": "two-genuine-v2-routes-and-v1-upgrade-pass-narrow-art-accepted",
+  "baseSourceCommit": "990bffc63ed38b3c8568c86f3928616e55a29edc",
+  "baseManifestSha256": "56168498ce5ee4000c432d10c189726fc5be8d2173659c734b76329b7f1db54e",
+  "candidateManifestSha256": "ca745fe3d442c4e84ad915933dd36a0c68340075b0e460ecd145d471ba39c086",
+  "runtimeSha256": "86614c91772ef41000851ff244684dc934314127c7f661bbbf916344aab2e197",
+  "cssSha256": "fc7e33750da462a93c8812073fba5ba7a0fce18886715534d0e87035cafa8cf5",
+  "bspSha256": "5516a378ad47c1ccf593c0ac3a846a63ac538312f2e4be8a1e471ffb533f0d91",
+  "wormManifestSha256": "a04adcd5f2dab68bc54ea00e96b41049870af870aa363092468eee06155457bc",
+  "objectManifestSha256": "52196779bd731a876ef80eed5270523e60ea93811585a578de7e9dabc43799c7",
+  "changedPaths": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/campaign.css",
+    "xash/runtime/hive.js"
+  ],
+  "addedPaths": [
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_community.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_expedition.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_idle.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_inspected.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_recovered.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_direct_marker.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_shade_marker.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_filled.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_open.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_sealed.mdl",
+    "xash/worlds/arrakis/basin/r4-objects/manifest.json"
+  ],
+  "routes": [
+    {
+      "status": "pass",
+      "branch": "shade",
+      "destination": "community",
+      "actions": 8,
+      "scene": {
+        "mode": "complete",
+        "samples": 403,
+        "segments": 12,
+        "airMax": 36
+      },
+      "nativeAckCount": 10,
+      "wrongOrderRejected": 3,
+      "midReload": true,
+      "finalReload": true,
+      "finalWater": 2,
+      "errors": [],
+      "external": [],
+      "sockets": 0,
+      "reportSha256": "8dc55e4cd5de3f598b669d05040bcd544688474d07218ae69f4a25a6f5b012c8",
+      "actualCandidateManifest": "744037af13527ceac20261e8ceff33d8e55070f97945393dfa3e236a4e9da53a"
+    },
+    {
+      "status": "pass",
+      "branch": "direct",
+      "destination": "expedition",
+      "actions": 8,
+      "scene": {
+        "mode": "skip",
+        "samples": 165,
+        "segments": 5,
+        "airMax": 0
+      },
+      "nativeAckCount": 9,
+      "wrongOrderRejected": 3,
+      "midReload": false,
+      "finalReload": true,
+      "finalWater": 2,
+      "errors": [],
+      "external": [],
+      "sockets": 0,
+      "reportSha256": "ecfcd9e46ec36c72e452db343e3a91df8fafa8c665f5bca5cc2fee59295e7a7b",
+      "actualCandidateManifest": "ca745fe3d442c4e84ad915933dd36a0c68340075b0e460ecd145d471ba39c086"
+    }
+  ],
+  "legacy": {
+    "status": "pass",
+    "scope": "genuine old V36 pending scene through actual four choices; same-origin R4 normal Continue, no storage injection; physical resume skip/station/exit then final legacy reload",
+    "pendingByteExact": true,
+    "completedByteExact": true,
+    "legacyProtocol": 1,
+    "noR4Objects": true,
+    "pendingSaveSha256": "0e9adab59812802d998cea15a0422b006ee4c5fc49584b1b9099659a226ff602",
+    "reportSha256": "9df85df23313ecce525aa7dc35f4e51536b09e9022ae326fcd5a945c55df4a72",
+    "errors": [],
+    "external": [],
+    "sockets": 0
+  },
+  "amendment": {
+    "onlyCssAndTwoManifests": true,
+    "shadeCoreCandidateManifest": "744037af13527ceac20261e8ceff33d8e55070f97945393dfa3e236a4e9da53a",
+    "finalCandidateManifest": "ca745fe3d442c4e84ad915933dd36a0c68340075b0e460ecd145d471ba39c086",
+    "sameRuntime": true,
+    "sameObjectManifest": true,
+    "shadeActualUsesPriorCss": true,
+    "directAndLegacyUseFinalCss": true
+  },
+  "journalFit": {
+    "fit720": {
+      "viewport": [
+        720,
+        480
+      ],
+      "map": [
+        31.78125,
+        150.609375,
+        404.28125,
+        405
+      ],
+      "dialog": [
+        14.390625,
+        10.625,
+        705.609375,
+        469.390625
+      ],
+      "mapVisible": true
+    },
+    "fit1280": {
+      "viewport": [
+        1280,
+        720
+      ],
+      "map": [
+        233,
+        217.796875,
+        696.015625,
+        577.796875
+      ],
+      "dialog": [
+        210,
+        72.203125,
+        1070,
+        647.796875
+      ],
+      "mapVisible": true
+    }
+  },
+  "static": {
+    "nativeModelProofSha256": "d91cba84c098a223a9039304467628fc3ba66e52abeff0759d216596e0950711",
+    "markerPathProofSha256": "f81f3e3b6d4cb32a3dc6d94ea5e3a46a959cbfeca2bc9f0f98db5abc7d560701",
+    "markerSamples": 61830,
+    "blocked": 0,
+    "unsupported": 0,
+    "proposedBranchDistanceMeters": {
+      "shade": 67.0,
+      "direct": 47.0
+    }
+  },
+  "art": {
+    "status": "narrow-native-object-state-and-marker-accepted",
+    "frames": {
+      "actual-shade:take-water-filled.png": "f7bf5b010fee7c6003831ba445ff6d38445cf380d7a17f35a609d82673ff3bdd",
+      "actual-shade:take-water-recorded.png": "5d1141f4b4bea8bca62528811a1a98d209a2be2aeb3325d17f248b3c6edfec81",
+      "actual-shade:water-community-recorded.png": "cfd941efedb0c5ee05d7beb3547bc8b608d6ef42b0a7479fa821a2133b14fab0",
+      "actual-direct:shade-marker-wide-art-only.png": "bfe627a395551be96ed48e016be2d512b1a574228ea0ffe51abf1ddf8d28d417",
+      "actual-direct:direct-marker-wide.png": "83dae1a8fc6aa19ffc90d0658a9e9082e2d778bc5593625156b3a46850244452",
+      "actual-direct:direct-route-near-before-e.png": "6eaad598ec2c3e1cc222ddb41766b35a150c442975f37c405b6edcf40dbc89da",
+      "actual-direct:branch-journal.png": "51071dcf8d3799df26c38d4ed7750f356fda91a74bc4cb22b51642ddaeffd7fa",
+      "actual-direct:branch-journal-1280.png": "a2395f59eedd50a90e2a797135380acadbb040277c7c2ba7b058257e75cd2d95",
+      "actual-direct:water-expedition-recorded.png": "53eb7366a5edb5e47df61e0f00b8779117b5c6b3dc4d5a3f929dd1a534b01eb8"
+    },
+    "limits": [
+      "old Arrakis NPCs unchanged",
+      "shade marker text small from wide view",
+      "direct art-only pre-choice shade marker visit not required branch gameplay",
+      "not full environment/character polish"
+    ]
+  }
+}

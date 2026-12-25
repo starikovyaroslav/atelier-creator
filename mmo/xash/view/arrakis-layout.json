@@ -80,6 +80,16 @@
       -30,
       0,
       -24
+    ],
+    "shade-route": [
+      -28,
+      0,
+      -1
+    ],
+    "direct-route": [
+      -4,
+      0,
+      3
     ]
   },
   "interactions": [
@@ -136,6 +146,24 @@
         -30,
         0,
         -24
+      ],
+      "area": "terrace"
+    },
+    {
+      "id": "shade-route",
+      "position": [
+        -28,
+        0,
+        -1
+      ],
+      "area": "terrace"
+    },
+    {
+      "id": "direct-route",
+      "position": [
+        -4,
+        0,
+        3
       ],
       "area": "terrace"
     }

@@ -1,0 +1,275 @@
+{
+  "status": "pass",
+  "scope": "genuine V36 pending cinematic then actual same-origin R4 normal Continue, no storage injection; split legacy upgrade route",
+  "pendingByteExact": true,
+  "completedByteExact": true,
+  "legacyProtocol": 1,
+  "noR4Objects": true,
+  "visits": [
+    {
+      "phase": "V36",
+      "id": "water",
+      "action": "take-water",
+      "pose": [
+        -470.25,
+        -1008.84,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "phase": "V36",
+      "id": "guide",
+      "action": "hear-guide",
+      "pose": [
+        471.03,
+        -977.19,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "phase": "V36",
+      "id": "shelter",
+      "action": "route-shade",
+      "pose": [
+        -646.59,
+        -357.91,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "phase": "V36",
+      "id": "lookout",
+      "action": "observe-worm",
+      "pose": [
+        -8.75,
+        175.97,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "phase": "R4",
+      "id": "lookout",
+      "action": "resume-worm-then-skip",
+      "pose": [
+        0,
+        172.72,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "phase": "R4",
+      "id": "station",
+      "action": "water-community",
+      "pose": [
+        655.41,
+        373.72,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "phase": "R4",
+      "id": "exit",
+      "action": "finish",
+      "pose": [
+        -1080.38,
+        793.22,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    }
+  ],
+  "pending": {
+    "version": 1,
+    "worldId": "arrakis",
+    "zoneId": "basin",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "water",
+        "action": "take-water"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "guide",
+        "action": "hear-guide"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "shelter",
+        "action": "route-shade"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "lookout",
+        "action": "observe-worm"
+      }
+    ]
+  },
+  "completed": {
+    "version": 1,
+    "worldId": "arrakis",
+    "zoneId": "basin",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "water",
+        "action": "take-water"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "guide",
+        "action": "hear-guide"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "shelter",
+        "action": "route-shade"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "lookout",
+        "action": "observe-worm"
+      },
+      {
+        "type": "scene-complete",
+        "id": "shai-hulud",
+        "mode": "skip"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "station",
+        "action": "water-community"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "exit",
+        "action": "finish"
+      }
+    ]
+  },
+  "requests": [
+    {
+      "phase": "V36",
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "1021996"
+    },
+    {
+      "phase": "V36",
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "phase": "V36",
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    },
+    {
+      "phase": "V36",
+      "url": "/xash/worlds/arrakis/basin/hero/hive_basin_waterrack.mdl",
+      "status": 200,
+      "size": "63760"
+    },
+    {
+      "phase": "V36",
+      "url": "/xash/worlds/arrakis/basin/hero/hive_basin_station.mdl",
+      "status": 200,
+      "size": "63760"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "1021996"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/hero/hive_basin_waterrack.mdl",
+      "status": 200,
+      "size": "63760"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/hero/hive_basin_station.mdl",
+      "status": 200,
+      "size": "63760"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "1021996"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/hero/hive_basin_waterrack.mdl",
+      "status": 200,
+      "size": "63760"
+    },
+    {
+      "phase": "R4",
+      "url": "/xash/worlds/arrakis/basin/hero/hive_basin_station.mdl",
+      "status": 200,
+      "size": "63760"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

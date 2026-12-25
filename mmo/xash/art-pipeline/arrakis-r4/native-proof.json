@@ -1,0 +1,135 @@
+{
+  "status": "native-object-format-static-pass",
+  "models": [
+    {
+      "id": "hive_arrakis_r4_water_sealed",
+      "parts": 1,
+      "verticesPerPart": [
+        299
+      ],
+      "triangles": 184,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 214384,
+      "sha256": "f3f87e4012f4111f5b83d1e196c595ed5ecea9369229c8ea0e10d5f877e28373"
+    },
+    {
+      "id": "hive_arrakis_r4_water_open",
+      "parts": 1,
+      "verticesPerPart": [
+        299
+      ],
+      "triangles": 184,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 214384,
+      "sha256": "fbc50633ba8ddca4a7d4069b7e6ff30357bf0cb70cd729d260c695ee175ab0ae"
+    },
+    {
+      "id": "hive_arrakis_r4_water_filled",
+      "parts": 1,
+      "verticesPerPart": [
+        299
+      ],
+      "triangles": 184,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 214384,
+      "sha256": "8af8410f1e77e9df89f51294903d86e7b01ee27399b41a2e68ad738209d11a48"
+    },
+    {
+      "id": "hive_arrakis_r4_condenser_idle",
+      "parts": 1,
+      "verticesPerPart": [
+        303
+      ],
+      "triangles": 186,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 214540,
+      "sha256": "6a976c3c782b09699b1ba8ef9d541926fa8b1335045422cc304802d40d585a75"
+    },
+    {
+      "id": "hive_arrakis_r4_condenser_inspected",
+      "parts": 1,
+      "verticesPerPart": [
+        303
+      ],
+      "triangles": 186,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 214564,
+      "sha256": "5e281d6f50eb1ffb0e0c5796a7ce13a2d879eeb1a55832562cc10ddfc1e5d9c9"
+    },
+    {
+      "id": "hive_arrakis_r4_condenser_recovered",
+      "parts": 1,
+      "verticesPerPart": [
+        303
+      ],
+      "triangles": 186,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 214564,
+      "sha256": "93c03d207b2fcb64db0b1837c4155ea5ee54ad582ba4150ea63c1f1298007f75"
+    },
+    {
+      "id": "hive_arrakis_r4_condenser_community",
+      "parts": 1,
+      "verticesPerPart": [
+        303
+      ],
+      "triangles": 186,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 214564,
+      "sha256": "dddda21b25edecc8d1706dc1f0def83eb6be168ee1ea6646504a6852e3f3ef57"
+    },
+    {
+      "id": "hive_arrakis_r4_condenser_expedition",
+      "parts": 1,
+      "verticesPerPart": [
+        303
+      ],
+      "triangles": 186,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 214564,
+      "sha256": "ee602f482303aef32b22734919259f6b72281ce39b0ecfcc86ff535155631c8b"
+    },
+    {
+      "id": "hive_arrakis_r4_shade_marker",
+      "parts": 1,
+      "verticesPerPart": [
+        100
+      ],
+      "triangles": 50,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 205724,
+      "sha256": "9a46fea9fa5b3731bf70b69eaa45d32134dd1608274eb8e124ba67af5ad42ec7"
+    },
+    {
+      "id": "hive_arrakis_r4_direct_marker",
+      "parts": 1,
+      "verticesPerPart": [
+        100
+      ],
+      "triangles": 50,
+      "normalAgreementWorst": 1,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 205724,
+      "sha256": "248fba6bbdb13ed674adad10d509146d8b9e93bb645d8145f0f90c33dd6e453f"
+    }
+  ]
+}

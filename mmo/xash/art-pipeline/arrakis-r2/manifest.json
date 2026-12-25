@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "segmentLength": 5.5,
+  "segmentSpacing": 4.25,
+  "headGap": 5.9,
+  "models": [
+    {
+      "id": "arrakis_worm_body",
+      "file": "arrakis_worm_body.mdl",
+      "sha256": "3a1998385ca2d5b7e4af2da124f39402116c463ac69c9a8391a6a5ac19a9a9fe",
+      "bytes": 194728,
+      "triangles": 1520,
+      "parts": 1,
+      "boundsMeters": [
+        [
+          -2.75,
+          -4.117525919764044,
+          -4.228548703460354
+        ],
+        [
+          2.75,
+          4.276122825926191,
+          4.147673707392741
+        ]
+      ]
+    },
+    {
+      "id": "arrakis_worm_head",
+      "file": "arrakis_worm_head.mdl",
+      "sha256": "1de0848c2e8589bf640e1a7bee2617048bdd9935d49da7fa4e03a86e7134eac7",
+      "bytes": 542124,
+      "triangles": 6092,
+      "parts": 3,
+      "boundsMeters": [
+        [
+          -3.8499999999999996,
+          -4.668160497652728,
+          -5.395644428411093
+        ],
+        [
+          5.191730097583681,
+          6.110357802887445,
+          5.825632201939815
+        ]
+      ]
+    }
+  ]
+}

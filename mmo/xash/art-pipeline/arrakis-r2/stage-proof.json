@@ -1,0 +1,22 @@
+{
+  "status": "exact-isolation-pass",
+  "nativeQa": "pending",
+  "fileCount": 447,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK.tga",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND_normal.tga",
+    "xash/worlds/arrakis/basin/materials/manifest.json",
+    "xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+    "xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+    "xash/worlds/arrakis/basin/worm/manifest.json"
+  ],
+  "manifestSha256": "4341aa1fe1f39dd15b24055329d88f4208cf31bcd1aea4b2ca07303fb1bbcf67",
+  "runtimeSha256": "c7d02aa11f434d7c9fdb7d4c498322d79e869ccf4f9e3554085abf1cbcde4c6c",
+  "bspSha256": "a782eff0d353786cd5df653e4e7bc9942c286fe8fb102cb714b681eb47a8ef22"
+}

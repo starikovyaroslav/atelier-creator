@@ -1,0 +1,79 @@
+{
+  "status": "two-genuine-native-routes-pass-creature-narrow-art-accepted",
+  "candidateManifestSha256": "4341aa1fe1f39dd15b24055329d88f4208cf31bcd1aea4b2ca07303fb1bbcf67",
+  "runtimeSha256": "c7d02aa11f434d7c9fdb7d4c498322d79e869ccf4f9e3554085abf1cbcde4c6c",
+  "bspSha256": "a782eff0d353786cd5df653e4e7bc9942c286fe8fb102cb714b681eb47a8ef22",
+  "changedPaths": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK.tga",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND_normal.tga",
+    "xash/worlds/arrakis/basin/materials/manifest.json",
+    "xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+    "xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+    "xash/worlds/arrakis/basin/worm/manifest.json"
+  ],
+  "routes": [
+    {
+      "status": "pass",
+      "mode": "complete",
+      "actions": 6,
+      "route": "route-shade",
+      "decision": "water-community",
+      "exactReload": true,
+      "nativeDust": true,
+      "airMax": 36,
+      "cameraSamples": 526,
+      "segments": 12,
+      "errors": [],
+      "external": [],
+      "sockets": 0,
+      "reportSha256": "1f1c0170fa20ac7b51e6f3d737196f220f56444e8df5e2df970d642d57cb2158",
+      "freshRootEntry": true,
+      "uiSettingsMapAndReset": false
+    },
+    {
+      "status": "pass",
+      "mode": "skip",
+      "actions": 6,
+      "route": "route-short",
+      "decision": "water-expedition",
+      "exactReload": true,
+      "nativeDust": true,
+      "airMax": 0,
+      "cameraSamples": 166,
+      "segments": 3,
+      "errors": [],
+      "external": [],
+      "sockets": 0,
+      "reportSha256": "aabe95627b95f77abddd7b59622b13dda331b39497b00dbd3496fc4d4bb94fc4",
+      "freshRootEntry": true,
+      "uiSettingsMapAndReset": true
+    }
+  ],
+  "art": {
+    "status": "narrow-native-creature-accepted",
+    "actualFrames": {
+      "shai-hulud-front.png": "51dbb60fee188cacd37420ecdc9d2e7d4ee6d93eb1b0b894fe4e21d5290f86e6",
+      "shai-hulud-crest.png": "eb0528b433df80eb99f0b72abb22d86de441a09bcc76b5602c8bdf996e610f53",
+      "shai-hulud-dive.png": "942a15d765fc931c36206d2e9598b09383bd51c33b2cd8d765fb65c4ceb310c2"
+    },
+    "frontSceneObservedMs": 5350,
+    "limits": [
+      "environment architecture and sky existing/basic",
+      "foreground rock material repetitive",
+      "no true refractive heat haze",
+      "not full environment polish"
+    ]
+  },
+  "static": {
+    "nativeModelProofSha256": "a791e6d7d63321f5a219f5e6c9bbaa7c2a7d221ac3a49d0eae5f3b5483e87e69",
+    "sceneProofSha256": "6f9f221a24d621734d8b1fda406c67ddcf4456b38f08f75ad36847e21b115150",
+    "materialProofSha256": "30375c4eb446751c99c673303a458ec0e308b530d1f414f12283e779e6cc1cef",
+    "geometryClipnodesLightmapsAllExact": true
+  }
+}

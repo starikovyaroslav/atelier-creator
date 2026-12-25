@@ -1,0 +1,28 @@
+{
+  "oldSha256": "a21d4582ea4dc828f83ed7db6a48016c6dfd47ec5c50e454ee9f928997cf5a53",
+  "newSha256": "a782eff0d353786cd5df653e4e7bc9942c286fe8fb102cb714b681eb47a8ef22",
+  "changedLumps": [
+    2
+  ],
+  "unchangedLumps": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "changedTextures": [
+    "AR_ROCK",
+    "AR_SAND"
+  ],
+  "exactCollisionAndLightmaps": true
+}

@@ -1,0 +1,217 @@
+{
+  "status": "pass",
+  "history": [
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "water",
+      "action": "take-water"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "guide",
+      "action": "hear-guide"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "shelter",
+      "action": "route-short"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "lookout",
+      "action": "observe-worm"
+    },
+    {
+      "type": "scene-complete",
+      "id": "shai-hulud",
+      "mode": "skip"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "station",
+      "action": "water-expedition"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "exit",
+      "action": "finish"
+    }
+  ],
+  "visits": [
+    {
+      "id": "water",
+      "label": "Получить две меры воды",
+      "pose": [
+        -466.66,
+        -1018.66,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "water",
+        "action": "take-water"
+      }
+    },
+    {
+      "id": "guide",
+      "label": "Выслушать проводника",
+      "pose": [
+        458.47,
+        -981.53,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "guide",
+        "action": "hear-guide"
+      }
+    },
+    {
+      "id": "shelter",
+      "label": "Выбрать прямой переход, потратив меру воды",
+      "pose": [
+        -654.56,
+        -367.66,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "shelter",
+        "action": "route-short"
+      }
+    },
+    {
+      "id": "lookout",
+      "label": "Наблюдать Шай-Хулуда с каменного уступа",
+      "pose": [
+        8.97,
+        183,
+        36.03,
+        0,
+        95.56,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "lookout",
+        "action": "observe-worm"
+      }
+    },
+    {
+      "id": "station",
+      "label": "Оставить резерв экспедиции",
+      "pose": [
+        635.12,
+        357.66,
+        36.03,
+        0,
+        95.56,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "station",
+        "action": "water-expedition"
+      }
+    },
+    {
+      "id": "exit",
+      "label": "Покинуть котловину",
+      "pose": [
+        -1088.81,
+        794.31,
+        36.03,
+        0,
+        89.57,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "exit",
+        "action": "finish"
+      }
+    }
+  ],
+  "sceneProof": {
+    "segments": 3,
+    "samples": 166,
+    "dust": true,
+    "perf": "120,18.59,34.00",
+    "canvas": [
+      720,
+      480
+    ],
+    "airMax": 0
+  },
+  "resources": [
+    {
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "323608"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "323608"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "323608"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

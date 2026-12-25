@@ -1,0 +1,17 @@
+{
+  "status": "static-scene-pass",
+  "boundsMarginMeters": 1.4797299125600851,
+  "closestNativeSandCoordinateMeters": 30.479729912560085,
+  "visible": 12,
+  "contact": 5,
+  "headHeight": 19.21964082187722,
+  "peakMouthDot": 0.8999869698691225,
+  "readableMouthSamples": 53,
+  "readableDurationSeconds": 1.3250000000000002,
+  "centerSpacing": [
+    4.181502736480028,
+    4.249986362228898
+  ],
+  "edges": 3303,
+  "durationMs": 15500
+}

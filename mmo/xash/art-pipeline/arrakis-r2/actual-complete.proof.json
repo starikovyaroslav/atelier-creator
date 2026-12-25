@@ -1,0 +1,202 @@
+{
+  "status": "pass",
+  "history": [
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "water",
+      "action": "take-water"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "guide",
+      "action": "hear-guide"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "shelter",
+      "action": "route-shade"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "lookout",
+      "action": "observe-worm"
+    },
+    {
+      "type": "scene-complete",
+      "id": "shai-hulud",
+      "mode": "complete"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "station",
+      "action": "water-community"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "exit",
+      "action": "finish"
+    }
+  ],
+  "visits": [
+    {
+      "id": "water",
+      "label": "Получить две меры воды",
+      "pose": [
+        -473.31,
+        -990.12,
+        36.03,
+        0,
+        76.87,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "water",
+        "action": "take-water"
+      }
+    },
+    {
+      "id": "guide",
+      "label": "Выслушать проводника",
+      "pose": [
+        460.75,
+        -971.06,
+        36.03,
+        0,
+        76.87,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "guide",
+        "action": "hear-guide"
+      }
+    },
+    {
+      "id": "shelter",
+      "label": "Идти по камню и выбрать тень",
+      "pose": [
+        -633.22,
+        -346.69,
+        36.03,
+        0,
+        96.38,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "shelter",
+        "action": "route-shade"
+      }
+    },
+    {
+      "id": "lookout",
+      "label": "Наблюдать Шай-Хулуда с каменного уступа",
+      "pose": [
+        21.75,
+        190.59,
+        36.03,
+        0,
+        107.92,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "lookout",
+        "action": "observe-worm"
+      }
+    },
+    {
+      "id": "station",
+      "label": "Передать резерв общине",
+      "pose": [
+        656.47,
+        372.47,
+        36.03,
+        0,
+        99.31,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "station",
+        "action": "water-community"
+      }
+    },
+    {
+      "id": "exit",
+      "label": "Покинуть котловину",
+      "pose": [
+        -1085.12,
+        823.22,
+        36.03,
+        0,
+        86.69,
+        1
+      ],
+      "action": {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "exit",
+        "action": "finish"
+      }
+    }
+  ],
+  "sceneProof": {
+    "segments": 12,
+    "samples": 526,
+    "dust": true,
+    "perf": "120,36.96,67.00",
+    "canvas": [
+      720,
+      480
+    ],
+    "airMax": 36
+  },
+  "resources": [
+    {
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "323608"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "323608"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

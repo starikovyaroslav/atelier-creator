@@ -1,0 +1,19 @@
+{
+  "detailBrushes": 254,
+  "byMaterial": {
+    "AR_TRIM": 75,
+    "AR_COPPER": 89,
+    "AR_SIGN_WATER": 1,
+    "AR_LAMP": 6,
+    "AR_SIGN_SHADE": 1,
+    "AR_SIGN_STATION": 1,
+    "AR_GRATE": 10,
+    "AR_DARK": 3,
+    "AR_FABRIC": 3,
+    "AR_SIGN_EXIT": 1,
+    "AR_ROCK": 64
+  },
+  "exactOriginalWorldPhysicalBrushes": 141,
+  "lights": 8,
+  "spots": 4
+}

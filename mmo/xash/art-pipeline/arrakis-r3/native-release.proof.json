@@ -1,0 +1,130 @@
+{
+  "status": "fresh-native-complete-route-pass-environment-narrow-art-accepted",
+  "baseSourceCommit": "6bf1d40e16b069463be60dd4c0fe191b2d3a9d08",
+  "baseManifestSha256": "c10b4f02377dcd96d2e66edb07c64a702a707282a65ceca1799000bc5e518c83",
+  "candidateManifestSha256": "5f94ee352831e7c75bbeb099393907a1b1b0fb82aa614663e01f6e19fb6db13c",
+  "runtimeSha256": "e451b8ea9d4d9a7a3a875b51cca5ebd0cb7cce213e3bcb29a9ac5c0c66e2fe7f",
+  "bspSha256": "5516a378ad47c1ccf593c0ac3a846a63ac538312f2e4be8a1e471ffb533f0d91",
+  "wormManifestSha256": "a04adcd5f2dab68bc54ea00e96b41049870af870aa363092468eee06155457bc",
+  "changedPaths": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp",
+    "xash/worlds/arrakis/basin/materials/AR_COPPER.tga",
+    "xash/worlds/arrakis/basin/materials/AR_COPPER_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_DARK.tga",
+    "xash/worlds/arrakis/basin/materials/AR_DARK_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_PLASTER.tga",
+    "xash/worlds/arrakis/basin/materials/AR_PLASTER_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK.tga",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND_normal.tga",
+    "xash/worlds/arrakis/basin/materials/SKY.tga",
+    "xash/worlds/arrakis/basin/materials/SKY_normal.tga",
+    "xash/worlds/arrakis/basin/materials/manifest.json",
+    "xash/worlds/arrakis/basin/sky/arrakisbk.tga",
+    "xash/worlds/arrakis/basin/sky/arrakisdn.tga",
+    "xash/worlds/arrakis/basin/sky/arrakisft.tga",
+    "xash/worlds/arrakis/basin/sky/arrakislf.tga",
+    "xash/worlds/arrakis/basin/sky/arrakisrt.tga",
+    "xash/worlds/arrakis/basin/sky/arrakisup.tga"
+  ],
+  "addedPaths": [
+    "xash/worlds/arrakis/basin/materials/AR_FABRIC.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FABRIC_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FLOOR.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FLOOR_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_GRATE.tga",
+    "xash/worlds/arrakis/basin/materials/AR_GRATE_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_LAMP.tga",
+    "xash/worlds/arrakis/basin/materials/AR_LAMP_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SIGN_EXIT.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SIGN_EXIT_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SIGN_SHADE.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SIGN_SHADE_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SIGN_STATION.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SIGN_STATION_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SIGN_WATER.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SIGN_WATER_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_TRIM.tga",
+    "xash/worlds/arrakis/basin/materials/AR_TRIM_normal.tga"
+  ],
+  "nativeActual": {
+    "status": "pass",
+    "actions": 6,
+    "mode": "complete",
+    "route": "shade",
+    "decision": "community",
+    "finalWater": 1,
+    "exactReload": true,
+    "freshRootEntry": true,
+    "sceneProof": {
+      "segments": 12,
+      "samples": 465,
+      "dust": true,
+      "perf": "120,42.24,82.00",
+      "canvas": [
+        720,
+        480
+      ],
+      "airMax": 36
+    },
+    "reportSha256": "e7cd1616491c0b16eb713f9f431c4aaa875450d842f2a4e707974583219992cc",
+    "skyNativeFetches": {
+      "bk": 2,
+      "dn": 2,
+      "ft": 2,
+      "lf": 2,
+      "rt": 2,
+      "up": 2
+    },
+    "errors": [],
+    "external": [],
+    "sockets": 0
+  },
+  "priorSkipRegression": {
+    "status": "prior-V33-actual-pass-artifact-comparison-only",
+    "mode": "skip/reduced-motion",
+    "actions": 6,
+    "finalWater": 1,
+    "reportSha256": "aabe95627b95f77abddd7b59622b13dda331b39497b00dbd3496fc4d4bb94fc4",
+    "exactFunctionalModuleSha256": {
+      "arrakis-layout.json": "d0b4f613e87db2dda0da1cd728ac87dcf40f451cec6695b828230cfe392cd6a4",
+      "arrakis-state.mjs": "9ff05a52c81abcecf70e831c432ee02edc82ad63e68b83442af316f12c0c5c6f",
+      "arrakis-runtime.mjs": "cf312264d5996a11f4e1245cb4f4f293c0a416c7bc65cda10477200a733c59e2",
+      "arrakis-worm-scene.mjs": "0ea0bbe06c7611da5b67c14c0a377ec350e061074ddcb29a7fe83724e9f6adab",
+      "arrakis-air.mjs": "5be76ced1f68faec2b8a2362e712c102f2b8096e94ad37c4738e47464e3feed3"
+    },
+    "notR3Actual": true
+  },
+  "static": {
+    "proofSha256": "e40f99fbf34dfec04365a78bf18fc38767daa4bc188200b04109a924abd46145",
+    "gridSamples": 842160,
+    "denseRouteSamples": 172920,
+    "sceneCrestRaySamples": 22853,
+    "differences": 0,
+    "physicalPlaneStringsExact": 766,
+    "detailBrushes": 254
+  },
+  "art": {
+    "status": "narrow-native-environment-and-creature-visibility-accepted",
+    "actualFrames": {
+      "arrakis-entry.png": "dec1cf1a19d596062c67a3ab2f50a3a0f6b5002146880fef9a0beb042945e203",
+      "art-water-pavilion.png": "a58b14ccd16f57b67538002d5fdd2163efb733fca331058a12f31c878373c07c",
+      "art-shade-pavilion.png": "0a9f1e74d0137d7ed028e86cca939066a3b4cc25af009cfabc438e61662bd450",
+      "art-condenser-pavilion.png": "503ced55233eef5f23ffbb1ec760817df458e4fd3188af86cef12a349bddd4f0",
+      "art-monumental-exit.png": "a453304ed557050eb678d791bc8bba2e90cfd0e8028398504bb23ba711798673",
+      "shai-hulud-front.png": "5535ca719dce0ae6f03ad7354591ca9254291b53e0a581b8323f68a6b4ceec38",
+      "shai-hulud-crest.png": "86bc0c8324ae68412542ecfa8ac1934fc74c31e6cfb86d7a911fab07a08c4432",
+      "shai-hulud-dive.png": "68c2674e0fc35b81f8a1f1074c03de76ed38c3e9958ee25c23fd336533bf1047"
+    },
+    "frontSceneObservedMs": 5616,
+    "limits": [
+      "sparse macro environment and old Arrakis NPCs remain",
+      "some flank rock detail intersections and primitive checker vent panels",
+      "not AAA/full environment polish",
+      "no real-time dynamic normal-map or refraction claim"
+    ]
+  }
+}

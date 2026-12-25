@@ -1,0 +1,23 @@
+{
+  "status": "isolated-six-visual-skins-ready",
+  "actual": "pending",
+  "physicalFiles": 499,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js"
+  ],
+  "added": [
+    "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_00.mdl",
+    "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_01.mdl",
+    "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_02.mdl",
+    "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_03.mdl",
+    "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_04.mdl",
+    "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_05.mdl",
+    "xash/worlds/arrakis/basin/rocks/manifest.json"
+  ],
+  "manifestSha256": "941600b1305d66fe97b50178a32c29f6e9efcfc8587a1e4c683547d756df9331",
+  "runtimeSha256": "894a58147f53caf4189e79bdc0e5ccc57aa327f6650a05d584c09341bbe08409",
+  "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+  "modelsManifestSha256": "dc703d76cafa98277b5d99e2d0bfddd5aab88b0ef71ecf3d5914e6f037c868a9"
+}

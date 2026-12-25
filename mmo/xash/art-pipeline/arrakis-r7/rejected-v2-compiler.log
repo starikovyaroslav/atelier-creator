@@ -1,0 +1,58 @@
+hlbsp v3.4 VL34 linux (Dec 25 2026)
+Zoner's Half-Life Compilation Tools -- Custom Build
+Based on code modifications by Sean 'Zoner' Cavanaugh
+Based on Valve's version, modified with permission.
+Submit detailed bug reports to (vluzacn@163.com)
+-----  BEGIN  hlbsp -----
+Command line: /workspace/scratch/995cb930e2b8/clerk-rigid-next/stair-r1/vhltools/bin/hlbsp -threads 2 arrakis_basin.map 
+Arguments: -threads 2 arrakis_basin.map 
+
+Current hlbsp Settings
+Name               |  Setting  |  Default
+-------------------|-----------|-------------------------
+threads             [       9 ] [  Varies ]
+verbose             [     off ] [     off ]
+log                 [      on ] [      on ]
+developer           [       0 ] [       0 ]
+chart               [     off ] [     off ]
+estimate            [      on ] [      on ]
+max texture memory  [ 33554432 ] [ 33554432 ]
+priority            [  Normal ] [  Normal ]
+
+noclip              [     off ] [     off ]
+nofill              [     off ] [     off ]
+noinsidefill        [     off ] [     off ]
+noopt               [     off ] [     off ]
+no clipnode merging [     off ] [     off ]
+null tex. stripping [      on ] [      on ]
+notjunc             [     off ] [     off ]
+nobrink             [     off ] [     off ]
+subdivide size      [     240 ] [     240 ] (Min 64) (Max 512)
+max node size       [    1024 ] [    1024 ] (Min 64) (Max 65536)
+remove hull 2       [     off ] [     off ]
+
+
+SolidBSP [hull 0] 500...1000...1500...Warning: Ambiguous leafnode content ( EMPTY and SOLID ) at (1277,-743,0)-(1298,-723,31) in hull 0 of model 0 (entity: classname "worldspawn", origin "", targetname "")
+2000...2500...3000...3500...4000...4500...5000...5418 (0.57 seconds)
+BSP generation successful, writing portal file 'arrakis_basin.prt'
+SolidBSP [hull 1] Warning: Ambiguous leafnode content ( EMPTY and SOLID ) at (1212,691,64)-(1222,694,80) in hull 1 of model 0 (entity: classname "worldspawn", origin "", targetname "")
+500...Warning: Ambiguous leafnode content ( EMPTY and SOLID ) at (1318,-715,36)-(1339,-701,85) in hull 1 of model 0 (entity: classname "worldspawn", origin "", targetname "")
+1000...1042 (0.09 seconds)
+SolidBSP [hull 2] Warning: Ambiguous leafnode content ( EMPTY and SOLID ) at (1196,707,60)-(1206,710,76) in hull 2 of model 0 (entity: classname "worldspawn", origin "", targetname "")
+Warning: Ambiguous leafnode content ( EMPTY and SOLID ) at (1263,-875,79)-(1273,-698,80) in hull 2 of model 0 (entity: classname "worldspawn", origin "", targetname "")
+500...1000...1066 (0.10 seconds)
+SolidBSP [hull 3] Warning: Ambiguous leafnode content ( EMPTY and SOLID ) at (1212,691,46)-(1222,694,62) in hull 3 of model 0 (entity: classname "worldspawn", origin "", targetname "")
+500...Warning: Ambiguous leafnode content ( EMPTY and SOLID ) at (1318,-715,18)-(1339,-701,67) in hull 3 of model 0 (entity: classname "worldspawn", origin "", targetname "")
+1000...1087 (0.09 seconds)
+Reduced 3082 clipnodes to 2944
+Reduced 73 texinfos to 67
+Reduced 20 texdatas to 20 (2366404 bytes to 2366404)
+Reduced 11634 planes to 3841
+FixBrinks:
+Increased 2944 clipnodes to 2989.
+1.38 seconds elapsed
+
+-----   END   hlbsp -----
+
+
+

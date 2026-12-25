@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/995cb930e2b8/arrakis-r7/source/check_r7_native.py", line 89, in <module>
+    assert all(x['diff']==0 for x in solid),solid
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [{'region': 0, 'samples': 127072, 'planeBoundaryExcluded': 122, 'diff': 8387, 'examples': [[-1474, -868, 2], [-1474, -868, 7], [-1474, -863, 2]]}, {'region': 1, 'samples': 171392, 'planeBoundaryExcluded': 172, 'diff': 12907, 'examples': [[-1461, -179, 2], [-1461, -179, 7], [-1456, -189, 2]]}, {'region': 2, 'samples': 171386, 'planeBoundaryExcluded': 178, 'diff': 12594, 'examples': [[-1474, 500, 2], [-1474, 500, 7], [-1474, 500, 12]]}, {'region': 3, 'samples': 127058, 'planeBoundaryExcluded': 136, 'diff': 8397, 'examples': [[1226, -796, 2], [1226, -796, 7], [1226, -791, 2]]}, {'region': 4, 'samples': 171419, 'planeBoundaryExcluded': 145, 'diff': 13150, 'examples': [[1203, -35, 2], [1203, -35, 7], [1208, -45, 2]]}, {'region': 5, 'samples': 218422, 'planeBoundaryExcluded': 238, 'diff': 17887, 'examples': [[1149, 608, 2], [1149, 608, 7], [1149, 608, 12]]}]

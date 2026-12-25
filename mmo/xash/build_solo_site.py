@@ -126,6 +126,11 @@ if args.include_campaign_worlds:
     put(guide/'manifest.json','xash/worlds/arrakis/basin/cast/manifest.json')
     for entry,source in zip(cast['models'],[surveyor,waterkeeper,guide]):
         put(source/entry['file'],'xash/worlds/arrakis/basin/cast/'+entry['file'])
+    rocks=XASH/'art-pipeline/arrakis-r7/rocks'
+    m=json.loads((rocks/'manifest.json').read_text())
+    assert m['version']==1 and not m['prototype'] and [e['slot'] for e in m['entries']]==list(range(32,38))
+    put(rocks/'manifest.json','xash/worlds/arrakis/basin/rocks/manifest.json')
+    for e in m['entries']:put(rocks/e['file'],'xash/worlds/arrakis/basin/rocks/'+e['file'])
     for f in sorted((XASH/'licenses').iterdir()):
         if f.is_file():put(f,'licenses/'+f.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'

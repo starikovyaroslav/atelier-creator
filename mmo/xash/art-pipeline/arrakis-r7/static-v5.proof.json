@@ -1,0 +1,1083 @@
+{
+  "status": "pass",
+  "oldBsp": "6d76aa6405dd5c00946534b28feac1f4f7c5a0e8535156ad3b752bdf2e815a57",
+  "newBsp": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+  "sourceOtherBytesExact": true,
+  "nativeEntitiesAndTexturesBytesExact": true,
+  "regions": [
+    {
+      "id": 0,
+      "centerMeters": [
+        -38,
+        24
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          -40.5,
+          0,
+          21
+        ],
+        [
+          -35.5,
+          4,
+          27
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          -1442.9999999999998,
+          -949.0,
+          0.0
+        ],
+        [
+          -1294.0,
+          -774.0,
+          125.37739845840417
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              -1442.9999999999998,
+              -949.0,
+              0.0
+            ],
+            [
+              -1294.0,
+              -774.0,
+              125.37739845840417
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          -1494,
+          -1008,
+          -72
+        ],
+        [
+          -1242,
+          -720,
+          216
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "centerMeters": [
+        -37,
+        5
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          -40.0,
+          0,
+          2
+        ],
+        [
+          -34.0,
+          5,
+          8
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          -1434.9999999999998,
+          -265.0,
+          -7.105427357601002e-15
+        ],
+        [
+          -1241.0,
+          -81.00000000000003,
+          155.90823039282387
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              -1434.9999999999998,
+              -265.0,
+              -7.105427357601002e-15
+            ],
+            [
+              -1241.0,
+              -81.00000000000003,
+              155.90823039282387
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          -1476,
+          -324,
+          -72
+        ],
+        [
+          -1188,
+          -36,
+          252
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "centerMeters": [
+        -38,
+        -14
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          -40.5,
+          0,
+          -17
+        ],
+        [
+          -35.5,
+          6,
+          -11
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          -1436.0,
+          421.0,
+          -1.4210854715202004e-14
+        ],
+        [
+          -1294.0,
+          591.0,
+          193.13228802958628
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              -1436.0,
+              421.0,
+              -1.4210854715202004e-14
+            ],
+            [
+              -1294.0,
+              591.0,
+              193.13228802958628
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          -1494,
+          360,
+          -72
+        ],
+        [
+          -1242,
+          648,
+          288
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "centerMeters": [
+        37,
+        22
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          34.5,
+          0,
+          19
+        ],
+        [
+          39.5,
+          4,
+          25
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          1254.0,
+          -892.0000000000001,
+          -7.105427357601002e-15
+        ],
+        [
+          1406.0,
+          -689.0,
+          128.9938908217417
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              1254.0,
+              -892.0000000000001,
+              -7.105427357601002e-15
+            ],
+            [
+              1406.0,
+              -689.0,
+              128.9938908217417
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          1206,
+          -936,
+          -72
+        ],
+        [
+          1458,
+          -648,
+          216
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "centerMeters": [
+        37,
+        1
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          34.0,
+          0,
+          -2
+        ],
+        [
+          40.0,
+          5,
+          4
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          1251.0,
+          -133.00000000000003,
+          -1.4210854715202004e-14
+        ],
+        [
+          1423.0000000000002,
+          47.00000000000005,
+          161.27499662819355
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 18,
+          "nativeBounds": [
+            [
+              1251.0,
+              -133.00000000000003,
+              -1.4210854715202004e-14
+            ],
+            [
+              1423.0000000000002,
+              47.00000000000005,
+              161.27499662819355
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          1188,
+          -180,
+          -72
+        ],
+        [
+          1476,
+          108,
+          252
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "centerMeters": [
+        36,
+        -17
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          32.5,
+          0,
+          -20
+        ],
+        [
+          39.5,
+          6,
+          -14
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          1191.0,
+          530.9999999999999,
+          -1.4210854715202004e-14
+        ],
+        [
+          1393.0,
+          697.0,
+          182.934535607043
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              1191.0,
+              530.9999999999999,
+              -1.4210854715202004e-14
+            ],
+            [
+              1393.0,
+              697.0,
+              182.934535607043
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          1134,
+          468,
+          -72
+        ],
+        [
+          1458,
+          756,
+          288
+        ]
+      ]
+    }
+  ],
+  "globalGrid": [
+    {
+      "hull": 0,
+      "samples": 280720,
+      "diff": 1424,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "hull": 1,
+      "samples": 280720,
+      "diff": 1425,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "samples": 280720,
+      "diff": 1618,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "samples": 280720,
+      "diff": 1720,
+      "outside": 0,
+      "examples": []
+    }
+  ],
+  "denseLocal": [
+    {
+      "region": 0,
+      "hull": 0,
+      "samples": 105105,
+      "diff": 9716,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 0,
+      "hull": 1,
+      "samples": 105105,
+      "diff": 10896,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 0,
+      "hull": 2,
+      "samples": 105105,
+      "diff": 14265,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 0,
+      "hull": 3,
+      "samples": 105105,
+      "diff": 10896,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 1,
+      "hull": 0,
+      "samples": 136125,
+      "diff": 14770,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 1,
+      "hull": 1,
+      "samples": 136125,
+      "diff": 16274,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 1,
+      "hull": 2,
+      "samples": 136125,
+      "diff": 19188,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 1,
+      "hull": 3,
+      "samples": 136125,
+      "diff": 16274,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 2,
+      "hull": 0,
+      "samples": 137445,
+      "diff": 15895,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 2,
+      "hull": 1,
+      "samples": 137445,
+      "diff": 17965,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 2,
+      "hull": 2,
+      "samples": 137445,
+      "diff": 22580,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 2,
+      "hull": 3,
+      "samples": 137445,
+      "diff": 17965,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 3,
+      "hull": 0,
+      "samples": 105105,
+      "diff": 9776,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 3,
+      "hull": 1,
+      "samples": 105105,
+      "diff": 10776,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 3,
+      "hull": 2,
+      "samples": 105105,
+      "diff": 13643,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 3,
+      "hull": 3,
+      "samples": 105105,
+      "diff": 10776,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 4,
+      "hull": 0,
+      "samples": 136125,
+      "diff": 15534,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 4,
+      "hull": 1,
+      "samples": 136125,
+      "diff": 17058,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 4,
+      "hull": 2,
+      "samples": 136125,
+      "diff": 19921,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 4,
+      "hull": 3,
+      "samples": 136125,
+      "diff": 17058,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 5,
+      "hull": 0,
+      "samples": 171105,
+      "diff": 21170,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 5,
+      "hull": 1,
+      "samples": 171105,
+      "diff": 23978,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 5,
+      "hull": 2,
+      "samples": 171105,
+      "diff": 29517,
+      "outside": 0,
+      "examples": []
+    },
+    {
+      "region": 5,
+      "hull": 3,
+      "samples": 171105,
+      "diff": 23978,
+      "outside": 0,
+      "examples": []
+    }
+  ],
+  "perimeterLoops": [
+    {
+      "region": 0,
+      "waypoints": [
+        [
+          -41.8,
+          19.7
+        ],
+        [
+          -34.2,
+          19.7
+        ],
+        [
+          -34.2,
+          28.3
+        ],
+        [
+          -41.8,
+          28.3
+        ],
+        [
+          -41.8,
+          19.7
+        ]
+      ],
+      "samples": 17580,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "region": 1,
+      "waypoints": [
+        [
+          -41.3,
+          0.7000000000000002
+        ],
+        [
+          -32.7,
+          0.7000000000000002
+        ],
+        [
+          -32.7,
+          9.3
+        ],
+        [
+          -41.3,
+          9.3
+        ],
+        [
+          -41.3,
+          0.7000000000000002
+        ]
+      ],
+      "samples": 18660,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "region": 2,
+      "waypoints": [
+        [
+          -41.8,
+          -18.3
+        ],
+        [
+          -34.2,
+          -18.3
+        ],
+        [
+          -34.2,
+          -9.7
+        ],
+        [
+          -41.8,
+          -9.7
+        ],
+        [
+          -41.8,
+          -18.3
+        ]
+      ],
+      "samples": 17580,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "region": 3,
+      "waypoints": [
+        [
+          33.2,
+          17.7
+        ],
+        [
+          40.8,
+          17.7
+        ],
+        [
+          40.8,
+          26.3
+        ],
+        [
+          33.2,
+          26.3
+        ],
+        [
+          33.2,
+          17.7
+        ]
+      ],
+      "samples": 17580,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "region": 4,
+      "waypoints": [
+        [
+          32.7,
+          -3.3
+        ],
+        [
+          41.3,
+          -3.3
+        ],
+        [
+          41.3,
+          5.3
+        ],
+        [
+          32.7,
+          5.3
+        ],
+        [
+          32.7,
+          -3.3
+        ]
+      ],
+      "samples": 18660,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "region": 5,
+      "waypoints": [
+        [
+          31.2,
+          -21.3
+        ],
+        [
+          40.8,
+          -21.3
+        ],
+        [
+          40.8,
+          -12.7
+        ],
+        [
+          31.2,
+          -12.7
+        ],
+        [
+          31.2,
+          -21.3
+        ]
+      ],
+      "samples": 19740,
+      "blocked": 0,
+      "unsupported": 0
+    }
+  ],
+  "coreRoutes": [
+    {
+      "route": "main",
+      "samples": 129690,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "route": "shade",
+      "samples": 36315,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "route": "direct",
+      "samples": 25515,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    }
+  ],
+  "visibleSourceVsNativeSolid": [
+    {
+      "region": 0,
+      "samples": 127051,
+      "planeBoundaryExcluded": 143,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "region": 1,
+      "samples": 171388,
+      "planeBoundaryExcluded": 176,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "region": 2,
+      "samples": 171359,
+      "planeBoundaryExcluded": 205,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "region": 3,
+      "samples": 127054,
+      "planeBoundaryExcluded": 140,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "region": 4,
+      "samples": 171367,
+      "planeBoundaryExcluded": 197,
+      "diff": 0,
+      "examples": []
+    },
+    {
+      "region": 5,
+      "samples": 218420,
+      "planeBoundaryExcluded": 240,
+      "diff": 0,
+      "examples": []
+    }
+  ],
+  "expandedNativeCollision": [
+    {
+      "region": 0,
+      "hull": 1,
+      "visualInteriorSamples": 13721,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 30718,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 79948,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 0,
+      "hull": 2,
+      "visualInteriorSamples": 13721,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 44110,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 71101,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 0,
+      "hull": 3,
+      "visualInteriorSamples": 13721,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 26271,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 91284,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 1,
+      "hull": 1,
+      "visualInteriorSamples": 20649,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 42958,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 110105,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 1,
+      "hull": 2,
+      "visualInteriorSamples": 20649,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 60934,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 97189,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 1,
+      "hull": 3,
+      "visualInteriorSamples": 20649,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 37566,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 122940,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 2,
+      "hull": 1,
+      "visualInteriorSamples": 18344,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 38506,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 114896,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 2,
+      "hull": 2,
+      "visualInteriorSamples": 18344,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 57322,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 100398,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 2,
+      "hull": 3,
+      "visualInteriorSamples": 18344,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 34463,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 126205,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 3,
+      "hull": 1,
+      "visualInteriorSamples": 13703,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 31875,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 79062,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 3,
+      "hull": 2,
+      "visualInteriorSamples": 13703,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 46622,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 69057,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 3,
+      "hull": 3,
+      "visualInteriorSamples": 13703,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 27320,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 90316,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 4,
+      "hull": 1,
+      "visualInteriorSamples": 19491,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 40677,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 111080,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 4,
+      "hull": 2,
+      "visualInteriorSamples": 19491,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 58649,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 98089,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 4,
+      "hull": 3,
+      "visualInteriorSamples": 19491,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 35931,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 124003,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 5,
+      "hull": 1,
+      "visualInteriorSamples": 27333,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 52124,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 144385,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 5,
+      "hull": 2,
+      "visualInteriorSamples": 27333,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 72952,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 129066,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    },
+    {
+      "region": 5,
+      "hull": 3,
+      "visualInteriorSamples": 27333,
+      "visualInteriorFalseNegative": 0,
+      "expandedInteriorSamples": 46675,
+      "expandedFalseNegative": 0,
+      "expandedExteriorSamples": 158805,
+      "expandedFalsePositive": 0,
+      "ghostExamples": [],
+      "missingExamples": [],
+      "extraExamples": []
+    }
+  ],
+  "faces": 5675,
+  "lightmapBytes": 415590,
+  "planes": 2157,
+  "nodes": 3287,
+  "clipnodes": 1444
+}

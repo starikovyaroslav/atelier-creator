@@ -1,0 +1,517 @@
+{
+  "detailBrushes": 590,
+  "priorDetailBrushes": 428,
+  "newDetailBrushes": 174,
+  "newDetailByMaterial": {
+    "AR_CERAMIC": 16,
+    "AR_DARK": 10,
+    "AR_COPPER": 40,
+    "AR_TRIM": 56,
+    "AR_BOLT": 14,
+    "AR_SERVICE": 4,
+    "AR_CARVE": 16,
+    "AR_FABRIC_O": 18
+  },
+  "newDetailByScope": {
+    "water ceramic cartridges": 6,
+    "water ceramic collars": 12,
+    "water roof pipes": 6,
+    "water wall anchor": 6,
+    "water roof circuit": 2,
+    "water ceiling suspension": 4,
+    "water station panel": 2,
+    "water panel edge": 4,
+    "shade textile sag": 18,
+    "shade tie anchor": 6,
+    "shade cord collar": 12,
+    "shade hem seam": 36,
+    "condenser fin backing": 2,
+    "condenser cool fins": 18,
+    "condenser fin frame": 4,
+    "condenser upper hose": 4,
+    "departure carved stone band": 2,
+    "departure carved glyph relief": 10,
+    "departure carved chevrons": 10,
+    "departure carved header": 2,
+    "departure visible stone fastener": 8
+  },
+  "exactOriginalWorldPhysicalBrushes": 141,
+  "lights": 8,
+  "spots": 4,
+  "nativeTextureDimensions": {
+    "AR_SAND": 512,
+    "AR_FLOOR": 512,
+    "AR_ROCK": 512,
+    "AR_PLASTER": 512,
+    "AR_COPPER": 256,
+    "AR_DARK": 256,
+    "AR_TRIM": 256,
+    "AR_FABRIC": 256,
+    "AR_GRATE": 128,
+    "AR_LAMP": 128,
+    "SKY": 128,
+    "AR_CERAMIC": 256,
+    "AR_FABRIC_O": 256,
+    "AR_SERVICE": 256,
+    "AR_CARVE": 256,
+    "AR_BOLT": 128,
+    "AR_SIGN_WATER": [
+      256,
+      128
+    ],
+    "AR_SIGN_SHADE": [
+      256,
+      128
+    ],
+    "AR_SIGN_STATION": [
+      256,
+      128
+    ],
+    "AR_SIGN_EXIT": [
+      256,
+      128
+    ]
+  },
+  "sourceAssetsSHA256": "e1427a4576f001ea2bc232c79ad2cb93c071d728784707374e5982965355d78f",
+  "scope": "R7: six accessible flank clusters replace 18 exact stepped physical brushes with 6 original eroded convex physical brushes and remove 48 exact old noclip ghost skirts; exact all other physical/detail/material/light/layout",
+  "newMacroBrushes": 210,
+  "macroRegions": [
+    {
+      "region": "distant asymmetric dune ridge",
+      "material": "AR_SAND",
+      "triangles": 114,
+      "points": 80,
+      "worldBounds": [
+        [
+          -44.5,
+          44.5
+        ],
+        [
+          -61.791339280486504,
+          -58.07639245373941
+        ],
+        [
+          0.1075,
+          14.6
+        ]
+      ]
+    },
+    {
+      "region": "west wind-cut escarpment",
+      "material": "AR_ROCK",
+      "triangles": 48,
+      "points": 36,
+      "worldBounds": [
+        [
+          -44.65,
+          -36.8
+        ],
+        [
+          -57.7,
+          -31.0
+        ],
+        [
+          0.25,
+          11.1
+        ]
+      ]
+    },
+    {
+      "region": "east wind-cut escarpment",
+      "material": "AR_ROCK",
+      "triangles": 48,
+      "points": 36,
+      "worldBounds": [
+        [
+          36.8,
+          44.65
+        ],
+        [
+          -57.7,
+          -31.0
+        ],
+        [
+          0.25,
+          10.8
+        ]
+      ]
+    }
+  ],
+  "replacedOriginalPhysicalBrushes": 18,
+  "newPhysicalBrushes": 6,
+  "removedOldNoClipSkirts": 48,
+  "flankRegions": [
+    {
+      "id": 0,
+      "centerMeters": [
+        -38,
+        24
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          -40.5,
+          0,
+          21
+        ],
+        [
+          -35.5,
+          4,
+          27
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          -1442.9999999999998,
+          -949.0,
+          0.0
+        ],
+        [
+          -1294.0,
+          -774.0,
+          125.37739845840417
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              -1442.9999999999998,
+              -949.0,
+              0.0
+            ],
+            [
+              -1294.0,
+              -774.0,
+              125.37739845840417
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          -1494,
+          -1008,
+          -72
+        ],
+        [
+          -1242,
+          -720,
+          216
+        ]
+      ]
+    },
+    {
+      "id": 1,
+      "centerMeters": [
+        -37,
+        5
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          -40.0,
+          0,
+          2
+        ],
+        [
+          -34.0,
+          5,
+          8
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          -1434.9999999999998,
+          -265.0,
+          -7.105427357601002e-15
+        ],
+        [
+          -1241.0,
+          -81.00000000000003,
+          155.90823039282387
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              -1434.9999999999998,
+              -265.0,
+              -7.105427357601002e-15
+            ],
+            [
+              -1241.0,
+              -81.00000000000003,
+              155.90823039282387
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          -1476,
+          -324,
+          -72
+        ],
+        [
+          -1188,
+          -36,
+          252
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "centerMeters": [
+        -38,
+        -14
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          -40.5,
+          0,
+          -17
+        ],
+        [
+          -35.5,
+          6,
+          -11
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          -1436.0,
+          421.0,
+          -1.4210854715202004e-14
+        ],
+        [
+          -1294.0,
+          591.0,
+          193.13228802958628
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              -1436.0,
+              421.0,
+              -1.4210854715202004e-14
+            ],
+            [
+              -1294.0,
+              591.0,
+              193.13228802958628
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          -1494,
+          360,
+          -72
+        ],
+        [
+          -1242,
+          648,
+          288
+        ]
+      ]
+    },
+    {
+      "id": 3,
+      "centerMeters": [
+        37,
+        22
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          34.5,
+          0,
+          19
+        ],
+        [
+          39.5,
+          4,
+          25
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          1254.0,
+          -892.0000000000001,
+          -7.105427357601002e-15
+        ],
+        [
+          1406.0,
+          -689.0,
+          128.9938908217417
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              1254.0,
+              -892.0000000000001,
+              -7.105427357601002e-15
+            ],
+            [
+              1406.0,
+              -689.0,
+              128.9938908217417
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          1206,
+          -936,
+          -72
+        ],
+        [
+          1458,
+          -648,
+          216
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "centerMeters": [
+        37,
+        1
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          34.0,
+          0,
+          -2
+        ],
+        [
+          40.0,
+          5,
+          4
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          1251.0,
+          -133.00000000000003,
+          -1.4210854715202004e-14
+        ],
+        [
+          1423.0000000000002,
+          47.00000000000005,
+          161.27499662819355
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 18,
+          "nativeBounds": [
+            [
+              1251.0,
+              -133.00000000000003,
+              -1.4210854715202004e-14
+            ],
+            [
+              1423.0000000000002,
+              47.00000000000005,
+              161.27499662819355
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          1188,
+          -180,
+          -72
+        ],
+        [
+          1476,
+          108,
+          252
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "centerMeters": [
+        36,
+        -17
+      ],
+      "oldPhysicalBoundsMeters": [
+        [
+          32.5,
+          0,
+          -20
+        ],
+        [
+          39.5,
+          6,
+          -14
+        ]
+      ],
+      "nativeVisibleBounds": [
+        [
+          1191.0,
+          530.9999999999999,
+          -1.4210854715202004e-14
+        ],
+        [
+          1393.0,
+          697.0,
+          182.934535607043
+        ]
+      ],
+      "physicalBrushes": [
+        {
+          "brush": 0,
+          "planeCount": 12,
+          "vertexCount": 20,
+          "nativeBounds": [
+            [
+              1191.0,
+              530.9999999999999,
+              -1.4210854715202004e-14
+            ],
+            [
+              1393.0,
+              697.0,
+              182.934535607043
+            ]
+          ]
+        }
+      ],
+      "collisionInfluenceNativeBounds": [
+        [
+          1134,
+          468,
+          -72
+        ],
+        [
+          1458,
+          756,
+          288
+        ]
+      ]
+    }
+  ]
+}

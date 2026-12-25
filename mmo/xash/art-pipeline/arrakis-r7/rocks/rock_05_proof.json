@@ -1,0 +1,90 @@
+{
+  "status": "offline-native-rock-visual-skin-pass",
+  "scope": "Original detailed region-specific native static visual skin over exact proven V5 collision and baked shadow. Actual art pending.",
+  "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+  "sourceTextureSha256": "508418077cd14aa722755fddc5c3cb128084172cf05c25f490e9a332d898303f",
+  "sourcePhotoSha256": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e",
+  "region": 5,
+  "anchorNative": [
+    1296,
+    612,
+    195
+  ],
+  "nativePhysicsBounds": [
+    [
+      1191.0,
+      530.9999999999999,
+      -1.4210854715202004e-14
+    ],
+    [
+      1393.0,
+      697.0,
+      182.934535607043
+    ]
+  ],
+  "skinBoundsNative": [
+    [
+      1184.7066817542873,
+      523.5672405715086,
+      -11.9922718161436
+    ],
+    [
+      1399.8669434211913,
+      702.6449867681866,
+      192.58065246736254
+    ]
+  ],
+  "triangles": 4752,
+  "vertices": 2553,
+  "emittedStripVertices": 14256,
+  "rayCoverage": {
+    "samples": 10426,
+    "minGapNative": 0.5281209772538773,
+    "maxGapNative": 12.24003089648076,
+    "extraOffsetNative": 3.877368291170279,
+    "localCornerRepairGroups": 3
+  },
+  "surfaceInsideNativeCollision": [
+    {
+      "hull": 1,
+      "samples": 21561,
+      "empty": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "samples": 21561,
+      "empty": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "samples": 21561,
+      "empty": 0,
+      "examples": []
+    }
+  ],
+  "modelSha256": "cb5bc490931b6ece3e221cd4b22797d869b8f6958cba4fc98a9ea423bc674a95",
+  "bytes": 1245640,
+  "textureSize": [
+    512,
+    512
+  ],
+  "textureQuadrants": 4,
+  "materialStats": {
+    "triangles": 4752,
+    "parts": 2,
+    "boundsMeters": [
+      [
+        -3.0914810623809093,
+        -2.456465539680317,
+        -5.749785328226212
+      ],
+      [
+        2.88519287281087,
+        2.5179162991162958,
+        -0.06720409812881832
+      ]
+    ]
+  }
+}

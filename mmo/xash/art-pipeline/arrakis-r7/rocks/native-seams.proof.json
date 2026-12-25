@@ -1,0 +1,159 @@
+{
+  "status": "six-exact-native-material-seams-and-draw-budgets-pass",
+  "regions": [
+    {
+      "region": 0,
+      "parts": 2,
+      "emittedPerBodypart": [
+        8352,
+        2784
+      ],
+      "decodedNativeRGBSeamMax": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "poleRGBMax": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modelSha": "b8d3a36e05ff3988f5f9aa08ef47b6fa3425db9c9772e73a9835e2885dc19ca0",
+      "bytes": 1204248
+    },
+    {
+      "region": 1,
+      "parts": 2,
+      "emittedPerBodypart": [
+        8352,
+        2784
+      ],
+      "decodedNativeRGBSeamMax": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "poleRGBMax": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modelSha": "8e97ca4ce1669a7a9c49e7cf981fab358f8eccba865ae8f7ae40669388b144e3",
+      "bytes": 1204248
+    },
+    {
+      "region": 2,
+      "parts": 1,
+      "emittedPerBodypart": [
+        9072
+      ],
+      "decodedNativeRGBSeamMax": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "poleRGBMax": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modelSha": "ef2c496a767094daf51efdc0248a87cfbe310b31d9e5a8ba0e8dd027cca3d6c9",
+      "bytes": 1176596
+    },
+    {
+      "region": 3,
+      "parts": 2,
+      "emittedPerBodypart": [
+        8352,
+        2784
+      ],
+      "decodedNativeRGBSeamMax": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "poleRGBMax": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modelSha": "d9aabe2748efcdbaed31966941a15651831645227cf50d41187b6e9edc90c5f9",
+      "bytes": 1204248
+    },
+    {
+      "region": 4,
+      "parts": 1,
+      "emittedPerBodypart": [
+        9072
+      ],
+      "decodedNativeRGBSeamMax": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "poleRGBMax": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modelSha": "0ea743aa0cc556fe6236b7382574ea133fb9d0891a7bc9501b4a611670b4bcca",
+      "bytes": 1176596
+    },
+    {
+      "region": 5,
+      "parts": 2,
+      "emittedPerBodypart": [
+        7128,
+        7128
+      ],
+      "decodedNativeRGBSeamMax": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "poleRGBMax": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modelSha": "cb5bc490931b6ece3e221cd4b22797d869b8f6958cba4fc98a9ea423bc674a95",
+      "bytes": 1245640
+    }
+  ]
+}

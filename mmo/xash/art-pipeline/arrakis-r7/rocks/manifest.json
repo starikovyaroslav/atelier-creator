@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "prototype": false,
+  "entries": [
+    {
+      "id": "hive_arrakis_r7_rock_00",
+      "file": "hive_arrakis_r7_rock_00.mdl",
+      "slot": 32,
+      "anchorNative": [
+        -1368,
+        -864,
+        138
+      ],
+      "sha256": "b8d3a36e05ff3988f5f9aa08ef47b6fa3425db9c9772e73a9835e2885dc19ca0",
+      "bytes": 1204248,
+      "triangles": 3712,
+      "vertices": 2013,
+      "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+      "region": 0
+    },
+    {
+      "id": "hive_arrakis_r7_rock_01",
+      "file": "hive_arrakis_r7_rock_01.mdl",
+      "slot": 33,
+      "anchorNative": [
+        -1332,
+        -180,
+        168
+      ],
+      "sha256": "8e97ca4ce1669a7a9c49e7cf981fab358f8eccba865ae8f7ae40669388b144e3",
+      "bytes": 1204248,
+      "triangles": 3712,
+      "vertices": 2013,
+      "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+      "region": 1
+    },
+    {
+      "id": "hive_arrakis_r7_rock_02",
+      "file": "hive_arrakis_r7_rock_02.mdl",
+      "slot": 34,
+      "anchorNative": [
+        -1368,
+        504,
+        206
+      ],
+      "sha256": "ef2c496a767094daf51efdc0248a87cfbe310b31d9e5a8ba0e8dd027cca3d6c9",
+      "bytes": 1176596,
+      "triangles": 3024,
+      "vertices": 1651,
+      "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+      "region": 2
+    },
+    {
+      "id": "hive_arrakis_r7_rock_03",
+      "file": "hive_arrakis_r7_rock_03.mdl",
+      "slot": 35,
+      "anchorNative": [
+        1332,
+        -792,
+        141
+      ],
+      "sha256": "d9aabe2748efcdbaed31966941a15651831645227cf50d41187b6e9edc90c5f9",
+      "bytes": 1204248,
+      "triangles": 3712,
+      "vertices": 2013,
+      "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+      "region": 3
+    },
+    {
+      "id": "hive_arrakis_r7_rock_04",
+      "file": "hive_arrakis_r7_rock_04.mdl",
+      "slot": 36,
+      "anchorNative": [
+        1332,
+        -36,
+        174
+      ],
+      "sha256": "0ea743aa0cc556fe6236b7382574ea133fb9d0891a7bc9501b4a611670b4bcca",
+      "bytes": 1176596,
+      "triangles": 3024,
+      "vertices": 1651,
+      "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+      "region": 4
+    },
+    {
+      "id": "hive_arrakis_r7_rock_05",
+      "file": "hive_arrakis_r7_rock_05.mdl",
+      "slot": 37,
+      "anchorNative": [
+        1296,
+        612,
+        195
+      ],
+      "sha256": "cb5bc490931b6ece3e221cd4b22797d869b8f6958cba4fc98a9ea423bc674a95",
+      "bytes": 1245640,
+      "triangles": 4752,
+      "vertices": 2553,
+      "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+      "region": 5
+    }
+  ]
+}

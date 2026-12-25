@@ -1,0 +1,89 @@
+{
+  "status": "offline-native-rock-visual-skin-pass",
+  "scope": "Original detailed region-specific native static visual skin over exact proven V5 collision and baked shadow. Actual art pending.",
+  "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+  "sourceTextureSha256": "508418077cd14aa722755fddc5c3cb128084172cf05c25f490e9a332d898303f",
+  "sourcePhotoSha256": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e",
+  "region": 2,
+  "anchorNative": [
+    -1368,
+    504,
+    206
+  ],
+  "nativePhysicsBounds": [
+    [
+      -1436.0,
+      421.0,
+      -1.4210854715202004e-14
+    ],
+    [
+      -1294.0,
+      591.0,
+      193.13228802958628
+    ]
+  ],
+  "skinBoundsNative": [
+    [
+      -1439.8527838019177,
+      415.16440440444285,
+      -12.200000000000003
+    ],
+    [
+      -1289.115301980159,
+      597.9527075129811,
+      201.02283761706403
+    ]
+  ],
+  "triangles": 3024,
+  "vertices": 1651,
+  "emittedStripVertices": 9072,
+  "rayCoverage": {
+    "samples": 10426,
+    "minGapNative": 0.33523651394916953,
+    "maxGapNative": 12.241702326315718,
+    "extraOffsetNative": 3.9192586806167298
+  },
+  "surfaceInsideNativeCollision": [
+    {
+      "hull": 1,
+      "samples": 13747,
+      "empty": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "samples": 13747,
+      "empty": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "samples": 13747,
+      "empty": 0,
+      "examples": []
+    }
+  ],
+  "modelSha256": "ef2c496a767094daf51efdc0248a87cfbe310b31d9e5a8ba0e8dd027cca3d6c9",
+  "bytes": 1176596,
+  "textureSize": [
+    512,
+    512
+  ],
+  "textureQuadrants": 4,
+  "materialStats": {
+    "triangles": 3024,
+    "parts": 1,
+    "boundsMeters": [
+      [
+        -1.9959106611643795,
+        -2.467655433209921,
+        -6.061111111111111
+      ],
+      [
+        2.1912416116622477,
+        2.609797430916141,
+        -0.13825451063711036
+      ]
+    ]
+  }
+}

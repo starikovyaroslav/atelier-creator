@@ -1,0 +1,19 @@
+{
+  "status": "genuine-native-actual-hold",
+  "bspSha256": "e3ab2c61165f367958aa739b3567e4a11726f496761dd1b94c6a9c535ba9708e",
+  "actualFirstRegion": "physical-contact-stopped",
+  "actualSecondRegionCenterPose": [
+    -1334.03,
+    -177.66,
+    36.03
+  ],
+  "actualError": "AssertionError [ERR_ASSERTION]: crossed physical rock center (ghost?)",
+  "nativeContents": {
+    "0": -2,
+    "1": -1,
+    "2": -1,
+    "3": -1
+  },
+  "meaning": "Native visible hull0 solid -2 but all actual player clip hulls empty -1; genuine foot-level player traversed physical rock center. V4 rejected; no full story or release.",
+  "art": "same actual initial view removes stairs but close taper is a cone; not acceptable as convincing erosion. V5 broad irregular tilted cap with low-plane geometry, full native expanded hull gates required."
+}

@@ -1,0 +1,89 @@
+{
+  "status": "offline-native-rock-visual-skin-pass",
+  "scope": "Original detailed region-specific native static visual skin over exact proven V5 collision and baked shadow. Actual art pending.",
+  "bspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+  "sourceTextureSha256": "508418077cd14aa722755fddc5c3cb128084172cf05c25f490e9a332d898303f",
+  "sourcePhotoSha256": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e",
+  "region": 1,
+  "anchorNative": [
+    -1332,
+    -180,
+    168
+  ],
+  "nativePhysicsBounds": [
+    [
+      -1434.9999999999998,
+      -265.0,
+      -7.105427357601002e-15
+    ],
+    [
+      -1241.0,
+      -81.00000000000003,
+      155.90823039282387
+    ]
+  ],
+  "skinBoundsNative": [
+    [
+      -1439.2411883420277,
+      -270.8177930435275,
+      -11.978491720074743
+    ],
+    [
+      -1236.1627922117211,
+      -75.69889133333008,
+      165.66527842864627
+    ]
+  ],
+  "triangles": 3712,
+  "vertices": 2013,
+  "emittedStripVertices": 11136,
+  "rayCoverage": {
+    "samples": 10426,
+    "minGapNative": 0.3568073819543116,
+    "maxGapNative": 12.225806433569218,
+    "extraOffsetNative": 2.170500726433525
+  },
+  "surfaceInsideNativeCollision": [
+    {
+      "hull": 1,
+      "samples": 16861,
+      "empty": 0,
+      "examples": []
+    },
+    {
+      "hull": 2,
+      "samples": 16861,
+      "empty": 0,
+      "examples": []
+    },
+    {
+      "hull": 3,
+      "samples": 16861,
+      "empty": 0,
+      "examples": []
+    }
+  ],
+  "modelSha256": "8e97ca4ce1669a7a9c49e7cf981fab358f8eccba865ae8f7ae40669388b144e3",
+  "bytes": 1204248,
+  "textureSize": [
+    512,
+    512
+  ],
+  "textureQuadrants": 4,
+  "materialStats": {
+    "triangles": 3712,
+    "parts": 2,
+    "boundsMeters": [
+      [
+        -2.9789218983896593,
+        -2.5227164734313194,
+        -4.999402547779854
+      ],
+      [
+        2.662144660785524,
+        2.897253018518609,
+        -0.06485337698204792
+      ]
+    ]
+  }
+}

@@ -20,7 +20,7 @@ const clampDt=dt=>Math.max(0,Math.min(.25,Number.isFinite(dt)?dt:0));
 export class SariMotion{
  constructor(policy){this.policy=policy;this.x=SARI_ANCHOR[0];this.y=SARI_ANCHOR[1];this.z=SARI_ANCHOR[2];this.yaw=0;}
  tick(dt,{player=null,talking=false,paused=false}={}){
-  dt=paused?0:clampDt(dt);let sequence=talking?3:0,turnPhase=null;
+  dt=paused?0:clampDt(dt);let sequence=talking?12:0,turnPhase=null;
   if(!paused){const near=player&&Number.isFinite(player.x)&&Number.isFinite(player.z)&&Math.hypot(player.x-this.x,player.z-this.z)<3.6;if(near||this.recordedTurn){const target=near?face(player.x-this.x,player.z-this.z):this.recordedTurn.from+this.recordedTurn.delta;
    if(advanceRecordedTurn(this,target,dt,this.policy.turn)){sequence=13;turnPhase=this.turnClip.phase;}
   }}

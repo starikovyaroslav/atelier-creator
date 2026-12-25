@@ -1,0 +1,19 @@
+{
+  "status": "offline-pass",
+  "candidate": {
+    "scope": "native-traced optional read-only Tithe role revisits; three distinct outcomes only after existing physical model ACK, one native gesture then listening/idle, no new save/history/actions/geometry. Actual pending.",
+    "base": "960fc1e6c7c40cd46733af6766f8591ff92fed35",
+    "runtimeSHA256": "f2c311541f285b8d7d7974cd844c0bb3088681b7abdcfa117e4b5844317f33f2",
+    "offlineProofSHA256": "cf601ffe2eb514c38d4b04e282d3aabd1388d5d824a09517121831dfefd638ea",
+    "nativeQa": "pending"
+  },
+  "fileCount": 499,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js"
+  ],
+  "manifestSHA256": "7c86f5679507fb1904187bc81da3ac3a83cdc6bd3ab94e3422bfc78e4da6a5c2",
+  "runtimeSHA256": "f2c311541f285b8d7d7974cd844c0bb3088681b7abdcfa117e4b5844317f33f2",
+  "titheBSP": "e139ff7ec0e96c5cd385b2eeadf7fb2112db157a03bfc4dbaff36bed2ca7f6ca"
+}

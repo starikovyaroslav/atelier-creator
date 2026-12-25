@@ -8,29 +8,36 @@ import {HIVE_CHAPTER_INDEX} from './hive-chapter-data.mjs';
 const hiveDomain={train:true,state:campaignState,options:availableActions,all:state=>HIVE_CHAPTER_INDEX[state.chapter].actions,append:campaignAppend,write:writeHiveCampaign};
 
 export class NativeHiveChapter{
- constructor(layout,save,{emit=()=>{},storage=null,domain=hiveDomain}={}){
+ constructor(layout,save,{emit=()=>{},storage=null,domain=hiveDomain,presentation=null}={}){
   this.layout=validateZone(layout);this.save=save;this.domain=domain;this.state=domain.state(save);
   if(this.state.chapter!==layout.zoneId)throw Error('Save is not on this zone');
-  this.emit=emit;this.storage=storage;this.interaction=new NativeInteraction(layout.bounds);this.motion=this.interaction.motion;
+  this.emit=emit;this.storage=storage;this.presentation=presentation;this.interaction=new NativeInteraction(layout.bounds);this.motion=this.interaction.motion;
   this.positions=interactionPositions(layout);if(domain.all(this.state).some(a=>!this.positions[a.target]))throw Error('Missing physical campaign target');this.modal=null;this.paused=false;
  }
  targets(){
   const available=this.domain.options(this.state),ids=[...new Set(available.map(a=>a.target))];
   return ids.map(id=>({id,...this.positions[id],eye:1.35,range:2.8,description:available.find(a=>a.target===id).label})).filter(t=>Number.isFinite(t.x));
  }
+ // Optional presentation targets do not enter the journal/action list and
+ // can never override an aimed available action, write or grant progress.
+ interactionTargets(now=performance.now()){
+  const actions=this.targets();if(!this.presentation||this.interaction.candidate(actions,now))return actions;
+  const active=new Set(actions.map(t=>t.id)),extra=this.presentation(this.state);
+  return actions.concat(extra.filter(t=>this.positions[t.id]&&!active.has(t.id)).map(t=>({id:t.id,...this.positions[t.id],eye:1.35,range:2.8,description:t.description,presentation:true})));
+ }
  get pending(){return this.interaction.pending;}
- candidate(now=performance.now()){return this.paused||this.modal?null:this.interaction.candidate(this.targets(),now);}
- request(now=performance.now()){return this.paused||this.modal?null:this.interaction.request(this.targets(),now);}
+ candidate(now=performance.now()){return this.paused||this.modal?null:this.interaction.candidate(this.interactionTargets(now),now);}
+ request(now=performance.now()){return this.paused||this.modal?null:this.interaction.request(this.interactionTargets(now),now);}
  observe(line,now=performance.now()){
   if(this.interaction.observePose(line,now)){
    const pose=this.motion.current(now);if(this.modal&&pose&&distance(pose,this.modal.anchor)>.65)this.close();return true;
   }
-  const proof=this.interaction.resolve(line,this.paused||this.modal?[]:this.targets(),now);if(proof.status!=='accepted')return false;
-  const {target,pose}=proof;this.modal={target:target.id,anchor:pose};
-  this.emit({type:'chapter-modal',target:target.id,options:this.domain.options(this.state,target.id).map(a=>({id:a.id,label:a.label}))});return true;
+  const proof=this.interaction.resolve(line,this.paused||this.modal?[]:this.interactionTargets(now),now);if(proof.status!=='accepted')return false;
+  const {target,pose}=proof;this.modal={target:target.id,anchor:pose,...(target.presentation?{presentation:true}:{})};
+  this.emit({type:'chapter-modal',target:target.id,options:target.presentation?[]:this.domain.options(this.state,target.id).map(a=>({id:a.id,label:a.label})),...(target.presentation?{presentation:true}:{})});return true;
  }
  answer(action,proof,observation){
-  if(this.paused||!this.modal)return false;
+  if(this.paused||!this.modal||this.modal.presentation)return false;
   const prev=this.state.chapter;
   return this.#commit({type:'choice',chapter:prev,target:this.modal.target,action,...(proof!==undefined?{proof}: {}),...(observation!==undefined?{observation}:{})});
  }

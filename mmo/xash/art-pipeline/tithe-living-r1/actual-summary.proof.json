@@ -1,0 +1,209 @@
+{
+  "status": "pass",
+  "scope": "Actual V47 exact candidate (probe-only native telemetry, no fixture). Three ordinary Tithe outcome routes, optional actor dialogue, no camera theft. Existing central modal obscures speaker head/upper body at 720x480; actual native sequence transitions verified, not a fully visible gesture art pass. No new layout, physics, save/domain/reward model or Arrakis code.",
+  "stageSHA256": "2da7aa211bd7e8cec257f9ee4c12ef05081742c50c3db4ea6bfb3d2f3698c914",
+  "routes": [
+    {
+      "choice": "negotiated",
+      "requiredActions": 10,
+      "actualNativeBSPRequests": 3,
+      "rawReloads": [
+        {
+          "phase": "mid",
+          "history": 5,
+          "sha": "ebfdcf3af96abe117fc27de107bf27e08aba7fa13b152e13e259a11456938cbb",
+          "exactRaw": true
+        },
+        {
+          "phase": "final",
+          "history": 10,
+          "sha": "74bbe664ff9e268fa0bf6cbe01b477c67dc158eed00a86b60de54e4ff47f6325",
+          "exactRaw": true
+        }
+      ],
+      "allFiveNativeRoles": true,
+      "reportSHA256": "f3aa55b3f2006d38609b710d4587dcb84f90c410a2de867552c9cff2b299e457",
+      "conversations": [
+        {
+          "id": "ledger",
+          "text": "Дублированная строка исправлена. Совместное назначение партии утверждено.",
+          "readOnly": true,
+          "rawSHA256": null,
+          "returnedIdle": null,
+          "speechPoseSamples": 12,
+          "listenPoseSamples": 1,
+          "speechPhaseRange": [
+            0.09716571428571479,
+            0.9657257142857134
+          ],
+          "actualScreenshotSHA256": "31510ede64c16ce10f6ef65b8a839987eb88d87eca7107bc6125832a1d632221"
+        },
+        {
+          "id": "mara",
+          "text": "Исправленная ведомость и совместный учёт. Вот теперь можно закрывать смену, не оставляя людям чужой долг.",
+          "readOnly": true,
+          "rawSHA256": "0587d85d96ffb0e9a2ca69ce5c59bbca71588207e213d369f322ffd2fd949997",
+          "returnedIdle": true,
+          "speechPoseSamples": 7,
+          "listenPoseSamples": 1,
+          "speechPhaseRange": [
+            0.19998857142857243,
+            0.9657600000000011
+          ],
+          "actualScreenshotSHA256": "4e2387434aeec227dee103ac01e5d2d46b4887043bf114f35dad456aa714ad72"
+        },
+        {
+          "id": "sari",
+          "text": "Исправили строку, а не нас наказали. Редко здесь такое бывает.",
+          "readOnly": true,
+          "rawSHA256": "0587d85d96ffb0e9a2ca69ce5c59bbca71588207e213d369f322ffd2fd949997",
+          "returnedIdle": true,
+          "speechPoseSamples": 8,
+          "listenPoseSamples": 1,
+          "speechPhaseRange": [
+            0.21713142857142462,
+            0.9885257142857132
+          ],
+          "actualScreenshotSHA256": "6049428b69a2e9bfaea3cf9d5e7ffa3cf31c1c14b8b6db90012ae899742b3779"
+        }
+      ],
+      "zeroErrors": true
+    },
+    {
+      "choice": "report",
+      "requiredActions": 8,
+      "actualNativeBSPRequests": 3,
+      "rawReloads": [
+        {
+          "phase": "mid",
+          "history": 3,
+          "sha": "f8bc5bf5ca7b670f841cf704a6d7da8d13c07d3b3fd8e7377aede011d5d8c5b2",
+          "exactRaw": true
+        },
+        {
+          "phase": "final",
+          "history": 8,
+          "sha": "f8b7cf558bfc3f4169a86964d2c14acd31347163cfc18af07064487321bf16e7",
+          "exactRaw": true
+        }
+      ],
+      "allFiveNativeRoles": true,
+      "reportSHA256": "bd19d90b30f07091fd38496541eba81adb08c7a37f266058d9b87687eda13761",
+      "conversations": [
+        {
+          "id": "ledger",
+          "text": "Доклад принят. Партия остаётся под официальным учётом до проверки.",
+          "readOnly": true,
+          "rawSHA256": null,
+          "returnedIdle": null,
+          "speechPoseSamples": 10,
+          "listenPoseSamples": 1,
+          "speechPhaseRange": [
+            0.18284571428571533,
+            0.9713485714285734
+          ],
+          "actualScreenshotSHA256": "af59b29d8d23ece028ec266082fa6ff8de39e080ff1f52aac2f8d2f3090143e7"
+        },
+        {
+          "id": "mara",
+          "text": "Оставили под официальным учётом. Теперь я хотя бы знаю, за что отвечать. Людям пока придётся ждать.",
+          "readOnly": true,
+          "rawSHA256": "234ed02c9286c02a9d0dbbb5180bff3e2bc063a3c41438e3531147f5a0940acd",
+          "returnedIdle": true,
+          "speechPoseSamples": 12,
+          "listenPoseSamples": 1,
+          "speechPhaseRange": [
+            0.24000000000000005,
+            0.9827999999999952
+          ],
+          "actualScreenshotSHA256": "1462b1709e10e45ffe16aaf0d51735b1ac632d568211224ed4ef0ac83a15f31a"
+        },
+        {
+          "id": "sari",
+          "text": "Значит, мешок пока останется здесь. Лишь бы при проверке опять не решили, что это мы его потеряли.",
+          "readOnly": true,
+          "rawSHA256": "234ed02c9286c02a9d0dbbb5180bff3e2bc063a3c41438e3531147f5a0940acd",
+          "returnedIdle": true,
+          "speechPoseSamples": 9,
+          "listenPoseSamples": 1,
+          "speechPhaseRange": [
+            0.27425142857142654,
+            0.9827999999999997
+          ],
+          "actualScreenshotSHA256": "4966a4a6069e7a3dd25a73efe23e28b6063f8d1629e49c3d4ff71ff3bdd9b510"
+        }
+      ],
+      "zeroErrors": true
+    },
+    {
+      "choice": "redistribute",
+      "requiredActions": 9,
+      "actualNativeBSPRequests": 3,
+      "rawReloads": [
+        {
+          "phase": "mid",
+          "history": 5,
+          "sha": "ebfdcf3af96abe117fc27de107bf27e08aba7fa13b152e13e259a11456938cbb",
+          "exactRaw": true
+        },
+        {
+          "phase": "final",
+          "history": 9,
+          "sha": "ad38ff77904889eb544eb2a961a81c938b3471b6e4ec3afd266281db3d536efa",
+          "exactRaw": true
+        }
+      ],
+      "allFiveNativeRoles": true,
+      "reportSHA256": "48eaaa1bb2a7da5428dfed6ba9e4f51a9657bbdec593be558ccef2b172ff11f3",
+      "conversations": [
+        {
+          "id": "ledger",
+          "text": "Выделение жителям занесено. Подтверждена ровно одна физическая партия А-17.",
+          "readOnly": true,
+          "rawSHA256": null,
+          "returnedIdle": null,
+          "speechPoseSamples": 9,
+          "listenPoseSamples": 1,
+          "speechPhaseRange": [
+            0.0914057142857138,
+            0.965691428571428
+          ],
+          "actualScreenshotSHA256": "bd5ba7ef6be5ec35824fc701fbed3ef1339890bdfa4f7056e99a1b187dad22a1"
+        },
+        {
+          "id": "mara",
+          "text": "А-17 выделена жителям. Погрузка ещё впереди — мне надо проследить, чтобы этот мешок больше нигде не посчитали дважды.",
+          "readOnly": true,
+          "rawSHA256": "894b3350ac7136f0e2ce95d2185d012c6e2405fab80e5d72016aeedbb415a049",
+          "returnedIdle": true,
+          "speechPoseSamples": 9,
+          "listenPoseSamples": 1,
+          "speechPhaseRange": [
+            0.04570285714285815,
+            0.9942857142857143
+          ],
+          "actualScreenshotSHA256": "b5c271a4082c5579c2552947505c83e05acfaf656d4d591a6cdb27c0f205ee5d"
+        },
+        {
+          "id": "sari",
+          "text": "Значит, провизия всё-таки пойдёт людям. Спасибо, что не забыли про наш мешок.",
+          "readOnly": true,
+          "rawSHA256": "894b3350ac7136f0e2ce95d2185d012c6e2405fab80e5d72016aeedbb415a049",
+          "returnedIdle": true,
+          "speechPoseSamples": 12,
+          "listenPoseSamples": 1,
+          "speechPhaseRange": [
+            0.1999885714285724,
+            0.9828342857142877
+          ],
+          "actualScreenshotSHA256": "3a6219d2aba1f9674c6f506214268948cf2c88ed2c09bd09f66d7f20d7a2a214"
+        }
+      ],
+      "zeroErrors": true
+    }
+  ],
+  "requiredActions": 27,
+  "readOnlyRevisits": 6,
+  "clerkAllocationConversations": 3,
+  "rawReloads": 6
+}

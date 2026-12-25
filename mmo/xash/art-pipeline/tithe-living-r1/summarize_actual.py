@@ -1,0 +1,16 @@
+import json,hashlib
+from pathlib import Path
+P=Path(__file__).resolve().parent
+sha=lambda x:hashlib.sha256(x.read_bytes()).hexdigest()
+read=lambda p:json.loads(p.read_text())
+report={'status':'pass','scope':'Actual V47 exact candidate (probe-only native telemetry, no fixture). Three ordinary Tithe outcome routes, optional actor dialogue, no camera theft. Existing central modal obscures speaker head/upper body at 720x480; actual native sequence transitions verified, not a fully visible gesture art pass. No new layout, physics, save/domain/reward model or Arrakis code.','stageSHA256':sha(P/'stage.proof.json'),'routes':[]}
+for choice,n in [('negotiated',10),('report',8),('redistribute',9)]:
+ d=P/('actual-'+choice);r=read(d/'report.json');raw=read(d/'raw-reload-proof.json');role=read(d/'native-role-loads.json');assert r['status']=='pass' and str(r['choice'])==choice and len(r['visits'])==n and len(r['save']['history'])==n and not r['errors'] and not r['external'] and r['sockets']==0;assert r['bspSha']=='e139ff7ec0e96c5cd385b2eeadf7fb2112db157a03bfc4dbaff36bed2ca7f6ca' and len(r['nativeRequests'])>=3 and all(x['status']==200 and int(x['size'])==3975784 for x in r['nativeRequests']);assert len(raw)==2 and all(x['exactRaw'] for x in raw);assert len(role['roleManifest'])==5 and all(any(e['hash'] in x for x in role['roleLoads']) for e in role['roleManifest']);assert len(r['conversations'])==3 and {x['id'] for x in r['conversations']}=={'ledger','mara','sari'};assert len({x['rawSha'] for x in r['conversations'] if x.get('readOnly')})==1
+ conversations=[]
+ for x in r['conversations']:
+  samples=x['samples'];speech=[i for i,s in enumerate(samples) if s.get('actor',{}).get('sequence')==3 and (s.get('native') or [0]*5)[3]==3 and s['native'][4]==1];listen=[i for i,s in enumerate(samples) if s.get('actor',{}).get('sequence')==12 and (s.get('native') or [0]*5)[3]==12 and s['native'][4]==1];assert speech and listen and min(listen)>max(speech);phases=[samples[i]['actor']['speechPhase'] for i in speech];assert all(0<=p<1 for p in phases) and all(a<=b for a,b in zip(phases,phases[1:]));assert x.get('preActionReadOnly') if x['id']=='ledger' else x.get('readOnly') and x.get('returnedIdle');name=f"{x['id']}-signed-{choice}-native-gesture-dialogue.png";conversations.append({'id':x['id'],'text':x['text'],'readOnly':x.get('readOnly',x.get('preActionReadOnly')),'rawSHA256':x.get('rawSha'),'returnedIdle':x.get('returnedIdle',None),'speechPoseSamples':len(speech),'listenPoseSamples':len(listen),'speechPhaseRange':[min(phases),max(phases)],'actualScreenshotSHA256':sha(d/name)})
+ report['routes'].append({'choice':choice,'requiredActions':n,'actualNativeBSPRequests':len(r['nativeRequests']),'rawReloads':raw,'allFiveNativeRoles':True,'reportSHA256':sha(d/'report.json'),'conversations':conversations,'zeroErrors':True})
+report['requiredActions']=sum(x['requiredActions'] for x in report['routes']);report['readOnlyRevisits']=6;report['clerkAllocationConversations']=3;report['rawReloads']=6
+assert report['requiredActions']==27
+for field in ('mara','sari','ledger'):assert len({next(x['text'] for x in r['conversations'] if x['id']==field) for r in report['routes']})==3
+print(json.dumps(report,indent=2,ensure_ascii=False))

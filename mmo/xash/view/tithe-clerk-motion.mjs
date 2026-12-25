@@ -24,7 +24,7 @@ export class ClerkMotion{
    else if(this.state==='dwell'){this.dwell+=dt;if(this.dwell>=.4){this.state='turn';this.turnTarget=this.yaw+Math.PI/2;this.quarter=0;}}
    if(this.state==='turn'&&dt>0){advanceRecordedTurn(this,this.turnTarget,dt,this.policy.turn);sequence=13;turnPhase=this.turnClip?.phase??.999;if(!this.recordedTurn){this.quarter++;if(this.quarter===2){this.direction*=-1;this.state='idle';this.dwell=0;}else this.turnTarget=this.yaw+Math.PI/2;}}
   }else if(!paused){
-   const near=player&&Number.isFinite(player.x)&&Number.isFinite(player.z)&&Math.hypot(player.x-this.x,player.z-this.z)<3.6;
+   const near=player&&Number.isFinite(player.x)&&Number.isFinite(player.z)&&Math.hypot(player.x-this.x,player.z-this.z)<(talking?4.5:3.6);
    if(near||this.recordedTurn){const target=near?face(player.x-this.x,player.z-this.z):this.recordedTurn.from+this.recordedTurn.delta;
     if(advanceRecordedTurn(this,target,dt,this.policy.turn)){sequence=13;turnPhase=this.turnClip.phase;}else if(talking)sequence=12;
    }else if(talking)sequence=12;

@@ -1,0 +1,14 @@
+{
+  "status": "exact-map-overlay-offline-pass",
+  "nativeQa": "pending",
+  "fileCount": 445,
+  "manifestSha256": "74d2069480e48d64270bb3e0b82820a16e0b34dc85d332c8c8eed4803cf38a76",
+  "shiftManifestSha256": "f6a5f05d494c105aba34884ef2cf9a6c7a43586130a59612bf84d507f65ff344",
+  "runtimeSha256": "04d4f7de058e09c8db8d6714e60585c4a89daa1d8897cdb71a831c8fa6ba0104",
+  "bspSha256": "2896abcfc239452515963f41eae0018a38c767bbfdc81548ac8da35ce60da1d2",
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/worlds/hive/tithe/hive_tithe.bsp"
+  ]
+}

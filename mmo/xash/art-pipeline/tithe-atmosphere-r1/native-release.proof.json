@@ -1,0 +1,212 @@
+{
+  "status": "all-three-native-pass-and-narrow-warehouse-art-accepted",
+  "scope": "Map-only art improvement; three independent fresh uninterrupted main Tithe routes with real native movement/actions and exact reload. Actual optional upper deck art not accepted; no claim complete industrial polish/other NPC or prop upgrades.",
+  "candidateManifestSha256": "74d2069480e48d64270bb3e0b82820a16e0b34dc85d332c8c8eed4803cf38a76",
+  "baseV29ManifestSha256": "462690f1f602bcb9c7dbd5a505ed24556b15b7c2387bfdc6dd2906a9c215495f",
+  "runtimeSha256": "04d4f7de058e09c8db8d6714e60585c4a89daa1d8897cdb71a831c8fa6ba0104",
+  "bspSha256": "2896abcfc239452515963f41eae0018a38c767bbfdc81548ac8da35ce60da1d2",
+  "staticProofSha256": "fa5d7bebc94ebbe58b223b3b9666872a8a616872db22c1f4b04bde42eefa4607",
+  "hullSamples": 1099175,
+  "hullDifferences": 0,
+  "physicalPlaneStringsExact": 606,
+  "allThree": [
+    {
+      "choice": "negotiated",
+      "upstream": "witness",
+      "status": "pass",
+      "actualActions": 10,
+      "actualActionIds": [
+        "tithe-open",
+        "tithe-inspect-west",
+        "tithe-measure",
+        "tithe-witness",
+        "tithe-inspect-east",
+        "tithe-reconcile",
+        "tithe-negotiate",
+        "tithe-observe-allocation",
+        "tithe-observe-stock",
+        "tithe-exit"
+      ],
+      "reportSha256": "e08844a944647c899088bdce387c0558f76981f68a62ae5623b30b570f64ff91",
+      "nativeRequests": [
+        {
+          "status": 200,
+          "size": "1397920"
+        },
+        {
+          "status": 200,
+          "size": "1397920"
+        },
+        {
+          "status": 200,
+          "size": "1397920"
+        }
+      ],
+      "noJsExternalSocketErrors": true,
+      "exactMidAndFinalReload": true,
+      "rewardCredits": 80,
+      "rewardXp": 45,
+      "finalReloadImageSha256": "90d30e1bd329fb26acc6faba664314834238f047425fe6a4caacc93fe46caa5e"
+    },
+    {
+      "choice": "report",
+      "upstream": "legal",
+      "status": "pass",
+      "actualActions": 8,
+      "actualActionIds": [
+        "tithe-open",
+        "tithe-inspect-west",
+        "tithe-inspect-east",
+        "tithe-reconcile",
+        "tithe-report",
+        "tithe-observe-allocation",
+        "tithe-observe-stock",
+        "tithe-exit"
+      ],
+      "reportSha256": "fad53e844cac1d85444378f2932b1321c3736390e6d18b4f6dd61d7fde99a0a0",
+      "nativeRequests": [
+        {
+          "status": 200,
+          "size": "1397920"
+        },
+        {
+          "status": 200,
+          "size": "1397920"
+        },
+        {
+          "status": 200,
+          "size": "1397920"
+        }
+      ],
+      "noJsExternalSocketErrors": true,
+      "exactMidAndFinalReload": true,
+      "rewardCredits": 95,
+      "rewardXp": 45,
+      "finalReloadImageSha256": "1bad492fdabd9184217eb8572ac1613c89e518dfc3c81e52e7905001f8a5f66e"
+    },
+    {
+      "choice": "redistribute",
+      "upstream": "witness",
+      "status": "pass",
+      "actualActions": 9,
+      "actualActionIds": [
+        "tithe-open",
+        "tithe-inspect-west",
+        "tithe-measure",
+        "tithe-witness",
+        "tithe-inspect-east",
+        "tithe-redistribute",
+        "tithe-observe-allocation",
+        "tithe-observe-stock",
+        "tithe-exit"
+      ],
+      "reportSha256": "197c728485ea2444abc668127e7a9250b027ff82ba6c10177eeb94836af3544b",
+      "nativeRequests": [
+        {
+          "status": 200,
+          "size": "1397920"
+        },
+        {
+          "status": 200,
+          "size": "1397920"
+        },
+        {
+          "status": 200,
+          "size": "1397920"
+        }
+      ],
+      "noJsExternalSocketErrors": true,
+      "exactMidAndFinalReload": true,
+      "rewardCredits": 55,
+      "rewardXp": 45,
+      "finalReloadImageSha256": "2c12d9eec3732955d9ab659c9548d95d5f5bf7c271f08bbe79f595f02fea90a9"
+    }
+  ],
+  "artReview": {
+    "status": "narrow-art-accepted",
+    "reason": "Five actual screenshots reviewed: coherent warm/cool bay separation, mounted industrial lighting, large readable signage, nave arches and crane track rhythm, distinct framed ledger landmark. Substantial improvement from plain warehouse. Legacy crate geometry and other NPCs unchanged; not final environment quality.",
+    "actualFrames": {
+      "entry-native": {
+        "sha256": "2b4923677f683e2d0b13d4493d607d4704e10448519fed21d3e7e27a613687f6",
+        "actualPose": [
+          0,
+          -720,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ]
+      },
+      "nave-wide": {
+        "sha256": "55cee1098e3541717f918941dd01ee9f701d14061bdc5fc28af5c8ce194ccceb",
+        "actualPose": [
+          0,
+          -519.97,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ]
+      },
+      "a17-wide": {
+        "sha256": "e40cb20ad98f7599c400e8eb2592d38fec71d1603755ae1bfd62b3aac3328d84",
+        "actualPose": [
+          -415.22,
+          -573.97,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ]
+      },
+      "b04-wide": {
+        "sha256": "cc216191a7c3316210b469b690a90e5d5a68de5cc9b62782a079c3042e08bdb7",
+        "actualPose": [
+          419.5,
+          -567.34,
+          36.03,
+          0,
+          91.33,
+          28,
+          1
+        ]
+      },
+      "register-wide": {
+        "sha256": "4fdd35a780e586ef5b97158a339c0f8784666f37842f443a00518b9b98088fd5",
+        "actualPose": [
+          0,
+          202.97,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ]
+      }
+    },
+    "optionalStairApproachBlocked": {
+      "status": "not-accepted",
+      "exactActualPose": [
+        556.03,
+        156.97,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "error": "Error: Blocked actual route {\"x\":14,\"z\":-11,\"pose\":[556.03,156.97,36.03,0,90,28,1]}",
+      "priorActualActions": 9,
+      "notVerified": [
+        "physical upper observation climb",
+        "upper observation art",
+        "optional sealed lift wide art"
+      ],
+      "note": "Blocked side approach outside physical stair x13–15; no hull change and main routes subsequently all passed. No inference of physical map regression. Normal exit/lift gameplay tested successfully.",
+      "failureSha256": "7833e24d93e8ceca8e77f248b4fd1b865d11e822cdea1e47e28dea71e3303d32"
+    }
+  }
+}

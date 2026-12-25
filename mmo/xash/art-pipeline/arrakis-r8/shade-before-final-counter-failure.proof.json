@@ -1,0 +1,30 @@
+{
+  "status": "genuine-shade-full-endpoint-and-reload-observed-before-harness-final-counter-failure",
+  "overallHarnessStatus": "FAIL",
+  "failure": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(rockSkinFrames>0&&rockSkinCommands===rockSkinFrames*6)\n",
+  "failedJsonSha256": "399ab17886fbba1862b3813dd148135912d8c24659bf285ca50a144e410a744b",
+  "runLogSha256": "6b91f1eff741b4d971de07636a30c00da83ea85a6788539466a05fa3263da9b5",
+  "harnessSha256": "c8400835871f9d30d23a5a44f680ef0e14c0d32e6bf124dba1591e21b6875337",
+  "candidateManifestSha256": "4b86af178d616af4d3a2869d6643e1ba32af75af11f7c9e2b6d8ad51b92e17a5",
+  "actualVisits": 8,
+  "actualHistoryEvents": 9,
+  "actualOrderedControls": 10,
+  "actualNativeAcks": 10,
+  "fullMotionScene": {
+    "type": "scene-complete",
+    "id": "shai-hulud",
+    "mode": "complete"
+  },
+  "decision": "community",
+  "midFinalNormalReloadRawExact": "asserted by realReload before final failure; actual failure record confirms final history",
+  "nativeFloorGPUOkLogs": [
+    "NATIVE FLOOR [14:28:02] Looking for maps/arrakis_basin.bsp:AR_FLOOR tex replacement...OK (materials/maps/arrakis_basin.bsp/AR_FLOOR.tga) | [14:28:02] Looking for maps/arrakis_basin.bsp:AR_FLOOR_luma tex replacement...MISS (not found)",
+    "NATIVE FLOOR [14:28:58] Looking for maps/arrakis_basin.bsp:AR_FLOOR tex replacement...OK (materials/maps/arrakis_basin.bsp/AR_FLOOR.tga) | [14:28:58] Looking for maps/arrakis_basin.bsp:AR_FLOOR_luma tex replacement...MISS (not found)",
+    "NATIVE FLOOR [14:32:08] Looking for maps/arrakis_basin.bsp:AR_FLOOR tex replacement...OK (materials/maps/arrakis_basin.bsp/AR_FLOOR.tga) | [14:32:08] Looking for maps/arrakis_basin.bsp:AR_FLOOR_luma tex replacement...MISS (not found)"
+  ],
+  "roleAndRockResourceChecks": "prior assertions reached before final sequential counter assertion",
+  "noErrorsExternalSockets": true,
+  "nativeCounterRawValuesNotRecorded": true,
+  "counterRaceHypothesis": "two asynchronous getAttribute reads can straddle renderer frame; independent atomic proof and actual sequential diagnostic required. Cannot claim exact earlier mismatch cause without values.",
+  "noCleanFullRunReceipt": true
+}

@@ -1,0 +1,49 @@
+{
+  "status": "real-sequential-counter-race-reproduced-exact-ordinary-root-comparison",
+  "sameControllerSource": "V46 and V2 exact arrakis-rock-skins.mjs; runtime difference only AR_FLOOR whitelist",
+  "observed": {
+    "sequential": [
+      {
+        "frames": 13,
+        "commands": 84,
+        "afterAtomic": {
+          "frames": 15,
+          "commands": 90
+        }
+      },
+      {
+        "frames": 15,
+        "commands": 96,
+        "afterAtomic": {
+          "frames": 16,
+          "commands": 96
+        }
+      }
+    ],
+    "atomicSamples": 4
+  },
+  "earlierStoryCounterRawValuesNotRecorded": true,
+  "earlierCauseConsistentNotProvenExactly": true,
+  "baselineBeforeGrabSha256": "cbd32b85668b05a93fa24e99b725f44397c68441d5d884764c4eb32cfa998c21",
+  "candidateOrdinaryRootSha256": "6fb40eb785a1cd24ac773b17509e0d897fae26f94f372a51d476be7663b02717",
+  "actualBaselineRunLogSha256": "0ed08a4178919cab4b972db08d5d5b2e1beba6b604a83c1e5afd15fbbf9eceb2",
+  "baselineRootPixelComparison720x480": {
+    "sky": {
+      "pixelRgbMAE": 0.0,
+      "beforeLumaStd": 7.5960463345502465,
+      "afterLumaStd": 7.5960463345502465
+    },
+    "wall": {
+      "pixelRgbMAE": 0.013925925925925927,
+      "beforeLumaStd": 4.973226457108476,
+      "afterLumaStd": 4.956831745110198
+    },
+    "ground": {
+      "pixelRgbMAE": 14.722621641249093,
+      "beforeLumaStd": 7.2174353306404635,
+      "afterLumaStd": 10.56414815834859
+    }
+  },
+  "extraPoseMatch": "not accepted: native pitch matching failed without direct camera mutation; no exact six pose claim",
+  "beforeAfterScope": "actual ordinary horizontal root matches; root camera native position0,-1296,36.03 yaw90 pitch0 before grab; candidate story horizontal entry unchanged. HUD and NPC dynamic areas excluded"
+}

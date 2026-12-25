@@ -1,0 +1,89 @@
+{
+  "status": "native-floor-material-only-exact-pass",
+  "oldBspSha256": "1ae5162fb16172cabbc39d19071ad5d2832e5db07dcaa2ac5df2a8f7d657c043",
+  "newBspSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3",
+  "nativeBspBytes": 3436972,
+  "lumpByteEquality": {
+    "0": true,
+    "1": true,
+    "2": false,
+    "3": true,
+    "4": true,
+    "5": true,
+    "6": true,
+    "7": true,
+    "8": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+  },
+  "textureIndex": 7,
+  "texinfoIndex": 17,
+  "upwardZ0FloorFaces": 155,
+  "allOtherTextureBytesExact": true,
+  "textureHeaderExact": true,
+  "allFaceBytesExact": true,
+  "allLightmapBytesExact": true,
+  "allGeometryCollisionBytesExact": true,
+  "hdAlbedoSha256": "ef3f142690be411a26179ee076e4f8b6dfb9806e05784d12ff39dff81531e603",
+  "hdNormalSha256": "cea4b031402b562d858b98e8adbe68954de2b229465b0df9cdd360e5f7cf3e43",
+  "hdMaterialBytes": 3145772,
+  "materialMean": [
+    169.77887630462646,
+    146.6264419555664,
+    114.89865684509277
+  ],
+  "materialStd": [
+    13.049866116326596,
+    12.222560583941652,
+    11.034977384897934
+  ],
+  "nativeMipSeamChecks": [
+    {
+      "size": 512,
+      "wrapXMean": 2.6796875,
+      "wrapYMean": 2.7962239583333335,
+      "interiorX95": 7.0,
+      "interiorY95": 8.0
+    },
+    {
+      "size": 256,
+      "wrapXMean": 2.4869791666666665,
+      "wrapYMean": 3.3958333333333335,
+      "interiorX95": 7.0,
+      "interiorY95": 8.0
+    },
+    {
+      "size": 128,
+      "wrapXMean": 2.4166666666666665,
+      "wrapYMean": 4.700520833333333,
+      "interiorX95": 7.0,
+      "interiorY95": 11.0
+    },
+    {
+      "size": 64,
+      "wrapXMean": 2.0,
+      "wrapYMean": 3.671875,
+      "interiorX95": 7.0,
+      "interiorY95": 8.0
+    }
+  ],
+  "hdSeamCheck": {
+    "wrapXMean": 6.841471354166667,
+    "wrapYMean": 6.193684895833333,
+    "interiorX95": 17.0,
+    "interiorY95": 18.0
+  },
+  "sourcePhotos": {
+    "sand_01_diffuse.jpg": "a73b90eaa6d675ef57e7d48a8cf23e1f412e353ab2e29cf73930b8ecd4e76875",
+    "dry_ground_01_diffuse.jpg": "75222fc97a82b635a09cf8f2891dd58bc42e49599b9fda920b2c50193fe85e9f",
+    "worn_rock_natural_01_diffuse.jpg": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e",
+    "sand_01_nor_gl.jpg": "73984aecdc35b1ffbc322d64b7f8d8165b06970d11f37dd47010609fcb532704",
+    "dry_ground_01_nor_gl.jpg": "8faf30f0656721f861dba573006c3f90e38fcda8dad481d2369145b114c6b45e",
+    "worn_rock_natural_01_nor_gl.jpg": "77a5d3f833aa9613581a5c6ef11422923c04b529f893a16d25704529be7386dc"
+  },
+  "scope": "Only embedded AR_FLOOR mip data and palette; original native physical BSP geometric/light/entity/texinfo bytes unchanged. No overlay models. HD material mount candidate later. Actual art pending."
+}

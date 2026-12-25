@@ -1,0 +1,18 @@
+{
+  "status": "exact-v46-floor-material-only-isolation-pass",
+  "actual": "pending",
+  "physicalFiles": 499,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp",
+    "xash/worlds/arrakis/basin/materials/AR_FLOOR.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FLOOR_normal.tga",
+    "xash/worlds/arrakis/basin/materials/manifest.json"
+  ],
+  "manifestSha256": "4b86af178d616af4d3a2869d6643e1ba32af75af11f7c9e2b6d8ad51b92e17a5",
+  "runtimeSha256": "3757ebe3dcd0407d4d606e6a83884bc892aaddff062608b8df9261601c72f4ea",
+  "bspSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3",
+  "materialManifestSha256": "22c2143187157399d83c10469b428bc41b8a4c890bfcc6587aeb63e81cc8b648"
+}

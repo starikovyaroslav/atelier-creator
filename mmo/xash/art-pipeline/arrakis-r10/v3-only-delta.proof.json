@@ -1,0 +1,13 @@
+{
+  "binaryBytesSame": true,
+  "binaryChangedBytes": 1,
+  "firstChanges": [
+    [
+      86734,
+      2,
+      4
+    ]
+  ],
+  "sourceChanges": "one render mode token in native Arrakis ambient pool only",
+  "spriteRuntimeGeometryExact": true
+}

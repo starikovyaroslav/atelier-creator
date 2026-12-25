@@ -1,0 +1,150 @@
+{
+  "status": "pass-cross-world-native-smoke-only",
+  "scope": "Separate QA seed: exact prior genuine completed Shift receipt, ordinary Tithe continuation and real native Mara invoice, V50 side panel and exact normal reload, no Arrakis wind telemetry. Visible slot import succeeded but V50 presentation mode excludes continuation UI; not an uninterrupted or full Tithe route.",
+  "bspSha": "e139ff7ec0e96c5cd385b2eeadf7fb2112db157a03bfc4dbaff36bed2ca7f6ca",
+  "nativeRequests": [
+    {
+      "status": 200,
+      "size": "3975784"
+    },
+    {
+      "status": 200,
+      "size": "3975784"
+    }
+  ],
+  "nativeClientResponses": [
+    "2f93892169cef3a510bb8c6470e85b670ce251617f63e52364503db0c54c4869",
+    "2f93892169cef3a510bb8c6470e85b670ce251617f63e52364503db0c54c4869"
+  ],
+  "visits": [
+    {
+      "action": "tithe-open",
+      "target": "mara",
+      "pose": [
+        -370.38,
+        -400.56,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    }
+  ],
+  "panelReceipts": [
+    {
+      "label": "tithe-open",
+      "readOnly": false,
+      "side": "left",
+      "open": true,
+      "cls": true,
+      "width": 720,
+      "height": 480,
+      "rect": {
+        "left": 14,
+        "right": 289.1875,
+        "top": 228.5625,
+        "bottom": 466,
+        "width": 275.1875,
+        "height": 237.4375
+      },
+      "hud": {
+        "left": 24,
+        "right": 364,
+        "top": 68,
+        "bottom": 154.15625
+      },
+      "scrollWidth": 271,
+      "clientWidth": 271,
+      "scrollHeight": 235,
+      "clientHeight": 235,
+      "bodyScroll": {
+        "scrollHeight": 134,
+        "clientHeight": 134,
+        "scrollWidth": 236,
+        "clientWidth": 236,
+        "top": 286.0625,
+        "bottom": 420
+      },
+      "safeHUD": "165px",
+      "title": {
+        "left": 27,
+        "right": 278.1875,
+        "top": 237.5625,
+        "bottom": 281.0625
+      },
+      "text": {
+        "left": 27,
+        "right": 263.1875,
+        "top": 286.0625,
+        "bottom": 377
+      },
+      "close": {
+        "left": 27,
+        "right": 102.84375,
+        "top": 425,
+        "bottom": 457
+      },
+      "focused": true,
+      "labelled": "tithe-conversation-title",
+      "described": "tithe-conversation-text",
+      "background": "linear-gradient(90deg, rgba(3, 6, 9, 0.447), rgba(0, 0, 0, 0) 43%)"
+    }
+  ],
+  "rawChecks": [
+    {
+      "phase": "mid",
+      "history": 1,
+      "sha": "59ad8b8378cbdc568030d68cd516634e932b2d13bdbe7009c1f486c4e583c3f2",
+      "exactRaw": true
+    }
+  ],
+  "roleLoads": [
+    "[16:29:26] HIVE_ACTOR_LOADED models/hive/hive_tithe_r7_scale_idle.mdl",
+    "[16:29:26] HIVE_ACTOR_LOADED models/hive/hive_tithe_eastbox.mdl",
+    "[16:29:26] HIVE_ACTOR_LOADED models/hive/hive_tithe_r7_ledger_pending.mdl",
+    "[16:29:26] HIVE_ACTOR_LOADED models/hive/atrium_banner.mdl",
+    "[16:29:26] HIVE_ACTOR_LOADED models/hive/atrium_banner.mdl",
+    "[16:29:26] HIVE_ACTOR_LOADED models/hive/atrium_banner.mdl",
+    "[16:29:27] HIVE_ACTOR_LOADED models/hive/atrium_banner.mdl",
+    "[16:29:27] HIVE_ACTOR_LOADED models/hive/atrium_lantern.mdl",
+    "[16:29:27] HIVE_ACTOR_LOADED models/hive/atrium_lantern.mdl",
+    "[16:29:27] HIVE_ACTOR_LOADED models/hive/atrium_lantern.mdl",
+    "[16:29:27] HIVE_ACTOR_LOADED models/hive/atrium_lantern.mdl",
+    "[16:29:27] HIVE_ACTOR_LOADED models/hive/atrium_carriage.mdl",
+    "[16:29:33] HIVE_ACTOR_LOADED models/hive/a_b0d3739efb36fc6d20ef.mdl",
+    "[16:29:33] HIVE_ACTOR_LOADED models/hive/a_6ba53bc9f4ef788fd0d6.mdl",
+    "[16:29:33] HIVE_ACTOR_LOADED models/hive/a_ed296f38ceb4fb63feec.mdl",
+    "[16:29:33] HIVE_ACTOR_LOADED models/hive/a_296213445ffb004b9f9a.mdl",
+    "[16:29:33] HIVE_ACTOR_LOADED models/hive/a_5cb51c5ec820f25c8ae6.mdl",
+    "[16:29:58] HIVE_ACTOR_LOADED models/hive/hive_tithe_r7_scale_idle.mdl",
+    "[16:29:58] HIVE_ACTOR_LOADED models/hive/hive_tithe_eastbox.mdl",
+    "[16:29:58] HIVE_ACTOR_LOADED models/hive/hive_tithe_r7_ledger_pending.mdl",
+    "[16:29:58] HIVE_ACTOR_LOADED models/hive/atrium_banner.mdl",
+    "[16:29:58] HIVE_ACTOR_LOADED models/hive/atrium_banner.mdl",
+    "[16:29:58] HIVE_ACTOR_LOADED models/hive/atrium_banner.mdl",
+    "[16:29:59] HIVE_ACTOR_LOADED models/hive/atrium_banner.mdl",
+    "[16:29:59] HIVE_ACTOR_LOADED models/hive/atrium_lantern.mdl",
+    "[16:29:59] HIVE_ACTOR_LOADED models/hive/atrium_lantern.mdl",
+    "[16:29:59] HIVE_ACTOR_LOADED models/hive/atrium_lantern.mdl",
+    "[16:29:59] HIVE_ACTOR_LOADED models/hive/atrium_lantern.mdl",
+    "[16:29:59] HIVE_ACTOR_LOADED models/hive/atrium_carriage.mdl",
+    "[16:30:03] HIVE_ACTOR_LOADED models/hive/a_b0d3739efb36fc6d20ef.mdl",
+    "[16:30:03] HIVE_ACTOR_LOADED models/hive/a_6ba53bc9f4ef788fd0d6.mdl",
+    "[16:30:03] HIVE_ACTOR_LOADED models/hive/a_ed296f38ceb4fb63feec.mdl",
+    "[16:30:03] HIVE_ACTOR_LOADED models/hive/a_296213445ffb004b9f9a.mdl",
+    "[16:30:03] HIVE_ACTOR_LOADED models/hive/a_5cb51c5ec820f25c8ae6.mdl"
+  ],
+  "priorActions": [
+    "accept",
+    "service-access",
+    "record-signal",
+    "print-counter-copy",
+    "legal",
+    "ration",
+    "exit"
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

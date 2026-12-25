@@ -1,0 +1,1 @@
+{"status":"pass","verifiedMount":1,"requests":["hive_arrakis_wind 1","hive_arrakis_wind 0","hive_arrakis_wind 1"],"sequenceFrames":2000,"actualAckRequired":true,"capRejected":true,"corruptionRejected":true,"optionalFailureNoCommand":true}

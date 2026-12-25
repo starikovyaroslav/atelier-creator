@@ -1,0 +1,156 @@
+{
+  "status": "pass",
+  "bspSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3",
+  "nativeSpriteFields": [
+    {
+      "field": [
+        -58,
+        -1008,
+        24
+      ],
+      "centerNativeBounds": [
+        [
+          -127.04206208,
+          -1057.7833269199998,
+          22.0
+        ],
+        [
+          81.181358842,
+          -917.320245232,
+          33.26
+        ]
+      ],
+      "conservativeHorizontalRadiusNative": 73.88605281106848,
+      "sweptAabbNative": [
+        [
+          -200.92811489106847,
+          155.06741165306846
+        ],
+        [
+          -1131.6693797310684,
+          -843.4341924209316
+        ],
+        [
+          1,
+          107.14605281106847
+        ]
+      ],
+      "gridSamples": 57950,
+      "solid": 0,
+      "unsupportedFloorColumns": 0
+    },
+    {
+      "field": [
+        100.8,
+        -648,
+        24
+      ],
+      "centerNativeBounds": [
+        [
+          31.757937919999996,
+          -697.78332692,
+          22.0
+        ],
+        [
+          239.981358842,
+          -557.320245232,
+          33.26
+        ]
+      ],
+      "conservativeHorizontalRadiusNative": 73.88605281106848,
+      "sweptAabbNative": [
+        [
+          -42.128114891068485,
+          313.8674116530685
+        ],
+        [
+          -771.6693797310685,
+          -483.4341924209316
+        ],
+        [
+          1,
+          107.14605281106847
+        ]
+      ],
+      "gridSamples": 57950,
+      "solid": 0,
+      "unsupportedFloorColumns": 0
+    },
+    {
+      "field": [
+        -838.8,
+        -620,
+        24
+      ],
+      "centerNativeBounds": [
+        [
+          -907.84206208,
+          -669.78332692,
+          22.0
+        ],
+        [
+          -699.618641158,
+          -529.320245232,
+          33.26
+        ]
+      ],
+      "conservativeHorizontalRadiusNative": 73.88605281106848,
+      "sweptAabbNative": [
+        [
+          -981.7281148910685,
+          -625.7325883469315
+        ],
+        [
+          -743.6693797310685,
+          -455.4341924209316
+        ],
+        [
+          1,
+          107.14605281106847
+        ]
+      ],
+      "gridSamples": 57950,
+      "solid": 0,
+      "unsupportedFloorColumns": 0
+    },
+    {
+      "field": [
+        486,
+        72,
+        24
+      ],
+      "centerNativeBounds": [
+        [
+          416.95793792,
+          22.21667308,
+          22.0
+        ],
+        [
+          625.181358842,
+          162.67975476799998,
+          33.26
+        ]
+      ],
+      "conservativeHorizontalRadiusNative": 73.88605281106848,
+      "sweptAabbNative": [
+        [
+          343.0718851089315,
+          699.0674116530685
+        ],
+        [
+          -51.66937973106848,
+          236.56580757906846
+        ],
+        [
+          1,
+          107.14605281106847
+        ]
+      ],
+      "gridSamples": 57950,
+      "solid": 0,
+      "unsupportedFloorColumns": 0
+    }
+  ],
+  "sumGrid": 231800,
+  "limits": "Grid above floor conservatively covers all camera-facing sprite orientations and center/velocity extremes. Below floor transparent sprite geometry may be naturally depth-clipped at extreme pitch; no solid object, no altered native hull."
+}

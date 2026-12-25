@@ -1,0 +1,6 @@
+{
+  "status": "visible-import-confirmed-continuation-unavailable-existing-mode",
+  "importFileSha256": "1949d92439ae31e683876f5808bce38a89c2c35b6b681d45d0110b7506fba3c1",
+  "samePriorActualSaveAsSeparateSeed": true,
+  "scope": "Visible slot 2 import succeeded and exact prior genuine save restored in presentation mode. V50 loader intentionally only calls setupShiftTitheContinuation when !shiftPresentationRequested; continuation button unavailable. No native Tithe load/action in this attempt; separately scoped seeded prior real Shift receipt then genuine Tithe action."
+}

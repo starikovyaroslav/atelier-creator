@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "source": "original deterministic native index-alpha wind streaks",
+  "file": "arrakis_wind.spr",
+  "bytes": 13158,
+  "sha256": "3e28f1d4a5b716eac330bef5750808021d0e62fa15103ba8532532156177ade3",
+  "size": [
+    128,
+    32
+  ],
+  "frames": 3,
+  "palette": [
+    210,
+    195,
+    170
+  ],
+  "alphaMax": [
+    240,
+    240,
+    222
+  ]
+}

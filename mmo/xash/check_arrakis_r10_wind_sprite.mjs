@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';import {prepareArrakisWind,createArrakisWind} from './view/arrakis-wind.mjs';
+const m=JSON.parse(await readFile(new URL('./art-pipeline/arrakis-r10/wind/manifest.json',import.meta.url)));const mounted=new Map,fs={mkdirTree(){},writeFile:(k,v)=>mounted.set(k,v)};
+const fetcher=async url=>new Response(await readFile(new URL('./art-pipeline/arrakis-r10/wind/'+url.split('/').at(-1),import.meta.url)));
+assert.equal(await prepareArrakisWind(fs,fetcher),true);assert.equal(mounted.size,1);assert.equal(mounted.get('/rodir/valve/sprites/hive/arrakis_wind.spr').length,m.bytes);
+const body={dataset:{}},w=createArrakisWind(true,body),commands=[];
+for(let i=0;i<1000;i++)w.apply(c=>commands.push(c),true);assert.deepEqual(commands,['hive_arrakis_wind 1']);assert.equal(body.dataset.arrakisWindActive,'false');
+assert(w.observe('HIVE_ARRAKIS_WIND_MODE 1'));assert.equal(body.dataset.arrakisWindActive,'true');assert(w.observe('HIVE_ARRAKIS_WIND_MODEL 1'));assert.equal(body.dataset.arrakisWind,'loaded');
+assert(w.observe('HIVE_ARRAKIS_WIND 12 3 19'));assert.equal(body.dataset.arrakisWindSubmitted,'12');assert(!w.observe('HIVE_ARRAKIS_WIND 19 3 19'));assert(!w.observe('HIVE_ARRAKIS_WIND 2 5 19'));
+for(let i=0;i<1000;i++)w.apply(c=>commands.push(c),false);assert.equal(commands.length,2);assert(w.observe('HIVE_ARRAKIS_WIND_MODE 0'));assert.equal(body.dataset.arrakisWindActive,'false');assert.equal(body.dataset.arrakisWindSubmitted,'0');assert(w.observe('HIVE_ARRAKIS_WIND 0 0 0'));assert.equal(body.dataset.arrakisWindBirths,'0');
+w.apply(c=>commands.push(c),true);assert.deepEqual(commands,['hive_arrakis_wind 1','hive_arrakis_wind 0','hive_arrakis_wind 1']);
+const writes=new Map,bad={mkdirTree(){},writeFile:(k,v)=>writes.set(k,v)};
+await assert.rejects(prepareArrakisWind(bad,async url=>url.endsWith('.spr')?new Response(new Uint8Array(m.bytes)):fetcher(url)));assert.equal(writes.size,0);
+const missing=createArrakisWind(false,{dataset:{}});missing.apply(()=>assert.fail(),true);
+console.log(JSON.stringify({status:'pass',verifiedMount:1,requests:commands,sequenceFrames:2000,actualAckRequired:true,capRejected:true,corruptionRejected:true,optionalFailureNoCommand:true}));

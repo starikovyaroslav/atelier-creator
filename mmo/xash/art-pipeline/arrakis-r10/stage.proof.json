@@ -1,0 +1,20 @@
+{
+  "status": "exact-R10-v4-native-alpha-wind-isolated-offline",
+  "actual": "pending",
+  "physicalFiles": 504,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js",
+    "xash/runtime/hive_client.wasm"
+  ],
+  "added": [
+    "xash/worlds/arrakis/basin/wind/arrakis_wind.spr",
+    "xash/worlds/arrakis/basin/wind/manifest.json"
+  ],
+  "manifestSha256": "17e8048b39f5b617ea0effba0e4a5c59762bbccdb5059605dbc7a95a90c3ec07",
+  "runtimeSha256": "aa414545cc62c590016a664e6de1c5115560073bbd6253c63a127534eb4f0227",
+  "nativeClientSha256": "2f93892169cef3a510bb8c6470e85b670ce251617f63e52364503db0c54c4869",
+  "bspSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3",
+  "windManifestSha256": "e2a890c4ceb43ed855bf9c8e94bf60da8dfbf94ce3f11559036b2287a9b359fe"
+}

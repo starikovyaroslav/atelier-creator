@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "baselineExact": "0f2d28c85ddf8b76b0bf89de82c825c5d54e47fa2ff54536e43fa9fad425e72c",
+  "newClient": "2f93892169cef3a510bb8c6470e85b670ce251617f63e52364503db0c54c4869",
+  "baselineBytes": 255282,
+  "newBytes": 258197,
+  "identicalImports": 52,
+  "identicalExports": 65,
+  "cleanRebuildByteIdentical": true
+}

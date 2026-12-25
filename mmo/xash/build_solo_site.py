@@ -1,5 +1,7 @@
 """Pack the owner-private standalone web build, without any Valve game archive."""
 import argparse
+import hashlib
+import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -31,6 +33,16 @@ if args.renderer_candidate:
     candidate = args.renderer_candidate.resolve()
     if candidate.read_bytes()[:4] != b'\0asm':
         parser.error('Not a WASM renderer candidate')
+def require_verified_wind_client(client, proof_file):
+    proof = json.loads(proof_file.read_text())
+    actual = hashlib.sha256(client.read_bytes()).hexdigest()
+    if proof.get('status') != 'pass' or not proof.get('cleanRebuildByteIdentical') or actual != proof.get('newClient'):
+        raise SystemExit('Rebuild the pinned Hive client SDK with the accepted Arrakis wind source before packaging campaign worlds')
+    return actual
+
+if args.include_campaign_worlds:
+    require_verified_wind_client(XASH / 'view/runtime/hive_client.wasm', XASH / 'art-pipeline/arrakis-r10/native-build.proof.json')
+
 out = args.output.resolve()
 if out.exists() and any(out.iterdir()):
     raise SystemExit('Output must be empty; use a new build directory')
@@ -136,6 +148,11 @@ if args.include_campaign_worlds:
     assert m['version']==1 and not m['prototype'] and [e['slot'] for e in m['entries']]==[42,43]
     put(depot/'manifest.json','xash/worlds/arrakis/basin/water-depot/manifest.json')
     for e in m['entries']:put(depot/e['file'],'xash/worlds/arrakis/basin/water-depot/'+e['file'])
+    wind=XASH/'art-pipeline/arrakis-r10/wind'
+    m=json.loads((wind/'manifest.json').read_text())
+    assert m['version']==1 and m['file']=='arrakis_wind.spr' and m['frames']==3 and m['size']==[128,32]
+    put(wind/'manifest.json','xash/worlds/arrakis/basin/wind/manifest.json')
+    put(wind/m['file'],'xash/worlds/arrakis/basin/wind/'+m['file'])
     for f in sorted((XASH/'licenses').iterdir()):
         if f.is_file():put(f,'licenses/'+f.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'

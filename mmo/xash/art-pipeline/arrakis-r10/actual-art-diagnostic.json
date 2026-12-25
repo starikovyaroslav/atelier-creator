@@ -1,0 +1,110 @@
+{
+  "status": "actual-art-diagnostic-only",
+  "windProof": [
+    {
+      "label": "actual-root-settings",
+      "initial": [
+        0,
+        -1296,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "later": [
+        0,
+        -1296,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "a": {
+        "loaded": 1,
+        "requests": 1,
+        "submitted": 8,
+        "near": 2,
+        "births": 10,
+        "reports": 6,
+        "active": true,
+        "mode": "first"
+      },
+      "motion": {
+        "loaded": 1,
+        "requests": 1,
+        "submitted": 7,
+        "near": 2,
+        "births": 19,
+        "reports": 11,
+        "active": true,
+        "mode": "first"
+      },
+      "off": {
+        "loaded": 1,
+        "requests": 2,
+        "submitted": 0,
+        "near": 0,
+        "births": 0,
+        "reports": 12,
+        "active": false,
+        "mode": "first"
+      },
+      "reduced": {
+        "loaded": 1,
+        "requests": 4,
+        "submitted": 0,
+        "near": 0,
+        "births": 0,
+        "reports": 22,
+        "active": false,
+        "mode": "first"
+      },
+      "restored": {
+        "loaded": 1,
+        "requests": 5,
+        "submitted": 2,
+        "near": 2,
+        "births": 2,
+        "reports": 24,
+        "active": true,
+        "mode": "first"
+      },
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "actual-first-third-and-approach",
+      "first": [
+        -23.25,
+        -1155.72,
+        36.03,
+        0,
+        84.41,
+        1
+      ],
+      "third": [
+        -23.25,
+        -1155.72,
+        36.03,
+        0,
+        84.41,
+        1
+      ],
+      "rawSaveUnchanged": true
+    }
+  ],
+  "windResponses": [
+    {
+      "url": "/xash/runtime/hive_client.wasm",
+      "bytes": 258197,
+      "sha256": "2f93892169cef3a510bb8c6470e85b670ce251617f63e52364503db0c54c4869"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/wind/arrakis_wind.spr",
+      "bytes": 13158,
+      "sha256": "3e28f1d4a5b716eac330bef5750808021d0e62fa15103ba8532532156177ade3"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

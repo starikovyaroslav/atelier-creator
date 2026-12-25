@@ -1,0 +1,3 @@
+max=9 submittedSum=12658 births=74
+max=9 submittedSum=12658 births=74
+PASS deterministic native pool, scene/mode/map/off/reset guards, bounded count/alpha/position

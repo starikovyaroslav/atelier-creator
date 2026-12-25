@@ -1,0 +1,25 @@
+{
+  "materials": [
+    {
+      "name": "m134_body",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m134_head",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    },
+    {
+      "name": "m134_helmet",
+      "masked": false,
+      "width": 512,
+      "height": 512
+    }
+  ],
+  "bindNormalizationErrorMeters": 4.768517098963155e-07,
+  "originalTopology": true,
+  "heightMeters": 1.857547250634525
+}

@@ -1,0 +1,989 @@
+{
+  "status": "native technical pose gate PASS; actual game art and player stair access pending",
+  "model": {
+    "id": "watchman",
+    "style": "tithe-watchman",
+    "legacyRosterStyle": "guard",
+    "anchor": [
+      16,
+      3,
+      -17
+    ],
+    "debugLaneEnd": [
+      16,
+      3,
+      -13
+    ],
+    "hash": "5cb51c5ec820f25c8ae6",
+    "file": "a_5cb51c5ec820f25c8ae6.mdl",
+    "sha": "5cb51c5ec820f25c8ae69ba5501c713e6ed6b5d249c304f2df162084b99d35ec",
+    "bytes": 1267084,
+    "motion": "cmu-07-04-planted-v1",
+    "stride": 1.311094,
+    "bones": 80,
+    "sequences": 17,
+    "turnMotion": "cmu-69-17",
+    "turnDuration": 1.75,
+    "turnHeading": [
+      0.0,
+      0.5158802656108056,
+      1.0337390683622065,
+      1.7358472960217146,
+      2.4469692944319363,
+      3.1496341879202214,
+      3.722771193705513,
+      4.742163455047633,
+      5.922794683834071,
+      7.684653752747736,
+      9.948123547307114,
+      12.495555496076793,
+      15.385681329299778,
+      18.621721324475544,
+      22.503421526444676,
+      26.717318031351073,
+      31.141539807051934,
+      35.66631043282582,
+      40.43254417404294,
+      44.88572338711479,
+      49.31339085791865,
+      53.90557292068222,
+      58.07576549625742,
+      62.39431349089115,
+      66.37082350192689,
+      70.27377158598524,
+      73.75196073592647,
+      77.1835534693911,
+      81.00921938766594,
+      82.47665633191927,
+      84.5293822593878,
+      86.6406004349587,
+      88.28414887672545,
+      89.58625887416616,
+      90.95626412591156,
+      92.12826252800589,
+      93.29692527964009,
+      94.34638099520669,
+      95.34130119206435,
+      95.95339852553161,
+      96.92386667655501,
+      97.50742328823385,
+      97.95347487699634
+    ],
+    "weightNormalization": "studio-weight-sum255-v1",
+    "provenance": "Microsoft Rocketbox Fire_Male_03 MIT exact pinned source 0943055db6ec570bcef9f2c8b41c9e5467c808f9; original head, gloves, boots, metal protective helmet/collar geometry and body proportions; independent institutional cloth and bronze-steel material; actual CC0 Quaternius UAL and CMU 07_04/69_17 clean captured-retarget source, world-rest delta rigid locals, exact source phase and body-specific clearance; offline native pose gate PASS; actual game art and player stair accessibility pending"
+  },
+  "unchangedGeometryVsRigidBaseline": true,
+  "unchangedWeightsVsRigidBaseline": true,
+  "byteExactTexturesVsRigidBaseline": true,
+  "nativeAllPoseCount": 1817,
+  "maxNonPelvisSegmentDeviationUnits": 0.0,
+  "allSeqMaxEdgeGrowthUnits": 4.028295311224758,
+  "nativeOverlap": [
+    {
+      "name": "idle",
+      "pairs": [
+        [
+          "Lglove",
+          "torso"
+        ],
+        [
+          "Lglove",
+          "lower"
+        ],
+        [
+          "Larm",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "lower"
+        ],
+        [
+          "Rarm",
+          "torso"
+        ],
+        [
+          "Lleg",
+          "Rleg"
+        ]
+      ],
+      "max": [
+        0,
+        0,
+        45,
+        0,
+        0,
+        36,
+        0
+      ],
+      "sum": [
+        0,
+        0,
+        4833,
+        0,
+        0,
+        4058,
+        0
+      ]
+    },
+    {
+      "name": "walk",
+      "pairs": [
+        [
+          "Lglove",
+          "torso"
+        ],
+        [
+          "Lglove",
+          "lower"
+        ],
+        [
+          "Larm",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "lower"
+        ],
+        [
+          "Rarm",
+          "torso"
+        ],
+        [
+          "Lleg",
+          "Rleg"
+        ]
+      ],
+      "max": [
+        0,
+        0,
+        64,
+        0,
+        0,
+        47,
+        0
+      ],
+      "sum": [
+        0,
+        0,
+        4008,
+        0,
+        0,
+        2602,
+        0
+      ]
+    },
+    {
+      "name": "gesture",
+      "pairs": [
+        [
+          "Lglove",
+          "torso"
+        ],
+        [
+          "Lglove",
+          "lower"
+        ],
+        [
+          "Larm",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "lower"
+        ],
+        [
+          "Rarm",
+          "torso"
+        ],
+        [
+          "Lleg",
+          "Rleg"
+        ]
+      ],
+      "max": [
+        0,
+        0,
+        60,
+        0,
+        0,
+        45,
+        0
+      ],
+      "sum": [
+        0,
+        0,
+        4612,
+        0,
+        0,
+        3421,
+        0
+      ]
+    },
+    {
+      "name": "work",
+      "pairs": [
+        [
+          "Lglove",
+          "torso"
+        ],
+        [
+          "Lglove",
+          "lower"
+        ],
+        [
+          "Larm",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "lower"
+        ],
+        [
+          "Rarm",
+          "torso"
+        ],
+        [
+          "Lleg",
+          "Rleg"
+        ]
+      ],
+      "max": [
+        0,
+        0,
+        59,
+        0,
+        0,
+        36,
+        0
+      ],
+      "sum": [
+        0,
+        0,
+        3049,
+        0,
+        0,
+        3302,
+        0
+      ]
+    },
+    {
+      "name": "listen",
+      "pairs": [
+        [
+          "Lglove",
+          "torso"
+        ],
+        [
+          "Lglove",
+          "lower"
+        ],
+        [
+          "Larm",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "lower"
+        ],
+        [
+          "Rarm",
+          "torso"
+        ],
+        [
+          "Lleg",
+          "Rleg"
+        ]
+      ],
+      "max": [
+        0,
+        0,
+        60,
+        0,
+        0,
+        45,
+        0
+      ],
+      "sum": [
+        0,
+        0,
+        4612,
+        0,
+        0,
+        3421,
+        0
+      ]
+    },
+    {
+      "name": "turn",
+      "pairs": [
+        [
+          "Lglove",
+          "torso"
+        ],
+        [
+          "Lglove",
+          "lower"
+        ],
+        [
+          "Larm",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "torso"
+        ],
+        [
+          "Rglove",
+          "lower"
+        ],
+        [
+          "Rarm",
+          "torso"
+        ],
+        [
+          "Lleg",
+          "Rleg"
+        ]
+      ],
+      "max": [
+        0,
+        0,
+        67,
+        0,
+        0,
+        66,
+        0
+      ],
+      "sum": [
+        0,
+        0,
+        4986,
+        0,
+        0,
+        4676,
+        0
+      ]
+    }
+  ],
+  "helmet": {
+    "pairs": [
+      [
+        "shell",
+        "head"
+      ],
+      [
+        "collar",
+        "head"
+      ],
+      [
+        "shell",
+        "body"
+      ],
+      [
+        "collar",
+        "body"
+      ],
+      [
+        "shell",
+        "hands"
+      ],
+      [
+        "collar",
+        "hands"
+      ]
+    ],
+    "bindCounts": [
+      227,
+      321,
+      0,
+      291,
+      0,
+      0
+    ],
+    "baseline": [
+      {
+        "name": "idle",
+        "max": [
+          228,
+          369,
+          0,
+          282,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          340,
+          0,
+          264,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          1,
+          131,
+          0,
+          62,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "walk",
+        "max": [
+          228,
+          412,
+          11,
+          278,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          382,
+          0,
+          268,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          1,
+          227,
+          11,
+          107,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "gesture",
+        "max": [
+          229,
+          375,
+          0,
+          282,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          340,
+          0,
+          264,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          2,
+          141,
+          0,
+          62,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "work",
+        "max": [
+          228,
+          370,
+          0,
+          282,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          340,
+          0,
+          264,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          1,
+          132,
+          0,
+          62,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "listen",
+        "max": [
+          229,
+          375,
+          0,
+          282,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          340,
+          0,
+          264,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          2,
+          141,
+          0,
+          62,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "turn",
+        "max": [
+          228,
+          426,
+          13,
+          355,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          393,
+          0,
+          306,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          1,
+          247,
+          13,
+          186,
+          0,
+          0
+        ]
+      }
+    ],
+    "corrected": [
+      {
+        "name": "idle",
+        "max": [
+          228,
+          370,
+          0,
+          282,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          340,
+          0,
+          264,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          1,
+          130,
+          0,
+          62,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "walk",
+        "max": [
+          228,
+          392,
+          0,
+          278,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          372,
+          0,
+          266,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          1,
+          199,
+          0,
+          107,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "gesture",
+        "max": [
+          229,
+          375,
+          0,
+          282,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          340,
+          0,
+          264,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          2,
+          141,
+          0,
+          62,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "work",
+        "max": [
+          228,
+          369,
+          0,
+          282,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          340,
+          0,
+          264,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          1,
+          132,
+          0,
+          62,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "listen",
+        "max": [
+          229,
+          375,
+          0,
+          282,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          340,
+          0,
+          264,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          2,
+          141,
+          0,
+          62,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "turn",
+        "max": [
+          228,
+          410,
+          0,
+          289,
+          0,
+          0
+        ],
+        "min": [
+          227,
+          381,
+          0,
+          267,
+          0,
+          0
+        ],
+        "maxNewTrianglePairs": [
+          1,
+          236,
+          0,
+          123,
+          0,
+          0
+        ]
+      }
+    ],
+    "scope": "Original nested helmet, face and protective collar contact measured at bind and every active native integer/half pose; severe new hand or shell-body intersection must be absent, intentional collar/face contacts require visual review and localized measurement."
+  },
+  "nativeContacts": {
+    "Walk_Loop": {
+      "sourceFrameRange": [
+        13,
+        48
+      ],
+      "sourceAbsoluteTimeRangeS": [
+        0.5416666865348816,
+        2.0
+      ],
+      "rebasedTimeRangeS": [
+        0,
+        1.4583333333333333
+      ],
+      "nativeFrameCount": 36,
+      "nativeDurationS": 1.4583333333333333,
+      "nativeSourceToeMaxErrorM": 0.00017859472763626585,
+      "nativeSourceHipMaxErrorM": 0.00015349798202986246,
+      "soleRangeM": [
+        -0.023596024411940728,
+        0.020316217321887414
+      ],
+      "maxWristCorrectionDeg": 44.73566263153006,
+      "strideM": 1.3110937585515632,
+      "coreContact": {
+        "L": {
+          "driftM": 0.0025826367703814645,
+          "medianVelocityMps": 0.002178289743221466
+        },
+        "R": {
+          "driftM": 0.004465399757331465,
+          "medianVelocityMps": 0.0023389908604205217
+        }
+      },
+      "toeCycleEndpointM": 3.3557416053793854e-07
+    },
+    "CMU_Turn_90": {
+      "sourceFrameRange": [
+        15,
+        57
+      ],
+      "sourceAbsoluteTimeRangeS": [
+        0.625,
+        2.375
+      ],
+      "rebasedTimeRangeS": [
+        0,
+        1.75
+      ],
+      "nativeFrameCount": 43,
+      "nativeDurationS": 1.75,
+      "nativeSourceToeMaxErrorM": 0.000123374230724985,
+      "nativeSourceHipMaxErrorM": 0.00010829435527972384,
+      "soleRangeM": [
+        -0.009721639994925233,
+        0.016844620752437575
+      ],
+      "maxWristCorrectionDeg": 44.735662631530055,
+      "compensatedClipShoulderHeadingDeg": [
+        0.0,
+        -0.03049927068596503,
+        -0.034411541902329645,
+        -0.03585448387511292,
+        -0.03457611394878768,
+        -0.048319752541317484,
+        -0.059365291994168956,
+        -0.07497050136456096,
+        -0.08601880388525274,
+        -0.10480214763680351,
+        -0.11492694045696794,
+        -0.13756008699320432,
+        -0.15592580616663554,
+        -0.16599472664509562,
+        -0.18878805425080714,
+        -0.2264480089817198,
+        -0.23899634201885078,
+        -0.2658861210685757,
+        -0.2674794188906162,
+        -0.2690948803679021,
+        -0.26003252648516195,
+        -0.22693324098719359,
+        -0.23623762361808076,
+        -0.22258400690924418,
+        -0.2109407049319998,
+        -0.20066852669015134,
+        -0.19594813889651164,
+        -0.18637313996262606,
+        -0.152970210502815,
+        -0.17898703589526122,
+        -0.1803192570071701,
+        -0.1648555635385094,
+        -0.16101800827004809,
+        -0.1564112108069935,
+        -0.16188278215662422,
+        -0.153292374835587,
+        -0.14787046705180273,
+        -0.15338280367021184,
+        -0.15902193770645567,
+        -0.1718349726416477,
+        -0.1538573027982295,
+        -0.14979985562257525,
+        -0.14327308962143093
+      ],
+      "originalCaptureHeadingDeg": [
+        0.0,
+        0.5158802656108056,
+        1.0337390683622065,
+        1.7358472960217146,
+        2.4469692944319363,
+        3.1496341879202214,
+        3.722771193705513,
+        4.742163455047633,
+        5.922794683834071,
+        7.684653752747736,
+        9.948123547307114,
+        12.495555496076793,
+        15.385681329299778,
+        18.621721324475544,
+        22.503421526444676,
+        26.717318031351073,
+        31.141539807051934,
+        35.66631043282582,
+        40.43254417404294,
+        44.88572338711479,
+        49.31339085791865,
+        53.90557292068222,
+        58.07576549625742,
+        62.39431349089115,
+        66.37082350192689,
+        70.27377158598524,
+        73.75196073592647,
+        77.1835534693911,
+        81.00921938766594,
+        82.47665633191927,
+        84.5293822593878,
+        86.6406004349587,
+        88.28414887672545,
+        89.58625887416616,
+        90.95626412591156,
+        92.12826252800589,
+        93.29692527964009,
+        94.34638099520669,
+        95.34130119206435,
+        95.95339852553161,
+        96.92386667655501,
+        97.50742328823385,
+        97.95347487699634
+      ],
+      "maxCompensatedShoulderHeadingAbsDeg": 0.2690948803679021,
+      "runtimeRecordedHeadingDeg": [
+        0.0,
+        0.5158802656108056,
+        1.0337390683622065,
+        1.7358472960217146,
+        2.4469692944319363,
+        3.1496341879202214,
+        3.722771193705513,
+        4.742163455047633,
+        5.922794683834071,
+        7.684653752747736,
+        9.948123547307114,
+        12.495555496076793,
+        15.385681329299778,
+        18.621721324475544,
+        22.503421526444676,
+        26.717318031351073,
+        31.141539807051934,
+        35.66631043282582,
+        40.43254417404294,
+        44.88572338711479,
+        49.31339085791865,
+        53.90557292068222,
+        58.07576549625742,
+        62.39431349089115,
+        66.37082350192689,
+        70.27377158598524,
+        73.75196073592647,
+        77.1835534693911,
+        81.00921938766594,
+        82.47665633191927,
+        84.5293822593878,
+        86.6406004349587,
+        88.28414887672545,
+        89.58625887416616,
+        90.95626412591156,
+        92.12826252800589,
+        93.29692527964009,
+        94.34638099520669,
+        95.34130119206435,
+        95.95339852553161,
+        96.92386667655501,
+        97.50742328823385,
+        97.95347487699634
+      ],
+      "scope": "In-place captured turn; controller must apply original heading curve, not double-turn mesh."
+    }
+  },
+  "weightRows": {
+    "vertex": 4389,
+    "normal": 4506
+  },
+  "triangles": 8645,
+  "roleHeightM": 1.857547254068777,
+  "garmentProof": [
+    {
+      "material": "m134_body",
+      "changedPixels": 2344438,
+      "sourceSHA256": "2a733267ded8cd18b749f97aa443bb8bd679734a47d6c0c3dd9dfd386e7f25dc",
+      "authoredSHA256": "1f1819b45f943b003c0a9543a5c0a6a2268a9e41bc39acb317ab3582bcc9899a",
+      "originalGloveShoeUvProtectedPixels": 404837,
+      "protectedChangedPixels": 0,
+      "modernFireBadgeReplaced": true,
+      "modernShoulderPatchesReplaced": true
+    },
+    {
+      "material": "m134_head",
+      "changedPixels": 0,
+      "sourceSHA256": "21ad44e4577e848644a8eaeccb28f6dccfc122e637df4482262432ac5ac2b5c2",
+      "authoredSHA256": "fdfc464b672f676ed4e0ed5ae9b05e4cec12365aad51b1e36525146d22be21a0",
+      "headPixelExact": true
+    },
+    {
+      "material": "m134_helmet",
+      "changedPixels": 466284,
+      "sourceSHA256": "fee1e5136c2f968f82d7f461290a98b0cf570d72d71fe0e4573758aa5aa7fee6",
+      "authoredSHA256": "3b03e1d0485e933cf23cc8d5a0a3471fcfb16193a7e347da17766182323cea07",
+      "steelBronzeShell": true
+    }
+  ],
+  "limits": [
+    "Minor sleeve/torso contacts up to67 on heavy original garment; no hand/torso/lower or crossed-leg.",
+    "Original nested helmet shell/head bind227 pairs; corrected max229. Mixed collar head bind321 and corrected max410 vs baseline426; collar/body corrected max289 below bind291; zero shell/body, shell/hands and collar/hands. Actual visual contact review mandatory.",
+    "Actual elevated lane clear, but preexisting stair blockage from storage overlaps access. Do not claim actual upper-deck player access without separate physical map fix and native route.",
+    "No renderer or integration performed."
+  ]
+}

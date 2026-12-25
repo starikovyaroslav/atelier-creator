@@ -129,3 +129,21 @@ do not represent a trademark or content licence.
   and movement checks, and actual normal patrol/diagnostic acceptance are in
   `mmo/xash/art-pipeline/tithe-worker-rigid/`. Original candidate provenance
   in tested manifest remains unchanged; release receipt records acceptance.
+
+## Tithe warehouse cast: upper watchman (V35)
+
+- Watchman uses Microsoft Rocketbox `Fire_Male_03` (MIT, copyright (c)
+  2020 Microsoft), pinned revision `0943055db6ec570bcef9f2c8b41c9e5467c808f9`.
+  Full permission notice: `ROCKETBOX-MIT.txt`. Independent original
+  muted grey/bronze institutional uniform and noncombat service markings;
+  original face, gloves/shoe UV regions, helmet/collar geometry, rig and
+  proportions preserved.
+- Quaternius Universal Animation Library Standard (CC0) and CMU mocap
+  takes 07_04 and 69_17 are retargeted to this distinct rigid body;
+  the original CMU recording data is not redistributed. The database
+  was created with NSF funding EIA-0196217 (https://mocap.cs.cmu.edu/).
+  Source hashes, exact generated native role asset, rigid skin and
+  helmet-contact checks, and actual normal patrol/turn acceptance are in
+  `mmo/xash/art-pipeline/tithe-watchman-rigid/`. Original candidate
+  provenance in tested manifest remains unchanged; release receipt
+  records acceptance.

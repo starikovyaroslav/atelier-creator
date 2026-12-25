@@ -1,0 +1,26 @@
+[
+  {
+    "material": "m134_body",
+    "changedPixels": 2344438,
+    "sourceSHA256": "2a733267ded8cd18b749f97aa443bb8bd679734a47d6c0c3dd9dfd386e7f25dc",
+    "authoredSHA256": "1f1819b45f943b003c0a9543a5c0a6a2268a9e41bc39acb317ab3582bcc9899a",
+    "originalGloveShoeUvProtectedPixels": 404837,
+    "protectedChangedPixels": 0,
+    "modernFireBadgeReplaced": true,
+    "modernShoulderPatchesReplaced": true
+  },
+  {
+    "material": "m134_head",
+    "changedPixels": 0,
+    "sourceSHA256": "21ad44e4577e848644a8eaeccb28f6dccfc122e637df4482262432ac5ac2b5c2",
+    "authoredSHA256": "fdfc464b672f676ed4e0ed5ae9b05e4cec12365aad51b1e36525146d22be21a0",
+    "headPixelExact": true
+  },
+  {
+    "material": "m134_helmet",
+    "changedPixels": 466284,
+    "sourceSHA256": "fee1e5136c2f968f82d7f461290a98b0cf570d72d71fe0e4573758aa5aa7fee6",
+    "authoredSHA256": "3b03e1d0485e933cf23cc8d5a0a3471fcfb16193a7e347da17766182323cea07",
+    "steelBronzeShell": true
+  }
+]

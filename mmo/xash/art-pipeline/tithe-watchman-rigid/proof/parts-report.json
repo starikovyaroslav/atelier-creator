@@ -1,0 +1,20 @@
+[
+  {
+    "file": "parts/m134_helmet.glb",
+    "material": "m134_helmet",
+    "vertices": 1164,
+    "triangles": 2279
+  },
+  {
+    "file": "parts/m134_body.glb",
+    "material": "m134_body",
+    "vertices": 1668,
+    "triangles": 3314
+  },
+  {
+    "file": "parts/m134_head.glb",
+    "material": "m134_head",
+    "vertices": 1557,
+    "triangles": 3052
+  }
+]

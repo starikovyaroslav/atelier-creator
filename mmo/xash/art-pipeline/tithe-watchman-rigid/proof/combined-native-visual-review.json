@@ -1,0 +1,186 @@
+{
+  "status": "pass-narrow-native-art",
+  "runtimeSha256": "e451b8ea9d4d9a7a3a875b51cca5ebd0cb7cce213e3bcb29a9ac5c0c66e2fe7f",
+  "roleSha256": "5cb51c5ec820f25c8ae69ba5501c713e6ed6b5d249c304f2df162084b99d35ec",
+  "exactSaveUnchanged": true,
+  "existingMaraDialogue": true,
+  "existingJournalMap": true,
+  "previousRolesLoaded": {
+    "watchman": [
+      {
+        "status": 200,
+        "size": 1267084
+      }
+    ],
+    "worker": [
+      {
+        "status": 200,
+        "size": 1425912
+      }
+    ],
+    "mara": [
+      {
+        "status": 200,
+        "size": 1134912
+      }
+    ],
+    "clerk": [
+      {
+        "status": 200,
+        "size": 954676
+      }
+    ]
+  },
+  "normal": {
+    "samples": 110,
+    "walkNative": 55,
+    "turnNative": 45,
+    "walkSpanMeters": 3.635277777777778
+  },
+  "actualStairWaypoints": [
+    {
+      "tag": "stair-ascent-waypoint",
+      "requested": [
+        14,
+        -2
+      ],
+      "player": [
+        505.66,
+        69.91,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "stair-ascent-waypoint",
+      "requested": [
+        14,
+        -3.3
+      ],
+      "player": [
+        505.66,
+        114.28,
+        47.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "stair-ascent-waypoint",
+      "requested": [
+        14,
+        -4.5
+      ],
+      "player": [
+        505.66,
+        158.59,
+        68.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "stair-ascent-waypoint",
+      "requested": [
+        14,
+        -5.7
+      ],
+      "player": [
+        505.66,
+        209.53,
+        90.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "stair-ascent-waypoint",
+      "requested": [
+        14,
+        -6.9
+      ],
+      "player": [
+        505.66,
+        246.47,
+        112.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "stair-ascent-waypoint",
+      "requested": [
+        14,
+        -8.1
+      ],
+      "player": [
+        505.66,
+        292.47,
+        122.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "stair-ascent-waypoint",
+      "requested": [
+        14,
+        -9.3
+      ],
+      "player": [
+        505.66,
+        339.06,
+        144.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "tag": "stair-ascent-waypoint",
+      "requested": [
+        14,
+        -11
+      ],
+      "player": [
+        505.66,
+        392.72,
+        144.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    }
+  ],
+  "fixtureUsed": false,
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "firstAttemptFailure": "Error: Blocked actual player walk {\"x\":14,\"z\":-4.5,\"pose\":[556.03,156.97,36.03,0,90,28,1]}",
+  "priorDialogueEvidenceSha256": "e9f6d62740bdc6b046eba0a50ffb7bc7aa0d8a714fd1f5fcb8da01a8e4a8ecf9",
+  "secondPassEvidenceSha256": "26f20670cbd896d5bfa99fd1914297c434e59217edeca25e5e5393d11171ab00",
+  "screenshots": {
+    "normal-idle-native.png": "f33a1bc9be77a76c74ea59813d3bbfb76b3f8fcb469db3141fa5ce4fc0ea1955",
+    "normal-turn-native.png": "a56d030dd5e6438e2e8d14981d7d6b093e94555605eadb95a87f1e7407545da2",
+    "normal-walk-1.png": "dc5ece2ea0a4f33fa23aa1297ad3592dc02b1e4891445f7d274398a7c0e39fda",
+    "normal-walk-2.png": "86e3f0bb47daad8a71588fcddfd9bfca3b421deb1e35a631d53ef11c65158ab1",
+    "actual-upper-stair-arrival.png": "c6e2fa9e72b8eeada9218be7e12df46b64e3c3f08c100df8929da39b2cd621fa",
+    "v34-journal-preserved.png": "263b9760a5863b2aa32deb74820bcc25bdb9d39c9ac4548f52e5e7ddb46e3333"
+  },
+  "visualReview": "Actual screenshots show distinct helmet/collar and original face, practical uniform, recognizably bent knees and arm swing, no severe stretch. Narrow acceptance, not whole game polish. Fast side approach failed; centered slow stairs used normal keyboard only. No debug gait fixture."
+}

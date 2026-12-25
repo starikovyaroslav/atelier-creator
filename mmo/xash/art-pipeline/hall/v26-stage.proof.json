@@ -1,0 +1,36 @@
+{
+  "status": "exact-staged",
+  "baseSourceCommit": "d3873c614669d33233855e742329d101b3769cd2",
+  "baseProductionManifestSp256": "9c27ceb87cd7a87ba7f0ce7e43cc7c629585f06e263f4b4a0f173069a12bb218",
+  "baseLabManifestSha256": "933c01b50b50a874b1c929fa5e19320be0cec7f771b96ff5a3d3ac2890d441d5",
+  "candidateManifestSha256": "c6e579a7f118cbf9aede98fd4ca941d1cd01b34b7be0d721098a34b2f6fb04a4",
+  "verifiedProductionFiles": 442,
+  "verifiedQAFiles": 441,
+  "changedAssetPaths": [
+    "xash/shift/hive_shift_vii_art.bsp"
+  ],
+  "titheNamedPathsExact": [
+    "xash/worlds/hive/tithe/hero/hive_tithe_eastbox.mdl",
+    "xash/worlds/hive/tithe/hero/hive_tithe_ledger.mdl",
+    "xash/worlds/hive/tithe/hero/hive_tithe_westbox.mdl",
+    "xash/worlds/hive/tithe/hero/manifest.json",
+    "xash/worlds/hive/tithe/hive_tithe.bsp",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_negotiated.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_pending.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_redistribute.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_report.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_idle.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_negotiated.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_reading.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_recorded.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_redistribute.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_report.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_zeroed.mdl",
+    "xash/worlds/hive/tithe/r7-visuals/manifest.json"
+  ],
+  "baseMapSha256": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+  "candidateMapSha256": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b",
+  "runtimeSha256": "c030acff5c84a2c09a50c0761693ae2d6c21667032a6195d567e0fcffd5078c9",
+  "castManifestSha256": "4fc2181a690c413a3ceae41c85c5f4af8d681a95bbe018830db39a0430b8807f",
+  "allNonMapFilesExact": true
+}

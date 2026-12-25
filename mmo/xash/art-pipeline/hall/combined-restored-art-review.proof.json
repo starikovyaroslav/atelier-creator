@@ -1,0 +1,783 @@
+{
+  "status": "narrow-hall-art-gate-pass-restored-diagnostic-only",
+  "sourceSha": "8b4a9b46f4aa7a1a6870abb8f9178b441acdef48c79a42f2c630761bf5a7820f",
+  "bspSha": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b",
+  "scope": "13 actual matched physical views across two separate genuine restored V25 state diagnostic runs; no fresh whole-route Hall claim; first run hardcap exit124 with 6 retained frames, second completed exit0 with 7",
+  "runs": [
+    {
+      "name": "hall-restored-proof",
+      "status": "restored-visual-attempt-failed",
+      "frames": 6,
+      "exitCode": 124
+    },
+    {
+      "name": "hall-remaining-proof",
+      "status": "restored-remaining-visual-route-pass",
+      "frames": 7,
+      "exitCode": 0
+    }
+  ],
+  "reviewedAllFrames": {
+    "ration-counter": "Preserved dynamic paid state/counter and rear utility visible",
+    "ration-counter-wide": "Rear wall changed from empty to readable civic and utility composition; existing canopy retained",
+    "hall-oath-wide": "Original gear-grain civic emblem, pointed frame and warm lighting legible",
+    "hall-utility-wide": "Cool distribution manifold and readable industrial label, old exit unchanged nearby",
+    "ration-receive-wide": "Existing grounded receive cage and cart unchanged",
+    "ration-receive": "Existing register/louver and support preserved",
+    "hall-thermal-wide": "Actual wall-scale thermal assembly continues vertically to upper duct and overhead motif",
+    "ration-exit-wide": "Actual threshold preserved, civic/utility flanking composition visible at same physical view",
+    "ration-return-wide": "Existing grounded cool return cage preserved, new utility bank near left",
+    "ration-return": "Existing return register and support preserved",
+    "ration-vent-wide": "Underlying exchanger and new vertical pipe structure visible",
+    "ration-vent": "Underlying native steam emitter and original exchanger preserved; inherited 64 px sprite remains stepped",
+    "ration-exit": "Existing readable left-leaf sign and actual seam preserved"
+  },
+  "frames": {
+    "ration-counter": {
+      "pose": [
+        -138.91,
+        430.31,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "requestedStand": [
+        -4,
+        -12.1
+      ],
+      "lookTarget": [
+        -4,
+        -16.25
+      ],
+      "aim": {
+        "yaw": 90,
+        "desired": 91.88461008513787,
+        "error": 1.884610085137865,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "713fb960342d05f27b8304f8b08ecdcec0ed6e405acb80870becfb1d457624ce",
+      "vfx": {
+        "puffs": [
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ],
+        "shafts": [
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      "actualRun": "hall-restored-proof"
+    },
+    "ration-counter-wide": {
+      "pose": [
+        -145.09,
+        343.78,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "requestedStand": [
+        -4,
+        -9.6
+      ],
+      "lookTarget": [
+        -4,
+        -16.25
+      ],
+      "aim": {
+        "yaw": 90,
+        "desired": 89.74109951658012,
+        "error": -0.25890048341989313,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "91c65ea46a13ee2194ff0a9c44a6091ab8e7b10c346e19be4b4689a8cb3cd63c",
+      "vfx": {
+        "puffs": [
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            9,
+            2
+          ],
+          [
+            8,
+            2
+          ]
+        ],
+        "shafts": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "actualRun": "hall-restored-proof"
+    },
+    "hall-oath-wide": {
+      "pose": [
+        -280.75,
+        493.97,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "requestedStand": [
+        -7.65,
+        -13.7
+      ],
+      "lookTarget": [
+        -7.65,
+        -27.6
+      ],
+      "aim": {
+        "yaw": 90,
+        "desired": 89.38650460226718,
+        "error": -0.6134953977327768,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "369e0acb719f227b7e8ff390fde6c8144e144d633f97709655524af774c53b68",
+      "vfx": {
+        "puffs": [
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            10,
+            2
+          ]
+        ],
+        "shafts": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "actualRun": "hall-restored-proof"
+    },
+    "hall-utility-wide": {
+      "pose": [
+        276.69,
+        493.09,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "requestedStand": [
+        7.72,
+        -13.7
+      ],
+      "lookTarget": [
+        7.72,
+        -27.6
+      ],
+      "aim": {
+        "yaw": 90,
+        "desired": 89.85919628592555,
+        "error": -0.14080371407442271,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "e2c58ed053d835e4afe0ad97fd60d658c0556578cd251e09239e04cdc94021e8",
+      "vfx": {
+        "puffs": [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "shafts": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "actualRun": "hall-restored-proof"
+    },
+    "ration-receive-wide": {
+      "pose": [
+        379.62,
+        369.94,
+        36.03,
+        0,
+        27.52,
+        28,
+        1
+      ],
+      "requestedStand": [
+        10.5,
+        -10.35
+      ],
+      "lookTarget": [
+        14.65,
+        -12.45
+      ],
+      "aim": {
+        "yaw": 27.52,
+        "desired": 27.90439604235318,
+        "error": 0.38439604235315983,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "026af61c421f9e6aad98a389c605039723313a92855732fb4585d5af3c7383d1",
+      "vfx": {
+        "puffs": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "shafts": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "actualRun": "hall-restored-proof"
+    },
+    "ration-receive": {
+      "pose": [
+        485.53,
+        367.16,
+        36.03,
+        0,
+        53.76,
+        28,
+        1
+      ],
+      "requestedStand": [
+        13.5,
+        -10.1
+      ],
+      "lookTarget": [
+        14.65,
+        -12.45
+      ],
+      "aim": {
+        "yaw": 53.76,
+        "desired": 62.67648072682392,
+        "error": 8.91648072682392,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "f92c138086686c7ee189baa87875d6d711215ace27b1c96ee9e787220b469d63",
+      "vfx": {
+        "puffs": [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "shafts": [
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "actualRun": "hall-restored-proof"
+    },
+    "hall-thermal-wide": {
+      "pose": [
+        -182.25,
+        686.09,
+        36.03,
+        0,
+        169.48,
+        28,
+        1
+      ],
+      "requestedStand": [
+        -5,
+        -19
+      ],
+      "lookTarget": [
+        -17.4,
+        -19.6
+      ],
+      "aim": {
+        "yaw": 169.48,
+        "desired": 177.4848080278576,
+        "error": 8.00480802785762,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "69203a81df6effad665a1a8ba807452ef66636f59f79f9e7551e9003fce27c6a",
+      "vfx": {
+        "puffs": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "shafts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "actualRun": "hall-remaining-proof"
+    },
+    "ration-exit-wide": {
+      "pose": [
+        -3.66,
+        703.5,
+        36.03,
+        0,
+        90.73,
+        28,
+        1
+      ],
+      "requestedStand": [
+        0,
+        -19.3
+      ],
+      "lookTarget": [
+        0,
+        -27
+      ],
+      "aim": {
+        "yaw": 90.73,
+        "desired": 89.21903327354264,
+        "error": -1.5109667264573545,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "1f304571a075244fc58d2134d355d1a6a8a7a973af306b1e9ecb606464e0ed1d",
+      "vfx": {
+        "puffs": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "shafts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "actualRun": "hall-remaining-proof"
+    },
+    "ration-return-wide": {
+      "pose": [
+        413.72,
+        537.81,
+        36.03,
+        0,
+        52.28,
+        28,
+        1
+      ],
+      "requestedStand": [
+        11.3,
+        -15
+      ],
+      "lookTarget": [
+        14.65,
+        -20.85
+      ],
+      "aim": {
+        "yaw": 52.28,
+        "desired": 61.88727893832941,
+        "error": 9.607278938329387,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "0da147f8c1328af07036db7cb0f6093061c162f079f11f75681d942d27b1d2b6",
+      "vfx": {
+        "puffs": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ]
+        ],
+        "shafts": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "actualRun": "hall-remaining-proof"
+    },
+    "ration-return": {
+      "pose": [
+        489.53,
+        662.72,
+        36.03,
+        0,
+        78.53,
+        28,
+        1
+      ],
+      "requestedStand": [
+        13.6,
+        -18.5
+      ],
+      "lookTarget": [
+        14.65,
+        -20.85
+      ],
+      "aim": {
+        "yaw": 78.53,
+        "desired": 66.68741087133542,
+        "error": -11.8425891286646,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "a58baab6b597a564dd12117d88c42f73e66126946b5ec938c71a0861a6778362",
+      "vfx": {
+        "puffs": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "shafts": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "actualRun": "hall-remaining-proof"
+    },
+    "ration-vent-wide": {
+      "pose": [
+        -419.59,
+        688.88,
+        36.03,
+        0,
+        183.09,
+        28,
+        1
+      ],
+      "requestedStand": [
+        -11.6,
+        -19
+      ],
+      "lookTarget": [
+        -16.78,
+        -19
+      ],
+      "aim": {
+        "yaw": 183.09,
+        "desired": -178.4848055654065,
+        "error": -1.574805565406507,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "cc8da07186531f1670d94444049a74657c85ae01a5e2e0b1abc165ee90f6bf49",
+      "vfx": {
+        "puffs": [
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "shafts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "actualRun": "hall-remaining-proof"
+    },
+    "ration-vent": {
+      "pose": [
+        -513.16,
+        676.19,
+        36.03,
+        0,
+        183.09,
+        28,
+        1
+      ],
+      "requestedStand": [
+        -14.2,
+        -18.8
+      ],
+      "lookTarget": [
+        -16.78,
+        -19
+      ],
+      "aim": {
+        "yaw": 183.09,
+        "desired": 175.09036219021957,
+        "error": -7.999637809780438,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "7c3b5af6aace8b310573384d5f69cf4f7dd295aa4d02d0585c277907cf10a17f",
+      "vfx": {
+        "puffs": [
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "shafts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "actualRun": "hall-remaining-proof"
+    },
+    "ration-exit": {
+      "pose": [
+        4.16,
+        838.12,
+        36.03,
+        0,
+        86.16,
+        28,
+        1
+      ],
+      "requestedStand": [
+        0,
+        -23.2
+      ],
+      "lookTarget": [
+        0,
+        -27
+      ],
+      "aim": {
+        "yaw": 86.16,
+        "desired": 91.77975633058628,
+        "error": 5.619756330586256,
+        "input": "real-keyboard",
+        "matched": true
+      },
+      "mode": "witness_paid",
+      "nativeGate": "true",
+      "sha256": "eb2d020d26af2efdbf42ad026b6c402027850bdc9d6f777101aea7a0e356f34f",
+      "vfx": {
+        "puffs": [
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ],
+        "shafts": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "actualRun": "hall-remaining-proof"
+    }
+  },
+  "warningsByRun": [
+    [
+      "[21:37:27] OpenGL Error: GL_INVALID_ENUM while uploading *default [2D]"
+    ],
+    [
+      "[22:06:58] OpenGL Error: GL_INVALID_ENUM while uploading *default [2D]"
+    ]
+  ],
+  "errors": [],
+  "external": [],
+  "limitations": [
+    "Fresh Hall witness/legal and optional mixed route still pending",
+    "Software renderer 720×480 quality .6, not target GPU",
+    "Actual CDP mouse zero movement; real keyboard input used",
+    "Inherited save was genuine prior completed V25 witness, not fresh Hall progress",
+    "Broad floor/ceiling/wall detail and low-poly art limitation remain; no AAA claim",
+    "Steam sprite original 64px still stepped; no new rendering runtime"
+  ]
+}

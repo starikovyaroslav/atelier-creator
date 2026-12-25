@@ -1,0 +1,1156 @@
+{
+  "status": "static-pass",
+  "sourceManifestKind": "production-quest-expansion-candidate-not-release",
+  "sourceManifestSha256": "1789a6569b5be10d24da1e7d2c23b70ead1a5eb6034694b4f67df18c40f40099",
+  "sourceFilesVerified": 428,
+  "changedOnly": [
+    "xash/shift/hive_shift_vii_art.bsp"
+  ],
+  "oldMap": {
+    "path": "xash/shift/hive_shift_vii_art.bsp",
+    "bytes": 4157856,
+    "sha256": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040"
+  },
+  "newMap": {
+    "path": "xash/shift/hive_shift_vii_art.bsp",
+    "sha256": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b",
+    "bytes": 4999784
+  },
+  "hulls": {
+    "method": "BSP v30 static clipnode sampling, not continuous/native-movement proof",
+    "before": "1be0b183e6375f1867188886ca24e8f7f7e7f7931d58570d3eed78e1fa9de040",
+    "after": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b",
+    "grid": [
+      {
+        "hull": 1,
+        "height": 18,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 35,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 36,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 37,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 48,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 72,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 108,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 144,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 180,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 1,
+        "height": 216,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 18,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 35,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 36,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 37,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 48,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 72,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 108,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 144,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 180,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 2,
+        "height": 216,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 18,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 35,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 36,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 37,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 48,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 72,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 108,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 144,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 180,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      },
+      {
+        "hull": 3,
+        "height": 216,
+        "samples": 18421,
+        "differences": {},
+        "examples": []
+      }
+    ],
+    "corridors": [
+      {
+        "name": "entry-to-clerk",
+        "hull": 1,
+        "samples": 794,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "archive-opening",
+        "hull": 1,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "panel-opening",
+        "hull": 1,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "entry-to-clerk",
+        "hull": 3,
+        "samples": 794,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "archive-opening",
+        "hull": 3,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      },
+      {
+        "name": "panel-opening",
+        "hull": 3,
+        "samples": 478,
+        "differences": 0,
+        "examples": []
+      }
+    ],
+    "models": [
+      {
+        "model": 1,
+        "hull": 1,
+        "samples": 2223,
+        "differences": 0
+      },
+      {
+        "model": 1,
+        "hull": 2,
+        "samples": 2223,
+        "differences": 0
+      },
+      {
+        "model": 1,
+        "hull": 3,
+        "samples": 2223,
+        "differences": 0
+      }
+    ],
+    "pointSamples": 562799,
+    "pass": true
+  },
+  "denseCameraRoute": {
+    "method": "standing hull center 36.03 units; <=1 unit intervals \u00b13,6 offset; static only",
+    "samples": 8235,
+    "solid": 0,
+    "differences": 0,
+    "rows": [
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            -7.65,
+            -13.7
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            -7.65,
+            -13.7
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            -7.65,
+            -13.7
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            -7.65,
+            -13.7
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            -7.65,
+            -13.7
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -7.65,
+            -13.7
+          ],
+          [
+            -4,
+            -13.3
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -7.65,
+            -13.7
+          ],
+          [
+            -4,
+            -13.3
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -7.65,
+            -13.7
+          ],
+          [
+            -4,
+            -13.3
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -7.65,
+            -13.7
+          ],
+          [
+            -4,
+            -13.3
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -7.65,
+            -13.7
+          ],
+          [
+            -4,
+            -13.3
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 134,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            0,
+            -12.5
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 148,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            0,
+            -12.5
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 148,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            0,
+            -12.5
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 148,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            0,
+            -12.5
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 148,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -4,
+            -13.3
+          ],
+          [
+            0,
+            -12.5
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 148,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -12.5
+          ],
+          [
+            7.72,
+            -13.7
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 283,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -12.5
+          ],
+          [
+            7.72,
+            -13.7
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 283,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -12.5
+          ],
+          [
+            7.72,
+            -13.7
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 283,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -12.5
+          ],
+          [
+            7.72,
+            -13.7
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 283,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -12.5
+          ],
+          [
+            7.72,
+            -13.7
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 283,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -13.7
+          ],
+          [
+            7.72,
+            -19.3
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 203,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -13.7
+          ],
+          [
+            7.72,
+            -19.3
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 203,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -13.7
+          ],
+          [
+            7.72,
+            -19.3
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 203,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -13.7
+          ],
+          [
+            7.72,
+            -19.3
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 203,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -13.7
+          ],
+          [
+            7.72,
+            -19.3
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 203,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -19.3
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 279,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -19.3
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 279,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -19.3
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 279,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -19.3
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 279,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            7.72,
+            -19.3
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 279,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -19.3
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -19.3
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -19.3
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -19.3
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -19.3
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            -5,
+            -19
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            -5,
+            -19
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            -5,
+            -19
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            -5,
+            -19
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            -5,
+            -19
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -5,
+            -19
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -5,
+            -19
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -5,
+            -19
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -5,
+            -19
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            -5,
+            -19
+          ],
+          [
+            0,
+            -18
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 185,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": 0,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": -3,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": 3,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": -6,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      },
+      {
+        "segment": [
+          [
+            0,
+            -18
+          ],
+          [
+            0,
+            -19.3
+          ]
+        ],
+        "offsetUnits": 6,
+        "samples": 48,
+        "solid": 0,
+        "differences": 0
+      }
+    ]
+  },
+  "previousEmbeddedPrintsExact": 24,
+  "hallPrints": {
+    "VII_HALL_OATH": [
+      [
+        512,
+        512
+      ],
+      "afaf9076a70d39812bfd4a796a2a7de40537a33fd4038d79cdd35f1ca35f76f9"
+    ],
+    "VII_HALL_REC": [
+      [
+        384,
+        256
+      ],
+      "137927de70f20772ea9486bfe55fec939017ada02e1954ed5825490d39508049"
+    ],
+    "VII_HALL_FLOW": [
+      [
+        512,
+        192
+      ],
+      "573ff6a75dd8e4aa33bfcbb1401eecde7ad5137da50196776ceba567c91ccc58"
+    ],
+    "VII_HALL_DUCT": [
+      [
+        320,
+        128
+      ],
+      "667744b1a5e33672fd87ca6da57b38511c13ef23a1e4501b02df587ce65e8e73"
+    ]
+  },
+  "rationStateModelHashes": {
+    "wait": "9b3c1dd5e645d1e9ff70a95b55fcfd8c78b7db88e5150f6f9bd74b6874058711",
+    "legal": "96824fa224033eaf18db052052d7850c5a332f55746dea6ad0094011348901a6",
+    "witness": "5fb73ed6621ee25d4e8974de6926e973fef45a3e57fbefbf3a602c0f353dd09a",
+    "legal_paid": "df775a85307d2ab50e794150e25ec5ad6ab6e81acad4eeee0f1bc1e0eb90039e",
+    "witness_paid": "933c112d479ef2d4ed0521f5d4bc2aa6eeab8d0d88a2df88670db2c7ddeb65ae"
+  },
+  "castManifestSha256": "4fc2181a690c413a3ceae41c85c5f4af8d681a95bbe018830db39a0430b8807f",
+  "spawnAndGateExact": true,
+  "faces": 18078,
+  "lightmapBytes": 825594,
+  "lightCounts": {
+    "light_spot": 39,
+    "light": 64
+  }
+}

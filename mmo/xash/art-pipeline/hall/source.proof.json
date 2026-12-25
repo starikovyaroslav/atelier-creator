@@ -1,0 +1,12 @@
+{
+  "scope": "Hall wall-integrated visual detail only; no gameplay/runtime changes",
+  "baseMapSha256": "5b6d7980da5ccd575c2ef3a4c70b6108cb50128e8e1fdbc9c9a9750551678f6e",
+  "draftMapSha256": "e3013243fe95cef99cb4c72ed7b5028a9d6e43d40385a1ac4cf3b9c344b451a2",
+  "worldAndSolidDetailExact": true,
+  "previousRationAndEarlierDetailRetained": true,
+  "previousLightsAndTargetsRetained": true,
+  "allNewBrushesNoClipGroup": true,
+  "doorAndSpawnExact": true,
+  "lightsBefore": 93,
+  "lightsDraft": 103
+}

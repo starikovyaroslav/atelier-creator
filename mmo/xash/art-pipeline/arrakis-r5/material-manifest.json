@@ -1,0 +1,202 @@
+[
+  {
+    "file": "AR_SAND.tga",
+    "sha256": "2d8b099543548468bf77d1a11897f751587d55c5d80ce3253b0e50e4a97d5034",
+    "bytes": 3145772
+  },
+  {
+    "file": "AR_SAND_normal.tga",
+    "sha256": "23d052ce65fd4ab24c3b1861ee311f274f3ad3ab0f02f26e6e566f8c78886536",
+    "bytes": 3145772
+  },
+  {
+    "file": "AR_FLOOR.tga",
+    "sha256": "20524d74c71c9bbc39800db185a0102379c924e76ebba6eb64fa65a6bbbbb2d6",
+    "bytes": 3145772
+  },
+  {
+    "file": "AR_FLOOR_normal.tga",
+    "sha256": "041ff8a8aaa4be8817e70168f1f43f81f54b7db0360e64e189ff60d3150cb4c6",
+    "bytes": 3145772
+  },
+  {
+    "file": "AR_ROCK.tga",
+    "sha256": "508418077cd14aa722755fddc5c3cb128084172cf05c25f490e9a332d898303f",
+    "bytes": 3145772
+  },
+  {
+    "file": "AR_ROCK_normal.tga",
+    "sha256": "a60b7aed11a7d0b3081ed38abc04c2bf40d53f952c41ac3691d7ca1954bb3f93",
+    "bytes": 3145772
+  },
+  {
+    "file": "AR_PLASTER.tga",
+    "sha256": "91b754c069180ee572ad791efbabefcf89eb59d12986839c88f7f2c5e6a814eb",
+    "bytes": 3145772
+  },
+  {
+    "file": "AR_PLASTER_normal.tga",
+    "sha256": "29bd90b280cb1ad007480d33ea731ccf013289f6dc3c73b15da49c6081f0571e",
+    "bytes": 3145772
+  },
+  {
+    "file": "AR_COPPER.tga",
+    "sha256": "5282785d8176f2aec030b256f4dd3614acdab3968b4ffbdd56c357e3fa501947",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_COPPER_normal.tga",
+    "sha256": "739346e2d5aae8ad9daa3c7bb8e199c2ed6c368daff5d858dc7a911de2218568",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_DARK.tga",
+    "sha256": "6ee870751bba31ec9ee4ac918c71274c2c4b6b0743842d8cfb9111a1cbd1d369",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_DARK_normal.tga",
+    "sha256": "4c3c0970dae3531d666647dd851c099cd007a0a1bf1e1205b62026e170f864fa",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_TRIM.tga",
+    "sha256": "a9d25a81e68e0f6ab8ece8e62cc65c4ace1223dac68e0ec6d871255a24be5ab6",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_TRIM_normal.tga",
+    "sha256": "6daeeae79d319ff1c78eed9b6c897bf8f41b0f1058475d4b2ae06ddc4496c1a3",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_FABRIC.tga",
+    "sha256": "c9fde09f2d888b7043a5e8defb13180936b47152382a3bad2f1c4157ca062fdf",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_FABRIC_normal.tga",
+    "sha256": "4ea720e674dbd502e3e7384b58f7b0a5d60cd4311c6d517d95112a0d4c30c7b4",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_GRATE.tga",
+    "sha256": "9149a5de8203f66f572dc01bc55bdd2712cbc59ce73d497e53e4962f042c3daa",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_GRATE_normal.tga",
+    "sha256": "562dfb6dbeef869ac31dd8e9171a9f9bed06ec779c6a09c400b96ba2142bc167",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_LAMP.tga",
+    "sha256": "0a7b4883ca964a4df51e6c11e1694f75960bceaa1f467dc3515d97734cfeb6d7",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_LAMP_normal.tga",
+    "sha256": "e3a618fbd86286fb35d35b4311477adef6d737184a4a3fb64035dc18c958f079",
+    "bytes": 786476
+  },
+  {
+    "file": "SKY.tga",
+    "sha256": "465815b5bcf889756c2b9070dbad9c8578e9fa5837b2ea3dde1fd0a27054ef2c",
+    "bytes": 196652
+  },
+  {
+    "file": "SKY_normal.tga",
+    "sha256": "bbd10b8bc42b128498932786fed96cc4598a27542670478530fc7ef2777e5cff",
+    "bytes": 196652
+  },
+  {
+    "file": "AR_CERAMIC.tga",
+    "sha256": "1b7fd3c9ead73ab8457b689430258e15820f84d6466498368f62aefae7911179",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_CERAMIC_normal.tga",
+    "sha256": "b3e23062d97d840bcac8e1acb17f96073b5b6cb9dee500f428fd2bd832ad5ca8",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_FABRIC_O.tga",
+    "sha256": "7e66da712e06fca5feaf6c6c25c7f2d855d314f875dac55d33bbb7c8840eac55",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_FABRIC_O_normal.tga",
+    "sha256": "05f459065fddc79560a1d32b79b5600ca9f6160c9d3888da6b1b634f03cb8299",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_SERVICE.tga",
+    "sha256": "06ce2da919bad1325c9f0d73be641be5ca296bb7f02d9af3fd5c07a2bbf70e49",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_SERVICE_normal.tga",
+    "sha256": "5f2af40d49603b9eed06bc6a944b0514fae45c8cb7739cff3b65b708966c9ab5",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_CARVE.tga",
+    "sha256": "33b2ab16b77c756796fda8f26aa8ba904ecb9fb2e1a5b7e39d94e06e1719071a",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_CARVE_normal.tga",
+    "sha256": "276336ee21309ae8dabe6c3de0a193e44ad1eba38f1a87196336994e3ddd4aad",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_BOLT.tga",
+    "sha256": "cce8237cfc44d988c1a49cc6fc978400cb4f197d088f094e0ec3815648031f89",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_BOLT_normal.tga",
+    "sha256": "58501983ac97aea8ab8cdf47f477a678dab830fc6f4212f110fa701938e60564",
+    "bytes": 786476
+  },
+  {
+    "file": "AR_SIGN_WATER.tga",
+    "sha256": "9f9170116ca6acd8d3386d74fe766307d9f6b879d216d169d9ff4c39b719c2a4",
+    "bytes": 98348
+  },
+  {
+    "file": "AR_SIGN_WATER_normal.tga",
+    "sha256": "c13a68bec81f5d0e4d782d5ed5015e8a7c9f9dfc127d8d732aa1a4e9783c1d14",
+    "bytes": 98348
+  },
+  {
+    "file": "AR_SIGN_SHADE.tga",
+    "sha256": "ac0e71ea8ec06ec0aaa8f265a3b6d810713b7e9be24e3ce180aacc8c464f88ee",
+    "bytes": 98348
+  },
+  {
+    "file": "AR_SIGN_SHADE_normal.tga",
+    "sha256": "c13a68bec81f5d0e4d782d5ed5015e8a7c9f9dfc127d8d732aa1a4e9783c1d14",
+    "bytes": 98348
+  },
+  {
+    "file": "AR_SIGN_STATION.tga",
+    "sha256": "0b64b4f7204697b0aec5c62c34d896225b445bc2241a64154a477f7d8d338e6f",
+    "bytes": 98348
+  },
+  {
+    "file": "AR_SIGN_STATION_normal.tga",
+    "sha256": "c13a68bec81f5d0e4d782d5ed5015e8a7c9f9dfc127d8d732aa1a4e9783c1d14",
+    "bytes": 98348
+  },
+  {
+    "file": "AR_SIGN_EXIT.tga",
+    "sha256": "586f023248e0205a1e036a9d08f99c6e1eb59a77393be87098d8a0eda62afeb4",
+    "bytes": 98348
+  },
+  {
+    "file": "AR_SIGN_EXIT_normal.tga",
+    "sha256": "c13a68bec81f5d0e4d782d5ed5015e8a7c9f9dfc127d8d732aa1a4e9783c1d14",
+    "bytes": 98348
+  }
+]

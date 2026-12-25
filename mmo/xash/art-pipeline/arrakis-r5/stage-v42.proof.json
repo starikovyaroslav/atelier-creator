@@ -1,0 +1,36 @@
+{
+  "status": "exact-map-and-material-isolation-pass",
+  "nativeQa": "pending",
+  "physicalFileCount": 492,
+  "changed": [
+    "hive-build-manifest.json",
+    "licenses/THIRD_PARTY.md",
+    "shift-lab-manifest.json",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp",
+    "xash/worlds/arrakis/basin/materials/AR_FLOOR.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FLOOR_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_PLASTER.tga",
+    "xash/worlds/arrakis/basin/materials/AR_PLASTER_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK.tga",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND_normal.tga",
+    "xash/worlds/arrakis/basin/materials/manifest.json"
+  ],
+  "added": [
+    "xash/worlds/arrakis/basin/materials/AR_BOLT.tga",
+    "xash/worlds/arrakis/basin/materials/AR_BOLT_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_CARVE.tga",
+    "xash/worlds/arrakis/basin/materials/AR_CARVE_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_CERAMIC.tga",
+    "xash/worlds/arrakis/basin/materials/AR_CERAMIC_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FABRIC_O.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FABRIC_O_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SERVICE.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SERVICE_normal.tga"
+  ],
+  "manifestSha256": "beb9383027f2c239ed44148205189e43587804d4ffd09cd83d756ef02b24d9ff",
+  "runtimeSha256": "dc219ae34cca50ea11900884cb6d5b1645e86301335eb232fd7c32aac44c9308",
+  "nativeBspSha256": "0af7707557dd850ba2ea7d8689ad2157996062e4b983c7f72e5ea99a33c1d5e9",
+  "materialManifestSha256": "3d99fe09794e13be67f853e3c1870cf4a111d0b3ea21c20f3714bb6259f50597"
+}

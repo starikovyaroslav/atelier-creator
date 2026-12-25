@@ -182,3 +182,11 @@ do not represent a trademark or content licence.
 - Arrakis waterkeeper: independent original Gardener_Male_01, pinned Microsoft Rocketbox MIT (ROCKETBOX-MIT.txt). Original face, alpha hair, boots and gloves; independently authored desert garment palette. CC0 UAL Quaternius and CMU 07_04 / 69_17 noncombat rigid retarget. Technical proof in mmo/xash/art-pipeline/arrakis-waterkeeper. No protected music.
 
 - Arrakis guide: independent original Fire_Female_02 body and f_walk_neutral / f_turn_left_90 from pinned MIT Microsoft Rocketbox release 0943055db6ec570bcef9f2c8b41c9e5467c808f9. Original authored female motions with exact source anatomical directions and measured root trajectory, role-specific native rigid clearance; original suit/helmet/respirator adapted with independently authored desert canvas and smoked opaque visor. Source hashes and native proof in mmo/xash/art-pipeline/arrakis-guide. Full MIT copyright ROCKETBOX-MIT.txt. No raw capture or copied franchise art/music bundled.
+
+- Arrakis R5 native desert materials derive from original Poly Haven CC0 photographs, independently graded/composed into periodic macro materials and native palette/lightmaps. Official asset license https://polyhaven.com/license. Source pages:
+  - https://polyhaven.com/a/sand_01 (Rob Tuytel)
+  - https://polyhaven.com/a/dry_ground_01 (Rob Tuytel)
+  - https://polyhaven.com/a/aerial_beach_01 (Rob Tuytel)
+  - https://polyhaven.com/a/worn_rock_natural_01 (Rob Tuytel, Dimitrios Savva)
+  - https://polyhaven.com/a/clay_plaster (Amal Kumar)
+  Exact publisher MD5, SHA256, author provenance and deterministic material source in mmo/xash/art-pipeline/arrakis-r5. No copied franchise textures. Native TGA normal maps are ancillary, not native PBR.

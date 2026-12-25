@@ -1,0 +1,904 @@
+{
+  "status": "all-role-lanes-exact-native-supported",
+  "oldBsp": "5516a378ad47c1ccf593c0ac3a846a63ac538312f2e4be8a1e471ffb533f0d91",
+  "newBsp": "0af7707557dd850ba2ea7d8689ad2157996062e4b983c7f72e5ea99a33c1d5e9",
+  "roles": [
+    "surveyor",
+    "waterkeeper",
+    "guide"
+  ],
+  "samples": 8679,
+  "rows": [
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": 0,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": -3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": 3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": -6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": 6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": -9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": 9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": -12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": 12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": -15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 1,
+      "offsetUnits": 15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": 0,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": -3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": 3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": -6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": 6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": -9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": 9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": -12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": 12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": -15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 3,
+      "offsetUnits": 15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": 0,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": -3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": 3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": -6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": 6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": -9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": 9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": -12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": 12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": -15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "surveyor",
+      "hull": 0,
+      "offsetUnits": 15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": 0,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": -3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": 3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": -6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": 6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": -9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": 9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": -12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": 12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": -15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 1,
+      "offsetUnits": 15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": 0,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": -3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": 3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": -6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": 6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": -9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": 9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": -12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": 12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": -15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 3,
+      "offsetUnits": 15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": 0,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": -3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": 3,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": -6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": 6,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": -9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": 9,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": -12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": 12,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": -15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "waterkeeper",
+      "hull": 0,
+      "offsetUnits": 15,
+      "samples": 109,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": 0,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": -3,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": 3,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": -6,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": 6,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": -9,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": 9,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": -12,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": 12,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": -15,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 1,
+      "offsetUnits": 15,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": 0,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": -3,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": 3,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": -6,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": 6,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": -9,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": 9,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": -12,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": 12,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": -15,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 3,
+      "offsetUnits": 15,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": 0,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": -3,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": 3,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": -6,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": 6,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": -9,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": 9,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": -12,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": 12,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": -15,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    },
+    {
+      "role": "guide",
+      "hull": 0,
+      "offsetUnits": 15,
+      "samples": 45,
+      "diff": 0,
+      "blocked": 0,
+      "unsupported": 0
+    }
+  ]
+}

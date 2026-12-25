@@ -1,0 +1,161 @@
+{
+  "scope": "Poly Haven official CC0 photographic albedo and normal source images; original environment material grading/combination/baking, no franchise assets",
+  "assets": [
+    {
+      "id": "sand_01",
+      "assetPage": "https://polyhaven.com/a/sand_01",
+      "license": "CC0 1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePhysicalDimensionsMM": [
+        1500,
+        1500
+      ],
+      "files": [
+        {
+          "file": "sand_01_diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sand_01/sand_01_diff_1k.jpg",
+          "bytes": 485088,
+          "md5": "c914c8edb419f040e04224081a3f79a5",
+          "sha256": "a73b90eaa6d675ef57e7d48a8cf23e1f412e353ab2e29cf73930b8ecd4e76875",
+          "kind": "Diffuse"
+        },
+        {
+          "file": "sand_01_nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sand_01/sand_01_nor_gl_1k.jpg",
+          "bytes": 877821,
+          "md5": "369b82aa417c77ec85c4c07c4c7b60a0",
+          "sha256": "73984aecdc35b1ffbc322d64b7f8d8165b06970d11f37dd47010609fcb532704",
+          "kind": "nor_gl"
+        }
+      ]
+    },
+    {
+      "id": "dry_ground_01",
+      "assetPage": "https://polyhaven.com/a/dry_ground_01",
+      "license": "CC0 1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePhysicalDimensionsMM": [
+        4000,
+        4000
+      ],
+      "files": [
+        {
+          "file": "dry_ground_01_diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_01/dry_ground_01_diff_1k.jpg",
+          "bytes": 604799,
+          "md5": "f928726e24cf06765877ae77b9a04b4a",
+          "sha256": "75222fc97a82b635a09cf8f2891dd58bc42e49599b9fda920b2c50193fe85e9f",
+          "kind": "Diffuse"
+        },
+        {
+          "file": "dry_ground_01_nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dry_ground_01/dry_ground_01_nor_gl_1k.jpg",
+          "bytes": 243523,
+          "md5": "6088d590e646993784228156696e9948",
+          "sha256": "8faf30f0656721f861dba573006c3f90e38fcda8dad481d2369145b114c6b45e",
+          "kind": "nor_gl"
+        }
+      ]
+    },
+    {
+      "id": "aerial_beach_01",
+      "assetPage": "https://polyhaven.com/a/aerial_beach_01",
+      "license": "CC0 1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "sourcePhysicalDimensionsMM": [
+        30000,
+        30000
+      ],
+      "files": [
+        {
+          "file": "aerial_beach_01_diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_beach_01/aerial_beach_01_diff_1k.jpg",
+          "bytes": 115382,
+          "md5": "0ec8483b18d960f2152dae2a64806b3d",
+          "sha256": "5b849983d08fda1c6d28b95b55851c2227697598721b25ff2b85e57cf8b04fc4",
+          "kind": "Diffuse"
+        },
+        {
+          "file": "aerial_beach_01_nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/aerial_beach_01/aerial_beach_01_nor_gl_1k.jpg",
+          "bytes": 262878,
+          "md5": "f6810f845aefe51dccf4c4ac6f2ab05a",
+          "sha256": "0133712fbe5de7389948150a6900a687707b93df4e6652b531b6e317b49737b3",
+          "kind": "nor_gl"
+        }
+      ]
+    },
+    {
+      "id": "worn_rock_natural_01",
+      "assetPage": "https://polyhaven.com/a/worn_rock_natural_01",
+      "license": "CC0 1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "authors": {
+        "Rob Tuytel": "Processing",
+        "Dimitrios Savva": "Photography"
+      },
+      "sourcePhysicalDimensionsMM": [
+        2000,
+        2000
+      ],
+      "files": [
+        {
+          "file": "worn_rock_natural_01_diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_rock_natural_01/worn_rock_natural_01_diff_1k.jpg",
+          "bytes": 854615,
+          "md5": "f410522eec19eb12e2b96ad4386b8493",
+          "sha256": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e",
+          "kind": "Diffuse"
+        },
+        {
+          "file": "worn_rock_natural_01_nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/worn_rock_natural_01/worn_rock_natural_01_nor_gl_1k.jpg",
+          "bytes": 910654,
+          "md5": "8645b86f5cb360b626086a4dc286340a",
+          "sha256": "77a5d3f833aa9613581a5c6ef11422923c04b529f893a16d25704529be7386dc",
+          "kind": "nor_gl"
+        }
+      ]
+    },
+    {
+      "id": "clay_plaster",
+      "assetPage": "https://polyhaven.com/a/clay_plaster",
+      "license": "CC0 1.0",
+      "licensePage": "https://polyhaven.com/license",
+      "authors": {
+        "Amal Kumar": "All"
+      },
+      "sourcePhysicalDimensionsMM": [
+        1999.9996423721313,
+        1999.9996423721313
+      ],
+      "files": [
+        {
+          "file": "clay_plaster_diffuse.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_plaster/clay_plaster_diff_1k.jpg",
+          "bytes": 354209,
+          "md5": "aab6ac83dcf134a370279825de143c26",
+          "sha256": "82e43c68bddebb55a18577ae3cb0d01c02c23f086d342a854ff8a174d9f4fd73",
+          "kind": "Diffuse"
+        },
+        {
+          "file": "clay_plaster_nor_gl.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_plaster/clay_plaster_nor_gl_1k.jpg",
+          "bytes": 784921,
+          "md5": "82e9cc526a00b3b8fddf7e43c40bdb38",
+          "sha256": "359f814292005ab16be86807678a4a51e8256a87c282ebf5f5333ce18c428fba",
+          "kind": "nor_gl"
+        }
+      ]
+    }
+  ]
+}

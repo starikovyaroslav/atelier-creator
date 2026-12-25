@@ -1,0 +1,109 @@
+{
+  "status": "genuine-native-direct-full-motion-environment-art-pass",
+  "baseSourceCommit": "9eea9e0a4998c80172631724449fa63bd37ffeb6",
+  "baseManifestSha256": "3c4cbb7bd470f1ab91c54fcf02b6aad11415cb80d9b2a6d1c8388b5aecc15466",
+  "candidateManifestSha256": "beb9383027f2c239ed44148205189e43587804d4ffd09cd83d756ef02b24d9ff",
+  "runtimeSha256": "dc219ae34cca50ea11900884cb6d5b1645e86301335eb232fd7c32aac44c9308",
+  "bspSha256": "0af7707557dd850ba2ea7d8689ad2157996062e4b983c7f72e5ea99a33c1d5e9",
+  "materialManifestSha256": "3d99fe09794e13be67f853e3c1870cf4a111d0b3ea21c20f3714bb6259f50597",
+  "sourceAssetProvenanceSha256": "e1427a4576f001ea2bc232c79ad2cb93c071d728784707374e5982965355d78f",
+  "actualReportSha256": "3b02686cd15c430f767f8f9d0385213d100b3c7d4546893a5f304bd29a9eeb7d",
+  "staticProofSha256": "8ba0c6e8c630de9bc9013fc848f5fce8bbefdb26ee15c1c266036e12d376cb21",
+  "markerProofSha256": "6ca642c79406e9d2a43173832ac8e64227c05b64598ce8f56f91c306de8b32c2",
+  "roleLanesProofSha256": "eec0848663b24890da8e2fe444a8f7a9b998d36bb20499dea3b2a5f90ad5f46c",
+  "actual": {
+    "actions": 8,
+    "history": 9,
+    "controls": 10,
+    "nativeAcks": 9,
+    "scene": {
+      "mode": "complete",
+      "samples": 394,
+      "segments": 12,
+      "airMax": 36
+    },
+    "finalRawReload": true,
+    "midReload": false,
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "nativeCastExactResourcesTwice": true,
+    "journalFit720And1280": true
+  },
+  "shadeRouteR5": {
+    "actual": false,
+    "priorR4Actual": true,
+    "exactUnchangedRuntimeProps": true,
+    "staticBothRoutesSamples": 61830,
+    "blocked": 0,
+    "unsupported": 0
+  },
+  "art": {
+    "status": "narrow-accepted",
+    "matchedRoot": "same normal spawn, notably finer nonstriped floor, distinct clay/graded dunes, daylight not orange wash",
+    "stations": "native water cartridges and roof plumbing, textile shade roof, condenser service fins and carved exit; shadows readable, simple macro forms remain",
+    "worm": "native complete real front and crest both readable, no new occlusion, original model/scene byte exact",
+    "notClaimed": "AAA, native PBR, photographic terrain geometry, perfect dust or full art completion",
+    "screens": [
+      {
+        "file": "entry.png",
+        "sha256": "efe502ac72f28f4ff15e2c09fe8a072d2a6f00dab2de2a96496157a30a79ef85"
+      },
+      {
+        "file": "native-water-architecture.png",
+        "sha256": "54d4966ca6f4e68da6068e43653ac06c055289d7bef76ac707932ff85418dd12"
+      },
+      {
+        "file": "native-shade-architecture.png",
+        "sha256": "90c94e80e88d79be1fffab8abcc8efaab49519227714c0917871f10d4c0db1af"
+      },
+      {
+        "file": "native-condenser-architecture.png",
+        "sha256": "a09fb3e85dd61e265e80196521a6cf4508dddf1d90fb6ac8e4cd32ba3104965e"
+      },
+      {
+        "file": "native-exit-architecture.png",
+        "sha256": "ad7f1a9a2179b3b12eae90a384b72e89f3ab86074bb128e94579dbabdaefaf4f"
+      },
+      {
+        "file": "native-worm-front.png",
+        "sha256": "e1248f094b64e16e7cd526fe945feb5f428df7f988f12ff37f24bdd84bd3f267"
+      },
+      {
+        "file": "native-worm-crest.png",
+        "sha256": "9c61ded13099b22afdbca0d6abfef59c0406b87b0bc71028a7656c3a7308d2b3"
+      },
+      {
+        "file": "finished.png",
+        "sha256": "27d3134f2f821b5070e78ced9349e83b9c835b73633212c0effa015ef936da0a"
+      }
+    ]
+  },
+  "changedPaths": [
+    "hive-build-manifest.json",
+    "licenses/THIRD_PARTY.md",
+    "shift-lab-manifest.json",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp",
+    "xash/worlds/arrakis/basin/materials/AR_FLOOR.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FLOOR_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_PLASTER.tga",
+    "xash/worlds/arrakis/basin/materials/AR_PLASTER_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK.tga",
+    "xash/worlds/arrakis/basin/materials/AR_ROCK_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SAND_normal.tga",
+    "xash/worlds/arrakis/basin/materials/manifest.json"
+  ],
+  "addedPaths": [
+    "xash/worlds/arrakis/basin/materials/AR_BOLT.tga",
+    "xash/worlds/arrakis/basin/materials/AR_BOLT_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_CARVE.tga",
+    "xash/worlds/arrakis/basin/materials/AR_CARVE_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_CERAMIC.tga",
+    "xash/worlds/arrakis/basin/materials/AR_CERAMIC_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FABRIC_O.tga",
+    "xash/worlds/arrakis/basin/materials/AR_FABRIC_O_normal.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SERVICE.tga",
+    "xash/worlds/arrakis/basin/materials/AR_SERVICE_normal.tga"
+  ]
+}

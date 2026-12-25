@@ -1,0 +1,962 @@
+{
+  "status": "pass",
+  "actualNativeWaterDepotAck": 2,
+  "depotFrames": 10,
+  "depotCommands": 20,
+  "depotWalk": [
+    {
+      "label": "water-east-approach-wide",
+      "pose": [
+        0,
+        -1236.81,
+        36.03,
+        0,
+        137.01,
+        1
+      ],
+      "target": [
+        0,
+        34
+      ],
+      "lookAt": [
+        -6,
+        28.2
+      ]
+    },
+    {
+      "label": "water-east-service-angled",
+      "pose": [
+        -101.47,
+        -1042.69,
+        36.03,
+        0,
+        156.32,
+        1
+      ],
+      "target": [
+        -3.2,
+        29.3
+      ],
+      "lookAt": [
+        -6,
+        27.7
+      ]
+    },
+    {
+      "label": "water-east-service-close",
+      "pose": [
+        -117.69,
+        -959.56,
+        36.03,
+        0,
+        199.57,
+        1
+      ],
+      "target": [
+        -3.1,
+        26.8
+      ],
+      "lookAt": [
+        -6,
+        27.4
+      ]
+    },
+    {
+      "label": "water-front-entry-sign-far",
+      "pose": [
+        -450.66,
+        -1382.16,
+        36.03,
+        0,
+        87.69,
+        1
+      ],
+      "target": [
+        -13,
+        38.5
+      ],
+      "lookAt": [
+        -13,
+        28
+      ]
+    },
+    {
+      "label": "water-front-entry-sign",
+      "pose": [
+        -455.72,
+        -1212.62,
+        36.03,
+        0,
+        87.69,
+        1
+      ],
+      "target": [
+        -13,
+        34
+      ],
+      "lookAt": [
+        -13,
+        26
+      ]
+    }
+  ],
+  "wallContact": [
+    [
+      -117.69,
+      -959.56,
+      36.03,
+      0,
+      190.01,
+      1
+    ],
+    [
+      -145.41,
+      -964.47,
+      36.03,
+      0,
+      190.01,
+      1
+    ],
+    [
+      -170.34,
+      -968.84,
+      36.03,
+      0,
+      190.01,
+      1
+    ],
+    [
+      -199.97,
+      -974.53,
+      36.03,
+      0,
+      190.01,
+      1
+    ],
+    [
+      -199.97,
+      -977.47,
+      36.03,
+      0,
+      190.01,
+      1
+    ],
+    [
+      -199.97,
+      -979.19,
+      36.03,
+      0,
+      190.01,
+      1
+    ]
+  ],
+  "depotNativeResponses": [
+    {
+      "url": "/xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_east.mdl",
+      "bytes": 1425044,
+      "sha256": "d21e6e9743e124bc4f303c1362ec502e93805ca72a57f9686deb73c6060fc19c"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_entry.mdl",
+      "bytes": 1149640,
+      "sha256": "3a80632db279dab0cfb0b7b0753e0ed29cbbc7ab7a433fabe8b5e49c0bf47ec5"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_east.mdl",
+      "bytes": 1425044,
+      "sha256": "d21e6e9743e124bc4f303c1362ec502e93805ca72a57f9686deb73c6060fc19c"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_entry.mdl",
+      "bytes": 1149640,
+      "sha256": "3a80632db279dab0cfb0b7b0753e0ed29cbbc7ab7a433fabe8b5e49c0bf47ec5"
+    }
+  ],
+  "floorNativeLogs": [
+    [
+      "[15:12:32] Looking for maps/arrakis_basin.bsp:AR_FLOOR tex replacement...OK (materials/maps/arrakis_basin.bsp/AR_FLOOR.tga)",
+      "[15:12:32] Looking for maps/arrakis_basin.bsp:AR_FLOOR_luma tex replacement...MISS (not found)"
+    ],
+    [
+      "[15:17:12] Looking for maps/arrakis_basin.bsp:AR_FLOOR tex replacement...OK (materials/maps/arrakis_basin.bsp/AR_FLOOR.tga)",
+      "[15:17:12] Looking for maps/arrakis_basin.bsp:AR_FLOOR_luma tex replacement...MISS (not found)"
+    ]
+  ],
+  "actualNativeSkinAck": 6,
+  "rockSkinFrames": 10,
+  "rockSkinCommands": 60,
+  "artViews": [
+    {
+      "label": "entry",
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "label": "native-lookout-before-worm",
+      "actualPose": [
+        -15.09,
+        195.84,
+        36.03,
+        0,
+        69.07,
+        1
+      ],
+      "lookAt": [
+        0,
+        0,
+        -7
+      ]
+    }
+  ],
+  "branch": "direct",
+  "dest": "expedition",
+  "history": [
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "water",
+      "action": "take-water",
+      "proof": {
+        "steps": [
+          {
+            "verb": "inspect",
+            "field": "seal"
+          },
+          {
+            "verb": "operate",
+            "field": "valve",
+            "mode": "open"
+          },
+          {
+            "verb": "fill",
+            "field": "two-measures",
+            "mode": "filled"
+          },
+          {
+            "verb": "confirm",
+            "field": "dispensed"
+          }
+        ],
+        "reading": {
+          "measures": 2,
+          "valve": "open",
+          "record": "dispensed"
+        }
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "guide",
+      "action": "hear-guide"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "shelter",
+      "action": "route-short"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "direct-route",
+      "action": "cross-direct"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "lookout",
+      "action": "observe-worm"
+    },
+    {
+      "type": "scene-complete",
+      "id": "shai-hulud",
+      "mode": "complete"
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "station",
+      "action": "recover-water",
+      "proof": {
+        "steps": [
+          {
+            "verb": "inspect",
+            "field": "pressure",
+            "mode": "inspected"
+          },
+          {
+            "verb": "select",
+            "field": "available-reserve"
+          },
+          {
+            "verb": "operate",
+            "field": "reserve-valve",
+            "mode": "recovered"
+          },
+          {
+            "verb": "confirm",
+            "field": "collected"
+          }
+        ],
+        "reading": {
+          "reserve": 1,
+          "pressure": "stable",
+          "record": "collected"
+        }
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "station",
+      "action": "water-expedition",
+      "proof": {
+        "steps": [
+          {
+            "verb": "select",
+            "field": "expedition",
+            "mode": "expedition"
+          },
+          {
+            "verb": "confirm",
+            "field": "expedition"
+          }
+        ],
+        "reading": {
+          "destination": "expedition",
+          "reserve": 1
+        }
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "basin",
+      "target": "exit",
+      "action": "finish"
+    }
+  ],
+  "visits": [
+    {
+      "id": "water",
+      "action": "take-water",
+      "pose": [
+        -463.91,
+        -1014.03,
+        36.03,
+        0,
+        87.69,
+        1
+      ],
+      "proof": {
+        "steps": [
+          {
+            "verb": "inspect",
+            "field": "seal"
+          },
+          {
+            "verb": "operate",
+            "field": "valve",
+            "mode": "open"
+          },
+          {
+            "verb": "fill",
+            "field": "two-measures",
+            "mode": "filled"
+          },
+          {
+            "verb": "confirm",
+            "field": "dispensed"
+          }
+        ],
+        "reading": {
+          "measures": 2,
+          "valve": "open",
+          "record": "dispensed"
+        }
+      }
+    },
+    {
+      "id": "guide",
+      "action": "hear-guide",
+      "pose": [
+        459.97,
+        -970.75,
+        36.03,
+        0,
+        87.69,
+        1
+      ],
+      "proof": null
+    },
+    {
+      "id": "shelter",
+      "action": "route-short",
+      "pose": [
+        -648.91,
+        -369.88,
+        36.03,
+        0,
+        87.69,
+        1
+      ],
+      "proof": null
+    },
+    {
+      "id": "direct-route",
+      "action": "cross-direct",
+      "pose": [
+        -140.56,
+        -182.94,
+        36.03,
+        0,
+        98.5,
+        1
+      ],
+      "proof": null
+    },
+    {
+      "id": "lookout",
+      "action": "observe-worm",
+      "pose": [
+        -15.09,
+        195.84,
+        36.03,
+        0,
+        69.07,
+        1
+      ],
+      "proof": null
+    },
+    {
+      "id": "station",
+      "action": "recover-water",
+      "pose": [
+        649.09,
+        384.22,
+        36.03,
+        0,
+        86.9,
+        1
+      ],
+      "proof": {
+        "steps": [
+          {
+            "verb": "inspect",
+            "field": "pressure",
+            "mode": "inspected"
+          },
+          {
+            "verb": "select",
+            "field": "available-reserve"
+          },
+          {
+            "verb": "operate",
+            "field": "reserve-valve",
+            "mode": "recovered"
+          },
+          {
+            "verb": "confirm",
+            "field": "collected"
+          }
+        ],
+        "reading": {
+          "reserve": 1,
+          "pressure": "stable",
+          "record": "collected"
+        }
+      }
+    },
+    {
+      "id": "station",
+      "action": "water-expedition",
+      "pose": [
+        649.09,
+        384.22,
+        36.03,
+        0,
+        86.9,
+        1
+      ],
+      "proof": {
+        "steps": [
+          {
+            "verb": "select",
+            "field": "expedition",
+            "mode": "expedition"
+          },
+          {
+            "verb": "confirm",
+            "field": "expedition"
+          }
+        ],
+        "reading": {
+          "destination": "expedition",
+          "reserve": 1
+        }
+      }
+    },
+    {
+      "id": "exit",
+      "action": "finish",
+      "pose": [
+        -1075.09,
+        782.78,
+        36.03,
+        0,
+        86.9,
+        1
+      ],
+      "proof": null
+    }
+  ],
+  "controls": [
+    {
+      "action": "take-water",
+      "wrongRejected": true
+    },
+    {
+      "action": "take-water",
+      "verb": "inspect",
+      "field": "seal",
+      "mode": null,
+      "actual": true
+    },
+    {
+      "action": "take-water",
+      "verb": "operate",
+      "field": "valve",
+      "mode": "open",
+      "actual": true
+    },
+    {
+      "action": "take-water",
+      "verb": "fill",
+      "field": "two-measures",
+      "mode": "filled",
+      "actual": true
+    },
+    {
+      "action": "recover-water",
+      "wrongRejected": true
+    },
+    {
+      "action": "recover-water",
+      "verb": "inspect",
+      "field": "pressure",
+      "mode": "inspected",
+      "actual": true
+    },
+    {
+      "action": "recover-water",
+      "verb": "select",
+      "field": "available-reserve",
+      "mode": null,
+      "actual": true
+    },
+    {
+      "action": "recover-water",
+      "verb": "operate",
+      "field": "reserve-valve",
+      "mode": "recovered",
+      "actual": true
+    },
+    {
+      "action": "water-expedition",
+      "wrongRejected": true
+    },
+    {
+      "action": "water-expedition",
+      "verb": "select",
+      "field": "expedition",
+      "mode": "expedition",
+      "actual": true
+    }
+  ],
+  "ack": [
+    {
+      "kind": "water",
+      "mode": "sealed",
+      "actual": true
+    },
+    {
+      "kind": "water",
+      "mode": "open",
+      "actual": true
+    },
+    {
+      "kind": "water",
+      "mode": "filled",
+      "actual": true
+    },
+    {
+      "kind": "direct",
+      "mode": "marker",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "idle",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "inspected",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "recovered",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "recovered",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "expedition",
+      "actual": true
+    }
+  ],
+  "scene": {
+    "mode": "complete",
+    "samples": 392,
+    "segments": 12,
+    "airMax": 36
+  },
+  "resources": [
+    {
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "3436972"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/materials/AR_FLOOR.tga",
+      "status": 200,
+      "size": "3145772"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/materials/AR_FLOOR_normal.tga",
+      "status": 200,
+      "size": "3145772"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisbk.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisdn.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisft.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakislf.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisrt.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisup.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_02.mdl",
+      "status": 200,
+      "size": "1176596"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_00.mdl",
+      "status": 200,
+      "size": "1204248"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_03.mdl",
+      "status": 200,
+      "size": "1204248"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_01.mdl",
+      "status": 200,
+      "size": "1204248"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_04.mdl",
+      "status": 200,
+      "size": "1176596"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_05.mdl",
+      "status": 200,
+      "size": "1245640"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_east.mdl",
+      "status": 200,
+      "size": "1425044"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_entry.mdl",
+      "status": 200,
+      "size": "1149640"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_sealed.mdl",
+      "status": 200,
+      "size": "214384"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_open.mdl",
+      "status": 200,
+      "size": "214384"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_filled.mdl",
+      "status": 200,
+      "size": "214384"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_idle.mdl",
+      "status": 200,
+      "size": "214540"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_inspected.mdl",
+      "status": 200,
+      "size": "214564"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_recovered.mdl",
+      "status": 200,
+      "size": "214564"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_community.mdl",
+      "status": 200,
+      "size": "214564"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_expedition.mdl",
+      "status": 200,
+      "size": "214564"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_shade_marker.mdl",
+      "status": 200,
+      "size": "205724"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_direct_marker.mdl",
+      "status": 200,
+      "size": "205724"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/cast/a_ed1a66066c4bbc0ae56d.mdl",
+      "status": 200,
+      "size": "1421936"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/cast/a_4bb20473db73c8ffc3a5.mdl",
+      "status": 200,
+      "size": "1225692"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/cast/a_cb1f47ff3c575d4e71f6.mdl",
+      "status": 200,
+      "size": "2045536"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "size": "3436972"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/materials/AR_FLOOR.tga",
+      "status": 200,
+      "size": "3145772"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/materials/AR_FLOOR_normal.tga",
+      "status": 200,
+      "size": "3145772"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisbk.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisdn.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisft.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakislf.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisup.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisrt.tga",
+      "status": 200,
+      "size": "786476"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "size": "194728"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "size": "542124"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_00.mdl",
+      "status": 200,
+      "size": "1204248"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_02.mdl",
+      "status": 200,
+      "size": "1176596"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_01.mdl",
+      "status": 200,
+      "size": "1204248"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_04.mdl",
+      "status": 200,
+      "size": "1176596"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_05.mdl",
+      "status": 200,
+      "size": "1245640"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_03.mdl",
+      "status": 200,
+      "size": "1204248"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_east.mdl",
+      "status": 200,
+      "size": "1425044"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_entry.mdl",
+      "status": 200,
+      "size": "1149640"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_sealed.mdl",
+      "status": 200,
+      "size": "214384"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_open.mdl",
+      "status": 200,
+      "size": "214384"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_filled.mdl",
+      "status": 200,
+      "size": "214384"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_idle.mdl",
+      "status": 200,
+      "size": "214540"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_inspected.mdl",
+      "status": 200,
+      "size": "214564"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_recovered.mdl",
+      "status": 200,
+      "size": "214564"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_community.mdl",
+      "status": 200,
+      "size": "214564"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_expedition.mdl",
+      "status": 200,
+      "size": "214564"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_shade_marker.mdl",
+      "status": 200,
+      "size": "205724"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_direct_marker.mdl",
+      "status": 200,
+      "size": "205724"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/cast/a_ed1a66066c4bbc0ae56d.mdl",
+      "status": 200,
+      "size": "1421936"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/cast/a_4bb20473db73c8ffc3a5.mdl",
+      "status": 200,
+      "size": "1225692"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/cast/a_cb1f47ff3c575d4e71f6.mdl",
+      "status": 200,
+      "size": "2045536"
+    }
+  ],
+  "midReload": false,
+  "finalReload": true,
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

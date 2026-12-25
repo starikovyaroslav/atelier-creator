@@ -1,0 +1,17 @@
+{
+  "status": "matched-ordinary-root-visual-comparison",
+  "beforeV47ActualSha256": "6fb40eb785a1cd24ac773b17509e0d897fae26f94f372a51d476be7663b02717",
+  "afterV48R9ActualSha256": "a12fa70414631fc65d6bf4278584728be600dd7956f7945e1deccba498501492",
+  "pixelSamples": {
+    "sky": {
+      "pixelRgbMAE": 0.0
+    },
+    "ground": {
+      "pixelRgbMAE": 0.0
+    },
+    "east-wall": {
+      "pixelRgbMAE": 27.415333333333333
+    }
+  },
+  "scope": "same ordinary initial horizontal root native camera; dynamic NPC/HUD regions not claimed exact"
+}

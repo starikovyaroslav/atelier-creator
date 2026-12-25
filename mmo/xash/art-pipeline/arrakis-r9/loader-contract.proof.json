@@ -1,0 +1,10 @@
+{
+  "status": "water-depot-loader-contract-pass",
+  "models": 2,
+  "modelBytes": 2574684,
+  "fixedCommandsPerFrame": 2,
+  "frames": 3,
+  "commands": 6,
+  "rejectHashMismatch": true,
+  "actualNativeAck": false
+}

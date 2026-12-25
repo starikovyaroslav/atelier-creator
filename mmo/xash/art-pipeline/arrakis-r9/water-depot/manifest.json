@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "prototype": false,
+  "entries": [
+    {
+      "id": "hive_arrakis_r9_water_east",
+      "file": "hive_arrakis_r9_water_east.mdl",
+      "slot": 42,
+      "anchorNative": [
+        -211.68,
+        -954.0,
+        115.2
+      ],
+      "sha256": "d21e6e9743e124bc4f303c1362ec502e93805ca72a57f9686deb73c6060fc19c",
+      "bytes": 1425044,
+      "triangles": 5584,
+      "uniqueNativeVertices": 8680,
+      "bspSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3"
+    },
+    {
+      "id": "hive_arrakis_r9_water_entry",
+      "file": "hive_arrakis_r9_water_entry.mdl",
+      "slot": 43,
+      "anchorNative": [
+        -468.0,
+        -1121.76,
+        151.2
+      ],
+      "sha256": "3a80632db279dab0cfb0b7b0753e0ed29cbbc7ab7a433fabe8b5e49c0bf47ec5",
+      "bytes": 1149640,
+      "triangles": 1184,
+      "uniqueNativeVertices": 2528,
+      "bspSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3"
+    }
+  ]
+}

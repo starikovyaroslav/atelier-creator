@@ -1,0 +1,99 @@
+{
+  "depotWalk": [
+    {
+      "label": "water-east-approach-wide",
+      "pose": [
+        0,
+        -1236.81,
+        36.03,
+        0,
+        137.01,
+        1
+      ],
+      "target": [
+        0,
+        34
+      ],
+      "lookAt": [
+        -6,
+        28.2
+      ]
+    },
+    {
+      "label": "water-east-service-angled",
+      "pose": [
+        -101.47,
+        -1042.69,
+        36.03,
+        0,
+        156.32,
+        1
+      ],
+      "target": [
+        -3.2,
+        29.3
+      ],
+      "lookAt": [
+        -6,
+        27.7
+      ]
+    },
+    {
+      "label": "water-east-service-close",
+      "pose": [
+        -117.69,
+        -959.56,
+        36.03,
+        0,
+        199.57,
+        1
+      ],
+      "target": [
+        -3.1,
+        26.8
+      ],
+      "lookAt": [
+        -6,
+        27.4
+      ]
+    },
+    {
+      "label": "water-front-entry-sign-far",
+      "pose": [
+        -450.66,
+        -1382.16,
+        36.03,
+        0,
+        87.69,
+        1
+      ],
+      "target": [
+        -13,
+        38.5
+      ],
+      "lookAt": [
+        -13,
+        28
+      ]
+    },
+    {
+      "label": "water-front-entry-sign",
+      "pose": [
+        -455.72,
+        -1212.62,
+        36.03,
+        0,
+        87.69,
+        1
+      ],
+      "target": [
+        -13,
+        34
+      ],
+      "lookAt": [
+        -13,
+        26
+      ]
+    }
+  ]
+}

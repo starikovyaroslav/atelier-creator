@@ -1,0 +1,22 @@
+{
+  "status": "original-water-facade-materials",
+  "sourcePhotos": {
+    "clay_plaster_diffuse.jpg": "82e43c68bddebb55a18577ae3cb0d01c02c23f086d342a854ff8a174d9f4fd73",
+    "worn_rock_natural_01_diffuse.jpg": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e",
+    "dry_ground_01_diffuse.jpg": "75222fc97a82b635a09cf8f2891dd58bc42e49599b9fda920b2c50193fe85e9f"
+  },
+  "existingOriginalMaterials": {
+    "AR_PLASTER.tga": "91b754c069180ee572ad791efbabefcf89eb59d12986839c88f7f2c5e6a814eb",
+    "AR_COPPER.tga": "5282785d8176f2aec030b256f4dd3614acdab3968b4ffbdd56c357e3fa501947",
+    "AR_CERAMIC.tga": "1b7fd3c9ead73ab8457b689430258e15820f84d6466498368f62aefae7911179",
+    "AR_DARK.tga": "6ee870751bba31ec9ee4ac918c71274c2c4b6b0743842d8cfb9111a1cbd1d369"
+  },
+  "materials": {
+    "stone_westhalf.png": "c3ce2a602af535b7c9d33d044de66d9e7f13f21b40a3d90707a3cac5762f4152",
+    "stone_easthalf.png": "2cbd1b056b0683f0b605feef0c4f02f667f8ba0183c12fc1dd1e03d304f3688b",
+    "copper_patina.png": "e8947d21d1d05636d7d39e0d1cc948a65a696850bfda7b3d1d3d68b20b7f41ec",
+    "ceramic_utility_atlas.png": "724e76f4e8b85cc1e2acb2f27113e6280a770e2b55c1f86513778a59cee32753"
+  },
+  "stoneDecodedSourceSeamMax": 0,
+  "scope": "Original contextual cladding/utility art with derived CC0 mineral photos and existing project materials; no copied franchise asset or audio. Actual art pending."
+}

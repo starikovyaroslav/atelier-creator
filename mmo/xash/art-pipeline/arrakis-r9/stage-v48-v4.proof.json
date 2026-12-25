@@ -1,0 +1,19 @@
+{
+  "status": "exact-water-depot-visual-only-isolation-pass",
+  "actual": "pending",
+  "physicalFiles": 502,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js"
+  ],
+  "added": [
+    "xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_east.mdl",
+    "xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_entry.mdl",
+    "xash/worlds/arrakis/basin/water-depot/manifest.json"
+  ],
+  "manifestSha256": "c151573431ea62e10b6cdcc46e899e8ba3501f3fb7f97a7651bd1c7d4bf36166",
+  "runtimeSha256": "ca60eac1c502842d957619d012916868ce94f18c21ac0b49667a517d75c8b022",
+  "bspSha256": "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3",
+  "waterDepotManifestSha256": "eb1c08adc99fdb74885bfbc1630f6c929420636270fff7d1d8dd232d573d323b"
+}

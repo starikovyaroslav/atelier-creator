@@ -1,0 +1,47 @@
+{
+  "status": "native-east-ledger-u-orientation-only-pass",
+  "oldEastSha256": "72f06669e75b8dac87197b679bdc6ba7036224b83fa9b3d1161f34cca2247084",
+  "newEastSha256": "d21e6e9743e124bc4f303c1362ec502e93805ca72a57f9686deb73c6060fc19c",
+  "entryModelByteExact": true,
+  "sourcePositionsNormalsMaterialsByteExact": true,
+  "changedNativeBytes": 6,
+  "allChangedBytesNativeTriangleUCoordinatesOnly": true,
+  "changedTriangles": [
+    {
+      "triangle": 4770,
+      "oldUDerivativePerNativeY": -6.308090767358302,
+      "newUDerivativePerNativeY": 6.308090767358303,
+      "coordinateBounds": [
+        [
+          -208.98001091957093,
+          -1036.512062072754,
+          62.027991485595706
+        ],
+        [
+          -208.98001091957093,
+          -1000.3680038452148,
+          108.6119987487793
+        ]
+      ]
+    },
+    {
+      "triangle": 4771,
+      "oldUDerivativePerNativeY": -6.308090767358294,
+      "newUDerivativePerNativeY": 6.308090767358294,
+      "coordinateBounds": [
+        [
+          -208.98001091957093,
+          -1036.512062072754,
+          62.027991485595706
+        ],
+        [
+          -208.98001091957093,
+          -1000.3680038452148,
+          108.6119987487793
+        ]
+      ]
+    }
+  ],
+  "actualCameraRightNativeYPositive": true,
+  "actualArtRecheckPending": true
+}

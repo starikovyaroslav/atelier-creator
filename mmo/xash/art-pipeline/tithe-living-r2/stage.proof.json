@@ -1,0 +1,22 @@
+{
+  "status": "offline-pass",
+  "candidate": {
+    "scope": "speaker-opposite anchored Tithe role dialogue, retain actual original camera, native traces/actions and physical workbench modal; responsive side layout and explicit accessible name/description. Actual pending.",
+    "base": "60927521590d9c5b29018ea3b241e67dc134c48c",
+    "runtimeSHA256": "f5c8ddea9029cb2c1cb6463439359c79fd1be94a6a8da291dafc57eb6c914312",
+    "cssSHA256": "7a0e6f42a87fcc5c43bacc59e3bd9890ba1b05d0f8645c4d56ca6aeb4ca067a7",
+    "offlineProofSHA256": "4268da7e48fc6ebcfcb2710ff0a7d03275b0fc6f7160e507bc31d78a772da805",
+    "nativeQa": "pending"
+  },
+  "fileCount": 502,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/campaign.css",
+    "xash/runtime/hive.js"
+  ],
+  "manifestSHA256": "be6e21b478f30a79886a0e6b7799a8cb1a5df151f2cbff1527078c5eb59c09d7",
+  "runtimeSHA256": "f5c8ddea9029cb2c1cb6463439359c79fd1be94a6a8da291dafc57eb6c914312",
+  "cssSHA256": "7a0e6f42a87fcc5c43bacc59e3bd9890ba1b05d0f8645c4d56ca6aeb4ca067a7",
+  "titheBSP": "e139ff7ec0e96c5cd385b2eeadf7fb2112db157a03bfc4dbaff36bed2ca7f6ca"
+}

@@ -1,0 +1,51 @@
+{
+  "status": "pass",
+  "scope": "pure native-yaw screen side and static CSS dimensions, not actual browser layout",
+  "samples": 360,
+  "viewports": [
+    {
+      "width": 720,
+      "height": 480,
+      "hudBottom": 176.234375,
+      "panelTop": 187,
+      "panelWidth": 275.2,
+      "panelMaxHeight": 279,
+      "edge": 289.2,
+      "centerClearWidth": 141.60000000000002
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "hudBottom": 154,
+      "panelTop": 164,
+      "panelWidth": 352,
+      "panelMaxHeight": 542,
+      "edge": 366,
+      "centerClearWidth": 548
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "hudBottom": 154,
+      "panelTop": 164,
+      "panelWidth": 352,
+      "panelMaxHeight": 902,
+      "edge": 366,
+      "centerClearWidth": 1188
+    },
+    {
+      "width": 560,
+      "height": 420,
+      "hudBottom": 180,
+      "panelTop": 190,
+      "panelWidth": 209.6,
+      "panelMaxHeight": 216,
+      "edge": 223.6,
+      "centerClearWidth": 112.80000000000001
+    }
+  ],
+  "physicalWorkbenchClassClears": true,
+  "independentBodyScroll": true,
+  "pinnedClose": true,
+  "ariaLabelledBy": true
+}

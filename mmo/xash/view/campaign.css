@@ -467,3 +467,38 @@ body.tithe-story .fps-use{top:auto;bottom:14px;left:50%;transform:translateX(-50
 .arrakis-story .arrival-dialog-layer:has(.chapter-map) .arrival-choices{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:10px;max-height:none;overflow:visible;align-items:start}
 .arrakis-story .arrival-dialog-layer:has(.chapter-map) .chapter-map{grid-row:span 4;max-width:none;min-width:0}.arrakis-story .arrival-dialog-layer:has(.chapter-map) .chapter-map svg{width:100%;height:min(53vh,360px);max-height:none;display:block}.arrakis-story .arrival-dialog-layer:has(.chapter-map) .chapter-map svg g[data-target] text{font-size:16px}.arrakis-story .arrival-dialog-layer:has(.chapter-map) .arrival-choices>p{margin:0;padding:5px 0;line-height:1.35;font-size:14px;color:#e4d3b6}
 @media(max-width:559px){.arrakis-story .arrival-dialog-layer:has(.chapter-map) .arrival-choices{grid-template-columns:1fr;gap:6px}.arrakis-story .arrival-dialog-layer:has(.chapter-map) .chapter-map{grid-row:auto}.arrakis-story .arrival-dialog-layer:has(.chapter-map) .chapter-map svg{height:min(42vh,270px)}}
+
+/* Tithe R2: speaker-opposite anchored dialogue, independent of workbench,
+   journal or pause. Preserve real camera; fade backdrop away from actor. */
+.tithe-action-dialog.tithe-conversation-open {
+ position:fixed;inset:auto auto max(14px,env(safe-area-inset-bottom)) 14px;
+ margin:0;transform:none;box-sizing:border-box;width:min(352px,calc(41vw - 20px));
+ max-width:calc(100vw - 28px);max-height:calc(100dvh - 28px);
+ padding:15px 16px;overflow:hidden;overscroll-behavior:contain;
+ background:linear-gradient(145deg,#172227,#0b1318 92%);
+ border:1px solid #827050;border-left:3px solid #b89a65;
+ box-shadow:0 12px 32px #0007;scrollbar-color:#887650 #11191d;
+}
+.tithe-action-dialog.tithe-conversation-open[open]{display:flex;flex-direction:column;align-items:stretch}
+.tithe-action-dialog.tithe-conversation-open>.tithe-conversation-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:#887650 #11191d}
+.tithe-action-dialog.tithe-conversation-open[data-tithe-conversation-side="right"]{
+ inset:auto 14px max(14px,env(safe-area-inset-bottom)) auto;
+ border-left:1px solid #827050;border-right:3px solid #b89a65;
+}
+.tithe-action-dialog.tithe-conversation-open::backdrop{background:linear-gradient(90deg,#03060972,transparent 43%)}
+.tithe-action-dialog.tithe-conversation-open[data-tithe-conversation-side="right"]::backdrop{background:linear-gradient(270deg,#03060972,transparent 43%)}
+.tithe-action-dialog.tithe-conversation-open>.arrival-dialog-title{flex:none;font-size:clamp(17px,1.45vw,22px);line-height:1.28;margin:0 0 9px;overflow-wrap:anywhere}
+.tithe-action-dialog.tithe-conversation-open .tithe-conversation-scroll>.arrival-dialog-text{font-size:calc(clamp(14px,1.15vw,16px)*var(--story-subtitle-scale,1));line-height:1.48;margin:0 0 12px;overflow-wrap:anywhere}
+.tithe-action-dialog.tithe-conversation-open .tithe-conversation-scroll>.arrival-choices{gap:7px;max-height:none;overflow:visible}
+.tithe-action-dialog.tithe-conversation-open .arrival-option{font-size:14px;line-height:1.35;padding:9px 10px;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.tithe-action-dialog.tithe-conversation-open .tithe-conversation-scroll>.shift-evidence-status{font-size:12px;line-height:1.35;margin:8px 0 5px;color:#c6bda8}
+.tithe-action-dialog.tithe-conversation-open .tithe-conversation-scroll>.shift-evidence-status:empty{display:none}
+.tithe-action-dialog.tithe-conversation-open>.arrival-close{flex:none;align-self:flex-start;font-size:13px;min-height:38px;padding:7px 12px;margin:5px 0 0}
+@media(max-height:520px){.tithe-action-dialog.tithe-conversation-open{padding:8px 10px}.tithe-action-dialog.tithe-conversation-open>.arrival-dialog-title{margin-bottom:5px}.tithe-action-dialog.tithe-conversation-open .tithe-conversation-scroll>.arrival-dialog-text{font-size:calc(13px*var(--story-subtitle-scale,1));line-height:1.4;margin-bottom:7px}.tithe-action-dialog.tithe-conversation-open .tithe-conversation-scroll>.arrival-choices{gap:5px}.tithe-action-dialog.tithe-conversation-open .arrival-option{font-size:13px;line-height:1.3;padding:6px 8px;min-height:36px}.tithe-action-dialog.tithe-conversation-open>.arrival-close{min-height:32px;padding:5px 10px}}
+@media(orientation:landscape){.tithe-action-dialog.tithe-conversation-open[data-tithe-conversation-side="left"]{max-height:calc(100dvh - var(--tithe-conversation-hud-bottom,146px) - max(14px,env(safe-area-inset-bottom)))}}
+/* Narrow vertical displays: bottom drawer keeps the speaker's head above it,
+   scrolls independently; desktop landscape retains a free screen centre. */
+@media(max-width:559px) and (orientation:portrait){
+ .tithe-action-dialog.tithe-conversation-open,.tithe-action-dialog.tithe-conversation-open[data-tithe-conversation-side="right"]{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:46dvh;border-left:3px solid #b89a65;border-right:1px solid #827050}
+ .tithe-action-dialog.tithe-conversation-open::backdrop,.tithe-action-dialog.tithe-conversation-open[data-tithe-conversation-side="right"]::backdrop{background:linear-gradient(0deg,#03060972,transparent 48%)}
+}

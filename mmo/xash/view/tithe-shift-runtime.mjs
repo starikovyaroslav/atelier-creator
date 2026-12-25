@@ -5,12 +5,12 @@ import {NativeHiveChapter} from './hive-native-chapter.mjs';
 import {actorRoster} from './zone-contract.mjs';
 import {actorAnimation} from './arrival-ambient.mjs';
 import {chapterActor} from './hive-chapter-ambient.mjs';
-import {MaraMotion,verifyMara} from './tithe-mara-motion.mjs';
-import {ClerkMotion,verifyClerk} from './tithe-clerk-motion.mjs';
+import {MaraMotion,verifyMara,MARA_ANCHOR} from './tithe-mara-motion.mjs';
+import {ClerkMotion,verifyClerk,CLERK_ANCHOR} from './tithe-clerk-motion.mjs';
 import {WorkerMotion,verifyWorker} from './tithe-worker-motion.mjs';
 import {WatchmanMotion,verifyWatchman} from './tithe-watchman-motion.mjs';
-import {TitheLivingScene,titheLivingDialogue,titheRevisitTargets} from './tithe-living-scene.mjs';
-import {SariMotion,verifySari,SARI_NATIVE_YAW_OFFSET} from './tithe-sari-motion.mjs';
+import {TitheLivingScene,titheLivingDialogue,titheRevisitTargets,titheConversationSide} from './tithe-living-scene.mjs';
+import {SariMotion,verifySari,SARI_NATIVE_YAW_OFFSET,SARI_ANCHOR} from './tithe-sari-motion.mjs';
 import {createTitheJournalMap} from './tithe-journal-map.mjs';
 import {personaSnapshot} from './rpg-persona.mjs';
 import {TITHE_ACTIONS,titheAvailable} from './tithe-shift-domain.mjs';
@@ -72,7 +72,7 @@ export async function createTitheShiftRuntime(engine,canvas,save,storage,{visual
  hud.append(zone,goal,saveText);
  const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Вернуться к управлению · клик');capture.type='button';
  const dialog=el('dialog','shift-action-dialog tithe-action-dialog'),title=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),feedback=el('p','shift-evidence-status'),close=el('button','arrival-close','Закрыть');close.type='button';feedback.setAttribute('role','status');
- dialog.setAttribute('aria-label','Взаимодействие в складе');dialog.append(title,text,choices,feedback,close);
+ title.id='tithe-conversation-title';text.id='tithe-conversation-text';dialog.setAttribute('aria-label','Взаимодействие в складе');dialog.append(title,text,choices,feedback,close);const conversationBody=el('div','tithe-conversation-scroll');
  body.classList.add('arrival-story','tithe-story');body.append(hud,reticle,prompt,capture,dialog);
  const release=()=>{command('hive_arrival_look 0');for(const c of RELEASE_NATIVE_MOVEMENT)command(c);if(document.pointerLockElement)document.exitPointerLock();};
  if(!['forward','back','left','right','jump','crouch','slow'].some(k=>bindings[k]==='KeyE'))command('unbind e');
@@ -81,9 +81,13 @@ export async function createTitheShiftRuntime(engine,canvas,save,storage,{visual
   if(!chapter)return;const s=chapter.state,locked=document.pointerLockElement===canvas,visible=ready&&!modal&&!journal&&!pause;
   capture.hidden=!visible||locked;reticle.hidden=!visible||!locked;
   const target=visible&&locked?chapter.candidate():null;prompt.hidden=!target;prompt.textContent=target?keyLabel(bindings.interact)+' · '+target.description:'';
-  goal.textContent=titheGoal(s,visuals);saveText.textContent=s.progress.credits+' кр. · '+s.progress.xp+' ОП · '+keyLabel(bindings.journal)+' — дело';
+  goal.textContent=titheGoal(s,visuals);saveText.textContent=s.progress.credits+' кр. · '+s.progress.xp+' ОП · '+keyLabel(bindings.journal)+' — дело';syncConversationHud();
   body.dataset.titheTarget=target?.id??'';body.dataset.titheHistory=String(chapter.save.history.length);body.dataset.titheDecision=s.decision??'';body.dataset.titheFinished=String(s.finished);
  }
+ const speakerAnchors={mara:MARA_ANCHOR,sari:SARI_ANCHOR,ledger:CLERK_ANCHOR};
+ function clearConversation(){dialog.classList.remove('tithe-conversation-open');delete dialog.dataset.titheConversationSide;dialog.style.removeProperty('--tithe-conversation-hud-bottom');dialog.removeAttribute('aria-labelledby');dialog.removeAttribute('aria-describedby');if(conversationBody.parentNode===dialog){for(const node of [text,choices,feedback])dialog.insertBefore(node,close);conversationBody.remove();}}
+ function syncConversationHud(){if(dialog.classList.contains('tithe-conversation-open')&&dialog.dataset.titheConversationSide==='left'){const bound=Math.ceil(hud.getBoundingClientRect().bottom+10)+'px';if(dialog.style.getPropertyValue('--tithe-conversation-hud-bottom')!==bound)dialog.style.setProperty('--tithe-conversation-hud-bottom',bound);}}
+ function setConversation(target){clearConversation();const anchor=speakerAnchors[target];if(!anchor)return;dialog.classList.add('tithe-conversation-open');dialog.dataset.titheConversationSide=titheConversationSide(chapter.motion.current(),anchor);dialog.setAttribute('aria-labelledby',title.id);dialog.setAttribute('aria-describedby',text.id);dialog.insertBefore(conversationBody,close);conversationBody.append(text,choices,feedback);syncConversationHud();}
  function show(t,p){release();title.textContent=t;text.textContent=p;choices.replaceChildren();feedback.textContent='';if(!dialog.open)dialog.showModal();update();}
  function dismiss(){if(modal){chapter.close();return;}journal=pause=false;chapter.pause(false);dialog.classList.remove('shift-journal-open');dialog.close();update();}
  close.onclick=dismiss;dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
@@ -98,14 +102,14 @@ export async function createTitheShiftRuntime(engine,canvas,save,storage,{visual
   else training.append(el('h3','','Без специализации'),el('p','shift-map-note','Все базовые пути доступны. Дополнительные навыки требуют выбранной предыстории.'));
   choices.append(training);if(skill){const row=training.querySelector('[data-tithe-train="'+skill+'"]')?.closest('.shift-skill-row');if(row){row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center',behavior:'instant'});}}
  }
- function openJournal(){if(modal||journal||pause)return;journal=true;mapDeck=null;chapter.pause(true);dialog.classList.add('shift-journal-open');show('Личное дело','Принятые записи и подтверждённые предметные действия.');renderJournal();title.tabIndex=-1;title.focus({preventScroll:true});dialog.scrollTop=0;}
- function openPause(){if(modal||journal||pause)return;pause=true;chapter.pause(true);show('Пауза',storyBindingLegend(bindings));choices.append(prefs.panel(),prefs.fullscreen());button('Вернуться к Смене VII',()=>location.assign(SHIFT_R7_URL));close.focus({preventScroll:true});}
+ function openJournal(){if(modal||journal||pause)return;clearConversation();journal=true;mapDeck=null;chapter.pause(true);dialog.classList.add('shift-journal-open');show('Личное дело','Принятые записи и подтверждённые предметные действия.');renderJournal();title.tabIndex=-1;title.focus({preventScroll:true});dialog.scrollTop=0;}
+ function openPause(){if(modal||journal||pause)return;clearConversation();pause=true;chapter.pause(true);show('Пауза',storyBindingLegend(bindings));choices.append(prefs.panel(),prefs.fullscreen());button('Вернуться к Смене VII',()=>location.assign(SHIFT_R7_URL));close.focus({preventScroll:true});}
  chapter=new NativeHiveChapter(layout,save,{storage,domain,presentation:titheRevisitTargets,emit(packet){
   if(packet.type==='chapter-modal'){
-   modal=Boolean(packet.target);if(modal){living.open(packet.target);const [h,p]=lines[packet.target]??[packet.target,''],spoken=titheLivingDialogue(packet.target,chapter.state,visuals.outcomeReady(chapter.state));show(spoken?.title??h,spoken?.text??p);if(packet.presentation){feedback.textContent='Разговор не меняет записи дела.';}
-    for(const action of packet.options){const b=button(action.label,()=>{if(requiresFreightProof(action.id)){object?.close();object=createFreightObjectUI(action.id,chapter.state,visuals,proof=>chapter.answer(action.id,proof));choices.replaceChildren(object.element);(object.element.querySelector('[data-tithe-verb]')??object.element.querySelector('button'))?.focus();}else chapter.answer(action.id);});b.dataset.titheAction=action.id;}
+   modal=Boolean(packet.target);if(modal){living.open(packet.target);setConversation(packet.target);const [h,p]=lines[packet.target]??[packet.target,''],spoken=titheLivingDialogue(packet.target,chapter.state,visuals.outcomeReady(chapter.state));show(spoken?.title??h,spoken?.text??p);dialog.scrollTop=0;conversationBody.scrollTop=0;if(packet.presentation){feedback.textContent='Разговор не меняет записи дела.';}
+    for(const action of packet.options){const b=button(action.label,()=>{if(requiresFreightProof(action.id)){clearConversation();object?.close();object=createFreightObjectUI(action.id,chapter.state,visuals,proof=>chapter.answer(action.id,proof));choices.replaceChildren(object.element);(object.element.querySelector('[data-tithe-verb]')??object.element.querySelector('button'))?.focus();}else chapter.answer(action.id);});b.dataset.titheAction=action.id;}
     (choices.querySelector('button')??close).focus();
-   }else{living.close();object?.close();object=null;if(dialog.open)dialog.close();update();}
+   }else{living.close();clearConversation();object?.close();object=null;if(dialog.open)dialog.close();update();}
   }else if(packet.type==='chapter-state'){
    visuals.sync(packet.state);if(packet.state.finished){pause=true;chapter.pause(true);show('Десятина закрыта',outcome[packet.state.decision]+' Решение и полученная награда сохранены в личном деле.');button('Вернуться к Смене VII',()=>location.assign(SHIFT_R7_URL));close.focus({preventScroll:true});}update();
   }else if(packet.type==='chapter-training'){if(journal)renderJournal(focusSkill);focusSkill=null;}

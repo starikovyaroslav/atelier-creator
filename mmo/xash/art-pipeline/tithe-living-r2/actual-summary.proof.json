@@ -1,0 +1,69 @@
+{
+  "status": "actual-layout-and-all-ten-actions-pass-final-reload-ancillary-hold",
+  "scope": "Exact V49 R2 V2 native presentation scoped candidate; full 10 required actions completed, both optional native conversations show head/torso/hands with left/right speaker-opposite panel and exact raw read-only save. Actual 12 layout receipts including keyboard traversal and real viewport 720x480,1280x720,560x420,390x780. No new camera, geometry, domain, save/award or Arrakis code. Final R2 reload not performed because the terminal bounded console window lost a prior native scale_recorded line already captured in pre-reload log. Do not claim final reload. Exact final parsed save equals previously accepted R1 final and current R2 progress receipt. Prior R1 all3 native final reload proof still valid for unchanged domain/history.",
+  "stageSHA256": "d3fa96ddbeff44669ebe6dc97104a12db509c1b6af37db98cce4a8a3e8a82e3d",
+  "actualFailedHarnessSHA256": "42f23a65ff345ddebd6baa166c534b25a48a473198b9deda530251aaa3c6ef62",
+  "priorExactR1ReportSHA256": "f3aa55b3f2006d38609b710d4587dcb84f90c410a2de867552c9cff2b299e457",
+  "preReloadNativeSHA256": "c08132c0e0a4679ff047dc2c5e7f455d04bcbebf488beefb64e1d47d63cbfcc2",
+  "panelReceiptsSHA256": "e552f8ad871a475c8d85fec7e05eaf597c24c8866b5a7acdb9b082f20f66a402",
+  "conversationsSHA256": "25d5dc0830997a778f01260910c9d003962a88b8e8962e4998b9b3363fdd7ade",
+  "completeRequiredActions": 10,
+  "actualBSPHTTP200": 2,
+  "allFiveNativeRoleModelACKsInPreReloadLog": true,
+  "actualMidReloadAssertionCompleted": true,
+  "actualFinalReloadCompleted": false,
+  "finalParsedSaveExactlyPriorR1": true,
+  "exactPriorActions": true,
+  "rawReadOnlyRevisits": 2,
+  "gestureListenPoseSamples": [
+    {
+      "role": "ledger",
+      "speechSamples": 11,
+      "listenSamples": 1,
+      "readOnly": true,
+      "rawSHA256": null,
+      "returnedIdle": null
+    },
+    {
+      "role": "mara",
+      "speechSamples": 6,
+      "listenSamples": 1,
+      "readOnly": true,
+      "rawSHA256": "0587d85d96ffb0e9a2ca69ce5c59bbca71588207e213d369f322ffd2fd949997",
+      "returnedIdle": true
+    },
+    {
+      "role": "sari",
+      "speechSamples": 1,
+      "listenSamples": 1,
+      "readOnly": true,
+      "rawSHA256": "0587d85d96ffb0e9a2ca69ce5c59bbca71588207e213d369f322ffd2fd949997",
+      "returnedIdle": true
+    }
+  ],
+  "errorsExternalSockets": 0,
+  "actualNegotiationHUDGap": 10.765625,
+  "actualNegotiationBodyScroll": {
+    "scrollHeight": 221,
+    "clientHeight": 197,
+    "scrollWidth": 236,
+    "clientWidth": 236,
+    "top": 222.75,
+    "bottom": 420
+  },
+  "panelChecks": 12,
+  "viewports": [
+    "1280x720",
+    "390x780",
+    "560x420",
+    "720x480"
+  ],
+  "screens": {
+    "mara-signed-negotiated-native-gesture-dialogue.png": "ff8f14877fb04c67b27894ab33fdea48e9d07de1bbaddc2fd32c0a1c827714f5",
+    "mara-signed-negotiated-resized-1280x720.png": "7430c32079ee6dc77a9cc35cb8dd3b3ec959e669ec698831fede687e79fac8e9",
+    "sari-signed-negotiated-native-gesture-dialogue.png": "ba9b6cc93346766ba1c9464f37619929532ae25fa8f39741a1861378078d5cf7",
+    "tithe-negotiate-target.png": "fbd4b6dd9f22bd0e6a1bfee50cce00f07691a25dab362a2af3b8a6b6d219d775",
+    "mara-signed-negotiated-fallback-560x420.png": "c4fdb670b81031c5dd60915b8d7fdfc4760a735e6e3755938abadd2957e2e1bc",
+    "mara-signed-negotiated-fallback-390x780.png": "7dc84eef13f26b6b11f8fb2945831a887ebbf962d688591c239f1f30740e9f6c"
+  }
+}

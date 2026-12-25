@@ -1,4 +1,4 @@
-// ../../../hive-resume/rebuild-deps/node_modules/fflate/esm/browser.js
+// ../../../../hive-resume/rebuild-deps/node_modules/fflate/esm/browser.js
 var u8 = Uint8Array;
 var u16 = Uint16Array;
 var i32 = Int32Array;
@@ -5134,6 +5134,13 @@ var TitheLivingScene = class {
     return { ...a, sequence: clip, sequenceDuration: duration, speechPhase: Math.min(0.999, s2.elapsed / duration) };
   }
 };
+function titheConversationSide(player, anchor2) {
+  if (!player || !Array.isArray(anchor2) || anchor2.length !== 3 || ![player.x, player.z, player.yaw, anchor2[0], anchor2[2]].every(Number.isFinite)) return "left";
+  const dx = anchor2[0] - player.x, dz = anchor2[2] - player.z, d = Math.hypot(dx, dz);
+  if (d < 0.05) return "left";
+  const lateral = (-Math.cos(player.yaw) * dx + Math.sin(player.yaw) * dz) / d;
+  return lateral < -0.12 ? "right" : "left";
+}
 
 // mmo/xash/view/tithe-sari-motion.mjs
 var SARI_ANCHOR = Object.freeze([10, 0, 10]);
@@ -5701,8 +5708,11 @@ async function createTitheShiftRuntime(engine3, canvas2, save, storage, { visual
   const dialog = el9("dialog", "shift-action-dialog tithe-action-dialog"), title = el9("h2", "arrival-dialog-title"), text = el9("p", "arrival-dialog-text"), choices = el9("div", "arrival-choices"), feedback = el9("p", "shift-evidence-status"), close2 = el9("button", "arrival-close", "\u0417\u0430\u043A\u0440\u044B\u0442\u044C");
   close2.type = "button";
   feedback.setAttribute("role", "status");
+  title.id = "tithe-conversation-title";
+  text.id = "tithe-conversation-text";
   dialog.setAttribute("aria-label", "\u0412\u0437\u0430\u0438\u043C\u043E\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u0432 \u0441\u043A\u043B\u0430\u0434\u0435");
   dialog.append(title, text, choices, feedback, close2);
+  const conversationBody = el9("div", "tithe-conversation-scroll");
   body2.classList.add("arrival-story", "tithe-story");
   body2.append(hud, reticle, prompt, capture, dialog);
   const release = () => {
@@ -5728,10 +5738,41 @@ async function createTitheShiftRuntime(engine3, canvas2, save, storage, { visual
     prompt.textContent = target2 ? keyLabel(bindings.interact) + " \xB7 " + target2.description : "";
     goal.textContent = titheGoal(s2, visuals);
     saveText.textContent = s2.progress.credits + " \u043A\u0440. \xB7 " + s2.progress.xp + " \u041E\u041F \xB7 " + keyLabel(bindings.journal) + " \u2014 \u0434\u0435\u043B\u043E";
+    syncConversationHud();
     body2.dataset.titheTarget = target2?.id ?? "";
     body2.dataset.titheHistory = String(chapter.save.history.length);
     body2.dataset.titheDecision = s2.decision ?? "";
     body2.dataset.titheFinished = String(s2.finished);
+  }
+  const speakerAnchors = { mara: MARA_ANCHOR, sari: SARI_ANCHOR, ledger: CLERK_ANCHOR };
+  function clearConversation() {
+    dialog.classList.remove("tithe-conversation-open");
+    delete dialog.dataset.titheConversationSide;
+    dialog.style.removeProperty("--tithe-conversation-hud-bottom");
+    dialog.removeAttribute("aria-labelledby");
+    dialog.removeAttribute("aria-describedby");
+    if (conversationBody.parentNode === dialog) {
+      for (const node2 of [text, choices, feedback]) dialog.insertBefore(node2, close2);
+      conversationBody.remove();
+    }
+  }
+  function syncConversationHud() {
+    if (dialog.classList.contains("tithe-conversation-open") && dialog.dataset.titheConversationSide === "left") {
+      const bound = Math.ceil(hud.getBoundingClientRect().bottom + 10) + "px";
+      if (dialog.style.getPropertyValue("--tithe-conversation-hud-bottom") !== bound) dialog.style.setProperty("--tithe-conversation-hud-bottom", bound);
+    }
+  }
+  function setConversation(target2) {
+    clearConversation();
+    const anchor2 = speakerAnchors[target2];
+    if (!anchor2) return;
+    dialog.classList.add("tithe-conversation-open");
+    dialog.dataset.titheConversationSide = titheConversationSide(chapter.motion.current(), anchor2);
+    dialog.setAttribute("aria-labelledby", title.id);
+    dialog.setAttribute("aria-describedby", text.id);
+    dialog.insertBefore(conversationBody, close2);
+    conversationBody.append(text, choices, feedback);
+    syncConversationHud();
   }
   function show(t, p) {
     release();
@@ -5799,6 +5840,7 @@ async function createTitheShiftRuntime(engine3, canvas2, save, storage, { visual
   }
   function openJournal() {
     if (modal || journal || pause) return;
+    clearConversation();
     journal = true;
     mapDeck = null;
     chapter.pause(true);
@@ -5811,6 +5853,7 @@ async function createTitheShiftRuntime(engine3, canvas2, save, storage, { visual
   }
   function openPause() {
     if (modal || journal || pause) return;
+    clearConversation();
     pause = true;
     chapter.pause(true);
     show("\u041F\u0430\u0443\u0437\u0430", storyBindingLegend(bindings));
@@ -5823,14 +5866,18 @@ async function createTitheShiftRuntime(engine3, canvas2, save, storage, { visual
       modal = Boolean(packet.target);
       if (modal) {
         living.open(packet.target);
+        setConversation(packet.target);
         const [h, p] = lines[packet.target] ?? [packet.target, ""], spoken = titheLivingDialogue(packet.target, chapter.state, visuals.outcomeReady(chapter.state));
         show(spoken?.title ?? h, spoken?.text ?? p);
+        dialog.scrollTop = 0;
+        conversationBody.scrollTop = 0;
         if (packet.presentation) {
           feedback.textContent = "\u0420\u0430\u0437\u0433\u043E\u0432\u043E\u0440 \u043D\u0435 \u043C\u0435\u043D\u044F\u0435\u0442 \u0437\u0430\u043F\u0438\u0441\u0438 \u0434\u0435\u043B\u0430.";
         }
         for (const action3 of packet.options) {
           const b3 = button4(action3.label, () => {
             if (requiresFreightProof(action3.id)) {
+              clearConversation();
               object?.close();
               object = createFreightObjectUI(action3.id, chapter.state, visuals, (proof) => chapter.answer(action3.id, proof));
               choices.replaceChildren(object.element);
@@ -5842,6 +5889,7 @@ async function createTitheShiftRuntime(engine3, canvas2, save, storage, { visual
         (choices.querySelector("button") ?? close2).focus();
       } else {
         living.close();
+        clearConversation();
         object?.close();
         object = null;
         if (dialog.open) dialog.close();
@@ -6075,8 +6123,8 @@ function createShiftAudio(settings2, { inventory = shift_audio_manifest_default,
     if (!r.ok) throw Error("Missing authorized Shift audio");
     const raw = await r.arrayBuffer();
     if (raw.byteLength !== a.bytes) throw Error("Shift audio size mismatch");
-    const digest3 = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", raw)), (v) => v.toString(16).padStart(2, "0")).join("");
-    if (digest3 !== a.sha256) throw Error("Shift audio hash mismatch");
+    const digest4 = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", raw)), (v) => v.toString(16).padStart(2, "0")).join("");
+    if (digest4 !== a.sha256) throw Error("Shift audio hash mismatch");
     const buffer = await ctx.decodeAudioData(raw);
     cache.set(a.id, buffer);
     return buffer;
@@ -8585,6 +8633,56 @@ function createArrakisRockSkins(entries, body2) {
   } };
 }
 
+// mmo/xash/view/arrakis-water-depot.mjs
+var ROOT2 = "/xash/worlds/arrakis/basin/water-depot/";
+var BSP = "ddde2a2bc3e2e26876976abded779e1835d25a7b9c2ddf41c41198d11ae4c4d3";
+var SITES = [["east", [-211.68, -954, 115.2], 5584, 8680, 7], ["entry", [-468, -1121.76, 151.2], 1184, 2528, 2]];
+var digest3 = async (raw) => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", raw)), (v) => v.toString(16).padStart(2, "0")).join("");
+async function prepareWaterDepot(fs, fetcher = globalThis.fetch) {
+  const m = await fetcher(ROOT2 + "manifest.json").then((r) => {
+    if (!r.ok) throw Error("\u041D\u0435\u0442 \u043F\u0440\u043E\u0432\u0435\u0440\u0435\u043D\u043D\u043E\u0439 \u0430\u0440\u0445\u0438\u0442\u0435\u043A\u0442\u0443\u0440\u044B \u0432\u043E\u0434\u043D\u043E\u0433\u043E \u043F\u0443\u043D\u043A\u0442\u0430");
+    return r.json();
+  });
+  if (m?.version !== 1 || m.prototype !== false || !Array.isArray(m.entries) || m.entries.length !== 2 || new Set(m.entries.map((e) => e.sha256)).size !== 2) throw Error("\u041D\u0435\u043A\u043E\u0440\u0440\u0435\u043A\u0442\u043D\u044B\u0439 \u043A\u043E\u043C\u043F\u043B\u0435\u043A\u0442 \u0432\u043E\u0434\u043D\u043E\u0433\u043E \u043F\u0443\u043D\u043A\u0442\u0430");
+  const dir = "/rodir/valve/models/hive";
+  fs.mkdirTree(dir);
+  return Promise.all(m.entries.map(async (e, i3) => {
+    const [key2, anchor2, tri, verts, parts] = SITES[i3], id2 = "hive_arrakis_r9_water_" + key2;
+    if (e.id !== id2 || e.file !== id2 + ".mdl" || e.slot !== 42 + i3 || e.bspSha256 !== BSP || !Array.isArray(e.anchorNative) || e.anchorNative.length !== 3 || e.anchorNative.some((v, j) => !Number.isFinite(v) || v !== anchor2[j]) || !Number.isInteger(e.bytes) || e.bytes < 244 || e.bytes > 2097152 || e.triangles !== tri || e.uniqueNativeVertices !== verts || !/^[a-f0-9]{64}$/.test(e.sha256)) throw Error("\u0410\u0440\u0445\u0438\u0442\u0435\u043A\u0442\u0443\u0440\u0430 \u043D\u0435 \u0441\u043E\u043E\u0442\u0432\u0435\u0442\u0441\u0442\u0432\u0443\u0435\u0442 \u043C\u0435\u0441\u0442\u0443 \u0443\u0441\u0442\u0430\u043D\u043E\u0432\u043A\u0438");
+    const raw = new Uint8Array(await fetcher(ROOT2 + e.file).then((r) => {
+      if (!r.ok) throw Error("\u041D\u0435\u0442 \u0440\u0435\u0441\u0443\u0440\u0441\u0430 \u0432\u043E\u0434\u043D\u043E\u0433\u043E \u043F\u0443\u043D\u043A\u0442\u0430 " + id2);
+      return r.arrayBuffer();
+    })), d = new DataView(raw.buffer, raw.byteOffset, raw.byteLength);
+    if (raw.length !== e.bytes || String.fromCharCode(...raw.slice(0, 4)) !== "IDST" || d.getInt32(4, true) !== 10 || d.getInt32(72, true) !== raw.length || await digest3(raw) !== e.sha256) throw Error("\u041D\u0435\u0432\u0435\u0440\u043D\u044B\u0435 \u0431\u0430\u0439\u0442\u044B \u0430\u0440\u0445\u0438\u0442\u0435\u043A\u0442\u0443\u0440\u044B");
+    if (d.getInt32(140, true) !== 1 || d.getInt32(164, true) !== 1 || d.getInt32(180, true) !== 4 || d.getInt32(204, true) !== parts) throw Error("\u0410\u0440\u0445\u0438\u0442\u0435\u043A\u0442\u0443\u0440\u0430 \u043D\u0435 \u0441\u0442\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0430\u044F");
+    const bounds = [88, 100].map((o) => [d.getFloat32(o, true), d.getFloat32(o + 4, true), d.getFloat32(o + 8, true)]);
+    if (bounds.flat().some((v) => !Number.isFinite(v) || Math.abs(v) > 270) || bounds[0].some((v, j) => bounds[1][j] - v <= 1e-3)) throw Error("\u041D\u0435\u0432\u0435\u0440\u043D\u044B\u0435 \u0433\u0440\u0430\u043D\u0438\u0446\u044B \u0432\u043E\u0434\u043D\u043E\u0433\u043E \u043F\u0443\u043D\u043A\u0442\u0430");
+    fs.writeFile(dir + "/" + e.file, raw);
+    return e;
+  }));
+}
+function createWaterDepot(entries, body2) {
+  const ids4 = new Map(entries.map((e) => [e.file, e])), loaded = /* @__PURE__ */ new Set();
+  let frames = 0;
+  body2.dataset.arrakisWaterDepot = "pending";
+  body2.dataset.arrakisWaterDepotLoaded = "0";
+  body2.dataset.arrakisWaterDepotFrames = "0";
+  body2.dataset.arrakisWaterDepotCommands = "0";
+  return { draw(command) {
+    for (const e of entries) command("hive_actor " + [e.slot, e.id, ...e.anchorNative.map((v) => v.toFixed(3)), 0, 0].join(" "));
+    frames++;
+    body2.dataset.arrakisWaterDepotFrames = String(frames);
+    body2.dataset.arrakisWaterDepotCommands = String(frames * entries.length);
+  }, observe(line) {
+    const m = /(?:^|\s)HIVE_ACTOR_LOADED models\/hive\/(hive_arrakis_r9_water_[a-z]+\.mdl)(?:\s|$)/.exec(line);
+    if (!m || !ids4.has(m[1])) return false;
+    loaded.add(m[1]);
+    body2.dataset.arrakisWaterDepotLoaded = String(loaded.size);
+    if (loaded.size === entries.length) body2.dataset.arrakisWaterDepot = "loaded";
+    return true;
+  } };
+}
+
 // mmo/xash/view/arrakis-runtime.mjs
 var el16 = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -8705,6 +8803,7 @@ async function createArrakisRuntime(engine3, canvas2, save, storage = localStora
   const roster3 = actorRoster(arrakis_layout_default), models = /* @__PURE__ */ new Map(), fs = engine3.em.FS, dir = "/rodir/valve/models/hive";
   fs.mkdirTree(dir);
   const rockSkins = createArrakisRockSkins(await prepareArrakisRockSkins(fs), body2);
+  const waterDepot = createWaterDepot(await prepareWaterDepot(fs), body2);
   const visuals = save.version === 2 ? createArrakisObjectController(engine3, await prepareArrakisObjects(fs, arrakis_layout_default), { notify(kind, mode, ready2) {
     body2.dataset["arrakisNative" + kind[0].toUpperCase() + kind.slice(1)] = mode + ":" + (ready2 ? "ready" : "pending");
   } }) : null;
@@ -8766,6 +8865,7 @@ async function createArrakisRuntime(engine3, canvas2, save, storage = localStora
   function draw(now, worm = [], view = null) {
     command("hive_begin");
     rockSkins.draw(command);
+    waterDepot.draw(command);
     const s2 = (now - start3) / 1e3, dt = (now - drawLast) / 1e3;
     drawLast = now;
     for (const [slot, [style, x2, y, z, yaw, id2]] of roster3.entries()) {
@@ -8973,6 +9073,7 @@ async function createArrakisRuntime(engine3, canvas2, save, storage = localStora
   }
   return { onEngineLine(line) {
     rockSkins.observe(line);
+    waterDepot.observe(line);
     if (visuals?.observe(line)) update();
     if (chapter.observe(line)) update();
   }, handleKey(e) {

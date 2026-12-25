@@ -40,3 +40,13 @@ export class TitheLivingScene{
   return {...a,sequence:clip,sequenceDuration:duration,speechPhase:Math.min(.999,s.elapsed/duration)};
  }
 }
+
+// Native yaw uses world front [sin(yaw),cos(yaw)]. Screen right is
+// [-cos(yaw),sin(yaw)]; panel occupies the opposite side of the speaker.
+export function titheConversationSide(player,anchor){
+ if(!player||!Array.isArray(anchor)||anchor.length!==3||![player.x,player.z,player.yaw,anchor[0],anchor[2]].every(Number.isFinite))return 'left';
+ const dx=anchor[0]-player.x,dz=anchor[2]-player.z,d=Math.hypot(dx,dz);
+ if(d<.05)return 'left';
+ const lateral=(-Math.cos(player.yaw)*dx+Math.sin(player.yaw)*dz)/d;
+ return lateral<-.12?'right':'left';
+}

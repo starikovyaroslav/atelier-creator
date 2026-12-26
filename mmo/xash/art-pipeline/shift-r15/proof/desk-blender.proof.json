@@ -1,0 +1,205 @@
+{
+  "status": "Blender-original-desk",
+  "objects": [
+    {
+      "name": "Lower charcoal service rail",
+      "tris": 44
+    },
+    {
+      "name": "Upper bronze work rail",
+      "tris": 44
+    },
+    {
+      "name": "Cast counter post",
+      "tris": 44
+    },
+    {
+      "name": "Bronze vertical inlay",
+      "tris": 12
+    },
+    {
+      "name": "Counter post rivet",
+      "tris": 28
+    },
+    {
+      "name": "Counter post rivet.001",
+      "tris": 28
+    },
+    {
+      "name": "Counter post rivet.002",
+      "tris": 28
+    },
+    {
+      "name": "Counter post rivet.003",
+      "tris": 28
+    },
+    {
+      "name": "Cast counter post.001",
+      "tris": 44
+    },
+    {
+      "name": "Bronze vertical inlay.001",
+      "tris": 12
+    },
+    {
+      "name": "Counter post rivet.004",
+      "tris": 28
+    },
+    {
+      "name": "Counter post rivet.005",
+      "tris": 28
+    },
+    {
+      "name": "Counter post rivet.006",
+      "tris": 28
+    },
+    {
+      "name": "Counter post rivet.007",
+      "tris": 28
+    },
+    {
+      "name": "Inset panel",
+      "tris": 12
+    },
+    {
+      "name": "Original steel stamped rib",
+      "tris": 12
+    },
+    {
+      "name": "Original steel stamped rib.001",
+      "tris": 12
+    },
+    {
+      "name": "Original steel stamped rib.002",
+      "tris": 12
+    },
+    {
+      "name": "Inset panel.001",
+      "tris": 12
+    },
+    {
+      "name": "Original steel stamped rib.003",
+      "tris": 12
+    },
+    {
+      "name": "Original steel stamped rib.004",
+      "tris": 12
+    },
+    {
+      "name": "Original steel stamped rib.005",
+      "tris": 12
+    },
+    {
+      "name": "Main counter sign recessed steel",
+      "tris": 44
+    },
+    {
+      "name": "Main sign thin bronze bezel",
+      "tris": 12
+    },
+    {
+      "name": "Main plaque typography",
+      "tris": 2
+    },
+    {
+      "name": "Plaque corner rivet",
+      "tris": 28
+    },
+    {
+      "name": "Plaque corner rivet.001",
+      "tris": 28
+    },
+    {
+      "name": "Plaque corner rivet.002",
+      "tris": 28
+    },
+    {
+      "name": "Plaque corner rivet.003",
+      "tris": 28
+    },
+    {
+      "name": "Overhead registration sign bronze frame",
+      "tris": 44
+    },
+    {
+      "name": "Overhead dark recessed label",
+      "tris": 12
+    },
+    {
+      "name": "Upper wayfinding typography",
+      "tris": 2
+    },
+    {
+      "name": "Upper sign rivet",
+      "tris": 28
+    },
+    {
+      "name": "Upper sign rivet.001",
+      "tris": 28
+    },
+    {
+      "name": "Upper sign rivet.002",
+      "tris": 28
+    },
+    {
+      "name": "Upper sign rivet.003",
+      "tris": 28
+    },
+    {
+      "name": "Left shallow docket tray",
+      "tris": 12
+    },
+    {
+      "name": "Tray shallow side",
+      "tris": 12
+    },
+    {
+      "name": "Tray shallow side.001",
+      "tris": 12
+    },
+    {
+      "name": "Tray shallow edge",
+      "tris": 12
+    },
+    {
+      "name": "Tray shallow edge.001",
+      "tris": 12
+    },
+    {
+      "name": "Stack of stamped paper",
+      "tris": 12
+    },
+    {
+      "name": "Open thick duty ledger",
+      "tris": 12
+    },
+    {
+      "name": "Ledger spine binding",
+      "tris": 12
+    },
+    {
+      "name": "Small brass seal stamp",
+      "tris": 12
+    },
+    {
+      "name": "Stamp wax pad",
+      "tris": 12
+    }
+  ],
+  "triangles": 980,
+  "boundsNativeMeters": [
+    [
+      -2.3450000286102295,
+      -0.3034999966621399,
+      0.05500000715255737
+    ],
+    [
+      2.3450000286102295,
+      0.5549999475479126,
+      3.4099998474121094
+    ]
+  ],
+  "priorEnvelopeRetained": true,
+  "foundationUnchanged": true,
+  "lowCounterDecorMaxM": 1.231
+}

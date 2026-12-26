@@ -1,0 +1,14 @@
+{
+  "status": "source-derived-original-wardrobe",
+  "bodySourceSHA": "d60e18359910606900af6a5eff1aeb46b7e4dcbe981964af53be4a9342e17c14",
+  "bodySHA": "6d8033e269432ace253b69bea0ffe989521b2ffec4e41648a2015d5ca4210627",
+  "headSHA": "4526921a56dd253c75b13cbdd8156763b984bd0bc92962fa6006a4635c2893f4",
+  "opacitySHA": "06a37f3cfb7381d306fb38cf2cb3f8e8398ff8b545f1314afb4e502093c4f94d",
+  "offMaskPixelExact": true,
+  "originalHandsShoesPixelExact": true,
+  "pixelsEdited": 2297029,
+  "cloth": 2084327,
+  "canvas": 132928,
+  "tie": 79774,
+  "alphaHairPreserved": true
+}

@@ -1,0 +1,26 @@
+{
+  "status": "Blender-native-registrar-desk-pass",
+  "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560",
+  "bytes": 473004,
+  "triangles": 980,
+  "anchor": [
+    0,
+    1.3,
+    -0.3
+  ],
+  "nativeBounds": [
+    [
+      -2.3450000286102295,
+      -0.6034999966621399,
+      -1.2449999928474424
+    ],
+    [
+      2.3450000286102295,
+      0.25499994754791255,
+      2.1099998474121096
+    ]
+  ],
+  "nativeDecodedMaxError": 3.814697265625e-06,
+  "textureFullbrightScope": "sign only",
+  "existingHeroEnvelope": true
+}

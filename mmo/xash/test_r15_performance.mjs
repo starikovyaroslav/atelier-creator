@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {ShiftSpeechPresentation,shiftServiceLightingAt} from './view/shift-r15-performance.mjs';
+const d=new ShiftSpeechPresentation(),a={id:'clerk',state:'talk',speed:0},dur={11:2};
+assert.equal(d.cue({...a,turn:{phase:.4}},'clerk',50,dur).mode,'waiting-turn');
+assert.equal(d.cue(a,'clerk',100,dur).speechPhase,0);assert.equal(d.cue(a,'clerk',1100,dur).speechPhase,.5);
+assert.equal(d.cue(a,'clerk',2110,dur).mode,'listening');assert.equal(d.cue(a,'clerk',4000,dur).mode,'listening');
+assert.equal(d.cue({...a,state:'wait'},null,4100,dur),null);assert.equal(d.cue(a,'clerk',4200,dur).speechPhase,0);
+assert.equal(d.cue({id:'guard',state:'talk'},'guard',4300,dur),null);assert.equal(d.cue({...a,state:'talk'},null,4400,dur).mode,'pending');
+const z={x:[7.2,17.8],z:[-7.5,24]};for(const y of [-.5,0,.75,1.244,0])assert(shiftServiceLightingAt({x:11.65,y,z:3.1},z));
+assert(!shiftServiceLightingAt({x:0,y:0,z:3.1},z));assert(!shiftServiceLightingAt({x:11.65,y:3,z:3.1},z));
+console.log('one-shot captured presentation lifecycle, other role untouched, horizontal service jump latch pass');

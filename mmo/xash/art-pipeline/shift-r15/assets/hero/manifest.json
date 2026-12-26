@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "id": "shift_hero_clerk",
+      "key": "clerk",
+      "file": "shift_hero_clerk.mdl",
+      "anchor": [
+        0,
+        1.2999999999999998,
+        -0.30000000000000004
+      ],
+      "bytes": 473004,
+      "triangles": 980,
+      "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+    },
+    {
+      "id": "shift_hero_panel",
+      "key": "panel",
+      "file": "shift_hero_panel.mdl",
+      "anchor": [
+        14,
+        1.25,
+        -5.2
+      ],
+      "bytes": 115456,
+      "triangles": 398,
+      "sha256": "5cf26663fcac0129822db42588d6a7f7e582b4a829ca98eab0375a2dc993c473"
+    },
+    {
+      "id": "shift_hero_ration",
+      "key": "ration",
+      "file": "shift_hero_ration.mdl",
+      "anchor": [
+        -4,
+        1.25,
+        -16.25
+      ],
+      "bytes": 124036,
+      "triangles": 508,
+      "sha256": "6fad1a2f85ed048d48e30b4ee565a65fb960ffbd028ea11f286b679c96bc7569"
+    },
+    {
+      "id": "shift_hero_regulation",
+      "key": "regulation",
+      "file": "shift_hero_regulation.mdl",
+      "anchor": [
+        -11.75,
+        1.25,
+        13
+      ],
+      "bytes": 115456,
+      "triangles": 398,
+      "sha256": "b404aef2a1540ba4bcb5b9f93bf322ef731f7e5e44b3b0f9b1fdac6b50cea864"
+    },
+    {
+      "id": "shift_hero_registry",
+      "key": "registry",
+      "file": "shift_hero_registry.mdl",
+      "anchor": [
+        -11.75,
+        1.25,
+        3.8
+      ],
+      "bytes": 115456,
+      "triangles": 398,
+      "sha256": "38b85285bb81177a8254b45a104da2ab98550d8744779833d873fe0cd57114f8"
+    },
+    {
+      "id": "shift_hero_archive",
+      "key": "archive",
+      "file": "shift_hero_archive.mdl",
+      "anchor": [
+        -12,
+        4.25,
+        -2.3
+      ],
+      "bytes": 115456,
+      "triangles": 398,
+      "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+    }
+  ]
+}

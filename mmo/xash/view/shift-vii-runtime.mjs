@@ -4,6 +4,7 @@ import {canonicalStoryCode,normalizeStoryBindings,storyBindingLegend,keyLabel} f
 import {createShiftAudio} from './shift-audio.mjs';
 import {readSettings} from './campaign-settings.mjs';
 import {SHIFT_SIDE_SCENES} from './shift-side-scenes.mjs';
+import {ShiftSpeechPresentation,shiftServiceLightingAt} from './shift-r15-performance.mjs';
 import {setShiftServiceLighting} from './hive-chapter-lights.mjs';
 import {shiftAreaAt} from './shift-map.mjs';
 import {shiftGoal} from './shift-ui.mjs';
@@ -45,7 +46,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
  const soundSettings=readSettings(),sound=createShiftAudio(soundSettings),panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine,{soundAvailable:presentation?sound.available:null,onApply:s=>{Object.assign(soundSettings,s);sound.apply();if(art)engine.em.command('hive_shift_fx '+(s.atriumEffects?'1':'0'));}}),brain=npc&&presenter?new ShiftNpcBrain(presenter.artCast?SHIFT_ART_NPCS:undefined,{turnPolicies:presenter.turnPolicies,durations:presenter.durations}):null;const activeBindings=normalizeStoryBindings(prefs.settings.bindings);let frozenNpc=null,frozenAt=0,dialogueFocus=null;const visitedAreas=new Set();const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
  const rationIndicator=brain?await loadShiftRation(engine):null;
- let serviceLighting=false,journalFocusSkill=null,chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false,scene=null,rationPresented=!!saved.state?.used.ration;
+ const speechPresentation=new ShiftSpeechPresentation(),serviceZone=layout.zones.find(z=>z.id==='service-gallery');let serviceLighting=false,journalFocusSkill=null,chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false,scene=null,rationPresented=!!saved.state?.used.ration;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');
  hud.append(zone,goal,journal);
  const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Кликните для управления');
@@ -77,7 +78,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
   const locked=document.pointerLockElement===canvas,visible=ready&&!modal;
   reticle.hidden=!visible||!locked;capture.hidden=!visible||locked;
   const target=visible&&locked?chapter.candidate():null,q=visible&&locked&&quickTrace?quickTrace.candidate(quickTargets()):null;prompt.hidden=!target&&!q;prompt.textContent=[target?keyLabel(activeBindings.interact)+' · '+target.description:'',q?keyLabel(activeBindings.talk)+' · обратиться':''].filter(Boolean).join('  /  ');body.dataset.shiftTarget=target?.id??'';body.dataset.shiftQuickTarget=q?.id??'';
-  const state=chapter.state;const position=chapter.motion.current(performance.now());const area=shiftAreaAt(position);if(area)visitedAreas.add(area);if(r14Service){const active=area==='service-gallery';if(active!==serviceLighting){serviceLighting=active;setShiftServiceLighting(engine,active);}}
+  const state=chapter.state;const position=chapter.motion.current(performance.now());const area=shiftAreaAt(position);if(area)visitedAreas.add(area);if(r14Service){const active=shiftServiceLightingAt(position,serviceZone);if(active!==serviceLighting){serviceLighting=active;setShiftServiceLighting(engine,active);}}
   goal.textContent=shiftGoal(state,activeDomain.options(state),gateNative);
   journal.textContent='Наряд: '+(state.items.entrySlip?'получен':'ожидается')+' · факты '+state.facts.length+' · '+state.progress.credits+' кр. · '+state.progress.xp+' ОП · I — дело';
   if(presentation)journal.textContent=(state.items.entrySlip?'НАРЯД · ПОЛУЧЕН':'НАРЯД · ОЖИДАЕТСЯ')+'   /   '+state.progress.credits+' КР.   ·   '+keyLabel(activeBindings.journal)+' — ДЕЛО';
@@ -159,7 +160,9 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
     const actors=brain.tick(dt,{paused:document.hidden||journalOpen||pauseOpen,player});
     for(const a of actors){
      if(!sample.actors[a.id])continue;
-     sample.actors[a.id]={...sample.actors[a.id],...a};
+     const speaking=chapter.modal?.target??quickTalk.active?.id??null,cue=!!presenter.artCast?speechPresentation.cue(a,speaking,now,presenter.durations?.[a.id]):null;
+     sample.actors[a.id]={...sample.actors[a.id],...a,...(cue??{})};
+     if(cue)body.dataset['shiftR15Speech'+(a.id==='clerk'?'Clerk':'Rem')]=cue.mode;else if(a.id==='clerk'||a.id==='engineer')body.dataset['shiftR15Speech'+(a.id==='clerk'?'Clerk':'Rem')]='scheduled';
      // An authored moving character is the current trace target. Static
      // prop anchors (including the ration window) remain independent.
      if(Object.hasOwn(chapter.positions,a.id))chapter.positions[a.id]={x:a.x,y:a.y,z:a.z};

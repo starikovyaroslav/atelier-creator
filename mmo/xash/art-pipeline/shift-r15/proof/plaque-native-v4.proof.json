@@ -1,0 +1,41 @@
+{
+  "status": "pass",
+  "rows": [
+    {
+      "sequence": 0,
+      "name": "idle",
+      "maxDistanceToOriginalAnimatedBodyM": 0.012001704424619675,
+      "frame": 48.0
+    },
+    {
+      "sequence": 1,
+      "name": "walk",
+      "maxDistanceToOriginalAnimatedBodyM": 0.011599662713706493,
+      "frame": 11.0
+    },
+    {
+      "sequence": 3,
+      "name": "gesture",
+      "maxDistanceToOriginalAnimatedBodyM": 0.011887261644005775,
+      "frame": 22.0
+    },
+    {
+      "sequence": 11,
+      "name": "work",
+      "maxDistanceToOriginalAnimatedBodyM": 0.011995525099337101,
+      "frame": 14.0
+    },
+    {
+      "sequence": 12,
+      "name": "listen",
+      "maxDistanceToOriginalAnimatedBodyM": 0.011887261644005775,
+      "frame": 22.0
+    },
+    {
+      "sequence": 13,
+      "name": "turn",
+      "maxDistanceToOriginalAnimatedBodyM": 0.012591858394443989,
+      "frame": 30.0
+    }
+  ]
+}

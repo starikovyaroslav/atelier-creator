@@ -1,0 +1,33 @@
+{
+  "materials": [
+    {
+      "name": "m005_body",
+      "texture": "m005_body-authored.png",
+      "masked": false,
+      "packed": true
+    },
+    {
+      "name": "m005_head",
+      "texture": "m005_head-original.png",
+      "masked": false,
+      "packed": true
+    },
+    {
+      "name": "m005_opacity",
+      "texture": "m005_opacity-original.png",
+      "masked": true,
+      "packed": true
+    },
+    {
+      "name": "registrar_brass",
+      "texture": "registrar_brass.png",
+      "masked": false,
+      "packed": true
+    }
+  ],
+  "bindNormalizationErrorMeters": 3.5958218671870733e-07,
+  "originalTopologyRetained": true,
+  "heightMeters": 1.8064528520335443,
+  "originalVertexWorldErrorMeters": 3.5958218671870733e-07,
+  "blenderVersion": "4.3.2"
+}

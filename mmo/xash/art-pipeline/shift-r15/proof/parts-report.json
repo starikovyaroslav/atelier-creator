@@ -1,0 +1,26 @@
+[
+  {
+    "file": "parts/registrar_brass.glb",
+    "material": "registrar_brass",
+    "vertices": 32,
+    "triangles": 48
+  },
+  {
+    "file": "parts/m005_body.glb",
+    "material": "m005_body",
+    "vertices": 2074,
+    "triangles": 4122
+  },
+  {
+    "file": "parts/m005_head.glb",
+    "material": "m005_head",
+    "vertices": 1497,
+    "triangles": 2928
+  },
+  {
+    "file": "parts/m005_opacity.glb",
+    "material": "m005_opacity",
+    "vertices": 378,
+    "triangles": 385
+  }
+]

@@ -1,0 +1,45 @@
+{
+  "status": "independent-Blender-desk-native-byte-identical",
+  "entries": [
+    {
+      "path": "registrar_desk.npz",
+      "sha": "b362a22f76a8420502ed3100f4fd48de30c3675139d72e7e610e25b188bf495c"
+    },
+    {
+      "path": "blender.proof.json",
+      "sha": "167e79d81fb326f8f1f39ff4c2cf8db7b0e04a57c7e482cb58a62e44a4b96e6e"
+    },
+    {
+      "path": "iron.png",
+      "sha": "11ef886b7135bd37e26d567dd0ee87876c73472f2690c37affdd9742233452dd"
+    },
+    {
+      "path": "paper.png",
+      "sha": "43ed0a36f9d9d3443588cb87e7a14360746eb76dc175ccf9bb6bd6a476d45cef"
+    },
+    {
+      "path": "shift_hero_clerk.mdl",
+      "sha": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+    },
+    {
+      "path": "sign.png",
+      "sha": "266b2755231f62f8c7021b776cf10d79ad88717f3eb96b52ccf397ede725760d"
+    },
+    {
+      "path": "native.proof.json",
+      "sha": "9014ff5d9503ba4c2401879d3ef53687bd59b6cca0757d0dff246b51fe6ce70e"
+    },
+    {
+      "path": "material.proof.json",
+      "sha": "c2a6df409215bbe9934da7719a6bc9b141f7b3ad4e288922c8406104d73b89a9"
+    },
+    {
+      "path": "dark.png",
+      "sha": "2fb566991166000216f96ed245b0da5f61f1a3a3fcea10a1869d1345c946d972"
+    },
+    {
+      "path": "bronze.png",
+      "sha": "00dce84ce83e2edb818b0c83b9c3f59ac4a85065f8624dfef9a31d4e28c3ae8a"
+    }
+  ]
+}

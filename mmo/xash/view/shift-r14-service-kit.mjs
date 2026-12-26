@@ -1,8 +1,8 @@
 // Original Blender service-gallery kit. Independent native assets verified
-// before mount; uses one free static slot and replaces only two old pipes.
+// before mount; R15 restores archive slot7; three service-local stock overlays 19/20/21 replaced.
 const ROOT='/xash/shift/service-kit/';
 const BSP='5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5';
-const SITES=[["hive_r14_service_arch_spans",7,[451.8,43.2,399.6],3036,6624,1305088,"4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e"],["hive_r14_service_wall_bays",19,[641.52,-108.0,117.0],3696,7124,1335304,"43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85"],["hive_r14_service_signal_gantry",20,[504.0,198.0,151.2],1796,3572,1192892,"ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb"]];
+const SITES=[["hive_r14_service_arch_spans",21,[451.8,43.2,399.6],3036,6624,1305088,"4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e"],["hive_r14_service_wall_bays",19,[641.52,-108.0,117.0],3696,7124,1335304,"43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85"],["hive_r14_service_signal_gantry",20,[504.0,198.0,151.2],1796,3572,1192892,"ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb"]];
 const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),v=>v.toString(16).padStart(2,'0')).join('');
 const eq=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((v,i)=>v===b[i]);
 export async function loadShiftServiceKit(fs,fetcher=globalThis.fetch){

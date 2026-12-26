@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "base": "471d86eb3318c9db9abd2a08d6c5ee0fb939662a",
+  "files": 524,
+  "nested": 245,
+  "manifestSha256": "730605fc59792332b847b6e1e0708e6e7e2923f24bd8c1c6d59897468bd2a226",
+  "changed": {
+    "xash/runtime/hive.js": "937c7ee1c685ca6fc80902a6d5f0327f386fd8b9c9a62d942992739fdb754dcb",
+    "xash/shift/cast/manifest.json": "236e3a6ab3bffd8362ee2067ec20e371499bbcfe39ea7f364147f015fa041100",
+    "xash/shift/cast/a_10be4d8253438ec1b28e.mdl": "10be4d8253438ec1b28ef23d5edf5a9883ef689f4db8c1340a6acdf3cedcdf8f",
+    "xash/shift/hero/manifest.json": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9",
+    "xash/shift/hero/shift_hero_clerk.mdl": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560",
+    "xash/shift/service-kit/manifest.json": "d733d335b1d97dd202a3fc928f795219c5d95317bec2912e7f4982792c760e7e"
+  },
+  "removed": {
+    "xash/shift/cast/a_c21ec3651897707971d5.mdl": "c21ec3651897707971d59f60542c45f8d81bf8bbb90eb0abedc586c0ce114709"
+  },
+  "allOtherPriorBytesExact": true
+}

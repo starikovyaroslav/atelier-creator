@@ -1,0 +1,27 @@
+{
+  "status": "genuine-actual-eight-events-normal-session-before-QA-ACK-timeout",
+  "priorProofSHA256": "9dfbf43e299249cae73fe32069f6c6ede4a342eb23896fee13c5bf6d976e2f6d",
+  "priorActualArchiveScreenshotSHA256": "21039d06207821c1f17ee52e49c4592b65a648ab1bed2f48692504eee1d41413",
+  "priorNativePose": [
+    -425.09,
+    -9.53,
+    144.03,
+    0,
+    88.2,
+    28,
+    1
+  ],
+  "priorActions": [
+    "accept",
+    "service-access",
+    "record-signal",
+    "print-counter-copy",
+    "listen",
+    "worker-copy",
+    "read-rule",
+    "inspect-seal"
+  ],
+  "importFileSha256": "51383e51c16ad6707d232b50836841d3161ae4a839bf07babba99ed71046823a",
+  "candidateManifestSHA256": "730605fc59792332b847b6e1e0708e6e7e2923f24bd8c1c6d59897468bd2a226",
+  "scope": "Only wrapped exact unmodified actual save in normal visible game import format; no added/missing history."
+}

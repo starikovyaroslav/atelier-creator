@@ -1,0 +1,357 @@
+{
+  "version": 1,
+  "worldId": "hive",
+  "zoneId": "shift-vii",
+  "origin": "mechanic",
+  "history": [
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "clerk",
+      "action": "accept",
+      "observation": {
+        "player": {
+          "x": -0.4227777777777778,
+          "y": 0.0008333333333333649,
+          "z": 0.7605555555555555
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "clerk",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 2
+            }
+          },
+          {
+            "id": "queue-resident",
+            "pos": {
+              "x": -3.2,
+              "y": 0,
+              "z": 1.9418920000000246
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "engineer",
+      "action": "service-access",
+      "observation": {
+        "player": {
+          "x": 11.30111111111111,
+          "y": 0.0008333333333333649,
+          "z": 9.650277777777779
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "engineer",
+            "pos": {
+              "x": 11.5,
+              "y": 0,
+              "z": 7
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "service-panel",
+      "action": "record-signal",
+      "proof": {
+        "channel": "B",
+        "multiplier": 2,
+        "confirmed": true
+      },
+      "observation": {
+        "player": {
+          "x": 13.757777777777777,
+          "y": 0.0008333333333333649,
+          "z": -3.1927777777777777
+        },
+        "gateOpen": false,
+        "witnesses": []
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "service-panel",
+      "action": "print-counter-copy",
+      "proof": [
+        {
+          "verb": "inspect",
+          "field": "number"
+        },
+        {
+          "verb": "take",
+          "field": "copy"
+        }
+      ],
+      "observation": {
+        "player": {
+          "x": 13.757777777777777,
+          "y": 0.0008333333333333649,
+          "z": -3.1927777777777777
+        },
+        "gateOpen": false,
+        "witnesses": []
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "worker",
+      "action": "listen",
+      "observation": {
+        "player": {
+          "x": -2.4427777777777777,
+          "y": 0.0008333333333333649,
+          "z": 9.20138888888889
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "queue-resident",
+            "pos": {
+              "x": -3.2719476063802464,
+              "y": 0,
+              "z": 8.083168563828147
+            }
+          },
+          {
+            "id": "worker",
+            "pos": {
+              "x": -2.8,
+              "y": 0,
+              "z": 7.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "worker",
+      "action": "worker-copy",
+      "proof": [
+        {
+          "verb": "inspect",
+          "field": "number"
+        },
+        {
+          "verb": "flip",
+          "field": "back"
+        },
+        {
+          "verb": "inspect",
+          "field": "stamp"
+        },
+        {
+          "verb": "take",
+          "field": "copy"
+        }
+      ],
+      "observation": {
+        "player": {
+          "x": -2.4427777777777777,
+          "y": 0.0008333333333333649,
+          "z": 9.20138888888889
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "queue-resident",
+            "pos": {
+              "x": -3.2719476063802464,
+              "y": 0,
+              "z": 8.083168563828147
+            }
+          },
+          {
+            "id": "worker",
+            "pos": {
+              "x": -2.8,
+              "y": 0,
+              "z": 7.8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "public-regulation",
+      "action": "read-rule",
+      "observation": {
+        "player": {
+          "x": -10.271666666666667,
+          "y": 0.0008333333333333649,
+          "z": 10.881111111111112
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "queue-witness",
+            "pos": {
+              "x": -9.8,
+              "y": 0,
+              "z": 9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "public-registry",
+      "action": "inspect-seal",
+      "proof": [
+        {
+          "verb": "inspect",
+          "field": "number"
+        },
+        {
+          "verb": "flip",
+          "field": "back"
+        },
+        {
+          "verb": "inspect",
+          "field": "stamp"
+        },
+        {
+          "verb": "inspect",
+          "field": "correction"
+        },
+        {
+          "verb": "return",
+          "field": "registry"
+        }
+      ],
+      "observation": {
+        "player": {
+          "x": -10.175277777777778,
+          "y": 0.0008333333333333649,
+          "z": 5.6433333333333335
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "queue-witness",
+            "pos": {
+              "x": -9.8,
+              "y": 0,
+              "z": 9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "public-archive",
+      "action": "archive-copy",
+      "proof": [
+        {
+          "verb": "apply",
+          "field": "right"
+        },
+        {
+          "verb": "take",
+          "field": "copy"
+        }
+      ],
+      "observation": {
+        "player": {
+          "x": -11.898333333333333,
+          "y": 3.0008333333333335,
+          "z": 0.19111111111111112
+        },
+        "gateOpen": false,
+        "witnesses": []
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "clerk",
+      "action": "witness",
+      "observation": {
+        "player": {
+          "x": -0.2327777777777778,
+          "y": 0.0008333333333333649,
+          "z": 0.6597222222222222
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "clerk",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "ration",
+      "action": "ration",
+      "observation": {
+        "player": {
+          "x": -3.9966666666666666,
+          "y": 0.0008333333333333649,
+          "z": -13.039166666666667
+        },
+        "gateOpen": true,
+        "witnesses": [
+          {
+            "id": "ration-keeper",
+            "pos": {
+              "x": -4,
+              "y": 0,
+              "z": -15
+            }
+          },
+          {
+            "id": "worker",
+            "pos": {
+              "x": -3,
+              "y": 0,
+              "z": -13.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "exit",
+      "action": "exit",
+      "observation": {
+        "player": {
+          "x": 0.22999999999999998,
+          "y": 0.0008333333333333649,
+          "z": -22.598055555555554
+        },
+        "gateOpen": true,
+        "witnesses": []
+      }
+    }
+  ]
+}

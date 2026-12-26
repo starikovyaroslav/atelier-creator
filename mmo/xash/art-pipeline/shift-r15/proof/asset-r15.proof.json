@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "oldRegistrarFile": "a_c21ec3651897707971d5.mdl",
+  "newRegistrarFile": "a_10be4d8253438ec1b28e.mdl",
+  "newRegistrarSHA": "10be4d8253438ec1b28ef23d5edf5a9883ef689f4db8c1340a6acdf3cedcdf8f",
+  "newDeskSHA": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560",
+  "oldDeskSHA": "7717c8d05e2a39ca7e6684bc39118d330d2c38fcc493b047b1195b0829ec14a4",
+  "archiveSlotRestored": 7,
+  "serviceArchRelocated": 21,
+  "unchangedServiceMDLs": [
+    "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e",
+    "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85",
+    "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb"
+  ]
+}

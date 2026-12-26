@@ -1,0 +1,180 @@
+{
+  "status": "native-byte-identical-independent-Blender-and-motion-rebuild",
+  "blender": "4.3.2",
+  "entries": [
+    {
+      "path": "worker-reference.glb",
+      "sha": "79a89a90b5ff72f28b25b184f33c156396e63f2b7c31e7133b24eea33fa32c32",
+      "rebuildSha": "79a89a90b5ff72f28b25b184f33c156396e63f2b7c31e7133b24eea33fa32c32",
+      "exact": true
+    },
+    {
+      "path": "worker-weighted.mdl",
+      "sha": "10be4d8253438ec1b28ef23d5edf5a9883ef689f4db8c1340a6acdf3cedcdf8f",
+      "rebuildSha": "10be4d8253438ec1b28ef23d5edf5a9883ef689f4db8c1340a6acdf3cedcdf8f",
+      "exact": true
+    },
+    {
+      "path": "m005_body.png",
+      "sha": "96cecf16862eccef6ade998dce4b9eb844f269725e1f8b9ff500f364fd5c9263",
+      "rebuildSha": "96cecf16862eccef6ade998dce4b9eb844f269725e1f8b9ff500f364fd5c9263",
+      "exact": true
+    },
+    {
+      "path": "m005_head.png",
+      "sha": "0aed78565b22033051b7415eb61940f259ca6fbe6b9dced0dea1c00aa1cf7702",
+      "rebuildSha": "0aed78565b22033051b7415eb61940f259ca6fbe6b9dced0dea1c00aa1cf7702",
+      "exact": true
+    },
+    {
+      "path": "m005_opacity.png",
+      "sha": "2a70f8da4edf1fc7fa4d30618ed410720c0cb3c09ef83abe7dc587be1ac5915d",
+      "rebuildSha": "2a70f8da4edf1fc7fa4d30618ed410720c0cb3c09ef83abe7dc587be1ac5915d",
+      "exact": true
+    },
+    {
+      "path": "registrar_brass.png",
+      "sha": "85c837fe36af566ab3aa3b5cb7ae18c2aad825aa8d6a9aa4576a6a6711c0970a",
+      "rebuildSha": "85c837fe36af566ab3aa3b5cb7ae18c2aad825aa8d6a9aa4576a6a6711c0970a",
+      "exact": true
+    },
+    {
+      "path": "source-materials.json",
+      "sha": "c2ab368aaf1d5d983aa4ca0fb8a5a34006d41d4c2b604f08146400d6cb37b824",
+      "rebuildSha": "c2ab368aaf1d5d983aa4ca0fb8a5a34006d41d4c2b604f08146400d6cb37b824",
+      "exact": true
+    },
+    {
+      "path": "plaque-fit.proof.json",
+      "sha": "309543f0a93e962944970f5d9d746050897fa1d2fdca22629e26e6f2b5d0ab78",
+      "rebuildSha": "309543f0a93e962944970f5d9d746050897fa1d2fdca22629e26e6f2b5d0ab78",
+      "exact": true
+    },
+    {
+      "path": "garment-proof.json",
+      "sha": "188e24f96e3903917d29e147c1a0a2c3951f675e0194f99506a11008b6cdf50e",
+      "rebuildSha": "188e24f96e3903917d29e147c1a0a2c3951f675e0194f99506a11008b6cdf50e",
+      "exact": true
+    },
+    {
+      "path": "parts-report.json",
+      "sha": "8f00bac66f8dae87e8062b85044d9b6205aae8151dcbdecffdc8737aa85ebdac",
+      "rebuildSha": "8f00bac66f8dae87e8062b85044d9b6205aae8151dcbdecffdc8737aa85ebdac",
+      "exact": true
+    },
+    {
+      "path": "parts/m005_body.glb",
+      "sha": "4656879afee94eeae9191d47d9e0d8ac62dc987c92375d5f17ba7cce94b1a740",
+      "rebuildSha": "4656879afee94eeae9191d47d9e0d8ac62dc987c92375d5f17ba7cce94b1a740",
+      "exact": true
+    },
+    {
+      "path": "parts/m005_head.glb",
+      "sha": "c4a9d3d51a78eb0bda99efa94010159e2ae7eda6c88c805cc65e5c633a883a91",
+      "rebuildSha": "c4a9d3d51a78eb0bda99efa94010159e2ae7eda6c88c805cc65e5c633a883a91",
+      "exact": true
+    },
+    {
+      "path": "parts/m005_opacity.glb",
+      "sha": "c968f17d6334df2fb33628f27b2bbfd97eb4c6d9b121ba76eb2eef392b63566f",
+      "rebuildSha": "c968f17d6334df2fb33628f27b2bbfd97eb4c6d9b121ba76eb2eef392b63566f",
+      "exact": true
+    },
+    {
+      "path": "parts/registrar_brass.glb",
+      "sha": "12dd9a0508151b93a6422cc9cd8ab7234d3ddab675c9245b827112226adaecb6",
+      "rebuildSha": "12dd9a0508151b93a6422cc9cd8ab7234d3ddab675c9245b827112226adaecb6",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-CMU_Turn_90.glb",
+      "sha": "b7a4bbb5c105723626db6d8871fdcae0e9aeb3fcdd322805524013cc923e84b9",
+      "rebuildSha": "b7a4bbb5c105723626db6d8871fdcae0e9aeb3fcdd322805524013cc923e84b9",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Crouch_Fwd_Loop.glb",
+      "sha": "f533158e235c4823e3ee57664b447550d45cc613f7b8df330ecbebedd0f2f2e8",
+      "rebuildSha": "f533158e235c4823e3ee57664b447550d45cc613f7b8df330ecbebedd0f2f2e8",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Crouch_Idle_Loop.glb",
+      "sha": "ccfe4c8fc380f001569bbd5fabf107cf1e74bc74977bcc0fae0d4fcb5c7863ff",
+      "rebuildSha": "ccfe4c8fc380f001569bbd5fabf107cf1e74bc74977bcc0fae0d4fcb5c7863ff",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Fixing_Kneeling.glb",
+      "sha": "0f1cf0b65da29f666dd658d621f531b1f6aa7e96eb3f188a59f2065b4c41728c",
+      "rebuildSha": "0f1cf0b65da29f666dd658d621f531b1f6aa7e96eb3f188a59f2065b4c41728c",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Idle_Loop.glb",
+      "sha": "a897e31eb7ae1d64c32929d24fc9e62f38109eb4f065b956f07c3d7389a19932",
+      "rebuildSha": "a897e31eb7ae1d64c32929d24fc9e62f38109eb4f065b956f07c3d7389a19932",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Idle_Talking_Loop.glb",
+      "sha": "fec3fb93e37b2a0275731780797eccd98fea5542efbe67273b76e856f71e0aa5",
+      "rebuildSha": "fec3fb93e37b2a0275731780797eccd98fea5542efbe67273b76e856f71e0aa5",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Interact.glb",
+      "sha": "177df7e323371d16da671e35617dd1692fdb7ee76a0e688d5b820adfff5678af",
+      "rebuildSha": "177df7e323371d16da671e35617dd1692fdb7ee76a0e688d5b820adfff5678af",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Jog_Fwd_Loop.glb",
+      "sha": "9b75d44f3a3c902b23f550304dd85e0e6e5b5ee2ff6a8aa81e1630b1a304f32c",
+      "rebuildSha": "9b75d44f3a3c902b23f550304dd85e0e6e5b5ee2ff6a8aa81e1630b1a304f32c",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Jump_Land.glb",
+      "sha": "ba64cb9617dc8a9c3819d92da06a38eef64ab80869afc30d1c839be68a0738c1",
+      "rebuildSha": "ba64cb9617dc8a9c3819d92da06a38eef64ab80869afc30d1c839be68a0738c1",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Jump_Loop.glb",
+      "sha": "3f7154e20f021de30d814bac815fc7452f71c5f75fc7b49310c7c9b446ecb7ec",
+      "rebuildSha": "3f7154e20f021de30d814bac815fc7452f71c5f75fc7b49310c7c9b446ecb7ec",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Jump_Start.glb",
+      "sha": "24bd4bc56a7d511467388a19aa058abbad24cfbe3479ec3d7ce79d13fb7ab35b",
+      "rebuildSha": "24bd4bc56a7d511467388a19aa058abbad24cfbe3479ec3d7ce79d13fb7ab35b",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Sitting_Enter.glb",
+      "sha": "981a8ead4084af354c046c40281f30567c3ada02bf41d6c58772f09766705cac",
+      "rebuildSha": "981a8ead4084af354c046c40281f30567c3ada02bf41d6c58772f09766705cac",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Sitting_Exit.glb",
+      "sha": "b671011d0eb9373451ba09a43012067858da0f57c2af38a5a156e72f7db5d192",
+      "rebuildSha": "b671011d0eb9373451ba09a43012067858da0f57c2af38a5a156e72f7db5d192",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Sitting_Idle_Loop.glb",
+      "sha": "9a3b0c825d5ce7f02fb9a7ffbf7996f1df22e9437dcefaba46db9b2887521b92",
+      "rebuildSha": "9a3b0c825d5ce7f02fb9a7ffbf7996f1df22e9437dcefaba46db9b2887521b92",
+      "exact": true
+    },
+    {
+      "path": "clean/anim-clerk-Walk_Loop.glb",
+      "sha": "ff8a3c16dc10055c09e4d2b5aeee25cdfc785bb922c819b317a8b8ed07353f8a",
+      "rebuildSha": "ff8a3c16dc10055c09e4d2b5aeee25cdfc785bb922c819b317a8b8ed07353f8a",
+      "exact": true
+    }
+  ]
+}

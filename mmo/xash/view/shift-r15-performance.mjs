@@ -1,7 +1,7 @@
 // A real conversation uses one actual captured interact clip (native ABI11,
 // neutral endpoints) then quiet native idle. This is presentation only;
 // actor state/trace/social state remain owned by ShiftNpcBrain.
-const roles=new Set(['clerk','engineer']);
+const roles=new Set(['clerk','engineer','worker']);
 export class ShiftSpeechPresentation{
  constructor(){this.active=null;}
  cue(actor,target,now,durations={}){

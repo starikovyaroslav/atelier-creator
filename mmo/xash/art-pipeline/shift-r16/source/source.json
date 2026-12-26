@@ -1,0 +1,44 @@
+{
+  "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "license": "MIT",
+  "role": "Construction_Male_04",
+  "files": [
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_04/Export/Construction_Male_04.fbx",
+      "sha256": "cc42e4e17bdf4a46a3225f81ab9dfe0066ad2b2fe8b64f1d96a920ceb9635779",
+      "size": 663472,
+      "gitBlob": "e659b7074a44fc82163b2722809d471b78d43f43"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_04/Textures/m103_body_color.tga",
+      "sha256": "80e27cd65c5f4f81becbb47221c6a7ca82e29e3ac69b361fa188bb824d29e7c4",
+      "size": 12582956,
+      "gitBlob": "e47c4561400e27cbe7c5c6baf196b3fc024f2c3e"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_04/Textures/m103_head_color.tga",
+      "sha256": "159faae75fa8bbb31831718c55f327423e82f32f6799cf482d9e6193e686151f",
+      "size": 12582956,
+      "gitBlob": "73c53324532962e42a97b5dfc31270e9115acc6d"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_04/Textures/m103_helmet_color.tga",
+      "sha256": "5b9f70e2cefb06ad4fdc76a5e3e84b35f9c72f07f397100c2ecc7eeccc3ea5b2",
+      "size": 6291500,
+      "gitBlob": "3f51f17cc0b7f783993b132463a17391fecd04e2"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Male_04/Textures/m103_tools_color.tga",
+      "sha256": "a2c99065c0abbc80edd4f509101c003cd1c564c9887b5ec60755c0772d4466e1",
+      "size": 3145772,
+      "gitBlob": "ae5872a6808aa115c84aff5a5d8859ac7bedab6f"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+      "size": 1066,
+      "gitBlob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "status": "exact-candidate-staged",
+  "base": "e9653eab44bed64087f8bae130007e2a50a748da",
+  "baseManifest": "2a56462c4ed2711b54aa92a1827b7953ea940dded3d838bff30bb09e288a516f",
+  "manifest": "472e464ce62d28e07daf710d65775f7b6640d7d32d2cce6fa4bc8adedee22d64",
+  "files": 524,
+  "nested": 245,
+  "models": {
+    "shift-clerk": {
+      "old": "a_10be4d8253438ec1b28e.mdl",
+      "new": "a_8802dd3c9df9934582a4.mdl",
+      "sha": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1",
+      "bytes": 1534724
+    },
+    "shift-ivo": {
+      "old": "a_e6b7ad1f7547cb421d01.mdl",
+      "new": "a_2177b603a38f20f9e72f.mdl",
+      "sha": "2177b603a38f20f9e72fa2d137601213e2ba343e28dca7a0708f8e3c1d1cbe49",
+      "bytes": 1442464
+    }
+  },
+  "changed": {
+    "xash/shift/cast/a_8802dd3c9df9934582a4.mdl": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1",
+    "xash/shift/cast/a_2177b603a38f20f9e72f.mdl": "2177b603a38f20f9e72fa2d137601213e2ba343e28dca7a0708f8e3c1d1cbe49",
+    "xash/shift/cast/manifest.json": "390b8fd63432a9af8823e031c1d69d9876296be0e027ab448055a9a17b19c0b7",
+    "xash/runtime/hive.js": "1d50594841e08b4f54356f0b8c7f81b56b568c06124a557a710e1d877e428b9f"
+  },
+  "removed": {
+    "xash/shift/cast/a_10be4d8253438ec1b28e.mdl": "10be4d8253438ec1b28ef23d5edf5a9883ef689f4db8c1340a6acdf3cedcdf8f",
+    "xash/shift/cast/a_e6b7ad1f7547cb421d01.mdl": "e6b7ad1f7547cb421d011f458b5d9ed1a9a7cabb255e626585781980ca50771c"
+  },
+  "allOtherPriorBytesExact": true
+}

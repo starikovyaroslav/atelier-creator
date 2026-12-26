@@ -1,0 +1,27 @@
+{
+  "status": "genuine-actual-eight-events-visible-four-event-import-before-native-stair-path-failure",
+  "priorProofSHA256": "543defa923fa8717cce76ffb02c3226505dc643090759315d15d84a41a7054f8",
+  "priorActualIvoScreenshotSHA256": "417598e79d011d6aff3e814addca40f2cc7b3a07882b75dde697b94671434fbd",
+  "priorNativePose": [
+    -427.72,
+    -15.75,
+    36.03,
+    0,
+    98.01,
+    28,
+    1
+  ],
+  "priorActions": [
+    "accept",
+    "service-access",
+    "record-signal",
+    "print-counter-copy",
+    "listen",
+    "worker-copy",
+    "read-rule",
+    "inspect-seal"
+  ],
+  "importFileSha256": "0817252e9c46a4c213262495bd91c479ab24a4cc943b541076170ac7846770cb",
+  "candidateManifestSHA256": "472e464ce62d28e07daf710d65775f7b6640d7d32d2cce6fa4bc8adedee22d64",
+  "scope": "Exact genuine 8-event save wrapped for normal visible import; worker and evidence actual complete, upper stair path not completed."
+}

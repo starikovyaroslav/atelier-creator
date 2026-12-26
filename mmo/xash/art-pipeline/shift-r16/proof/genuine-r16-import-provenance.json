@@ -1,0 +1,23 @@
+{
+  "status": "genuine-actual-four-event-normal-session-before-QA-observer-settle-timing",
+  "priorProofSHA256": "8a27fdf26e0b7c8b61bee0cbc11dfc04464f02edf750fe0081421414a47d7d50",
+  "priorActualIvoScreenshotSHA256": "b392bec891795dea1c8760fb8fcf91b7ff38fbaff1ccd265f57e47248b29db43",
+  "priorNativePose": [
+    -76.12,
+    -316.31,
+    36.03,
+    0,
+    152.68,
+    28,
+    1
+  ],
+  "priorActions": [
+    "accept",
+    "service-access",
+    "record-signal",
+    "print-counter-copy"
+  ],
+  "importFileSha256": "68730c22f6b9c6b7f032c407f73673edbdb4fde2b495e06c00d5c44ef6d3bfcf",
+  "candidateManifestSHA256": "472e464ce62d28e07daf710d65775f7b6640d7d32d2cce6fa4bc8adedee22d64",
+  "scope": "Wrap exact actual raw save via visible slot import only; no new or missing history"
+}

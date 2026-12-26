@@ -1,0 +1,44 @@
+[
+  {
+    "seq": 0,
+    "name": "idle",
+    "intersectionsMax": 104,
+    "centralIntersectionsMax": 0,
+    "maxEdgeGrowthNative": 0.7695960280223866
+  },
+  {
+    "seq": 1,
+    "name": "walk",
+    "intersectionsMax": 117,
+    "centralIntersectionsMax": 0,
+    "maxEdgeGrowthNative": 0.799343081663896
+  },
+  {
+    "seq": 3,
+    "name": "gesture",
+    "intersectionsMax": 112,
+    "centralIntersectionsMax": 0,
+    "maxEdgeGrowthNative": 0.7695960280223799
+  },
+  {
+    "seq": 11,
+    "name": "work",
+    "intersectionsMax": 112,
+    "centralIntersectionsMax": 0,
+    "maxEdgeGrowthNative": 0.7695960280223875
+  },
+  {
+    "seq": 12,
+    "name": "listen",
+    "intersectionsMax": 112,
+    "centralIntersectionsMax": 0,
+    "maxEdgeGrowthNative": 0.7695960280223799
+  },
+  {
+    "seq": 13,
+    "name": "turn",
+    "intersectionsMax": 155,
+    "centralIntersectionsMax": 0,
+    "maxEdgeGrowthNative": 1.031086708295045
+  }
+]

@@ -1,0 +1,939 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert((await pose())[2]>125)\n",
+  "stations": [],
+  "uiViews": [
+    {
+      "label": "dialogue-worker-listen",
+      "actualPose": [
+        -101.47,
+        -341.22,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        430.8125,
+        242.609375,
+        706,
+        466
+      ],
+      "hud": [
+        24,
+        56,
+        564,
+        158
+      ],
+      "dialogHeight": 221,
+      "actorHud": "Иво",
+      "focused": "Расспросить Иво"
+    }
+  ],
+  "speechObserved": [
+    {
+      "ms": 97213,
+      "mode": "pending",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 4.39822971502571,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 98135.59999999404,
+      "mode": "waiting-turn",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 4.192408796327424,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0,
+        "turn": {
+          "phase": 0.8076923076923077,
+          "direction": -1
+        }
+      }
+    },
+    {
+      "ms": 98645.89999999106,
+      "mode": "waiting-turn",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 3.7351049975485298,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0,
+        "turn": {
+          "phase": 0.6281923076923033,
+          "direction": -1
+        }
+      }
+    },
+    {
+      "ms": 99221.19999998808,
+      "mode": "waiting-turn",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 2.7710096065937107,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0,
+        "turn": {
+          "phase": 0.4358846153846109,
+          "direction": -1
+        }
+      }
+    },
+    {
+      "ms": 99874.39999999106,
+      "mode": "waiting-turn",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.864982794251079,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0,
+        "turn": {
+          "phase": 0.24357692307691858,
+          "direction": -1
+        }
+      }
+    },
+    {
+      "ms": 100582.59999999404,
+      "mode": "waiting-turn",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5927828848527628,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0,
+        "turn": {
+          "phase": 0.05126923076922618,
+          "direction": -1
+        }
+      }
+    },
+    {
+      "ms": 101124.5,
+      "mode": "single-captured-gesture",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 101707.59999999404,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 102252.09999999404,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 102548,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 102964.69999998808,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 103997.29999999702,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 104542,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 104880.09999999404,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 105344,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      }
+    },
+    {
+      "ms": 105344.89999999106,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.5597077379266042,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "explicitFinalRead": true
+    }
+  ],
+  "speechWitness": [
+    {
+      "id": "worker",
+      "action": "listen",
+      "label": "first",
+      "opening": {
+        "ms": 99874.39999999106,
+        "mode": "waiting-turn",
+        "sequence": 13,
+        "actor": {
+          "id": "worker",
+          "node": "queue",
+          "next": null,
+          "x": -2.8,
+          "y": 0,
+          "z": 7.8,
+          "yaw": 1.864982794251079,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0,
+          "turn": {
+            "phase": 0.24357692307691858,
+            "direction": -1
+          }
+        }
+      },
+      "begin": {
+        "ms": 101707.59999999404,
+        "mode": "single-captured-gesture",
+        "sequence": 11,
+        "actor": {
+          "id": "worker",
+          "node": "queue",
+          "next": null,
+          "x": -2.8,
+          "y": 0,
+          "z": 7.8,
+          "yaw": 1.5597077379266042,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "settled": {
+        "ms": 105344.89999999106,
+        "mode": "listening",
+        "sequence": 0,
+        "actor": {
+          "id": "worker",
+          "node": "queue",
+          "next": null,
+          "x": -2.8,
+          "y": 0,
+          "z": 7.8,
+          "yaw": 1.5597077379266042,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        },
+        "explicitFinalRead": true
+      },
+      "samples": [
+        {
+          "ms": 97213,
+          "mode": "pending",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 4.39822971502571,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 98135.59999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 4.192408796327424,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.8076923076923077,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 98645.89999999106,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 3.7351049975485298,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.6281923076923033,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 99221.19999998808,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 2.7710096065937107,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.4358846153846109,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 99874.39999999106,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.864982794251079,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.24357692307691858,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 100582.59999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5927828848527628,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.05126923076922618,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 101124.5,
+          "mode": "single-captured-gesture",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 101707.59999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 102252.09999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 102548,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 102964.69999998808,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 103997.29999999702,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 104542,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 104880.09999999404,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 105344,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 105344.89999999106,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        }
+      ]
+    }
+  ],
+  "gaitWitness": [],
+  "pose": [
+    -427.72,
+    -15.75,
+    36.03,
+    0,
+    98.01,
+    28,
+    1
+  ],
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 1.4861111111111112,
+            "y": 0.0008333333333333649,
+            "z": 2.256111111111111
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "engineer",
+        "action": "service-access",
+        "observation": {
+          "player": {
+            "x": 11.383611111111112,
+            "y": 0.0008333333333333649,
+            "z": 8.13888888888889
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": 7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "record-signal",
+        "proof": {
+          "channel": "B",
+          "multiplier": 2,
+          "confirmed": true
+        },
+        "observation": {
+          "player": {
+            "x": 13.632777777777777,
+            "y": 0.0008333333333333649,
+            "z": -3.1241666666666665
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "print-counter-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": 13.632777777777777,
+            "y": 0.0008333333333333649,
+            "z": -3.1241666666666665
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "listen",
+        "observation": {
+          "player": {
+            "x": -2.818611111111111,
+            "y": 0.0008333333333333649,
+            "z": 9.478333333333333
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-resident",
+              "pos": {
+                "x": -2.3963048476929907,
+                "y": 0,
+                "z": 8.405542728460514
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -2.8,
+                "y": 0,
+                "z": 7.8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "worker-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "flip",
+            "field": "back"
+          },
+          {
+            "verb": "inspect",
+            "field": "stamp"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -4.901944444444444,
+            "y": 0.0008333333333333649,
+            "z": 10.311666666666667
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "worker",
+              "pos": {
+                "x": -4.8,
+                "y": 0,
+                "z": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-regulation",
+        "action": "read-rule",
+        "observation": {
+          "player": {
+            "x": -10.735277777777778,
+            "y": 0.0008333333333333649,
+            "z": 11.145000000000001
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-witness",
+              "pos": {
+                "x": -9.8,
+                "y": 0,
+                "z": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-registry",
+        "action": "inspect-seal",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "flip",
+            "field": "back"
+          },
+          {
+            "verb": "inspect",
+            "field": "stamp"
+          },
+          {
+            "verb": "inspect",
+            "field": "correction"
+          },
+          {
+            "verb": "return",
+            "field": "registry"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -10.077222222222222,
+            "y": 0.0008333333333333649,
+            "z": 5.453055555555555
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "log": ".88 1\nHIVE_NATIVE_POSE -378.97 -302.59 36.03 0.00 104.88 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_ACTOR_CLOCK 5 1 92.26\nHIVE_LAB_POSE -375.12 -317.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -375.12 -317.09 36.03 0.00 104.88 28.00 1\n[10:38:00] HIVE_ACTOR_SEQUENCE 4 13\nHIVE_ACTOR_CLOCK 4 13 194.56\nHIVE_ACTOR_CLOCK 5 1 163.17\nHIVE_LAB_POSE -375.12 -317.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -375.12 -317.09 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 1 0 158.21\nHIVE_ACTOR_CLOCK 3 10 134.60\nHIVE_ACTOR_CLOCK 4 13 132.86\nHIVE_ACTOR_CLOCK 5 1 237.93\nHIVE_LAB_POSE -375.12 -317.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -375.12 -317.09 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 4 13 71.42\nHIVE_LAB_POSE -375.12 -317.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -375.12 -317.09 36.03 0.00 104.88 28.00 1\nHIVE_CHAPTER_LIGHTS 3\nHIVE_SHIFT_FX 16 3\nHIVE_ACTOR_CLOCK 4 13 22.27\nHIVE_LAB_POSE -375.12 -317.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -375.12 -317.09 36.03 0.00 104.88 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -375.12 -317.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -375.12 -317.09 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 3 10 192.46\n[10:38:02] HIVE_ACTOR_SEQUENCE 4 1\nHIVE_ACTOR_CLOCK 4 1 50.43\n[10:38:02] HIVE_ACTOR_SEQUENCE 5 0\nHIVE_ACTOR_CLOCK 5 0 218.37\nHIVE_LAB_POSE -375.12 -317.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -375.12 -317.09 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 4 1 110.89\n[10:38:02] HIVE_ACTOR_SEQUENCE 5 13\nHIVE_ACTOR_CLOCK 5 13 32.51\nHIVE_LAB_POSE -378.03 -306.12 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -378.03 -306.12 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 4 1 159.24\nHIVE_ENGINE_PERF 120 200.70 250.00\nHIVE_LAB_POSE -395.72 -286.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -395.72 -286.09 36.03 0.00 104.88 28.00 1\nHIVE_CHAPTER_LIGHTS 2\nHIVE_SHIFT_FX 16 3\nHIVE_ACTOR_CLOCK 4 1 205.82\nHIVE_ACTOR_CLOCK 5 13 80.38\nHIVE_LAB_POSE -432.41 -264.81 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -432.41 -264.81 36.03 0.00 104.88 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -461.41 -272.50 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -461.41 -272.50 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 5 13 145.66\nHIVE_LAB_POSE -465.22 -273.53 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -465.22 -273.53 36.03 0.00 104.88 28.00 1\nHIVE_LAB_POSE -465.22 -273.53 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -465.22 -273.53 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 5 13 204.54\nHIVE_LAB_POSE -465.22 -273.53 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -465.22 -273.53 36.03 0.00 104.88 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 16 2\nHIVE_LAB_POSE -461.38 -288.03 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -461.38 -288.03 36.03 0.00 104.88 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -453.66 -317.03 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -453.66 -317.03 36.03 0.00 104.88 28.00 1\n[10:38:06] HIVE_ACTOR_SEQUENCE 5 1\nHIVE_ACTOR_CLOCK 5 1 42.60\nHIVE_LAB_POSE -460.47 -349.88 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -460.47 -349.88 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 5 1 117.09\nHIVE_LAB_POSE -489.47 -357.56 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -489.47 -357.56 36.03 0.00 104.88 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 15 2\nHIVE_ACTOR_CLOCK 5 1 191.59\nHIVE_LAB_POSE -518.44 -365.28 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -518.44 -365.28 36.03 0.00 104.88 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -525.28 -367.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -525.28 -367.09 36.03 0.00 104.88 28.00 1\n[10:38:09] HIVE_ACTOR_SEQUENCE 4 0\nHIVE_ACTOR_CLOCK 4 0 5.73\nHIVE_LAB_POSE -525.28 -367.09 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -525.28 -367.09 36.03 0.00 104.88 28.00 1\nHIVE_LAB_POSE -528.22 -356.00 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -528.22 -356.00 36.03 0.00 104.88 28.00 1\n[10:38:09] HIVE_ACTOR_SEQUENCE 5 0\nHIVE_ACTOR_CLOCK 5 0 218.37\nHIVE_LAB_POSE -535.19 -329.78 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -535.19 -329.78 36.03 0.00 104.88 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 15 2\nHIVE_ACTOR_CLOCK 4 0 80.64\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 104.88 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_ACTOR_CLOCK 5 0 5.12\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 4 0 135.17\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 104.88 28.00 1\nHIVE_ACTOR_CLOCK 5 0 73.47\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 104.88 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 104.88 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_ACTOR_CLOCK 4 0 205.31\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 78.62 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 78.62 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_ACTOR_CLOCK 5 0 145.15\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 26.12 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 26.12 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 26.12 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 26.12 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 26.12 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 26.12 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 26.12 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 26.12 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 52.37 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 52.37 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 52.37 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 52.37 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 52.37 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 52.37 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 11 2\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 52.37 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 52.37 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 78.61 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 78.61 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 129.43 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 129.43 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 129.43 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 129.43 28.00 1\n[10:38:16] HIVE_ACTOR_SEQUENCE 3 13\nHIVE_ACTOR_CLOCK 3 13 239.62\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 129.43 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 129.43 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 11 2\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 112.21 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 112.21 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 112.21 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 112.21 28.00 1\nHIVE_ACTOR_CLOCK 3 13 177.15\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 112.21 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 112.21 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 112.21 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 112.21 28.00 1\n[10:38:17] HIVE_ACTOR_SEQUENCE 2 13\nHIVE_ACTOR_CLOCK 2 13 226.56\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_ACTOR_CLOCK 3 13 116.48\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 44.27 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 44.27 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_ACTOR_CLOCK 2 13 155.90\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 44.27 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 44.27 28.00 1\nHIVE_ACTOR_CLOCK 2 13 119.30\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 44.27 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 44.27 28.00 1\nHIVE_ACTOR_CLOCK 3 13 42.75\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 44.27 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 44.27 28.00 1\nHIVE_ACTOR_CLOCK 2 13 45.82\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 66.84 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 66.84 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 66.84 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 66.84 28.00 1\nHIVE_SHIFT_SHAFTS 3\n[10:38:19] HIVE_ACTOR_SEQUENCE 3 1\nHIVE_ACTOR_CLOCK 3 1 48.49\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 66.84 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 66.84 28.00 1\n[10:38:19] HIVE_ACTOR_SEQUENCE 2 1\nHIVE_ACTOR_CLOCK 2 1 41.47\nHIVE_ACTOR_CLOCK 3 1 133.22\n[10:38:19] HIVE_ACTOR_SEQUENCE 6 13\nHIVE_ACTOR_CLOCK 6 13 231.42\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 66.84 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 66.84 28.00 1\nHIVE_ACTOR_CLOCK 2 1 103.68\nHIVE_ACTOR_CLOCK 3 1 206.18\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 93.09 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 93.09 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_ACTOR_CLOCK 2 1 176.38\nHIVE_ACTOR_CLOCK 6 13 182.27\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 145.59 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 145.59 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_ACTOR_CLOCK 2 1 238.46\nHIVE_ACTOR_CLOCK 3 1 107.53\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 145.59 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 145.59 28.00 1\nHIVE_ACTOR_CLOCK 6 13 119.81\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 145.59 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 145.59 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 132.35 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 132.35 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 132.35 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 132.35 28.00 1\n[10:38:21] HIVE_ACTOR_SEQUENCE 3 0\nHIVE_ACTOR_CLOCK 3 0 90.42\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 132.35 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 132.35 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 11 2\n[10:38:21] HIVE_ACTOR_SEQUENCE 3 13\nHIVE_ACTOR_CLOCK 3 13 29.44\nHIVE_ACTOR_CLOCK 6 13 55.81\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 123.21 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 123.21 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_ACTOR_CLOCK 3 13 73.73\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 123.21 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 123.21 28.00 1\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 113.44 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 113.44 28.00 1\nHIVE_ACTOR_CLOCK 3 13 150.27\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 113.44 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 113.44 28.00 1\n[10:38:22] HIVE_ACTOR_SEQUENCE 6 1\nHIVE_ACTOR_CLOCK 6 1 25.11\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 113.44 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 113.44 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\nHIVE_ACTOR_CLOCK 3 13 218.11\nHIVE_ACTOR_CLOCK 6 1 72.66\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 6 1 137.52\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 98.01 28.00 1\n[10:38:23] HIVE_ACTOR_SEQUENCE 3 1\nHIVE_ACTOR_CLOCK 3 1 45.82\nHIVE_LAB_POSE -536.19 -326.06 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -536.19 -326.06 36.03 0.00 98.01 28.00 1\n[10:38:23] HIVE_ACTOR_SEQUENCE 2 0\nHIVE_ACTOR_CLOCK 2 0 4.61\nHIVE_ACTOR_CLOCK 3 1 96.87\nHIVE_ACTOR_CLOCK 6 1 207.92\nHIVE_LAB_POSE -538.28 -311.22 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -538.28 -311.22 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\n[10:38:24] HIVE_ACTOR_SEQUENCE 2 13\nHIVE_ACTOR_CLOCK 2 13 24.58\nHIVE_ACTOR_CLOCK 3 1 157.54\nHIVE_LAB_POSE -541.69 -286.84 45.03 0.00 98.01 1\nHIVE_NATIVE_POSE -541.69 -286.84 45.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_ACTOR_CLOCK 3 1 205.93\nHIVE_LAB_POSE -545.09 -262.72 63.03 0.00 98.01 1\nHIVE_NATIVE_POSE -545.09 -262.72 63.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 2 13 64.00\nHIVE_LAB_POSE -548.53 -238.38 72.03 0.00 98.01 1\nHIVE_NATIVE_POSE -548.53 -238.38 72.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -551.28 -218.75 81.03 0.00 98.01 1\nHIVE_NATIVE_POSE -551.28 -218.75 81.03 0.00 98.01 28.00 1\n[10:38:24] HIVE_ACTOR_SEQUENCE 6 11\nHIVE_ACTOR_CLOCK 6 11 25.60\nHIVE_LAB_POSE -555.06 -191.91 99.03 0.00 98.01 1\nHIVE_NATIVE_POSE -555.06 -191.91 99.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_LAB_POSE -558.53 -167.31 108.03 0.00 98.01 1\nHIVE_NATIVE_POSE -558.53 -167.31 108.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_ACTOR_CLOCK 2 13 144.38\nHIVE_ACTOR_CLOCK 6 11 83.20\nHIVE_LAB_POSE -561.84 -143.66 117.03 0.00 98.01 1\nHIVE_NATIVE_POSE -561.84 -143.66 117.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -564.88 -122.03 135.03 0.00 98.01 1\nHIVE_NATIVE_POSE -564.88 -122.03 135.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 6 11 132.35\nHIVE_LAB_POSE -569.00 -92.78 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -569.00 -92.78 144.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 2 13 203.52\nHIVE_LAB_POSE -572.22 -69.88 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -572.22 -69.88 144.03 0.00 98.01 28.00 1\n[10:38:26] HIVE_ACTOR_SEQUENCE 4 13\nHIVE_ACTOR_CLOCK 4 13 230.66\nHIVE_LAB_POSE -573.97 -49.53 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -573.97 -49.53 144.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 10 1\nHIVE_ACTOR_CLOCK 6 11 206.46\nHIVE_LAB_POSE -576.12 -28.03 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -576.12 -28.03 144.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_ACTOR_CLOCK 4 13 191.49\n[10:38:26] HIVE_ACTOR_SEQUENCE 2 0\nHIVE_ACTOR_CLOCK 2 0 4.61\nHIVE_LAB_POSE -576.91 -20.59 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -576.91 -20.59 144.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -576.91 -20.59 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -576.91 -20.59 144.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -576.91 -20.59 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -576.91 -20.59 144.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 4 13 107.26\nHIVE_LAB_POSE -576.91 -20.59 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -576.91 -20.59 144.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 8 1\nHIVE_ACTOR_CLOCK 2 0 79.31\nHIVE_LAB_POSE -576.91 -20.59 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -576.91 -20.59 144.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_ACTOR_CLOCK 4 13 62.21\nHIVE_LAB_POSE -575.50 -30.47 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -575.50 -30.47 144.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -556.47 -58.06 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -556.47 -58.06 144.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 2 0 151.30\nHIVE_LAB_POSE -522.59 -83.59 144.03 0.00 98.01 1\nHIVE_NATIVE_POSE -522.59 -83.59 144.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -488.69 -109.12 144.03 0.00 98.01 0\nHIVE_NATIVE_POSE -488.69 -109.12 144.03 0.00 98.01 28.00 0\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 9 2\nHIVE_ACTOR_CLOCK 2 0 214.53\n[10:38:29] HIVE_ACTOR_SEQUENCE 4 1\nHIVE_ACTOR_CLOCK 4 1 50.43\nHIVE_LAB_POSE -454.81 -134.66 135.03 0.00 98.01 0\nHIVE_NATIVE_POSE -454.81 -134.66 135.03 0.00 98.01 28.00 0\nHIVE_SHIFT_SHAFTS 3\nHIVE_ACTOR_CLOCK 4 1 138.75\nHIVE_LAB_POSE -420.91 -160.19 85.03 0.00 98.01 0\nHIVE_NATIVE_POSE -420.91 -160.19 85.03 0.00 98.01 28.00 0\nHIVE_ACTOR_CLOCK 4 1 226.82\nHIVE_LAB_POSE -387.03 -185.72 80.03 0.00 98.01 0\nHIVE_NATIVE_POSE -387.03 -185.72 80.03 0.00 98.01 28.00 0\nHIVE_LAB_POSE -361.97 -204.59 47.81 0.00 98.01 0\nHIVE_NATIVE_POSE -361.97 -204.59 47.81 0.00 98.01 28.00 0\nHIVE_LAB_POSE -337.16 -223.28 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -337.16 -223.28 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 3\nHIVE_SHIFT_FX 9 3\nHIVE_LAB_POSE -337.16 -223.28 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -337.16 -223.28 36.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -338.97 -210.34 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -338.97 -210.34 36.03 0.00 98.01 28.00 1\n[10:38:31] HIVE_ACTOR_SEQUENCE 4 0\nHIVE_ACTOR_CLOCK 4 0 7.17\nHIVE_LAB_POSE -358.00 -182.72 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -358.00 -182.72 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -379.97 -160.06 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -379.97 -160.06 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 2\nHIVE_SHIFT_FX 14 3\nHIVE_ACTOR_CLOCK 4 0 72.19\nHIVE_LAB_POSE -379.97 -143.59 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -379.97 -143.59 36.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -379.97 -143.59 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -379.97 -143.59 36.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 4 0 160.77\nHIVE_LAB_POSE -379.97 -143.59 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -379.97 -143.59 36.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 4 0 193.28\nHIVE_LAB_POSE -379.97 -128.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -379.97 -128.75 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 2\nHIVE_SHIFT_FX 15 3\n[10:38:34] HIVE_ACTOR_SEQUENCE 3 11\nHIVE_ACTOR_CLOCK 3 11 25.60\nHIVE_LAB_POSE -379.97 -101.12 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -379.97 -101.12 36.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 3\n[10:38:34] HIVE_ACTOR_SEQUENCE 3 13\nHIVE_ACTOR_CLOCK 3 13 24.58\nHIVE_ENGINE_PERF 120 183.73 250.00\nHIVE_LAB_POSE -379.97 -75.59 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -379.97 -75.59 36.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 3 13 64.00\nHIVE_LAB_POSE -405.56 -47.50 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -405.56 -47.50 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -416.22 -41.31 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -416.22 -41.31 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 3\nHIVE_SHIFT_FX 16 2\nHIVE_LAB_POSE -417.59 -31.34 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -417.59 -31.34 36.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE -430.62 -12.44 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -430.62 -12.44 36.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 3 13 137.73\nHIVE_LAB_POSE -459.38 7.62 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -459.38 7.62 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -461.94 8.62 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -461.94 8.62 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -461.94 8.62 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -461.94 8.62 36.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 3 13 195.33\nHIVE_CHAPTER_LIGHTS 2\nHIVE_SHIFT_FX 14 2\nHIVE_LAB_POSE -459.84 -6.19 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -459.84 -6.19 36.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE -456.06 -33.28 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -456.06 -33.28 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -440.12 -58.66 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -440.12 -58.66 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -406.25 -84.19 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -406.25 -84.19 36.03 0.00 98.01 28.00 1\n[10:38:38] HIVE_ACTOR_SEQUENCE 3 11\nHIVE_ACTOR_CLOCK 3 11 25.60\nHIVE_LAB_POSE -376.53 -80.00 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -376.53 -80.00 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 3\nHIVE_SHIFT_FX 15 3\nHIVE_ACTOR_CLOCK 3 11 64.00\nHIVE_LAB_POSE -373.50 -79.56 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -373.50 -79.56 36.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 3\nHIVE_LAB_POSE -373.50 -79.56 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -373.50 -79.56 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -373.50 -79.56 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -373.50 -79.56 36.03 0.00 98.01 28.00 1\nHIVE_ACTOR_CLOCK 3 11 140.80\nHIVE_LAB_POSE -375.59 -64.72 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -375.59 -64.72 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -394.62 -37.09 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -394.62 -37.09 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 3\nHIVE_SHIFT_FX 14 2\nHIVE_ACTOR_CLOCK 3 11 218.88\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 3\nHIVE_SHIFT_FX 14 2\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 3\nHIVE_SHIFT_FX 14 2\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_LAB_POSE -427.72 -15.75 36.03 0.00 98.01 1\nHIVE_NATIVE_POSE -427.72 -15.75 36.03 0.00 98.01 28.00 1\nHIVE_CHAPTER_LIGHTS 3\nHIVE_SHIFT_FX 11 2\nHIVE_SHIFT_SHAFTS 2"
+}

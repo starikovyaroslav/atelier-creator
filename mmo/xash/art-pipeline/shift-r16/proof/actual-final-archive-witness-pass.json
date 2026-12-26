@@ -1,0 +1,1045 @@
+{
+  "status": "actual-r16-normal-visible-import-archive-witness-exact-restore",
+  "provenance": {
+    "status": "genuine-actual-eight-events-visible-four-event-import-before-native-stair-path-failure",
+    "priorProofSHA256": "543defa923fa8717cce76ffb02c3226505dc643090759315d15d84a41a7054f8",
+    "priorActualIvoScreenshotSHA256": "417598e79d011d6aff3e814addca40f2cc7b3a07882b75dde697b94671434fbd",
+    "priorNativePose": [
+      -427.72,
+      -15.75,
+      36.03,
+      0,
+      98.01,
+      28,
+      1
+    ],
+    "priorActions": [
+      "accept",
+      "service-access",
+      "record-signal",
+      "print-counter-copy",
+      "listen",
+      "worker-copy",
+      "read-rule",
+      "inspect-seal"
+    ],
+    "importFileSha256": "0817252e9c46a4c213262495bd91c479ab24a4cc943b541076170ac7846770cb",
+    "candidateManifestSHA256": "472e464ce62d28e07daf710d65775f7b6640d7d32d2cce6fa4bc8adedee22d64",
+    "scope": "Exact genuine 8-event save wrapped for normal visible import; worker and evidence actual complete, upper stair path not completed."
+  },
+  "seed": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 1.4861111111111112,
+            "y": 0.0008333333333333649,
+            "z": 2.256111111111111
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "engineer",
+        "action": "service-access",
+        "observation": {
+          "player": {
+            "x": 11.383611111111112,
+            "y": 0.0008333333333333649,
+            "z": 8.13888888888889
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": 7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "record-signal",
+        "proof": {
+          "channel": "B",
+          "multiplier": 2,
+          "confirmed": true
+        },
+        "observation": {
+          "player": {
+            "x": 13.632777777777777,
+            "y": 0.0008333333333333649,
+            "z": -3.1241666666666665
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "print-counter-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": 13.632777777777777,
+            "y": 0.0008333333333333649,
+            "z": -3.1241666666666665
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "listen",
+        "observation": {
+          "player": {
+            "x": -2.818611111111111,
+            "y": 0.0008333333333333649,
+            "z": 9.478333333333333
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-resident",
+              "pos": {
+                "x": -2.3963048476929907,
+                "y": 0,
+                "z": 8.405542728460514
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -2.8,
+                "y": 0,
+                "z": 7.8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "worker-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "flip",
+            "field": "back"
+          },
+          {
+            "verb": "inspect",
+            "field": "stamp"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -4.901944444444444,
+            "y": 0.0008333333333333649,
+            "z": 10.311666666666667
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "worker",
+              "pos": {
+                "x": -4.8,
+                "y": 0,
+                "z": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-regulation",
+        "action": "read-rule",
+        "observation": {
+          "player": {
+            "x": -10.735277777777778,
+            "y": 0.0008333333333333649,
+            "z": 11.145000000000001
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-witness",
+              "pos": {
+                "x": -9.8,
+                "y": 0,
+                "z": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-registry",
+        "action": "inspect-seal",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "flip",
+            "field": "back"
+          },
+          {
+            "verb": "inspect",
+            "field": "stamp"
+          },
+          {
+            "verb": "inspect",
+            "field": "correction"
+          },
+          {
+            "verb": "return",
+            "field": "registry"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -10.077222222222222,
+            "y": 0.0008333333333333649,
+            "z": 5.453055555555555
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "observedNativeAcks": [
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_8802dd3c9df9934582a4.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_2177b603a38f20f9e72f.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_3960c1bb6eec088ec020.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_672169c2f14a16993adb.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_a7defc0611ce007e6ec0.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_7c8e7a5cda05c7bf7b18.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_eb9c2f2c779574e1917d.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_clerk.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_panel.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_ration.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_regulation.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_registry.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_archive.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/ph_gate.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/ph_hanging.mdl",
+    "[10:39:40] HIVE_ACTOR_LOADED models/hive/ph_hanging.mdl",
+    "[10:39:40] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/ph_cabinet.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/hive_r14_service_wall_bays.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/hive_r14_service_signal_gantry.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/hive_r14_service_arch_spans.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/ph_pipe.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/hive_aquila_large.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/hive_aquila_gantry.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/hive_decree.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl",
+    "[10:39:43] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl",
+    "[10:39:43] HIVE_ACTOR_LOADED models/hive/hive_reliquary.mdl",
+    "[10:39:43] HIVE_ACTOR_LOADED models/hive/hive_cargo.mdl",
+    "[10:39:43] HIVE_ACTOR_LOADED models/hive/hive_generator.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_toolchest.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_commode.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_saint.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl",
+    "[10:39:45] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl",
+    "[10:39:45] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl",
+    "[10:39:51] HIVE_ACTOR_LOADED models/hive/shift_panel_matched.mdl",
+    "[10:39:51] HIVE_ACTOR_LOADED models/hive/shift_ration_wait.mdl",
+    "[10:40:06] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl",
+    "[10:40:07] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl",
+    "[10:42:38] HIVE_ACTOR_LOADED models/hive/shift_ration_witness.mdl",
+    "[10:43:52] HIVE_ACTOR_LOADED models/hive/shift_ration_witness_paid.mdl"
+  ],
+  "initialLoadMs": 25559,
+  "elapsedMs": 312504,
+  "routeOnly": true,
+  "normalUrl": "http://127.0.0.1:18889/xash/?shift-story=1&npc=1&art-pass=1&cast=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1&cinematic=1&tithe=1&presentation=1&slots=1&slot=2",
+  "nativeMapSha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5",
+  "nativeRequests": [
+    {
+      "path": "/xash/runtime/hive.js",
+      "status": 200,
+      "size": 1812201,
+      "sha256": "1d50594841e08b4f54356f0b8c7f81b56b568c06124a557a710e1d877e428b9f"
+    },
+    {
+      "path": "/xash/runtime/hive.js",
+      "status": 200,
+      "size": 1812201,
+      "sha256": "1d50594841e08b4f54356f0b8c7f81b56b568c06124a557a710e1d877e428b9f"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 12423,
+      "sha256": "390b8fd63432a9af8823e031c1d69d9876296be0e027ab448055a9a17b19c0b7"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "size": 5022400,
+      "sha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL_normal.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f"
+    },
+    {
+      "path": "/xash/shift/hero/manifest.json",
+      "status": 200,
+      "size": 1914,
+      "sha256": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_archive.mdl",
+      "status": 200,
+      "size": 115456,
+      "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_clerk.mdl",
+      "status": 200,
+      "size": 473004,
+      "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+    },
+    {
+      "path": "/xash/shift/service-kit/manifest.json",
+      "status": 200,
+      "size": 1430,
+      "sha256": "d733d335b1d97dd202a3fc928f795219c5d95317bec2912e7f4982792c760e7e"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+      "status": 200,
+      "size": 1335304,
+      "sha256": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+      "status": 200,
+      "size": 1192892,
+      "sha256": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+      "status": 200,
+      "size": 1305088,
+      "sha256": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 12423,
+      "sha256": "390b8fd63432a9af8823e031c1d69d9876296be0e027ab448055a9a17b19c0b7"
+    },
+    {
+      "path": "/xash/shift/cast/a_2177b603a38f20f9e72f.mdl",
+      "status": 200,
+      "size": 1442464,
+      "sha256": "2177b603a38f20f9e72fa2d137601213e2ba343e28dca7a0708f8e3c1d1cbe49"
+    },
+    {
+      "path": "/xash/shift/cast/a_8802dd3c9df9934582a4.mdl",
+      "status": 200,
+      "size": 1534724,
+      "sha256": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1"
+    },
+    {
+      "path": "/xash/runtime/hive.js",
+      "status": 200,
+      "size": 1812201,
+      "sha256": "1d50594841e08b4f54356f0b8c7f81b56b568c06124a557a710e1d877e428b9f"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 12423,
+      "sha256": "390b8fd63432a9af8823e031c1d69d9876296be0e027ab448055a9a17b19c0b7"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "size": 5022400,
+      "sha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL_normal.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b"
+    },
+    {
+      "path": "/xash/shift/hero/manifest.json",
+      "status": 200,
+      "size": 1914,
+      "sha256": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_archive.mdl",
+      "status": 200,
+      "size": 115456,
+      "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_clerk.mdl",
+      "status": 200,
+      "size": 473004,
+      "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+    },
+    {
+      "path": "/xash/shift/service-kit/manifest.json",
+      "status": 200,
+      "size": 1430,
+      "sha256": "d733d335b1d97dd202a3fc928f795219c5d95317bec2912e7f4982792c760e7e"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+      "status": 200,
+      "size": 1335304,
+      "sha256": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+      "status": 200,
+      "size": 1305088,
+      "sha256": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+      "status": 200,
+      "size": 1192892,
+      "sha256": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 12423,
+      "sha256": "390b8fd63432a9af8823e031c1d69d9876296be0e027ab448055a9a17b19c0b7"
+    },
+    {
+      "path": "/xash/shift/cast/a_2177b603a38f20f9e72f.mdl",
+      "status": 200,
+      "size": 1442464,
+      "sha256": "2177b603a38f20f9e72fa2d137601213e2ba343e28dca7a0708f8e3c1d1cbe49"
+    },
+    {
+      "path": "/xash/shift/cast/a_8802dd3c9df9934582a4.mdl",
+      "status": 200,
+      "size": 1534724,
+      "sha256": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1"
+    }
+  ],
+  "nativeMotion": [
+    {
+      "kind": "actual-opening",
+      "x": -3.8,
+      "z": 9,
+      "toX": -8.8,
+      "pose": [
+        -310.5,
+        -324,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "kind": "actual-supported-archive-stair",
+      "attempt": 0,
+      "climb": [
+        [
+          -543.41,
+          46.78,
+          144.03,
+          0,
+          90,
+          28,
+          1
+        ],
+        [
+          -543.41,
+          -8.97,
+          144.03,
+          0,
+          90,
+          28,
+          1
+        ],
+        [
+          -488.56,
+          -8.97,
+          144.03,
+          0,
+          90,
+          28,
+          1
+        ],
+        [
+          -435.91,
+          -8.97,
+          144.03,
+          0,
+          90,
+          28,
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "actual-opening",
+      "x": -10.3,
+      "z": 9,
+      "toX": 0,
+      "pose": [
+        13.94,
+        -304.69,
+        36.03,
+        0,
+        264.81,
+        28,
+        1
+      ]
+    }
+  ],
+  "nativeInitialLog": [
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_8802dd3c9df9934582a4.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_2177b603a38f20f9e72f.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_3960c1bb6eec088ec020.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_672169c2f14a16993adb.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_a7defc0611ce007e6ec0.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_7c8e7a5cda05c7bf7b18.mdl",
+    "[10:39:38] HIVE_ACTOR_LOADED models/hive/a_eb9c2f2c779574e1917d.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_clerk.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_panel.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_ration.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_regulation.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_registry.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/shift_hero_archive.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/ph_gate.mdl",
+    "[10:39:39] HIVE_ACTOR_LOADED models/hive/ph_hanging.mdl",
+    "[10:39:40] HIVE_ACTOR_LOADED models/hive/ph_hanging.mdl",
+    "[10:39:40] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/ph_cabinet.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/hive_r14_service_wall_bays.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/hive_r14_service_signal_gantry.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/hive_r14_service_arch_spans.mdl",
+    "[10:39:41] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/ph_pipe.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/hive_aquila_large.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/hive_aquila_gantry.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/hive_decree.mdl",
+    "[10:39:42] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl",
+    "[10:39:43] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl",
+    "[10:39:43] HIVE_ACTOR_LOADED models/hive/hive_reliquary.mdl",
+    "[10:39:43] HIVE_ACTOR_LOADED models/hive/hive_cargo.mdl",
+    "[10:39:43] HIVE_ACTOR_LOADED models/hive/hive_generator.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_toolchest.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_commode.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_saint.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl",
+    "[10:39:44] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl",
+    "[10:39:45] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl",
+    "[10:39:45] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl",
+    "[10:39:51] HIVE_ACTOR_LOADED models/hive/shift_panel_matched.mdl",
+    "[10:39:51] HIVE_ACTOR_LOADED models/hive/shift_ration_wait.mdl"
+  ],
+  "stations": [],
+  "uiViews": [
+    {
+      "label": "dialogue-clerk-witness",
+      "actualPose": [
+        12.38,
+        -23.97,
+        36.03,
+        0,
+        264.81,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        430.8125,
+        166.515625,
+        706,
+        466
+      ],
+      "hud": [
+        24,
+        56,
+        564,
+        158
+      ],
+      "dialogHeight": 297,
+      "actorHud": "Регистратор",
+      "focused": "Подать личный наряд"
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "witness",
+      "mode": "complete",
+      "initial": "playing",
+      "before": [
+        12.38,
+        -23.97,
+        36.03,
+        0,
+        264.81,
+        28,
+        1
+      ],
+      "after": [
+        12.38,
+        -23.97,
+        36.03,
+        0,
+        264.81,
+        28,
+        1
+      ],
+      "events": 10,
+      "scope": "map integration natural completion; independent baseline skip/input-lock not retested"
+    },
+    {
+      "kind": "ration",
+      "mode": "complete",
+      "initial": "playing",
+      "before": [
+        -139.34,
+        486.47,
+        36.03,
+        0,
+        103.51,
+        28,
+        1
+      ],
+      "after": [
+        -139.34,
+        486.47,
+        36.03,
+        0,
+        103.51,
+        28,
+        1
+      ],
+      "events": 11,
+      "scope": "map integration natural completion; independent baseline skip/input-lock not retested"
+    }
+  ],
+  "speechWitness": [],
+  "gaitWitness": [],
+  "log": " varying\n#define texture texture2D\n#endif\n#if VER >= 130 || VER == 100\nprecision mediump float;\n#endif\n#if VER == 100\n#define PREC mediump\n#else\n#define PREC\n#endif\n#if ATTR_TEXCOORD0\nuniform sampler2D uTex0;\n#if VER >= 300\nuniform sampler2D uHiveNormal;\nuniform vec4 uHiveLight[4];\n#endif\n#endif\n#if ATTR_TEXCOORD1\nuniform sampler2D uTex1;\n#endif\n#if FEAT_ALPHA_TEST\nuniform float uAlphaTest;\n#endif\n#if FEAT_FOG\nuniform PREC vec4 uFog;\n#endif\nuniform PREC vec4 uColor;\n#if ATTR_COLOR\nin PREC vec4 vColor;\n#endif\n#if ATTR_TEXCOORD0\nin PREC vec2 vTexCoord0;\n#if VER >= 300\nin vec3 vHiveSurfacePos;\n#endif\n#endif\n#if ATTR_TEXCOORD1\nin PREC vec2 vTexCoord1;\n#endif\n#if ATTR_NORMAL\nin PREC vec2 vNormal;\n#endif\n#if VER >= 300\nout vec4 oFragColor;\n#else\n#define oFragColor gl_FragColor\n#endif\nvoid main()\n{\n#if ATTR_COLOR\nPREC vec4 c = vColor;\n#else\nPREC vec4 c = uColor;\n#endif\n#if ATTR_TEXCOORD0\nc = c * texture(uTex0, vTexCoord0);\n#if VER >= 300\n// Tangent derivatives preserve mirrored UV handedness.\nif(uHiveLight[0].w > 0.0) {\n vec3 px=dFdx(vHiveSurfacePos), py=dFdy(vHiveSurfacePos);\n vec2 ux=dFdx(vTexCoord0), uy=dFdy(vTexCoord0);\n float det=ux.x*uy.y-ux.y*uy.x;\n if(abs(det)>1e-8 && length(cross(px,py))>1e-5) {\n  vec3 n=normalize(cross(px,py));\n  vec3 t=normalize((px*uy.y-py*ux.y)/det);\n  vec3 b=normalize((py*ux.x-px*uy.x)/det);\n  vec3 nm=normalize(texture(uHiveNormal,vTexCoord0).xyz*2.0-1.0);\n  vec3 perturbed=normalize(mat3(t,b,n)*nm);\n  float contrast=0.0;\n  for(int i=0;i<4;i++){\n   if(uHiveLight[i].w<=0.0)continue;\n   vec3 delta=uHiveLight[i].xyz-vHiveSurfacePos;\n   float dist=length(delta); vec3 l=delta/max(dist,0.01);\n   float atten=clamp(1.0-dist/uHiveLight[i].w,0.0,1.0);\n   contrast+=atten*(max(dot(perturbed,l),0.0)-max(dot(n,l),0.0));\n  }\n  c.rgb*=clamp(1.0+1.4*contrast,0.45,1.7);\n }\n}\n#endif\n#endif\n#if ATTR_TEXCOORD1\nc = c * texture(uTex1, vTexCoord1);\n#endif\n#if FEAT_ALPHA_TEST\nif(c.a <= uAlphaTest)\ndiscard;\n#endif\n#if FEAT_FOG\nfloat fogDist = gl_FragCoord.z / gl_FragCoord.w;\nfloat fogRate = clamp(exp(-uFog.w * fogDist), 0.0, 1.0);\nc.rgb = mix(uFog.rgb, c.rgb, fogRate);\n#endif\noFragColor = c;\n}\n\n\n[10:44:13] Note: GL2_InitProgs: Pre-generating 8 progs, version 300...\n[10:44:13] Note: GL2_GetProg: Generating progs for 0x0001\n[10:44:13] Note: GL2_GetProg: Generated progs for 0x0001\n[10:44:13] Note: GL2_GetProg: Generating progs for 0x0005\n[10:44:13] Note: GL2_GetProg: Generated progs for 0x0005\n[10:44:13] Note: GL2_GetProg: Generating progs for 0x0007\n[10:44:13] Note: GL2_GetProg: Generated progs for 0x0007\n[10:44:13] Note: GL2_GetProg: Generating progs for 0x0015\n[10:44:13] Note: GL2_GetProg: Generated progs for 0x0015\n[10:44:13] Note: GL2_GetProg: Generating progs for 0x0021\n[10:44:13] Note: GL2_GetProg: Generated progs for 0x0021\n[10:44:13] Note: GL2_GetProg: Generating progs for 0x0025\n[10:44:13] Note: GL2_GetProg: Generated progs for 0x0025\n[10:44:13] Note: GL2_GetProg: Generating progs for 0x0027\n[10:44:13] Note: GL2_GetProg: Generated progs for 0x0027\n[10:44:13] Note: GL2_GetProg: Generating progs for 0x0035\n[10:44:13] Note: GL2_GetProg: Generated progs for 0x0035\n[10:44:13] \n[10:44:13] GL_VENDOR: WebKit\n[10:44:13] GL_RENDERER: WebKit WebGL\n[10:44:13] GL_VERSION: OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))\n[10:44:13] GL_EXTENSIONS: EXT_clip_control EXT_color_buffer_float EXT_color_buffer_half_float EXT_conservative_depth EXT_depth_clamp EXT_disjoint_timer_query_webgl2 EXT_float_blend EXT_polygon_offset_clamp EXT_texture_compression_bptc EXT_texture_compression_rgtc EXT_texture_filter_anisotropic NV_shader_noperspective_interpolation OES_texture_float_linear WEBGL_clip_cull_distance WEBGL_compressed_texture_astc WEBGL_compressed_texture_etc WEBGL_compressed_texture_etc1 WEBGL_compressed_texture_s3tc WEBGL_compressed_texture_s3tc_srgb WEBGL_debug_renderer_info WEBGL_debug_shaders WEBGL_lose_context WEBGL_multi_draw WEBGL_polygon_mode GL_EXT_clip_control GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_conservative_depth GL_EXT_depth_clamp GL_EXT_disjoint_timer_query_webgl2 GL_EXT_float_blend GL_EXT_polygon_offset_clamp GL_EXT_texture_compression_bptc GL_EXT_texture_compression_rgtc GL_EXT_texture_filter_anisotropic GL_NV_shader_noperspective_interpolation GL_OES_texture_float_linear GL_WEBGL_clip_cull_distance GL_WEBGL_compressed_texture_astc GL_WEBGL_compressed_texture_etc GL_WEBGL_compressed_texture_etc1 GL_WEBGL_compressed_texture_s3tc GL_WEBGL_compressed_texture_s3tc_srgb GL_WEBGL_debug_renderer_info GL_WEBGL_debug_shaders GL_WEBGL_lose_context GL_WEBGL_multi_draw GL_WEBGL_polygon_mode\n[10:44:13] GL_MAX_TEXTURE_SIZE: 8192\n[10:44:13] GL_MAX_TEXTURE_UNITS_ARB: 32\n[10:44:13] GL_MAX_TEXTURE_MAX_ANISOTROPY_EXT: 16.0\n[10:44:13] \n[10:44:13] MODE: 720x480\n[10:44:13] \n[10:44:13] Color 24 bits, Alpha 0 bits, Depth 24 bits, Stencil 8 bits\n[10:44:13] OpenGL Error: GL_INVALID_ENUM while uploading *default [2D]\n[10:44:13] Renderer libref_webgl2.wasm initialized\n[10:44:13] UI_LoadProgs: extended Menu API found\n[10:44:13] UI_LoadProgs: extended Menu API initialized\n[10:44:13] UI_ApplyCustomColors: colors.lst not found\n[10:44:13] Warning: FS_LoadImage: couldn't load \"gfx/shell/splash\"\n[10:44:13] GL_UploadTexture: gfx/shell/cb_empty s&3 [19 x 19]\n[10:44:13] GL_UploadTexture: gfx/shell/cb_over s&3 [19 x 19]\n[10:44:13] GL_UploadTexture: gfx/shell/cb_down s&3 [19 x 19]\n[10:44:13] GL_UploadTexture: gfx/shell/cb_checked s&3 [19 x 19]\n[10:44:13] GL_UploadTexture: gfx/shell/cb_disabled s&3 [19 x 19]\n[10:44:13] Warning: FS_LoadImage: couldn't load \"{GRAF001\"\n[10:44:13] Rendering Trebuchet MS(16, 500) took 0.012000 seconds\n[10:44:13] Rendering Trebuchet MS(12, 500) took 0.004000 seconds\n[10:44:13] Rendering Trebuchet MS(25, 500) took 0.007000 seconds\n[10:44:13] Rendering Trebuchet MS(16, 1000) took 0.005000 seconds\n[10:44:13] Rendering Trebuchet MS(16, 500) took 0.010000 seconds\n[10:44:13] Rendering Trebuchet MS(16, 500) took 0.050000 seconds\n[10:44:13] Rendering Tahoma(11, 500) took 0.009000 seconds\n[10:44:13] Warning: FS_LoadImage: couldn't load \"gfx/conback\"\n[10:44:13] Warning: SCR_RegisterTextures: failed to load loading image\n[10:44:13] Warning: FS_LoadImage: couldn't load \"gfx/palette\"\n[10:44:13] Warning: FS_LoadImage: couldn't load \"gfx/palette\"\n[10:44:13] AVI: Not supported\n[10:44:13] Using SDL audio driver: emscripten @ 44100 Hz\n! error loading dynamic library libvgui_support.wasm: Error: http://127.0.0.1:18889/xash/runtime/libvgui_support.wasm: file not found, and synchronous loading of external files is not available\n[10:44:13] Error: Failed to load vgui_support library: Failed to find library libvgui_support.wasm\ncould not load dynamic lib: libvgui_support.wasm\nError: http://127.0.0.1:18889/xash/runtime/libvgui_support.wasm: file not found, and synchronous loading of external files is not available\n[10:44:13] Error: VGui_LoadProgs: Failed to find VGUI support API entry point in client module\n[10:44:13] Warning: CL_LoadProgs: failed to get address of HUD_ChatInputPosition proc\n[10:44:13] Warning: CL_LoadProgs: failed to get address of HUD_GetRenderInterface proc\n[10:44:13] Warning: CL_LoadProgs: failed to get address of HUD_ClipMoveToEntity proc\n[10:44:13] Warning: CL_LoadProgs: failed to get address of IN_ClientTouchEvent proc\n[10:44:13] Warning: CL_LoadProgs: failed to get address of HUD_GetSoundInterface proc\n[10:44:13] Warning: CL_LoadProgs: failed to get address of Voice_StartChannel proc\n[10:44:13] Error: Could not load HUD sprite sprites/muzzleflash1.spr\n[10:44:13] Error: Could not load HUD sprite sprites/muzzleflash2.spr\n[10:44:13] Error: Could not load HUD sprite sprites/muzzleflash3.spr\n[10:44:13] Error: Could not load HUD sprite sprites/dot.spr\n[10:44:13] Error: Could not load HUD sprite sprites/animglow01.spr\n[10:44:13] Error: Could not load HUD sprite sprites/richo1.spr\n[10:44:13] Error: Could not load HUD sprite sprites/shellchrome.spr\n[10:44:13] Mobile_Init: initailized extended MobilityAPI ver. 2\n[10:44:13] CL: hull0, player_mins: -16 -16 -36, player_maxs: 16 16 36\n[10:44:13] CL: hull1, player_mins: -16 -16 -18, player_maxs: 16 16 18\n[10:44:13] CL: hull2, player_mins: 0 0 0, player_maxs: 0 0 0\n[10:44:13] Warning: TLS: 6 certificate(s) in 'cacert.pem' failed to parse\n[10:44:13] BouncePlayerShell\tRange player/pl_shell%d.wav [1; 3]\n[10:44:13] BounceWeaponShell\tRange weapons/sshell%d.wav [1; 3]\n[10:44:13] BounceConcrete  \tRange debris/concrete%d.wav [1; 3]\n[10:44:13] BounceGlass     \tRange debris/glass%d.wav [1; 4]\n[10:44:13] BounceMetal     \tRange debris/metal%d.wav [1; 6]\n[10:44:13] BounceFlesh     \tRange debris/flesh%d.wav [1; 7]\n[10:44:13] BounceWood      \tRange debris/wood%d.wav [1; 4]\n[10:44:13] Ricochet        \tRange weapons/ric%d.wav [1; 5]\n[10:44:13] Explode         \tRange weapons/explode%d.wav [3; 5]\n[10:44:13] PlayerWaterEnter\tList [player/pl_wade1.wav]\n[10:44:13] PlayerWaterExit \tList [player/pl_wade2.wav]\n[10:44:13] EntityWaterEnter\tRange player/pl_wade%d.wav [1; 4]\n[10:44:13] EntityWaterExit \tRange player/pl_wade%d.wav [1; 4]\n[10:44:13] execing valve.rc\n[10:44:13] execing default.cfg\n[10:44:13] execing config.cfg\n[10:44:13] couldn't exec config.cfg\n[10:44:13] Time to first frame: 0.790 seconds\n[10:44:13] Warning: SCR_RegisterTextures: failed to load loading image\n[10:44:13] SDL: [Error] That operation is not supported\n[10:44:13] 1.33 Mb alloced by server packet entities\n[10:44:13] Spawn Server: hive_shift_vii_art\n[10:44:13] loading maps/hive_shift_vii_art.bsp\n[10:44:13] Warning: FS_LoadImage: couldn't load \"alpha_sky\"\n[10:44:13] Warning: FS_LoadImage: couldn't load \"solid_sky\"\n[10:44:13] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_ARCHIVE_normal.tga\n[10:44:13] Looking for maps/hive_shift_vii_art.bsp:AT_ARCHIVE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_ARCHIVE.tga)\n[10:44:13] Looking for maps/hive_shift_vii_art.bsp:AT_ARCHIVE_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_BRASS_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_BRASS tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_BRASS.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_BRASS_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_COOL_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_COOL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_COOL.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_COOL_luma tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_COOL_luma.tga)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_FABRIC_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_FABRIC tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_FABRIC.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_FABRIC_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_FLOOR_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_FLOOR tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_FLOOR.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_FLOOR_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_GRATE_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_GRATE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_GRATE.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_GRATE_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_IRON_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_IRON tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_IRON.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_IRON_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_LIGHT_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_LIGHT tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_LIGHT.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_LIGHT_luma tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_LIGHT_luma.tga)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MARBLE_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_MARBLE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MARBLE.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_MARBLE_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MARK_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_MARK tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MARK.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_MARK_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MEDIEVAL_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_MEDIEVAL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MEDIEVAL.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_MEDIEVAL_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MOSAIC_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_MOSAIC tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MOSAIC.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_MOSAIC_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_PAINT_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_PAINT tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_PAINT.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_PAINT_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_RAIL_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_RAIL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_RAIL.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_RAIL_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_RIB_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_RIB tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_RIB.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_RIB_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_SERVICE_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_SERVICE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_SERVICE.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_SERVICE_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_STEEL_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_STEEL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_STEEL.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_STEEL_luma tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_STONE_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_STONE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_STONE.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:AT_STONE_luma tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_1 tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_2 tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_3 tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_4 tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_5 tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_DOCK tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_HEAD tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_HALL_DUCT tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_HALL_FLOW tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_HALL_OATH tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_HALL_REC tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_INLAY tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_LINE tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_BOXA tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_BOXB tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_DOCK tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_DOOR tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_EXIT tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_HEAT tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_IN tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_LOWA tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_LOWB tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_OUT tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_SLIPS tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_STACK tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_SVC_DIAL tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_SVC_SIGN tex replacement...MISS (not found)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:VII_SVC_TAG tex replacement...MISS (not found)\n[10:44:14] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R14_WALL_normal.tga\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:R14_WALL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R14_WALL.tga)\n[10:44:14] Looking for maps/hive_shift_vii_art.bsp:R14_WALL_luma tex replacement...MISS (not found)\n[10:44:14] lighting: colored\n[10:44:14] execing maps/hive_shift_vii_art_load.cfg\n[10:44:14] \nGAME SKILL LEVEL:1\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_agrunt_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_agrunt_dmg_punch1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_apache_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_barney_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_bullsquid_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_bullsquid_dmg_bite1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_bullsquid_dmg_whip1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_bullsquid_dmg_spit1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_gargantua_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_gargantua_dmg_slash1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_gargantua_dmg_fire1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_gargantua_dmg_stomp1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_hassassin_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_headcrab_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_headcrab_dmg_bite1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_hgrunt_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_hgrunt_kick1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_hgrunt_pellets1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_hgrunt_gspeed1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_houndeye_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_houndeye_dmg_blast1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_islave_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_islave_dmg_claw1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_islave_dmg_clawrake1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_islave_dmg_zap1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_ichthyosaur_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_ichthyosaur_shake1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_leech_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_leech_dmg_bite1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_controller_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_controller_dmgzap1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_controller_speedball1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_controller_dmgball1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_nihilanth_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_nihilanth_zap1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_scientist_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_snark_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_snark_dmg_bite1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_snark_dmg_pop1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_zombie_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_zombie_dmg_one_slash1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_zombie_dmg_both_slash1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_turret_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_miniturret_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_sentry_health1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_crowbar1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_9mm_bullet1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_357_bullet1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_9mmAR_bullet1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_9mmAR_grenade1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_buckshot1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_xbow_bolt_client1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_xbow_bolt_monster1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_rpg1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_gauss1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_egon_narrow1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_egon_wide1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_hand_grenade1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_satchel1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_plr_tripmine1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_12mm_bullet1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_9mmAR_bullet1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_9mm_bullet1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_hornet_dmg1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_suitcharger1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_battery1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_healthcharger1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_healthkit1 **\n\n[10:44:14] \n\n** GetSkillCVar Got a zero for sk_scientist_heal1 **\n\n[10:44:14] loading models/player.mdl\n[10:44:14] Looking for models/player tex replacement...MISS (materials/models/player/atelier_0.tga)\n[10:44:14] Looking for models/player tex replacement...MISS (materials/models/player/atelier_1.tga)\n[10:44:14] Looking for models/player tex replacement...MISS (materials/models/player/atelier_2.tga)\n[10:44:14] Looking for models/player tex replacement...MISS (materials/models/player/atelier_3.tga)\n[10:44:14] Looking for models/player tex replacement...MISS (materials/models/player/atelier_4.tga)\n[10:44:14] Looking for models/player tex replacement...MISS (materials/models/player/atelier_5.tga)\n[10:44:14] Looking for models/player tex replacement...MISS (materials/models/player/atelier_6.tga)\n[10:44:14] Looking for models/player tex replacement...MISS (materials/models/player/atelier_7.tga)\nHIVE_ORIGINAL_BOOTSTRAP_NATIVE\n[10:44:14] \n0 entities inhibited\n[10:44:14] Executing bot.cfg\n[10:44:14] bot.cfg file not found\n[10:44:14] Game started\n[10:44:14] level loaded at 0.81 sec\n[10:44:14] execing spserver.cfg\n[10:44:14] couldn't exec spserver.cfg\n[10:44:14] Connected devices: mouse joy \n[10:44:14] Trying to connect with modern protocol\n[10:44:14] execing mainui.cfg\n[10:44:14] couldn't exec mainui.cfg\n[10:44:14] Localize_AddToDict( resource/gameui_english.txt ): couldn't open file. Some strings will not be localized!.\n[10:44:14] Localize_AddToDict( resource/mainui_english.txt ): couldn't open file. Some strings will not be localized!.\n[10:44:14] Localize_AddToDict( resource/valve_english.txt ): couldn't open file. Some strings will not be localized!.\n[10:44:14] Spooling demo header.\n[10:44:14] ucmd->new()\n[10:44:14] \nBUILD -1 SERVER (0 CRC)\nServer #1\n[10:44:14] Serverdata packet received.\n[10:44:14] Error: Could not load HUD sprite sprites/iplayer.spr\n[10:44:14] Error: Could not load HUD sprite sprites/iplayerblue.spr\n[10:44:14] Error: Could not load HUD sprite sprites/iplayerred.spr\n[10:44:14] Error: Could not load HUD sprite sprites/iplayerdead.spr\n[10:44:14] Error: Could not load HUD sprite sprites/tile.spr\n[10:44:14] Error: Could not load HUD sprite sprites/laserbeam.spr\n[10:44:14] Error: Could not load HUD sprite sprites/camera.spr\n[10:44:14] Error: Could not load HUD sprite sprites/crosshairs.spr\n[10:44:14] Lightstyle 0 (m), interp No\n[10:44:14] Lightstyle 1 (mmnmmommommnonmmonqnmmo), interp Yes\n[10:44:14] Lightstyle 2 (abcdefghijklmnopqrstuvwxyzyxwvutsrqponmlkjihgfedcba), interp Yes\n[10:44:14] Lightstyle 3 (mmmmmaaaaammmmmaaaaaabcdefgabcdefg), interp No\n[10:44:14] Lightstyle 4 (mamamamamama), interp No\n[10:44:14] Lightstyle 5 (jklmnopqrstuvwxyzyxwvutsrqponmlkj), interp Yes\n[10:44:14] Lightstyle 6 (nmonqnmomnmomomno), interp Yes\n[10:44:14] Lightstyle 7 (mmmaaaabcdefgmmmmaaaammmaamm), interp No\n[10:44:14] Lightstyle 8 (mmmaaammmaaammmabcdefaaaammmmabcdefmmmaaaa), interp No\n[10:44:14] Lightstyle 9 (aaaaaaaazzzzzzzz), interp No\n[10:44:14] Lightstyle 10 (mmamammmmammamamaaamammma), interp No\n[10:44:14] Lightstyle 11 (abcdefghijklmnopqrrqponmlkjihgfedcba), interp Yes\n[10:44:14] Lightstyle 12 (mmnnmmnnnmmnn), interp Yes\n[10:44:14] Lightstyle 63 (a), interp No\n[10:44:14] ucmd->sendres()\n[10:44:14] Verifying and downloading resources...\n[10:44:14] Setting up renderer...\n[10:44:14] Error: Could not load HUD sprite sprites/muzzleflash1.spr\n[10:44:14] Error: Could not load HUD sprite sprites/muzzleflash2.spr\n[10:44:14] Error: Could not load HUD sprite sprites/muzzleflash3.spr\n[10:44:14] Error: Could not load HUD sprite sprites/dot.spr\n[10:44:14] Error: Could not load HUD sprite sprites/animglow01.spr\n[10:44:14] Error: Could not load HUD sprite sprites/richo1.spr\n[10:44:14] Error: Could not load HUD sprite sprites/shellchrome.spr\n[10:44:14] SKY:  failed\n[10:44:14] ucmd->spawn()\n[10:44:14] CL_SignonReply: 1\n[10:44:14] 22 memory pools, totalling: 29.78 Mb\n[10:44:14] total allocated size: 30.71 Mb\n[10:44:14] ucmd->begin()\n[10:44:14] CL_SignonReply: 2\n[10:44:14] Signon network traffic:  3.532 Kb from server, 237 bytes to server\n[10:44:14] client connected at 0.15 sec\n[10:44:14] Firing: (game_playerspawn)\n[10:44:14] Couldn't open file overviews/hive_shift_vii_art.txt. Using default values for overiew mode.\n[10:44:14] Couldn't open file overviews/hive_shift_vii_art.txt. Using default values for overiew mode.\n[10:44:14] HIVE_CHAPTER_ENABLED\nHIVE_SHIFT_FX_MODE 1\nHIVE_RECONSTRUCTION_FX 1\n[10:44:14] HIVE_ARRIVAL_LOOK 0\nHIVE_CHAPTER_LIGHTS 4\n[10:44:14] loading sprites/hive/atrium_steam.spr\n[10:44:14] Looking for sprites/hive/atrium_steam tex replacement...MISS (materials/sprites/hive/atrium_steam/frame00.tga)\nHIVE_SHIFT_FX 4 4\nHIVE_RECONSTRUCTION_FOG 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:14] HIVE_NORMAL_SHADER_ACTIVE\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 7 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:18] HIVE_ARRIVAL_LOOK 0\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 10 2\n[10:44:18] loading models/hive/a_8802dd3c9df9934582a4.mdl\n[10:44:18] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/registrar_uniform.tga)\n[10:44:18] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/m005_body.tga)\n[10:44:18] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/m005_head.tga)\n[10:44:18] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/m005_opacity.tga)\n[10:44:18] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/registrar_brass.tga)\n[10:44:18] HIVE_ACTOR_LOADED models/hive/a_8802dd3c9df9934582a4.mdl\nHIVE_ACTOR_CLOCK 0 0 70.66\n[10:44:18] loading models/hive/a_2177b603a38f20f9e72f.mdl\n[10:44:18] Looking for models/hive/a_2177b603a38f20f9e72f tex replacement...MISS (materials/models/hive/a_2177b603a38f20f9e72f/m103_tools.tga)\n[10:44:18] Looking for models/hive/a_2177b603a38f20f9e72f tex replacement...MISS (materials/models/hive/a_2177b603a38f20f9e72f/m103_body.tga)\n[10:44:18] Looking for models/hive/a_2177b603a38f20f9e72f tex replacement...MISS (materials/models/hive/a_2177b603a38f20f9e72f/m103_head.tga)\n[10:44:18] Looking for models/hive/a_2177b603a38f20f9e72f tex replacement...MISS (materials/models/hive/a_2177b603a38f20f9e72f/m103_helmet.tga)\n[10:44:18] HIVE_ACTOR_LOADED models/hive/a_2177b603a38f20f9e72f.mdl\nHIVE_ACTOR_CLOCK 1 0 231.68\n[10:44:18] loading models/hive/a_3960c1bb6eec088ec020.mdl\n[10:44:18] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_08.tga)\n[10:44:18] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_00.tga)\n[10:44:18] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_01.tga)\n[10:44:18] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_02.tga)\n[10:44:18] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_03.tga)\n[10:44:18] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_04.tga)\n[10:44:18] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_05.tga)\n[10:44:18] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_06.tga)\n[10:44:18] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_07.tga)\n[10:44:18] HIVE_ACTOR_LOADED models/hive/a_3960c1bb6eec088ec020.mdl\nHIVE_ACTOR_CLOCK 2 0 4.61\n[10:44:18] loading models/hive/a_672169c2f14a16993adb.mdl\n[10:44:18] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_opacity.tga)\n[10:44:18] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_body.tga)\n[10:44:18] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_head.tga)\n[10:44:18] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_mask.tga)\n[10:44:18] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_helmet.tga)\n[10:44:18] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_flashlight.tga)\n[10:44:18] HIVE_ACTOR_LOADED models/hive/a_672169c2f14a16993adb.mdl\nHIVE_ACTOR_CLOCK 3 0 102.40\n[10:44:18] loading models/hive/a_a7defc0611ce007e6ec0.mdl\n[10:44:18] Looking for models/hive/a_a7defc0611ce007e6ec0 tex replacement...MISS (materials/models/hive/a_a7defc0611ce007e6ec0/m171_equipment.tga)\n[10:44:18] Looking for models/hive/a_a7defc0611ce007e6ec0 tex replacement...MISS (materials/models/hive/a_a7defc0611ce007e6ec0/m171_body.tga)\n[10:44:18] Looking for models/hive/a_a7defc0611ce007e6ec0 tex replacement...MISS (materials/models/hive/a_a7defc0611ce007e6ec0/m171_head.tga)\n[10:44:18] HIVE_ACTOR_LOADED models/hive/a_a7defc0611ce007e6ec0.mdl\nHIVE_ACTOR_CLOCK 4 0 7.17\n[10:44:18] loading models/hive/a_7c8e7a5cda05c7bf7b18.mdl\n[10:44:18] Looking for models/hive/a_7c8e7a5cda05c7bf7b18 tex replacement...MISS (materials/models/hive/a_7c8e7a5cda05c7bf7b18/atelier_mat_07.tga)\n[10:44:18] Looking for models/hive/a_7c8e7a5cda05c7bf7b18 tex replacement...MISS (materials/models/hive/a_7c8e7a5cda05c7bf7b18/atelier_mat_00.tga)\n[10:44:18] Looking for models/hive/a_7c8e7a5cda05c7bf7b18 tex replacement...MISS (materials/models/hive/a_7c8e7a5cda05c7bf7b18/atelier_mat_01.tga)\n[10:44:18] Looking for models/hive/a_7c8e7a5cda05c7bf7b18 tex replacement...MISS (materials/models/hive/a_7c8e7a5cda05c7bf7b18/atelier_mat_02.tga)\n[10:44:18] Looking for models/hive/a_7c8e7a5cda05c7bf7b18 tex replacement...MISS (materials/models/hive/a_7c8e7a5cda05c7bf7b18/atelier_mat_03.tga)\n[10:44:18] Looking for models/hive/a_7c8e7a5cda05c7bf7b18 tex replacement...MISS (materials/models/hive/a_7c8e7a5cda05c7bf7b18/atelier_mat_04.tga)\n[10:44:18] Looking for models/hive/a_7c8e7a5cda05c7bf7b18 tex replacement...MISS (materials/models/hive/a_7c8e7a5cda05c7bf7b18/atelier_mat_05.tga)\n[10:44:18] Looking for models/hive/a_7c8e7a5cda05c7bf7b18 tex replacement...MISS (materials/models/hive/a_7c8e7a5cda05c7bf7b18/atelier_mat_06.tga)\n[10:44:18] HIVE_ACTOR_LOADED models/hive/a_7c8e7a5cda05c7bf7b18.mdl\nHIVE_ACTOR_CLOCK 5 0 218.37\n[10:44:18] loading models/hive/a_eb9c2f2c779574e1917d.mdl\n[10:44:18] Looking for models/hive/a_eb9c2f2c779574e1917d tex replacement...MISS (materials/models/hive/a_eb9c2f2c779574e1917d/f152_opacity.tga)\n[10:44:18] Looking for models/hive/a_eb9c2f2c779574e1917d tex replacement...MISS (materials/models/hive/a_eb9c2f2c779574e1917d/f152_body.tga)\n[10:44:18] Looking for models/hive/a_eb9c2f2c779574e1917d tex replacement...MISS (materials/models/hive/a_eb9c2f2c779574e1917d/f152_head.tga)\n[10:44:18] HIVE_ACTOR_LOADED models/hive/a_eb9c2f2c779574e1917d.mdl\nHIVE_ACTOR_CLOCK 6 0 210.43\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:18] Note: GL2_GetProg: Generating progs for 0x0037\n[10:44:18] Note: GL2_GetProg: Generated progs for 0x0037\nHIVE_SHIFT_SHAFTS 2\n[10:44:19] loading models/hive/shift_hero_clerk.mdl\n[10:44:19] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_0.tga)\n[10:44:19] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_1.tga)\n[10:44:19] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_2.tga)\n[10:44:19] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_3.tga)\n[10:44:19] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_4.tga)\n[10:44:19] HIVE_ACTOR_LOADED models/hive/shift_hero_clerk.mdl\n[10:44:19] loading models/hive/shift_hero_panel.mdl\n[10:44:19] Looking for models/hive/shift_hero_panel tex replacement...MISS (materials/models/hive/shift_hero_panel/atelier_0.tga)\n[10:44:19] Looking for models/hive/shift_hero_panel tex replacement...MISS (materials/models/hive/shift_hero_panel/atelier_1.tga)\n[10:44:19] Looking for models/hive/shift_hero_panel tex replacement...MISS (materials/models/hive/shift_hero_panel/atelier_2.tga)\n[10:44:19] Looking for models/hive/shift_hero_panel tex replacement...MISS (materials/models/hive/shift_hero_panel/atelier_3.tga)\n[10:44:19] HIVE_ACTOR_LOADED models/hive/shift_hero_panel.mdl\n[10:44:19] loading models/hive/shift_hero_ration.mdl\n[10:44:19] Looking for models/hive/shift_hero_ration tex replacement...MISS (materials/models/hive/shift_hero_ration/atelier_0.tga)\n[10:44:19] Looking for models/hive/shift_hero_ration tex replacement...MISS (materials/models/hive/shift_hero_ration/atelier_1.tga)\n[10:44:19] Looking for models/hive/shift_hero_ration tex replacement...MISS (materials/models/hive/shift_hero_ration/atelier_2.tga)\n[10:44:19] Looking for models/hive/shift_hero_ration tex replacement...MISS (materials/models/hive/shift_hero_ration/atelier_3.tga)\n[10:44:19] HIVE_ACTOR_LOADED models/hive/shift_hero_ration.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:19] loading models/hive/shift_hero_regulation.mdl\n[10:44:19] Looking for models/hive/shift_hero_regulation tex replacement...MISS (materials/models/hive/shift_hero_regulation/atelier_0.tga)\n[10:44:19] Looking for models/hive/shift_hero_regulation tex replacement...MISS (materials/models/hive/shift_hero_regulation/atelier_1.tga)\n[10:44:19] Looking for models/hive/shift_hero_regulation tex replacement...MISS (materials/models/hive/shift_hero_regulation/atelier_2.tga)\n[10:44:19] Looking for models/hive/shift_hero_regulation tex replacement...MISS (materials/models/hive/shift_hero_regulation/atelier_3.tga)\n[10:44:19] HIVE_ACTOR_LOADED models/hive/shift_hero_regulation.mdl\n[10:44:19] loading models/hive/shift_hero_registry.mdl\n[10:44:19] Looking for models/hive/shift_hero_registry tex replacement...MISS (materials/models/hive/shift_hero_registry/atelier_0.tga)\n[10:44:19] Looking for models/hive/shift_hero_registry tex replacement...MISS (materials/models/hive/shift_hero_registry/atelier_1.tga)\n[10:44:19] Looking for models/hive/shift_hero_registry tex replacement...MISS (materials/models/hive/shift_hero_registry/atelier_2.tga)\n[10:44:19] Looking for models/hive/shift_hero_registry tex replacement...MISS (materials/models/hive/shift_hero_registry/atelier_3.tga)\n[10:44:19] HIVE_ACTOR_LOADED models/hive/shift_hero_registry.mdl\n[10:44:19] loading models/hive/shift_hero_archive.mdl\n[10:44:19] Looking for models/hive/shift_hero_archive tex replacement...MISS (materials/models/hive/shift_hero_archive/atelier_0.tga)\n[10:44:19] Looking for models/hive/shift_hero_archive tex replacement...MISS (materials/models/hive/shift_hero_archive/atelier_1.tga)\n[10:44:19] Looking for models/hive/shift_hero_archive tex replacement...MISS (materials/models/hive/shift_hero_archive/atelier_2.tga)\n[10:44:19] Looking for models/hive/shift_hero_archive tex replacement...MISS (materials/models/hive/shift_hero_archive/atelier_3.tga)\n[10:44:19] HIVE_ACTOR_LOADED models/hive/shift_hero_archive.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:20] loading models/hive/ph_gate.mdl\n[10:44:20] Looking for models/hive/ph_gate tex replacement...MISS (materials/models/hive/ph_gate/large_iron_gate.tga)\n[10:44:20] HIVE_ACTOR_LOADED models/hive/ph_gate.mdl\n[10:44:20] HIVE_ACTOR_LOADED models/hive/ph_gate.mdl\n[10:44:20] loading models/hive/ph_hanging.mdl\n[10:44:20] Looking for models/hive/ph_hanging tex replacement...MISS (materials/models/hive/ph_hanging/caged_hanging_light.tga)\n[10:44:20] HIVE_ACTOR_LOADED models/hive/ph_hanging.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 14 2\n[10:44:20] HIVE_ACTOR_LOADED models/hive/ph_hanging.mdl\n[10:44:20] HIVE_ACTOR_LOADED models/hive/ph_hanging.mdl\n[10:44:20] loading models/hive/ph_sconce.mdl\n[10:44:20] Looking for models/hive/ph_sconce tex replacement...MISS (materials/models/hive/ph_sconce/industrial_caged_sconce.tga)\n[10:44:20] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\n[10:44:20] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\n[10:44:20] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\n[10:44:20] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:21] loading models/hive/ph_cabinet.mdl\n[10:44:21] Looking for models/hive/ph_cabinet tex replacement...MISS (materials/models/hive/ph_cabinet/GothicCabinet_01.tga)\n[10:44:21] HIVE_ACTOR_LOADED models/hive/ph_cabinet.mdl\n[10:44:21] HIVE_ACTOR_LOADED models/hive/ph_cabinet.mdl\n[10:44:21] loading models/hive/hive_r14_service_wall_bays.mdl\n[10:44:21] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_0.tga)\n[10:44:21] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_1.tga)\n[10:44:21] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_2.tga)\n[10:44:21] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_3.tga)\n[10:44:21] HIVE_ACTOR_LOADED models/hive/hive_r14_service_wall_bays.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:21] loading models/hive/hive_r14_service_signal_gantry.mdl\n[10:44:21] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_0.tga)\n[10:44:21] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_1.tga)\n[10:44:21] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_2.tga)\n[10:44:21] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_3.tga)\n[10:44:21] HIVE_ACTOR_LOADED models/hive/hive_r14_service_signal_gantry.mdl\n[10:44:21] loading models/hive/hive_r14_service_arch_spans.mdl\n[10:44:21] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_0.tga)\n[10:44:21] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_1.tga)\n[10:44:21] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_2.tga)\n[10:44:21] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_3.tga)\n[10:44:21] HIVE_ACTOR_LOADED models/hive/hive_r14_service_arch_spans.mdl\n[10:44:21] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\n[10:44:22] loading models/hive/ph_pipe.mdl\n[10:44:22] Looking for models/hive/ph_pipe tex replacement...MISS (materials/models/hive/ph_pipe/modular_industrial_pipes_01_group01.tga)\n[10:44:22] HIVE_ACTOR_LOADED models/hive/ph_pipe.mdl\n[10:44:22] loading models/hive/hive_aquila_large.mdl\n[10:44:22] Looking for models/hive/hive_aquila_large tex replacement...MISS (materials/models/hive/hive_aquila_large/atelier_0.tga)\n[10:44:22] HIVE_ACTOR_LOADED models/hive/hive_aquila_large.mdl\n[10:44:22] loading models/hive/hive_aquila_gantry.mdl\n[10:44:22] Looking for models/hive/hive_aquila_gantry tex replacement...MISS (materials/models/hive/hive_aquila_gantry/atelier_0.tga)\n[10:44:22] HIVE_ACTOR_LOADED models/hive/hive_aquila_gantry.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\n[10:44:22] loading models/hive/hive_decree.mdl\n[10:44:22] Looking for models/hive/hive_decree tex replacement...MISS (materials/models/hive/hive_decree/atelier_0.tga)\n[10:44:22] HIVE_ACTOR_LOADED models/hive/hive_decree.mdl\n[10:44:22] loading models/hive/hive_banner.mdl\n[10:44:22] Looking for models/hive/hive_banner tex replacement...MISS (materials/models/hive/hive_banner/atelier_0.tga)\n[10:44:22] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl\n[10:44:22] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:23] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl\n[10:44:23] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl\n[10:44:23] loading models/hive/hive_reliquary.mdl\n[10:44:23] Looking for models/hive/hive_reliquary tex replacement...MISS (materials/models/hive/hive_reliquary/atelier_0.tga)\n[10:44:23] Looking for models/hive/hive_reliquary tex replacement...MISS (materials/models/hive/hive_reliquary/atelier_1.tga)\n[10:44:23] HIVE_ACTOR_LOADED models/hive/hive_reliquary.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:23] HIVE_ACTOR_LOADED models/hive/hive_reliquary.mdl\n[10:44:23] loading models/hive/hive_cargo.mdl\n[10:44:23] Looking for models/hive/hive_cargo tex replacement...MISS (materials/models/hive/hive_cargo/atelier_0.tga)\n[10:44:23] Looking for models/hive/hive_cargo tex replacement...MISS (materials/models/hive/hive_cargo/atelier_1.tga)\n[10:44:23] HIVE_ACTOR_LOADED models/hive/hive_cargo.mdl\n[10:44:23] loading models/hive/hive_generator.mdl\n[10:44:23] Looking for models/hive/hive_generator tex replacement...MISS (materials/models/hive/hive_generator/atelier_0.tga)\n[10:44:23] Looking for models/hive/hive_generator tex replacement...MISS (materials/models/hive/hive_generator/atelier_1.tga)\n[10:44:23] HIVE_ACTOR_LOADED models/hive/hive_generator.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_FX_MODE 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\n[10:44:23] loading models/hive/ph_toolchest.mdl\n[10:44:23] Looking for models/hive/ph_toolchest tex replacement...MISS (materials/models/hive/ph_toolchest/metal_tool_chest.tga)\n[10:44:23] HIVE_ACTOR_LOADED models/hive/ph_toolchest.mdl\n[10:44:23] loading models/hive/ph_commode.mdl\n[10:44:23] Looking for models/hive/ph_commode tex replacement...MISS (materials/models/hive/ph_commode/GothicCommode_01.tga)\n[10:44:24] HIVE_ACTOR_LOADED models/hive/ph_commode.mdl\n[10:44:24] HIVE_ACTOR_LOADED models/hive/ph_toolchest.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\n[10:44:24] loading models/hive/ph_saint.mdl\n[10:44:24] Looking for models/hive/ph_saint tex replacement...MISS (materials/models/hive/ph_saint/gothic_statue.tga)\n[10:44:24] HIVE_ACTOR_LOADED models/hive/ph_saint.mdl\n[10:44:24] loading models/hive/ph_cart.mdl\n[10:44:24] Looking for models/hive/ph_cart tex replacement...MISS (materials/models/hive/ph_cart/industrial_storage_cart.tga)\n[10:44:24] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl\n[10:44:24] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:24] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl\n[10:44:24] loading models/hive/ph_barrel.mdl\n[10:44:24] Looking for models/hive/ph_barrel tex replacement...MISS (materials/models/hive/ph_barrel/barrel_03.tga)\n[10:44:24] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl\n[10:44:24] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:25] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl\n[10:44:25] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 14 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\n[10:44:32] loading models/hive/shift_panel_matched.mdl\n[10:44:32] Looking for models/hive/shift_panel_matched tex replacement...MISS (materials/models/hive/shift_panel_matched/atelier_0.tga)\n[10:44:32] Looking for models/hive/shift_panel_matched tex replacement...MISS (materials/models/hive/shift_panel_matched/atelier_1.tga)\n[10:44:32] Looking for models/hive/shift_panel_matched tex replacement...MISS (materials/models/hive/shift_panel_matched/atelier_2.tga)\n[10:44:32] HIVE_ACTOR_LOADED models/hive/shift_panel_matched.mdl\n[10:44:32] loading models/hive/shift_ration_wait.mdl\n[10:44:32] Looking for models/hive/shift_ration_wait tex replacement...MISS (materials/models/hive/shift_ration_wait/atelier_0.tga)\n[10:44:32] Looking for models/hive/shift_ration_wait tex replacement...MISS (materials/models/hive/shift_ration_wait/atelier_1.tga)\n[10:44:32] Looking for models/hive/shift_ration_wait tex replacement...MISS (materials/models/hive/shift_ration_wait/atelier_2.tga)\n[10:44:32] HIVE_ACTOR_LOADED models/hive/shift_ration_wait.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\n[10:44:32] Firing: (hive_shift_story_gate)\n[10:44:32] Found: func_door, firing (hive_shift_story_gate)\n[10:44:32] Warning: late precache of common/null.wav\nHIVE_SHIFT_GATE_NATIVE\n[10:44:32] Error: Could not load sound sound/common/null.wav\n[10:44:32] loading models/hive/shift_ration_witness_paid.mdl\n[10:44:32] Looking for models/hive/shift_ration_witness_paid tex replacement...MISS (materials/models/hive/shift_ration_witness_paid/atelier_0.tga)\n[10:44:32] Looking for models/hive/shift_ration_witness_paid tex replacement...MISS (materials/models/hive/shift_ration_witness_paid/atelier_1.tga)\n[10:44:32] Looking for models/hive/shift_ration_witness_paid tex replacement...MISS (materials/models/hive/shift_ration_witness_paid/atelier_2.tga)\n[10:44:32] HIVE_ACTOR_LOADED models/hive/shift_ration_witness_paid.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[10:44:33] HIVE_ACTOR_SEQUENCE 0 11\nHIVE_ACTOR_CLOCK 0 11 25.60\n[10:44:33] HIVE_ACTOR_SEQUENCE 1 13\nHIVE_ACTOR_CLOCK 1 13 38.14\n[10:44:33] HIVE_ACTOR_SEQUENCE 2 13\nHIVE_ACTOR_CLOCK 2 13 29.24\n[10:44:33] HIVE_ACTOR_SEQUENCE 3 11\nHIVE_ACTOR_CLOCK 3 11 25.60\n[10:44:33] HIVE_ACTOR_SEQUENCE 4 13\nHIVE_ACTOR_CLOCK 4 13 29.24\n[10:44:33] HIVE_ACTOR_SEQUENCE 5 13\nHIVE_ACTOR_CLOCK 5 13 29.24\n[10:44:33] HIVE_ACTOR_SEQUENCE 6 11\nHIVE_ACTOR_CLOCK 6 11 25.60\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_ACTOR_CLOCK 0 11 70.40\nHIVE_ACTOR_CLOCK 1 13 76.29\n[10:44:33] HIVE_ACTOR_SEQUENCE 2 0\nHIVE_ACTOR_CLOCK 2 0 4.61\nHIVE_ACTOR_CLOCK 3 11 70.40\n[10:44:33] HIVE_ACTOR_SEQUENCE 4 0\nHIVE_ACTOR_CLOCK 4 0 7.17\n[10:44:33] HIVE_ACTOR_SEQUENCE 5 0\nHIVE_ACTOR_CLOCK 5 0 218.37\nHIVE_ACTOR_CLOCK 6 11 70.40\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_ACTOR_CLOCK 0 11 160.00\nHIVE_ACTOR_CLOCK 1 13 152.58\nHIVE_ACTOR_CLOCK 2 0 76.29\nHIVE_ACTOR_CLOCK 3 11 160.00\nHIVE_ACTOR_CLOCK 4 0 78.85\nHIVE_ACTOR_CLOCK 5 0 34.05\nHIVE_ACTOR_CLOCK 6 11 160.00\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_ACTOR_CLOCK 0 11 204.80\nHIVE_ACTOR_CLOCK 3 11 204.80\nHIVE_ACTOR_CLOCK 5 0 69.89\nHIVE_ACTOR_CLOCK 6 11 204.80\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_ACTOR_CLOCK 1 13 228.86\nHIVE_ACTOR_CLOCK 2 0 147.97\nHIVE_ACTOR_CLOCK 4 0 150.53\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\nHIVE_ACTOR_CLOCK 5 0 141.57\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\n[10:44:38] HIVE_ACTOR_SEQUENCE 1 1\nHIVE_ACTOR_CLOCK 1 1 44.90\nHIVE_ACTOR_CLOCK 2 0 219.65\nHIVE_ACTOR_CLOCK 4 0 222.21\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_ACTOR_CLOCK 1 1 123.49\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1",
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 1.4861111111111112,
+            "y": 0.0008333333333333649,
+            "z": 2.256111111111111
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "engineer",
+        "action": "service-access",
+        "observation": {
+          "player": {
+            "x": 11.383611111111112,
+            "y": 0.0008333333333333649,
+            "z": 8.13888888888889
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": 7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "record-signal",
+        "proof": {
+          "channel": "B",
+          "multiplier": 2,
+          "confirmed": true
+        },
+        "observation": {
+          "player": {
+            "x": 13.632777777777777,
+            "y": 0.0008333333333333649,
+            "z": -3.1241666666666665
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "print-counter-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": 13.632777777777777,
+            "y": 0.0008333333333333649,
+            "z": -3.1241666666666665
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "listen",
+        "observation": {
+          "player": {
+            "x": -2.818611111111111,
+            "y": 0.0008333333333333649,
+            "z": 9.478333333333333
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-resident",
+              "pos": {
+                "x": -2.3963048476929907,
+                "y": 0,
+                "z": 8.405542728460514
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -2.8,
+                "y": 0,
+                "z": 7.8
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "worker",
+        "action": "worker-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "flip",
+            "field": "back"
+          },
+          {
+            "verb": "inspect",
+            "field": "stamp"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -4.901944444444444,
+            "y": 0.0008333333333333649,
+            "z": 10.311666666666667
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "worker",
+              "pos": {
+                "x": -4.8,
+                "y": 0,
+                "z": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-regulation",
+        "action": "read-rule",
+        "observation": {
+          "player": {
+            "x": -10.735277777777778,
+            "y": 0.0008333333333333649,
+            "z": 11.145000000000001
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-witness",
+              "pos": {
+                "x": -9.8,
+                "y": 0,
+                "z": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-registry",
+        "action": "inspect-seal",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "flip",
+            "field": "back"
+          },
+          {
+            "verb": "inspect",
+            "field": "stamp"
+          },
+          {
+            "verb": "inspect",
+            "field": "correction"
+          },
+          {
+            "verb": "return",
+            "field": "registry"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -10.077222222222222,
+            "y": 0.0008333333333333649,
+            "z": 5.453055555555555
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-archive",
+        "action": "archive-copy",
+        "proof": [
+          {
+            "verb": "apply",
+            "field": "right"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -12.108611111111111,
+            "y": 3.0008333333333335,
+            "z": 0.24916666666666668
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "witness",
+        "observation": {
+          "player": {
+            "x": 0.3438888888888889,
+            "y": 0.0008333333333333649,
+            "z": 0.6658333333333333
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "ration",
+        "action": "ration",
+        "observation": {
+          "player": {
+            "x": -3.8705555555555557,
+            "y": 0.0008333333333333649,
+            "z": -13.513055555555557
+          },
+          "gateOpen": true,
+          "witnesses": [
+            {
+              "id": "ration-keeper",
+              "pos": {
+                "x": -4,
+                "y": 0,
+                "z": -15
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -3,
+                "y": 0,
+                "z": -13.5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "exit",
+        "action": "exit",
+        "observation": {
+          "player": {
+            "x": -0.07027777777777777,
+            "y": 0.0008333333333333649,
+            "z": -23.3125
+          },
+          "gateOpen": true,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

@@ -1,0 +1,1604 @@
+{
+  "status": "actual-r16-speech-gait-service-panel-pass",
+  "uiViews": [
+    {
+      "label": "dialogue-clerk-accept",
+      "actualPose": [
+        53.5,
+        -81.22,
+        36.03,
+        0,
+        178.97,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        430.8125,
+        225.0625,
+        706,
+        466
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 239,
+      "actorHud": "Регистратор",
+      "focused": "Получить временный наряд"
+    },
+    {
+      "label": "dialogue-engineer-service-access",
+      "actualPose": [
+        409.81,
+        -293,
+        36.03,
+        0,
+        87.6,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        430.8125,
+        242.609375,
+        706,
+        466
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 221,
+      "actorHud": "Рем",
+      "focused": "Запросить доступ к панели"
+    },
+    {
+      "label": "actual-panel-controls-before",
+      "actualPose": [
+        490.78,
+        112.47,
+        36.03,
+        0,
+        73.93,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        12,
+        12,
+        324,
+        464.71875
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 451,
+      "actorHud": "Сигнальный узел",
+      "focused": "A · сектор IV"
+    }
+  ],
+  "stations": [
+    {
+      "label": "normal-first-person-spawn",
+      "pose": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "elapsedMs": 35436,
+      "events": 0
+    },
+    {
+      "label": "entry-to-plaza",
+      "pose": [
+        0,
+        -654,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "lookAt": [
+        0,
+        2
+      ],
+      "events": 0,
+      "elapsedMs": 70756
+    },
+    {
+      "label": "plaza-wide-registration",
+      "pose": [
+        0,
+        -369,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "lookAt": [
+        0,
+        2
+      ],
+      "events": 0,
+      "elapsedMs": 91053
+    },
+    {
+      "label": "plaza-right-junction",
+      "pose": [
+        14.97,
+        -332.88,
+        36.03,
+        0,
+        348.07,
+        28,
+        1
+      ],
+      "lookAt": [
+        11.5,
+        9.4
+      ],
+      "events": 1,
+      "elapsedMs": 205643
+    },
+    {
+      "label": "service-gallery-long-axis",
+      "pose": [
+        417.34,
+        -338.69,
+        36.03,
+        0,
+        87.6,
+        28,
+        1
+      ],
+      "lookAt": [
+        14,
+        -3.9
+      ],
+      "events": 1,
+      "elapsedMs": 239300
+    },
+    {
+      "label": "service-gallery-mid",
+      "pose": [
+        418,
+        -97.94,
+        36.03,
+        0,
+        73.93,
+        28,
+        1
+      ],
+      "lookAt": [
+        14,
+        -3.9
+      ],
+      "events": 2,
+      "elapsedMs": 319856
+    }
+  ],
+  "nativeRequests": [
+    {
+      "path": "/xash/runtime/hive.js",
+      "status": 200,
+      "size": 1812201,
+      "sha256": "1d50594841e08b4f54356f0b8c7f81b56b568c06124a557a710e1d877e428b9f"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 12423,
+      "sha256": "390b8fd63432a9af8823e031c1d69d9876296be0e027ab448055a9a17b19c0b7"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "size": 5022400,
+      "sha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL_normal.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f"
+    },
+    {
+      "path": "/xash/shift/hero/manifest.json",
+      "status": 200,
+      "size": 1914,
+      "sha256": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_clerk.mdl",
+      "status": 200,
+      "size": 473004,
+      "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_archive.mdl",
+      "status": 200,
+      "size": 115456,
+      "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+    },
+    {
+      "path": "/xash/shift/service-kit/manifest.json",
+      "status": 200,
+      "size": 1430,
+      "sha256": "d733d335b1d97dd202a3fc928f795219c5d95317bec2912e7f4982792c760e7e"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+      "status": 200,
+      "size": 1335304,
+      "sha256": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+      "status": 200,
+      "size": 1305088,
+      "sha256": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+      "status": 200,
+      "size": 1192892,
+      "sha256": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 12423,
+      "sha256": "390b8fd63432a9af8823e031c1d69d9876296be0e027ab448055a9a17b19c0b7"
+    },
+    {
+      "path": "/xash/shift/cast/a_8802dd3c9df9934582a4.mdl",
+      "status": 200,
+      "size": 1534724,
+      "sha256": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1"
+    },
+    {
+      "path": "/xash/shift/cast/a_2177b603a38f20f9e72f.mdl",
+      "status": 200,
+      "size": 1442464,
+      "sha256": "2177b603a38f20f9e72fa2d137601213e2ba343e28dca7a0708f8e3c1d1cbe49"
+    }
+  ],
+  "speechWitness": [
+    {
+      "id": "clerk",
+      "action": "accept",
+      "label": "first",
+      "opening": {
+        "ms": 156058.59999999404,
+        "mode": "waiting-turn",
+        "sequence": 13,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 2.719957683064809,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0,
+          "turn": {
+            "phase": 0.6628457535114504,
+            "direction": 1
+          }
+        }
+      },
+      "begin": {
+        "ms": 156887,
+        "mode": "single-captured-gesture",
+        "sequence": 11,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 2.9709325547833725,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "settled": {
+        "ms": 160105.40000000596,
+        "mode": "listening",
+        "sequence": 0,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 2.9709325547833725,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "samples": [
+        {
+          "ms": 154900,
+          "mode": "scheduled",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 1.5707963267948966,
+            "state": "work",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 155491.20000000298,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 1.8004910687396651,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.2907450794612735,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 155693.40000000596,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.0551892337683952,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.39540493527887094,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 155875.70000000298,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.429992429336343,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.5350211829395499,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 156058.59999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.719957683064809,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.6628457535114504,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 156179.79999999702,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.855523470840313,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.7908098705577622,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 156421.40000000596,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.921084525351786,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.8838175957609923,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 156639.90000000596,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 1,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 156887,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 157240,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 157507.90000000596,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 157797.90000000596,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 159622.29999999702,
+          "mode": "listening",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 159861.09999999404,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 160105.40000000596,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "clerk",
+      "action": "accept",
+      "label": "reopen",
+      "opening": {
+        "ms": 169260.79999999702,
+        "mode": "single-captured-gesture",
+        "sequence": 13,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 2.9709325547833725,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "begin": {
+        "ms": 169544,
+        "mode": "single-captured-gesture",
+        "sequence": 11,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 2.9709325547833725,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "settled": {
+        "ms": 173446.90000000596,
+        "mode": "listening",
+        "sequence": 0,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 2.9709325547833725,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "samples": [
+        {
+          "ms": 167472.29999999702,
+          "mode": "scheduled",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 1.5707963267948966,
+            "state": "work",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 167910.79999999702,
+          "mode": "waiting-turn",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 1.6228700784514265,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.13954647442346324,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 168286.90000000596,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.153146791098532,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.4302217806475209,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 168609.79999999702,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.7458359258229788,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.6860802415029489,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 168963.90000000596,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9280025952305233,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.8953999531381436,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 169260.79999999702,
+          "mode": "single-captured-gesture",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 169544,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 169843.09999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 170321.40000000596,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 171312.29999999702,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 172630,
+          "mode": "listening",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 173081.59999999404,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 173191.29999999702,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 173446.90000000596,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.9709325547833725,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "engineer",
+      "action": "service-access",
+      "label": "first",
+      "opening": {
+        "ms": 289223.200000003,
+        "mode": "waiting-turn",
+        "sequence": 13,
+        "actor": {
+          "id": "engineer",
+          "node": "engineer",
+          "next": null,
+          "x": 11.5,
+          "y": 0,
+          "z": 7,
+          "yaw": 6.89404267390251,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0,
+          "turn": {
+            "phase": 0.5961153846153712,
+            "direction": 1
+          }
+        }
+      },
+      "begin": {
+        "ms": 290700.09999999404,
+        "mode": "single-captured-gesture",
+        "sequence": 11,
+        "actor": {
+          "id": "engineer",
+          "node": "engineer",
+          "next": null,
+          "x": 11.5,
+          "y": 0,
+          "z": 7,
+          "yaw": 7.75214006909158,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "settled": {
+        "ms": 294329,
+        "mode": "listening",
+        "sequence": 0,
+        "actor": {
+          "id": "engineer",
+          "node": "engineer",
+          "next": null,
+          "x": 11.5,
+          "y": 0,
+          "z": 7,
+          "yaw": 7.75214006909158,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "samples": [
+        {
+          "ms": 287500.5,
+          "mode": "scheduled",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 4.71238898038469,
+            "state": "work",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 288230,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 4.897987253383068,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.1923076923076923,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 288529.59999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 5.44069711814439,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.33973076923076473,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 288887.5,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 6.15182516408715,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.4614999999999865,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 289223.200000003,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 6.89404267390251,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.5961153846153712,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 289709.200000003,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.4392604860588225,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.7563846153846063,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 290032.40000000596,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.674743286519511,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.9102307692307602,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 290367.799999997,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.752140069091581,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 1,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 290700.09999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.75214006909158,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 290988.40000000596,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.75214006909158,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 291369.799999997,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.75214006909158,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 291834,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.75214006909158,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 293549.90000000596,
+          "mode": "listening",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.75214006909158,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 293995.299999997,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.75214006909158,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 294329,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": null,
+            "x": 11.5,
+            "y": 0,
+            "z": 7,
+            "yaw": 7.75214006909158,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        }
+      ]
+    }
+  ],
+  "gaitWitness": [
+    {
+      "id": "clerk",
+      "start": {
+        "id": "clerk",
+        "node": "clerk",
+        "next": "plaza",
+        "x": 0,
+        "y": 0,
+        "z": 6.4491349999999885,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 0.95
+      },
+      "end": {
+        "id": "clerk",
+        "node": "clerk",
+        "next": "plaza",
+        "x": 0,
+        "y": 0,
+        "z": 7.098269999999991,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 0.95
+      },
+      "d": 0.6491350000000029,
+      "nativeWalk": true
+    },
+    {
+      "id": "worker",
+      "start": {
+        "id": "worker",
+        "node": "queue",
+        "next": "worker",
+        "x": -3.1779785941894634,
+        "y": 0,
+        "z": 8.026787156513677,
+        "yaw": 0.540419500270584,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "end": {
+        "id": "worker",
+        "node": "queue",
+        "next": "worker",
+        "x": -3.7861168645694256,
+        "y": 0,
+        "z": 8.391670118741656,
+        "yaw": 0.540419500270584,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "d": 0.7092049999999976,
+      "nativeWalk": true
+    }
+  ],
+  "nativeMotion": [
+    {
+      "kind": "actual-opening",
+      "x": 0,
+      "z": 9.4,
+      "toX": 11.5,
+      "pose": [
+        411.66,
+        -365.62,
+        36.03,
+        0,
+        348.07,
+        28,
+        1
+      ]
+    },
+    {
+      "kind": "actual-service-jump-crouch",
+      "ground": [
+        418,
+        -97.94,
+        36.03,
+        0,
+        73.93,
+        28,
+        1
+      ],
+      "jump": [
+        [
+          418,
+          -97.94,
+          74.09,
+          0,
+          73.93,
+          28,
+          0
+        ],
+        [
+          418,
+          -97.94,
+          71.34,
+          0,
+          73.93,
+          28,
+          0
+        ],
+        [
+          418,
+          -97.94,
+          42.44,
+          0,
+          73.93,
+          28,
+          0
+        ],
+        [
+          418,
+          -97.94,
+          36.03,
+          0,
+          73.93,
+          28,
+          1
+        ],
+        [
+          418,
+          -97.94,
+          36.03,
+          0,
+          73.93,
+          28,
+          1
+        ],
+        [
+          418,
+          -97.94,
+          36.03,
+          0,
+          73.93,
+          28,
+          1
+        ],
+        [
+          418,
+          -97.94,
+          36.03,
+          0,
+          73.93,
+          28,
+          1
+        ],
+        [
+          418,
+          -97.94,
+          36.03,
+          0,
+          73.93,
+          28,
+          1
+        ]
+      ],
+      "lightStates": [
+        "service",
+        "service",
+        "service",
+        "service",
+        "service",
+        "service",
+        "service",
+        "service"
+      ],
+      "landed": [
+        418,
+        -97.94,
+        36.03,
+        0,
+        73.93,
+        28,
+        1
+      ],
+      "duck": [
+        418,
+        -97.94,
+        18.03,
+        0,
+        73.93,
+        12,
+        1
+      ],
+      "rise": [
+        418,
+        -97.94,
+        36.03,
+        0,
+        73.93,
+        28,
+        1
+      ]
+    }
+  ],
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 1.4861111111111112,
+            "y": 0.0008333333333333649,
+            "z": 2.256111111111111
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "engineer",
+        "action": "service-access",
+        "observation": {
+          "player": {
+            "x": 11.383611111111112,
+            "y": 0.0008333333333333649,
+            "z": 8.13888888888889
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": 7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "record-signal",
+        "proof": {
+          "channel": "B",
+          "multiplier": 2,
+          "confirmed": true
+        },
+        "observation": {
+          "player": {
+            "x": 13.632777777777777,
+            "y": 0.0008333333333333649,
+            "z": -3.1241666666666665
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "print-counter-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": 13.632777777777777,
+            "y": 0.0008333333333333649,
+            "z": -3.1241666666666665
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

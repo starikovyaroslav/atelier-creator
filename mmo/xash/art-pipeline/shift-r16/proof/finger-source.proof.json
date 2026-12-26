@@ -1,0 +1,1852 @@
+[
+  {
+    "clip": "Idle_Loop",
+    "baselineSHA": "a897e31eb7ae1d64c32929d24fc9e62f38109eb4f065b956f07c3d7389a19932",
+    "candidateSHA": "be90eae040bccd8d1ec78946848d7506f9e5c227814dd69c559d42697ae78b85",
+    "unchangedChannels": 45,
+    "fingerChannels": [
+      {
+        "bone": "Bip01 L Finger0",
+        "meanBeforeDeg": 11.938334469314647,
+        "meanAfterDeg": 5.01413947531936,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger01",
+        "meanBeforeDeg": 25.521662132490835,
+        "meanAfterDeg": 10.719078701312133,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger02",
+        "meanBeforeDeg": 86.81911751612722,
+        "meanAfterDeg": 36.464015933133865,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger1",
+        "meanBeforeDeg": 78.04078666135656,
+        "meanAfterDeg": 32.77712729153549,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger11",
+        "meanBeforeDeg": 77.12117495298938,
+        "meanAfterDeg": 32.39089888063204,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger12",
+        "meanBeforeDeg": 77.12112055310222,
+        "meanAfterDeg": 32.3908725997552,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger2",
+        "meanBeforeDeg": 78.04079787193409,
+        "meanAfterDeg": 32.777150753277844,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger21",
+        "meanBeforeDeg": 77.12119602087736,
+        "meanAfterDeg": 32.390895428802054,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger22",
+        "meanBeforeDeg": 77.12111302247541,
+        "meanAfterDeg": 32.39085031020593,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger3",
+        "meanBeforeDeg": 78.04079599760865,
+        "meanAfterDeg": 32.77712426062156,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger31",
+        "meanBeforeDeg": 77.1211800348783,
+        "meanAfterDeg": 32.390883163878335,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger32",
+        "meanBeforeDeg": 77.12114297762822,
+        "meanAfterDeg": 32.39090062722472,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger4",
+        "meanBeforeDeg": 83.91335953375344,
+        "meanAfterDeg": 35.243600610151105,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger41",
+        "meanBeforeDeg": 77.17077692820831,
+        "meanAfterDeg": 32.41170307974004,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger42",
+        "meanBeforeDeg": 77.12116045607894,
+        "meanAfterDeg": 32.39090787993981,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger0",
+        "meanBeforeDeg": 11.93823620157525,
+        "meanAfterDeg": 5.014003525148466,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger01",
+        "meanBeforeDeg": 25.521657815547094,
+        "meanAfterDeg": 10.719137195972635,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger02",
+        "meanBeforeDeg": 86.81909584227877,
+        "meanAfterDeg": 36.46402842421072,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger1",
+        "meanBeforeDeg": 78.0408490846748,
+        "meanAfterDeg": 32.777141010230636,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger11",
+        "meanBeforeDeg": 77.12111436609185,
+        "meanAfterDeg": 32.39086409913009,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger12",
+        "meanBeforeDeg": 77.12112287774151,
+        "meanAfterDeg": 32.39086956058511,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger2",
+        "meanBeforeDeg": 78.04082994236308,
+        "meanAfterDeg": 32.77712483510048,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger21",
+        "meanBeforeDeg": 77.12112471438324,
+        "meanAfterDeg": 32.39087133020398,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger22",
+        "meanBeforeDeg": 77.12118041855116,
+        "meanAfterDeg": 32.39089120996395,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger3",
+        "meanBeforeDeg": 78.04085049400733,
+        "meanAfterDeg": 32.77714599765531,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger31",
+        "meanBeforeDeg": 77.12110199981876,
+        "meanAfterDeg": 32.39086833150184,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger32",
+        "meanBeforeDeg": 77.12118801398053,
+        "meanAfterDeg": 32.39089007910175,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger4",
+        "meanBeforeDeg": 83.91336382807638,
+        "meanAfterDeg": 35.243607959337965,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger41",
+        "meanBeforeDeg": 77.17083868210757,
+        "meanAfterDeg": 32.41174113001808,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger42",
+        "meanBeforeDeg": 77.12119162451212,
+        "meanAfterDeg": 32.39091179662974,
+        "factor": 0.58
+      }
+    ],
+    "envelope": {
+      "L": {
+        "rawMaxM": 0.019082050073576044,
+        "correctionMaxM": 0.019082050073576044,
+        "values": [
+          0.012832828301421541,
+          0.0128491514139407,
+          0.012884240430813074,
+          0.012929526081150007,
+          0.012964444315735343,
+          0.012977960535457442,
+          0.012986343087591355,
+          0.012791497399620422,
+          0.012213362830861219,
+          0.011008211067949216,
+          0.009556121249436497,
+          0.008630447951912314,
+          0.008498365063564661,
+          0.008843977764326254,
+          0.009402806562627231,
+          0.010328989419005064,
+          0.012040901489557793,
+          0.014496042710785523,
+          0.01684596233361626,
+          0.01829900337368926,
+          0.018872869227596872,
+          0.019040958808080176,
+          0.019021674338502152,
+          0.0189642711329231,
+          0.01880324918868562,
+          0.018495448143597357,
+          0.01804019487817879,
+          0.017465047972903058,
+          0.01680026491578386,
+          0.016075521382047098,
+          0.015324432812617868,
+          0.014591656421342247,
+          0.013941368183726256,
+          0.013447370259072281,
+          0.013148709707732163,
+          0.013012513122349178,
+          0.012961353979550498,
+          0.012822530374786416,
+          0.012383129177456487,
+          0.011399290864980444,
+          0.01006258111556825,
+          0.009009676651962123,
+          0.008658164166406733,
+          0.008881040835129944,
+          0.009418424292519274,
+          0.010356058173113832,
+          0.012076975726915077,
+          0.014534650516662723,
+          0.016885265808465135,
+          0.01833918427751153,
+          0.018913692748581692,
+          0.019082050073576044,
+          0.019062934446556504,
+          0.019005647067655104,
+          0.018843382340184157,
+          0.01853032160711942,
+          0.01806540423301803,
+          0.01748286024778299,
+          0.016834587067719696,
+          0.01620681124861305,
+          0.015717964639249214
+        ]
+      },
+      "R": {
+        "rawMaxM": 0.03467114880934893,
+        "correctionMaxM": 0.03467114880934893,
+        "values": [
+          0.0015409278243530156,
+          0.003365077740175358,
+          0.005868909093282313,
+          0.008858694774099953,
+          0.012359151631136139,
+          0.016487001943021135,
+          0.020882913368027292,
+          0.024773319420302878,
+          0.027792625408110522,
+          0.030111395836428956,
+          0.0319224815279724,
+          0.03325242934983916,
+          0.03408549838225104,
+          0.03449114846166236,
+          0.03463248871809433,
+          0.03467114880934893,
+          0.034666148853950134,
+          0.03464926946617649,
+          0.03458791828912551,
+          0.03440111138336181,
+          0.03391589875593541,
+          0.03284768951311575,
+          0.03080925671022692,
+          0.02755648954163692,
+          0.02350217727730991,
+          0.019498335042808318,
+          0.01587073991699286,
+          0.012335871168782094,
+          0.008750180673406374,
+          0.005608816468981298,
+          0.0038510716688190147,
+          0.004004421378764565,
+          0.005759329543878984,
+          0.00850375587358529,
+          0.011950324662430506,
+          0.016080686879705895,
+          0.020500521310495626,
+          0.0244299045570815,
+          0.02749929020465747,
+          0.029864667267481937,
+          0.03166983363660892,
+          0.03288203531258452,
+          0.03351733684622818,
+          0.03377121117422334,
+          0.03387876228518209,
+          0.03395445026908854,
+          0.03400725090941284,
+          0.0340305366851698,
+          0.034039558110640654,
+          0.033943013533517946,
+          0.03353743015821918,
+          0.03226812854320371,
+          0.029670545433257207,
+          0.026092616861556797,
+          0.02247429250562085,
+          0.019230684835296573,
+          0.016073221424892474,
+          0.01269301991063383,
+          0.009118006390685244,
+          0.005777545897981617,
+          0.003320332287901048
+        ]
+      }
+    }
+  },
+  {
+    "clip": "Jog_Fwd_Loop",
+    "baselineSHA": "9b75d44f3a3c902b23f550304dd85e0e6e5b5ee2ff6a8aa81e1630b1a304f32c",
+    "candidateSHA": "116d847f2bc01046d12fb37e4fb06c37cf3d123457bae4a3e564a279af4e7998",
+    "unchangedChannels": 51,
+    "fingerChannels": [
+      {
+        "bone": "Bip01 L Finger0",
+        "meanBeforeDeg": 11.938282442367091,
+        "meanAfterDeg": 6.39899131803807,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger01",
+        "meanBeforeDeg": 25.521678648184306,
+        "meanAfterDeg": 13.679604569522246,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger02",
+        "meanBeforeDeg": 86.81911021152891,
+        "meanAfterDeg": 46.5350310272679,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger1",
+        "meanBeforeDeg": 78.04084311818931,
+        "meanAfterDeg": 41.82990070417067,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger11",
+        "meanBeforeDeg": 77.12112853071265,
+        "meanAfterDeg": 41.33693348663679,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger12",
+        "meanBeforeDeg": 77.12109799927293,
+        "meanAfterDeg": 41.33689724763439,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger2",
+        "meanBeforeDeg": 78.04080515921851,
+        "meanAfterDeg": 41.82987068244733,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger21",
+        "meanBeforeDeg": 77.12123780223276,
+        "meanAfterDeg": 41.336982357217835,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger22",
+        "meanBeforeDeg": 77.12112165874707,
+        "meanAfterDeg": 41.336909104459075,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger3",
+        "meanBeforeDeg": 78.04077742162622,
+        "meanAfterDeg": 41.82986005719942,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger31",
+        "meanBeforeDeg": 77.12118020538311,
+        "meanAfterDeg": 41.33694810887446,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger32",
+        "meanBeforeDeg": 77.12112169934792,
+        "meanAfterDeg": 41.33693009781164,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger4",
+        "meanBeforeDeg": 83.91332814520474,
+        "meanAfterDeg": 44.97754435968533,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger41",
+        "meanBeforeDeg": 77.1708513400185,
+        "meanAfterDeg": 41.36355882796947,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger42",
+        "meanBeforeDeg": 77.1211286998454,
+        "meanAfterDeg": 41.336922818228665,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger0",
+        "meanBeforeDeg": 11.938163147557356,
+        "meanAfterDeg": 6.398775804628573,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger01",
+        "meanBeforeDeg": 25.52175594369434,
+        "meanAfterDeg": 13.679672517962029,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger02",
+        "meanBeforeDeg": 86.81902728309768,
+        "meanAfterDeg": 46.53500248469017,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger1",
+        "meanBeforeDeg": 78.04073350613665,
+        "meanAfterDeg": 41.829835164165836,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger11",
+        "meanBeforeDeg": 77.12118410097636,
+        "meanAfterDeg": 41.33695283095765,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger12",
+        "meanBeforeDeg": 77.12111266435087,
+        "meanAfterDeg": 41.33690384643476,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger2",
+        "meanBeforeDeg": 78.0408365973803,
+        "meanAfterDeg": 41.82988274118939,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger21",
+        "meanBeforeDeg": 77.12112325498462,
+        "meanAfterDeg": 41.33691707229749,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger22",
+        "meanBeforeDeg": 77.12117065922871,
+        "meanAfterDeg": 41.33694067716638,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger3",
+        "meanBeforeDeg": 78.04076318828497,
+        "meanAfterDeg": 41.82984611338954,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger31",
+        "meanBeforeDeg": 77.12124564163719,
+        "meanAfterDeg": 41.33699167464025,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger32",
+        "meanBeforeDeg": 77.12110385777025,
+        "meanAfterDeg": 41.33690550000521,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger4",
+        "meanBeforeDeg": 83.91336644433382,
+        "meanAfterDeg": 44.977558067560366,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger41",
+        "meanBeforeDeg": 77.17083822009953,
+        "meanAfterDeg": 41.363573328307794,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger42",
+        "meanBeforeDeg": 77.1211803972109,
+        "meanAfterDeg": 41.33696002785997,
+        "factor": 0.46399999999999997
+      }
+    ],
+    "envelope": {
+      "L": {
+        "rawMaxM": 0.0,
+        "correctionMaxM": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "R": {
+        "rawMaxM": 0.0,
+        "correctionMaxM": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "clip": "Idle_Talking_Loop",
+    "baselineSHA": "fec3fb93e37b2a0275731780797eccd98fea5542efbe67273b76e856f71e0aa5",
+    "candidateSHA": "bd34dfddb0aaad13897bc0b7676baa88c9b6d02d9810f295ba4c1389762bef8e",
+    "unchangedChannels": 51,
+    "fingerChannels": [
+      {
+        "bone": "Bip01 L Finger0",
+        "meanBeforeDeg": 0.01565616815349534,
+        "meanAfterDeg": 0.03345525953236425,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger01",
+        "meanBeforeDeg": 4.417107197916017,
+        "meanAfterDeg": 1.8547309220706443,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger02",
+        "meanBeforeDeg": 13.787399184197259,
+        "meanAfterDeg": 5.79066300114808,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger1",
+        "meanBeforeDeg": 0.0,
+        "meanAfterDeg": 0.0,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger11",
+        "meanBeforeDeg": 0.024838584050906578,
+        "meanAfterDeg": 0.013342412124019867,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger12",
+        "meanBeforeDeg": 0.01150872257514442,
+        "meanAfterDeg": 0.0,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger2",
+        "meanBeforeDeg": 34.03092998771657,
+        "meanAfterDeg": 14.293016969658707,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger21",
+        "meanBeforeDeg": 43.08630025952568,
+        "meanAfterDeg": 18.09621877959536,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger22",
+        "meanBeforeDeg": 23.031299387532645,
+        "meanAfterDeg": 9.67333903728261,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger3",
+        "meanBeforeDeg": 42.90117026187562,
+        "meanAfterDeg": 18.01848873799878,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger31",
+        "meanBeforeDeg": 40.17568796035749,
+        "meanAfterDeg": 16.8737805012687,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger32",
+        "meanBeforeDeg": 34.86647225373694,
+        "meanAfterDeg": 14.64393674476572,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger4",
+        "meanBeforeDeg": 43.02453675686757,
+        "meanAfterDeg": 18.070280214754124,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger41",
+        "meanBeforeDeg": 40.67687360053667,
+        "meanAfterDeg": 17.084241384698306,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger42",
+        "meanBeforeDeg": 33.19167031999441,
+        "meanAfterDeg": 13.940528157168028,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger0",
+        "meanBeforeDeg": 0.7438018219655199,
+        "meanAfterDeg": 0.3122131156960502,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger01",
+        "meanBeforeDeg": 5.687859113474892,
+        "meanAfterDeg": 2.3889309489921047,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger02",
+        "meanBeforeDeg": 18.17034898316536,
+        "meanAfterDeg": 7.631567705954417,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger1",
+        "meanBeforeDeg": 4.719377222452264,
+        "meanAfterDeg": 1.9822933709515622,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger11",
+        "meanBeforeDeg": 4.080857216288981,
+        "meanAfterDeg": 1.7265483664212244,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger12",
+        "meanBeforeDeg": 2.251593660083446,
+        "meanAfterDeg": 0.9456179149264785,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger2",
+        "meanBeforeDeg": 10.250484584911606,
+        "meanAfterDeg": 4.305048549293803,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger21",
+        "meanBeforeDeg": 22.01621491403035,
+        "meanAfterDeg": 9.246799102589728,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger22",
+        "meanBeforeDeg": 16.509575279868088,
+        "meanAfterDeg": 6.933932395630227,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger3",
+        "meanBeforeDeg": 22.164132085200023,
+        "meanAfterDeg": 9.30894223841871,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger31",
+        "meanBeforeDeg": 26.08278574076801,
+        "meanAfterDeg": 10.95475274676295,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger32",
+        "meanBeforeDeg": 18.64361160654665,
+        "meanAfterDeg": 7.830327045457341,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger4",
+        "meanBeforeDeg": 19.68026926018698,
+        "meanAfterDeg": 8.265610127954286,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger41",
+        "meanBeforeDeg": 26.54743646372378,
+        "meanAfterDeg": 11.14991751228231,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger42",
+        "meanBeforeDeg": 16.318045989512047,
+        "meanAfterDeg": 6.853627140646759,
+        "factor": 0.58
+      }
+    ],
+    "envelope": {
+      "L": {
+        "rawMaxM": 0.0,
+        "correctionMaxM": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "R": {
+        "rawMaxM": 0.0,
+        "correctionMaxM": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "clip": "Crouch_Fwd_Loop",
+    "baselineSHA": "f533158e235c4823e3ee57664b447550d45cc613f7b8df330ecbebedd0f2f2e8",
+    "candidateSHA": "29f999316a9ebc09454a53dd988525bed239a8fd5eb532bfeb5508b0dd47c5db",
+    "unchangedChannels": 81,
+    "fingerChannels": [],
+    "envelope": {}
+  },
+  {
+    "clip": "Crouch_Idle_Loop",
+    "baselineSHA": "ccfe4c8fc380f001569bbd5fabf107cf1e74bc74977bcc0fae0d4fcb5c7863ff",
+    "candidateSHA": "7839d25d470f2acc96cd1ae59d748c986a9d3cf2157874b79be08f7bff3352eb",
+    "unchangedChannels": 81,
+    "fingerChannels": [],
+    "envelope": {}
+  },
+  {
+    "clip": "Jump_Start",
+    "baselineSHA": "24bd4bc56a7d511467388a19aa058abbad24cfbe3479ec3d7ce79d13fb7ab35b",
+    "candidateSHA": "9e27e4f7b901d612c4f69efc74a308a75426a9b8f792f140c506674176f93901",
+    "unchangedChannels": 81,
+    "fingerChannels": [],
+    "envelope": {}
+  },
+  {
+    "clip": "Jump_Loop",
+    "baselineSHA": "3f7154e20f021de30d814bac815fc7452f71c5f75fc7b49310c7c9b446ecb7ec",
+    "candidateSHA": "6700535176b31415981bb21d78d0449a6d997f2cbf66ebbb767c62046aca704b",
+    "unchangedChannels": 81,
+    "fingerChannels": [],
+    "envelope": {}
+  },
+  {
+    "clip": "Jump_Land",
+    "baselineSHA": "ba64cb9617dc8a9c3819d92da06a38eef64ab80869afc30d1c839be68a0738c1",
+    "candidateSHA": "beb46d5dfd32146475973e4394d4123cad918470f9d1cfa3a513b15d3dc98742",
+    "unchangedChannels": 81,
+    "fingerChannels": [],
+    "envelope": {}
+  },
+  {
+    "clip": "Fixing_Kneeling",
+    "baselineSHA": "0f1cf0b65da29f666dd658d621f531b1f6aa7e96eb3f188a59f2065b4c41728c",
+    "candidateSHA": "d408e5a1034b7a100ea07eda1f5a8a9f3e680cb10a35fdaa60977b236eb9fd6d",
+    "unchangedChannels": 81,
+    "fingerChannels": [],
+    "envelope": {}
+  },
+  {
+    "clip": "Interact",
+    "baselineSHA": "177df7e323371d16da671e35617dd1692fdb7ee76a0e688d5b820adfff5678af",
+    "candidateSHA": "02c738dc09e4cf31c22e6b378b65f8b62d5995a90fe401287450d40b9c6f87aa",
+    "unchangedChannels": 45,
+    "fingerChannels": [
+      {
+        "bone": "Bip01 L Finger0",
+        "meanBeforeDeg": 11.938287865891843,
+        "meanAfterDeg": 5.014099001887314,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger01",
+        "meanBeforeDeg": 25.52168331744091,
+        "meanAfterDeg": 10.719070783439962,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger02",
+        "meanBeforeDeg": 86.81907138499349,
+        "meanAfterDeg": 36.46399790852423,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger1",
+        "meanBeforeDeg": 32.082502630144766,
+        "meanAfterDeg": 13.47465333251496,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger11",
+        "meanBeforeDeg": 30.521831272773124,
+        "meanAfterDeg": 12.819175778672342,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger12",
+        "meanBeforeDeg": 29.904111472725038,
+        "meanAfterDeg": 12.559704433486313,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger2",
+        "meanBeforeDeg": 78.04084772147321,
+        "meanAfterDeg": 32.777167176994965,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger21",
+        "meanBeforeDeg": 77.12111661240102,
+        "meanAfterDeg": 32.39085541143037,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger22",
+        "meanBeforeDeg": 77.12116055443396,
+        "meanAfterDeg": 32.390890691561566,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger3",
+        "meanBeforeDeg": 78.04077726466633,
+        "meanAfterDeg": 32.77712786250007,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger31",
+        "meanBeforeDeg": 77.12118020537781,
+        "meanAfterDeg": 32.39088315392324,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger32",
+        "meanBeforeDeg": 77.12113265328594,
+        "meanAfterDeg": 32.390876850012106,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger4",
+        "meanBeforeDeg": 83.91336747649109,
+        "meanAfterDeg": 35.24359592391911,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger41",
+        "meanBeforeDeg": 77.1708194377431,
+        "meanAfterDeg": 32.41172610487665,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 L Finger42",
+        "meanBeforeDeg": 77.12118128319855,
+        "meanAfterDeg": 32.390907274186816,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger0",
+        "meanBeforeDeg": 11.938186334918667,
+        "meanAfterDeg": 5.013973061249129,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger01",
+        "meanBeforeDeg": 25.521681149070055,
+        "meanAfterDeg": 10.719129051385655,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger02",
+        "meanBeforeDeg": 86.81904878968355,
+        "meanAfterDeg": 36.46400956554784,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger1",
+        "meanBeforeDeg": 78.04084013066961,
+        "meanAfterDeg": 32.77714269795411,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger11",
+        "meanBeforeDeg": 77.12110419646926,
+        "meanAfterDeg": 32.39086487685554,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger12",
+        "meanBeforeDeg": 77.12113319934863,
+        "meanAfterDeg": 32.390869308643495,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger2",
+        "meanBeforeDeg": 78.04084023105304,
+        "meanAfterDeg": 32.77714755508516,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger21",
+        "meanBeforeDeg": 77.12112471439042,
+        "meanAfterDeg": 32.390871330211105,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger22",
+        "meanBeforeDeg": 77.12118951025899,
+        "meanAfterDeg": 32.39088977510573,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger3",
+        "meanBeforeDeg": 78.04082592754065,
+        "meanAfterDeg": 32.77715293947465,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger31",
+        "meanBeforeDeg": 77.1211222561369,
+        "meanAfterDeg": 32.39086715896966,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger32",
+        "meanBeforeDeg": 77.12116704913146,
+        "meanAfterDeg": 32.39089068237656,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger4",
+        "meanBeforeDeg": 83.91337669669291,
+        "meanAfterDeg": 35.24361179373369,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger41",
+        "meanBeforeDeg": 77.17078491708072,
+        "meanAfterDeg": 32.411718514406545,
+        "factor": 0.58
+      },
+      {
+        "bone": "Bip01 R Finger42",
+        "meanBeforeDeg": 77.12117026333397,
+        "meanAfterDeg": 32.39088792676852,
+        "factor": 0.58
+      }
+    ],
+    "envelope": {
+      "L": {
+        "rawMaxM": 0.04666059947421732,
+        "correctionMaxM": 0.04666059947421732,
+        "values": [
+          0.04134145549316689,
+          0.04134250008882689,
+          0.041261404813093254,
+          0.040960506120439194,
+          0.04005962203234857,
+          0.03804149396903654,
+          0.03433858413648142,
+          0.028313630227025294,
+          0.019787934089034023,
+          0.010607984715297843,
+          0.003981896709246003,
+          0.0009820890531688435,
+          0.00015313057875085355,
+          1.4736650981424766e-05,
+          8.389601887104045e-07,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0707824976998744e-06,
+          1.8934334600520226e-05,
+          0.00019735338081323955,
+          0.0012710560226311248,
+          0.005172971302563733,
+          0.013766736528003629,
+          0.025302569089959287,
+          0.034834505453768615,
+          0.03984496804093084,
+          0.04192914860226907,
+          0.04336570969973437,
+          0.04484875963800784,
+          0.04596892513646629,
+          0.046487938496509756,
+          0.04666059947421732,
+          0.04661485355874781,
+          0.0464869898914341,
+          0.046207010939090874,
+          0.045845480948597944
+        ]
+      },
+      "R": {
+        "rawMaxM": 0.023951591585728287,
+        "correctionMaxM": 0.03995159158572829,
+        "values": [
+          0.020284276717728818,
+          0.023237373888418972,
+          0.026576830085493608,
+          0.029583607385437943,
+          0.032096364118320425,
+          0.034238205211365474,
+          0.03609159715996853,
+          0.03764887908485111,
+          0.038821633105357786,
+          0.03952818959654555,
+          0.039837373169036364,
+          0.03992988862991618,
+          0.03995159158572829,
+          0.03991828199827502,
+          0.039793761328252866,
+          0.03942955661015988,
+          0.03869202452551823,
+          0.03759022814917347,
+          0.036204729647615556,
+          0.034446249933619576,
+          0.03215309064649064,
+          0.029401713963072652,
+          0.026416354443310364,
+          0.02345718726364529,
+          0.02100334500376931,
+          0.01951849272850458,
+          0.01892908297456783,
+          0.018787755390602203,
+          0.018769882541747468,
+          0.018769386132576574,
+          0.0187696298718835,
+          0.018768251930512316,
+          0.018763134335658623,
+          0.01874792002813887,
+          0.018713152210652235,
+          0.01863799161263728,
+          0.018461937177004284,
+          0.01807838670972528,
+          0.017451134022406136,
+          0.016762431327658388,
+          0.01627896463621322,
+          0.016067288610676626,
+          0.01601032134055388,
+          0.01600098222888259,
+          0.01600005490508254,
+          0.016,
+          0.016,
+          0.016,
+          0.016
+        ]
+      }
+    }
+  },
+  {
+    "clip": "Sitting_Idle_Loop",
+    "baselineSHA": "9a3b0c825d5ce7f02fb9a7ffbf7996f1df22e9437dcefaba46db9b2887521b92",
+    "candidateSHA": "a73a42e2e41b9d4c48d31fde49af418cac933bb11edf9d8c7a44fc82725a18bc",
+    "unchangedChannels": 81,
+    "fingerChannels": [],
+    "envelope": {}
+  },
+  {
+    "clip": "Sitting_Exit",
+    "baselineSHA": "b671011d0eb9373451ba09a43012067858da0f57c2af38a5a156e72f7db5d192",
+    "candidateSHA": "00e130621ef58968b3d77c954109dbf682e019b7b83c021590139505f2697871",
+    "unchangedChannels": 81,
+    "fingerChannels": [],
+    "envelope": {}
+  },
+  {
+    "clip": "Sitting_Enter",
+    "baselineSHA": "981a8ead4084af354c046c40281f30567c3ada02bf41d6c58772f09766705cac",
+    "candidateSHA": "5797a5ead810e411b1f18f6c67f8e858d7224465f85d67783c799894114b4bee",
+    "unchangedChannels": 81,
+    "fingerChannels": [],
+    "envelope": {}
+  },
+  {
+    "clip": "Walk_Loop",
+    "baselineSHA": "ff8a3c16dc10055c09e4d2b5aeee25cdfc785bb922c819b317a8b8ed07353f8a",
+    "candidateSHA": "ece8bd5105fb64cf4f371a69e11715b08115c22196888d6a05084c57f99cbd8f",
+    "unchangedChannels": 48,
+    "fingerChannels": [
+      {
+        "bone": "Bip01 L Finger0",
+        "meanBeforeDeg": 11.93833640377743,
+        "meanAfterDeg": 6.398972995517595,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger01",
+        "meanBeforeDeg": 25.5216618572399,
+        "meanAfterDeg": 13.67956050534898,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger02",
+        "meanBeforeDeg": 86.81912891381563,
+        "meanAfterDeg": 46.53504729507969,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger1",
+        "meanBeforeDeg": 78.04078671980265,
+        "meanAfterDeg": 41.82985304332756,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger11",
+        "meanBeforeDeg": 77.12117488435196,
+        "meanAfterDeg": 41.336943709426585,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger12",
+        "meanBeforeDeg": 77.12111967789002,
+        "meanAfterDeg": 41.33691618619735,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger2",
+        "meanBeforeDeg": 78.04078803635717,
+        "meanAfterDeg": 41.82987639363595,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger21",
+        "meanBeforeDeg": 77.12119698861139,
+        "meanAfterDeg": 41.33694696224691,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger22",
+        "meanBeforeDeg": 77.12112165873657,
+        "meanAfterDeg": 41.336909104448694,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger3",
+        "meanBeforeDeg": 78.04082474255814,
+        "meanAfterDeg": 41.829870820286885,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger31",
+        "meanBeforeDeg": 77.12118020537484,
+        "meanAfterDeg": 41.33694810886625,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger32",
+        "meanBeforeDeg": 77.1211540112469,
+        "meanAfterDeg": 41.3369487145511,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger4",
+        "meanBeforeDeg": 83.91337547721788,
+        "meanAfterDeg": 44.977554044273376,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger41",
+        "meanBeforeDeg": 77.17077657692975,
+        "meanAfterDeg": 41.36352243984417,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger42",
+        "meanBeforeDeg": 77.12114951446,
+        "meanAfterDeg": 41.33694095661375,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger0",
+        "meanBeforeDeg": 11.938251262964135,
+        "meanAfterDeg": 6.398870125249271,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger01",
+        "meanBeforeDeg": 25.52165742607454,
+        "meanAfterDeg": 13.679641374853652,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger02",
+        "meanBeforeDeg": 86.81910740194114,
+        "meanAfterDeg": 46.53503594370303,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger1",
+        "meanBeforeDeg": 78.04082107741216,
+        "meanAfterDeg": 41.8298807465357,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger11",
+        "meanBeforeDeg": 77.12111387994295,
+        "meanAfterDeg": 41.33692153273655,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger12",
+        "meanBeforeDeg": 77.12112269435964,
+        "meanAfterDeg": 41.336922172425965,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger2",
+        "meanBeforeDeg": 78.04083897836472,
+        "meanAfterDeg": 41.82988347436019,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger21",
+        "meanBeforeDeg": 77.1211349177499,
+        "meanAfterDeg": 41.336937024869094,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger22",
+        "meanBeforeDeg": 77.12117958909403,
+        "meanAfterDeg": 41.336938051188184,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger3",
+        "meanBeforeDeg": 78.0408254513167,
+        "meanAfterDeg": 41.82988576014684,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger31",
+        "meanBeforeDeg": 77.12111206807326,
+        "meanAfterDeg": 41.33690511733122,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger32",
+        "meanBeforeDeg": 77.1211775100911,
+        "meanAfterDeg": 41.336940790405414,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger4",
+        "meanBeforeDeg": 83.91338686325689,
+        "meanAfterDeg": 44.977559028550786,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger41",
+        "meanBeforeDeg": 77.1708386898163,
+        "meanAfterDeg": 41.36357374304978,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger42",
+        "meanBeforeDeg": 77.12119135111925,
+        "meanAfterDeg": 41.336960027808765,
+        "factor": 0.46399999999999997
+      }
+    ],
+    "envelope": {
+      "L": {
+        "rawMaxM": 0.0,
+        "correctionMaxM": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "R": {
+        "rawMaxM": 0.03174516684454894,
+        "correctionMaxM": 0.03174516684454894,
+        "values": [
+          0.006078114945145088,
+          0.01120680821339522,
+          0.01570148542785179,
+          0.018195807206411913,
+          0.019078875682259137,
+          0.01931273686273604,
+          0.01922202299102118,
+          0.018981626176598106,
+          0.01859740623217778,
+          0.018675791142521457,
+          0.020275593101699387,
+          0.023673895741473376,
+          0.027547723550950663,
+          0.030231888309567797,
+          0.03137679992644174,
+          0.03174516684454894,
+          0.031191599453505664,
+          0.02954028382316347,
+          0.025980316567416784,
+          0.021385290843475936,
+          0.017821947261506058,
+          0.016135049185139416,
+          0.015489235124991544,
+          0.014753148297611375,
+          0.013305763241172329,
+          0.011299206421121854,
+          0.009184640220325176,
+          0.006908159229899241,
+          0.004516739915199908,
+          0.0030130339207088356,
+          0.0033438027447182045,
+          0.0049880656853488825,
+          0.0065316409475993965,
+          0.00728786949292628,
+          0.007542553348355123,
+          0.007538680310024037
+        ]
+      }
+    }
+  },
+  {
+    "clip": "CMU_Turn_90",
+    "baselineSHA": "b7a4bbb5c105723626db6d8871fdcae0e9aeb3fcdd322805524013cc923e84b9",
+    "candidateSHA": "609ca78456e47c24879a68fbb607ebc3dae9ac0206d79cdf8993ae832d52a336",
+    "unchangedChannels": 51,
+    "fingerChannels": [
+      {
+        "bone": "Bip01 L Finger0",
+        "meanBeforeDeg": 11.938335967454497,
+        "meanAfterDeg": 6.398970684752166,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger01",
+        "meanBeforeDeg": 25.521661857230807,
+        "meanAfterDeg": 13.679560505340458,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger02",
+        "meanBeforeDeg": 86.81912845418069,
+        "meanAfterDeg": 46.53504689527546,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger1",
+        "meanBeforeDeg": 78.0407867197652,
+        "meanAfterDeg": 41.82985304352392,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger11",
+        "meanBeforeDeg": 77.121175114241,
+        "meanAfterDeg": 41.33694413645169,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger12",
+        "meanBeforeDeg": 77.12111967789002,
+        "meanAfterDeg": 41.33691618619735,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger2",
+        "meanBeforeDeg": 78.04079730161635,
+        "meanAfterDeg": 41.82987455562703,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger21",
+        "meanBeforeDeg": 77.12119698860536,
+        "meanAfterDeg": 41.336946962240845,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger22",
+        "meanBeforeDeg": 77.1211318106044,
+        "meanAfterDeg": 41.33692746022136,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger3",
+        "meanBeforeDeg": 78.04080436897947,
+        "meanAfterDeg": 41.82987216797995,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger31",
+        "meanBeforeDeg": 77.12118020537523,
+        "meanAfterDeg": 41.33694810886662,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger32",
+        "meanBeforeDeg": 77.12115425320204,
+        "meanAfterDeg": 41.336948703259466,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger4",
+        "meanBeforeDeg": 83.91337558285076,
+        "meanAfterDeg": 44.97755629267539,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger41",
+        "meanBeforeDeg": 77.17078727121053,
+        "meanAfterDeg": 41.363522237255836,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 L Finger42",
+        "meanBeforeDeg": 77.1211604371888,
+        "meanAfterDeg": 41.33694115397651,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger0",
+        "meanBeforeDeg": 11.93825045277462,
+        "meanAfterDeg": 6.398869307545492,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger01",
+        "meanBeforeDeg": 25.521657466574325,
+        "meanAfterDeg": 13.67964008714909,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger02",
+        "meanBeforeDeg": 86.81909800416918,
+        "meanAfterDeg": 46.53503726732868,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger1",
+        "meanBeforeDeg": 78.04084004637909,
+        "meanAfterDeg": 41.82987765664944,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger11",
+        "meanBeforeDeg": 77.12111410983732,
+        "meanAfterDeg": 41.336921511713,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger12",
+        "meanBeforeDeg": 77.12113341815288,
+        "meanAfterDeg": 41.336921768952855,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger2",
+        "meanBeforeDeg": 78.04083015342984,
+        "meanAfterDeg": 41.82986854382394,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger21",
+        "meanBeforeDeg": 77.12112471438238,
+        "meanAfterDeg": 41.33691900530759,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger22",
+        "meanBeforeDeg": 77.1211795890926,
+        "meanAfterDeg": 41.33693805118669,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger3",
+        "meanBeforeDeg": 78.04085028366352,
+        "meanAfterDeg": 41.82989769778864,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger31",
+        "meanBeforeDeg": 77.12110166773438,
+        "meanAfterDeg": 41.3369055972997,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger32",
+        "meanBeforeDeg": 77.12117751008486,
+        "meanAfterDeg": 41.336940790399865,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger4",
+        "meanBeforeDeg": 83.91337891795736,
+        "meanAfterDeg": 44.977557144324386,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger41",
+        "meanBeforeDeg": 77.17083868980926,
+        "meanAfterDeg": 41.36357374304353,
+        "factor": 0.46399999999999997
+      },
+      {
+        "bone": "Bip01 R Finger42",
+        "meanBeforeDeg": 77.12119162450792,
+        "meanAfterDeg": 41.33696026921659,
+        "factor": 0.46399999999999997
+      }
+    ],
+    "envelope": {
+      "L": {
+        "rawMaxM": 0.0,
+        "correctionMaxM": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "R": {
+        "rawMaxM": 0.0,
+        "correctionMaxM": 0.0,
+        "values": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+]

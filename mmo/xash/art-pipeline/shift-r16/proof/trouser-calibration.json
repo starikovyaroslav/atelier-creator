@@ -1,0 +1,210 @@
+[
+  {
+    "displacement": 0.012,
+    "clip": "Walk_Loop",
+    "offset": 0.035,
+    "pole": 0.08,
+    "max": 6,
+    "total": 6
+  },
+  {
+    "displacement": 0.012,
+    "clip": "Walk_Loop",
+    "offset": 0.045,
+    "pole": 0.08,
+    "max": 0,
+    "total": 0
+  },
+  {
+    "displacement": 0.012,
+    "clip": "CMU_Turn_90",
+    "offset": 0.045,
+    "pole": 0.12,
+    "max": 28,
+    "total": 337
+  },
+  {
+    "displacement": 0.012,
+    "clip": "CMU_Turn_90",
+    "offset": 0.055,
+    "pole": 0.14,
+    "max": 12,
+    "total": 44
+  },
+  {
+    "displacement": 0.012,
+    "clip": "CMU_Turn_90",
+    "offset": 0.065,
+    "pole": 0.16,
+    "max": 4,
+    "total": 4
+  },
+  {
+    "displacement": 0.012,
+    "clip": "CMU_Turn_90",
+    "offset": 0.075,
+    "pole": 0.18,
+    "max": 0,
+    "total": 0
+  },
+  {
+    "displacement": 0.018,
+    "clip": "Walk_Loop",
+    "offset": 0.035,
+    "pole": 0.08,
+    "max": 6,
+    "total": 6
+  },
+  {
+    "displacement": 0.018,
+    "clip": "Walk_Loop",
+    "offset": 0.045,
+    "pole": 0.08,
+    "max": 0,
+    "total": 0
+  },
+  {
+    "displacement": 0.018,
+    "clip": "CMU_Turn_90",
+    "offset": 0.045,
+    "pole": 0.12,
+    "max": 28,
+    "total": 299
+  },
+  {
+    "displacement": 0.018,
+    "clip": "CMU_Turn_90",
+    "offset": 0.055,
+    "pole": 0.14,
+    "max": 12,
+    "total": 30
+  },
+  {
+    "displacement": 0.018,
+    "clip": "CMU_Turn_90",
+    "offset": 0.065,
+    "pole": 0.16,
+    "max": 0,
+    "total": 0
+  },
+  {
+    "displacement": 0.024,
+    "clip": "Walk_Loop",
+    "offset": 0.035,
+    "pole": 0.08,
+    "max": 6,
+    "total": 6
+  },
+  {
+    "displacement": 0.024,
+    "clip": "Walk_Loop",
+    "offset": 0.045,
+    "pole": 0.08,
+    "max": 0,
+    "total": 0
+  },
+  {
+    "displacement": 0.024,
+    "clip": "CMU_Turn_90",
+    "offset": 0.045,
+    "pole": 0.12,
+    "max": 28,
+    "total": 299
+  },
+  {
+    "displacement": 0.024,
+    "clip": "CMU_Turn_90",
+    "offset": 0.055,
+    "pole": 0.14,
+    "max": 12,
+    "total": 30
+  },
+  {
+    "displacement": 0.024,
+    "clip": "CMU_Turn_90",
+    "offset": 0.065,
+    "pole": 0.16,
+    "max": 0,
+    "total": 0
+  },
+  {
+    "displacement": 0.03,
+    "clip": "Walk_Loop",
+    "offset": 0.035,
+    "pole": 0.08,
+    "max": 6,
+    "total": 6
+  },
+  {
+    "displacement": 0.03,
+    "clip": "Walk_Loop",
+    "offset": 0.045,
+    "pole": 0.08,
+    "max": 0,
+    "total": 0
+  },
+  {
+    "displacement": 0.03,
+    "clip": "CMU_Turn_90",
+    "offset": 0.045,
+    "pole": 0.12,
+    "max": 28,
+    "total": 299
+  },
+  {
+    "displacement": 0.03,
+    "clip": "CMU_Turn_90",
+    "offset": 0.055,
+    "pole": 0.14,
+    "max": 12,
+    "total": 30
+  },
+  {
+    "displacement": 0.03,
+    "clip": "CMU_Turn_90",
+    "offset": 0.065,
+    "pole": 0.16,
+    "max": 0,
+    "total": 0
+  },
+  {
+    "displacement": 0.036,
+    "clip": "Walk_Loop",
+    "offset": 0.035,
+    "pole": 0.08,
+    "max": 6,
+    "total": 6
+  },
+  {
+    "displacement": 0.036,
+    "clip": "Walk_Loop",
+    "offset": 0.045,
+    "pole": 0.08,
+    "max": 0,
+    "total": 0
+  },
+  {
+    "displacement": 0.036,
+    "clip": "CMU_Turn_90",
+    "offset": 0.045,
+    "pole": 0.12,
+    "max": 28,
+    "total": 299
+  },
+  {
+    "displacement": 0.036,
+    "clip": "CMU_Turn_90",
+    "offset": 0.055,
+    "pole": 0.14,
+    "max": 12,
+    "total": 30
+  },
+  {
+    "displacement": 0.036,
+    "clip": "CMU_Turn_90",
+    "offset": 0.065,
+    "pole": 0.16,
+    "max": 0,
+    "total": 0
+  }
+]

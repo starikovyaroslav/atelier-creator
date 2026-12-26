@@ -162,7 +162,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
      if(!sample.actors[a.id])continue;
      const speaking=chapter.modal?.target??quickTalk.active?.id??null,cue=!!presenter.artCast?speechPresentation.cue(a,speaking,now,presenter.durations?.[a.id]):null;
      sample.actors[a.id]={...sample.actors[a.id],...a,...(cue??{})};
-     if(cue)body.dataset['shiftR15Speech'+(a.id==='clerk'?'Clerk':'Rem')]=cue.mode;else if(a.id==='clerk'||a.id==='engineer')body.dataset['shiftR15Speech'+(a.id==='clerk'?'Clerk':'Rem')]='scheduled';
+     const speechKey={clerk:'Clerk',engineer:'Rem',worker:'Worker'}[a.id];if(speechKey)body.dataset['shiftR15Speech'+speechKey]=cue?.mode??'scheduled';
      // An authored moving character is the current trace target. Static
      // prop anchors (including the ration window) remain independent.
      if(Object.hasOwn(chapter.positions,a.id))chapter.positions[a.id]={x:a.x,y:a.y,z:a.z};

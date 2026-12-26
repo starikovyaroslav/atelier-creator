@@ -1,0 +1,360 @@
+{
+  "speechWitness": [
+    {
+      "id": "worker",
+      "action": "listen",
+      "label": "first",
+      "opening": {
+        "ms": 99874.39999999106,
+        "mode": "waiting-turn",
+        "sequence": 13,
+        "actor": {
+          "id": "worker",
+          "node": "queue",
+          "next": null,
+          "x": -2.8,
+          "y": 0,
+          "z": 7.8,
+          "yaw": 1.864982794251079,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0,
+          "turn": {
+            "phase": 0.24357692307691858,
+            "direction": -1
+          }
+        }
+      },
+      "begin": {
+        "ms": 101707.59999999404,
+        "mode": "single-captured-gesture",
+        "sequence": 11,
+        "actor": {
+          "id": "worker",
+          "node": "queue",
+          "next": null,
+          "x": -2.8,
+          "y": 0,
+          "z": 7.8,
+          "yaw": 1.5597077379266042,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "settled": {
+        "ms": 105344.89999999106,
+        "mode": "listening",
+        "sequence": 0,
+        "actor": {
+          "id": "worker",
+          "node": "queue",
+          "next": null,
+          "x": -2.8,
+          "y": 0,
+          "z": 7.8,
+          "yaw": 1.5597077379266042,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        },
+        "explicitFinalRead": true
+      },
+      "samples": [
+        {
+          "ms": 97213,
+          "mode": "pending",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 4.39822971502571,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 98135.59999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 4.192408796327424,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.8076923076923077,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 98645.89999999106,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 3.7351049975485298,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.6281923076923033,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 99221.19999998808,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 2.7710096065937107,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.4358846153846109,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 99874.39999999106,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.864982794251079,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.24357692307691858,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 100582.59999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5927828848527628,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.05126923076922618,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 101124.5,
+          "mode": "single-captured-gesture",
+          "sequence": 13,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 101707.59999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 102252.09999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 102548,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 102964.69999998808,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 103997.29999999702,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 104542,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 104880.09999999404,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 105344,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 105344.89999999106,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "worker",
+            "node": "queue",
+            "next": null,
+            "x": -2.8,
+            "y": 0,
+            "z": 7.8,
+            "yaw": 1.5597077379266042,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        }
+      ]
+    }
+  ],
+  "gaitWitness": []
+}

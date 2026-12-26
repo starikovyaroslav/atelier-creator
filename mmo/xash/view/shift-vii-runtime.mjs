@@ -4,10 +4,12 @@ import {canonicalStoryCode,normalizeStoryBindings,storyBindingLegend,keyLabel} f
 import {createShiftAudio} from './shift-audio.mjs';
 import {readSettings} from './campaign-settings.mjs';
 import {SHIFT_SIDE_SCENES} from './shift-side-scenes.mjs';
+import {setShiftServiceLighting} from './hive-chapter-lights.mjs';
 import {shiftAreaAt} from './shift-map.mjs';
 import {shiftGoal} from './shift-ui.mjs';
 import {createShiftScene} from './shift-scene-director.mjs';
 import {dialoguePlan,createDialogueFocus} from './shift-dialogue-director.mjs';
+import {shiftConversationSide} from './shift-r14-layout.mjs';
 import {NativeInteraction} from './native-interaction.mjs';
 import {QuickTalk} from './shift-quick-talk.mjs';
 import {collectShiftObservation,memoryReaction} from './shift-actor-memory.mjs';
@@ -37,19 +39,19 @@ const lines={
  ration:['Окно пайка','Наряд принят. Получите паёк согласно решению регистратора.'],exit:['Выход из сектора','Смена закрыта. Ваше решение сохранится.'],
  'public-regulation':['Регламент смены','Пайковая ведомость принимается только с действительной печатью и независимой отметкой счётчика. Публичная копия хранится в архиве.']
 };
-export async function createShiftRuntime(engine,canvas,{storage=localStorage,slot=null,presenter=null,origin=null,npc=false,npcProbe=false,art=false,cinematic=false,fresh=false,presentation=false}={}){
+export async function createShiftRuntime(engine,canvas,{storage=localStorage,slot=null,presenter=null,origin=null,npc=false,npcProbe=false,art=false,cinematic=false,fresh=false,presentation=false,r14Service=false}={}){
  const activeDomain=createShiftPlayableDomain();
  const body=document.body,command=c=>engine.em.command(c),saved=fresh?{status:'empty'}:readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
  const soundSettings=readSettings(),sound=createShiftAudio(soundSettings),panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine,{soundAvailable:presentation?sound.available:null,onApply:s=>{Object.assign(soundSettings,s);sound.apply();if(art)engine.em.command('hive_shift_fx '+(s.atriumEffects?'1':'0'));}}),brain=npc&&presenter?new ShiftNpcBrain(presenter.artCast?SHIFT_ART_NPCS:undefined,{turnPolicies:presenter.turnPolicies,durations:presenter.durations}):null;const activeBindings=normalizeStoryBindings(prefs.settings.bindings);let frozenNpc=null,frozenAt=0,dialogueFocus=null;const visitedAreas=new Set();const nativeNpc={},quickTalk=brain?new QuickTalk():null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
  const rationIndicator=brain?await loadShiftRation(engine):null;
- let journalFocusSkill=null,chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false,scene=null,rationPresented=!!saved.state?.used.ration;
+ let serviceLighting=false,journalFocusSkill=null,chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false,scene=null,rationPresented=!!saved.state?.used.ration;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');
  hud.append(zone,goal,journal);
  const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Кликните для управления');
  capture.type='button';
- const dialog=el('dialog','shift-action-dialog'),title=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),close=el('button','arrival-close','Закрыть');
- dialog.setAttribute('aria-label','Взаимодействие');close.type='button';dialog.append(title,text,choices,close);
+ const dialog=el('dialog','shift-action-dialog shift-r14-dialog'),title=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),close=el('button','arrival-close','Закрыть');
+ title.id='shift-r14-dialog-title';text.id='shift-r14-dialog-text';dialog.setAttribute('aria-label','Взаимодействие');close.type='button';dialog.append(title,text,choices,close);const interactionScroll=el('div','shift-r14-scroll');
  body.classList.add('arrival-story');body.append(hud,reticle,prompt,capture,dialog);const quickToast=el('div','shift-quick-toast');quickToast.hidden=true;quickToast.setAttribute('aria-live','polite');body.append(quickToast);
  const sceneOverlay=el('dialog','shift-consequence-overlay'),sceneCaption=el('p','arrival-intro-caption'),sceneSkip=el('button','arrival-skip','Пропустить сцену');
  sceneOverlay.setAttribute('aria-label','Последствие решения');sceneSkip.type='button';sceneSkip.dataset.shiftSceneSkip='true';sceneOverlay.append(sceneCaption,sceneSkip);body.append(sceneOverlay);
@@ -75,11 +77,25 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
   const locked=document.pointerLockElement===canvas,visible=ready&&!modal;
   reticle.hidden=!visible||!locked;capture.hidden=!visible||locked;
   const target=visible&&locked?chapter.candidate():null,q=visible&&locked&&quickTrace?quickTrace.candidate(quickTargets()):null;prompt.hidden=!target&&!q;prompt.textContent=[target?keyLabel(activeBindings.interact)+' · '+target.description:'',q?keyLabel(activeBindings.talk)+' · обратиться':''].filter(Boolean).join('  /  ');body.dataset.shiftTarget=target?.id??'';body.dataset.shiftQuickTarget=q?.id??'';
-  const state=chapter.state;const position=chapter.motion.current(performance.now());const area=shiftAreaAt(position);if(area)visitedAreas.add(area);
+  const state=chapter.state;const position=chapter.motion.current(performance.now());const area=shiftAreaAt(position);if(area)visitedAreas.add(area);if(r14Service){const active=area==='service-gallery';if(active!==serviceLighting){serviceLighting=active;setShiftServiceLighting(engine,active);}}
   goal.textContent=shiftGoal(state,activeDomain.options(state),gateNative);
   journal.textContent='Наряд: '+(state.items.entrySlip?'получен':'ожидается')+' · факты '+state.facts.length+' · '+state.progress.credits+' кр. · '+state.progress.xp+' ОП · I — дело';
   if(presentation)journal.textContent=(state.items.entrySlip?'НАРЯД · ПОЛУЧЕН':'НАРЯД · ОЖИДАЕТСЯ')+'   /   '+state.progress.credits+' КР.   ·   '+keyLabel(activeBindings.journal)+' — ДЕЛО';
-  body.dataset.shiftEventCount=String(state.eventCount);body.dataset.shiftDecision=state.decision??'';body.dataset.shiftOutcome=state.projection?.ivo??'';
+  syncInteractionHud();body.dataset.shiftEventCount=String(state.eventCount);body.dataset.shiftDecision=state.decision??'';body.dataset.shiftOutcome=state.projection?.ivo??'';
+ }
+ function clearInteractionLayout(){
+  dialog.classList.remove('shift-r14-conversation','shift-r14-workbench');delete dialog.dataset.shiftR14Side;dialog.style.removeProperty('--shift-r14-hud-bottom');dialog.removeAttribute('aria-labelledby');dialog.removeAttribute('aria-describedby');
+  if(interactionScroll.parentNode===dialog){for(const node of [text,choices])dialog.insertBefore(node,close);interactionScroll.remove();}
+ }
+ function syncInteractionHud(){
+  if(dialog.classList.contains('shift-r14-conversation')&&dialog.dataset.shiftR14Side==='left'){
+   const bound=Math.ceil(hud.getBoundingClientRect().bottom+10)+'px';if(dialog.style.getPropertyValue('--shift-r14-hud-bottom')!==bound)dialog.style.setProperty('--shift-r14-hud-bottom',bound);
+  }
+ }
+ function layoutInteraction(kind,actor=null){
+  clearInteractionLayout();dialog.classList.add(kind==='conversation'?'shift-r14-conversation':'shift-r14-workbench');
+  dialog.dataset.shiftR14Side=kind==='conversation'?shiftConversationSide(chapter.motion.current(),actor,{focused:!!dialogueFocus}):'left';
+  dialog.setAttribute('aria-labelledby',title.id);dialog.setAttribute('aria-describedby',text.id);dialog.insertBefore(interactionScroll,close);interactionScroll.append(text,choices);interactionScroll.scrollTop=0;syncInteractionHud();
  }
  function releaseNpc(){if(brain&&frozenNpc){brain.freeze(frozenNpc,false);frozenNpc=null;}}
  function dismiss(){if(scene){finishScene('skipped');return;}if(journalOpen||pauseOpen){journalOpen=false;pauseOpen=false;modal=false;dialog.classList.remove('shift-journal-open');chapter.pause(false);if(dialog.open)dialog.close();update();}else chapter.close();}
@@ -91,18 +107,28 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
    choices.append(section);
    if(focusSkill){const updated=section.querySelector('[data-shift-train="'+focusSkill+'"]'),row=updated?.closest('.shift-skill-row');if(row){row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center',behavior:'instant'});}}
  }
- function openPause(){if(modal)return;pauseOpen=true;modal=true;chapter.pause(true);release();title.textContent='Пауза';text.textContent=storyBindingLegend(activeBindings);choices.replaceChildren(prefs.panel(),prefs.fullscreen());const menuButton=el('button','arrival-option','Вернуться к стартовому экрану');menuButton.type='button';menuButton.onclick=()=>location.reload();choices.append(menuButton);if(slot!==null){const checkpoint=el('button','arrival-option','Сохранить текущую смену · слот '+slot);checkpoint.type='button';checkpoint.onclick=()=>{checkpoint.textContent=writeShift(storage,chapter.save)?'Контрольная запись сохранена':'Не удалось сохранить';};choices.append(checkpoint);}dialog.showModal();close.focus({preventScroll:true});update();}
- function openJournal(){if(modal)return;journalOpen=true;modal=true;dialog.classList.add('shift-journal-open');chapter.pause(true);release();title.textContent='Личное дело';text.textContent='Собранные материалы и источник каждого наблюдения.';renderJournal();dialog.showModal();close.focus({preventScroll:true});update();}
+ function openPause(){if(modal)return;clearInteractionLayout();pauseOpen=true;modal=true;chapter.pause(true);release();title.textContent='Пауза';text.textContent=storyBindingLegend(activeBindings);choices.replaceChildren(prefs.panel(),prefs.fullscreen());const menuButton=el('button','arrival-option','Вернуться к стартовому экрану');menuButton.type='button';menuButton.onclick=()=>location.reload();choices.append(menuButton);if(slot!==null){const checkpoint=el('button','arrival-option','Сохранить текущую смену · слот '+slot);checkpoint.type='button';checkpoint.onclick=()=>{checkpoint.textContent=writeShift(storage,chapter.save)?'Контрольная запись сохранена':'Не удалось сохранить';};choices.append(checkpoint);}dialog.showModal();close.focus({preventScroll:true});update();}
+ function openJournal(){if(modal)return;clearInteractionLayout();journalOpen=true;modal=true;dialog.classList.add('shift-journal-open');chapter.pause(true);release();title.textContent='Личное дело';text.textContent='Собранные материалы и источник каждого наблюдения.';renderJournal();dialog.showModal();close.focus({preventScroll:true});update();}
  close.onclick=dismiss;
  dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
+ // Loader's earliest window-capture delegates to handleKey before its
+ // native input shield stops button events. Returning true there consumes
+ // Tab and prevents browser chrome/body focus escape.
+ function cycleInteractionTab(e){
+  if(e.code!=='Tab'||!dialog.open||!dialog.matches('.shift-r14-conversation,.shift-r14-workbench'))return false;
+  const options=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n=>!n.hidden&&n.tabIndex>=0&&n.getClientRects().length>0);
+  if(!options.length)return true;
+  const i=options.indexOf(document.activeElement),next=i<0?(e.shiftKey?options.length-1:0):(i+(e.shiftKey?-1:1)+options.length)%options.length;
+  options[next].focus();return true;
+ }
  chapter=new NativeHiveChapter(layout,saved.save??newShiftSave(origin),{storage,domain:activeDomain,emit:packet=>{
   if(packet.type==='chapter-modal'){
    modal=!!packet.target;
-   if(modal){release();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=packet.target==='clerk'&&chapter.state.used.accept?'Вы можете получить только личный допуск или восстановить запись Иво. Если подтвердите его дело, он тоже получит паёк.':packet.options.some(o=>o.id==='witness-refusal')?'Я не могу подтвердить чужой наряд вслепую. Сначала поговорите с Иво и принесите его копию, затем я дам свою отметку.':content[1];choices.replaceChildren();
-    for(const option of packet.options.filter(o=>o.id!=='witness-refusal')){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(SHIFT_SIDE_SCENES[option.id]){const scene=SHIFT_SIDE_SCENES[option.id];title.textContent=scene.speaker;text.textContent=scene.line;const remember=el('button','arrival-option','Запомнить');remember.type='button';remember.dataset.sideRemember=option.id;remember.onclick=()=>commitAnswer(option.id);choices.replaceChildren(remember);remember.focus();}else if(['record-signal','skill-selftest'].includes(option.id)){object?.close();object=createPanelUI(proof=>commitAnswer(option.id,proof),mode=>panel.show(mode),{assisted:option.id==='skill-selftest'});choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>commitAnswer(option.id,proof),chapter.state);choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else commitAnswer(option.id);};choices.append(b);}
-    {const actor=brain?.snapshot().find(a=>a.id===packet.target),plan=dialoguePlan(packet.target,chapter.state,{refusal:packet.options.some(o=>o.id==='witness-refusal'),actions:packet.options.map(o=>o.id)});if(plan){title.textContent=plan.title;text.textContent=plan.text;}if(actor&&plan){dialog.classList.add('shift-cinematic-dialog');body.dataset.shiftDialogueScene=plan.id;dialogueFocus=createDialogueFocus(chapter.modal.anchor,actor,performance.now(),{reduced:prefs.settings.reduceMotion});if(dialogueFocus){prefs.camera.suspend();const skipFocus=el('button','arrival-close','Без фокусировки');skipFocus.type='button';skipFocus.dataset.dialogueSkip='true';skipFocus.onclick=()=>{dialogueFocus=null;prefs.camera.resume();skipFocus.remove();};choices.append(skipFocus);}}}
+   if(modal){release();clearInteractionLayout();const content=lines[packet.target]??['Взаимодействие',''];title.textContent=content[0];text.textContent=packet.target==='clerk'&&chapter.state.used.accept?'Вы можете получить только личный допуск или восстановить запись Иво. Если подтвердите его дело, он тоже получит паёк.':packet.options.some(o=>o.id==='witness-refusal')?'Я не могу подтвердить чужой наряд вслепую. Сначала поговорите с Иво и принесите его копию, затем я дам свою отметку.':content[1];choices.replaceChildren();
+    for(const option of packet.options.filter(o=>o.id!=='witness-refusal')){const b=el('button','arrival-option',option.label);b.type='button';b.dataset.shiftAction=option.id;b.onclick=()=>{if(SHIFT_SIDE_SCENES[option.id]){const scene=SHIFT_SIDE_SCENES[option.id];title.textContent=scene.speaker;text.textContent=scene.line;const remember=el('button','arrival-option','Запомнить');remember.type='button';remember.dataset.sideRemember=option.id;remember.onclick=()=>commitAnswer(option.id);choices.replaceChildren(remember);remember.focus();}else if(['record-signal','skill-selftest'].includes(option.id)){object?.close();object=createPanelUI(proof=>commitAnswer(option.id,proof),mode=>panel.show(mode),{assisted:option.id==='skill-selftest'});dialog.classList.remove('shift-cinematic-dialog');layoutInteraction('workbench');text.textContent='Независимая отметка · линия VII';choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else if(requiresObjectProof(option.id)){object?.close();object=createObjectUI(option.id,proof=>commitAnswer(option.id,proof),chapter.state);dialog.classList.remove('shift-cinematic-dialog');layoutInteraction('workbench');choices.replaceChildren(object.element);object.element.querySelector('button')?.focus();}else commitAnswer(option.id);};choices.append(b);}
+    {const actor=brain?.snapshot().find(a=>a.id===packet.target),plan=dialoguePlan(packet.target,chapter.state,{refusal:packet.options.some(o=>o.id==='witness-refusal'),actions:packet.options.map(o=>o.id)});if(plan){title.textContent=plan.title;text.textContent=plan.text;}if(actor&&plan){dialog.classList.add('shift-cinematic-dialog');body.dataset.shiftDialogueScene=plan.id;dialogueFocus=createDialogueFocus(chapter.modal.anchor,actor,performance.now(),{reduced:prefs.settings.reduceMotion});if(dialogueFocus){prefs.camera.suspend();const skipFocus=el('button','arrival-close','Без фокусировки');skipFocus.type='button';skipFocus.dataset.dialogueSkip='true';skipFocus.onclick=()=>{dialogueFocus=null;prefs.camera.resume();skipFocus.remove();layoutInteraction('conversation',actor);(choices.querySelector('button')??close).focus({preventScroll:true});};choices.append(skipFocus);}layoutInteraction('conversation',actor);}}
     if(!dialog.open)dialog.showModal();choices.querySelector('button')?.focus({preventScroll:true});
-   }else{if(dialogueFocus){dialogueFocus=null;prefs.camera.resume();}dialog.classList.remove('shift-cinematic-dialog');body.dataset.shiftDialogueScene='';releaseNpc();object?.close();object=null;panel.show(chapter.state.facts.includes('panelRecordedSignal')?'matched':'idle');if(dialog.open)dialog.close();}
+   }else{if(dialogueFocus){dialogueFocus=null;prefs.camera.resume();}dialog.classList.remove('shift-cinematic-dialog');clearInteractionLayout();body.dataset.shiftDialogueScene='';releaseNpc();object?.close();object=null;panel.show(chapter.state.facts.includes('panelRecordedSignal')?'matched':'idle');if(dialog.open)dialog.close();}
   }else if(packet.type==='chapter-error')text.textContent=packet.message;else if(packet.type==='chapter-state'){syncConsequences();requestGate();if(chapter.state.used.ration&&!rationPresented){rationPresented=true;startConsequence('ration');}}else if(packet.type==='chapter-training'&&journalOpen){renderJournal(journalFocusSkill);journalFocusSkill=null;}
   update();
  }});
@@ -154,7 +180,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
  panel.show(chapter.state.facts.includes('panelRecordedSignal')?'matched':'idle');prefs.camera.resume();update();setTimeout(requestGate,0);
  syncConsequences();body.dataset.shiftStoryReady='true';startBrain();
  return {onEngineLine(line){const m=npcProbe&&/HIVE_NPC_RENDER (\d+) ([^\n]+)/.exec(line);if(m){const a=m[2].trim().split(/\s+/).map(Number);if(a.length===5&&a.every(Number.isFinite)){nativeNpc[m[1]]={x:a[0]/36,y:a[2]/36,z:-a[1]/36,sequence:a[3],submitted:a[4],at:performance.now()};body.dataset.shiftNpcNative=JSON.stringify(nativeNpc);}}if(line.includes('HIVE_SHIFT_GATE_NATIVE')&&gateRequested&&!gateNative){gateNative=true;body.dataset.shiftGateNative='true';presentIvo();update();if(!saved.state?.decision)startConsequence(chapter.state.decision);}if(chapter.observe(line))update();if(quickTrace){const r=quickTrace.resolve(line,quickTargets());if(r.status==='accepted'){const speech=quickTalk.start(r.target.id,chapter.state.memory,performance.now());if(speech){brain.freeze(speech.id,true,r.pose);quickToast.textContent=speech.line;quickToast.hidden=false;body.dataset.shiftQuickSpoken=speech.id;body.dataset.shiftQuickCount=String(Number(body.dataset.shiftQuickCount||0)+1);}else releaseNpc();}else if(r.status==='rejected')releaseNpc();}},handleKey(e){
-   const code=canonicalStoryCode(e.code,activeBindings);if(e.type!=='keydown'||e.repeat)return false;if(modal&&e.target?.closest?.('button,input,select,textarea,summary,a')&&['Space','Enter','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return false;
+   const code=canonicalStoryCode(e.code,activeBindings);if(e.type!=='keydown'||e.repeat)return false;if(cycleInteractionTab(e))return true;if(modal&&e.target?.closest?.('button,input,select,textarea,summary,a')&&['Space','Enter','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return false;
    if(scene){if(code==='Escape'){finishScene('skipped');return true;}return [...MOVE_KEYS,'KeyE','KeyF','KeyV','KeyI','KeyJ'].includes(code)&&!(code==='Space'&&e.target===sceneSkip);}
    if(modal){if(code==='KeyF')return true;if(code==='Escape'||journalOpen&&code==='KeyI'){dismiss();return true;}return MOVE_KEYS.includes(code)&&!(code==='Space'&&e.target.closest?.('button,summary'))||code==='KeyE';}
    if(code==='KeyI'||code==='KeyJ'){openJournal();return true;}if(code==='Escape'){openPause();return true;}if(code==='KeyV'){prefs.camera.toggle();return true;}

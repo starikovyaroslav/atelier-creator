@@ -1,0 +1,193 @@
+{
+  "status": "independent-rebuild-pass",
+  "blender": "4.5",
+  "scope": "Fresh all materials, local BSP, evaluated Blender NPZ and all native MDLs/manifest; source .blend saved independently but metadata excluded from byte exact",
+  "entries": [
+    {
+      "path": "hive_shift_vii_art.bsp",
+      "sha": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5",
+      "rebuildSha": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5",
+      "exact": true
+    },
+    {
+      "path": "kit/bronze.png",
+      "sha": "06f225a39afbc54d4d35610e8d999334ad09268d5f108eb566f72bb3eba02427",
+      "rebuildSha": "06f225a39afbc54d4d35610e8d999334ad09268d5f108eb566f72bb3eba02427",
+      "exact": true
+    },
+    {
+      "path": "kit/bronze_normal.png",
+      "sha": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "rebuildSha": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "exact": true
+    },
+    {
+      "path": "kit/bronze_rough.png",
+      "sha": "80cedf03021ef8c36a8ef591b2c06689bd0e855c21bb77ef716c39c36a565d68",
+      "rebuildSha": "80cedf03021ef8c36a8ef591b2c06689bd0e855c21bb77ef716c39c36a565d68",
+      "exact": true
+    },
+    {
+      "path": "kit/ceramic.png",
+      "sha": "4bc0f67780c223b6bf79f19aac799053c9c9edc155b291e9821d8ecb2cd1790c",
+      "rebuildSha": "4bc0f67780c223b6bf79f19aac799053c9c9edc155b291e9821d8ecb2cd1790c",
+      "exact": true
+    },
+    {
+      "path": "kit/ceramic_normal.png",
+      "sha": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "rebuildSha": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "exact": true
+    },
+    {
+      "path": "kit/ceramic_rough.png",
+      "sha": "62787b7918d7320c17bc52a82fbb8b47fcaae8f181ac03e418405dccde9f2aea",
+      "rebuildSha": "62787b7918d7320c17bc52a82fbb8b47fcaae8f181ac03e418405dccde9f2aea",
+      "exact": true
+    },
+    {
+      "path": "kit/iron.png",
+      "sha": "de592848e657aebf02d15413c1165cf12bac85f63df1b5aec61c241b1ea0ae78",
+      "rebuildSha": "de592848e657aebf02d15413c1165cf12bac85f63df1b5aec61c241b1ea0ae78",
+      "exact": true
+    },
+    {
+      "path": "kit/iron_normal.png",
+      "sha": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "rebuildSha": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "exact": true
+    },
+    {
+      "path": "kit/iron_rough.png",
+      "sha": "fba5b06d695574122df5ee42f59d10d61944e4942a2950b0f366a2d9c21548a1",
+      "rebuildSha": "fba5b06d695574122df5ee42f59d10d61944e4942a2950b0f366a2d9c21548a1",
+      "exact": true
+    },
+    {
+      "path": "kit/kit-material.proof.json",
+      "sha": "22acebe43830ffbc8d89fe2b4d5788a472f9e3857fe9d0b468dd35760e8e1360",
+      "rebuildSha": "22acebe43830ffbc8d89fe2b4d5788a472f9e3857fe9d0b468dd35760e8e1360",
+      "exact": true
+    },
+    {
+      "path": "kit/lamp.png",
+      "sha": "1af428e9caadc7b43437df11e41664efc1afd1ede1f799aaaf16d179537f904b",
+      "rebuildSha": "1af428e9caadc7b43437df11e41664efc1afd1ede1f799aaaf16d179537f904b",
+      "exact": true
+    },
+    {
+      "path": "kit/lamp_normal.png",
+      "sha": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "rebuildSha": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "exact": true
+    },
+    {
+      "path": "kit/lamp_rough.png",
+      "sha": "d9c6f41d5731b4a4d9870b7cf324510df292227510f2307a3a7a31a6bb786930",
+      "rebuildSha": "d9c6f41d5731b4a4d9870b7cf324510df292227510f2307a3a7a31a6bb786930",
+      "exact": true
+    },
+    {
+      "path": "kit/service-kit-blender.proof.json",
+      "sha": "38def699771f0fb9137b7ea075bfbafff8706375c46b8116951f8fb54b19da77",
+      "rebuildSha": "38def699771f0fb9137b7ea075bfbafff8706375c46b8116951f8fb54b19da77",
+      "exact": true
+    },
+    {
+      "path": "kit/service-kit-fit.proof.json",
+      "sha": "ad14058bf1fe3be85967a06da989aa119ef0dc96c5da89c6bed72672ce1ec8e5",
+      "rebuildSha": "ad14058bf1fe3be85967a06da989aa119ef0dc96c5da89c6bed72672ce1ec8e5",
+      "exact": true
+    },
+    {
+      "path": "kit/service-kit-native.proof.json",
+      "sha": "f327c1436bca3dabe6e9111721c2ffd979115156f668ff064786b0bb4e63b966",
+      "rebuildSha": "f327c1436bca3dabe6e9111721c2ffd979115156f668ff064786b0bb4e63b966",
+      "exact": true
+    },
+    {
+      "path": "kit/service-overhead-reach.proof.json",
+      "sha": "c14661b5ffe701f23930adc5cf2c4e70f32c5fe6c8cd917777d21ba4b374c97e",
+      "rebuildSha": "c14661b5ffe701f23930adc5cf2c4e70f32c5fe6c8cd917777d21ba4b374c97e",
+      "exact": true
+    },
+    {
+      "path": "kit/service-overhead-reach.proof.npz",
+      "sha": "f217d05b749d6afc984bae282506ec18120e4fc65e3899d113096c0e9240da8c",
+      "rebuildSha": "f217d05b749d6afc984bae282506ec18120e4fc65e3899d113096c0e9240da8c",
+      "exact": true
+    },
+    {
+      "path": "kit/service_arch_spans.npz",
+      "sha": "2d6851e0aa98c552370e5732e22c1cffb0462026751072e6331f6175c26a6c22",
+      "rebuildSha": "2d6851e0aa98c552370e5732e22c1cffb0462026751072e6331f6175c26a6c22",
+      "exact": true
+    },
+    {
+      "path": "kit/service_signal_gantry.npz",
+      "sha": "05df0529a7395429e646adb954707909977a8c577c2517afe77a28ab58c810c4",
+      "rebuildSha": "05df0529a7395429e646adb954707909977a8c577c2517afe77a28ab58c810c4",
+      "exact": true
+    },
+    {
+      "path": "kit/service_wall_bays.npz",
+      "sha": "0be04b7524be6b6166501a5b072f7089f98bc2295b8e23a37cc5fdbb6bc6a98d",
+      "rebuildSha": "0be04b7524be6b6166501a5b072f7089f98bc2295b8e23a37cc5fdbb6bc6a98d",
+      "exact": true
+    },
+    {
+      "path": "materials/R14_WALL.miptex",
+      "sha": "06f68a2b07db380906242c33a8d0cb76cf9c353abcda50356d9095988c3e28ce",
+      "rebuildSha": "06f68a2b07db380906242c33a8d0cb76cf9c353abcda50356d9095988c3e28ce",
+      "exact": true
+    },
+    {
+      "path": "materials/R14_WALL.tga",
+      "sha": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f",
+      "rebuildSha": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f",
+      "exact": true
+    },
+    {
+      "path": "materials/R14_WALL_normal.tga",
+      "sha": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b",
+      "rebuildSha": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b",
+      "exact": true
+    },
+    {
+      "path": "materials/service-wall-material.proof.json",
+      "sha": "44b409bc19ea1214d0a252fe78ac4ec70a1bbd2b83e478c7adceddae3bd0a792",
+      "rebuildSha": "44b409bc19ea1214d0a252fe78ac4ec70a1bbd2b83e478c7adceddae3bd0a792",
+      "exact": true
+    },
+    {
+      "path": "service-kit/hive_r14_service_arch_spans.mdl",
+      "sha": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e",
+      "rebuildSha": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e",
+      "exact": true
+    },
+    {
+      "path": "service-kit/hive_r14_service_signal_gantry.mdl",
+      "sha": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb",
+      "rebuildSha": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb",
+      "exact": true
+    },
+    {
+      "path": "service-kit/hive_r14_service_wall_bays.mdl",
+      "sha": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85",
+      "rebuildSha": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85",
+      "exact": true
+    },
+    {
+      "path": "service-kit/manifest.json",
+      "sha": "040171e9a88c78433a20a000b6770981e0419a52f68bf366e6ec485f615143bd",
+      "rebuildSha": "040171e9a88c78433a20a000b6770981e0419a52f68bf366e6ec485f615143bd",
+      "exact": true
+    },
+    {
+      "path": "service-wall-remap.proof.json",
+      "sha": "6428e9d656092a029582c4d5c0e48824b45a3e9cad4d82efec15a4854b698c28",
+      "rebuildSha": "6428e9d656092a029582c4d5c0e48824b45a3e9cad4d82efec15a4854b698c28",
+      "exact": true
+    }
+  ]
+}

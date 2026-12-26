@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "base": "85b152afb8263becda9f2b25edec473d7e139803",
+  "files": 524,
+  "nested": 245,
+  "manifestSha256": "f8f466c01ec5551a543bf58bb69aa00ad6007c5e41b1dfb2f3dc5ba614edaeb1",
+  "changed": {
+    "xash/shift/hive_shift_vii_art.bsp": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5",
+    "xash/runtime/hive.js": "764a97aa9cd374ce6b12210aca15f60ea3c16ecdbde22ed4a18a33d425c67e3f",
+    "xash/campaign.css": "27b7ba48bd9033c0dc94ad9b7ef97424894554e5ac04f46fb05080b00468278b",
+    "xash/shift/materials/R14_WALL.tga": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f",
+    "xash/shift/materials/R14_WALL_normal.tga": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b",
+    "xash/shift/service-kit/hive_r14_service_arch_spans.mdl": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e",
+    "xash/shift/service-kit/hive_r14_service_signal_gantry.mdl": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb",
+    "xash/shift/service-kit/hive_r14_service_wall_bays.mdl": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85",
+    "xash/shift/service-kit/manifest.json": "040171e9a88c78433a20a000b6770981e0419a52f68bf366e6ec485f615143bd"
+  },
+  "baselineOthersByteIdentical": true
+}

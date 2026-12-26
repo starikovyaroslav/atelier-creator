@@ -1,0 +1,1986 @@
+{
+  "status": "read-only-not-gameplay",
+  "bspSha256": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b",
+  "bytes": 4999784,
+  "faces": 18078,
+  "clipNodes": 10324,
+  "models": 2,
+  "nativeLights": {
+    "light_spot": 39,
+    "light": 64
+  },
+  "serviceSamples": [
+    {
+      "worldX": 7.5,
+      "worldZ": 23,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": 23,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 23,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 23,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 23,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": 23,
+      "visualVBandsNative": [
+        [
+          0,
+          168,
+          -1
+        ],
+        [
+          171,
+          174,
+          -2
+        ],
+        [
+          177,
+          186,
+          -1
+        ],
+        [
+          189,
+          192,
+          -2
+        ],
+        [
+          195,
+          204,
+          -1
+        ],
+        [
+          207,
+          210,
+          -2
+        ],
+        [
+          213,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": 20,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": 20,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 20,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 20,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 20,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": 20,
+      "visualVBandsNative": [
+        [
+          0,
+          168,
+          -1
+        ],
+        [
+          171,
+          174,
+          -2
+        ],
+        [
+          177,
+          186,
+          -1
+        ],
+        [
+          189,
+          192,
+          -2
+        ],
+        [
+          195,
+          204,
+          -1
+        ],
+        [
+          207,
+          210,
+          -2
+        ],
+        [
+          213,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": 16,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": 16,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 16,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 16,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 16,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": 16,
+      "visualVBandsNative": [
+        [
+          0,
+          168,
+          -1
+        ],
+        [
+          171,
+          174,
+          -2
+        ],
+        [
+          177,
+          186,
+          -1
+        ],
+        [
+          189,
+          192,
+          -2
+        ],
+        [
+          195,
+          204,
+          -1
+        ],
+        [
+          207,
+          210,
+          -2
+        ],
+        [
+          213,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": 12,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": 12,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 12,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 12,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 12,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": 12,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -2
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": 9,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 9,
+      "worldZ": 9,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 9,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 9,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 9,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": 9,
+      "visualVBandsNative": [
+        [
+          0,
+          168,
+          -1
+        ],
+        [
+          171,
+          174,
+          -2
+        ],
+        [
+          177,
+          186,
+          -1
+        ],
+        [
+          189,
+          192,
+          -2
+        ],
+        [
+          195,
+          204,
+          -1
+        ],
+        [
+          207,
+          210,
+          -2
+        ],
+        [
+          213,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": 6,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": 6,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 6,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 6,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 6,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": 6,
+      "visualVBandsNative": [
+        [
+          0,
+          168,
+          -1
+        ],
+        [
+          171,
+          174,
+          -2
+        ],
+        [
+          177,
+          186,
+          -1
+        ],
+        [
+          189,
+          192,
+          -2
+        ],
+        [
+          195,
+          204,
+          -1
+        ],
+        [
+          207,
+          210,
+          -2
+        ],
+        [
+          213,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": 3,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": 3,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 3,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 3,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 3,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": 3,
+      "visualVBandsNative": [
+        [
+          0,
+          81,
+          -1
+        ],
+        [
+          84,
+          90,
+          -2
+        ],
+        [
+          93,
+          168,
+          -1
+        ],
+        [
+          171,
+          174,
+          -2
+        ],
+        [
+          177,
+          186,
+          -1
+        ],
+        [
+          189,
+          192,
+          -2
+        ],
+        [
+          195,
+          204,
+          -1
+        ],
+        [
+          207,
+          210,
+          -2
+        ],
+        [
+          213,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": 0,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": 0,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 0,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 0,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 0,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": 0,
+      "visualVBandsNative": [
+        [
+          0,
+          168,
+          -1
+        ],
+        [
+          171,
+          174,
+          -2
+        ],
+        [
+          177,
+          186,
+          -1
+        ],
+        [
+          189,
+          192,
+          -2
+        ],
+        [
+          195,
+          204,
+          -1
+        ],
+        [
+          207,
+          210,
+          -2
+        ],
+        [
+          213,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": -3.5,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 9,
+      "worldZ": -3.5,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": -3.5,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": -3.5,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": -3.5,
+      "visualVBandsNative": [
+        [
+          0,
+          18,
+          -1
+        ],
+        [
+          21,
+          39,
+          -2
+        ],
+        [
+          42,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": -3.5,
+      "visualVBandsNative": [
+        [
+          0,
+          3,
+          -1
+        ],
+        [
+          6,
+          213,
+          -2
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": -5.4,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": -5.4,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": -5.4,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": -5.4,
+      "visualVBandsNative": [
+        [
+          0,
+          42,
+          -2
+        ],
+        [
+          45,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": -5.4,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": -5.4,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -2
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 7.5,
+      "worldZ": -7,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": -7,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": -7,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 14,
+      "worldZ": -7,
+      "visualVBandsNative": [
+        [
+          0,
+          57,
+          -1
+        ],
+        [
+          60,
+          90,
+          -2
+        ],
+        [
+          93,
+          141,
+          -1
+        ],
+        [
+          144,
+          195,
+          -2
+        ],
+        [
+          198,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": -7,
+      "visualVBandsNative": [
+        [
+          0,
+          48,
+          -1
+        ],
+        [
+          51,
+          90,
+          -2
+        ],
+        [
+          93,
+          120,
+          -1
+        ],
+        [
+          123,
+          153,
+          -2
+        ],
+        [
+          156,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    },
+    {
+      "worldX": 17.4,
+      "worldZ": -7,
+      "visualVBandsNative": [
+        [
+          0,
+          213,
+          -1
+        ]
+      ],
+      "nativePlayerAtGround": -2
+    }
+  ],
+  "serviceGroundRoutes": [
+    {
+      "worldX": 9,
+      "worldZ": 23,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 23,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 23,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 23,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 9,
+      "worldZ": 20,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 20,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 20,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 20,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 9,
+      "worldZ": 16,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 16,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 16,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 16,
+      "standing": -2,
+      "crouch": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": 12,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 12,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 12,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 12,
+      "standing": -2,
+      "crouch": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": 9,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 9,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 9,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 9,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 9,
+      "worldZ": 6,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 6,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 6,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 6,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 9,
+      "worldZ": 3,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 3,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 3,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 3,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 9,
+      "worldZ": 0,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": 0,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": 0,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": 0,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 9,
+      "worldZ": -3.5,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": -3.5,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": -3.5,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": -3.5,
+      "standing": -2,
+      "crouch": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": -5.4,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": -5.4,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 14,
+      "worldZ": -5.4,
+      "standing": -2,
+      "crouch": -2
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": -5.4,
+      "standing": -2,
+      "crouch": -2
+    },
+    {
+      "worldX": 9,
+      "worldZ": -7,
+      "standing": -1,
+      "crouch": -1
+    },
+    {
+      "worldX": 11.5,
+      "worldZ": -7,
+      "standing": -2,
+      "crouch": -2
+    },
+    {
+      "worldX": 14,
+      "worldZ": -7,
+      "standing": -2,
+      "crouch": -2
+    },
+    {
+      "worldX": 16.5,
+      "worldZ": -7,
+      "standing": -2,
+      "crouch": -2
+    }
+  ],
+  "lights": [
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 191 104 2350",
+      "target": "shift_spot_0",
+      "origin": "0 -688 184",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "177 214 229 1950",
+      "target": "shift_spot_1",
+      "origin": "0 -425 173",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 196 107 2500",
+      "target": "shift_spot_2",
+      "origin": "0 -115 196",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 196 105 2000",
+      "target": "shift_spot_3",
+      "origin": "-140 108 184",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 196 105 2000",
+      "target": "shift_spot_4",
+      "origin": "140 108 184",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 184 91 1050",
+      "target": "shift_spot_5",
+      "origin": "-162 -461 166",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 184 91 1050",
+      "target": "shift_spot_6",
+      "origin": "162 -461 166",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "130 195 195 1000",
+      "target": "shift_spot_7",
+      "origin": "-468 -108 230",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "122 220 201 1150",
+      "target": "shift_spot_8",
+      "origin": "504 108 184",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 203 125 1200",
+      "target": "shift_spot_9",
+      "origin": "-144 540 198",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 197 112 2850",
+      "target": "shift_spot_10",
+      "origin": "-169 155 148",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "236 172 89 1850",
+      "target": "shift_spot_11",
+      "origin": "-140 133 194",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "158 206 242 1400",
+      "target": "shift_spot_12",
+      "origin": "155 130 194",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 187 87 700",
+      "target": "shift_spot_13",
+      "origin": "-214 -122 104",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "187 222 248 640",
+      "target": "shift_spot_14",
+      "origin": "214 -153 104",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 184 84 1000",
+      "target": "shift_spot_15",
+      "origin": "279 -184 109",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "165 212 238 880",
+      "target": "shift_spot_16",
+      "origin": "279 -18 109",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 103 29 2150",
+      "target": "shift_spot_17",
+      "origin": "-148 -372 114",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 103 29 1400",
+      "target": "shift_spot_18",
+      "origin": "-206 -623 123",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 103 29 920",
+      "target": "shift_spot_19",
+      "origin": "-207 -213 122",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "32 205 255 2150",
+      "target": "shift_spot_20",
+      "origin": "148 -372 114",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "32 205 255 1400",
+      "target": "shift_spot_21",
+      "origin": "206 -623 123",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "32 205 255 920",
+      "target": "shift_spot_22",
+      "origin": "207 -213 122",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 219 147 3400",
+      "target": "shift_spot_23",
+      "origin": "0 -112 176",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "248 149 64 1850",
+      "target": "shift_spot_24",
+      "origin": "-81 -257 202",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 213 155 1100",
+      "target": "shift_spot_25",
+      "origin": "463 230 97",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "80 168 208 900",
+      "target": "shift_spot_26",
+      "origin": "570 213 112",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 204 128 1550",
+      "target": "shift_spot_27",
+      "origin": "-442 234 249",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 202 132 950",
+      "target": "shift_spot_28",
+      "origin": "-602 173 195",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 202 132 950",
+      "target": "shift_spot_29",
+      "origin": "-602 58 195",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 219 154 1800",
+      "target": "shift_spot_30",
+      "origin": "-144 524 148",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "245 192 115 1600",
+      "target": "shift_spot_31",
+      "origin": "526 364 131",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "105 189 210 1550",
+      "target": "shift_spot_32",
+      "origin": "526 666 131",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "175 235 194 1500",
+      "target": "shift_spot_33",
+      "origin": "0 913 137",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "176 212 197 1500",
+      "target": "shift_spot_34",
+      "origin": "-560 684 130",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "255 205 136 2050",
+      "target": "shift_spot_35",
+      "origin": "-277 932 193",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "250 177 98 1350",
+      "target": "shift_spot_36",
+      "origin": "-275 945 317",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "137 204 205 1650",
+      "target": "shift_spot_37",
+      "origin": "278 935 245",
+      "classname": "light_spot"
+    },
+    {
+      "_cone2": "43",
+      "_cone": "24",
+      "_light": "115 190 205 1450",
+      "target": "shift_spot_38",
+      "origin": "-573 695 302",
+      "classname": "light_spot"
+    },
+    {
+      "_light": "102 133 153 95",
+      "origin": "0 -828 166",
+      "classname": "light"
+    },
+    {
+      "_light": "233 175 93 115",
+      "origin": "0 -639 173",
+      "classname": "light"
+    },
+    {
+      "_light": "225 166 95 126",
+      "origin": "0 -418 167",
+      "classname": "light"
+    },
+    {
+      "_light": "247 187 100 266",
+      "origin": "0 -115 187",
+      "classname": "light"
+    },
+    {
+      "_light": "163 110 70 97",
+      "origin": "-176 -115 115",
+      "classname": "light"
+    },
+    {
+      "_light": "138 160 168 72",
+      "origin": "176 -115 115",
+      "classname": "light"
+    },
+    {
+      "_light": "255 185 86 166",
+      "origin": "-76 207 216",
+      "classname": "light"
+    },
+    {
+      "_light": "255 185 86 166",
+      "origin": "76 207 216",
+      "classname": "light"
+    },
+    {
+      "_light": "247 147 69 119",
+      "origin": "-176 202 180",
+      "classname": "light"
+    },
+    {
+      "_light": "247 147 69 119",
+      "origin": "176 202 180",
+      "classname": "light"
+    },
+    {
+      "_light": "112 170 187 245",
+      "origin": "-468 -468 144",
+      "classname": "light"
+    },
+    {
+      "_light": "121 180 185 305",
+      "origin": "-468 -108 245",
+      "classname": "light"
+    },
+    {
+      "_light": "105 153 163 270",
+      "origin": "-468 108 245",
+      "classname": "light"
+    },
+    {
+      "_light": "117 182 205 260",
+      "origin": "432 -432 158",
+      "classname": "light"
+    },
+    {
+      "_light": "107 200 162 410",
+      "origin": "504 108 137",
+      "classname": "light"
+    },
+    {
+      "_light": "109 159 185 194",
+      "origin": "0 245 382",
+      "classname": "light"
+    },
+    {
+      "_light": "147 185 194 140",
+      "origin": "-184 -778 92",
+      "classname": "light"
+    },
+    {
+      "_light": "134 204 210 210",
+      "origin": "158 -774 106",
+      "classname": "light"
+    },
+    {
+      "_light": "244 177 84 126",
+      "origin": "-180 -493 79",
+      "classname": "light"
+    },
+    {
+      "_light": "213 158 92 165",
+      "origin": "180 -572 79",
+      "classname": "light"
+    },
+    {
+      "_light": "255 194 101 115",
+      "origin": "0 238 290",
+      "classname": "light"
+    },
+    {
+      "_light": "223 174 102 150",
+      "origin": "479 432 101",
+      "classname": "light"
+    },
+    {
+      "_light": "166 214 208 150",
+      "origin": "479 731 101",
+      "classname": "light"
+    },
+    {
+      "_light": "136 143 130 210",
+      "origin": "0 432 216",
+      "classname": "light"
+    },
+    {
+      "_light": "250 204 132 430",
+      "origin": "-144 540 144",
+      "classname": "light"
+    },
+    {
+      "_light": "128 174 200 240",
+      "origin": "0 828 180",
+      "classname": "light"
+    },
+    {
+      "_light": "220 150 85 140",
+      "origin": "331 -202 95",
+      "classname": "light"
+    },
+    {
+      "_light": "178 208 220 180",
+      "origin": "-572 -428 92",
+      "classname": "light"
+    },
+    {
+      "_light": "242 196 112 160",
+      "origin": "-245 551 83",
+      "classname": "light"
+    },
+    {
+      "_light": "255 103 29 185",
+      "origin": "-148 -410 138",
+      "classname": "light"
+    },
+    {
+      "_light": "255 103 29 380",
+      "origin": "-226 -304 91",
+      "classname": "light"
+    },
+    {
+      "_light": "255 103 29 195",
+      "origin": "-189 -627 120",
+      "classname": "light"
+    },
+    {
+      "_light": "255 103 29 180",
+      "origin": "-185 -211 113",
+      "classname": "light"
+    },
+    {
+      "_light": "255 154 52 145",
+      "origin": "-75 -28 73",
+      "classname": "light"
+    },
+    {
+      "_light": "32 205 255 185",
+      "origin": "148 -410 138",
+      "classname": "light"
+    },
+    {
+      "_light": "32 205 255 380",
+      "origin": "226 -304 91",
+      "classname": "light"
+    },
+    {
+      "_light": "32 205 255 195",
+      "origin": "189 -627 120",
+      "classname": "light"
+    },
+    {
+      "_light": "32 205 255 180",
+      "origin": "185 -211 113",
+      "classname": "light"
+    },
+    {
+      "_light": "255 154 52 145",
+      "origin": "75 -28 73",
+      "classname": "light"
+    },
+    {
+      "_light": "47 196 255 625",
+      "origin": "0 205 347",
+      "classname": "light"
+    },
+    {
+      "_light": "255 209 131 245",
+      "origin": "0 -42 93",
+      "classname": "light"
+    },
+    {
+      "_light": "78 151 230 330",
+      "origin": "0 -662 243",
+      "classname": "light"
+    },
+    {
+      "_light": "255 182 91 105",
+      "origin": "463 238 93",
+      "classname": "light"
+    },
+    {
+      "_light": "86 182 206 125",
+      "origin": "570 237 79",
+      "classname": "light"
+    },
+    {
+      "_light": "128 179 208 100",
+      "origin": "426 200 137",
+      "classname": "light"
+    },
+    {
+      "_light": "255 184 90 175",
+      "origin": "-442 240 248",
+      "classname": "light"
+    },
+    {
+      "_light": "228 170 96 125",
+      "origin": "-569 241 206",
+      "classname": "light"
+    },
+    {
+      "_light": "220 163 92 105",
+      "origin": "-313 241 206",
+      "classname": "light"
+    },
+    {
+      "_light": "255 186 92 115",
+      "origin": "-606 173 189",
+      "classname": "light"
+    },
+    {
+      "_light": "255 186 92 115",
+      "origin": "-606 58 189",
+      "classname": "light"
+    },
+    {
+      "_light": "255 196 114 205",
+      "origin": "-144 545 151",
+      "classname": "light"
+    },
+    {
+      "_light": "255 175 78 175",
+      "origin": "-144 556 192",
+      "classname": "light"
+    },
+    {
+      "_light": "245 181 100 170",
+      "origin": "527 383 108",
+      "classname": "light"
+    },
+    {
+      "_light": "110 187 200 170",
+      "origin": "527 686 108",
+      "classname": "light"
+    },
+    {
+      "_light": "164 222 174 210",
+      "origin": "0 934 117",
+      "classname": "light"
+    },
+    {
+      "_light": "168 204 194 150",
+      "origin": "-589 684 79",
+      "classname": "light"
+    },
+    {
+      "_light": "225 181 111 95",
+      "origin": "-598 734 112",
+      "classname": "light"
+    },
+    {
+      "_light": "130 185 178 130",
+      "origin": "-592 662 49",
+      "classname": "light"
+    },
+    {
+      "_light": "255 196 119 245",
+      "origin": "-275 965 130",
+      "classname": "light"
+    },
+    {
+      "_light": "236 172 91 185",
+      "origin": "-276 978 268",
+      "classname": "light"
+    },
+    {
+      "_light": "132 185 190 190",
+      "origin": "278 968 149",
+      "classname": "light"
+    },
+    {
+      "_light": "114 178 185 145",
+      "origin": "278 973 256",
+      "classname": "light"
+    },
+    {
+      "_light": "108 174 186 160",
+      "origin": "-602 706 234",
+      "classname": "light"
+    },
+    {
+      "_light": "152 196 190 95",
+      "origin": "-607 707 342",
+      "classname": "light"
+    }
+  ]
+}

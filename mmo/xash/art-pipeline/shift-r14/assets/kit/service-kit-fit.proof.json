@@ -1,0 +1,143 @@
+{
+  "status": "fit-pass",
+  "rows": [
+    {
+      "id": "service_arch_spans",
+      "samples": 286568,
+      "visualHullOpenSamples": 283080,
+      "lowVisibleSamples": 0,
+      "lowOutsideOldPlayerHullMargin": 0,
+      "tinyDecorativeEmitterExemptSamples": 0,
+      "examples": [],
+      "lowestVisibleNativeZ": 252.72000122070312
+    },
+    {
+      "id": "service_wall_bays",
+      "samples": 315188,
+      "visualHullOpenSamples": 232707,
+      "lowVisibleSamples": 232707,
+      "lowOutsideOldPlayerHullMargin": 0,
+      "tinyDecorativeEmitterExemptSamples": 0,
+      "examples": [],
+      "lowestVisibleNativeZ": 16.380001068115234
+    },
+    {
+      "id": "service_signal_gantry",
+      "samples": 94020,
+      "visualHullOpenSamples": 69804,
+      "lowVisibleSamples": 46460,
+      "lowOutsideOldPlayerHullMargin": 0,
+      "tinyDecorativeEmitterExemptSamples": 1368,
+      "examples": [],
+      "lowestVisibleNativeZ": 23.399993896484375
+    }
+  ],
+  "supports": [
+    {
+      "name": "arch0-ceiling",
+      "world": [
+        7.18,
+        16.12,
+        3.6
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    },
+    {
+      "name": "arch0-right-spring",
+      "world": [
+        18.04,
+        7.35,
+        3.6
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    },
+    {
+      "name": "arch1-ceiling",
+      "world": [
+        7.18,
+        16.12,
+        -6.0
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    },
+    {
+      "name": "arch1-right-spring",
+      "world": [
+        18.04,
+        7.35,
+        -6.0
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    },
+    {
+      "name": "wall-bay-back",
+      "world": [
+        18.06,
+        2.94,
+        7.0
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    },
+    {
+      "name": "wall-bay-back",
+      "world": [
+        18.06,
+        2.94,
+        4.35
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    },
+    {
+      "name": "wall-bay-back",
+      "world": [
+        18.06,
+        2.94,
+        1.7
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    },
+    {
+      "name": "wall-bay-back",
+      "world": [
+        18.06,
+        2.94,
+        -0.95
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    },
+    {
+      "name": "signal-pier-back",
+      "world": [
+        11.25,
+        3.55,
+        -7.56
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    },
+    {
+      "name": "signal-pier-back",
+      "world": [
+        16.92,
+        3.55,
+        -7.56
+      ],
+      "type": "old-world-solid",
+      "nativeContents": -2
+    }
+  ],
+  "standingSupportSamples": 4725,
+  "interiorSupportSamples": 4679,
+  "interiorHighestSupportNative": 165.03,
+  "permissiveSupportGraphReachableNodes": 4699,
+  "permissiveSupportGraphHighestNativeCenter": 165.03,
+  "note": "Low visual points must lie inside existing blocked standing/crouch hull margin; substantial overhead above conservative 252u head+jump threshold and physically backed; only tiny explicitly non-solid emitter/cable exempt. High support scan is bounded sample, not exhaustive movement proof. Actual normal route and jump/crouch gate required."
+}

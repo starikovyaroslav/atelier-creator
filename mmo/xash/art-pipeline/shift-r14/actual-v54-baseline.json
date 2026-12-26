@@ -1,0 +1,438 @@
+{
+  "status": "actual-normal-entry-technical-route-through-consequence",
+  "initialLoadMs": 35531,
+  "elapsedMs": 326871,
+  "routeOnly": true,
+  "normalUrl": "http://127.0.0.1:18887/xash/?shift-story=1&npc=1&art-pass=1&cast=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1&cinematic=1&tithe=1",
+  "nativeMapSha256": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b",
+  "nativeRequests": [
+    {
+      "status": 200,
+      "size": 4999784,
+      "sha256": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b"
+    }
+  ],
+  "stations": [
+    {
+      "label": "normal-first-person-spawn",
+      "pose": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "elapsedMs": 35531,
+      "events": 0
+    },
+    {
+      "label": "entry-to-plaza",
+      "pose": [
+        0,
+        -654,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "lookAt": [
+        0,
+        2
+      ],
+      "events": 0,
+      "elapsedMs": 66144
+    },
+    {
+      "label": "plaza-wide-registration",
+      "pose": [
+        0,
+        -369,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "lookAt": [
+        0,
+        2
+      ],
+      "events": 0,
+      "elapsedMs": 84374
+    },
+    {
+      "label": "plaza-right-junction",
+      "pose": [
+        0,
+        -331.97,
+        36.03,
+        0,
+        350.97,
+        28,
+        1
+      ],
+      "lookAt": [
+        11.5,
+        9.4
+      ],
+      "events": 1,
+      "elapsedMs": 165947
+    },
+    {
+      "label": "service-gallery-long-axis",
+      "pose": [
+        430.25,
+        -337.94,
+        36.03,
+        0,
+        71.59,
+        28,
+        1
+      ],
+      "lookAt": [
+        14,
+        -3.9
+      ],
+      "events": 1,
+      "elapsedMs": 182544
+    },
+    {
+      "label": "service-gallery-mid",
+      "pose": [
+        411.91,
+        -93.91,
+        36.03,
+        0,
+        71.59,
+        28,
+        1
+      ],
+      "lookAt": [
+        14,
+        -3.9
+      ],
+      "events": 2,
+      "elapsedMs": 203014
+    },
+    {
+      "label": "service-return",
+      "pose": [
+        407,
+        -18.69,
+        36.03,
+        0,
+        136.06,
+        28,
+        1
+      ],
+      "lookAt": [
+        7.2,
+        -3.5
+      ],
+      "events": 4,
+      "elapsedMs": 262616
+    }
+  ],
+  "uiViews": [
+    {
+      "label": "dialogue-clerk",
+      "actualPose": [
+        0,
+        -166.97,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        28.8046875,
+        255.609375,
+        691.1953125,
+        462
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 260,
+      "actorHud": "Регистратор",
+      "focused": "Получить временный наряд"
+    },
+    {
+      "label": "dialogue-engineer",
+      "actualPose": [
+        430.25,
+        -337.94,
+        36.03,
+        0,
+        71.59,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        28.8046875,
+        255.609375,
+        691.1953125,
+        462
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 260,
+      "actorHud": "Рем",
+      "focused": "Запросить доступ к панели"
+    },
+    {
+      "label": "actual-panel-controls-before",
+      "actualPose": [
+        491.38,
+        114.81,
+        36.03,
+        0,
+        71.59,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        -172,
+        36,
+        360,
+        444
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 826,
+      "actorHud": "Сигнальный узел",
+      "focused": "A · сектор IV"
+    },
+    {
+      "label": "dialogue-clerk",
+      "actualPose": [
+        -4.06,
+        -137.34,
+        36.03,
+        0,
+        136.06,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        28.8046875,
+        255.609375,
+        691.1953125,
+        462
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        176.234375
+      ],
+      "dialogHeight": 260,
+      "actorHud": "Регистратор",
+      "focused": "Подать личный наряд"
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "legal",
+      "mode": "complete",
+      "initial": "playing",
+      "before": [
+        -4.06,
+        -137.34,
+        36.03,
+        0,
+        136.06,
+        28,
+        1
+      ],
+      "after": [
+        -4.06,
+        -137.34,
+        36.03,
+        0,
+        136.06,
+        28,
+        1
+      ],
+      "events": 5,
+      "scope": "map integration natural completion; independent baseline skip/input-lock not retested"
+    }
+  ],
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 0,
+            "y": 0.0008333333333333649,
+            "z": 4.638055555555556
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "engineer",
+        "action": "service-access",
+        "observation": {
+          "player": {
+            "x": 11.95138888888889,
+            "y": 0.0008333333333333649,
+            "z": 9.387222222222222
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": 7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "record-signal",
+        "proof": {
+          "channel": "B",
+          "multiplier": 2,
+          "confirmed": true
+        },
+        "observation": {
+          "player": {
+            "x": 13.649444444444445,
+            "y": 0.0008333333333333649,
+            "z": -3.189166666666667
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 13.248510498966514,
+                "y": 0,
+                "z": -3.779761679834642
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "print-counter-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": 13.649444444444445,
+            "y": 0.0008333333333333649,
+            "z": -3.189166666666667
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 14,
+                "y": 0,
+                "z": -3.9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "legal",
+        "observation": {
+          "player": {
+            "x": -0.11277777777777777,
+            "y": 0.0008333333333333649,
+            "z": 3.815
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

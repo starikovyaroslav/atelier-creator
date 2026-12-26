@@ -1,0 +1,286 @@
+{
+  "status": "pass-material-only-exact-local-service-wall",
+  "baseSha256": "5be9382abb226fa371c1b93e5c90207543e2f2390f3d5b2e87bb38cf524f579b",
+  "newSha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5",
+  "selectedFaces": [
+    {
+      "face": 81,
+      "worldX": 18,
+      "worldZ": [
+        -7.888888888888889,
+        -4.277777777777778
+      ],
+      "worldHeight": [
+        0.0,
+        1.0833333333333333
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 82,
+      "worldX": 18,
+      "worldZ": [
+        -7.888888888888889,
+        -4.277777777777778
+      ],
+      "worldHeight": [
+        1.0833333333333333,
+        7.305555555555555
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 9091,
+      "worldX": 18,
+      "worldZ": [
+        -4.277777777777778,
+        -1.4444444444444444
+      ],
+      "worldHeight": [
+        0.0,
+        3.5555555555555554
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 9092,
+      "worldX": 18,
+      "worldZ": [
+        -4.277777777777778,
+        -1.4444444444444444
+      ],
+      "worldHeight": [
+        3.5555555555555554,
+        9.777777777777779
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 9093,
+      "worldX": 18,
+      "worldZ": [
+        -4.277777777777778,
+        -1.4444444444444444
+      ],
+      "worldHeight": [
+        9.777777777777779,
+        16.0
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 9094,
+      "worldX": 18,
+      "worldZ": [
+        -1.4444444444444444,
+        4.777777777777778
+      ],
+      "worldHeight": [
+        0.0,
+        3.5555555555555554
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 9095,
+      "worldX": 18,
+      "worldZ": [
+        -1.4444444444444444,
+        4.777777777777778
+      ],
+      "worldHeight": [
+        3.5555555555555554,
+        9.777777777777779
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 9096,
+      "worldX": 18,
+      "worldZ": [
+        -1.4444444444444444,
+        4.777777777777778
+      ],
+      "worldHeight": [
+        9.777777777777779,
+        16.0
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 9097,
+      "worldX": 18,
+      "worldZ": [
+        4.777777777777778,
+        11.0
+      ],
+      "worldHeight": [
+        0.0,
+        3.5555555555555554
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 9098,
+      "worldX": 18,
+      "worldZ": [
+        4.777777777777778,
+        11.0
+      ],
+      "worldHeight": [
+        3.5555555555555554,
+        9.777777777777779
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 9099,
+      "worldX": 18,
+      "worldZ": [
+        4.777777777777778,
+        11.0
+      ],
+      "worldHeight": [
+        9.777777777777779,
+        16.0
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 11741,
+      "worldX": 18,
+      "worldZ": [
+        11.0,
+        15.555555555555555
+      ],
+      "worldHeight": [
+        0.0,
+        3.5555555555555554
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 11742,
+      "worldX": 18,
+      "worldZ": [
+        11.0,
+        15.555555555555555
+      ],
+      "worldHeight": [
+        3.5555555555555554,
+        9.777777777777779
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 11743,
+      "worldX": 18,
+      "worldZ": [
+        11.0,
+        15.555555555555555
+      ],
+      "worldHeight": [
+        9.777777777777779,
+        16.0
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 11744,
+      "worldX": 18,
+      "worldZ": [
+        15.555555555555555,
+        21.77777777777778
+      ],
+      "worldHeight": [
+        0.0,
+        3.5555555555555554
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 11745,
+      "worldX": 18,
+      "worldZ": [
+        15.555555555555555,
+        21.77777777777778
+      ],
+      "worldHeight": [
+        3.5555555555555554,
+        9.777777777777779
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    },
+    {
+      "face": 11746,
+      "worldX": 18,
+      "worldZ": [
+        15.555555555555555,
+        21.77777777777778
+      ],
+      "worldHeight": [
+        9.777777777777779,
+        16.0
+      ],
+      "oldTexInfo": 6,
+      "newTexInfo": 110,
+      "uvUnchanged": true
+    }
+  ],
+  "oldTexturePayloadExact": true,
+  "oldTexInfoPrefixExact": true,
+  "allOtherFaceBytesExact": true,
+  "selectedFaceGeometryLightmapAndUVExact": true,
+  "equalLumps": [
+    0,
+    1,
+    3,
+    4,
+    5,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "oldLightmapBytesExact": true,
+  "nativeClipAndGateModelsExact": true,
+  "oldTextureCount": 46,
+  "newTextureCount": 47,
+  "newTextureName": "R14_WALL",
+  "nativeFallbackSha256": "06f68a2b07db380906242c33a8d0cb76cf9c353abcda50356d9095988c3e28ce"
+}

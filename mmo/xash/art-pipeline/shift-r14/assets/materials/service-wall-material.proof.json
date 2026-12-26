@@ -1,0 +1,35 @@
+{
+  "status": "pass-original-CC0-industrial-masonry",
+  "pinnedPhotos": {
+    "clay_plaster_diffuse.jpg": "82e43c68bddebb55a18577ae3cb0d01c02c23f086d342a854ff8a174d9f4fd73",
+    "worn_rock_natural_01_diffuse.jpg": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e"
+  },
+  "nativeTileWorldMetres": 3.5556,
+  "nativeTextureSize": 128,
+  "HDTextureSize": 1024,
+  "nativeMipBytes": 22572,
+  "files": {
+    "R14_WALL.tga": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f",
+    "R14_WALL_normal.tga": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b",
+    "R14_WALL.miptex": "06f68a2b07db380906242c33a8d0cb76cf9c353abcda50356d9095988c3e28ce"
+  },
+  "albedoSeams": {
+    "edgeXMean": 2.9085286458333335,
+    "edgeYMean": 2.7548828125,
+    "insideX95": 7.0,
+    "insideY95": 7.0
+  },
+  "normalSeams": {
+    "edgeXMean": 7.814453125,
+    "edgeYMean": 7.6787109375,
+    "insideX95": 25.0,
+    "insideY95": 26.0
+  },
+  "meanRGB": [
+    112.87526416778564,
+    113.37732791900635,
+    105.50266742706299
+  ],
+  "normalMinZ": 0.7688679983223518,
+  "note": "original source geometry/masks, no new lighting baked into BSP; native normal map supported by old renderer when materials enabled"
+}

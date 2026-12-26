@@ -1,0 +1,37 @@
+{
+  "status": "sampled-conservative-support-graph",
+  "supportNodes": 4725,
+  "reachableNodes": 4711,
+  "testedArcs": 105605,
+  "iterations": 8,
+  "highestReachableCenterNative": 165.03,
+  "exampleHighestPathNative": [
+    [
+      570.0,
+      -432.0,
+      36.03
+    ],
+    [
+      597.0,
+      -432.0,
+      69.03
+    ],
+    [
+      606.0,
+      -387.0,
+      108.03
+    ],
+    [
+      606.0,
+      -423.0,
+      129.03
+    ],
+    [
+      570.0,
+      -567.0,
+      165.03
+    ]
+  ],
+  "nativeJumpCenterApexBound": 49,
+  "warning": "Sampled standing/crouch arcs deliberately overestimate and are not actual engine physics. No exhaustive trick reachability claim."
+}

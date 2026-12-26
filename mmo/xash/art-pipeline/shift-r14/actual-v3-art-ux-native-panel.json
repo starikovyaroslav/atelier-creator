@@ -1,0 +1,854 @@
+{
+  "status": "actual-v3-keyboard-art-ux-native-panel-pass",
+  "uiViews": [
+    {
+      "label": "dialogue-clerk",
+      "actualPose": [
+        0,
+        -165.66,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        430.8125,
+        225.0625,
+        706,
+        466
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 239,
+      "actorHud": "Регистратор",
+      "focused": "Получить временный наряд"
+    },
+    {
+      "label": "dialogue-engineer",
+      "actualPose": [
+        411.31,
+        -325.75,
+        36.03,
+        0,
+        87.78,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        430.8125,
+        242.609375,
+        706,
+        466
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 221,
+      "actorHud": "Рем",
+      "focused": "Запросить доступ к панели"
+    },
+    {
+      "label": "dialogue-engineer-720",
+      "viewport": [
+        720,
+        480
+      ],
+      "rect": [
+        430.8125,
+        242.609375,
+        706,
+        466
+      ],
+      "close": [
+        441.8125,
+        382,
+        678,
+        419
+      ],
+      "title": [
+        441.8125,
+        252.609375,
+        693,
+        274.359375
+      ],
+      "scroll": [
+        137,
+        137
+      ],
+      "hud": "visible",
+      "cls": "shift-action-dialog shift-r14-dialog shift-cinematic-dialog shift-r14-conversation"
+    },
+    {
+      "label": "dialogue-engineer-1280",
+      "viewport": [
+        1280,
+        720
+      ],
+      "rect": [
+        914,
+        446.265625,
+        1266,
+        706
+      ],
+      "close": [
+        931,
+        613,
+        1232,
+        650
+      ],
+      "title": [
+        931,
+        461.265625,
+        1247,
+        485.015625
+      ],
+      "scroll": [
+        157,
+        157
+      ],
+      "hud": "visible",
+      "cls": "shift-action-dialog shift-r14-dialog shift-cinematic-dialog shift-r14-conversation"
+    },
+    {
+      "label": "dialogue-engineer-560",
+      "viewport": [
+        560,
+        480
+      ],
+      "rect": [
+        336.40625,
+        211.28125,
+        546,
+        466
+      ],
+      "close": [
+        347.40625,
+        382,
+        518,
+        419
+      ],
+      "title": [
+        347.40625,
+        221.28125,
+        533,
+        243.03125
+      ],
+      "scroll": [
+        168,
+        168
+      ],
+      "hud": "visible",
+      "cls": "shift-action-dialog shift-r14-dialog shift-cinematic-dialog shift-r14-conversation"
+    },
+    {
+      "label": "dialogue-engineer-390",
+      "viewport": [
+        390,
+        720
+      ],
+      "rect": [
+        10,
+        455.359375,
+        380,
+        710
+      ],
+      "close": [
+        29,
+        617,
+        348,
+        654
+      ],
+      "title": [
+        29,
+        470.359375,
+        363,
+        492.109375
+      ],
+      "scroll": [
+        154,
+        154
+      ],
+      "hud": "visible",
+      "cls": "shift-action-dialog shift-r14-dialog shift-cinematic-dialog shift-r14-conversation"
+    },
+    {
+      "label": "dialogue-engineer-keyboard",
+      "seen": [
+        {
+          "dialog": true,
+          "text": "Без фокусировки",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Запросить доступ к панели",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Без фокусировки",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Запросить доступ к панели",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Без фокусировки",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Запросить доступ к панели",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Без фокусировки",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Запросить доступ к панели",
+          "name": "BUTTON"
+        }
+      ],
+      "reverse": [
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Без фокусировки",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Запросить доступ к панели",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Без фокусировки",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Запросить доступ к панели",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Без фокусировки",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Запросить доступ к панели",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Без фокусировки",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Запросить доступ к панели",
+          "name": "BUTTON"
+        }
+      ]
+    },
+    {
+      "label": "actual-panel-controls-before",
+      "actualPose": [
+        501.88,
+        103.84,
+        36.03,
+        0,
+        77.79,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        12,
+        12,
+        324,
+        464.71875
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 451,
+      "actorHud": "Сигнальный узел",
+      "focused": "A · сектор IV"
+    },
+    {
+      "label": "actual-panel-720",
+      "viewport": [
+        720,
+        480
+      ],
+      "rect": [
+        12,
+        12,
+        324,
+        464.71875
+      ],
+      "close": [
+        25,
+        422.71875,
+        100.84375,
+        454.71875
+      ],
+      "title": [
+        25,
+        22,
+        313,
+        43.75
+      ],
+      "scroll": [
+        366,
+        366
+      ],
+      "hud": "hidden",
+      "cls": "shift-action-dialog shift-r14-dialog shift-r14-workbench"
+    },
+    {
+      "label": "actual-panel-1280",
+      "viewport": [
+        1280,
+        720
+      ],
+      "rect": [
+        12,
+        12,
+        410,
+        477.71875
+      ],
+      "close": [
+        28,
+        427.71875,
+        107.84375,
+        463.71875
+      ],
+      "title": [
+        28,
+        26,
+        396,
+        49.75
+      ],
+      "scroll": [
+        365,
+        365
+      ],
+      "hud": "hidden",
+      "cls": "shift-action-dialog shift-r14-dialog shift-r14-workbench"
+    },
+    {
+      "label": "actual-panel-560",
+      "viewport": [
+        560,
+        480
+      ],
+      "rect": [
+        12,
+        12,
+        252,
+        468
+      ],
+      "close": [
+        25,
+        426,
+        100.84375,
+        458
+      ],
+      "title": [
+        25,
+        22,
+        241,
+        43.75
+      ],
+      "scroll": [
+        369,
+        433
+      ],
+      "hud": "hidden",
+      "cls": "shift-action-dialog shift-r14-dialog shift-r14-workbench"
+    },
+    {
+      "label": "actual-panel-390",
+      "viewport": [
+        390,
+        720
+      ],
+      "rect": [
+        10,
+        278,
+        380,
+        710
+      ],
+      "close": [
+        26,
+        660,
+        105.84375,
+        696
+      ],
+      "title": [
+        26,
+        292,
+        366,
+        313.75
+      ],
+      "scroll": [
+        333,
+        364
+      ],
+      "hud": "hidden",
+      "cls": "shift-action-dialog shift-r14-dialog shift-r14-workbench"
+    },
+    {
+      "label": "actual-panel-keyboard",
+      "seen": [
+        {
+          "dialog": true,
+          "text": "B · сектор VII",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "C · сектор IX",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "×1",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "×2",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "×3",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "×4",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Сверить показания",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "A · сектор IV",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "B · сектор VII",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "C · сектор IX",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "×1",
+          "name": "BUTTON"
+        }
+      ],
+      "reverse": [
+        {
+          "dialog": true,
+          "text": "C · сектор IX",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "B · сектор VII",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "A · сектор IV",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Закрыть",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "Сверить показания",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "×4",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "×3",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "×2",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "×1",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "C · сектор IX",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "B · сектор VII",
+          "name": "BUTTON"
+        },
+        {
+          "dialog": true,
+          "text": "A · сектор IV",
+          "name": "BUTTON"
+        }
+      ]
+    }
+  ],
+  "stations": [
+    {
+      "label": "normal-first-person-spawn",
+      "pose": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "elapsedMs": 36084,
+      "events": 0
+    },
+    {
+      "label": "entry-to-plaza",
+      "pose": [
+        0,
+        -654,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "lookAt": [
+        0,
+        2
+      ],
+      "events": 0,
+      "elapsedMs": 76957
+    },
+    {
+      "label": "plaza-wide-registration",
+      "pose": [
+        0,
+        -369,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "lookAt": [
+        0,
+        2
+      ],
+      "events": 0,
+      "elapsedMs": 96549
+    },
+    {
+      "label": "plaza-right-junction",
+      "pose": [
+        0,
+        -350.09,
+        36.03,
+        0,
+        11.24,
+        28,
+        1
+      ],
+      "lookAt": [
+        11.5,
+        9.4
+      ],
+      "events": 1,
+      "elapsedMs": 177699
+    },
+    {
+      "label": "service-gallery-long-axis",
+      "pose": [
+        411.31,
+        -325.75,
+        36.03,
+        0,
+        87.78,
+        28,
+        1
+      ],
+      "lookAt": [
+        14,
+        -3.9
+      ],
+      "events": 1,
+      "elapsedMs": 203297
+    },
+    {
+      "label": "service-gallery-mid",
+      "pose": [
+        419.38,
+        -118.38,
+        36.03,
+        0,
+        67.61,
+        28,
+        1
+      ],
+      "lookAt": [
+        14,
+        -3.9
+      ],
+      "events": 2,
+      "elapsedMs": 261494
+    }
+  ],
+  "nativeRequests": [
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "size": 5022400,
+      "sha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL_normal.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b"
+    },
+    {
+      "path": "/xash/shift/service-kit/manifest.json",
+      "status": 200,
+      "size": 1429,
+      "sha256": "040171e9a88c78433a20a000b6770981e0419a52f68bf366e6ec485f615143bd"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+      "status": 200,
+      "size": 1335304,
+      "sha256": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+      "status": 200,
+      "size": 1305088,
+      "sha256": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+      "status": 200,
+      "size": 1192892,
+      "sha256": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb"
+    }
+  ],
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 0,
+            "y": 0.0008333333333333649,
+            "z": 4.601666666666667
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "engineer",
+        "action": "service-access",
+        "observation": {
+          "player": {
+            "x": 11.425277777777778,
+            "y": 0.0008333333333333649,
+            "z": 9.04861111111111
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": 7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "record-signal",
+        "proof": {
+          "channel": "B",
+          "multiplier": 2,
+          "confirmed": true
+        },
+        "observation": {
+          "player": {
+            "x": 13.94111111111111,
+            "y": 0.0008333333333333649,
+            "z": -2.8844444444444446
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "print-counter-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": 13.94111111111111,
+            "y": 0.0008333333333333649,
+            "z": -2.8844444444444446
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

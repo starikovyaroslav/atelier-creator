@@ -502,3 +502,56 @@ body.tithe-story .fps-use{top:auto;bottom:14px;left:50%;transform:translateX(-50
  .tithe-action-dialog.tithe-conversation-open,.tithe-action-dialog.tithe-conversation-open[data-tithe-conversation-side="right"]{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:46dvh;border-left:3px solid #b89a65;border-right:1px solid #827050}
  .tithe-action-dialog.tithe-conversation-open::backdrop,.tithe-action-dialog.tithe-conversation-open[data-tithe-conversation-side="right"]::backdrop{background:linear-gradient(0deg,#03060972,transparent 48%)}
 }
+
+/* R14 primary Shift: the tested Tithe side-layout principle, scoped to
+   Shift only. Native camera/actor stays real; no transform on an implicit
+   horizontal dialog position. Dedicated scroll body and pinned close. */
+.shift-r14-dialog.shift-r14-conversation,
+.shift-r14-dialog.shift-r14-workbench {
+ position:fixed;inset:auto 14px max(14px,env(safe-area-inset-bottom)) auto;
+ margin:0;transform:none;box-sizing:border-box;width:min(352px,calc(41vw - 20px));
+ max-width:calc(100vw - 28px);max-height:calc(100dvh - 28px);
+ padding:14px 16px;overflow:hidden;overscroll-behavior:contain;
+ color:#ede0c2;background:linear-gradient(145deg,#172227,#0b1318 92%);
+ border:1px solid #827050;border-right:3px solid #b89a65;
+ box-shadow:0 12px 32px #0007;
+}
+.shift-r14-dialog:is(.shift-r14-conversation,.shift-r14-workbench)[open]{display:flex;flex-direction:column;align-items:stretch}
+.shift-r14-dialog:is(.shift-r14-conversation,.shift-r14-workbench)>.shift-r14-scroll{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:#887650 #11191d}
+.shift-r14-dialog.shift-r14-conversation[data-shift-r14-side="left"]{inset:auto auto max(14px,env(safe-area-inset-bottom)) 14px;border-left:3px solid #b89a65;border-right:1px solid #827050;max-height:calc(100dvh - var(--shift-r14-hud-bottom,154px) - max(14px,env(safe-area-inset-bottom)))}
+.shift-r14-dialog.shift-r14-conversation::backdrop{background:linear-gradient(270deg,#03060972,transparent 43%)}
+.shift-r14-dialog.shift-r14-conversation[data-shift-r14-side="left"]::backdrop{background:linear-gradient(90deg,#03060972,transparent 43%)}
+.shift-r14-dialog:is(.shift-r14-conversation,.shift-r14-workbench)>.arrival-dialog-title{flex:none;font-size:clamp(17px,1.45vw,22px);line-height:1.28;margin:0 0 8px;overflow-wrap:anywhere}
+.shift-r14-dialog .shift-r14-scroll>.arrival-dialog-text{font-size:calc(clamp(14px,1.15vw,16px)*var(--story-subtitle-scale,1));line-height:1.45;margin:0 0 9px;overflow-wrap:anywhere}
+.shift-r14-dialog .shift-r14-scroll>.arrival-choices{display:grid;gap:7px;max-height:none;overflow:visible;min-width:0}
+.shift-r14-dialog .shift-r14-scroll .arrival-option{font-size:14px;line-height:1.35;padding:8px 10px;min-height:40px;white-space:normal;overflow-wrap:anywhere;min-width:0}
+.shift-r14-dialog .shift-r14-scroll button:focus-visible,.shift-r14-dialog>.arrival-close:focus-visible{outline:2px solid #e1c78d;outline-offset:1px}
+.shift-r14-dialog:is(.shift-r14-conversation,.shift-r14-workbench)>.arrival-close{flex:none;align-self:flex-start;font-size:13px;min-height:36px;padding:7px 12px;margin:5px 0 0}
+.shift-r14-dialog.shift-r14-workbench{inset:12px auto 12px 12px;max-height:calc(100dvh - 24px);width:min(398px,calc(45vw - 12px));padding:13px;border-right:1px solid #827050;border-left:3px solid #b89a65}
+.shift-r14-dialog.shift-r14-workbench::backdrop{background:linear-gradient(90deg,#03060964,transparent 60%)}
+body:has(.shift-r14-dialog.shift-r14-workbench[open]) .arrival-hud{visibility:hidden}
+.shift-r14-workbench .shift-panel-workbench{gap:6px;min-width:0}
+.shift-r14-workbench .shift-object-title{font-size:16px}
+.shift-r14-workbench .shift-panel-workbench p{font-size:13px;line-height:1.35}
+.shift-r14-workbench .shift-panel-channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.shift-r14-workbench .shift-panel-multipliers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.shift-r14-workbench .shift-panel-workbench .arrival-option{padding:6px;min-height:36px;font-size:13px}
+.shift-r14-workbench .shift-panel-reading{font-size:13px;padding:8px;white-space:normal;overflow-wrap:anywhere}
+.shift-r14-workbench .shift-object-paper{padding:10px;gap:4px}
+.shift-r14-workbench .shift-object-field{min-width:0;font-size:13px;padding:7px;overflow-wrap:anywhere}
+.shift-r14-workbench .shift-object-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:5px}
+@media(max-height:520px){
+ .shift-r14-dialog:is(.shift-r14-conversation,.shift-r14-workbench){padding:9px 10px}
+ .shift-r14-dialog .shift-r14-scroll>.arrival-dialog-text{font-size:calc(13px*var(--story-subtitle-scale,1));line-height:1.35;margin-bottom:6px}
+ .shift-r14-dialog .shift-r14-scroll .arrival-option{font-size:13px;line-height:1.3;padding:6px 8px;min-height:34px}
+ .shift-r14-dialog:is(.shift-r14-conversation,.shift-r14-workbench)>.arrival-close{min-height:32px;padding:5px 10px}
+}
+@media(max-width:559px) and (orientation:portrait){
+ .shift-r14-dialog.shift-r14-conversation,.shift-r14-dialog.shift-r14-conversation[data-shift-r14-side="left"]{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:46dvh;border-left:3px solid #b89a65;border-right:1px solid #827050}
+ .shift-r14-dialog.shift-r14-conversation::backdrop,.shift-r14-dialog.shift-r14-conversation[data-shift-r14-side="left"]::backdrop{background:linear-gradient(0deg,#03060972,transparent 48%)}
+ .shift-r14-dialog.shift-r14-workbench{inset:auto 10px max(10px,env(safe-area-inset-bottom)) 10px;width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:60dvh}
+}
+@media(max-width:559px) and (orientation:landscape){
+ .shift-r14-dialog.shift-r14-workbench{width:min(282px,calc(47vw - 10px));padding:8px}
+ .shift-r14-dialog.shift-r14-conversation{width:min(262px,calc(44vw - 12px))}
+}

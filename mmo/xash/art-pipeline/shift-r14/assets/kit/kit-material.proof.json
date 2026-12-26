@@ -1,0 +1,34 @@
+{
+  "status": "original-CC0-derived-kit-materials",
+  "pinnedPhotos": {
+    "clay_plaster_diffuse.jpg": "82e43c68bddebb55a18577ae3cb0d01c02c23f086d342a854ff8a174d9f4fd73",
+    "worn_rock_natural_01_diffuse.jpg": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e"
+  },
+  "materials": [
+    {
+      "id": "iron",
+      "albedo": "de592848e657aebf02d15413c1165cf12bac85f63df1b5aec61c241b1ea0ae78",
+      "normal": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "rough": "fba5b06d695574122df5ee42f59d10d61944e4942a2950b0f366a2d9c21548a1"
+    },
+    {
+      "id": "bronze",
+      "albedo": "06f225a39afbc54d4d35610e8d999334ad09268d5f108eb566f72bb3eba02427",
+      "normal": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "rough": "80cedf03021ef8c36a8ef591b2c06689bd0e855c21bb77ef716c39c36a565d68"
+    },
+    {
+      "id": "ceramic",
+      "albedo": "4bc0f67780c223b6bf79f19aac799053c9c9edc155b291e9821d8ecb2cd1790c",
+      "normal": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "rough": "62787b7918d7320c17bc52a82fbb8b47fcaae8f181ac03e418405dccde9f2aea"
+    },
+    {
+      "id": "lamp",
+      "albedo": "1af428e9caadc7b43437df11e41664efc1afd1ede1f799aaaf16d179537f904b",
+      "normal": "ef52d4dab44e9efbdd3f7f6c4cc30bad11488004ba1561944576406ce78d3ca1",
+      "rough": "d9c6f41d5731b4a4d9870b7cf324510df292227510f2307a3a7a31a6bb786930"
+    }
+  ],
+  "nativeStudioAlbedoOnly": true
+}

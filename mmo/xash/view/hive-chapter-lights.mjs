@@ -14,3 +14,11 @@ export function activateChapterLights(engine,zone){
  items.forEach(([x,y,z,r,g,b,rad],i)=>engine.em.command('hive_chapter_light '+[i,(x*36).toFixed(2),(-z*36).toFixed(2),(y*36).toFixed(2),r,g,b,rad].join(' ')));
  document.body.dataset.chapterLightCount=String(items.length);
 }
+
+// Reuse two gate accents while in the service gallery; restore their exact
+// prior values outside. Practical wall lens, existing left sconce, native shaft.
+const SERVICE_LIGHTS={4:[17.2,3.35,4.35,242,169,101,195],5:[7.8,3.2,5.1,155,192,185,160],7:[14,3,-3,120,187,174,205]};
+export function setShiftServiceLighting(engine,active){
+ for(const i of [4,5,7]){const [x,y,z,r,g,b,rad]=active?SERVICE_LIGHTS[i]:CHAPTER_LIGHTS['shift-reconstruction'][i];engine.em.command('hive_chapter_light '+[i,(x*36).toFixed(2),(-z*36).toFixed(2),(y*36).toFixed(2),r,g,b,rad].join(' '));}
+ document.body.dataset.shiftR14Lighting=active?'service':'original';
+}

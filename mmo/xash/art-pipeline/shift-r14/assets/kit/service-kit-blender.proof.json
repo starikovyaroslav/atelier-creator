@@ -1,0 +1,177 @@
+{
+  "status": "Blender-authored-service-architecture",
+  "groups": [
+    {
+      "group": 0,
+      "id": "service_arch_spans",
+      "objects": 69,
+      "triangles": 3036,
+      "anchorNative": [
+        451.8000183105469,
+        43.20000076293945,
+        399.6000061035156
+      ],
+      "boundsNative": [
+        [
+          246.59999084472656,
+          -144.72000122070312,
+          252.72000122070312
+        ],
+        [
+          661.3200073242188,
+          230.75999450683594,
+          578.8800048828125
+        ]
+      ],
+      "minOutwardDot": 0.9999998211860657
+    },
+    {
+      "group": 1,
+      "id": "service_wall_bays",
+      "objects": 96,
+      "triangles": 3696,
+      "anchorNative": [
+        641.52001953125,
+        -108.0,
+        117.0
+      ],
+      "boundsNative": [
+        [
+          632.6961669921875,
+          -302.4000244140625,
+          16.380001068115234
+        ],
+        [
+          653.4000244140625,
+          77.04000091552734,
+          216.72000122070312
+        ]
+      ],
+      "minOutwardDot": 0.9238777756690979
+    },
+    {
+      "group": 2,
+      "id": "service_signal_gantry",
+      "objects": 43,
+      "triangles": 1796,
+      "anchorNative": [
+        504.0,
+        198.0,
+        151.1999969482422
+      ],
+      "boundsNative": [
+        [
+          385.199951171875,
+          94.31999206542969,
+          23.399993896484375
+        ],
+        [
+          620.8200073242188,
+          273.41998291015625,
+          284.94000244140625
+        ]
+      ],
+      "minOutwardDot": 0.8660244345664978
+    }
+  ],
+  "supports": [
+    {
+      "name": "arch0-ceiling",
+      "world": [
+        7.18,
+        16.12,
+        3.6
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "arch0-right-spring",
+      "world": [
+        18.04,
+        7.35,
+        3.6
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "arch1-ceiling",
+      "world": [
+        7.18,
+        16.12,
+        -6.0
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "arch1-right-spring",
+      "world": [
+        18.04,
+        7.35,
+        -6.0
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "wall-bay-back",
+      "world": [
+        18.06,
+        2.94,
+        7.0
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "wall-bay-back",
+      "world": [
+        18.06,
+        2.94,
+        4.35
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "wall-bay-back",
+      "world": [
+        18.06,
+        2.94,
+        1.7
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "wall-bay-back",
+      "world": [
+        18.06,
+        2.94,
+        -0.95
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "signal-pier-back",
+      "world": [
+        11.25,
+        3.55,
+        -7.56
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "signal-pier-back",
+      "world": [
+        16.92,
+        3.55,
+        -7.56
+      ],
+      "type": "old-world-solid"
+    }
+  ],
+  "sourceShaftWorld": [
+    14,
+    5.1,
+    -3.0
+  ],
+  "nativeModelScope": "original steel/bronze/ceramic fixture kit; no combat or new traces",
+  "objects": 208,
+  "triangles": 8528
+}

@@ -1,0 +1,60 @@
+{
+  "status": "native-kit-from-Blender-fit-pass",
+  "sourceBspSha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5",
+  "models": [
+    {
+      "id": "hive_r14_service_arch_spans",
+      "file": "hive_r14_service_arch_spans.mdl",
+      "slot": 7,
+      "anchorNative": [
+        451.8,
+        43.2,
+        399.6
+      ],
+      "sha256": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e",
+      "bytes": 1305088,
+      "triangles": 3036,
+      "uniqueNativeVertices": 6624,
+      "bspSha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5",
+      "decodedNativePositionMaxError": 7.438659650915724e-06,
+      "parts": 6
+    },
+    {
+      "id": "hive_r14_service_wall_bays",
+      "file": "hive_r14_service_wall_bays.mdl",
+      "slot": 19,
+      "anchorNative": [
+        641.52,
+        -108.0,
+        117.0
+      ],
+      "sha256": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85",
+      "bytes": 1335304,
+      "triangles": 3696,
+      "uniqueNativeVertices": 7124,
+      "bspSha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5",
+      "decodedNativePositionMaxError": 7.62939453125e-06,
+      "parts": 6
+    },
+    {
+      "id": "hive_r14_service_signal_gantry",
+      "file": "hive_r14_service_signal_gantry.mdl",
+      "slot": 20,
+      "anchorNative": [
+        504.0,
+        198.0,
+        151.2
+      ],
+      "sha256": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb",
+      "bytes": 1192892,
+      "triangles": 1796,
+      "uniqueNativeVertices": 3572,
+      "bspSha256": "5f5adacdf02de710e69715978cb7160fd1800d841a316ccb8923a40571c215a5",
+      "decodedNativePositionMaxError": 6.866455066756316e-06,
+      "parts": 3
+    }
+  ],
+  "totalBytes": 3833284,
+  "totalTriangles": 8528,
+  "nativeSlotScope": "7 previously free; 19 and 20 replace corresponding ready service pipe overlays only"
+}

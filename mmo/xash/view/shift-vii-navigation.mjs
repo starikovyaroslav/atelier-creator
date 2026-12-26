@@ -4,7 +4,7 @@
 import layout from './shift-vii-layout.json' with {type:'json'};
 const node=(id,x,y,z,area,capacity=1)=>Object.freeze({id,x,y,z,area,capacity});
 export const SHIFT_NODES=Object.freeze([
- node('entry',0,0,24,'entry',2),node('plaza',0,0,12,'plaza',3),node('clerk',0,0,2,'plaza',1),node('worker',-4.8,0,9,'plaza',1),node('queue',-2.8,0,7.8,'plaza',2),node('bench-seat',-5.2,0,7.1,'plaza',1),
+ node('entry',0,0,24,'entry',2),node('plaza',0,0,12,'plaza',3),node('clerk',0,0,2,'plaza',1),node('worker',-4.8,0,9,'plaza',1),node('west-personal-wait',-4,0,11.4,'plaza',1),node('queue',-2.8,0,7.8,'plaza',2),node('bench-seat',-5.2,0,7.1,'plaza',1),
  node('west-open',-7,0,9,'opening',1),node('west-wait',-9.8,0,9,'public-gallery',2),node('regulation',-10.3,0,13,'public-gallery',1),node('registry',-10.3,0,3.8,'public-gallery',1),
  node('stair-base',-15,0,9,'public-gallery',1),node('stair-top',-15,3,.8,'public-archive',1),node('archive',-12,3,.3,'public-archive',1),
  node('west-corner',-10.3,0,-3.5,'public-gallery',1),node('west-return',-7,0,-3.5,'opening',1),
@@ -13,7 +13,7 @@ export const SHIFT_NODES=Object.freeze([
 ]);
 const edge=(from,to,type='walk')=>Object.freeze({from,to,type});
 export const SHIFT_EDGES=Object.freeze([
- edge('entry','plaza'),edge('plaza','clerk'),edge('plaza','queue'),edge('queue','worker'),edge('worker','bench-seat'),edge('worker','west-open'),edge('west-open','west-wait'),edge('west-wait','regulation'),edge('west-wait','registry'),edge('west-wait','stair-base'),edge('stair-base','stair-top','stairs'),edge('stair-top','archive'),edge('registry','west-corner'),edge('west-corner','west-return'),edge('west-return','south'),
+ edge('entry','plaza'),edge('plaza','clerk'),edge('plaza','queue'),edge('queue','worker'),edge('worker','west-personal-wait'),edge('worker','bench-seat'),edge('worker','west-open'),edge('west-open','west-wait'),edge('west-wait','regulation'),edge('west-wait','registry'),edge('west-wait','stair-base'),edge('stair-base','stair-top','stairs'),edge('stair-top','archive'),edge('registry','west-corner'),edge('west-corner','west-return'),edge('west-return','south'),
  edge('plaza','east-open'),edge('east-open','east-wait'),edge('east-wait','engineer'),edge('engineer','service-corner'),edge('service-corner','panel'),edge('service-corner','east-return'),edge('east-return','south'),
  edge('queue','desk-west'),edge('desk-west','desk-west-south'),edge('desk-west-south','south'),edge('south','guard-post'),edge('guard-post','gate-in'),edge('south','gate-in'),edge('gate-in','gate-out','gate'),edge('gate-out','ration'),edge('ration','ration-desk'),edge('ration','exit')
 ]);

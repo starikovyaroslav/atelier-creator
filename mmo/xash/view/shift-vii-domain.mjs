@@ -15,6 +15,7 @@ export const LABELS=Object.freeze({
  'read-rule':'Изучить опубликованный регламент','inspect-seal':'Осмотреть печать реестра','archive-copy':'Сопоставить архивные записи',
  'skill-trust-copy':'Попросить копию по доверию','skill-selftest':'Запустить диагностику','skill-regulation':'Запросить заверенную копию','skill-observe-seal':'Обнаружить отличие печати',
  'ivo-home':'Узнать, кого ждёт паёк','rem-blackout':'Спросить о ночном сбросе','witness-risk':'Спросить о цене подписи','registry-deduction':'Прочитать о невыданном остатке',
+ 'share-personal-ration':'Отдать Иво половину своего пайка','keep-personal-ration':'Оставить весь паёк себе',
  legal:'Подать личный наряд',witness:'Подтвердить дело Иво',ration:'Получить паёк',exit:'Покинуть сектор'
 });
 export function newShiftSave(origin=null){if(origin!==null&&!ORIGINS.some(o=>o.id===origin))throw Error('Unknown origin');return{version:1,worldId:'hive',zoneId:'shift-vii',...(origin?{origin}:{}),history:[]};}
@@ -24,7 +25,7 @@ const reward=a=>a.decision==='legal'?{credits:20,xp:15,authority:2,residents:-1}
 const panelProof=a=>['record-signal','skill-selftest'].includes(a);
 
 function initial(origin=null){const items={},persona=origin?freshPersona(origin):null;const s={chapter:'shift-vii',facts:[],used:{},decision:null,finished:false,skills:[],items,persona,memory:initialActorMemory(),eventCount:0,progress:{items,awards:{},xp:0,credits:0,reputation:{authority:0,residents:0}}};s.skills=availableSkill(s);return s;}
-export function shiftAvailable(state,target=null){return state.finished?[]:ACTIONS.filter(a=>(!target||a.target===target)&&!state.used[a.id]&&(!state.decision||['ration','exit'].includes(a.id))&&!equivalents.some(g=>g.includes(a.id)&&g.some(id=>state.used[id]))&&a.requires.every(f=>state.facts.includes(f))&&(!a.skill||state.skills.includes(a.skill))).map(a=>({...a,label:LABELS[a.id]}));}
+export function shiftAvailable(state,target=null){return state.finished?[]:ACTIONS.filter(a=>(!target||a.target===target)&&!state.used[a.id]&&(state.decision?['ration','exit'].includes(a.id)||a.afterDecision===state.decision:!a.afterDecision)&&(!a.exclusive||!ACTIONS.some(x=>x.exclusive===a.exclusive&&state.used[x.id]))&&!equivalents.some(g=>g.includes(a.id)&&g.some(id=>state.used[id]))&&a.requires.every(f=>state.facts.includes(f))&&(!a.skill||state.skills.includes(a.skill))).map(a=>({...a,label:LABELS[a.id]}));}
 function apply(st,e){
  if(!e||st.finished||e.observation!==undefined&&!verifyShiftObservation(e.target,e.observation))return false;
  if(e.type==='train'){if(!st.persona)return false;const next=trainSkill(st.persona,e.skill,st.progress.xp);if(!next)return false;st.persona=next;st.skills=availableSkill(st);st.eventCount++;return true;}
@@ -32,6 +33,13 @@ function apply(st,e){
  const a=shiftAvailable(st,e.target).find(a=>a.id===e.action);
  if(!a||typeof e.target!=='string'||requiresObjectProof(a.id)&&!verifyObjectProof(a.id,e.proof)||panelProof(a.id)&&!verifyPanelProof(e.proof))return false;
  if(a.decision){const e=shiftEvidence(st);if(a.decision==='legal'&&!e.canSubmitLegal||a.decision==='witness'&&!e.canSubmitWitness)return false;}
+ // The original receipt is an official historical record, not duplicated food.
+ // Only this directly witnessed voluntary encounter allocates the personal issue.
+ if(a.exclusive==='personal-ration'){
+  if(!e.observation?.gateOpen||!e.observation.witnesses.some(w=>w.id==='worker'))return false;
+  const shared=a.id==='share-personal-ration';
+  st.rationAllocation={issued:1,retained:shared ? .5 : 1,transferredToIvo:shared ? .5 : 0};
+ }
  st.used[a.id]=true;st.facts=[...new Set([...st.facts,...a.facts])].sort();
  // Item records derive from single accepted actions; no secondary currency.
  for(const f of a.facts)if(['entrySlip','workerCopy','witnessCounterCopy','archiveCounterCopy','auditReceipt','permit','rationReceipt'].includes(f))st.items[f]=1;

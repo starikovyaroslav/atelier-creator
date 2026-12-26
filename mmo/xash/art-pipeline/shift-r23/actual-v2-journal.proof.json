@@ -1,0 +1,766 @@
+{
+  "status": "actual-V2-visible-top-summary-both-real-chosen-saves",
+  "candidateManifest": "acaf735a92a88f4ea7dd64defb7511cbffdf047a15c81c495337b1de29403235",
+  "V1FullBothBranchesProof": "actual-branches.proof.json",
+  "V2SourceAndBundleOnlyTwoJournalHunks": true,
+  "branches": {
+    "share": {
+      "status": "actual-r23-v2-ui-only-journal-summary-share",
+      "importSha": "3f108cc1a72698ed7c901825b0762d9cef3a0985d664ce54eda50782de32d9e2",
+      "seed": {
+        "version": 1,
+        "worldId": "hive",
+        "zoneId": "shift-vii",
+        "origin": "mechanic",
+        "history": [
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "clerk",
+            "action": "accept",
+            "observation": {
+              "player": {
+                "x": 0,
+                "y": 0.0008333333333333649,
+                "z": 3.738611111111111
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "clerk",
+                  "pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "engineer",
+            "action": "service-access",
+            "observation": {
+              "player": {
+                "x": 11.364444444444445,
+                "y": 0.0008333333333333649,
+                "z": 9.234444444444444
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "engineer",
+                  "pos": {
+                    "x": 11.5,
+                    "y": 0,
+                    "z": 7
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "service-panel",
+            "action": "record-signal",
+            "proof": {
+              "channel": "B",
+              "multiplier": 2,
+              "confirmed": true
+            },
+            "observation": {
+              "player": {
+                "x": 14.078055555555556,
+                "y": 0.0008333333333333649,
+                "z": -3.153611111111111
+              },
+              "gateOpen": false,
+              "witnesses": []
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "service-panel",
+            "action": "print-counter-copy",
+            "proof": [
+              {
+                "verb": "inspect",
+                "field": "number"
+              },
+              {
+                "verb": "take",
+                "field": "copy"
+              }
+            ],
+            "observation": {
+              "player": {
+                "x": 14.078055555555556,
+                "y": 0.0008333333333333649,
+                "z": -3.153611111111111
+              },
+              "gateOpen": false,
+              "witnesses": []
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "clerk",
+            "action": "legal",
+            "observation": {
+              "player": {
+                "x": 0,
+                "y": 0.0008333333333333649,
+                "z": 4.039166666666667
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "clerk",
+                  "pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "ration",
+            "action": "ration",
+            "observation": {
+              "player": {
+                "x": -4.034722222222222,
+                "y": 0.0008333333333333649,
+                "z": -13.153611111111111
+              },
+              "gateOpen": true,
+              "witnesses": [
+                {
+                  "id": "ration-keeper",
+                  "pos": {
+                    "x": -4,
+                    "y": 0,
+                    "z": -15
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "worker",
+            "action": "share-personal-ration",
+            "observation": {
+              "player": {
+                "x": -3.566111111111111,
+                "y": 0.0008333333333333649,
+                "z": 9.282222222222224
+              },
+              "gateOpen": true,
+              "witnesses": [
+                {
+                  "id": "worker",
+                  "pos": {
+                    "x": -4.8,
+                    "y": 0,
+                    "z": 9
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "exactRestored": true,
+      "observed": [
+        {
+          "viewport": {
+            "width": 720,
+            "height": 480
+          },
+          "element": {
+            "x": 36.59375,
+            "y": 73,
+            "right": 683.390625,
+            "bottom": 98.59375
+          },
+          "dialog": {
+            "x": 21.59375,
+            "y": 24,
+            "right": 698.390625,
+            "bottom": 456
+          },
+          "textBounds": [
+            {
+              "x": 36.59375,
+              "y": 74,
+              "right": 661.6875,
+              "bottom": 96
+            }
+          ],
+          "visible": true
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "element": {
+            "x": 217,
+            "y": 104,
+            "right": 1063,
+            "bottom": 129.59375
+          },
+          "dialog": {
+            "x": 192,
+            "y": 36,
+            "right": 1088,
+            "bottom": 684
+          },
+          "textBounds": [
+            {
+              "x": 217,
+              "y": 105,
+              "right": 842.09375,
+              "bottom": 127
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "summary": "\u041b\u0438\u0447\u043d\u044b\u0439 \u043f\u0430\u0451\u043a: \u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0430 \u0443 \u0432\u0430\u0441, \u043f\u043e\u043b\u043e\u0432\u0438\u043d\u0430 \u043f\u0435\u0440\u0435\u0434\u0430\u043d\u0430 \u0418\u0432\u043e. \u0415\u0433\u043e \u0434\u043e\u043f\u0443\u0441\u043a \u043d\u0435 \u0438\u0437\u043c\u0435\u043d\u0451\u043d.",
+      "allocation": {
+        "issued": 1,
+        "retained": 0.5,
+        "transferredToIvo": 0.5
+      },
+      "mountReceipts": [
+        {
+          "stage": "normal-v2-import-native-FS",
+          "mounted": 92,
+          "verified": 92,
+          "bytes": 78647248,
+          "packs": 2,
+          "expected": 92
+        }
+      ],
+      "nativeRequests": [
+        {
+          "path": "xash/runtime/hive.js",
+          "status": 200,
+          "bytes": 1842273,
+          "sha256": "256fc3f92e894aac7c0d4cae5d6217209a84d9b341c401ab486b53f1add52239"
+        },
+        {
+          "path": "xash/runtime/hive.js",
+          "status": 200,
+          "bytes": 1842273,
+          "sha256": "256fc3f92e894aac7c0d4cae5d6217209a84d9b341c401ab486b53f1add52239"
+        },
+        {
+          "path": "xash/runtime/hive.js",
+          "status": 200,
+          "bytes": 1842273,
+          "sha256": "256fc3f92e894aac7c0d4cae5d6217209a84d9b341c401ab486b53f1add52239"
+        },
+        {
+          "path": "xash/transport/material-packs.json",
+          "status": 200,
+          "bytes": 31865,
+          "sha256": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a"
+        },
+        {
+          "path": "xash/shift/cast/manifest.json",
+          "status": 200,
+          "bytes": 13117,
+          "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+        },
+        {
+          "path": "xash/shift/hive_shift_vii_art.bsp",
+          "status": 200,
+          "bytes": 5806600,
+          "sha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+        },
+        {
+          "path": "xash/transport/shift-materials-01.zip",
+          "status": 200,
+          "bytes": 20601878,
+          "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360"
+        },
+        {
+          "path": "xash/runtime/hive_client.wasm",
+          "status": 200,
+          "bytes": 262021,
+          "sha256": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f"
+        },
+        {
+          "path": "xash/transport/shift-materials-02.zip",
+          "status": 200,
+          "bytes": 16411845,
+          "sha256": "6932f036ff57839c8cf3d231e349a5f94c554648a38e7e440a701729115dcbfe"
+        },
+        {
+          "path": "xash/shift/hero/manifest.json",
+          "status": 200,
+          "bytes": 1914,
+          "sha256": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9"
+        },
+        {
+          "path": "xash/shift/hero/shift_hero_clerk.mdl",
+          "status": 200,
+          "bytes": 473004,
+          "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+        },
+        {
+          "path": "xash/shift/hero/shift_hero_archive.mdl",
+          "status": 200,
+          "bytes": 115456,
+          "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+        },
+        {
+          "path": "xash/shift/r21-fx/manifest.json",
+          "status": 200,
+          "bytes": 324,
+          "sha256": "25ec36c6e84b744672f89bf591460134a3c8ecb139358129855089cfb521fbf5"
+        },
+        {
+          "path": "xash/shift/r21-fx/authority_scatter.spr",
+          "status": 200,
+          "bytes": 33598,
+          "sha256": "aef86a212d9166781e4a2fff774926327bde83b5c695f5c39c431ceb2c185771"
+        },
+        {
+          "path": "xash/shift/service-kit/manifest.json",
+          "status": 200,
+          "bytes": 1491,
+          "sha256": "21ec96795a233076f229c8bd1bd6a5c39fbb3ecb5e83d571cdd0dcc797dc831c"
+        },
+        {
+          "path": "xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+          "status": 200,
+          "bytes": 764892,
+          "sha256": "d7cf6a80c149f0990a80b1c1297e5a8e007fbcb7e60cb5621a9badb96e894a5c"
+        },
+        {
+          "path": "xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+          "status": 200,
+          "bytes": 926840,
+          "sha256": "b92c3dfe9a4f0268c46477370cdeeada05878081a800db167007a9586da2f10c"
+        },
+        {
+          "path": "xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+          "status": 200,
+          "bytes": 750856,
+          "sha256": "e1613c991a82367dc8224a91088540b713c862d84db1efe2d501640427cce6c7"
+        },
+        {
+          "path": "xash/shift/cast/manifest.json",
+          "status": 200,
+          "bytes": 13117,
+          "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "sockets": 0,
+      "auditSha256": "6e0104fc173214ad119de0db7c3cc785ebe3f9e8908f403c7dfc1deffc678712",
+      "screenshots": {
+        "actual-share-journal-720.png": "35440ed95a4e6ba11c87fc7af1e884fbb1dbb1d6d6cfe26d5990ddd452c66efe",
+        "actual-visible-save-import.png": "946cf8afba59a0d85d922355c551831818ebe1831e3bb1308e0afe52dd019c22",
+        "actual-share-journal-1280.png": "f044d8a42ed00104784005af1fabe9eb7c5ff9f3cabd0b92f0ffd849454ae65e"
+      }
+    },
+    "keep": {
+      "status": "actual-r23-v2-ui-only-journal-summary-keep",
+      "importSha": "e019a8db5d1ac6112cf955b1d8c075f3f0dcb864442a1ad3f166a65a6a623f6f",
+      "seed": {
+        "version": 1,
+        "worldId": "hive",
+        "zoneId": "shift-vii",
+        "origin": "mechanic",
+        "history": [
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "clerk",
+            "action": "accept",
+            "observation": {
+              "player": {
+                "x": 0,
+                "y": 0.0008333333333333649,
+                "z": 3.738611111111111
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "clerk",
+                  "pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "engineer",
+            "action": "service-access",
+            "observation": {
+              "player": {
+                "x": 11.364444444444445,
+                "y": 0.0008333333333333649,
+                "z": 9.234444444444444
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "engineer",
+                  "pos": {
+                    "x": 11.5,
+                    "y": 0,
+                    "z": 7
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "service-panel",
+            "action": "record-signal",
+            "proof": {
+              "channel": "B",
+              "multiplier": 2,
+              "confirmed": true
+            },
+            "observation": {
+              "player": {
+                "x": 14.078055555555556,
+                "y": 0.0008333333333333649,
+                "z": -3.153611111111111
+              },
+              "gateOpen": false,
+              "witnesses": []
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "service-panel",
+            "action": "print-counter-copy",
+            "proof": [
+              {
+                "verb": "inspect",
+                "field": "number"
+              },
+              {
+                "verb": "take",
+                "field": "copy"
+              }
+            ],
+            "observation": {
+              "player": {
+                "x": 14.078055555555556,
+                "y": 0.0008333333333333649,
+                "z": -3.153611111111111
+              },
+              "gateOpen": false,
+              "witnesses": []
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "clerk",
+            "action": "legal",
+            "observation": {
+              "player": {
+                "x": 0,
+                "y": 0.0008333333333333649,
+                "z": 4.039166666666667
+              },
+              "gateOpen": false,
+              "witnesses": [
+                {
+                  "id": "clerk",
+                  "pos": {
+                    "x": 0,
+                    "y": 0,
+                    "z": 2
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "ration",
+            "action": "ration",
+            "observation": {
+              "player": {
+                "x": -4.034722222222222,
+                "y": 0.0008333333333333649,
+                "z": -13.153611111111111
+              },
+              "gateOpen": true,
+              "witnesses": [
+                {
+                  "id": "ration-keeper",
+                  "pos": {
+                    "x": -4,
+                    "y": 0,
+                    "z": -15
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "type": "choice",
+            "chapter": "shift-vii",
+            "target": "worker",
+            "action": "keep-personal-ration",
+            "observation": {
+              "player": {
+                "x": -3.738611111111111,
+                "y": 0.0008333333333333649,
+                "z": 9.299444444444443
+              },
+              "gateOpen": true,
+              "witnesses": [
+                {
+                  "id": "queue-resident",
+                  "pos": {
+                    "x": -2.8,
+                    "y": 0,
+                    "z": 7.8
+                  }
+                },
+                {
+                  "id": "worker",
+                  "pos": {
+                    "x": -4.8,
+                    "y": 0,
+                    "z": 9
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "exactRestored": true,
+      "observed": [
+        {
+          "viewport": {
+            "width": 720,
+            "height": 480
+          },
+          "element": {
+            "x": 36.59375,
+            "y": 73,
+            "right": 683.390625,
+            "bottom": 98.59375
+          },
+          "dialog": {
+            "x": 21.59375,
+            "y": 24,
+            "right": 698.390625,
+            "bottom": 456
+          },
+          "textBounds": [
+            {
+              "x": 36.59375,
+              "y": 74,
+              "right": 504.8125,
+              "bottom": 96
+            }
+          ],
+          "visible": true
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "element": {
+            "x": 217,
+            "y": 104,
+            "right": 1063,
+            "bottom": 129.59375
+          },
+          "dialog": {
+            "x": 192,
+            "y": 36,
+            "right": 1088,
+            "bottom": 684
+          },
+          "textBounds": [
+            {
+              "x": 217,
+              "y": 105,
+              "right": 685.21875,
+              "bottom": 127
+            }
+          ],
+          "visible": true
+        }
+      ],
+      "summary": "\u041b\u0438\u0447\u043d\u044b\u0439 \u043f\u0430\u0451\u043a: \u0432\u0435\u0441\u044c \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d \u0443 \u0432\u0430\u0441. \u0414\u043e\u043f\u0443\u0441\u043a \u0418\u0432\u043e \u043d\u0435 \u0438\u0437\u043c\u0435\u043d\u0451\u043d.",
+      "allocation": {
+        "issued": 1,
+        "retained": 1,
+        "transferredToIvo": 0
+      },
+      "mountReceipts": [
+        {
+          "stage": "normal-v2-import-native-FS",
+          "mounted": 92,
+          "verified": 92,
+          "bytes": 78647248,
+          "packs": 2,
+          "expected": 92
+        }
+      ],
+      "nativeRequests": [
+        {
+          "path": "xash/runtime/hive.js",
+          "status": 200,
+          "bytes": 1842273,
+          "sha256": "256fc3f92e894aac7c0d4cae5d6217209a84d9b341c401ab486b53f1add52239"
+        },
+        {
+          "path": "xash/runtime/hive.js",
+          "status": 200,
+          "bytes": 1842273,
+          "sha256": "256fc3f92e894aac7c0d4cae5d6217209a84d9b341c401ab486b53f1add52239"
+        },
+        {
+          "path": "xash/runtime/hive.js",
+          "status": 200,
+          "bytes": 1842273,
+          "sha256": "256fc3f92e894aac7c0d4cae5d6217209a84d9b341c401ab486b53f1add52239"
+        },
+        {
+          "path": "xash/transport/material-packs.json",
+          "status": 200,
+          "bytes": 31865,
+          "sha256": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a"
+        },
+        {
+          "path": "xash/shift/cast/manifest.json",
+          "status": 200,
+          "bytes": 13117,
+          "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+        },
+        {
+          "path": "xash/shift/hive_shift_vii_art.bsp",
+          "status": 200,
+          "bytes": 5806600,
+          "sha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+        },
+        {
+          "path": "xash/transport/shift-materials-01.zip",
+          "status": 200,
+          "bytes": 20601878,
+          "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360"
+        },
+        {
+          "path": "xash/transport/shift-materials-02.zip",
+          "status": 200,
+          "bytes": 16411845,
+          "sha256": "6932f036ff57839c8cf3d231e349a5f94c554648a38e7e440a701729115dcbfe"
+        },
+        {
+          "path": "xash/runtime/hive_client.wasm",
+          "status": 200,
+          "bytes": 262021,
+          "sha256": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f"
+        },
+        {
+          "path": "xash/shift/hero/manifest.json",
+          "status": 200,
+          "bytes": 1914,
+          "sha256": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9"
+        },
+        {
+          "path": "xash/shift/hero/shift_hero_archive.mdl",
+          "status": 200,
+          "bytes": 115456,
+          "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+        },
+        {
+          "path": "xash/shift/hero/shift_hero_clerk.mdl",
+          "status": 200,
+          "bytes": 473004,
+          "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+        },
+        {
+          "path": "xash/shift/r21-fx/manifest.json",
+          "status": 200,
+          "bytes": 324,
+          "sha256": "25ec36c6e84b744672f89bf591460134a3c8ecb139358129855089cfb521fbf5"
+        },
+        {
+          "path": "xash/shift/r21-fx/authority_scatter.spr",
+          "status": 200,
+          "bytes": 33598,
+          "sha256": "aef86a212d9166781e4a2fff774926327bde83b5c695f5c39c431ceb2c185771"
+        },
+        {
+          "path": "xash/shift/service-kit/manifest.json",
+          "status": 200,
+          "bytes": 1491,
+          "sha256": "21ec96795a233076f229c8bd1bd6a5c39fbb3ecb5e83d571cdd0dcc797dc831c"
+        },
+        {
+          "path": "xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+          "status": 200,
+          "bytes": 750856,
+          "sha256": "e1613c991a82367dc8224a91088540b713c862d84db1efe2d501640427cce6c7"
+        },
+        {
+          "path": "xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+          "status": 200,
+          "bytes": 926840,
+          "sha256": "b92c3dfe9a4f0268c46477370cdeeada05878081a800db167007a9586da2f10c"
+        },
+        {
+          "path": "xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+          "status": 200,
+          "bytes": 764892,
+          "sha256": "d7cf6a80c149f0990a80b1c1297e5a8e007fbcb7e60cb5621a9badb96e894a5c"
+        },
+        {
+          "path": "xash/shift/cast/manifest.json",
+          "status": 200,
+          "bytes": 13117,
+          "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+        }
+      ],
+      "errors": [],
+      "external": [],
+      "sockets": 0,
+      "auditSha256": "95bbbde294f0d3175458979f6e069c8c4615995a8ddbf1a8a7f80be52a2de858",
+      "screenshots": {
+        "actual-keep-journal-720.png": "fcb6a3b2f970582973ffd257ef1d2575df5dfb96a318436e8c294c770a3f85e3",
+        "actual-keep-journal-1280.png": "79330f8a38caecdc1967f7c507561868857059b3cc674d6e75c84f108c1d9056",
+        "actual-visible-save-import.png": "946cf8afba59a0d85d922355c551831818ebe1831e3bb1308e0afe52dd019c22"
+      }
+    }
+  }
+}

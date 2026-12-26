@@ -1,0 +1,27 @@
+{
+  "status": "exact-V63-native-world-BSP-supported-optional-leaf",
+  "bsp": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "nativeLane": [
+    [
+      -172.79999999999998,
+      -324.0,
+      0
+    ],
+    [
+      -144.0,
+      -410.40000000000003,
+      0
+    ]
+  ],
+  "lengthMeters": 2.5298221281347044,
+  "denseCentres": 601,
+  "sampleCountPerHull": 64908,
+  "standingAndCrouchNonAir": {
+    "1": 0,
+    "3": 0
+  },
+  "soleSupportPairs": 15025,
+  "soleSupportExact": true,
+  "allExistingGeometryUnchanged": true,
+  "scope": "World BSP only, original physical scene/hull unchanged. Native animation and actor/player clearance pending actual. No artificial movement/teleport."
+}

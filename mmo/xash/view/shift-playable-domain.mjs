@@ -3,7 +3,7 @@
 // stories are full playable actions, never fabricated evidence or rewards.
 import {shiftDomain,shiftAvailable} from './shift-vii-domain.mjs';
 import {SHIFT_SIDE_SCENES} from './shift-side-scenes.mjs';
-const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy','record-signal','print-counter-copy','confirm-witness','skill-trust-copy','skill-selftest','skill-regulation','skill-observe-seal','legal','witness','ration','exit',...Object.keys(SHIFT_SIDE_SCENES)]);
+const allowed=new Set(['accept','listen','service-access','read-rule','worker-copy','inspect-seal','archive-copy','record-signal','print-counter-copy','confirm-witness','skill-trust-copy','skill-selftest','skill-regulation','skill-observe-seal','legal','witness','ration','share-personal-ration','keep-personal-ration','exit',...Object.keys(SHIFT_SIDE_SCENES)]);
 export function shiftPlayableOptions(state,target=null,{optional=true}={}){
  const options=shiftAvailable(state,target).filter(a=>allowed.has(a.id)&&(optional||!a.optional));
  // A real conversation may explain prerequisites, but is not a recorded

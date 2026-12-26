@@ -4,6 +4,7 @@
 const roles=new Set(['clerk','engineer','worker','queue-resident']);
 export class ShiftSpeechPresentation{
  constructor(){this.active=null;}
+ reset(id){if(this.active?.id===id)this.active=null;}
  cue(actor,target,now,durations={}){
   if(!roles.has(actor.id))return null;
   if(actor.state!=='talk'||target!==actor.id){if(this.active?.id===actor.id)this.active=null;return actor.state==='talk'?{speechSequence:0,mode:'pending'}:null;}

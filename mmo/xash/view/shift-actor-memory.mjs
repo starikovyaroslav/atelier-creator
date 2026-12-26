@@ -29,6 +29,7 @@ export function rememberShiftEvent(memory,event){
   let trust=0,suspicion=0;
   if(event.action==='witness'){if(residents.has(w.id))trust=2;else if(authority.has(w.id))suspicion=1;}
   else if(event.action==='legal'){if(authority.has(w.id))trust=2;else if(residents.has(w.id)){trust=-1;suspicion=1;}}
+  else if(event.action==='share-personal-ration'&&w.id==='worker')trust=2;
   else if(['listen','worker-copy','confirm-witness','skill-trust-copy'].includes(event.action)&&w.id===event.target)trust=1;
   m.trust=clamp(m.trust+trust);m.suspicion=clamp(m.suspicion+suspicion);m.events.push({action:event.action,trust,suspicion});
  }

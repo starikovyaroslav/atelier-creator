@@ -72,7 +72,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
   sceneCaption.textContent=plan.sample(0,brain.snapshot()).caption;sceneOverlay.showModal();sceneSkip.focus({preventScroll:true});update();
  }
  sceneSkip.onclick=()=>finishScene('skipped');sceneOverlay.addEventListener('cancel',e=>{e.preventDefault();finishScene('skipped');});
- function commitAnswer(id,proof){const observation=brain&&chapter.modal?collectShiftObservation(chapter.modal.target,chapter.modal.anchor,brain.snapshot(),gateNative):undefined;return chapter.answer(id,proof,observation??undefined);}
+ function commitAnswer(id,proof){const anchor=chapter.modal?.anchor,observation=brain&&chapter.modal?collectShiftObservation(chapter.modal.target,anchor,brain.snapshot(),gateNative):undefined;const allocationChoice=['share-personal-ration','keep-personal-ration'].includes(id);if(allocationChoice&&(!observation?.gateOpen||!observation.witnesses.some(w=>w.id==='worker'))){text.textContent='Иво должен быть рядом. Закройте разговор и обратитесь к нему ещё раз.';return false;}const done=chapter.answer(id,proof,observation??undefined);if(done&&brain&&allocationChoice){speechPresentation.reset('worker');const speech=quickTalk.startRationReply(chapter.state.memory,performance.now());if(speech){frozenNpc='worker';frozenAt=performance.now();brain.freeze('worker',true,anchor);quickToast.textContent=speech.line;quickToast.hidden=false;}}return done;}
  function quickTargets(){return brain?brain.snapshot().filter(a=>!(presenter.artCast&&a.id==='queue-resident'&&a.node==='bench-seat'&&['sit-down','rest','rise'].includes(a.state))).map(a=>({id:a.id,x:a.x,y:a.y,z:a.z,eye:1.35,range:2.8})):[];}
  function update(){
   const locked=document.pointerLockElement===canvas,visible=ready&&!modal;
@@ -113,7 +113,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
    if(focusSkill){const updated=section.querySelector('[data-shift-train="'+focusSkill+'"]'),row=updated?.closest('.shift-skill-row');if(row){row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center',behavior:'instant'});}}
  }
  function openPause(){if(modal)return;clearInteractionLayout();pauseOpen=true;modal=true;chapter.pause(true);release();title.textContent='Пауза';text.textContent=storyBindingLegend(activeBindings);choices.replaceChildren(prefs.panel(),prefs.fullscreen());const menuButton=el('button','arrival-option','Вернуться к стартовому экрану');menuButton.type='button';menuButton.onclick=()=>location.reload();choices.append(menuButton);if(slot!==null){const checkpoint=el('button','arrival-option','Сохранить текущую смену · слот '+slot);checkpoint.type='button';checkpoint.onclick=()=>{checkpoint.textContent=writeShift(storage,chapter.save)?'Контрольная запись сохранена':'Не удалось сохранить';};choices.append(checkpoint);}dialog.showModal();close.focus({preventScroll:true});update();}
- function openJournal(){if(modal)return;clearInteractionLayout();journalOpen=true;modal=true;dialog.classList.add('shift-journal-open');chapter.pause(true);release();title.textContent='Личное дело';text.textContent='Собранные материалы и источник каждого наблюдения.';renderJournal();dialog.showModal();close.focus({preventScroll:true});update();}
+ function openJournal(){if(modal)return;clearInteractionLayout();journalOpen=true;modal=true;dialog.classList.add('shift-journal-open');chapter.pause(true);release();title.textContent='Личное дело';text.textContent=chapter.state.rationAllocation?(chapter.state.rationAllocation.transferredToIvo===.5?'Личный паёк: половина у вас, половина передана Иво. Его допуск не изменён.':'Личный паёк: весь сохранён у вас. Допуск Иво не изменён.'):'Собранные материалы и источник каждого наблюдения.';renderJournal();dialog.showModal();close.focus({preventScroll:true});update();}
  close.onclick=dismiss;
  dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
  // Loader's earliest window-capture delegates to handleKey before its
@@ -140,7 +140,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
  capture.onclick=()=>{if(!modal){canvas.focus();canvas.requestPointerLock()?.catch?.(()=>{capture.textContent='Нажмите снова для обзора';});}};
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;if(modal&&locked){document.exitPointerLock();return;}command('hive_arrival_look '+(locked&&!modal?'1':'0'));if(!locked)for(const c of RELEASE_NATIVE_MOVEMENT)command(c);const lost=wasLocked&&!locked;wasLocked=locked;if(lost&&!modal)openPause();update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){release();dismiss();}});
- function syncConsequences(){if(!brain)return;brain.setCaseReady(Boolean(chapter.state.decision)||activeDomain.options(chapter.state).some(a=>a.id==='legal'||a.id==='witness'));brain.setSocial(chapter.state.memory,chapter.state.used.ration);const mode=gateNative&&chapter.state.decision?chapter.state.decision+(chapter.state.used.ration?'_paid':''):'wait';rationIndicator.show(mode);}
+ function syncConsequences(){if(!brain)return;brain.setCaseReady(Boolean(chapter.state.decision)||activeDomain.options(chapter.state).some(a=>a.id==='legal'||a.id==='witness'));brain.setSocial(chapter.state.memory,chapter.state.used.ration,chapter.state.rationAllocation);const mode=gateNative&&chapter.state.decision?chapter.state.decision+(chapter.state.used.ration?'_paid':''):'wait';rationIndicator.show(mode);}
  function requestGate(){if(chapter.state.decision&&!gateRequested){gateRequested=true;command('hive_shift_gate');}}
  function presentIvo(){
   if(brain){brain.setDecision(chapter.state.decision,gateNative);syncConsequences();return;}
@@ -169,7 +169,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
      // The optional resident line ends after its finite captured turn and
      // one-shot gesture, followed by a short quiet window. The 12s cap
      // remains even if animation progress is interrupted by slow rendering.
-     if(a.id==='queue-resident'&&quickTalk.active?.id===a.id&&cue?.mode==='listening')quickTalk.completeAfter(a.id,now,1400);
+     if((a.id==='queue-resident'||a.id==='worker'&&chapter.state.rationAllocation)&&quickTalk.active?.id===a.id&&cue?.mode==='listening')quickTalk.completeAfter(a.id,now,1400);
      const speechKey={clerk:'Clerk',engineer:'Rem',worker:'Worker','queue-resident':'Resident'}[a.id];if(speechKey)body.dataset['shiftR15Speech'+speechKey]=cue?.mode??'scheduled';
      // An authored moving character is the current trace target. Static
      // prop anchors (including the ration window) remain independent.

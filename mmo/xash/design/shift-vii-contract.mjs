@@ -33,6 +33,9 @@ export const ACTIONS=Object.freeze([
  action('legal','clerk','present-authorised-slip',['entrySlip','sealEvidence','auditReceipt'],['permit'],{decision:'legal'}),
  action('witness','clerk','present-corroborated-witness',['entrySlip','testimony','auditReceipt'],['permit'],{decision:'witness'}),
  action('ration','ration','receive-ration',['permit'],['rationReceipt']),
+ // Optional after-ration personal choice. It never changes official access.
+ action('share-personal-ration','worker','split-personal-ration',['rationReceipt'],[],{optional:true,afterDecision:'legal',exclusive:'personal-ration'}),
+ action('keep-personal-ration','worker','retain-personal-ration',['rationReceipt'],[],{optional:true,afterDecision:'legal',exclusive:'personal-ration'}),
  action('exit','exit','depart',['permit','rationReceipt'],[],{finish:true})
 ]);
 export const TARGETS=Object.freeze(['clerk','worker','queue-witness','engineer','service-panel','public-regulation','public-registry','public-archive','ration','exit']);
@@ -43,7 +46,7 @@ export const PROJECTIONS=Object.freeze({
 });
 export const initial=()=>({facts:[],used:[],decision:null,completed:false});
 const has=(s,k)=>s.facts.includes(k);
-export function available(s,skills=[]){if(s.completed)return[];return ACTIONS.filter(a=>!s.used.includes(a.id)&&(!s.decision||['ration','exit'].includes(a.id))).filter(a=>a.requires.every(k=>has(s,k))&&(!a.skill||skills.includes(a.skill))&&(!a.decision||!s.decision));}
+export function available(s,skills=[]){if(s.completed)return[];return ACTIONS.filter(a=>!s.used.includes(a.id)&&(s.decision?['ration','exit'].includes(a.id)||a.afterDecision===s.decision:!a.afterDecision)&&(!a.exclusive||!ACTIONS.some(x=>x.exclusive===a.exclusive&&s.used.includes(x.id)))).filter(a=>a.requires.every(k=>has(s,k))&&(!a.skill||skills.includes(a.skill))&&(!a.decision||!s.decision));}
 // Domain preview only: runtime must independently authorize each verb with
 // a native trace, object state and correct target. Never call this from UI.
 export function applyDesign(s,id,skills=[]){const a=available(s,skills).find(a=>a.id===id);if(!a)return null;return {facts:[...new Set([...s.facts,...a.facts])].sort(),used:[...s.used,a.id].sort(),decision:a.decision??s.decision,completed:a.finish===true};}

@@ -1,0 +1,14 @@
+{
+  "status": "r20-lightmap-only-composed-on-pinned-material-parent",
+  "original": "93d65efab7282e2e7aa9ce1276efe03331b8b7366986349e55623da2a3a96ea3",
+  "parent": "1083bbbe12f80fd43a246a45ff81745a250ed0cae36a7ed53b1ba2e7b46d07d4",
+  "r20": "2c87fcdc2883de38264c68892bf0c99f4d539fa27525afd0b2e8ead1ac8ef3e3",
+  "candidate": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "changedLumps": [
+    8
+  ],
+  "allMaterialFacesAndUVExact": true,
+  "allOtherLumpsExact": true,
+  "lightmapAllocationExact": true,
+  "westMaterialChangesRetained": true
+}

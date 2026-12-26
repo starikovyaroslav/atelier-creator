@@ -1,0 +1,32 @@
+[
+  {
+    "station": "projection-01-entry-axis",
+    "sourceBaselineMean": 48.0393057249657,
+    "sourceV3Mean": 43.86486817969821,
+    "positivePixelsVsV2": 6782,
+    "positivePixelsVsBaseline": 1382,
+    "darkenedPixels": 142284,
+    "peakPositiveVsV2": 13.931799999999996,
+    "bottomCenterMeanChange": -1.3971377804232803
+  },
+  {
+    "station": "projection-02-approach-axis",
+    "sourceBaselineMean": 49.446409810699585,
+    "sourceV3Mean": 47.70405427503429,
+    "positivePixelsVsV2": 2066,
+    "positivePixelsVsBaseline": 4263,
+    "darkenedPixels": 63912,
+    "peakPositiveVsV2": 19.227,
+    "bottomCenterMeanChange": -0.4453660264550264
+  },
+  {
+    "station": "projection-03-plaza-eye",
+    "sourceBaselineMean": 47.63194241220851,
+    "sourceV3Mean": 46.847862454046634,
+    "positivePixelsVsV2": 6229,
+    "positivePixelsVsBaseline": 7417,
+    "darkenedPixels": 48954,
+    "peakPositiveVsV2": 15.79379999999999,
+    "bottomCenterMeanChange": -0.08179804497354494
+  }
+]

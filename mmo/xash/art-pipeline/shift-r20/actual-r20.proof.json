@@ -1,0 +1,220 @@
+{
+  "id": "r20",
+  "status": "actual-normal-native-first-person-matched-lighting-art",
+  "manifest": "04aed8ac4cf9dcd7034e5be134fb17f0bc3176353d560866396870396a4815fe",
+  "initMs": 120329,
+  "materialMembers": 92,
+  "materialBytes": 78647248,
+  "packCount": 2,
+  "stations": [
+    {
+      "name": "01-entry",
+      "pose": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDelta": 0,
+      "yawDelta": 0,
+      "seconds": 5.5,
+      "eventCount": 0,
+      "shafts": [],
+      "nativePerf": null,
+      "lighting": [
+        null,
+        null
+      ],
+      "actual": "ordinary true keyboard, first-person, no pose setter"
+    },
+    {
+      "name": "02-approach",
+      "pose": [
+        0,
+        -654,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDelta": 0,
+      "yawDelta": 0,
+      "seconds": 14.75,
+      "eventCount": 0,
+      "shafts": [],
+      "nativePerf": "120,243.19,250.00",
+      "lighting": [
+        null,
+        null
+      ],
+      "actual": "ordinary true keyboard, first-person, no pose setter"
+    },
+    {
+      "name": "03-plaza",
+      "pose": [
+        0,
+        -429,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDelta": 0,
+      "yawDelta": 0,
+      "seconds": 25.5,
+      "eventCount": 0,
+      "shafts": [],
+      "nativePerf": "120,243.19,250.00",
+      "lighting": [
+        null,
+        null
+      ],
+      "actual": "ordinary true keyboard, first-person, no pose setter"
+    }
+  ],
+  "nearMotion": {
+    "before": [
+      0,
+      -429,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "after": [
+      44.81,
+      -429,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "distance": 44.81,
+    "actual": "bounded normal D input, observed pose not forced"
+  },
+  "receipts": [
+    {
+      "path": "/xash/runtime/hive.js",
+      "status": 200,
+      "bytes": 1833100,
+      "sha256": "7d094be54bf29bcc0c6371d91389e3ef2921b2dc0f3a394af4ddfe5923a0650e"
+    },
+    {
+      "path": "/xash/transport/material-packs.json",
+      "status": 200,
+      "bytes": 31865,
+      "sha256": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "bytes": 5806600,
+      "sha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+    },
+    {
+      "path": "/xash/transport/shift-materials-01.zip",
+      "status": 200,
+      "bytes": 20601878,
+      "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360"
+    },
+    {
+      "path": "/xash/runtime/hive_client.wasm",
+      "status": 200,
+      "bytes": 258197,
+      "sha256": "2f93892169cef3a510bb8c6470e85b670ce251617f63e52364503db0c54c4869"
+    },
+    {
+      "path": "/xash/transport/shift-materials-02.zip",
+      "status": 200,
+      "bytes": 16411845,
+      "sha256": "6932f036ff57839c8cf3d231e349a5f94c554648a38e7e440a701729115dcbfe"
+    }
+  ],
+  "requests": 86,
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "consoleErrors": [
+    "error loading dynamic library libvgui_support.wasm: Error: http://127.0.0.1:18892/xash/runtime/libvgui_support.wasm: file not found, and synchronous loading of external files is not available"
+  ],
+  "actualRawAuditSHA256": "628266a33130974f65ec79d7953fea6fefb4554b21e5f90112a4f495f6944e74",
+  "baselineStations": [
+    {
+      "name": "01-entry",
+      "pose": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDelta": 0,
+      "yawDelta": 0,
+      "seconds": 5.5,
+      "eventCount": 0,
+      "shafts": [],
+      "nativePerf": null,
+      "lighting": [
+        null,
+        null
+      ],
+      "actual": "ordinary true keyboard, first-person, no pose setter"
+    },
+    {
+      "name": "02-approach",
+      "pose": [
+        0,
+        -654,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDelta": 0,
+      "yawDelta": 0,
+      "seconds": 14.5,
+      "eventCount": 0,
+      "shafts": [],
+      "nativePerf": null,
+      "lighting": [
+        null,
+        null
+      ],
+      "actual": "ordinary true keyboard, first-person, no pose setter"
+    },
+    {
+      "name": "03-plaza",
+      "pose": [
+        0,
+        -429,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDelta": 0,
+      "yawDelta": 0,
+      "seconds": 24.5,
+      "eventCount": 0,
+      "shafts": [],
+      "nativePerf": "120,246.91,250.00",
+      "lighting": [
+        null,
+        null
+      ],
+      "actual": "ordinary true keyboard, first-person, no pose setter"
+    }
+  ],
+  "baselineFourthLateralOmitted": "strict target movement quantization; three exact real stations retained"
+}

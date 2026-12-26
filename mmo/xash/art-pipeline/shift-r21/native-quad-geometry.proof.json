@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "totalSamples": 663060,
+  "fixtures": [
+    {
+      "id": "shift_spot_0",
+      "quads": 4,
+      "denseNativeFloat32Samples": 132612,
+      "allWorldAir": true,
+      "allSourceVisible": true,
+      "minZ": 10.0,
+      "maxZ": 178.0
+    },
+    {
+      "id": "shift_spot_1",
+      "quads": 4,
+      "denseNativeFloat32Samples": 132612,
+      "allWorldAir": true,
+      "allSourceVisible": true,
+      "minZ": 10.195571899414062,
+      "maxZ": 167.1049346923828
+    },
+    {
+      "id": "shift_spot_2",
+      "quads": 4,
+      "denseNativeFloat32Samples": 132612,
+      "allWorldAir": true,
+      "allSourceVisible": true,
+      "minZ": 2.2473602294921875,
+      "maxZ": 191.28628540039062
+    },
+    {
+      "id": "shift_spot_11",
+      "quads": 4,
+      "denseNativeFloat32Samples": 132612,
+      "allWorldAir": true,
+      "allSourceVisible": true,
+      "minZ": 194.09213256835938,
+      "maxZ": 253.52615356445312
+    },
+    {
+      "id": "shift_spot_12",
+      "quads": 4,
+      "denseNativeFloat32Samples": 132612,
+      "allWorldAir": true,
+      "allSourceVisible": true,
+      "minZ": 194.08404541015625,
+      "maxZ": 243.29229736328125
+    }
+  ]
+}

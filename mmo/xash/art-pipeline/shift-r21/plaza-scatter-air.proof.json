@@ -1,0 +1,86 @@
+{
+  "status": "source-spotlight-native-air-occlusion-audit",
+  "baseSHA": "93d65efab7282e2e7aa9ce1276efe03331b8b7366986349e55623da2a3a96ea3",
+  "rows": [
+    {
+      "id": "shift_spot_1",
+      "source": [
+        0.0,
+        -425.0,
+        173.0
+      ],
+      "target": [
+        0.0,
+        -428.0,
+        0.0
+      ],
+      "normal": [
+        0.0,
+        -0.017338433723577983,
+        -0.9998496780596636
+      ],
+      "basis": [
+        [
+          0.0,
+          -0.9998496780596637,
+          0.017338433723577986
+        ],
+        [
+          -1.0,
+          -0.0,
+          0.0
+        ]
+      ],
+      "sourceColor": [
+        177.0,
+        214.0,
+        229.0
+      ],
+      "sourceCone": [
+        24.0,
+        43.0
+      ],
+      "top": [
+        0.0,
+        -425.1040306023415,
+        167.000901931642
+      ],
+      "bottom": [
+        0.0,
+        -427.80882626321966,
+        11.02435215433448
+      ],
+      "topRadius": 9.0,
+      "bottomRadius": 74.0,
+      "length": 156.0,
+      "coreAngle": 28,
+      "rings": 79,
+      "denseSamples": 160625,
+      "allAir": true,
+      "allSourceVisible": true,
+      "minHeight": 9.74130805878971,
+      "maxHeight": 167.1569478351542,
+      "camera": [
+        {
+          "station": "01-entry-axis",
+          "inView": 160625,
+          "nativeVisible": 160625,
+          "distance": 438.25621350274946
+        },
+        {
+          "station": "02-approach-axis",
+          "inView": 160625,
+          "nativeVisible": 160625,
+          "distance": 228.91091851533722
+        },
+        {
+          "station": "03-plaza-eye",
+          "inView": 16249,
+          "nativeVisible": 16249,
+          "distance": 25.111778317885303
+        }
+      ],
+      "status": "PASS"
+    }
+  ]
+}

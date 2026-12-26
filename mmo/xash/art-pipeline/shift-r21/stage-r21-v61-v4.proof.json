@@ -1,0 +1,32 @@
+{
+  "status": "r21-v4-exact-v61-plaza-scattering-candidate",
+  "base": "e5c091397ef304f7f8679e2b65c79dcaab704a4b",
+  "baseManifest": "bcfce540b593f162a0e0408d95e0c45592de3f7bf97ea766264b8316a3177f53",
+  "manifest": "491154b5ad2bcffb7eb803c41a2acdf214f1e2203567a8adf2b60122642062c9",
+  "shiftManifest": "09b76adcd8d37a0f8a602d2145768b724a051b6ecb5fa1cde4957f8e3f525500",
+  "bsp": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "runtime": "9307ad26377e8302560923c28d7baa9a9581ad9d0b1286d88240dff7e8aed8fd",
+  "client": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f",
+  "sprite": "aef86a212d9166781e4a2fff774926327bde83b5c695f5c39c431ceb2c185771",
+  "spriteManifest": "25ec36c6e84b744672f89bf591460134a3c8ecb139358129855089cfb521fbf5",
+  "profile": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a",
+  "physicalFiles": 418,
+  "nested": 252,
+  "logicalMaterials": 173,
+  "allTransportArchivesExact": true,
+  "allOtherOldPhysicalAssetsExact": true,
+  "changedPhysical": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/runtime/hive.js",
+    "xash/runtime/hive_client.wasm"
+  ],
+  "addedPhysical": [
+    "xash/shift/r21-fx/authority_scatter.spr",
+    "xash/shift/r21-fx/manifest.json"
+  ],
+  "expandedBytes": 217185528,
+  "maxFileBytes": 20601878,
+  "maxFilePath": "xash/transport/shift-materials-01.zip",
+  "capacityMargin": 51249928
+}

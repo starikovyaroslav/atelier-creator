@@ -5,6 +5,7 @@
 #include "ref_params.h"
 #include "hive_client.h"
 #include "hive_atrium_fx_layout.h"
+#include "hive_authority_shafts_layout.h"
 #include "r_studioint.h"
 #include "r_efx.h"
 #include "event_api.h"
@@ -57,6 +58,7 @@ struct AtriumPuff { float born=-100,life=0,origin[3]={},vel[3]={},scale=1; };
 AtriumPuff puffs[kMaxAtriumPuffs];
 cl_entity_t puffEntities[kMaxAtriumPuffs]={};
 model_t *steamModel=nullptr;
+model_t *authorityScatterModel=nullptr;int authorityScatterIndex=0;bool authorityScatterAttempted=false;
 int steamIndex=0;
 bool steamAttempted=false,atriumFxEnabled=true,atriumParticlesEnabled=true;
 float fxLastEmit[3]={-100,-100,-100},fxLastDust=-100,fxLastReport=-100,fxClock=-100;
@@ -73,7 +75,7 @@ void resetAtriumFx(){
     for(auto &p:puffs)p=AtriumPuff();
     for(float &t:fxLastEmit)t=-100;
     fxLastDust=fxLastReport=fxClock=-100;fxDustCount=fxLightCount=0;
-    steamModel=nullptr;steamIndex=0;steamAttempted=false;atriumFxEnabled=true;atriumParticlesEnabled=true;
+    steamModel=nullptr;steamIndex=0;steamAttempted=false;authorityScatterModel=nullptr;authorityScatterIndex=0;authorityScatterAttempted=false;atriumFxEnabled=true;atriumParticlesEnabled=true;
 }
 cl_entity_t visible[kSlots]={};
 char loadedName[kSlots][64]={};
@@ -545,6 +547,64 @@ void drawArrivalPermit(){
 void clear(){resetArrakisWind();reconstructionFog(false);reconstructionFx=false;chapterMode=false;npcProbe=false;shiftFxMode=shiftFxEnabled=false;resetAtriumFx();resetPermit();arrivalLookMode=arrivalLookEnabled=false;arrivalLookAfter=0;nativeActors=false;enabled=collecting=false;atmosphere=false;labEnabled=false;atriumLighting=false;active=Frame();}
 } // namespace
 
+// R21: original source-supported scattering, same native depth-tested
+// transparent triangle phase. Bounded five real fixture cones; this is
+// an artistic approximation, not a volumetric raymarch.
+static float r21Smooth(float a,float b,float x){float t=std::max(0.f,std::min(1.f,(x-a)/(b-a)));return t*t*(3.f-2.f*t);}
+static float r21Dot(const float*a,const float*b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+static bool drawAuthorityScattering(const float *eye,int &primary,int &upper,int &planes){
+    if(!reconstructionFx||!gEngfuncs.pTriAPI)return false;
+    if(!authorityScatterAttempted){authorityScatterAttempted=true;authorityScatterModel=gEngfuncs.CL_LoadModel("sprites/hive/authority_scatter.spr",&authorityScatterIndex);if(!authorityScatterModel&&IEngineStudio.Mod_ForName)authorityScatterModel=IEngineStudio.Mod_ForName("sprites/hive/authority_scatter.spr",0);}
+    auto *tri=gEngfuncs.pTriAPI;if(!authorityScatterModel||!tri->SpriteTexture(authorityScatterModel,0))return false;
+    tri->RenderMode(kRenderTransAdd);tri->CullFace(TRI_NONE);
+    for(int si=0;si<kAuthorityShaftCount;si++){
+      const auto &s=kAuthorityShafts[si];float mid[3],toEye[3],seg[3],nearVec[3];
+      for(int j=0;j<3;j++){mid[j]=(s.top[j]+s.bottom[j])*.5f;toEye[j]=eye[j]-mid[j];seg[j]=s.bottom[j]-s.top[j];nearVec[j]=eye[j]-s.top[j];}
+      float dist=std::sqrt(r21Dot(toEye,toEye));if(dist>=1120.f||dist<.01f)continue;
+      float t=std::max(0.f,std::min(1.f,r21Dot(nearVec,seg)/std::max(1.f,r21Dot(seg,seg))));for(int j=0;j<3;j++){nearVec[j]-=t*seg[j];toEye[j]/=dist;}
+      const float nearDist=std::sqrt(r21Dot(nearVec,nearVec));
+      // Keep faint local scatter within the column, never a bright near veil.
+      const float distanceGain=.45f+.55f/(1.f+(dist/400.f)*(dist/400.f));
+      const float fade=(.18f+.82f*r21Smooth(22.f,94.f,nearDist))*(1.f-r21Smooth(850.f,1120.f,dist))*distanceGain;if(fade<.015f)continue;
+      float dirs[4][3],weights[4],sum=0;
+      for(int a=0;a<4;a++){
+        const float phi=a*.7853981634f;for(int j=0;j<3;j++)dirs[a][j]=std::cos(phi)*s.u[j]+std::sin(phi)*s.v[j];
+        const float n[3]={s.axis[1]*dirs[a][2]-s.axis[2]*dirs[a][1],s.axis[2]*dirs[a][0]-s.axis[0]*dirs[a][2],s.axis[0]*dirs[a][1]-s.axis[1]*dirs[a][0]};
+        const float nd=r21Dot(n,toEye);weights[a]=nd<0.f?-nd:nd;sum+=weights[a];
+      }
+      if(sum<.04f)continue;const float angular=r21Smooth(.12f,.65f,sum);
+      int drawn=0;
+      for(int a=0;a<4;a++){
+        const float alpha=s.opacity*fade*angular*weights[a]/sum;if(alpha<.004f)continue;
+        float A[3],B[3],C[3],D[3];for(int j=0;j<3;j++){A[j]=s.top[j]-s.topRadius*dirs[a][j];B[j]=s.top[j]+s.topRadius*dirs[a][j];C[j]=s.bottom[j]+s.bottomRadius*dirs[a][j];D[j]=s.bottom[j]-s.bottomRadius*dirs[a][j];}
+        tri->Begin(TRI_QUADS);tri->Color4f(s.color[0],s.color[1],s.color[2],alpha);
+        tri->TexCoord2f(0,0);tri->Vertex3fv(A);tri->TexCoord2f(1,0);tri->Vertex3fv(B);tri->TexCoord2f(1,1);tri->Vertex3fv(C);tri->TexCoord2f(0,1);tri->Vertex3fv(D);tri->End();++drawn;
+      }
+      if(drawn){planes+=drawn;if(si<kAuthorityPrimaryCount)++primary;else ++upper;}
+    }
+    tri->CullFace(TRI_FRONT);tri->RenderMode(kRenderNormal);
+    return true;
+}
+
+// R21 V4: low density source-local broad scattering around the existing
+// cold plaza practical. Same depth-tested native transparent phase and
+// original steam texture, bounded to one exact source cone, never a screen filter.
+static int drawAuthorityPlazaDiffuse(const float *eye,float &density){
+    auto *tri=gEngfuncs.pTriAPI;const auto &s=kAuthorityPlazaScatter;
+    float mid[3],toEye[3],seg[3],nearVec[3];for(int j=0;j<3;j++){mid[j]=(s.top[j]+s.bottom[j])*.5f;toEye[j]=eye[j]-mid[j];seg[j]=s.bottom[j]-s.top[j];nearVec[j]=eye[j]-s.top[j];}
+    const float dist=std::sqrt(r21Dot(toEye,toEye));if(dist<=.01f)return 0;
+    const float t=std::max(0.f,std::min(1.f,r21Dot(nearVec,seg)/std::max(1.f,r21Dot(seg,seg))));for(int j=0;j<3;j++){nearVec[j]-=t*seg[j];toEye[j]/=dist;}
+    const float nearDist=std::sqrt(r21Dot(nearVec,nearVec));
+    density=(1.f-r21Smooth(100.f,310.f,nearDist))*(.78f+.22f*r21Smooth(20.f,90.f,nearDist))*(.5f+.5f/(1.f+(dist/450.f)*(dist/450.f)));
+    if(density<.015f)return 0;
+    float dirs[3][3],weights[3],sum=0;
+    for(int a=0;a<3;a++){const float phi=a*1.04719755f;for(int j=0;j<3;j++)dirs[a][j]=std::cos(phi)*s.u[j]+std::sin(phi)*s.v[j];const float n[3]={s.axis[1]*dirs[a][2]-s.axis[2]*dirs[a][1],s.axis[2]*dirs[a][0]-s.axis[0]*dirs[a][2],s.axis[0]*dirs[a][1]-s.axis[1]*dirs[a][0]};const float nd=r21Dot(n,toEye);weights[a]=nd<0.f?-nd:nd;sum+=weights[a];}
+    if(sum<.04f)return 0;int drawn=0;
+    for(int a=0;a<3;a++){const float topAlpha=.30f*density*weights[a]/sum,bottomAlpha=.18f*density*weights[a]/sum;if(topAlpha<.004f)continue;float A[3],B[3],C[3],D[3];for(int j=0;j<3;j++){A[j]=s.top[j]-s.topRadius*dirs[a][j];B[j]=s.top[j]+s.topRadius*dirs[a][j];C[j]=s.bottom[j]+s.bottomRadius*dirs[a][j];D[j]=s.bottom[j]-s.bottomRadius*dirs[a][j];}
+      tri->Begin(TRI_QUADS);tri->Color4f(s.color[0],s.color[1],s.color[2],topAlpha);tri->TexCoord2f(0,0);tri->Vertex3fv(A);tri->TexCoord2f(1,0);tri->Vertex3fv(B);tri->Color4f(s.color[0],s.color[1],s.color[2],bottomAlpha);tri->TexCoord2f(1,1);tri->Vertex3fv(C);tri->TexCoord2f(0,1);tri->Vertex3fv(D);tri->End();++drawn;
+    }return drawn;
+}
+
 // Depth-tested world-space light shafts, not screen overlays or a claim
 // of physically accurate volumetric scattering. Two crossed textured
 // surfaces per fixture, bounded by authored lamp/floor coordinates.
@@ -564,10 +624,14 @@ void Hive_DrawShiftAtmosphere(){
       {{0,-115.2f,199.4f},{0,-75.6f,18.f},70.f,1.f,.74f,.32f},
       {{504,108,183.6f},{504,140.4f,18.f},52.f,.38f,.83f,.72f}
     };
-    const float *eye=renderEye();int submitted=0;
+    const float *eye=renderEye();int submitted=0,upper=0,scatteringPlanes=0;
+    const bool revised=drawAuthorityScattering(eye,submitted,upper,scatteringPlanes);
+    // Always restore old steam texture and retain the fourth service shaft exact.
+    if(!tri->SpriteTexture(steamModel,0))return;
     tri->RenderMode(kRenderTransAdd);tri->CullFace(TRI_NONE);
+    float plazaDensity=0.f;const int plazaPlanes=revised?drawAuthorityPlazaDiffuse(eye,plazaDensity):0;
     const Shaft* current=reconstructionFx?reconstructed:shafts;
-    for(int si=0;si<4;si++){const auto &s=current[si];
+    for(int si=revised?3:0;si<4;si++){const auto &s=current[si];
       if(distanceSquared(s.bottom,eye)>740.f*740.f)continue;
       for(int axis=0;axis<(reconstructionFx?3:2);axis++){
         float a[3]={s.top[0],s.top[1],s.top[2]},b[3]={s.top[0],s.top[1],s.top[2]},c[3]={s.bottom[0],s.bottom[1],s.bottom[2]},d[3]={c[0],c[1],c[2]};
@@ -584,7 +648,7 @@ void Hive_DrawShiftAtmosphere(){
     }
     tri->CullFace(TRI_FRONT);tri->RenderMode(kRenderNormal);
     static float report=-100.f;const float now=gEngfuncs.GetClientTime();
-    if(now-report>=1.f||now<report){report=now;hiveTelemetry("HIVE_SHIFT_SHAFTS %d\n",submitted);}
+    if(now-report>=1.f||now<report){report=now;hiveTelemetry("HIVE_SHIFT_SHAFTS %d\n",submitted);hiveTelemetry("HIVE_R21_SHAFTS %d %d %d %d\n",revised?1:0,submitted,upper,scatteringPlanes);hiveTelemetry("HIVE_R21_PLAZA %d %.3f\n",plazaPlanes,plazaDensity);}
 }
 
 void Hive_Init(){

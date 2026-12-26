@@ -1,0 +1,35 @@
+[
+  {
+    "station": "01-entry-axis",
+    "newPlanes": 15,
+    "shellPlanes": 0,
+    "oldPeak": 71.22993525993488,
+    "newPeak": 71.45674893540291,
+    "newPixelsGain5": 21802,
+    "newPixelsGain20": 9497,
+    "newPixelsGain50": 1016,
+    "meanPositive": 12.58826152071498
+  },
+  {
+    "station": "02-approach-axis",
+    "newPlanes": 17,
+    "shellPlanes": 2,
+    "oldPeak": 80.67395338957911,
+    "newPeak": 57.76448828659432,
+    "newPixelsGain5": 13554,
+    "newPixelsGain20": 6406,
+    "newPixelsGain50": 538,
+    "meanPositive": 11.416835658689376
+  },
+  {
+    "station": "03-plaza-eye",
+    "newPlanes": 13,
+    "shellPlanes": 2,
+    "oldPeak": 74.50793866710703,
+    "newPeak": 48.54507872230063,
+    "newPixelsGain5": 291600,
+    "newPixelsGain20": 6866,
+    "newPixelsGain50": 0,
+    "meanPositive": 14.915943165136678
+  }
+]

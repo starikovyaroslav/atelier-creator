@@ -1,0 +1,280 @@
+{
+  "id": "r21",
+  "status": "actual-normal-native-first-person-matched-lighting-art",
+  "manifest": "491154b5ad2bcffb7eb803c41a2acdf214f1e2203567a8adf2b60122642062c9",
+  "initMs": 121623,
+  "materialMembers": 92,
+  "materialBytes": 78647248,
+  "packCount": 2,
+  "stations": [
+    {
+      "name": "01-entry",
+      "pose": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDelta": 0,
+      "yawDelta": 0,
+      "seconds": 6,
+      "eventCount": 0,
+      "shafts": [
+        [
+          1,
+          3,
+          2,
+          15
+        ],
+        [
+          1,
+          3,
+          2,
+          15
+        ],
+        [
+          1,
+          3,
+          2,
+          15
+        ]
+      ],
+      "plaza": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "nativePerf": null,
+      "lighting": [
+        null,
+        null
+      ],
+      "actual": "ordinary true keyboard, first-person, no pose setter"
+    },
+    {
+      "name": "02-approach",
+      "pose": [
+        0,
+        -654,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDelta": 0,
+      "yawDelta": 0,
+      "seconds": 14.75,
+      "eventCount": 0,
+      "shafts": [
+        [
+          1,
+          3,
+          2,
+          17
+        ],
+        [
+          1,
+          3,
+          2,
+          17
+        ],
+        [
+          1,
+          3,
+          2,
+          17
+        ]
+      ],
+      "plaza": [
+        [
+          2,
+          0.074
+        ],
+        [
+          2,
+          0.309
+        ],
+        [
+          2,
+          0.309
+        ]
+      ],
+      "nativePerf": "120,249.22,250.00",
+      "lighting": [
+        null,
+        null
+      ],
+      "actual": "ordinary true keyboard, first-person, no pose setter"
+    },
+    {
+      "name": "03-plaza",
+      "pose": [
+        0,
+        -429,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDelta": 0,
+      "yawDelta": 0,
+      "seconds": 26.25,
+      "eventCount": 0,
+      "shafts": [
+        [
+          1,
+          3,
+          2,
+          16
+        ],
+        [
+          1,
+          2,
+          2,
+          13
+        ],
+        [
+          1,
+          2,
+          2,
+          13
+        ]
+      ],
+      "plaza": [
+        [
+          2,
+          0.794
+        ],
+        [
+          2,
+          0.779
+        ],
+        [
+          2,
+          0.779
+        ]
+      ],
+      "nativePerf": "120,249.22,250.00",
+      "lighting": [
+        null,
+        null
+      ],
+      "actual": "ordinary true keyboard, first-person, no pose setter"
+    }
+  ],
+  "nearMotion": {
+    "plaza": [
+      [
+        3,
+        0.959
+      ],
+      [
+        3,
+        0.959
+      ],
+      [
+        3,
+        0.959
+      ]
+    ],
+    "before": [
+      0,
+      -429,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "after": [
+      74.97,
+      -429,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "distance": 74.97,
+    "actual": "bounded normal D input, observed pose not forced"
+  },
+  "receipts": [
+    {
+      "path": "/xash/runtime/hive.js",
+      "status": 200,
+      "bytes": 1835534,
+      "sha256": "9307ad26377e8302560923c28d7baa9a9581ad9d0b1286d88240dff7e8aed8fd"
+    },
+    {
+      "path": "/xash/transport/material-packs.json",
+      "status": 200,
+      "bytes": 31865,
+      "sha256": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "bytes": 5806600,
+      "sha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+    },
+    {
+      "path": "/xash/transport/shift-materials-01.zip",
+      "status": 200,
+      "bytes": 20601878,
+      "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360"
+    },
+    {
+      "path": "/xash/runtime/hive_client.wasm",
+      "status": 200,
+      "bytes": 262021,
+      "sha256": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f"
+    },
+    {
+      "path": "/xash/transport/shift-materials-02.zip",
+      "status": 200,
+      "bytes": 16411845,
+      "sha256": "6932f036ff57839c8cf3d231e349a5f94c554648a38e7e440a701729115dcbfe"
+    },
+    {
+      "path": "/xash/shift/r21-fx/manifest.json",
+      "status": 200,
+      "bytes": 324,
+      "sha256": "25ec36c6e84b744672f89bf591460134a3c8ecb139358129855089cfb521fbf5"
+    },
+    {
+      "path": "/xash/shift/r21-fx/authority_scatter.spr",
+      "status": 200,
+      "bytes": 33598,
+      "sha256": "aef86a212d9166781e4a2fff774926327bde83b5c695f5c39c431ceb2c185771"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "consoleErrors": [
+    "error loading dynamic library libvgui_support.wasm: Error: http://127.0.0.1:18893/xash/runtime/libvgui_support.wasm: file not found, and synchronous loading of external files is not available"
+  ],
+  "actualAuditSha256": "981ac242055156ad19a9583aabda673cb5864cce9fd34ffb17615e3b42825b27",
+  "screenshots": {
+    "01-entry.png": "ba7a9cd83bcc66ff7cef2c82574865d49f605eab644eaa674d8a7ecd6c5225cc",
+    "03-plaza.png": "efe8de623accd0367e50714c75fecd94eb7cca916bd9a3c4fa6792d0e234805a",
+    "02-approach.png": "594a26dab9b3553f8af3849945e435a18719b98ce40736bbc150f37ed1b4f982",
+    "04-near-motion.png": "da18f0884cd10d16fae2f99bed1e28784e7fa94d60a754d0ea9b739c10601e3c"
+  },
+  "artAcceptance": "Narrow: less artificial broad vertical volume, localized softly anchored cyan haze. Does not complete atmosphere roadmap.",
+  "matchedV61Baseline": "R20 actual normal native route, same poses; completed prior to this candidate. No story replay."
+}

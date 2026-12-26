@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "totalSamples": 99459,
+  "fixtures": [
+    {
+      "id": "shift_spot_1",
+      "quads": 3,
+      "denseNativeFloat32Samples": 99459,
+      "allWorldAir": true,
+      "allSourceVisible": true,
+      "minZ": 9.741302490234375,
+      "maxZ": 167.15695190429688
+    }
+  ]
+}

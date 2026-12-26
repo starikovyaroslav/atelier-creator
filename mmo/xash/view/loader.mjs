@@ -37,6 +37,7 @@ import {HIVE_CHAPTER_INDEX} from './hive-chapter-data.mjs';
 import {loadArrivalPermit} from './arrival-permit.mjs';
 import {loadAtriumDecor,activateAtriumDecor} from './atrium-decor.mjs';
 import {loadAtriumFx} from './atrium-fx.mjs';
+import {loadAuthorityScatter} from './authority-scatter.mjs';
 import {unzipSync,zipSync} from 'fflate';
 import {standaloneConfig} from './standalone-bootstrap.mjs';
 import {ORIGINS,DEFAULT_ORIGIN} from './rpg-persona.mjs';
@@ -331,7 +332,7 @@ async function start(load){
     if(materialTransport?.has(url)){await materialTransport.verifyMounted(url,fs.readFile(target));document.body.dataset.materialTransportMounted=String(materialTransport.stats.mountedVerified);document.body.dataset.materialTransportMountedBytes=String(materialTransport.stats.mountedBytes);}
    });await loadArrakisWorm(fs);await loadAtriumFx(fs);chapterHero=await loadChapterHero(fs,chapterLayout);}
   else if(chapterRequested){chapterHero=await loadChapterHero(fs,chapterLayout);await loadAtriumDecor(fs);if(titheContinuationRequested)titheVisualEntries=await prepareTitheVisuals(fs,chapterLayout);}
-  if(shiftArtRequested){[shiftHero]=await Promise.all([loadShiftHero(fs),loadAtriumFx(fs)]);if(params.get('readyProps')==='1')await loadShiftReadyProps(fs);if(params.get('reconstruction')==='1'){await loadShiftLore(fs);if(params.get('industrialProps')==='1'){await loadShiftIndustrial(fs);if(params.get('galleryArt')==='1'&&params.get('readyProps')==='1'){await loadShiftGallery(fs);[shiftR14Kit,shiftR18Kit,shiftR19Kit]=await Promise.all([loadShiftServiceKit(fs),loadShiftAuthorityKit(fs),loadShiftRecordsKit(fs)]);}}}loadMark('hero-and-fx');}
+  if(shiftArtRequested){[shiftHero]=await Promise.all([loadShiftHero(fs),loadAtriumFx(fs)]);if(params.get('reconstructionFx')==='1')await loadAuthorityScatter(fs);if(params.get('readyProps')==='1')await loadShiftReadyProps(fs);if(params.get('reconstruction')==='1'){await loadShiftLore(fs);if(params.get('industrialProps')==='1'){await loadShiftIndustrial(fs);if(params.get('galleryArt')==='1'&&params.get('readyProps')==='1'){await loadShiftGallery(fs);[shiftR14Kit,shiftR18Kit,shiftR19Kit]=await Promise.all([loadShiftServiceKit(fs),loadShiftAuthorityKit(fs),loadShiftRecordsKit(fs)]);}}}loadMark('hero-and-fx');}
   if(atriumRequested){atriumHero=await loadAtriumHero(fs);await loadAtriumFx(fs);atriumDecor=await loadAtriumDecor(fs);if(storyRequested)await loadArrivalPermit(fs);}
   write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);document.body.dataset.hiveMap=mapName;
   write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'+(spaceRequested?'bind e +use\nbind l hive_lab_light\n':'')));

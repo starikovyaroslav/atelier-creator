@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "file": "authority_scatter.spr",
+  "width": 128,
+  "height": 256,
+  "bytes": 33598,
+  "sha256": "aef86a212d9166781e4a2fff774926327bde83b5c695f5c39c431ceb2c185771",
+  "source": "original-procedural-feathered-index-alpha-scattering",
+  "alphaMax": 190,
+  "alphaMean": 72.56332397460938,
+  "edgeAlpha": 0
+}

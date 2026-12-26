@@ -1,0 +1,69 @@
+{
+  "status": "original-authored-nine-signal-finish-families",
+  "materials": [
+    {
+      "id": "castIron",
+      "albedo": "846105365e5391f0ec9ed37f5a54663dfdf808011e34689b2078a5ff01a7b777",
+      "normal": "4daa4f7182a79cbe0d11588507bf1008443075f90c28a5a6fe3845d75779c5a1",
+      "rough": "3501c38295698e1dab09e6e20fdf0937980b8e9180d52738f4e80f19e2723c48",
+      "original": true
+    },
+    {
+      "id": "oxidizedBrass",
+      "albedo": "dfcc9ec32526b26fdea2fd94f58a4f5153c49ad5a1b78182122734c6831d5bac",
+      "normal": "4daa4f7182a79cbe0d11588507bf1008443075f90c28a5a6fe3845d75779c5a1",
+      "rough": "3231816bc8410ea809862c43b48ae53abb42e8da5ac5f6cca8d89c904d3d5969",
+      "original": true
+    },
+    {
+      "id": "blueEnamel",
+      "albedo": "62b820c34be79b2dafb022054595bd0588ee536007e075a9263aaa9944799ef2",
+      "normal": "4daa4f7182a79cbe0d11588507bf1008443075f90c28a5a6fe3845d75779c5a1",
+      "rough": "1b3061647494f7522fefac9d03c5c5e57d1db5599d5688a722fa8759a5d98b09",
+      "original": true
+    },
+    {
+      "id": "redOxide",
+      "albedo": "6294beb649142740a00d5e3efc79c6191b3c600faecc970b74fd4d920bc3845e",
+      "normal": "4daa4f7182a79cbe0d11588507bf1008443075f90c28a5a6fe3845d75779c5a1",
+      "rough": "5dc0bbcab5172a9bd3d5f30e4fda10a46fa7b15efd61d7e5cf49fb09ff8e0015",
+      "original": true
+    },
+    {
+      "id": "porcelain",
+      "albedo": "52383d009b649255783dd351f5954c06d734ad4cb9833b53db30b394c6a4f860",
+      "normal": "4daa4f7182a79cbe0d11588507bf1008443075f90c28a5a6fe3845d75779c5a1",
+      "rough": "8a31ceceb83d28dbcbab592e42967001bba3ba29c147e4f1f48c69032a96d5ff",
+      "original": true
+    },
+    {
+      "id": "lamp",
+      "albedo": "8d2dcceeec4d9804abcc01c2f8c414a9ba78dd0cb47ef8a2668ba6239d60b819",
+      "normal": "4daa4f7182a79cbe0d11588507bf1008443075f90c28a5a6fe3845d75779c5a1",
+      "rough": "ef1f03159f7a65612320b1d8a68d86e35124e825a2a338f38626cc613758bd85",
+      "original": true
+    },
+    {
+      "id": "signAtlas",
+      "albedo": "597726d1cb69e29854d9966e143412b1a1742e9d2d316c861281f6190185599c",
+      "normal": "3021fb48f71267799a129ac889708a25a032d2cc6538d68841e8ce70088bad3c",
+      "rough": "1e51907b8458cf493a0235bad83e3f1dbcd7090eeed75a7828afbfb931142e0c",
+      "original": true
+    },
+    {
+      "id": "blackRubber",
+      "albedo": "f3ddcc220edf6f3c53a2aca200e3168b279bfb78eac97d14f22c023d1befed51",
+      "normal": "4daa4f7182a79cbe0d11588507bf1008443075f90c28a5a6fe3845d75779c5a1",
+      "rough": "2f67267a2dbdae1bdc19426b37d035ddfc79d92e0c58d4889ce2636aec43bdcd",
+      "original": true
+    },
+    {
+      "id": "dialFace",
+      "albedo": "ef40c93ceb238fd092683dfc5b4f2bac386e643447aed2a572484eb297ce4473",
+      "normal": "7141921ec62ac95fb1876df814a260cda8a6734fddd7a0c8595a7b6f664fe5f9",
+      "rough": "1d1b608d0470eb798f0a356a63546799fad36ee85644bb462499ad0b42d32f6e",
+      "original": true
+    }
+  ],
+  "notes": "All graphics original procedural/PIL; font system DejaVu; no external franchise material/audio."
+}

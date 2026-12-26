@@ -1,0 +1,638 @@
+{
+  "status": "actual-r22-normal-service-four-event-native-puzzle-exact-save-restore",
+  "initialLoadMs": 38055,
+  "elapsedMs": 426288,
+  "stations": [],
+  "nativeMotion": [
+    {
+      "kind": "actual-opening",
+      "x": 0,
+      "z": 9.4,
+      "toX": 11.5,
+      "pose": [
+        408.53,
+        -408.03,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    {
+      "kind": "actual-service-jump-crouch",
+      "ground": [
+        409.12,
+        -98.09,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "jump": [
+        [
+          409.12,
+          -98.09,
+          73.12,
+          0,
+          90,
+          28,
+          0
+        ],
+        [
+          409.12,
+          -98.09,
+          76.22,
+          0,
+          90,
+          28,
+          0
+        ],
+        [
+          409.12,
+          -98.09,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ],
+        [
+          409.12,
+          -98.09,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ],
+        [
+          409.12,
+          -98.09,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ],
+        [
+          409.12,
+          -98.09,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ],
+        [
+          409.12,
+          -98.09,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ],
+        [
+          409.12,
+          -98.09,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ]
+      ],
+      "landed": [
+        409.12,
+        -98.09,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "duck": [
+        409.12,
+        -98.09,
+        18.03,
+        0,
+        90,
+        12,
+        1
+      ],
+      "rise": [
+        409.12,
+        -98.09,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "lightStates": [
+        "service",
+        "service",
+        "service",
+        "service",
+        "service",
+        "service",
+        "service",
+        "service"
+      ]
+    },
+    {
+      "kind": "actual-opening",
+      "x": 9,
+      "z": -3.5,
+      "toX": 0,
+      "pose": [
+        6.03,
+        129.69,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    }
+  ],
+  "nativeRequests": [
+    {
+      "path": "xash/runtime/hive.js",
+      "status": 200,
+      "bytes": 1835977,
+      "sha256": "e263fa131e15a5d0ec9874ed11703941e84a83001d0b08c676b84f07987c0bb2"
+    },
+    {
+      "path": "xash/transport/material-packs.json",
+      "status": 200,
+      "bytes": 31865,
+      "sha256": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a"
+    },
+    {
+      "path": "xash/shift/cast/manifest.json",
+      "status": 200,
+      "bytes": 13117,
+      "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+    },
+    {
+      "path": "xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "bytes": 5806600,
+      "sha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+    },
+    {
+      "path": "xash/transport/shift-materials-01.zip",
+      "status": 200,
+      "bytes": 20601878,
+      "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360"
+    },
+    {
+      "path": "xash/transport/shift-materials-02.zip",
+      "status": 200,
+      "bytes": 16411845,
+      "sha256": "6932f036ff57839c8cf3d231e349a5f94c554648a38e7e440a701729115dcbfe"
+    },
+    {
+      "path": "xash/runtime/hive_client.wasm",
+      "status": 200,
+      "bytes": 262021,
+      "sha256": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f"
+    },
+    {
+      "path": "xash/shift/hero/manifest.json",
+      "status": 200,
+      "bytes": 1914,
+      "sha256": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9"
+    },
+    {
+      "path": "xash/shift/hero/shift_hero_archive.mdl",
+      "status": 200,
+      "bytes": 115456,
+      "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+    },
+    {
+      "path": "xash/shift/hero/shift_hero_clerk.mdl",
+      "status": 200,
+      "bytes": 473004,
+      "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+    },
+    {
+      "path": "xash/shift/r21-fx/manifest.json",
+      "status": 200,
+      "bytes": 324,
+      "sha256": "25ec36c6e84b744672f89bf591460134a3c8ecb139358129855089cfb521fbf5"
+    },
+    {
+      "path": "xash/shift/r21-fx/authority_scatter.spr",
+      "status": 200,
+      "bytes": 33598,
+      "sha256": "aef86a212d9166781e4a2fff774926327bde83b5c695f5c39c431ceb2c185771"
+    },
+    {
+      "path": "xash/shift/service-kit/manifest.json",
+      "status": 200,
+      "bytes": 1491,
+      "sha256": "21ec96795a233076f229c8bd1bd6a5c39fbb3ecb5e83d571cdd0dcc797dc831c"
+    },
+    {
+      "path": "xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+      "status": 200,
+      "bytes": 764892,
+      "sha256": "d7cf6a80c149f0990a80b1c1297e5a8e007fbcb7e60cb5621a9badb96e894a5c"
+    },
+    {
+      "path": "xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+      "status": 200,
+      "bytes": 750856,
+      "sha256": "e1613c991a82367dc8224a91088540b713c862d84db1efe2d501640427cce6c7"
+    },
+    {
+      "path": "xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+      "status": 200,
+      "bytes": 926840,
+      "sha256": "b92c3dfe9a4f0268c46477370cdeeada05878081a800db167007a9586da2f10c"
+    },
+    {
+      "path": "xash/shift/cast/manifest.json",
+      "status": 200,
+      "bytes": 13117,
+      "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+    },
+    {
+      "path": "xash/runtime/hive.js",
+      "status": 200,
+      "bytes": 1835977,
+      "sha256": "e263fa131e15a5d0ec9874ed11703941e84a83001d0b08c676b84f07987c0bb2"
+    },
+    {
+      "path": "xash/transport/material-packs.json",
+      "status": 200,
+      "bytes": 31865,
+      "sha256": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a"
+    },
+    {
+      "path": "xash/shift/cast/manifest.json",
+      "status": 200,
+      "bytes": 13117,
+      "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+    },
+    {
+      "path": "xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "bytes": 5806600,
+      "sha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+    },
+    {
+      "path": "xash/transport/shift-materials-01.zip",
+      "status": 200,
+      "bytes": 20601878,
+      "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360"
+    },
+    {
+      "path": "xash/transport/shift-materials-02.zip",
+      "status": 200,
+      "bytes": 16411845,
+      "sha256": "6932f036ff57839c8cf3d231e349a5f94c554648a38e7e440a701729115dcbfe"
+    },
+    {
+      "path": "xash/runtime/hive_client.wasm",
+      "status": 200,
+      "bytes": 262021,
+      "sha256": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f"
+    },
+    {
+      "path": "xash/shift/hero/manifest.json",
+      "status": 200,
+      "bytes": 1914,
+      "sha256": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9"
+    },
+    {
+      "path": "xash/shift/hero/shift_hero_clerk.mdl",
+      "status": 200,
+      "bytes": 473004,
+      "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+    },
+    {
+      "path": "xash/shift/hero/shift_hero_archive.mdl",
+      "status": 200,
+      "bytes": 115456,
+      "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+    },
+    {
+      "path": "xash/shift/r21-fx/manifest.json",
+      "status": 200,
+      "bytes": 324,
+      "sha256": "25ec36c6e84b744672f89bf591460134a3c8ecb139358129855089cfb521fbf5"
+    },
+    {
+      "path": "xash/shift/r21-fx/authority_scatter.spr",
+      "status": 200,
+      "bytes": 33598,
+      "sha256": "aef86a212d9166781e4a2fff774926327bde83b5c695f5c39c431ceb2c185771"
+    },
+    {
+      "path": "xash/shift/service-kit/manifest.json",
+      "status": 200,
+      "bytes": 1491,
+      "sha256": "21ec96795a233076f229c8bd1bd6a5c39fbb3ecb5e83d571cdd0dcc797dc831c"
+    },
+    {
+      "path": "xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+      "status": 200,
+      "bytes": 750856,
+      "sha256": "e1613c991a82367dc8224a91088540b713c862d84db1efe2d501640427cce6c7"
+    },
+    {
+      "path": "xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+      "status": 200,
+      "bytes": 764892,
+      "sha256": "d7cf6a80c149f0990a80b1c1297e5a8e007fbcb7e60cb5621a9badb96e894a5c"
+    },
+    {
+      "path": "xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+      "status": 200,
+      "bytes": 926840,
+      "sha256": "b92c3dfe9a4f0268c46477370cdeeada05878081a800db167007a9586da2f10c"
+    },
+    {
+      "path": "xash/shift/cast/manifest.json",
+      "status": 200,
+      "bytes": 13117,
+      "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+    }
+  ],
+  "mountReceipts": [
+    {
+      "stage": "normal-initial-native-FS",
+      "mounted": 92,
+      "verified": 92,
+      "bytes": 78647248,
+      "packs": 2,
+      "expected": 92
+    },
+    {
+      "stage": "normal-reloaded-native-FS",
+      "mounted": 92,
+      "verified": 92,
+      "bytes": 78647248,
+      "packs": 2,
+      "expected": 92
+    }
+  ],
+  "nativeAcks": [
+    "[15:45:12] HIVE_ACTOR_LOADED models/hive/a_8802dd3c9df9934582a4.mdl",
+    "[15:45:12] HIVE_ACTOR_LOADED models/hive/a_2177b603a38f20f9e72f.mdl",
+    "[15:45:12] HIVE_ACTOR_LOADED models/hive/a_3960c1bb6eec088ec020.mdl",
+    "[15:45:12] HIVE_ACTOR_LOADED models/hive/a_672169c2f14a16993adb.mdl",
+    "[15:45:12] HIVE_ACTOR_LOADED models/hive/a_a7defc0611ce007e6ec0.mdl",
+    "[15:45:12] HIVE_ACTOR_LOADED models/hive/a_8ae9938b46a272ef6170.mdl",
+    "[15:45:12] HIVE_ACTOR_LOADED models/hive/a_eb9c2f2c779574e1917d.mdl",
+    "[15:45:13] HIVE_ACTOR_LOADED models/hive/shift_hero_clerk.mdl",
+    "[15:45:13] HIVE_ACTOR_LOADED models/hive/shift_hero_panel.mdl",
+    "[15:45:13] HIVE_ACTOR_LOADED models/hive/shift_hero_ration.mdl",
+    "[15:45:13] HIVE_ACTOR_LOADED models/hive/shift_hero_regulation.mdl",
+    "[15:45:13] HIVE_ACTOR_LOADED models/hive/shift_hero_registry.mdl",
+    "[15:45:13] HIVE_ACTOR_LOADED models/hive/shift_hero_archive.mdl",
+    "[15:45:13] HIVE_ACTOR_LOADED models/hive/ph_gate.mdl",
+    "[15:45:13] HIVE_ACTOR_LOADED models/hive/hive_r18_authority_entry.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/hive_r18_authority_plaza.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/hive_r18_authority_registrar.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/hive_r19_records_rackwall.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/hive_r19_records_stair.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/hive_r14_service_wall_bays.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/hive_r14_service_signal_gantry.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/hive_r14_service_arch_spans.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/ph_pipe.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/hive_aquila_large.mdl",
+    "[15:45:14] HIVE_ACTOR_LOADED models/hive/hive_aquila_gantry.mdl",
+    "[15:45:15] HIVE_ACTOR_LOADED models/hive/hive_decree.mdl",
+    "[15:45:15] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl",
+    "[15:45:15] HIVE_ACTOR_LOADED models/hive/hive_reliquary.mdl",
+    "[15:45:15] HIVE_ACTOR_LOADED models/hive/hive_cargo.mdl",
+    "[15:45:15] HIVE_ACTOR_LOADED models/hive/hive_generator.mdl",
+    "[15:45:15] HIVE_ACTOR_LOADED models/hive/ph_toolchest.mdl",
+    "[15:45:15] HIVE_ACTOR_LOADED models/hive/hive_r19_records_approach.mdl",
+    "[15:45:15] HIVE_ACTOR_LOADED models/hive/ph_saint.mdl",
+    "[15:45:15] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl",
+    "[15:45:16] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl",
+    "[15:45:16] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl",
+    "[15:45:16] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl",
+    "[15:45:37] HIVE_ACTOR_LOADED models/hive/shift_panel_idle.mdl",
+    "[15:45:37] HIVE_ACTOR_LOADED models/hive/shift_ration_wait.mdl",
+    "[15:50:22] HIVE_ACTOR_LOADED models/hive/shift_panel_mismatch.mdl",
+    "[15:50:30] HIVE_ACTOR_LOADED models/hive/shift_panel_idle.mdl",
+    "[15:50:33] HIVE_ACTOR_LOADED models/hive/shift_panel_matched.mdl",
+    " HIVE_ACTOR_LOADED models/hive/a_3960c1bb6eec088ec020.mdl"
+  ],
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 0,
+            "y": 0.0008333333333333649,
+            "z": 3.738611111111111
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "engineer",
+        "action": "service-access",
+        "observation": {
+          "player": {
+            "x": 11.364444444444445,
+            "y": 0.0008333333333333649,
+            "z": 9.234444444444444
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": 7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "record-signal",
+        "proof": {
+          "channel": "B",
+          "multiplier": 2,
+          "confirmed": true
+        },
+        "observation": {
+          "player": {
+            "x": 14.078055555555556,
+            "y": 0.0008333333333333649,
+            "z": -3.153611111111111
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "print-counter-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": 14.078055555555556,
+            "y": 0.0008333333333333649,
+            "z": -3.153611111111111
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "restored": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 0,
+            "y": 0.0008333333333333649,
+            "z": 3.738611111111111
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "engineer",
+        "action": "service-access",
+        "observation": {
+          "player": {
+            "x": 11.364444444444445,
+            "y": 0.0008333333333333649,
+            "z": 9.234444444444444
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": 7
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "record-signal",
+        "proof": {
+          "channel": "B",
+          "multiplier": 2,
+          "confirmed": true
+        },
+        "observation": {
+          "player": {
+            "x": 14.078055555555556,
+            "y": 0.0008333333333333649,
+            "z": -3.153611111111111
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "print-counter-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": 14.078055555555556,
+            "y": 0.0008333333333333649,
+            "z": -3.153611111111111
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "normalUrl": "http://127.0.0.1:18889/xash/?shift-story=1&npc=1&art-pass=1&cast=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1&cinematic=1&tithe=1",
+  "nativeMapSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+}

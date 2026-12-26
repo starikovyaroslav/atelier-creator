@@ -1,0 +1,242 @@
+{
+  "status": "Blender-authored-service-architecture",
+  "groups": [
+    {
+      "group": 0,
+      "id": "service_arch_spans",
+      "objects": 152,
+      "triangles": 6664,
+      "anchorNative": [
+        451.8000183105469,
+        43.20000076293945,
+        399.6000061035156
+      ],
+      "boundsNative": [
+        [
+          245.51998901367188,
+          -147.42001342773438,
+          262.44000244140625
+        ],
+        [
+          662.4000244140625,
+          232.9199981689453,
+          578.8800048828125
+        ]
+      ],
+      "minOutwardDot": 0.9510553479194641
+    },
+    {
+      "group": 1,
+      "id": "service_wall_bays",
+      "objects": 134,
+      "triangles": 5312,
+      "anchorNative": [
+        641.52001953125,
+        -108.0,
+        117.0
+      ],
+      "boundsNative": [
+        [
+          632.0159912109375,
+          -302.4000244140625,
+          16.559999465942383
+        ],
+        [
+          651.4200439453125,
+          77.04000091552734,
+          217.07998657226562
+        ]
+      ],
+      "minOutwardDot": 0.9238777756690979
+    },
+    {
+      "group": 2,
+      "id": "service_signal_gantry",
+      "objects": 95,
+      "triangles": 3876,
+      "anchorNative": [
+        504.0,
+        198.0,
+        151.1999969482422
+      ],
+      "boundsNative": [
+        [
+          256.32000732421875,
+          -120.60000610351562,
+          23.399993896484375
+        ],
+        [
+          623.1599731445312,
+          276.29998779296875,
+          309.9622497558594
+        ]
+      ],
+      "minOutwardDot": 0.8660244345664978
+    }
+  ],
+  "materials": [
+    "castIron",
+    "oxidizedBrass",
+    "blueEnamel",
+    "redOxide",
+    "porcelain",
+    "lamp",
+    "signAtlas",
+    "blackRubber",
+    "dialFace"
+  ],
+  "supports": [
+    {
+      "name": "new-span ceiling anchor",
+      "world": [
+        7.18,
+        16.12,
+        3.6
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "new-span wall spring",
+      "world": [
+        18.04,
+        7.59,
+        3.6
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "new-span ceiling anchor",
+      "world": [
+        7.18,
+        16.12,
+        -1.15
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "new-span wall spring",
+      "world": [
+        18.04,
+        7.59,
+        -1.15
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "new-span ceiling anchor",
+      "world": [
+        7.18,
+        16.12,
+        -6.0
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "new-span wall spring",
+      "world": [
+        18.04,
+        7.59,
+        -6.0
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "wall bay structural bearing 0",
+      "world": [
+        18.06,
+        2.94,
+        7.0
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "wall bay structural bearing 1",
+      "world": [
+        18.06,
+        2.94,
+        4.35
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "wall bay structural bearing 2",
+      "world": [
+        18.06,
+        2.94,
+        1.7
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "wall bay structural bearing 3",
+      "world": [
+        18.06,
+        2.94,
+        -0.95
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "signal pier source back",
+      "world": [
+        11.25,
+        3.55,
+        -7.56
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "signal pier source back",
+      "world": [
+        16.92,
+        3.55,
+        -7.56
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "crown bearing splice existing solid",
+      "world": [
+        11.3,
+        6.2,
+        -7.6
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "crown bearing splice existing solid",
+      "world": [
+        16.9,
+        6.2,
+        -7.6
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "opposite verified wall support",
+      "world": [
+        7.05,
+        2.66,
+        -0.15
+      ],
+      "type": "old-world-solid"
+    },
+    {
+      "name": "opposite verified wall support",
+      "world": [
+        7.05,
+        2.66,
+        2.52
+      ],
+      "type": "old-world-solid"
+    }
+  ],
+  "sourceShaftWorld": [
+    14,
+    5.1,
+    -3.0
+  ],
+  "nativeModelScope": "original distinct industrial signal cathedral fixture kit; no combat or new traces",
+  "objects": 381,
+  "triangles": 15852
+}

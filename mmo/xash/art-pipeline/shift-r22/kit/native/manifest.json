@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "prototype": false,
+  "entries": [
+    {
+      "id": "hive_r14_service_arch_spans",
+      "file": "hive_r14_service_arch_spans.mdl",
+      "slot": 21,
+      "anchorNative": [
+        451.8,
+        43.2,
+        399.6
+      ],
+      "sha256": "e1613c991a82367dc8224a91088540b713c862d84db1efe2d501640427cce6c7",
+      "bytes": 750856,
+      "triangles": 6664,
+      "uniqueNativeVertices": 14430,
+      "textures": 3,
+      "bspSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+    },
+    {
+      "id": "hive_r14_service_wall_bays",
+      "file": "hive_r14_service_wall_bays.mdl",
+      "slot": 19,
+      "anchorNative": [
+        641.52,
+        -108.0,
+        117.0
+      ],
+      "sha256": "b92c3dfe9a4f0268c46477370cdeeada05878081a800db167007a9586da2f10c",
+      "bytes": 926840,
+      "triangles": 5312,
+      "uniqueNativeVertices": 9814,
+      "textures": 8,
+      "bspSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+    },
+    {
+      "id": "hive_r14_service_signal_gantry",
+      "file": "hive_r14_service_signal_gantry.mdl",
+      "slot": 20,
+      "anchorNative": [
+        504.0,
+        198.0,
+        151.2
+      ],
+      "sha256": "d7cf6a80c149f0990a80b1c1297e5a8e007fbcb7e60cb5621a9badb96e894a5c",
+      "bytes": 764892,
+      "triangles": 3876,
+      "uniqueNativeVertices": 7582,
+      "textures": 7,
+      "bspSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121"
+    }
+  ]
+}

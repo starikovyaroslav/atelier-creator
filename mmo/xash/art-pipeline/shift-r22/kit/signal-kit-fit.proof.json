@@ -1,0 +1,253 @@
+{
+  "status": "PASS",
+  "baseBspSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "oldPhysicalLumpHashEquality": {
+    "0": true,
+    "1": true,
+    "3": true,
+    "4": true,
+    "5": true,
+    "9": true,
+    "10": true,
+    "11": true,
+    "12": true,
+    "13": true,
+    "14": true
+  },
+  "physicalLumpsPin": true,
+  "conservativeHighestAccessibleCenter": 165.03,
+  "rows": [
+    {
+      "id": "service_arch_spans",
+      "samples": 1947268,
+      "visible": 1934275,
+      "lowVisible": 0,
+      "outsideOldBothHullMargin": 0,
+      "oldEmitterExempt": 0,
+      "badBounds": null,
+      "examples": [],
+      "badTriangles": [],
+      "boundsNative": [
+        [
+          245.51998901367188,
+          -147.42001342773438,
+          262.44000244140625
+        ],
+        [
+          662.4000244140625,
+          232.9199981689453,
+          578.8800048828125
+        ]
+      ]
+    },
+    {
+      "id": "service_wall_bays",
+      "samples": 1241532,
+      "visible": 948704,
+      "lowVisible": 948704,
+      "outsideOldBothHullMargin": 0,
+      "oldEmitterExempt": 0,
+      "badBounds": null,
+      "examples": [],
+      "badTriangles": [],
+      "boundsNative": [
+        [
+          632.0159912109375,
+          -302.4000244140625,
+          16.559999465942383
+        ],
+        [
+          651.4200439453125,
+          77.04000091552734,
+          217.07998657226562
+        ]
+      ]
+    },
+    {
+      "id": "service_signal_gantry",
+      "samples": 580484,
+      "visible": 478941,
+      "lowVisible": 352007,
+      "outsideOldBothHullMargin": 0,
+      "oldEmitterExempt": 4030,
+      "badBounds": null,
+      "examples": [],
+      "badTriangles": [],
+      "boundsNative": [
+        [
+          256.32000732421875,
+          -120.60000610351562,
+          23.399993896484375
+        ],
+        [
+          623.1599731445312,
+          276.29998779296875,
+          309.9622497558594
+        ]
+      ]
+    }
+  ],
+  "sourceSupports": [
+    {
+      "name": "new-span ceiling anchor",
+      "world": [
+        7.18,
+        16.12,
+        3.6
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "new-span wall spring",
+      "world": [
+        18.04,
+        7.59,
+        3.6
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "new-span ceiling anchor",
+      "world": [
+        7.18,
+        16.12,
+        -1.15
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "new-span wall spring",
+      "world": [
+        18.04,
+        7.59,
+        -1.15
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "new-span ceiling anchor",
+      "world": [
+        7.18,
+        16.12,
+        -6.0
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "new-span wall spring",
+      "world": [
+        18.04,
+        7.59,
+        -6.0
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "wall bay structural bearing 0",
+      "world": [
+        18.06,
+        2.94,
+        7.0
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "wall bay structural bearing 1",
+      "world": [
+        18.06,
+        2.94,
+        4.35
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "wall bay structural bearing 2",
+      "world": [
+        18.06,
+        2.94,
+        1.7
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "wall bay structural bearing 3",
+      "world": [
+        18.06,
+        2.94,
+        -0.95
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "signal pier source back",
+      "world": [
+        11.25,
+        3.55,
+        -7.56
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "signal pier source back",
+      "world": [
+        16.92,
+        3.55,
+        -7.56
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "crown bearing splice existing solid",
+      "world": [
+        11.3,
+        6.2,
+        -7.6
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "crown bearing splice existing solid",
+      "world": [
+        16.9,
+        6.2,
+        -7.6
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "opposite verified wall support",
+      "world": [
+        7.05,
+        2.66,
+        -0.15
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    },
+    {
+      "name": "opposite verified wall support",
+      "world": [
+        7.05,
+        2.66,
+        2.52
+      ],
+      "type": "old-world-solid",
+      "contents": -2
+    }
+  ],
+  "scope": "3u sampled, low visible geometry inside both old standing/crouch margins, conservative overhead threshold 252u, existing tiny emitter unchanged; no exhaustive arbitrary trick claims; native gameplay pending"
+}

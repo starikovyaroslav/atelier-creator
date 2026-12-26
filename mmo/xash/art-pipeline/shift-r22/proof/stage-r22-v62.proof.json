@@ -1,0 +1,32 @@
+{
+  "status": "R22_V5_EXACT_V62_OFFLINE_CANDIDATE",
+  "base": "d9c8e6d87723fb35cd4a399bab3188b86b3115f1",
+  "baseManifest": "fa6968d754e17f3964a4e8bba9e6aa261899386b492f145ab7d8f9f1b13b5f70",
+  "manifest": "868669b8a8175ef322f5b2ebc6042bdae176606eef1068cc9cd4dda95334a7d8",
+  "shiftManifest": "b70b273e2fa332de15b0e4cf8c9f21b6172fbf7f8991adf5d3693d29df0eba84",
+  "bsp": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "runtime": "e263fa131e15a5d0ec9874ed11703941e84a83001d0b08c676b84f07987c0bb2",
+  "client": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f",
+  "profile": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a",
+  "physicalFiles": 418,
+  "nested": 252,
+  "logicalMaterials": 173,
+  "exactChangedPhysical": {
+    "xash/runtime/hive.js": "e263fa131e15a5d0ec9874ed11703941e84a83001d0b08c676b84f07987c0bb2",
+    "xash/shift/service-kit/hive_r14_service_arch_spans.mdl": "e1613c991a82367dc8224a91088540b713c862d84db1efe2d501640427cce6c7",
+    "xash/shift/service-kit/hive_r14_service_signal_gantry.mdl": "d7cf6a80c149f0990a80b1c1297e5a8e007fbcb7e60cb5621a9badb96e894a5c",
+    "xash/shift/service-kit/hive_r14_service_wall_bays.mdl": "b92c3dfe9a4f0268c46477370cdeeada05878081a800db167007a9586da2f10c",
+    "xash/shift/service-kit/manifest.json": "21ec96795a233076f229c8bd1bd6a5c39fbb3ecb5e83d571cdd0dcc797dc831c"
+  },
+  "allOtherPhysicalBytesExact": true,
+  "allTransportArchivesExact": true,
+  "preservedR21Fx": true,
+  "wholeNativeBspByteExact": true,
+  "expandedBytes": 215795210,
+  "maxFileBytes": 20601878,
+  "maxFilePath": "xash/transport/shift-materials-01.zip",
+  "capacityMargin256MiB": 52640246,
+  "noRenderer": true,
+  "noCommit": true,
+  "noDeploy": true
+}

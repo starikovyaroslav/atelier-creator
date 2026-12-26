@@ -1,0 +1,52 @@
+{
+  "status": "R26_EXACT_V66_STRICT_OFFLINE_PAIR",
+  "base": "7d0b6c781274163f5e7839611d0f311b2c9df978",
+  "baseTree": "7318bab55b7ee1ccd8f45a01d40427f6e296989e",
+  "baseManifest": "bb3853ed7ca74758c287fa3c87447014e7fb130d59d0649646e6f7c2e1c25404",
+  "manifest": "1ef801994a9550939a1e1190ab62dafadd72530eb3c9f0d2f000cee344c1f724",
+  "shiftManifest": "58b2531c8194f7152687aae16ca2af4acc69978cf856d1942ec07d39a385a8ed",
+  "bsp": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "runtime": "256fc3f92e894aac7c0d4cae5d6217209a84d9b341c401ab486b53f1add52239",
+  "client": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f",
+  "profile": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a",
+  "castManifest": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+  "models": {
+    "shift-clerk": {
+      "old": "xash/shift/cast/a_8802dd3c9df9934582a4.mdl",
+      "oldSha": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1",
+      "new": "xash/shift/cast/a_e336f14d88c8d2fd7e5b.mdl",
+      "newSha": "e336f14d88c8d2fd7e5bd5e092be8a68e757726fe1de6bf8467ae5d382702295",
+      "bytes": 1534724,
+      "contact": "034150010d485b1a1f44eb7b8caa224e970d233cf2b5f4d485efd12529ebc161",
+      "contactFrames": 245,
+      "nativePatch": "843114fd095c39af43c2d05c0a8d562a7b5f290a16287ba7f43f68047a42d55e"
+    },
+    "shift-resident": {
+      "old": "xash/shift/cast/a_8ae9938b46a272ef6170.mdl",
+      "oldSha": "8ae9938b46a272ef617076fb7fe2620c9c6742ade5f6c324ce6a3ebdb7197d57",
+      "new": "xash/shift/cast/a_e36292c696c460d70da0.mdl",
+      "newSha": "e36292c696c460d70da0eb519f65fce83493e9b8b894081f54a6ad78661b8bdf",
+      "bytes": 1202128,
+      "contact": "82d0627b5c36feedf6699728fc690bf3c826b3a5d8b71c4380bbcba1b5bdc0f3",
+      "contactFrames": 245,
+      "nativePatch": "d1c42940ae8d79b6214a74f35a0c9946611fee8b698498bb4dbac81014f6e8dc"
+    }
+  },
+  "files": 418,
+  "nested": 252,
+  "logicalMaterials": 173,
+  "actualCandidateStatus": "offline only",
+  "allOtherPhysicalBytesExact": true,
+  "allTransportArchivesExact": true,
+  "ivoR25Exact": true,
+  "allNonIdleNativeBytesExact": true,
+  "allNonHandNativePoseExact": true,
+  "noNewContacts": true,
+  "contactSamples": 490,
+  "expandedBytes": 215872760,
+  "maxFileBytes": 20601878,
+  "maxFilePath": "xash/transport/shift-materials-01.zip",
+  "noRenderer": true,
+  "noCommit": true,
+  "noDeploy": true
+}

@@ -1,0 +1,747 @@
+{
+  "status": "strict zero new pair both roles 490 samples",
+  "roles": [
+    {
+      "role": "clerk",
+      "status": "completed exact native idle contact comparison",
+      "sourceSHA": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1",
+      "candidateSHA": "e336f14d88c8d2fd7e5bd5e092be8a68e757726fe1de6bf8467ae5d382702295",
+      "frames": 245,
+      "allNonHandVerticesExact": true,
+      "handInfluencedVertices": 948,
+      "summary": [
+        {
+          "pair": "Lhand/torso",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/lower",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/Larm",
+          "oldMax": 44,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": -37
+        },
+        {
+          "pair": "Rhand/torso",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/lower",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/Rarm",
+          "oldMax": 21,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": -15
+        },
+        {
+          "pair": "Lhand/Rhand",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/Rarm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/Larm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/L1",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/L2",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/L3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/L4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L1/L2",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L1/L3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L1/L4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L2/L3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L2/L4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L3/L4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/Lpalm",
+          "oldMax": 18,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": -18
+        },
+        {
+          "pair": "L1/Lpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L2/Lpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L3/Lpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L4/Lpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/R1",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/R2",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/R3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/R4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R1/R2",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R1/R3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R1/R4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R2/R3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R2/R4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R3/R4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/Rpalm",
+          "oldMax": 33,
+          "newMax": 6,
+          "addedMax": 0,
+          "deltaMax": -19
+        },
+        {
+          "pair": "R1/Rpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R2/Rpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R3/Rpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R4/Rpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/registrar_uniform.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/registrar_uniform.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/m005_head.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/m005_head.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/m005_opacity.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/m005_opacity.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/registrar_brass.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/registrar_brass.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        }
+      ],
+      "rawSha256": "034150010d485b1a1f44eb7b8caa224e970d233cf2b5f4d485efd12529ebc161",
+      "compressedSha256": "4083de667f58e5396edc867bb6ac2407bb25e772ea787c83f6d98cba065827ae",
+      "anatomyBeforeAfter": {
+        "L": {
+          "anatomyOld": {
+            "wristSwingDeg": 56.871206115267704,
+            "PipBendMedianDeg": 37.74363345451064
+          },
+          "anatomyNew": {
+            "wristSwingDeg": 10.211037903703488,
+            "PipBendMedianDeg": 21.051154239734117
+          }
+        },
+        "R": {
+          "anatomyOld": {
+            "wristSwingDeg": 62.83976361059474,
+            "PipBendMedianDeg": 37.74343852735879
+          },
+          "anatomyNew": {
+            "wristSwingDeg": 21.995427689382403,
+            "PipBendMedianDeg": 21.050945545603028
+          }
+        }
+      }
+    },
+    {
+      "role": "resident",
+      "status": "completed exact native idle contact comparison",
+      "sourceSHA": "8ae9938b46a272ef617076fb7fe2620c9c6742ade5f6c324ce6a3ebdb7197d57",
+      "candidateSHA": "e36292c696c460d70da0eb519f65fce83493e9b8b894081f54a6ad78661b8bdf",
+      "frames": 245,
+      "allNonHandVerticesExact": true,
+      "handInfluencedVertices": 776,
+      "summary": [
+        {
+          "pair": "Lhand/torso",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/lower",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/Larm",
+          "oldMax": 2,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": -1
+        },
+        {
+          "pair": "Rhand/torso",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/lower",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/Rarm",
+          "oldMax": 8,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": -5
+        },
+        {
+          "pair": "Lhand/Rhand",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/Rarm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/Larm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/L1",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/L2",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/L3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/L4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L1/L2",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L1/L3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L1/L4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L2/L3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L2/L4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L3/L4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L0/Lpalm",
+          "oldMax": 2,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": -2
+        },
+        {
+          "pair": "L1/Lpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L2/Lpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L3/Lpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "L4/Lpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/R1",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/R2",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/R3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/R4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R1/R2",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R1/R3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R1/R4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R2/R3",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R2/R4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R3/R4",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R0/Rpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R1/Rpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R2/Rpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R3/Rpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "R4/Rpalm",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/resident_lamp_lens.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/resident_lamp_lens.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/f101_head.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/f101_head.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/f101_helmet.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/f101_helmet.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/resident_lamp_housing.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/resident_lamp_housing.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Lhand/resident_lamp_brass.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        },
+        {
+          "pair": "Rhand/resident_lamp_brass.glb",
+          "oldMax": 0,
+          "newMax": 0,
+          "addedMax": 0,
+          "deltaMax": 0
+        }
+      ],
+      "rawSha256": "82d0627b5c36feedf6699728fc690bf3c826b3a5d8b71c4380bbcba1b5bdc0f3",
+      "compressedSha256": "e929bd43bd87050e6155f9fec56b76d275c20077817a624e7243cb20ac14bada",
+      "anatomyBeforeAfter": {
+        "L": {
+          "anatomyOld": {
+            "wristSwingDeg": 68.41114686057396,
+            "PipBendMedianDeg": 40.13727525727428
+          },
+          "anatomyNew": {
+            "wristSwingDeg": 22.999941225337025,
+            "PipBendMedianDeg": 23.46033830777023
+          }
+        },
+        "R": {
+          "anatomyOld": {
+            "wristSwingDeg": 66.27253403189923,
+            "PipBendMedianDeg": 40.13645011589425
+          },
+          "anatomyNew": {
+            "wristSwingDeg": 22.999928492332106,
+            "PipBendMedianDeg": 23.45947925563118
+          }
+        }
+      }
+    }
+  ]
+}

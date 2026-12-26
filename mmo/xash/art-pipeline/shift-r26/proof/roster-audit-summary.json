@@ -1,0 +1,954 @@
+{
+  "status": "exact V66 roster diagnosis",
+  "sha256": "7330f0c96ee296857e0291758953262327e6ce61c4ef34475ccd10de743139d1",
+  "actors": [
+    {
+      "style": "shift-clerk",
+      "path": "xash/shift/cast/a_8802dd3c9df9934582a4.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 56.877573740440184,
+            "medianPipBendDeg": 37.74363579247013
+          },
+          "R": {
+            "wristSwingDegMedian": 62.84169322117573,
+            "medianPipBendDeg": 37.743425703590006
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 13.957444877655018,
+            "medianPipBendDeg": 46.29218038010043
+          },
+          "R": {
+            "wristSwingDegMedian": 17.219918251306122,
+            "medianPipBendDeg": 46.29196336894316
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 58.0133942365504,
+            "medianPipBendDeg": 14.329517183625244
+          },
+          "R": {
+            "wristSwingDegMedian": 61.448019149953865,
+            "medianPipBendDeg": 14.33206483245279
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 52.859083535812715,
+            "medianPipBendDeg": 35.367239795551654
+          },
+          "R": {
+            "wristSwingDegMedian": 61.6307401819127,
+            "medianPipBendDeg": 37.743425703590006
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 58.0133942365504,
+            "medianPipBendDeg": 14.329517183625244
+          },
+          "R": {
+            "wristSwingDegMedian": 61.448019149953865,
+            "medianPipBendDeg": 14.33206483245279
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 13.957490334067266,
+            "medianPipBendDeg": 46.29218038010045
+          },
+          "R": {
+            "wristSwingDegMedian": 14.715105528641624,
+            "medianPipBendDeg": 46.29196336894316
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 41.86335610505929,
+            "medianPipBendDeg": 11.12950110692424
+          },
+          "R": {
+            "wristSwingDegMedian": 26.828115538351774,
+            "medianPipBendDeg": 24.970633930915177
+          }
+        }
+      }
+    },
+    {
+      "style": "shift-ivo",
+      "path": "xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "78d1e75ba1552cd59a99fba8cd9cf1422f445d850d7320f48832df434bb14aa7",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 20.77412141115369,
+            "medianPipBendDeg": 21.736645281219378
+          },
+          "R": {
+            "wristSwingDegMedian": 22.999984575700168,
+            "medianPipBendDeg": 21.73647123333059
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 13.957406213090136,
+            "medianPipBendDeg": 47.469289896314045
+          },
+          "R": {
+            "wristSwingDegMedian": 23.774130981913036,
+            "medianPipBendDeg": 47.469063771175854
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 58.01364540556967,
+            "medianPipBendDeg": 14.8183386802272
+          },
+          "R": {
+            "wristSwingDegMedian": 61.44738457865066,
+            "medianPipBendDeg": 14.821421952959163
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 53.190359182846414,
+            "medianPipBendDeg": 36.853858723904864
+          },
+          "R": {
+            "wristSwingDegMedian": 68.1457239808114,
+            "medianPipBendDeg": 39.219090051175414
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 58.01364540556967,
+            "medianPipBendDeg": 14.8183386802272
+          },
+          "R": {
+            "wristSwingDegMedian": 61.44738457865066,
+            "medianPipBendDeg": 14.821421952959163
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 13.957406213090136,
+            "medianPipBendDeg": 47.46928989631405
+          },
+          "R": {
+            "wristSwingDegMedian": 14.715484650831646,
+            "medianPipBendDeg": 47.46906377117585
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 41.86311664921455,
+            "medianPipBendDeg": 11.129740009639182
+          },
+          "R": {
+            "wristSwingDegMedian": 26.827795152027665,
+            "medianPipBendDeg": 24.971004125555492
+          }
+        }
+      }
+    },
+    {
+      "style": "shift-witness",
+      "path": "xash/shift/cast/a_3960c1bb6eec088ec020.mdl",
+      "rig": "MakeHuman",
+      "bones": 53,
+      "sha256": "3960c1bb6eec088ec02048ed2fd1add3a160835b5f54e2e57b56e5687168bdd0",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 74.73733128978583,
+            "medianPipBendDeg": 65.99691077157102
+          },
+          "R": {
+            "wristSwingDegMedian": 77.16247452154644,
+            "medianPipBendDeg": 65.99673818552525
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 75.69065637803236,
+            "medianPipBendDeg": 65.99678044450806
+          },
+          "R": {
+            "wristSwingDegMedian": 75.49773389461627,
+            "medianPipBendDeg": 65.99699691550671
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 73.82033826612991,
+            "medianPipBendDeg": 29.5285835575284
+          },
+          "R": {
+            "wristSwingDegMedian": 76.05379743346941,
+            "medianPipBendDeg": 26.19352020120392
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 75.14768219890227,
+            "medianPipBendDeg": 65.99690807180018
+          },
+          "R": {
+            "wristSwingDegMedian": 77.16247894135348,
+            "medianPipBendDeg": 65.99673889989704
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 73.82033826612991,
+            "medianPipBendDeg": 29.5285835575284
+          },
+          "R": {
+            "wristSwingDegMedian": 76.05379743346941,
+            "medianPipBendDeg": 26.19352020120392
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 74.75227554195286,
+            "medianPipBendDeg": 65.99678044450809
+          },
+          "R": {
+            "wristSwingDegMedian": 77.16462576949543,
+            "medianPipBendDeg": 65.99673818552517
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 68.23305748390429,
+            "medianPipBendDeg": 11.123189593940793
+          },
+          "R": {
+            "wristSwingDegMedian": 61.10687464535678,
+            "medianPipBendDeg": 18.43252380824561
+          }
+        }
+      }
+    },
+    {
+      "style": "shift-rem",
+      "path": "xash/shift/cast/a_672169c2f14a16993adb.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "672169c2f14a16993adbd09b99618da2fa6b0b1f83ffc43029ecb5511e028d53",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 59.18803233504136,
+            "medianPipBendDeg": 80.12724443197014
+          },
+          "R": {
+            "wristSwingDegMedian": 61.69064408341659,
+            "medianPipBendDeg": 80.12692402595162
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 59.17987477305597,
+            "medianPipBendDeg": 80.12724443197018
+          },
+          "R": {
+            "wristSwingDegMedian": 61.69044219220113,
+            "medianPipBendDeg": 80.12692402595158
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 59.23519344786143,
+            "medianPipBendDeg": 28.50224319685417
+          },
+          "R": {
+            "wristSwingDegMedian": 61.9251764605155,
+            "medianPipBendDeg": 27.45611252908569
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 57.68278717856096,
+            "medianPipBendDeg": 78.15445292523314
+          },
+          "R": {
+            "wristSwingDegMedian": 61.690893622350835,
+            "medianPipBendDeg": 80.12696162475534
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 59.23519344786143,
+            "medianPipBendDeg": 28.50224319685417
+          },
+          "R": {
+            "wristSwingDegMedian": 61.9251764605155,
+            "medianPipBendDeg": 27.45611252908569
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 59.17987477305596,
+            "medianPipBendDeg": 80.12724443197018
+          },
+          "R": {
+            "wristSwingDegMedian": 61.69114618763738,
+            "medianPipBendDeg": 80.12692402595155
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 46.97264280278163,
+            "medianPipBendDeg": 11.129754234436106
+          },
+          "R": {
+            "wristSwingDegMedian": 32.062939890459226,
+            "medianPipBendDeg": 24.970876249783608
+          }
+        }
+      }
+    },
+    {
+      "style": "shift-guard",
+      "path": "xash/shift/cast/a_a7defc0611ce007e6ec0.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "a7defc0611ce007e6ec0e4d719d8c965a37043b010d743889433554e8f71728b",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 59.18800818599185,
+            "medianPipBendDeg": 80.12708220417896
+          },
+          "R": {
+            "wristSwingDegMedian": 61.69072355200747,
+            "medianPipBendDeg": 80.12658277357917
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 59.17975959666197,
+            "medianPipBendDeg": 80.12708220417906
+          },
+          "R": {
+            "wristSwingDegMedian": 61.68947032811299,
+            "medianPipBendDeg": 80.12658277357909
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 59.23165987787267,
+            "medianPipBendDeg": 28.501349886261522
+          },
+          "R": {
+            "wristSwingDegMedian": 61.925314281486884,
+            "medianPipBendDeg": 27.45629509163596
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 57.68394595247273,
+            "medianPipBendDeg": 78.15357322796041
+          },
+          "R": {
+            "wristSwingDegMedian": 61.690577668541664,
+            "medianPipBendDeg": 80.12658277357914
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 59.23165987787267,
+            "medianPipBendDeg": 28.501349886261522
+          },
+          "R": {
+            "wristSwingDegMedian": 61.925314281486884,
+            "medianPipBendDeg": 27.45629509163596
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 59.17975959666198,
+            "medianPipBendDeg": 80.12708220417903
+          },
+          "R": {
+            "wristSwingDegMedian": 61.68947032811299,
+            "medianPipBendDeg": 80.12658277357907
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 46.972454626681255,
+            "medianPipBendDeg": 11.12956089744278
+          },
+          "R": {
+            "wristSwingDegMedian": 32.06245682790063,
+            "medianPipBendDeg": 24.97081404747912
+          }
+        }
+      }
+    },
+    {
+      "style": "shift-resident",
+      "path": "xash/shift/cast/a_8ae9938b46a272ef6170.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "8ae9938b46a272ef617076fb7fe2620c9c6742ade5f6c324ce6a3ebdb7197d57",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 68.42102355422024,
+            "medianPipBendDeg": 40.13727618604768
+          },
+          "R": {
+            "wristSwingDegMedian": 66.27252750092707,
+            "medianPipBendDeg": 40.13644184003308
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 8.083387102652722,
+            "medianPipBendDeg": 11.488959105280925
+          },
+          "R": {
+            "wristSwingDegMedian": 7.478522571314251,
+            "medianPipBendDeg": 12.422008139824214
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 63.45825796185652,
+            "medianPipBendDeg": 17.537538738529026
+          },
+          "R": {
+            "wristSwingDegMedian": 66.31663979940805,
+            "medianPipBendDeg": 15.881394133606571
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 63.54468858502635,
+            "medianPipBendDeg": 37.76693756619649
+          },
+          "R": {
+            "wristSwingDegMedian": 67.84817101578096,
+            "medianPipBendDeg": 40.13644184003313
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 63.45825796185652,
+            "medianPipBendDeg": 17.537538738529026
+          },
+          "R": {
+            "wristSwingDegMedian": 66.31663979940805,
+            "medianPipBendDeg": 15.881394133606571
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 7.403346654921607,
+            "medianPipBendDeg": 9.077683403901876
+          },
+          "R": {
+            "wristSwingDegMedian": 9.042652818682328,
+            "medianPipBendDeg": 9.076824028116423
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 51.70565853776576,
+            "medianPipBendDeg": 13.547542058478964
+          },
+          "R": {
+            "wristSwingDegMedian": 36.812841889244226,
+            "medianPipBendDeg": 25.265153593555777
+          }
+        }
+      }
+    },
+    {
+      "style": "shift-ration",
+      "path": "xash/shift/cast/a_eb9c2f2c779574e1917d.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "eb9c2f2c779574e1917da7534d9c5b44255f23a2a22f2503ef563c31c556a33e",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 63.76060242311081,
+            "medianPipBendDeg": 82.4175058808847
+          },
+          "R": {
+            "wristSwingDegMedian": 66.27222757970233,
+            "medianPipBendDeg": 82.41710108484371
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 63.75102676546302,
+            "medianPipBendDeg": 82.41750588088476
+          },
+          "R": {
+            "wristSwingDegMedian": 66.27178285537103,
+            "medianPipBendDeg": 82.41710108484361
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 63.459033490362195,
+            "medianPipBendDeg": 32.595363158269826
+          },
+          "R": {
+            "wristSwingDegMedian": 66.31488207276307,
+            "medianPipBendDeg": 28.870133383446706
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 62.35564400762892,
+            "medianPipBendDeg": 80.5748873703078
+          },
+          "R": {
+            "wristSwingDegMedian": 66.27193498855256,
+            "medianPipBendDeg": 82.41710108484364
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 63.459033490362195,
+            "medianPipBendDeg": 32.595363158269826
+          },
+          "R": {
+            "wristSwingDegMedian": 66.31488207276307,
+            "medianPipBendDeg": 28.870133383446706
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 59.91243003000165,
+            "medianPipBendDeg": 82.41750588088479
+          },
+          "R": {
+            "wristSwingDegMedian": 59.48333740450528,
+            "medianPipBendDeg": 82.41710108484367
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 51.705722944166496,
+            "medianPipBendDeg": 13.54671094674932
+          },
+          "R": {
+            "wristSwingDegMedian": 36.811583352733116,
+            "medianPipBendDeg": 25.26504161506624
+          }
+        }
+      }
+    },
+    {
+      "style": "tithe-mara",
+      "path": "xash/worlds/hive/tithe/cast/a_b0d3739efb36fc6d20ef.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "b0d3739efb36fc6d20efc9b743ea3dca55c0bf295af61db6d5dde1aa0ae09e37",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 63.760596256982886,
+            "medianPipBendDeg": 82.4170396057097
+          },
+          "R": {
+            "wristSwingDegMedian": 66.27217469978783,
+            "medianPipBendDeg": 82.4172566090322
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 14.050067159012523,
+            "medianPipBendDeg": 82.41703960570976
+          },
+          "R": {
+            "wristSwingDegMedian": 14.522257549468392,
+            "medianPipBendDeg": 82.41725660903214
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 63.45883622604333,
+            "medianPipBendDeg": 32.5947974814255
+          },
+          "R": {
+            "wristSwingDegMedian": 66.31537918546832,
+            "medianPipBendDeg": 28.869993715793804
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 62.35576550144963,
+            "medianPipBendDeg": 80.57403714873553
+          },
+          "R": {
+            "wristSwingDegMedian": 66.27199432619715,
+            "medianPipBendDeg": 82.41725660903217
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 63.45883622604333,
+            "medianPipBendDeg": 32.5947974814255
+          },
+          "R": {
+            "wristSwingDegMedian": 66.31537918546832,
+            "medianPipBendDeg": 28.869993715793804
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 14.050067159012523,
+            "medianPipBendDeg": 82.41703960570973
+          },
+          "R": {
+            "wristSwingDegMedian": 14.522257549468392,
+            "medianPipBendDeg": 82.41725660903214
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 51.70484187831836,
+            "medianPipBendDeg": 13.547016712870775
+          },
+          "R": {
+            "wristSwingDegMedian": 36.81146083032145,
+            "medianPipBendDeg": 25.265142418343583
+          }
+        }
+      }
+    },
+    {
+      "style": "tithe-clerk",
+      "path": "xash/worlds/hive/tithe/cast/a_ed296f38ceb4fb63feec.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "ed296f38ceb4fb63feec95193a31c7595eb36267ee7c771980936e79b71bdb31",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 54.49514604173903,
+            "medianPipBendDeg": 80.12722288635392
+          },
+          "R": {
+            "wristSwingDegMedian": 58.42509699389105,
+            "medianPipBendDeg": 80.12717817385088
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 13.957620366666013,
+            "medianPipBendDeg": 80.12722288635396
+          },
+          "R": {
+            "wristSwingDegMedian": 14.716288604736295,
+            "medianPipBendDeg": 80.12717817385081
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 58.01376952679092,
+            "medianPipBendDeg": 28.501602333669762
+          },
+          "R": {
+            "wristSwingDegMedian": 61.4480013014598,
+            "medianPipBendDeg": 27.456205812247102
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 52.59664091980046,
+            "medianPipBendDeg": 78.1537669186546
+          },
+          "R": {
+            "wristSwingDegMedian": 58.32290960601117,
+            "medianPipBendDeg": 80.12717817385084
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 58.01376952679092,
+            "medianPipBendDeg": 28.501602333669762
+          },
+          "R": {
+            "wristSwingDegMedian": 61.4480013014598,
+            "medianPipBendDeg": 27.456205812247102
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 13.957620366666013,
+            "medianPipBendDeg": 80.12722288635396
+          },
+          "R": {
+            "wristSwingDegMedian": 14.716288604736295,
+            "medianPipBendDeg": 80.12717817385081
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 41.86354018746721,
+            "medianPipBendDeg": 11.129711070780525
+          },
+          "R": {
+            "wristSwingDegMedian": 26.82783988869589,
+            "medianPipBendDeg": 24.97063969888309
+          }
+        }
+      }
+    },
+    {
+      "style": "tithe-worker",
+      "path": "xash/worlds/hive/tithe/cast/a_296213445ffb004b9f9a.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "296213445ffb004b9f9a3319bee24f5a39b4ff03c33ac448b366e6373db6a130",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 54.495146040340586,
+            "medianPipBendDeg": 80.1272228863539
+          },
+          "R": {
+            "wristSwingDegMedian": 58.42509699389099,
+            "medianPipBendDeg": 80.12717817385088
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 13.957620366666013,
+            "medianPipBendDeg": 80.12722288635396
+          },
+          "R": {
+            "wristSwingDegMedian": 14.716288604736295,
+            "medianPipBendDeg": 80.12717817385082
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 58.013769526790895,
+            "medianPipBendDeg": 28.501602337274477
+          },
+          "R": {
+            "wristSwingDegMedian": 61.44800129907265,
+            "medianPipBendDeg": 27.45620581556502
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 52.59664091980047,
+            "medianPipBendDeg": 78.15376691865458
+          },
+          "R": {
+            "wristSwingDegMedian": 58.32291273466587,
+            "medianPipBendDeg": 80.12717817385084
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 58.013769526790895,
+            "medianPipBendDeg": 28.501602337274477
+          },
+          "R": {
+            "wristSwingDegMedian": 61.44800129907265,
+            "medianPipBendDeg": 27.45620581556502
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 13.957620366666013,
+            "medianPipBendDeg": 80.12722288635393
+          },
+          "R": {
+            "wristSwingDegMedian": 14.716288604736295,
+            "medianPipBendDeg": 80.12717817385084
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 41.86354018836386,
+            "medianPipBendDeg": 11.129711070780525
+          },
+          "R": {
+            "wristSwingDegMedian": 26.827839888687066,
+            "medianPipBendDeg": 24.970639698888576
+          }
+        }
+      }
+    },
+    {
+      "style": "tithe-watchman",
+      "path": "xash/worlds/hive/tithe/cast/a_5cb51c5ec820f25c8ae6.mdl",
+      "rig": "Rocketbox80",
+      "bones": 80,
+      "sha256": "5cb51c5ec820f25c8ae69ba5501c713e6ed6b5d249c304f2df162084b99d35ec",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 54.495298631790035,
+            "medianPipBendDeg": 80.1263721890715
+          },
+          "R": {
+            "wristSwingDegMedian": 58.424710310118485,
+            "medianPipBendDeg": 80.12663028328924
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 13.957459848342715,
+            "medianPipBendDeg": 80.12637218907153
+          },
+          "R": {
+            "wristSwingDegMedian": 14.714866240458587,
+            "medianPipBendDeg": 80.12663028328922
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 58.0136405950336,
+            "medianPipBendDeg": 28.50162890299953
+          },
+          "R": {
+            "wristSwingDegMedian": 61.44792902776576,
+            "medianPipBendDeg": 27.455779695447525
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 52.59628340212755,
+            "medianPipBendDeg": 78.15390028234476
+          },
+          "R": {
+            "wristSwingDegMedian": 58.32419371454809,
+            "medianPipBendDeg": 80.12663028328922
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 58.0136405950336,
+            "medianPipBendDeg": 28.50162890299953
+          },
+          "R": {
+            "wristSwingDegMedian": 61.44792902776576,
+            "medianPipBendDeg": 27.455779695447525
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 13.957459848342715,
+            "medianPipBendDeg": 80.12637218907152
+          },
+          "R": {
+            "wristSwingDegMedian": 14.714866240458587,
+            "medianPipBendDeg": 80.12663028328919
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 41.86325339834965,
+            "medianPipBendDeg": 11.128846060734645
+          },
+          "R": {
+            "wristSwingDegMedian": 26.82736719514904,
+            "medianPipBendDeg": 24.970762533817634
+          }
+        }
+      }
+    },
+    {
+      "style": "tithe-sari-original",
+      "path": "xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+      "rig": "MakeHuman",
+      "bones": 61,
+      "sha256": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+      "clips": {
+        "idle": {
+          "L": {
+            "wristSwingDegMedian": 38.48096472525317,
+            "medianPipBendDeg": 71.63624668635663
+          },
+          "R": {
+            "wristSwingDegMedian": 37.78117314569739,
+            "medianPipBendDeg": 71.63624449542176
+          }
+        },
+        "walk": {
+          "L": {
+            "wristSwingDegMedian": 14.90605105321412,
+            "medianPipBendDeg": 71.63637471322869
+          },
+          "R": {
+            "wristSwingDegMedian": 14.262579193129074,
+            "medianPipBendDeg": 71.63624449542174
+          }
+        },
+        "gesture": {
+          "L": {
+            "wristSwingDegMedian": 34.93474236687148,
+            "medianPipBendDeg": 32.45825862188296
+          },
+          "R": {
+            "wristSwingDegMedian": 37.16580016534532,
+            "medianPipBendDeg": 28.92360992917978
+          }
+        },
+        "work": {
+          "L": {
+            "wristSwingDegMedian": 41.708216512518426,
+            "medianPipBendDeg": 71.63624656289997
+          },
+          "R": {
+            "wristSwingDegMedian": 37.84666789335622,
+            "medianPipBendDeg": 71.63624449542179
+          }
+        },
+        "listen": {
+          "L": {
+            "wristSwingDegMedian": 34.93474236687148,
+            "medianPipBendDeg": 32.45825862188296
+          },
+          "R": {
+            "wristSwingDegMedian": 37.16580016534532,
+            "medianPipBendDeg": 28.92360992917978
+          }
+        },
+        "turn": {
+          "L": {
+            "wristSwingDegMedian": 14.90605105321412,
+            "medianPipBendDeg": 71.63624656289994
+          },
+          "R": {
+            "wristSwingDegMedian": 14.262579193129074,
+            "medianPipBendDeg": 71.63624449542175
+          }
+        },
+        "sit": {
+          "L": {
+            "wristSwingDegMedian": 55.268009166839185,
+            "medianPipBendDeg": 12.17888687195305
+          },
+          "R": {
+            "wristSwingDegMedian": 52.40474255502772,
+            "medianPipBendDeg": 20.419772702760742
+          }
+        }
+      }
+    }
+  ]
+}

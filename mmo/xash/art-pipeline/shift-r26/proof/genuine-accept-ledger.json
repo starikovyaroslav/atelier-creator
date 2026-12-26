@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "worldId": "hive",
+  "zoneId": "shift-vii",
+  "origin": "mechanic",
+  "history": [
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "clerk",
+      "action": "accept",
+      "observation": {
+        "player": {
+          "x": 0,
+          "y": 0.0008333333333333649,
+          "z": 12.853333333333333
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "clerk",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 11.246634999999996
+            }
+          },
+          {
+            "id": "worker",
+            "pos": {
+              "x": -0.13823406240029706,
+              "y": 0,
+              "z": 11.792648906399554
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

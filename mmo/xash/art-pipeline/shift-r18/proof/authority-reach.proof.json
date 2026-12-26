@@ -1,0 +1,79 @@
+{
+  "status": "conservative-sampled-support-graph-not-engine-truth",
+  "baseSHA": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+  "sampledSupport": 42481,
+  "reachableSupport": 42301,
+  "globalHighestCenterU": 573.03,
+  "axisHighestCenterU": 573.03,
+  "maxAscentU": 52,
+  "maxHorizU": 180,
+  "globalHighestChain": [
+    [
+      -628.0,
+      -356.0,
+      36.03
+    ],
+    [
+      -601.0,
+      -302.0,
+      45.03
+    ],
+    [
+      -601.0,
+      -203.0,
+      90.03
+    ],
+    [
+      -565.0,
+      -122.0,
+      135.03
+    ],
+    [
+      -394.0,
+      -77.0,
+      183.03
+    ],
+    [
+      -223.0,
+      -131.0,
+      234.03
+    ],
+    [
+      -169.0,
+      -293.0,
+      285.03
+    ],
+    [
+      -214.0,
+      -392.0,
+      333.03
+    ],
+    [
+      -223.0,
+      -482.0,
+      378.03
+    ],
+    [
+      -259.0,
+      -554.0,
+      429.03
+    ],
+    [
+      -142.0,
+      -536.0,
+      477.03
+    ],
+    [
+      -88.0,
+      -527.0,
+      522.03
+    ],
+    [
+      -16.0,
+      -536.0,
+      573.03
+    ]
+  ],
+  "criticalConservativeHeadU": 670.03,
+  "warning": "sampled graph ignores interposing walls and may overestimate; no exhaustive arbitrary trick reachability; native jump/crouch actual still required"
+}

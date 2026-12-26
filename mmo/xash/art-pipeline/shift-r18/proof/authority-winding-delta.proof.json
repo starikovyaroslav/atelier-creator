@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "objects": 342,
+  "geometryPointSetsExact": true,
+  "facePhysicalMaterialExact": true,
+  "changedNormals": [
+    "Cast voussoir 14146",
+    "Cast voussoir 14225"
+  ],
+  "allOtherObjectFacesExact": true
+}

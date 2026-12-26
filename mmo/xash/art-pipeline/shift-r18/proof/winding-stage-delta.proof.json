@@ -1,0 +1,30 @@
+{
+  "status": "only two native corrected plate model packages + runtime exact hashes and inventories",
+  "changed": {
+    "shift-lab-manifest.json": [
+      "1517698fdf06d8d1464d7715d4c3a4c616829674b83739368f19f14e8f397060",
+      "f4a152e7c9931d954265de71f70f8b6b1fd41bd5fd37589f85407b2a9d802155"
+    ],
+    "hive-build-manifest.json": [
+      "5f64405d2e6bf38d6d25e907c90ef7a6df7abf26149860c7682f499241be51f7",
+      "7f18db0d4432be81bd35d72c14eb10f0535007c1c11b41b79cb73ad04371ea8b"
+    ],
+    "xash/runtime/hive.js": [
+      "1d6f6166d339e20eb5882e635dc9be6a759ff15a42153f0286272b62cf39d1ce",
+      "d9c009bea4d1da27bd59c46e96a98096a3318803acc70dd8112b1d769b50aa4b"
+    ],
+    "xash/shift/authority-kit/hive_r18_authority_plaza.mdl": [
+      "69daa3f253d5477257c9d8ae28ecc6bd1d39a9ce58ad3bc99ef1be5764b307db",
+      "53ca2f0d3d628da377d5ce8ad43c73695d1b0b73d5ff63995fad04f6064d68e9"
+    ],
+    "xash/shift/authority-kit/hive_r18_authority_registrar.mdl": [
+      "683c01860acd66c8e2f840ba86260b93fb02c500eea70b30a41664de57bd334f",
+      "4d152c6fd821ae159ab9c6a5a3149b55d4c25447eb5f96773f8f08946bc6219e"
+    ],
+    "xash/shift/authority-kit/manifest.json": [
+      "4009edbed058a2d8324ece4db00b93e24275c3f1780ccf6a112d93a562dea216",
+      "7fa14e331d190c5c5b8d2d2ad86dfe6aa089f1e9648dcf0b2a40b65ed228d271"
+    ]
+  },
+  "otherFilesExact": 546
+}

@@ -1,0 +1,2777 @@
+{
+  "status": "actual-r18-normal-entry-authority-axis-queue-service-legal-exact-restore",
+  "initialLoadMs": 36776,
+  "elapsedMs": 742837,
+  "routeOnly": true,
+  "normalUrl": "http://127.0.0.1:18889/xash/?shift-story=1&npc=1&art-pass=1&cast=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1&cinematic=1&tithe=1",
+  "nativeMapSha256": "93d65efab7282e2e7aa9ce1276efe03331b8b7366986349e55623da2a3a96ea3",
+  "nativeRequests": [
+    {
+      "path": "/xash/runtime/hive.js",
+      "status": 200,
+      "size": 1822555,
+      "sha256": "ab2958e912cf8b01b512fb28733a5eb7aba05a4c9a80bd3b84ceff48134acd12"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 13117,
+      "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "size": 5579640,
+      "sha256": "93d65efab7282e2e7aa9ce1276efe03331b8b7366986349e55623da2a3a96ea3"
+    },
+    {
+      "path": "/xash/shift/materials/R17_SEAT.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "4d2bc1e58094b26972191ff85f3403c4c12c5d15d32560f500f9e1a5af93aee9"
+    },
+    {
+      "path": "/xash/shift/materials/R17_SEAT_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "c1b4727e8592691ece6178c40c7938dc41e8bbb036087868532bbaab0a11d96e"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL_normal.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b"
+    },
+    {
+      "path": "/xash/shift/materials/R17_BENCH_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "d3f91e793cbe9828b4eabefde9a8c5a7d2dd0ca3d50ad1ceab043bf95138f86f"
+    },
+    {
+      "path": "/xash/shift/materials/R17_BENCH.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "7c6b5bf63e2fe1f4b7ead558fa0fdc144437884d62c2df9f352b85637099511e"
+    },
+    {
+      "path": "/xash/shift/materials/R17_QUEUE_normal.tga",
+      "status": 200,
+      "size": 1572908,
+      "sha256": "1d4b12f72a046f5fcaaca102fef3871fa9a84857531a640b19175525e901d90f"
+    },
+    {
+      "path": "/xash/shift/materials/R17_QUEUE.tga",
+      "status": 200,
+      "size": 1572908,
+      "sha256": "8d451f5c647145aad28fafd58e3fa61f6ef3fc263b1e23286f91ce2e13f673a0"
+    },
+    {
+      "path": "/xash/shift/materials/R18_MASON.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "d637461ceac234b0d5c3fec17b95b026165d52dd874f8b497d89f3cf00307c73"
+    },
+    {
+      "path": "/xash/shift/materials/R18_MASON_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "d48850b618894ab0f84cab9bcce454b25b90912e7532b1ef7464ca509b71eac8"
+    },
+    {
+      "path": "/xash/shift/materials/R17_BRASS_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "e4d22494b5fdf9577a1db69e2ca43b5538eb3ad850e1a0ed12af5b1d6a4f71b5"
+    },
+    {
+      "path": "/xash/shift/materials/R17_BRASS.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "b1f3e818209dea339e75ab8a2a29d2a66d4c0acaa6698441adb6930517507d70"
+    },
+    {
+      "path": "/xash/shift/materials/R18_VAULT.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "946222941b3784857a9f56b4cea6e12357bcdf5a56f862e3d3fc8071b15a865f"
+    },
+    {
+      "path": "/xash/shift/materials/R18_VAULT_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "21f215ef9e0e3477427236f11e9744a657c76fcf5bdfb9b63c3249b39605acdb"
+    },
+    {
+      "path": "/xash/shift/materials/R18_GRATE.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "1b865b46fe29d927eca46c5e06538a0025b400e3b8eedd3231befc4e9704bd44"
+    },
+    {
+      "path": "/xash/shift/materials/R18_GRATE_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "2d9e355fdbe757b86ef64ba72004056a87e867a8ee503f030842abd4d06eb8b2"
+    },
+    {
+      "path": "/xash/shift/materials/R18_FLOOR.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "669662b88d7bb98f01be3177c632498b78f06f90087ebcef03a2d424c332da3d"
+    },
+    {
+      "path": "/xash/shift/materials/R18_STEEL.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "4fc325a2ce433608c070a0b786d42ca0df765e653380d9b39302b64f9e29345a"
+    },
+    {
+      "path": "/xash/shift/materials/R18_FLOOR_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "32998c6f76db9bce3663978887796e114d95990dbe3bc354575d852f85cec4f5"
+    },
+    {
+      "path": "/xash/shift/materials/R18_STEEL_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "fcf99ff27e5cae3e4c35d84fcc7365ac7c6a0b647d283628956f63e6be3409d9"
+    },
+    {
+      "path": "/xash/shift/materials/R18_IRON.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "3b889e0c9f6a6fb0b7e371632ad55bd946dbb3baa7a6c81a85b4058887bf0434"
+    },
+    {
+      "path": "/xash/shift/materials/R18_RIB.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "db12320eef81dcbef9b6f8b660c221026ecac86b0d85be384f80569b60755772"
+    },
+    {
+      "path": "/xash/shift/materials/R18_RIB_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "9dd01bfe0618aa07b193e663fc40fe35313165b28a9f229d0989a4ff546ac32e"
+    },
+    {
+      "path": "/xash/shift/materials/R18_IRON_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "877fe96eb36da6cd141e7a1bfff80151c3d635f3578d6193a47f165aaaf90505"
+    },
+    {
+      "path": "/xash/shift/materials/R18_BRASS.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "c5cd5ec46d45dff6c6c0f83b785d8d7f6071188f710bc4555b6e94dc41a713ce"
+    },
+    {
+      "path": "/xash/shift/materials/R18_BRASS_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "c1a4b86f5f1fe7483c7b607bf2750abae0115b73aefd6b758dab3d1d5d7c0009"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_A.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "eee385bbf848eae69d52d0fb2cda05f41e1b47d2b244e419d6f28592420a3aa8"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_A_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "7c2aac6fa2c4dd43a95069788914bd1f32d82a70d0771796aba90aa146834be4"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_B.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "4c0cdc0411f4dd47ebed7da72b66f13db2308ce7363e008e853cecf5257e46f1"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_C.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "b63055f549a697e8035e2fb051e5de50fd68bda288f1219db7a55fc898bfe25a"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_C_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "d9a28c48035cd84c484b9b8a2d342bfd0e3b3f95027d93d49104042438c80f40"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_B_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "542ef02eff72ae076b8b00a2522709aac158ede1bf6a59bc7bacdf3ad4f61516"
+    },
+    {
+      "path": "/xash/shift/hero/manifest.json",
+      "status": 200,
+      "size": 1914,
+      "sha256": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_clerk.mdl",
+      "status": 200,
+      "size": 473004,
+      "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_archive.mdl",
+      "status": 200,
+      "size": 115456,
+      "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+    },
+    {
+      "path": "/xash/shift/service-kit/manifest.json",
+      "status": 200,
+      "size": 1430,
+      "sha256": "d733d335b1d97dd202a3fc928f795219c5d95317bec2912e7f4982792c760e7e"
+    },
+    {
+      "path": "/xash/shift/authority-kit/manifest.json",
+      "status": 200,
+      "size": 1420,
+      "sha256": "679f863f47d6aa7e3278f4dbcb4ad5df78be7d3b35ed71f7102337f11f50ac5a"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+      "status": 200,
+      "size": 1305088,
+      "sha256": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e"
+    },
+    {
+      "path": "/xash/shift/authority-kit/hive_r18_authority_plaza.mdl",
+      "status": 200,
+      "size": 784964,
+      "sha256": "4626427389ac3df8975a1287a362ade70760e4aa1eed2b349cabad95c966036e"
+    },
+    {
+      "path": "/xash/shift/authority-kit/hive_r18_authority_entry.mdl",
+      "status": 200,
+      "size": 765984,
+      "sha256": "ba2095090e91f44409cb9003c2dc76b03ca29e14843cafdf30895cb60c240c76"
+    },
+    {
+      "path": "/xash/shift/authority-kit/hive_r18_authority_registrar.mdl",
+      "status": 200,
+      "size": 818544,
+      "sha256": "a0037ef527cce0b1d2caf833f517776e7400b95848f96fba3c82d620df932f55"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+      "status": 200,
+      "size": 1192892,
+      "sha256": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+      "status": 200,
+      "size": 1335304,
+      "sha256": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 13117,
+      "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+    },
+    {
+      "path": "/xash/shift/cast/a_8802dd3c9df9934582a4.mdl",
+      "status": 200,
+      "size": 1534724,
+      "sha256": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1"
+    },
+    {
+      "path": "/xash/shift/cast/a_2177b603a38f20f9e72f.mdl",
+      "status": 200,
+      "size": 1442464,
+      "sha256": "2177b603a38f20f9e72fa2d137601213e2ba343e28dca7a0708f8e3c1d1cbe49"
+    },
+    {
+      "path": "/xash/shift/cast/a_8ae9938b46a272ef6170.mdl",
+      "status": 200,
+      "size": 1202128,
+      "sha256": "8ae9938b46a272ef617076fb7fe2620c9c6742ade5f6c324ce6a3ebdb7197d57"
+    },
+    {
+      "path": "/xash/runtime/hive.js",
+      "status": 200,
+      "size": 1822555,
+      "sha256": "ab2958e912cf8b01b512fb28733a5eb7aba05a4c9a80bd3b84ceff48134acd12"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 13117,
+      "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+    },
+    {
+      "path": "/xash/shift/hive_shift_vii_art.bsp",
+      "status": 200,
+      "size": 5579640,
+      "sha256": "93d65efab7282e2e7aa9ce1276efe03331b8b7366986349e55623da2a3a96ea3"
+    },
+    {
+      "path": "/xash/shift/materials/R17_SEAT.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "4d2bc1e58094b26972191ff85f3403c4c12c5d15d32560f500f9e1a5af93aee9"
+    },
+    {
+      "path": "/xash/shift/materials/R17_SEAT_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "c1b4727e8592691ece6178c40c7938dc41e8bbb036087868532bbaab0a11d96e"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f"
+    },
+    {
+      "path": "/xash/shift/materials/R14_WALL_normal.tga",
+      "status": 200,
+      "size": 3145772,
+      "sha256": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b"
+    },
+    {
+      "path": "/xash/shift/materials/R17_BENCH.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "7c6b5bf63e2fe1f4b7ead558fa0fdc144437884d62c2df9f352b85637099511e"
+    },
+    {
+      "path": "/xash/shift/materials/R17_QUEUE.tga",
+      "status": 200,
+      "size": 1572908,
+      "sha256": "8d451f5c647145aad28fafd58e3fa61f6ef3fc263b1e23286f91ce2e13f673a0"
+    },
+    {
+      "path": "/xash/shift/materials/R17_BENCH_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "d3f91e793cbe9828b4eabefde9a8c5a7d2dd0ca3d50ad1ceab043bf95138f86f"
+    },
+    {
+      "path": "/xash/shift/materials/R17_QUEUE_normal.tga",
+      "status": 200,
+      "size": 1572908,
+      "sha256": "1d4b12f72a046f5fcaaca102fef3871fa9a84857531a640b19175525e901d90f"
+    },
+    {
+      "path": "/xash/shift/materials/R17_BRASS.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "b1f3e818209dea339e75ab8a2a29d2a66d4c0acaa6698441adb6930517507d70"
+    },
+    {
+      "path": "/xash/shift/materials/R17_BRASS_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "e4d22494b5fdf9577a1db69e2ca43b5538eb3ad850e1a0ed12af5b1d6a4f71b5"
+    },
+    {
+      "path": "/xash/shift/materials/R18_MASON_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "d48850b618894ab0f84cab9bcce454b25b90912e7532b1ef7464ca509b71eac8"
+    },
+    {
+      "path": "/xash/shift/materials/R18_MASON.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "d637461ceac234b0d5c3fec17b95b026165d52dd874f8b497d89f3cf00307c73"
+    },
+    {
+      "path": "/xash/shift/materials/R18_VAULT.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "946222941b3784857a9f56b4cea6e12357bcdf5a56f862e3d3fc8071b15a865f"
+    },
+    {
+      "path": "/xash/shift/materials/R18_VAULT_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "21f215ef9e0e3477427236f11e9744a657c76fcf5bdfb9b63c3249b39605acdb"
+    },
+    {
+      "path": "/xash/shift/materials/R18_GRATE.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "1b865b46fe29d927eca46c5e06538a0025b400e3b8eedd3231befc4e9704bd44"
+    },
+    {
+      "path": "/xash/shift/materials/R18_GRATE_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "2d9e355fdbe757b86ef64ba72004056a87e867a8ee503f030842abd4d06eb8b2"
+    },
+    {
+      "path": "/xash/shift/materials/R18_FLOOR.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "669662b88d7bb98f01be3177c632498b78f06f90087ebcef03a2d424c332da3d"
+    },
+    {
+      "path": "/xash/shift/materials/R18_STEEL.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "4fc325a2ce433608c070a0b786d42ca0df765e653380d9b39302b64f9e29345a"
+    },
+    {
+      "path": "/xash/shift/materials/R18_FLOOR_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "32998c6f76db9bce3663978887796e114d95990dbe3bc354575d852f85cec4f5"
+    },
+    {
+      "path": "/xash/shift/materials/R18_STEEL_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "fcf99ff27e5cae3e4c35d84fcc7365ac7c6a0b647d283628956f63e6be3409d9"
+    },
+    {
+      "path": "/xash/shift/materials/R18_IRON.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "3b889e0c9f6a6fb0b7e371632ad55bd946dbb3baa7a6c81a85b4058887bf0434"
+    },
+    {
+      "path": "/xash/shift/materials/R18_IRON_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "877fe96eb36da6cd141e7a1bfff80151c3d635f3578d6193a47f165aaaf90505"
+    },
+    {
+      "path": "/xash/shift/materials/R18_RIB_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "9dd01bfe0618aa07b193e663fc40fe35313165b28a9f229d0989a4ff546ac32e"
+    },
+    {
+      "path": "/xash/shift/materials/R18_RIB.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "db12320eef81dcbef9b6f8b660c221026ecac86b0d85be384f80569b60755772"
+    },
+    {
+      "path": "/xash/shift/materials/R18_BRASS.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "c5cd5ec46d45dff6c6c0f83b785d8d7f6071188f710bc4555b6e94dc41a713ce"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_A_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "7c2aac6fa2c4dd43a95069788914bd1f32d82a70d0771796aba90aa146834be4"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_A.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "eee385bbf848eae69d52d0fb2cda05f41e1b47d2b244e419d6f28592420a3aa8"
+    },
+    {
+      "path": "/xash/shift/materials/R18_BRASS_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "c1a4b86f5f1fe7483c7b607bf2750abae0115b73aefd6b758dab3d1d5d7c0009"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_B.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "4c0cdc0411f4dd47ebed7da72b66f13db2308ce7363e008e853cecf5257e46f1"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_C.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "b63055f549a697e8035e2fb051e5de50fd68bda288f1219db7a55fc898bfe25a"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_B_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "542ef02eff72ae076b8b00a2522709aac158ede1bf6a59bc7bacdf3ad4f61516"
+    },
+    {
+      "path": "/xash/shift/materials/R18_LANCET_C_normal.tga",
+      "status": 200,
+      "size": 786476,
+      "sha256": "d9a28c48035cd84c484b9b8a2d342bfd0e3b3f95027d93d49104042438c80f40"
+    },
+    {
+      "path": "/xash/shift/hero/manifest.json",
+      "status": 200,
+      "size": 1914,
+      "sha256": "f893c6e75e06876aafec3dd618256cce601e69c4fbb3fd4da4c96bbeaf8201a9"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_archive.mdl",
+      "status": 200,
+      "size": 115456,
+      "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c"
+    },
+    {
+      "path": "/xash/shift/hero/shift_hero_clerk.mdl",
+      "status": 200,
+      "size": 473004,
+      "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560"
+    },
+    {
+      "path": "/xash/shift/authority-kit/manifest.json",
+      "status": 200,
+      "size": 1420,
+      "sha256": "679f863f47d6aa7e3278f4dbcb4ad5df78be7d3b35ed71f7102337f11f50ac5a"
+    },
+    {
+      "path": "/xash/shift/service-kit/manifest.json",
+      "status": 200,
+      "size": 1430,
+      "sha256": "d733d335b1d97dd202a3fc928f795219c5d95317bec2912e7f4982792c760e7e"
+    },
+    {
+      "path": "/xash/shift/authority-kit/hive_r18_authority_entry.mdl",
+      "status": 200,
+      "size": 765984,
+      "sha256": "ba2095090e91f44409cb9003c2dc76b03ca29e14843cafdf30895cb60c240c76"
+    },
+    {
+      "path": "/xash/shift/authority-kit/hive_r18_authority_plaza.mdl",
+      "status": 200,
+      "size": 784964,
+      "sha256": "4626427389ac3df8975a1287a362ade70760e4aa1eed2b349cabad95c966036e"
+    },
+    {
+      "path": "/xash/shift/authority-kit/hive_r18_authority_registrar.mdl",
+      "status": 200,
+      "size": 818544,
+      "sha256": "a0037ef527cce0b1d2caf833f517776e7400b95848f96fba3c82d620df932f55"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+      "status": 200,
+      "size": 1192892,
+      "sha256": "ae4d2555e837a1f30e610d1d2b82281d6ccc9a5fa1b41d7d6c82bf4a7af9d3fb"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+      "status": 200,
+      "size": 1335304,
+      "sha256": "43a1cbd1c6b05ac2b6a4849193d1eba174c2d152b233c807ed1ea69d6f3d9c85"
+    },
+    {
+      "path": "/xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+      "status": 200,
+      "size": 1305088,
+      "sha256": "4bd6f787fbb02858cc400ab457af58e5a6e1cc6e2c806006b2c28872bb7e9a1e"
+    },
+    {
+      "path": "/xash/shift/cast/manifest.json",
+      "status": 200,
+      "size": 13117,
+      "sha256": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05"
+    },
+    {
+      "path": "/xash/shift/cast/a_8802dd3c9df9934582a4.mdl",
+      "status": 200,
+      "size": 1534724,
+      "sha256": "8802dd3c9df9934582a4a33219e18f7f41f3fa56f17bd8171e27efde977ff3b1"
+    },
+    {
+      "path": "/xash/shift/cast/a_2177b603a38f20f9e72f.mdl",
+      "status": 200,
+      "size": 1442464,
+      "sha256": "2177b603a38f20f9e72fa2d137601213e2ba343e28dca7a0708f8e3c1d1cbe49"
+    },
+    {
+      "path": "/xash/shift/cast/a_8ae9938b46a272ef6170.mdl",
+      "status": 200,
+      "size": 1202128,
+      "sha256": "8ae9938b46a272ef617076fb7fe2620c9c6742ade5f6c324ce6a3ebdb7197d57"
+    }
+  ],
+  "nativeMotion": [
+    {
+      "kind": "actual-authority-queue-jump-crouch",
+      "ground": [
+        -108.88,
+        -264.72,
+        36.03,
+        0,
+        185.11,
+        28,
+        1
+      ],
+      "jump": [
+        [
+          -108.88,
+          -264.72,
+          68.56,
+          0,
+          185.11,
+          28,
+          0
+        ],
+        [
+          -108.88,
+          -264.72,
+          80.91,
+          0,
+          185.11,
+          28,
+          0
+        ],
+        [
+          -108.88,
+          -264.72,
+          80.91,
+          0,
+          185.11,
+          28,
+          0
+        ],
+        [
+          -108.88,
+          -264.72,
+          72.66,
+          0,
+          185.11,
+          28,
+          0
+        ],
+        [
+          -108.88,
+          -264.72,
+          36.03,
+          0,
+          185.11,
+          28,
+          1
+        ],
+        [
+          -108.88,
+          -264.72,
+          36.03,
+          0,
+          185.11,
+          28,
+          1
+        ],
+        [
+          -108.88,
+          -264.72,
+          36.03,
+          0,
+          185.11,
+          28,
+          1
+        ],
+        [
+          -108.88,
+          -264.72,
+          36.03,
+          0,
+          185.11,
+          28,
+          1
+        ]
+      ],
+      "landed": [
+        -108.88,
+        -264.72,
+        36.03,
+        0,
+        185.11,
+        28,
+        1
+      ],
+      "duck": [
+        -108.88,
+        -264.72,
+        18.03,
+        0,
+        185.11,
+        12,
+        1
+      ],
+      "rise": [
+        -108.88,
+        -264.72,
+        36.03,
+        0,
+        185.11,
+        28,
+        1
+      ]
+    },
+    {
+      "kind": "actual-opening",
+      "x": 0,
+      "z": 9.4,
+      "toX": 11.5,
+      "pose": [
+        487.75,
+        -287.88,
+        36.03,
+        0,
+        9.66,
+        28,
+        1
+      ]
+    },
+    {
+      "kind": "actual-service-jump-crouch",
+      "ground": [
+        425.84,
+        -102.09,
+        36.03,
+        0,
+        80.64,
+        28,
+        1
+      ],
+      "jump": [
+        [
+          425.84,
+          -102.09,
+          80.62,
+          0,
+          80.64,
+          28,
+          0
+        ],
+        [
+          425.84,
+          -102.09,
+          49.31,
+          0,
+          80.64,
+          28,
+          0
+        ],
+        [
+          425.84,
+          -102.09,
+          36.03,
+          0,
+          80.64,
+          28,
+          1
+        ],
+        [
+          425.84,
+          -102.09,
+          36.03,
+          0,
+          80.64,
+          28,
+          1
+        ],
+        [
+          425.84,
+          -102.09,
+          36.03,
+          0,
+          80.64,
+          28,
+          1
+        ],
+        [
+          425.84,
+          -102.09,
+          36.03,
+          0,
+          80.64,
+          28,
+          1
+        ],
+        [
+          425.84,
+          -102.09,
+          36.03,
+          0,
+          80.64,
+          28,
+          1
+        ],
+        [
+          425.84,
+          -102.09,
+          36.03,
+          0,
+          80.64,
+          28,
+          1
+        ]
+      ],
+      "lightStates": [
+        "service",
+        "service",
+        "service",
+        "service",
+        "service",
+        "service",
+        "service",
+        "service"
+      ],
+      "landed": [
+        425.84,
+        -102.09,
+        36.03,
+        0,
+        80.64,
+        28,
+        1
+      ],
+      "duck": [
+        425.84,
+        -102.09,
+        18.03,
+        0,
+        80.64,
+        12,
+        1
+      ],
+      "rise": [
+        425.84,
+        -102.09,
+        36.03,
+        0,
+        80.64,
+        28,
+        1
+      ]
+    },
+    {
+      "kind": "actual-opening",
+      "x": 9,
+      "z": -3.5,
+      "toX": 0,
+      "pose": [
+        -36.31,
+        118.22,
+        36.03,
+        0,
+        139.02,
+        28,
+        1
+      ]
+    }
+  ],
+  "nativeInitialLog": [
+    "  vec3 nm=normalize(texture(uHiveNormal,vTexCoord0).xyz*2.0-1.0);",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_ARCHIVE_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_BRASS_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_COOL_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_FABRIC_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_FLOOR_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_GRATE_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_IRON_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_LIGHT_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MARBLE_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MARK_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MEDIEVAL_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MOSAIC_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_PAINT_normal.tga",
+    "[13:05:11] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_RAIL_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_RIB_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_SERVICE_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_STEEL_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_STONE_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R14_WALL_normal.tga",
+    "[13:05:12] Looking for maps/hive_shift_vii_art.bsp:R14_WALL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R14_WALL.tga)",
+    "[13:05:12] Looking for maps/hive_shift_vii_art.bsp:R14_WALL_luma tex replacement...MISS (not found)",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R17_SEAT_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R17_BENCH_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R17_QUEUE_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R17_BRASS_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_BRASS_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_FLOOR_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_GRATE_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_IRON_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_LANCET_A_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_LANCET_B_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_LANCET_C_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_MASON_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_RIB_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_STEEL_normal.tga",
+    "[13:05:12] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_VAULT_normal.tga",
+    "[13:05:20] loading models/hive/hive_r14_service_wall_bays.mdl",
+    "[13:05:20] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_0.tga)",
+    "[13:05:20] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_1.tga)",
+    "[13:05:20] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_2.tga)",
+    "[13:05:20] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_3.tga)",
+    "[13:05:20] HIVE_ACTOR_LOADED models/hive/hive_r14_service_wall_bays.mdl",
+    "[13:05:20] loading models/hive/hive_r14_service_signal_gantry.mdl",
+    "[13:05:20] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_0.tga)",
+    "[13:05:20] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_1.tga)",
+    "[13:05:20] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_2.tga)",
+    "[13:05:20] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_3.tga)",
+    "[13:05:20] HIVE_ACTOR_LOADED models/hive/hive_r14_service_signal_gantry.mdl",
+    "[13:05:20] loading models/hive/hive_r14_service_arch_spans.mdl",
+    "[13:05:20] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_0.tga)",
+    "[13:05:20] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_1.tga)",
+    "[13:05:20] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_2.tga)",
+    "[13:05:20] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_3.tga)",
+    "[13:05:20] HIVE_ACTOR_LOADED models/hive/hive_r14_service_arch_spans.mdl"
+  ],
+  "stations": [
+    {
+      "label": "normal-first-person-spawn",
+      "pose": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "elapsedMs": 36776,
+      "videoSeconds": 50.61,
+      "gameTime": 6.5,
+      "events": 0
+    },
+    {
+      "label": "entry-to-plaza",
+      "pose": [
+        0,
+        -654,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "lookAt": [
+        0,
+        2
+      ],
+      "events": 0,
+      "gameTime": 18.75,
+      "videoSeconds": 77.945,
+      "elapsedMs": 77861
+    },
+    {
+      "label": "plaza-wide-registration",
+      "pose": [
+        0,
+        -354,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "lookAt": [
+        0,
+        2
+      ],
+      "events": 0,
+      "gameTime": 31.75,
+      "videoSeconds": 101.2,
+      "elapsedMs": 101116
+    },
+    {
+      "label": "authority-queue-approach",
+      "pose": [
+        -108.88,
+        -264.72,
+        36.03,
+        0,
+        185.11,
+        28,
+        1
+      ],
+      "lookAt": [
+        -5.2,
+        7.1
+      ],
+      "events": 0,
+      "gameTime": 57.22,
+      "videoSeconds": 139.533,
+      "elapsedMs": 139449
+    },
+    {
+      "label": "plaza-right-junction",
+      "pose": [
+        -13.5,
+        -331.47,
+        36.03,
+        0,
+        9.66,
+        28,
+        1
+      ],
+      "lookAt": [
+        11.5,
+        9.4
+      ],
+      "events": 1,
+      "gameTime": 142.35,
+      "videoSeconds": 247.007,
+      "elapsedMs": 246923
+    },
+    {
+      "label": "service-gallery-long-axis",
+      "pose": [
+        409.75,
+        -317.88,
+        36.03,
+        0,
+        80.64,
+        28,
+        1
+      ],
+      "lookAt": [
+        14,
+        -3.9
+      ],
+      "events": 1,
+      "gameTime": 165.56,
+      "videoSeconds": 273.564,
+      "elapsedMs": 273480
+    },
+    {
+      "label": "service-gallery-mid",
+      "pose": [
+        425.84,
+        -102.09,
+        36.03,
+        0,
+        80.64,
+        28,
+        1
+      ],
+      "lookAt": [
+        14,
+        -3.9
+      ],
+      "events": 2,
+      "gameTime": 211.09,
+      "videoSeconds": 328.894,
+      "elapsedMs": 328810
+    },
+    {
+      "label": "service-return",
+      "pose": [
+        410.84,
+        -2.12,
+        36.03,
+        0,
+        139.02,
+        28,
+        1
+      ],
+      "lookAt": [
+        7.2,
+        -3.5
+      ],
+      "events": 4,
+      "gameTime": 284.76,
+      "videoSeconds": 421.34,
+      "elapsedMs": 421256
+    }
+  ],
+  "uiViews": [
+    {
+      "label": "dialogue-clerk-accept",
+      "actualPose": [
+        51.44,
+        -399.97,
+        36.03,
+        0,
+        185.11,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        430.8125,
+        225.0625,
+        706,
+        466
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 239,
+      "actorHud": "Регистратор",
+      "focused": "Получить временный наряд"
+    },
+    {
+      "label": "dialogue-engineer-service-access",
+      "actualPose": [
+        400.25,
+        -321.44,
+        36.03,
+        0,
+        80.64,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        430.8125,
+        242.609375,
+        706,
+        466
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 221,
+      "actorHud": "Рем",
+      "focused": "Запросить доступ к панели"
+    },
+    {
+      "label": "actual-panel-controls-before",
+      "actualPose": [
+        502.78,
+        117.5,
+        36.03,
+        0,
+        80.64,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        12,
+        12,
+        324,
+        464.71875
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        154.15625
+      ],
+      "dialogHeight": 451,
+      "actorHud": "Сигнальный узел",
+      "focused": "A · сектор IV"
+    },
+    {
+      "label": "dialogue-clerk-legal",
+      "actualPose": [
+        9,
+        -154.84,
+        36.03,
+        0,
+        139.02,
+        28,
+        1
+      ],
+      "viewport": [
+        720,
+        480
+      ],
+      "dialog": [
+        430.8125,
+        242.609375,
+        706,
+        466
+      ],
+      "hud": [
+        24,
+        68,
+        364,
+        176.234375
+      ],
+      "dialogHeight": 221,
+      "actorHud": "Регистратор",
+      "focused": "Подать личный наряд"
+    }
+  ],
+  "scenes": [
+    {
+      "kind": "legal",
+      "mode": "complete",
+      "initial": "playing",
+      "before": [
+        9,
+        -154.84,
+        36.03,
+        0,
+        139.02,
+        28,
+        1
+      ],
+      "after": [
+        9,
+        -154.84,
+        36.03,
+        0,
+        139.02,
+        28,
+        1
+      ],
+      "events": 5,
+      "scope": "map integration natural completion; independent baseline skip/input-lock not retested"
+    },
+    {
+      "kind": "ration",
+      "mode": "complete",
+      "initial": "playing",
+      "before": [
+        -149.62,
+        484.44,
+        36.03,
+        0,
+        85.87,
+        28,
+        1
+      ],
+      "after": [
+        -149.62,
+        484.44,
+        36.03,
+        0,
+        85.87,
+        28,
+        1
+      ],
+      "events": 6,
+      "scope": "map integration natural completion; independent baseline skip/input-lock not retested"
+    }
+  ],
+  "speechWitness": [
+    {
+      "id": "clerk",
+      "action": "accept",
+      "label": "first",
+      "opening": {
+        "ms": 176407.09999999404,
+        "mode": "waiting-turn",
+        "sequence": 13,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 2.780402367888657,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0,
+          "turn": {
+            "phase": 0.5864883770257725,
+            "direction": 1
+          }
+        }
+      },
+      "begin": {
+        "ms": 177429.19999998808,
+        "mode": "single-captured-gesture",
+        "sequence": 11,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 3.2919759094776073,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "settled": {
+        "ms": 180591,
+        "mode": "listening",
+        "sequence": 0,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": null,
+          "x": 0,
+          "y": 0,
+          "z": 2,
+          "yaw": 3.2919759094776073,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        },
+        "explicitFinalRead": true
+      },
+      "samples": [
+        {
+          "ms": 175260.19999998808,
+          "mode": "scheduled",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 1.5707963267948966,
+            "state": "work",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 175641.39999999106,
+          "mode": "waiting-turn",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 1.6358044776364797,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.14189692660063935,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 175850.69999998808,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 1.7967347472897743,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.2648931825780802,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 176059.5,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.1096980569978454,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.37841072385859165,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 176234.19999998808,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.5221480888078798,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.5013502210653888,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 176407.09999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 2.780402367888657,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.5864883770257725,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 176545.89999999106,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.009878138400852,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.6811052476830689,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 176617.89999999106,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.009878138400852,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.6811052476830689,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 176772.79999999702,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.1262415669240333,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.7662434036434524,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 176942.19999998808,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2051848630855906,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.851381559603836,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 177026.29999999702,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2692724124779833,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.9459416714905055,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 177104.79999999702,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2692724124779833,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.9459416714905055,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 177258.89999999106,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 1,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 177429.19999998808,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 177600.59999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 177883.69999998808,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 179352.39999999106,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 179965.89999999106,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 180065.69999998808,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 180322.29999999702,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 180401.09999999404,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 180590.59999999404,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 180591,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": null,
+            "x": 0,
+            "y": 0,
+            "z": 2,
+            "yaw": 3.2919759094776073,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "clerk",
+      "action": "accept",
+      "label": "reopen",
+      "opening": {
+        "ms": 211220.39999999106,
+        "mode": "waiting-turn",
+        "sequence": 13,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": "plaza",
+          "x": 0,
+          "y": 0,
+          "z": 11.040200000000056,
+          "yaw": 2.1638036433906955,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0,
+          "turn": {
+            "phase": 0.41727004918343974,
+            "direction": 1
+          }
+        }
+      },
+      "begin": {
+        "ms": 212346.59999999404,
+        "mode": "single-captured-gesture",
+        "sequence": 11,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": "plaza",
+          "x": 0,
+          "y": 0,
+          "z": 11.040200000000056,
+          "yaw": 3.092588372041851,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "settled": {
+        "ms": 216380.29999999702,
+        "mode": "listening",
+        "sequence": 0,
+        "actor": {
+          "id": "clerk",
+          "node": "clerk",
+          "next": "plaza",
+          "x": 0,
+          "y": 0,
+          "z": 11.040200000000056,
+          "yaw": 3.092588372041851,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        },
+        "explicitFinalRead": true
+      },
+      "samples": [
+        {
+          "ms": 210556.19999998808,
+          "mode": "scheduled",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 1.5707963267948966,
+            "state": "wait-safe",
+            "sequence": 0,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 210786.89999999106,
+          "mode": "waiting-turn",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 1.6332722263745607,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.14983204535296082,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 210900.09999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 1.7385897504256382,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.24606093823387648,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 211028.29999999702,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 1.9162634018778621,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.331697591404751,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 211154.69999998808,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 2.1638036433906955,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.41727004918343974,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 211220.39999999106,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 2.1638036433906955,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.41727004918343974,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 211352,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 2.5045994426688396,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.5350043984453667,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 211498.5,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 2.720021065147173,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.6205768562240555,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 211636.29999999702,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 2.720021065147173,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.6205768562240555,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 211843.59999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 2.9399899984512805,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.7596882710826036,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 211927.19999998808,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.0411756237563115,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.8880790554467388,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 212124.5,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 1,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 212197.59999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 1,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 212346.59999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 212571.5,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 212844.39999999106,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 213999.59999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 214890.89999999106,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 215951.5,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 216050.19999998808,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 216251.29999999702,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 216380.29999999702,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "clerk",
+            "node": "clerk",
+            "next": "plaza",
+            "x": 0,
+            "y": 0,
+            "z": 11.040200000000056,
+            "yaw": 3.092588372041851,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "engineer",
+      "action": "service-access",
+      "label": "first",
+      "opening": {
+        "ms": 309089.09999999404,
+        "mode": "waiting-turn",
+        "sequence": 13,
+        "actor": {
+          "id": "engineer",
+          "node": "engineer",
+          "next": "east-wait",
+          "x": 11.5,
+          "y": 0,
+          "z": 8.395749999999971,
+          "yaw": 0.9491435990115344,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0,
+          "turn": {
+            "phase": 0,
+            "direction": -1
+          }
+        }
+      },
+      "begin": {
+        "ms": 309332.5,
+        "mode": "single-captured-gesture",
+        "sequence": 11,
+        "actor": {
+          "id": "engineer",
+          "node": "engineer",
+          "next": "east-wait",
+          "x": 11.5,
+          "y": 0,
+          "z": 8.395749999999971,
+          "yaw": 0.9491435990115344,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "settled": {
+        "ms": 311784.5,
+        "mode": "listening",
+        "sequence": 0,
+        "actor": {
+          "id": "engineer",
+          "node": "engineer",
+          "next": "east-wait",
+          "x": 11.5,
+          "y": 0,
+          "z": 8.395749999999971,
+          "yaw": 0.9491435990115344,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        },
+        "explicitFinalRead": true
+      },
+      "samples": [
+        {
+          "ms": 308364.09999999404,
+          "mode": "scheduled",
+          "sequence": 0,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 1.5707963267948966,
+            "state": "walk",
+            "sequence": 1,
+            "speed": 1.25
+          }
+        },
+        {
+          "ms": 308732,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 1.1993218010919433,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.4245747069265545,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 308908.799999997,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9979989725759598,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.2154004730386866,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 309089.09999999404,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0,
+              "direction": -1
+            }
+          }
+        },
+        {
+          "ms": 309332.5,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 309558.799999997,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 309778,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 309865.39999999106,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 310124.6999999881,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 310652.09999999404,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 311233.1999999881,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 311409.39999999106,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 311549.6999999881,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 311687.89999999106,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 311784.5,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "engineer",
+            "node": "engineer",
+            "next": "east-wait",
+            "x": 11.5,
+            "y": 0,
+            "z": 8.395749999999971,
+            "yaw": 0.9491435990115344,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        }
+      ]
+    }
+  ],
+  "gaitWitness": [],
+  "seatWitness": [],
+  "log": "e sprites/muzzleflash1.spr\n[13:17:04] Error: Could not load HUD sprite sprites/muzzleflash2.spr\n[13:17:04] Error: Could not load HUD sprite sprites/muzzleflash3.spr\n[13:17:04] Error: Could not load HUD sprite sprites/dot.spr\n[13:17:04] Error: Could not load HUD sprite sprites/animglow01.spr\n[13:17:04] Error: Could not load HUD sprite sprites/richo1.spr\n[13:17:04] Error: Could not load HUD sprite sprites/shellchrome.spr\n[13:17:04] Mobile_Init: initailized extended MobilityAPI ver. 2\n[13:17:04] CL: hull0, player_mins: -16 -16 -36, player_maxs: 16 16 36\n[13:17:04] CL: hull1, player_mins: -16 -16 -18, player_maxs: 16 16 18\n[13:17:04] CL: hull2, player_mins: 0 0 0, player_maxs: 0 0 0\n[13:17:04] Warning: TLS: 6 certificate(s) in 'cacert.pem' failed to parse\n[13:17:04] BouncePlayerShell\tRange player/pl_shell%d.wav [1; 3]\n[13:17:04] BounceWeaponShell\tRange weapons/sshell%d.wav [1; 3]\n[13:17:04] BounceConcrete  \tRange debris/concrete%d.wav [1; 3]\n[13:17:04] BounceGlass     \tRange debris/glass%d.wav [1; 4]\n[13:17:04] BounceMetal     \tRange debris/metal%d.wav [1; 6]\n[13:17:04] BounceFlesh     \tRange debris/flesh%d.wav [1; 7]\n[13:17:04] BounceWood      \tRange debris/wood%d.wav [1; 4]\n[13:17:04] Ricochet        \tRange weapons/ric%d.wav [1; 5]\n[13:17:04] Explode         \tRange weapons/explode%d.wav [3; 5]\n[13:17:04] PlayerWaterEnter\tList [player/pl_wade1.wav]\n[13:17:04] PlayerWaterExit \tList [player/pl_wade2.wav]\n[13:17:04] EntityWaterEnter\tRange player/pl_wade%d.wav [1; 4]\n[13:17:04] EntityWaterExit \tRange player/pl_wade%d.wav [1; 4]\n[13:17:04] execing valve.rc\n[13:17:04] execing default.cfg\n[13:17:04] execing config.cfg\n[13:17:04] couldn't exec config.cfg\n[13:17:04] Time to first frame: 0.649 seconds\n[13:17:04] Warning: SCR_RegisterTextures: failed to load loading image\n[13:17:04] SDL: [Error] That operation is not supported\n[13:17:04] 1.33 Mb alloced by server packet entities\n[13:17:04] Spawn Server: hive_shift_vii_art\n[13:17:04] loading maps/hive_shift_vii_art.bsp\n[13:17:04] Warning: FS_LoadImage: couldn't load \"alpha_sky\"\n[13:17:04] Warning: FS_LoadImage: couldn't load \"solid_sky\"\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_ARCHIVE_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_ARCHIVE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_ARCHIVE.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_ARCHIVE_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_BRASS_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_BRASS tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_BRASS.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_BRASS_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_COOL_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_COOL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_COOL.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_COOL_luma tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_COOL_luma.tga)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_FABRIC_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_FABRIC tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_FABRIC.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_FABRIC_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_FLOOR_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_FLOOR tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_FLOOR.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_FLOOR_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_GRATE_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_GRATE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_GRATE.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_GRATE_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_IRON_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_IRON tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_IRON.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_IRON_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_LIGHT_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_LIGHT tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_LIGHT.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_LIGHT_luma tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_LIGHT_luma.tga)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MARBLE_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_MARBLE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MARBLE.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_MARBLE_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MARK_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_MARK tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MARK.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_MARK_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MEDIEVAL_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_MEDIEVAL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MEDIEVAL.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_MEDIEVAL_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_MOSAIC_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_MOSAIC tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_MOSAIC.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_MOSAIC_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_PAINT_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_PAINT tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_PAINT.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_PAINT_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_RAIL_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_RAIL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_RAIL.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_RAIL_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_RIB_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_RIB tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_RIB.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_RIB_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_SERVICE_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_SERVICE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_SERVICE.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_SERVICE_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_STEEL_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_STEEL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_STEEL.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_STEEL_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/AT_STONE_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_STONE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/AT_STONE.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:AT_STONE_luma tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_1 tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_2 tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_3 tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_4 tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_5 tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_DOCK tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_ARC_HEAD tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_HALL_DUCT tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_HALL_FLOW tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_HALL_OATH tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_HALL_REC tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_INLAY tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_LINE tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_BOXA tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_BOXB tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_DOCK tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_DOOR tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_EXIT tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_HEAT tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_IN tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_LOWA tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_LOWB tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_RAT_OUT tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_SLIPS tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_STACK tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_SVC_DIAL tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_SVC_SIGN tex replacement...MISS (not found)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:VII_SVC_TAG tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R14_WALL_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R14_WALL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R14_WALL.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R14_WALL_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R17_SEAT_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R17_SEAT tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R17_SEAT.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R17_SEAT_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R17_BENCH_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R17_BENCH tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R17_BENCH.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R17_BENCH_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R17_QUEUE_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R17_QUEUE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R17_QUEUE.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R17_QUEUE_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R17_BRASS_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R17_BRASS tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R17_BRASS.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R17_BRASS_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_BRASS_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_BRASS tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_BRASS.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_BRASS_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_FLOOR_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_FLOOR tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_FLOOR.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_FLOOR_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_GRATE_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_GRATE tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_GRATE.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_GRATE_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_IRON_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_IRON tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_IRON.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_IRON_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_LANCET_A_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_LANCET_A tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_LANCET_A.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_LANCET_A_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_LANCET_B_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_LANCET_B tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_LANCET_B.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_LANCET_B_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_LANCET_C_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_LANCET_C tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_LANCET_C.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_LANCET_C_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_MASON_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_MASON tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_MASON.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_MASON_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_RIB_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_RIB tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_RIB.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_RIB_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_STEEL_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_STEEL tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_STEEL.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_STEEL_luma tex replacement...MISS (not found)\n[13:17:04] HIVE_NORMAL_LOADED materials/maps/hive_shift_vii_art.bsp/R18_VAULT_normal.tga\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_VAULT tex replacement...OK (materials/maps/hive_shift_vii_art.bsp/R18_VAULT.tga)\n[13:17:04] Looking for maps/hive_shift_vii_art.bsp:R18_VAULT_luma tex replacement...MISS (not found)\n[13:17:04] lighting: colored\n[13:17:04] execing maps/hive_shift_vii_art_load.cfg\n[13:17:04] \nGAME SKILL LEVEL:1\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_agrunt_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_agrunt_dmg_punch1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_apache_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_barney_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_bullsquid_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_bullsquid_dmg_bite1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_bullsquid_dmg_whip1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_bullsquid_dmg_spit1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_gargantua_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_gargantua_dmg_slash1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_gargantua_dmg_fire1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_gargantua_dmg_stomp1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_hassassin_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_headcrab_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_headcrab_dmg_bite1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_hgrunt_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_hgrunt_kick1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_hgrunt_pellets1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_hgrunt_gspeed1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_houndeye_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_houndeye_dmg_blast1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_islave_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_islave_dmg_claw1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_islave_dmg_clawrake1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_islave_dmg_zap1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_ichthyosaur_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_ichthyosaur_shake1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_leech_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_leech_dmg_bite1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_controller_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_controller_dmgzap1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_controller_speedball1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_controller_dmgball1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_nihilanth_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_nihilanth_zap1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_scientist_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_snark_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_snark_dmg_bite1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_snark_dmg_pop1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_zombie_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_zombie_dmg_one_slash1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_zombie_dmg_both_slash1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_turret_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_miniturret_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_sentry_health1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_crowbar1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_9mm_bullet1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_357_bullet1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_9mmAR_bullet1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_9mmAR_grenade1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_buckshot1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_xbow_bolt_client1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_xbow_bolt_monster1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_rpg1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_gauss1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_egon_narrow1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_egon_wide1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_hand_grenade1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_satchel1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_plr_tripmine1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_12mm_bullet1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_9mmAR_bullet1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_9mm_bullet1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_hornet_dmg1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_suitcharger1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_battery1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_healthcharger1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_healthkit1 **\n\n[13:17:04] \n\n** GetSkillCVar Got a zero for sk_scientist_heal1 **\n\n[13:17:04] loading models/player.mdl\n[13:17:04] Looking for models/player tex replacement...MISS (materials/models/player/atelier_0.tga)\n[13:17:04] Looking for models/player tex replacement...MISS (materials/models/player/atelier_1.tga)\n[13:17:04] Looking for models/player tex replacement...MISS (materials/models/player/atelier_2.tga)\n[13:17:04] Looking for models/player tex replacement...MISS (materials/models/player/atelier_3.tga)\n[13:17:04] Looking for models/player tex replacement...MISS (materials/models/player/atelier_4.tga)\n[13:17:04] Looking for models/player tex replacement...MISS (materials/models/player/atelier_5.tga)\n[13:17:04] Looking for models/player tex replacement...MISS (materials/models/player/atelier_6.tga)\n[13:17:04] Looking for models/player tex replacement...MISS (materials/models/player/atelier_7.tga)\nHIVE_ORIGINAL_BOOTSTRAP_NATIVE\n[13:17:04] \n0 entities inhibited\n[13:17:04] Executing bot.cfg\n[13:17:04] bot.cfg file not found\n[13:17:04] Game started\n[13:17:04] level loaded at 0.66 sec\n[13:17:04] execing spserver.cfg\n[13:17:04] couldn't exec spserver.cfg\n[13:17:04] Connected devices: mouse joy \n[13:17:04] Trying to connect with modern protocol\n[13:17:04] execing mainui.cfg\n[13:17:04] couldn't exec mainui.cfg\n[13:17:04] Localize_AddToDict( resource/gameui_english.txt ): couldn't open file. Some strings will not be localized!.\n[13:17:04] Localize_AddToDict( resource/mainui_english.txt ): couldn't open file. Some strings will not be localized!.\n[13:17:04] Localize_AddToDict( resource/valve_english.txt ): couldn't open file. Some strings will not be localized!.\n[13:17:04] Spooling demo header.\n[13:17:04] ucmd->new()\n[13:17:04] \nBUILD -1 SERVER (0 CRC)\nServer #1\n[13:17:04] Serverdata packet received.\n[13:17:04] Error: Could not load HUD sprite sprites/iplayer.spr\n[13:17:04] Error: Could not load HUD sprite sprites/iplayerblue.spr\n[13:17:04] Error: Could not load HUD sprite sprites/iplayerred.spr\n[13:17:04] Error: Could not load HUD sprite sprites/iplayerdead.spr\n[13:17:04] Error: Could not load HUD sprite sprites/tile.spr\n[13:17:04] Error: Could not load HUD sprite sprites/laserbeam.spr\n[13:17:04] Error: Could not load HUD sprite sprites/camera.spr\n[13:17:04] Error: Could not load HUD sprite sprites/crosshairs.spr\n[13:17:04] Lightstyle 0 (m), interp No\n[13:17:04] Lightstyle 1 (mmnmmommommnonmmonqnmmo), interp Yes\n[13:17:04] Lightstyle 2 (abcdefghijklmnopqrstuvwxyzyxwvutsrqponmlkjihgfedcba), interp Yes\n[13:17:04] Lightstyle 3 (mmmmmaaaaammmmmaaaaaabcdefgabcdefg), interp No\n[13:17:04] Lightstyle 4 (mamamamamama), interp No\n[13:17:04] Lightstyle 5 (jklmnopqrstuvwxyzyxwvutsrqponmlkj), interp Yes\n[13:17:04] Lightstyle 6 (nmonqnmomnmomomno), interp Yes\n[13:17:04] Lightstyle 7 (mmmaaaabcdefgmmmmaaaammmaamm), interp No\n[13:17:04] Lightstyle 8 (mmmaaammmaaammmabcdefaaaammmmabcdefmmmaaaa), interp No\n[13:17:04] Lightstyle 9 (aaaaaaaazzzzzzzz), interp No\n[13:17:04] Lightstyle 10 (mmamammmmammamamaaamammma), interp No\n[13:17:04] Lightstyle 11 (abcdefghijklmnopqrrqponmlkjihgfedcba), interp Yes\n[13:17:04] Lightstyle 12 (mmnnmmnnnmmnn), interp Yes\n[13:17:04] Lightstyle 63 (a), interp No\n[13:17:04] ucmd->sendres()\n[13:17:04] Verifying and downloading resources...\n[13:17:04] Setting up renderer...\n[13:17:04] Error: Could not load HUD sprite sprites/muzzleflash1.spr\n[13:17:04] Error: Could not load HUD sprite sprites/muzzleflash2.spr\n[13:17:04] Error: Could not load HUD sprite sprites/muzzleflash3.spr\n[13:17:04] Error: Could not load HUD sprite sprites/dot.spr\n[13:17:04] Error: Could not load HUD sprite sprites/animglow01.spr\n[13:17:04] Error: Could not load HUD sprite sprites/richo1.spr\n[13:17:04] Error: Could not load HUD sprite sprites/shellchrome.spr\n[13:17:04] SKY:  failed\n[13:17:04] ucmd->spawn()\n[13:17:04] CL_SignonReply: 1\n[13:17:04] 22 memory pools, totalling: 29.79 Mb\n[13:17:04] total allocated size: 30.72 Mb\n[13:17:04] ucmd->begin()\n[13:17:04] CL_SignonReply: 2\n[13:17:04] Signon network traffic:  3.532 Kb from server, 237 bytes to server\n[13:17:04] client connected at 0.15 sec\n[13:17:04] Firing: (game_playerspawn)\n[13:17:04] Couldn't open file overviews/hive_shift_vii_art.txt. Using default values for overiew mode.\n[13:17:04] Couldn't open file overviews/hive_shift_vii_art.txt. Using default values for overiew mode.\n[13:17:05] HIVE_CHAPTER_ENABLED\nHIVE_SHIFT_FX_MODE 1\nHIVE_RECONSTRUCTION_FX 1\n[13:17:05] HIVE_ARRIVAL_LOOK 0\nHIVE_CHAPTER_LIGHTS 4\n[13:17:05] loading sprites/hive/atrium_steam.spr\n[13:17:05] Looking for sprites/hive/atrium_steam tex replacement...MISS (materials/sprites/hive/atrium_steam/frame00.tga)\nHIVE_SHIFT_FX 4 4\nHIVE_RECONSTRUCTION_FOG 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:05] HIVE_NORMAL_SHADER_ACTIVE\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 7 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:10] HIVE_ARRIVAL_LOOK 0\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 11 2\n[13:17:10] loading models/hive/a_8802dd3c9df9934582a4.mdl\n[13:17:10] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/registrar_uniform.tga)\n[13:17:10] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/m005_body.tga)\n[13:17:10] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/m005_head.tga)\n[13:17:10] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/m005_opacity.tga)\n[13:17:10] Looking for models/hive/a_8802dd3c9df9934582a4 tex replacement...MISS (materials/models/hive/a_8802dd3c9df9934582a4/registrar_brass.tga)\n[13:17:10] HIVE_ACTOR_LOADED models/hive/a_8802dd3c9df9934582a4.mdl\nHIVE_ACTOR_CLOCK 0 0 70.66\n[13:17:10] loading models/hive/a_2177b603a38f20f9e72f.mdl\n[13:17:10] Looking for models/hive/a_2177b603a38f20f9e72f tex replacement...MISS (materials/models/hive/a_2177b603a38f20f9e72f/m103_tools.tga)\n[13:17:10] Looking for models/hive/a_2177b603a38f20f9e72f tex replacement...MISS (materials/models/hive/a_2177b603a38f20f9e72f/m103_body.tga)\n[13:17:10] Looking for models/hive/a_2177b603a38f20f9e72f tex replacement...MISS (materials/models/hive/a_2177b603a38f20f9e72f/m103_head.tga)\n[13:17:10] Looking for models/hive/a_2177b603a38f20f9e72f tex replacement...MISS (materials/models/hive/a_2177b603a38f20f9e72f/m103_helmet.tga)\n[13:17:10] HIVE_ACTOR_LOADED models/hive/a_2177b603a38f20f9e72f.mdl\nHIVE_ACTOR_CLOCK 1 0 231.68\n[13:17:10] loading models/hive/a_3960c1bb6eec088ec020.mdl\n[13:17:10] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_08.tga)\n[13:17:10] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_00.tga)\n[13:17:10] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_01.tga)\n[13:17:10] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_02.tga)\n[13:17:10] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_03.tga)\n[13:17:10] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_04.tga)\n[13:17:10] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_05.tga)\n[13:17:10] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_06.tga)\n[13:17:10] Looking for models/hive/a_3960c1bb6eec088ec020 tex replacement...MISS (materials/models/hive/a_3960c1bb6eec088ec020/atelier_mat_07.tga)\n[13:17:10] HIVE_ACTOR_LOADED models/hive/a_3960c1bb6eec088ec020.mdl\nHIVE_ACTOR_CLOCK 2 0 4.61\n[13:17:10] loading models/hive/a_672169c2f14a16993adb.mdl\n[13:17:10] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_opacity.tga)\n[13:17:10] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_body.tga)\n[13:17:10] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_head.tga)\n[13:17:10] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_mask.tga)\n[13:17:10] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_helmet.tga)\n[13:17:10] Looking for models/hive/a_672169c2f14a16993adb tex replacement...MISS (materials/models/hive/a_672169c2f14a16993adb/m135_flashlight.tga)\n[13:17:10] HIVE_ACTOR_LOADED models/hive/a_672169c2f14a16993adb.mdl\nHIVE_ACTOR_CLOCK 3 0 102.40\n[13:17:10] loading models/hive/a_a7defc0611ce007e6ec0.mdl\n[13:17:10] Looking for models/hive/a_a7defc0611ce007e6ec0 tex replacement...MISS (materials/models/hive/a_a7defc0611ce007e6ec0/m171_equipment.tga)\n[13:17:10] Looking for models/hive/a_a7defc0611ce007e6ec0 tex replacement...MISS (materials/models/hive/a_a7defc0611ce007e6ec0/m171_body.tga)\n[13:17:10] Looking for models/hive/a_a7defc0611ce007e6ec0 tex replacement...MISS (materials/models/hive/a_a7defc0611ce007e6ec0/m171_head.tga)\n[13:17:10] HIVE_ACTOR_LOADED models/hive/a_a7defc0611ce007e6ec0.mdl\nHIVE_ACTOR_CLOCK 4 0 7.17\n[13:17:10] loading models/hive/a_8ae9938b46a272ef6170.mdl\n[13:17:10] Looking for models/hive/a_8ae9938b46a272ef6170 tex replacement...MISS (materials/models/hive/a_8ae9938b46a272ef6170/resident_lamp_lens.tga)\n[13:17:10] Looking for models/hive/a_8ae9938b46a272ef6170 tex replacement...MISS (materials/models/hive/a_8ae9938b46a272ef6170/f101_body.tga)\n[13:17:11] Looking for models/hive/a_8ae9938b46a272ef6170 tex replacement...MISS (materials/models/hive/a_8ae9938b46a272ef6170/f101_head.tga)\n[13:17:11] Looking for models/hive/a_8ae9938b46a272ef6170 tex replacement...MISS (materials/models/hive/a_8ae9938b46a272ef6170/f101_helmet.tga)\n[13:17:11] Looking for models/hive/a_8ae9938b46a272ef6170 tex replacement...MISS (materials/models/hive/a_8ae9938b46a272ef6170/resident_lamp_housing.tga)\n[13:17:11] Looking for models/hive/a_8ae9938b46a272ef6170 tex replacement...MISS (materials/models/hive/a_8ae9938b46a272ef6170/resident_lamp_brass.tga)\n[13:17:11] HIVE_ACTOR_LOADED models/hive/a_8ae9938b46a272ef6170.mdl\nHIVE_ACTOR_CLOCK 5 0 218.37\n[13:17:11] loading models/hive/a_eb9c2f2c779574e1917d.mdl\n[13:17:11] Looking for models/hive/a_eb9c2f2c779574e1917d tex replacement...MISS (materials/models/hive/a_eb9c2f2c779574e1917d/f152_opacity.tga)\n[13:17:11] Looking for models/hive/a_eb9c2f2c779574e1917d tex replacement...MISS (materials/models/hive/a_eb9c2f2c779574e1917d/f152_body.tga)\n[13:17:11] Looking for models/hive/a_eb9c2f2c779574e1917d tex replacement...MISS (materials/models/hive/a_eb9c2f2c779574e1917d/f152_head.tga)\n[13:17:11] HIVE_ACTOR_LOADED models/hive/a_eb9c2f2c779574e1917d.mdl\nHIVE_ACTOR_CLOCK 6 0 210.43\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:11] Note: GL2_GetProg: Generating progs for 0x0037\n[13:17:11] Note: GL2_GetProg: Generated progs for 0x0037\nHIVE_SHIFT_SHAFTS 2\n[13:17:11] loading models/hive/shift_hero_clerk.mdl\n[13:17:11] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_0.tga)\n[13:17:11] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_1.tga)\n[13:17:11] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_2.tga)\n[13:17:11] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_3.tga)\n[13:17:11] Looking for models/hive/shift_hero_clerk tex replacement...MISS (materials/models/hive/shift_hero_clerk/worm_4.tga)\n[13:17:11] HIVE_ACTOR_LOADED models/hive/shift_hero_clerk.mdl\n[13:17:11] loading models/hive/shift_hero_panel.mdl\n[13:17:11] Looking for models/hive/shift_hero_panel tex replacement...MISS (materials/models/hive/shift_hero_panel/atelier_0.tga)\n[13:17:11] Looking for models/hive/shift_hero_panel tex replacement...MISS (materials/models/hive/shift_hero_panel/atelier_1.tga)\n[13:17:11] Looking for models/hive/shift_hero_panel tex replacement...MISS (materials/models/hive/shift_hero_panel/atelier_2.tga)\n[13:17:11] Looking for models/hive/shift_hero_panel tex replacement...MISS (materials/models/hive/shift_hero_panel/atelier_3.tga)\n[13:17:11] HIVE_ACTOR_LOADED models/hive/shift_hero_panel.mdl\n[13:17:11] loading models/hive/shift_hero_ration.mdl\n[13:17:11] Looking for models/hive/shift_hero_ration tex replacement...MISS (materials/models/hive/shift_hero_ration/atelier_0.tga)\n[13:17:11] Looking for models/hive/shift_hero_ration tex replacement...MISS (materials/models/hive/shift_hero_ration/atelier_1.tga)\n[13:17:11] Looking for models/hive/shift_hero_ration tex replacement...MISS (materials/models/hive/shift_hero_ration/atelier_2.tga)\n[13:17:11] Looking for models/hive/shift_hero_ration tex replacement...MISS (materials/models/hive/shift_hero_ration/atelier_3.tga)\n[13:17:11] HIVE_ACTOR_LOADED models/hive/shift_hero_ration.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:12] loading models/hive/shift_hero_regulation.mdl\n[13:17:12] Looking for models/hive/shift_hero_regulation tex replacement...MISS (materials/models/hive/shift_hero_regulation/atelier_0.tga)\n[13:17:12] Looking for models/hive/shift_hero_regulation tex replacement...MISS (materials/models/hive/shift_hero_regulation/atelier_1.tga)\n[13:17:12] Looking for models/hive/shift_hero_regulation tex replacement...MISS (materials/models/hive/shift_hero_regulation/atelier_2.tga)\n[13:17:12] Looking for models/hive/shift_hero_regulation tex replacement...MISS (materials/models/hive/shift_hero_regulation/atelier_3.tga)\n[13:17:12] HIVE_ACTOR_LOADED models/hive/shift_hero_regulation.mdl\n[13:17:12] loading models/hive/shift_hero_registry.mdl\n[13:17:12] Looking for models/hive/shift_hero_registry tex replacement...MISS (materials/models/hive/shift_hero_registry/atelier_0.tga)\n[13:17:12] Looking for models/hive/shift_hero_registry tex replacement...MISS (materials/models/hive/shift_hero_registry/atelier_1.tga)\n[13:17:12] Looking for models/hive/shift_hero_registry tex replacement...MISS (materials/models/hive/shift_hero_registry/atelier_2.tga)\n[13:17:12] Looking for models/hive/shift_hero_registry tex replacement...MISS (materials/models/hive/shift_hero_registry/atelier_3.tga)\n[13:17:12] HIVE_ACTOR_LOADED models/hive/shift_hero_registry.mdl\n[13:17:12] loading models/hive/shift_hero_archive.mdl\n[13:17:12] Looking for models/hive/shift_hero_archive tex replacement...MISS (materials/models/hive/shift_hero_archive/atelier_0.tga)\n[13:17:12] Looking for models/hive/shift_hero_archive tex replacement...MISS (materials/models/hive/shift_hero_archive/atelier_1.tga)\n[13:17:12] Looking for models/hive/shift_hero_archive tex replacement...MISS (materials/models/hive/shift_hero_archive/atelier_2.tga)\n[13:17:12] Looking for models/hive/shift_hero_archive tex replacement...MISS (materials/models/hive/shift_hero_archive/atelier_3.tga)\n[13:17:12] HIVE_ACTOR_LOADED models/hive/shift_hero_archive.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:13] loading models/hive/ph_gate.mdl\n[13:17:13] Looking for models/hive/ph_gate tex replacement...MISS (materials/models/hive/ph_gate/large_iron_gate.tga)\n[13:17:13] HIVE_ACTOR_LOADED models/hive/ph_gate.mdl\n[13:17:13] HIVE_ACTOR_LOADED models/hive/ph_gate.mdl\n[13:17:13] loading models/hive/hive_r18_authority_entry.mdl\n[13:17:13] Looking for models/hive/hive_r18_authority_entry tex replacement...MISS (materials/models/hive/hive_r18_authority_entry/worm_0.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_entry tex replacement...MISS (materials/models/hive/hive_r18_authority_entry/worm_1.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_entry tex replacement...MISS (materials/models/hive/hive_r18_authority_entry/worm_2.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_entry tex replacement...MISS (materials/models/hive/hive_r18_authority_entry/worm_3.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_entry tex replacement...MISS (materials/models/hive/hive_r18_authority_entry/worm_4.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_entry tex replacement...MISS (materials/models/hive/hive_r18_authority_entry/worm_5.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_entry tex replacement...MISS (materials/models/hive/hive_r18_authority_entry/worm_6.tga)\n[13:17:13] HIVE_ACTOR_LOADED models/hive/hive_r18_authority_entry.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\n[13:17:13] loading models/hive/hive_r18_authority_plaza.mdl\n[13:17:13] Looking for models/hive/hive_r18_authority_plaza tex replacement...MISS (materials/models/hive/hive_r18_authority_plaza/worm_0.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_plaza tex replacement...MISS (materials/models/hive/hive_r18_authority_plaza/worm_1.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_plaza tex replacement...MISS (materials/models/hive/hive_r18_authority_plaza/worm_2.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_plaza tex replacement...MISS (materials/models/hive/hive_r18_authority_plaza/worm_3.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_plaza tex replacement...MISS (materials/models/hive/hive_r18_authority_plaza/worm_4.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_plaza tex replacement...MISS (materials/models/hive/hive_r18_authority_plaza/worm_5.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_plaza tex replacement...MISS (materials/models/hive/hive_r18_authority_plaza/worm_6.tga)\n[13:17:13] HIVE_ACTOR_LOADED models/hive/hive_r18_authority_plaza.mdl\n[13:17:13] loading models/hive/hive_r18_authority_registrar.mdl\n[13:17:13] Looking for models/hive/hive_r18_authority_registrar tex replacement...MISS (materials/models/hive/hive_r18_authority_registrar/worm_0.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_registrar tex replacement...MISS (materials/models/hive/hive_r18_authority_registrar/worm_1.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_registrar tex replacement...MISS (materials/models/hive/hive_r18_authority_registrar/worm_2.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_registrar tex replacement...MISS (materials/models/hive/hive_r18_authority_registrar/worm_3.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_registrar tex replacement...MISS (materials/models/hive/hive_r18_authority_registrar/worm_4.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_registrar tex replacement...MISS (materials/models/hive/hive_r18_authority_registrar/worm_5.tga)\n[13:17:13] Looking for models/hive/hive_r18_authority_registrar tex replacement...MISS (materials/models/hive/hive_r18_authority_registrar/worm_6.tga)\n[13:17:13] HIVE_ACTOR_LOADED models/hive/hive_r18_authority_registrar.mdl\n[13:17:13] loading models/hive/ph_sconce.mdl\n[13:17:13] Looking for models/hive/ph_sconce tex replacement...MISS (materials/models/hive/ph_sconce/industrial_caged_sconce.tga)\n[13:17:13] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\n[13:17:14] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\n[13:17:14] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\n[13:17:14] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:14] loading models/hive/ph_cabinet.mdl\n[13:17:14] Looking for models/hive/ph_cabinet tex replacement...MISS (materials/models/hive/ph_cabinet/GothicCabinet_01.tga)\n[13:17:14] HIVE_ACTOR_LOADED models/hive/ph_cabinet.mdl\n[13:17:14] HIVE_ACTOR_LOADED models/hive/ph_cabinet.mdl\n[13:17:14] loading models/hive/hive_r14_service_wall_bays.mdl\n[13:17:14] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_0.tga)\n[13:17:14] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_1.tga)\n[13:17:14] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_2.tga)\n[13:17:14] Looking for models/hive/hive_r14_service_wall_bays tex replacement...MISS (materials/models/hive/hive_r14_service_wall_bays/worm_3.tga)\n[13:17:14] HIVE_ACTOR_LOADED models/hive/hive_r14_service_wall_bays.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:14] loading models/hive/hive_r14_service_signal_gantry.mdl\n[13:17:14] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_0.tga)\n[13:17:14] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_1.tga)\n[13:17:15] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_2.tga)\n[13:17:15] Looking for models/hive/hive_r14_service_signal_gantry tex replacement...MISS (materials/models/hive/hive_r14_service_signal_gantry/worm_3.tga)\n[13:17:15] HIVE_ACTOR_LOADED models/hive/hive_r14_service_signal_gantry.mdl\n[13:17:15] loading models/hive/hive_r14_service_arch_spans.mdl\n[13:17:15] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_0.tga)\n[13:17:15] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_1.tga)\n[13:17:15] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_2.tga)\n[13:17:15] Looking for models/hive/hive_r14_service_arch_spans tex replacement...MISS (materials/models/hive/hive_r14_service_arch_spans/worm_3.tga)\n[13:17:15] HIVE_ACTOR_LOADED models/hive/hive_r14_service_arch_spans.mdl\n[13:17:15] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\n[13:17:15] loading models/hive/ph_pipe.mdl\n[13:17:15] Looking for models/hive/ph_pipe tex replacement...MISS (materials/models/hive/ph_pipe/modular_industrial_pipes_01_group01.tga)\n[13:17:15] HIVE_ACTOR_LOADED models/hive/ph_pipe.mdl\n[13:17:15] loading models/hive/hive_aquila_large.mdl\n[13:17:15] Looking for models/hive/hive_aquila_large tex replacement...MISS (materials/models/hive/hive_aquila_large/atelier_0.tga)\n[13:17:15] HIVE_ACTOR_LOADED models/hive/hive_aquila_large.mdl\n[13:17:15] loading models/hive/hive_aquila_gantry.mdl\n[13:17:15] Looking for models/hive/hive_aquila_gantry tex replacement...MISS (materials/models/hive/hive_aquila_gantry/atelier_0.tga)\n[13:17:15] HIVE_ACTOR_LOADED models/hive/hive_aquila_gantry.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\n[13:17:16] loading models/hive/hive_decree.mdl\n[13:17:16] Looking for models/hive/hive_decree tex replacement...MISS (materials/models/hive/hive_decree/atelier_0.tga)\n[13:17:16] HIVE_ACTOR_LOADED models/hive/hive_decree.mdl\n[13:17:16] loading models/hive/hive_banner.mdl\n[13:17:16] Looking for models/hive/hive_banner tex replacement...MISS (materials/models/hive/hive_banner/atelier_0.tga)\n[13:17:16] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl\n[13:17:16] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_FX_MODE 1\n[13:17:16] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl\n[13:17:16] HIVE_ACTOR_LOADED models/hive/hive_banner.mdl\n[13:17:16] loading models/hive/hive_reliquary.mdl\n[13:17:16] Looking for models/hive/hive_reliquary tex replacement...MISS (materials/models/hive/hive_reliquary/atelier_0.tga)\n[13:17:16] Looking for models/hive/hive_reliquary tex replacement...MISS (materials/models/hive/hive_reliquary/atelier_1.tga)\n[13:17:16] HIVE_ACTOR_LOADED models/hive/hive_reliquary.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:16] HIVE_ACTOR_LOADED models/hive/hive_reliquary.mdl\n[13:17:16] loading models/hive/hive_cargo.mdl\n[13:17:16] Looking for models/hive/hive_cargo tex replacement...MISS (materials/models/hive/hive_cargo/atelier_0.tga)\n[13:17:16] Looking for models/hive/hive_cargo tex replacement...MISS (materials/models/hive/hive_cargo/atelier_1.tga)\n[13:17:16] HIVE_ACTOR_LOADED models/hive/hive_cargo.mdl\n[13:17:16] loading models/hive/hive_generator.mdl\n[13:17:16] Looking for models/hive/hive_generator tex replacement...MISS (materials/models/hive/hive_generator/atelier_0.tga)\n[13:17:17] Looking for models/hive/hive_generator tex replacement...MISS (materials/models/hive/hive_generator/atelier_1.tga)\n[13:17:17] HIVE_ACTOR_LOADED models/hive/hive_generator.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\n[13:17:17] loading models/hive/ph_toolchest.mdl\n[13:17:17] Looking for models/hive/ph_toolchest tex replacement...MISS (materials/models/hive/ph_toolchest/metal_tool_chest.tga)\n[13:17:17] HIVE_ACTOR_LOADED models/hive/ph_toolchest.mdl\n[13:17:17] loading models/hive/ph_commode.mdl\n[13:17:17] Looking for models/hive/ph_commode tex replacement...MISS (materials/models/hive/ph_commode/GothicCommode_01.tga)\n[13:17:17] HIVE_ACTOR_LOADED models/hive/ph_commode.mdl\n[13:17:17] HIVE_ACTOR_LOADED models/hive/ph_toolchest.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\n[13:17:18] loading models/hive/ph_saint.mdl\n[13:17:18] Looking for models/hive/ph_saint tex replacement...MISS (materials/models/hive/ph_saint/gothic_statue.tga)\n[13:17:18] HIVE_ACTOR_LOADED models/hive/ph_saint.mdl\n[13:17:18] loading models/hive/ph_cart.mdl\n[13:17:18] Looking for models/hive/ph_cart tex replacement...MISS (materials/models/hive/ph_cart/industrial_storage_cart.tga)\n[13:17:18] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl\n[13:17:18] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:18] HIVE_ACTOR_LOADED models/hive/ph_cart.mdl\n[13:17:18] loading models/hive/ph_barrel.mdl\n[13:17:18] Looking for models/hive/ph_barrel tex replacement...MISS (materials/models/hive/ph_barrel/barrel_03.tga)\n[13:17:18] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl\n[13:17:18] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:19] HIVE_ACTOR_LOADED models/hive/ph_barrel.mdl\n[13:17:19] HIVE_ACTOR_LOADED models/hive/ph_sconce.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:24] loading models/hive/shift_panel_matched.mdl\n[13:17:24] Looking for models/hive/shift_panel_matched tex replacement...MISS (materials/models/hive/shift_panel_matched/atelier_0.tga)\n[13:17:24] Looking for models/hive/shift_panel_matched tex replacement...MISS (materials/models/hive/shift_panel_matched/atelier_1.tga)\n[13:17:24] Looking for models/hive/shift_panel_matched tex replacement...MISS (materials/models/hive/shift_panel_matched/atelier_2.tga)\n[13:17:24] HIVE_ACTOR_LOADED models/hive/shift_panel_matched.mdl\n[13:17:24] loading models/hive/shift_ration_wait.mdl\n[13:17:24] Looking for models/hive/shift_ration_wait tex replacement...MISS (materials/models/hive/shift_ration_wait/atelier_0.tga)\n[13:17:24] Looking for models/hive/shift_ration_wait tex replacement...MISS (materials/models/hive/shift_ration_wait/atelier_1.tga)\n[13:17:24] Looking for models/hive/shift_ration_wait tex replacement...MISS (materials/models/hive/shift_ration_wait/atelier_2.tga)\n[13:17:24] HIVE_ACTOR_LOADED models/hive/shift_ration_wait.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\n[13:17:24] Firing: (hive_shift_story_gate)\n[13:17:24] Found: func_door, firing (hive_shift_story_gate)\n[13:17:24] Warning: late precache of common/null.wav\nHIVE_SHIFT_GATE_NATIVE\n[13:17:24] Error: Could not load sound sound/common/null.wav\n[13:17:24] loading models/hive/shift_ration_legal_paid.mdl\n[13:17:24] Looking for models/hive/shift_ration_legal_paid tex replacement...MISS (materials/models/hive/shift_ration_legal_paid/atelier_0.tga)\n[13:17:24] Looking for models/hive/shift_ration_legal_paid tex replacement...MISS (materials/models/hive/shift_ration_legal_paid/atelier_1.tga)\n[13:17:24] Looking for models/hive/shift_ration_legal_paid tex replacement...MISS (materials/models/hive/shift_ration_legal_paid/atelier_2.tga)\n[13:17:24] HIVE_ACTOR_LOADED models/hive/shift_ration_legal_paid.mdl\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\n[13:17:25] HIVE_ACTOR_SEQUENCE 0 11\nHIVE_ACTOR_CLOCK 0 11 25.60\n[13:17:25] HIVE_ACTOR_SEQUENCE 1 13\nHIVE_ACTOR_CLOCK 1 13 29.24\n[13:17:25] HIVE_ACTOR_SEQUENCE 2 13\nHIVE_ACTOR_CLOCK 2 13 29.24\n[13:17:25] HIVE_ACTOR_SEQUENCE 3 11\nHIVE_ACTOR_CLOCK 3 11 25.60\n[13:17:25] HIVE_ACTOR_SEQUENCE 4 13\nHIVE_ACTOR_CLOCK 4 13 29.24\n[13:17:25] HIVE_ACTOR_SEQUENCE 5 13\nHIVE_ACTOR_CLOCK 5 13 21.96\n[13:17:25] HIVE_ACTOR_SEQUENCE 6 11\nHIVE_ACTOR_CLOCK 6 11 25.60\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_ACTOR_CLOCK 0 11 70.40\n[13:17:25] HIVE_ACTOR_SEQUENCE 1 0\nHIVE_ACTOR_CLOCK 1 0 231.68\n[13:17:25] HIVE_ACTOR_SEQUENCE 2 0\nHIVE_ACTOR_CLOCK 2 0 4.61\nHIVE_ACTOR_CLOCK 3 11 70.40\n[13:17:25] HIVE_ACTOR_SEQUENCE 4 0\nHIVE_ACTOR_CLOCK 4 0 7.17\n[13:17:25] HIVE_ACTOR_SEQUENCE 5 0\nHIVE_ACTOR_CLOCK 5 0 218.37\nHIVE_ACTOR_CLOCK 6 11 70.40\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_ACTOR_CLOCK 1 0 11.52\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_ACTOR_CLOCK 0 11 160.00\nHIVE_ACTOR_CLOCK 2 0 76.29\nHIVE_ACTOR_CLOCK 3 11 160.00\nHIVE_ACTOR_CLOCK 4 0 78.85\nHIVE_ACTOR_CLOCK 5 0 34.05\nHIVE_ACTOR_CLOCK 6 11 160.00\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 12 2\nHIVE_ACTOR_CLOCK 0 11 204.80\nHIVE_ACTOR_CLOCK 1 0 83.20\nHIVE_ACTOR_CLOCK 3 11 204.80\nHIVE_ACTOR_CLOCK 5 0 69.89\nHIVE_ACTOR_CLOCK 6 11 204.80\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2\nHIVE_ACTOR_CLOCK 2 0 147.97\nHIVE_ACTOR_CLOCK 4 0 150.53\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_ACTOR_CLOCK 1 0 154.88\nHIVE_ACTOR_CLOCK 5 0 141.57\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_ACTOR_CLOCK 2 0 219.65\nHIVE_ACTOR_CLOCK 4 0 222.21\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_CHAPTER_LIGHTS 1\nHIVE_SHIFT_FX 13 2\nHIVE_LAB_POSE 0.00 -864.00 36.03 0.00 90.00 1\nHIVE_NATIVE_POSE 0.00 -864.00 36.03 0.00 90.00 28.00 1\nHIVE_SHIFT_SHAFTS 2",
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 1.4288888888888889,
+            "y": 0.0008333333333333649,
+            "z": 11.110277777777778
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 11.040200000000056
+              }
+            },
+            {
+              "id": "worker",
+              "pos": {
+                "x": -0.34019485684396295,
+                "y": 0,
+                "z": 11.489707714734056
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "engineer",
+        "action": "service-access",
+        "observation": {
+          "player": {
+            "x": 11.118055555555555,
+            "y": 0.0008333333333333649,
+            "z": 8.928888888888888
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": 8.395749999999971
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "record-signal",
+        "proof": {
+          "channel": "B",
+          "multiplier": 2,
+          "confirmed": true
+        },
+        "observation": {
+          "player": {
+            "x": 13.966111111111111,
+            "y": 0.0008333333333333649,
+            "z": -3.263888888888889
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "service-panel",
+        "action": "print-counter-copy",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": 13.966111111111111,
+            "y": 0.0008333333333333649,
+            "z": -3.263888888888889
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "engineer",
+              "pos": {
+                "x": 11.5,
+                "y": 0,
+                "z": -3.5
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "legal",
+        "observation": {
+          "player": {
+            "x": 0.25,
+            "y": 0.0008333333333333649,
+            "z": 4.301111111111111
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "ration",
+        "action": "ration",
+        "observation": {
+          "player": {
+            "x": -4.1561111111111115,
+            "y": 0.0008333333333333649,
+            "z": -13.456666666666667
+          },
+          "gateOpen": true,
+          "witnesses": [
+            {
+              "id": "ration-keeper",
+              "pos": {
+                "x": -4,
+                "y": 0,
+                "z": -15
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "exit",
+        "action": "exit",
+        "observation": {
+          "player": {
+            "x": -0.4297222222222222,
+            "y": 0.0008333333333333649,
+            "z": -23.091944444444444
+          },
+          "gateOpen": true,
+          "witnesses": []
+        }
+      }
+    ]
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

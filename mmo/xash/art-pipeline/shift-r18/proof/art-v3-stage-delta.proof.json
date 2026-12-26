@@ -1,0 +1,62 @@
+{
+  "status": "exact source-restricted relief art correction",
+  "changed": {
+    "shift-lab-manifest.json": [
+      "f4a152e7c9931d954265de71f70f8b6b1fd41bd5fd37589f85407b2a9d802155",
+      "ebfc6c37cfa385336ad699705619a09099bb8ac2ebbf4d44fa762af8c5914581"
+    ],
+    "hive-build-manifest.json": [
+      "7f18db0d4432be81bd35d72c14eb10f0535007c1c11b41b79cb73ad04371ea8b",
+      "48633a4f57b8eabd38a0a55aa3519d9e22524792c03b25bf10582366aace57fa"
+    ],
+    "xash/runtime/hive.js": [
+      "d9c009bea4d1da27bd59c46e96a98096a3318803acc70dd8112b1d769b50aa4b",
+      "ab2958e912cf8b01b512fb28733a5eb7aba05a4c9a80bd3b84ceff48134acd12"
+    ],
+    "xash/shift/hive_shift_vii_art.bsp": [
+      "4693859a10b6ad54307aa66794cd897c16ee5f2e5ada78faae7580fd746cdb04",
+      "93d65efab7282e2e7aa9ce1276efe03331b8b7366986349e55623da2a3a96ea3"
+    ],
+    "xash/shift/authority-kit/hive_r18_authority_plaza.mdl": [
+      "53ca2f0d3d628da377d5ce8ad43c73695d1b0b73d5ff63995fad04f6064d68e9",
+      "4626427389ac3df8975a1287a362ade70760e4aa1eed2b349cabad95c966036e"
+    ],
+    "xash/shift/authority-kit/hive_r18_authority_registrar.mdl": [
+      "4d152c6fd821ae159ab9c6a5a3149b55d4c25447eb5f96773f8f08946bc6219e",
+      "a0037ef527cce0b1d2caf833f517776e7400b95848f96fba3c82d620df932f55"
+    ],
+    "xash/shift/authority-kit/manifest.json": [
+      "7fa14e331d190c5c5b8d2d2ad86dfe6aa089f1e9648dcf0b2a40b65ed228d271",
+      "679f863f47d6aa7e3278f4dbcb4ad5df78be7d3b35ed71f7102337f11f50ac5a"
+    ],
+    "xash/shift/authority-kit/hive_r18_authority_entry.mdl": [
+      "7f78e805e81932bcf4d1a814f6b621878279e9274b28a3a74d05863304025f29",
+      "ba2095090e91f44409cb9003c2dc76b03ca29e14843cafdf30895cb60c240c76"
+    ],
+    "xash/shift/materials/R18_LANCET_A.tga": [
+      null,
+      "eee385bbf848eae69d52d0fb2cda05f41e1b47d2b244e419d6f28592420a3aa8"
+    ],
+    "xash/shift/materials/R18_LANCET_A_normal.tga": [
+      null,
+      "7c2aac6fa2c4dd43a95069788914bd1f32d82a70d0771796aba90aa146834be4"
+    ],
+    "xash/shift/materials/R18_LANCET_B.tga": [
+      null,
+      "4c0cdc0411f4dd47ebed7da72b66f13db2308ce7363e008e853cecf5257e46f1"
+    ],
+    "xash/shift/materials/R18_LANCET_B_normal.tga": [
+      null,
+      "542ef02eff72ae076b8b00a2522709aac158ede1bf6a59bc7bacdf3ad4f61516"
+    ],
+    "xash/shift/materials/R18_LANCET_C.tga": [
+      null,
+      "b63055f549a697e8035e2fb051e5de50fd68bda288f1219db7a55fc898bfe25a"
+    ],
+    "xash/shift/materials/R18_LANCET_C_normal.tga": [
+      null,
+      "d9a28c48035cd84c484b9b8a2d342bfd0e3b3f95027d93d49104042438c80f40"
+    ]
+  },
+  "allOtherPriorBytesExact": 544
+}

@@ -1,0 +1,89 @@
+{
+  "status": "original-art-reviewed-upper-lower-distinct-Studio-materials",
+  "materials": [
+    {
+      "id": "graphite",
+      "source": "R18_STEEL",
+      "sourceSha256": "4fc325a2ce433608c070a0b786d42ca0df765e653380d9b39302b64f9e29345a",
+      "albedo": "ad570386d41b7e0872dd60c33dacbbbebf4829051ae9601788abca33cdb3420f",
+      "normal": "bba61ce61a00195c40c7677cd0f69f2540f744dd6a4706f1eebd692dff8a940d",
+      "median": [
+        104.0,
+        117.0,
+        122.0
+      ]
+    },
+    {
+      "id": "bronze",
+      "source": "R18_BRASS",
+      "sourceSha256": "c5cd5ec46d45dff6c6c0f83b785d8d7f6071188f710bc4555b6e94dc41a713ce",
+      "albedo": "235c4a391f7759c0a4d483d1dc9d6c64b0d67c5486bd28eec67dcef005385a84",
+      "normal": "76ff377c353d6b0ed64f1a869cfc0dac0b48ce99fbc28bf6727e18a664c12e7a",
+      "median": [
+        125.0,
+        100.0,
+        65.0
+      ]
+    },
+    {
+      "id": "inset",
+      "source": "R18_IRON",
+      "sourceSha256": "3b889e0c9f6a6fb0b7e371632ad55bd946dbb3baa7a6c81a85b4058887bf0434",
+      "albedo": "685d4825f6035f7f90ca8bc531cf064b52a60f53283604dc56c454fa4ac0f452",
+      "normal": "503706a38af03657d0e3e98dc57da225a3ef1625d6689778d97c2ff54a16a56b",
+      "median": [
+        92.0,
+        107.0,
+        111.0
+      ]
+    },
+    {
+      "id": "ceramic",
+      "source": "R18_VAULT",
+      "sourceSha256": "946222941b3784857a9f56b4cea6e12357bcdf5a56f862e3d3fc8071b15a865f",
+      "albedo": "8f144e2e15af2f9ef71e874f5fe8c8814f6ef3b5622bfc1365fb8bd1fb7afd59",
+      "normal": "f7888431a12336deeb0a19bc3e17da77a43240229d3142c6bbf1072d46da6e68",
+      "median": [
+        127.0,
+        141.0,
+        137.0
+      ]
+    },
+    {
+      "id": "low_iron",
+      "source": "R18_STEEL",
+      "sourceSha256": "4fc325a2ce433608c070a0b786d42ca0df765e653380d9b39302b64f9e29345a",
+      "albedo": "b30b89c80db32e75a95ad05e2c1bc9de5f4d4c141ebeb9cf3292889ffd5f9fd4",
+      "normal": "bba61ce61a00195c40c7677cd0f69f2540f744dd6a4706f1eebd692dff8a940d",
+      "median": [
+        38.0,
+        46.0,
+        48.0
+      ]
+    },
+    {
+      "id": "low_bronze",
+      "source": "R18_BRASS",
+      "sourceSha256": "c5cd5ec46d45dff6c6c0f83b785d8d7f6071188f710bc4555b6e94dc41a713ce",
+      "albedo": "3f8a09dd0cdd0efa37b13fed2daa3d5464886489b5165c3b2b442e0decdd2531",
+      "normal": "76ff377c353d6b0ed64f1a869cfc0dac0b48ce99fbc28bf6727e18a664c12e7a",
+      "median": [
+        64.0,
+        50.0,
+        34.0
+      ]
+    },
+    {
+      "id": "low_recess",
+      "source": "R18_IRON",
+      "sourceSha256": "3b889e0c9f6a6fb0b7e371632ad55bd946dbb3baa7a6c81a85b4058887bf0434",
+      "albedo": "5e8d2a420c72508e7da454ad764b2231139e9f4f0c5f7498f29d5e24e75468ac",
+      "normal": "503706a38af03657d0e3e98dc57da225a3ef1625d6689778d97c2ff54a16a56b",
+      "median": [
+        33.0,
+        41.0,
+        42.0
+      ]
+    }
+  ]
+}

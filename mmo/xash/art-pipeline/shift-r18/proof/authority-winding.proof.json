@@ -1,0 +1,503 @@
+{
+  "status": "PASS",
+  "rows": [
+    {
+      "face": 1,
+      "object": "Cast voussoir 1",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10454,
+      "object": "Cast voussoir 10454",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10643,
+      "object": "Cast voussoir 10643",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10644,
+      "object": "Cast voussoir 10644",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10645,
+      "object": "Cast voussoir 10645",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 10648,
+      "object": "Cast voussoir 10648",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10649,
+      "object": "Cast voussoir 10649",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10653,
+      "object": "Cast voussoir 10653",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10655,
+      "object": "Cast voussoir 10655",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10657,
+      "object": "Cast voussoir 10657",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10663,
+      "object": "Cast voussoir 10663",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10664,
+      "object": "Cast voussoir 10664",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 10667,
+      "object": "Cast voussoir 10667",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10673,
+      "object": "Cast voussoir 10673",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 10676,
+      "object": "Cast voussoir 10676",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10703,
+      "object": "Cast voussoir 10703",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 10704,
+      "object": "Cast voussoir 10704",
+      "frontDot": 0.9999999403953552,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 10706,
+      "object": "Cast voussoir 10706",
+      "frontDot": 0.9999999403953552,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 11149,
+      "object": "Cast voussoir 11149",
+      "frontDot": 0.9999999403953552,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 11198,
+      "object": "Cast voussoir 11198",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 11199,
+      "object": "Cast voussoir 11199",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 11202,
+      "object": "Cast voussoir 11202",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 11205,
+      "object": "Cast voussoir 11205",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 11206,
+      "object": "Cast voussoir 11206",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 11209,
+      "object": "Cast voussoir 11209",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 12067,
+      "object": "Cast voussoir 12067",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12068,
+      "object": "Cast voussoir 12068",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12069,
+      "object": "Cast voussoir 12069",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12076,
+      "object": "Cast voussoir 12076",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12079,
+      "object": "Cast voussoir 12079",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12143,
+      "object": "Cast voussoir 12143",
+      "frontDot": 0.9999999403953552,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12157,
+      "object": "Cast voussoir 12157",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 12375,
+      "object": "Cast voussoir 12375",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12439,
+      "object": "Cast voussoir 12439",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12441,
+      "object": "Cast voussoir 12441",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12442,
+      "object": "Cast voussoir 12442",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12450,
+      "object": "Cast voussoir 12450",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12452,
+      "object": "Cast voussoir 12452",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 12501,
+      "object": "Cast voussoir 12501",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12783,
+      "object": "Cast voussoir 12783",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12843,
+      "object": "Cast voussoir 12843",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12976,
+      "object": "Cast voussoir 12976",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 12991,
+      "object": "Cast voussoir 12991",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 14146,
+      "object": "Cast voussoir 14146",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 14202,
+      "object": "Cast voussoir 14202",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 14225,
+      "object": "Cast voussoir 14225",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 14335,
+      "object": "Cast voussoir 14335",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 14377,
+      "object": "Cast voussoir 14377",
+      "frontDot": 0.9999999403953552,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 14504,
+      "object": "Cast voussoir 14504",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 14890,
+      "object": "Cast voussoir 14890",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 15270,
+      "object": "Cast voussoir 15270",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 15279,
+      "object": "Cast voussoir 15279",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 15288,
+      "object": "Cast voussoir 15288",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 15399,
+      "object": "Cast voussoir 15399",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 16493,
+      "object": "Cast voussoir 16493",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 16494,
+      "object": "Cast voussoir 16494",
+      "frontDot": 0.9999999403953552,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 16506,
+      "object": "Cast voussoir 16506",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 16512,
+      "object": "Cast voussoir 16512",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 16568,
+      "object": "Cast voussoir 16568",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 16760,
+      "object": "Cast voussoir 16760",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 17611,
+      "object": "Cast voussoir 17611",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 2,
+      "object": "Cast voussoir 2",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 2978,
+      "object": "Cast voussoir 2978",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 3,
+      "object": "Cast voussoir 3",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 4,
+      "object": "Cast voussoir 4",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 5987,
+      "object": "Cast voussoir 5987",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 5992,
+      "object": "Cast voussoir 5992",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 5993,
+      "object": "Cast voussoir 5993",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 9737,
+      "object": "Cast voussoir 9737",
+      "frontDot": 1.0,
+      "backDot": -0.9999999403953552,
+      "pass_": true
+    },
+    {
+      "face": 9740,
+      "object": "Cast voussoir 9740",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    },
+    {
+      "face": 9961,
+      "object": "Cast voussoir 9961",
+      "frontDot": 1.0,
+      "backDot": -1.0,
+      "pass_": true
+    }
+  ],
+  "bad": []
+}

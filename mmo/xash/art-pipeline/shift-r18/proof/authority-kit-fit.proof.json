@@ -1,0 +1,894 @@
+{
+  "status": "PASS",
+  "baseSHA": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+  "rows": [
+    {
+      "id": "authority_entry",
+      "samples": 385219,
+      "visible": 269652,
+      "outsideOldBothHullMargin": 0,
+      "examples": [],
+      "badBoundsNative": null
+    },
+    {
+      "id": "authority_plaza",
+      "samples": 360089,
+      "visible": 260509,
+      "outsideOldBothHullMargin": 0,
+      "examples": [],
+      "badBoundsNative": null
+    },
+    {
+      "id": "authority_registrar",
+      "samples": 349928,
+      "visible": 230584,
+      "outsideOldBothHullMargin": 0,
+      "examples": [],
+      "badBoundsNative": null
+    }
+  ],
+  "sourceSupports": [
+    {
+      "name": "Cast voussoir 12067",
+      "pointNativeM": [
+        4.368978542751736,
+        -14.07611111111111,
+        10.694520060221354
+      ],
+      "sourceFace": 12067,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12068",
+      "pointNativeM": [
+        1.2439355002509223,
+        -14.07611111111111,
+        13.467823961046008
+      ],
+      "sourceFace": 12068,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12069",
+      "pointNativeM": [
+        -1.4333333333333331,
+        -14.07611111111111,
+        13.256382751464844
+      ],
+      "sourceFace": 12069,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 16493",
+      "pointNativeM": [
+        -3.533566157023112,
+        -14.076111111111112,
+        11.494620287859881
+      ],
+      "sourceFace": 16493,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12076",
+      "pointNativeM": [
+        -1.143942638679787,
+        -13.701666666666666,
+        13.436838927092376
+      ],
+      "sourceFace": 12076,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12079",
+      "pointNativeM": [
+        2.1962473763359918,
+        -13.701666666666666,
+        12.662344021267362
+      ],
+      "sourceFace": 12079,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12157",
+      "pointNativeM": [
+        4.518516858418783,
+        -13.701666666666666,
+        10.465207205878365
+      ],
+      "sourceFace": 12157,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 16494",
+      "pointNativeM": [
+        -3.533566157023112,
+        -13.701666666666666,
+        11.494620287859881
+      ],
+      "sourceFace": 16494,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12439",
+      "pointNativeM": [
+        4.560041094583179,
+        -14.576111111111112,
+        10.720313420371403
+      ],
+      "sourceFace": 12439,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12441",
+      "pointNativeM": [
+        1.2933333290947808,
+        -14.57611111111111,
+        13.537777709960938
+      ],
+      "sourceFace": 12441,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12442",
+      "pointNativeM": [
+        -1.4333333333333331,
+        -14.57611111111111,
+        13.428693644205728
+      ],
+      "sourceFace": 12442,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 16506",
+      "pointNativeM": [
+        -4.2080041390878185,
+        -14.576111111111112,
+        11.083280633997035
+      ],
+      "sourceFace": 16506,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12450",
+      "pointNativeM": [
+        4.53562521556067,
+        -14.285,
+        10.706177968827506
+      ],
+      "sourceFace": 12450,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12452",
+      "pointNativeM": [
+        1.0620701026033472,
+        -14.285,
+        13.814302232530382
+      ],
+      "sourceFace": 12452,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12501",
+      "pointNativeM": [
+        -1.4900468402438694,
+        -14.285,
+        13.387722947862414
+      ],
+      "sourceFace": 12501,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 16512",
+      "pointNativeM": [
+        -4.2080041390878185,
+        -14.285,
+        11.083280633997035
+      ],
+      "sourceFace": 16512,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 17611",
+      "pointNativeM": [
+        -6.194444444444445,
+        -19.965,
+        2.477777777777778
+      ],
+      "sourceFace": 17611,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12976",
+      "pointNativeM": [
+        6.194444444444445,
+        -19.965,
+        2.2444444444444445
+      ],
+      "sourceFace": 12976,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12783",
+      "pointNativeM": [
+        6.194444444444445,
+        -19.965,
+        5.902777777777778
+      ],
+      "sourceFace": 12783,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12843",
+      "pointNativeM": [
+        0.0,
+        -19.131666666666668,
+        7.75
+      ],
+      "sourceFace": 12843,
+      "contents": -2
+    },
+    {
+      "name": "Native wall relief frame",
+      "pointNativeM": [
+        -6.845555555555555,
+        -21.1,
+        2.85
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "Native wall relief frame",
+      "pointNativeM": [
+        6.845555555555555,
+        -21.1,
+        2.85
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "High transfer beam",
+      "pointNativeM": [
+        -3.805,
+        -17.0,
+        11.805
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "High transfer beam",
+      "pointNativeM": [
+        3.805,
+        -17.0,
+        11.805
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "Native practical light",
+      "pointNativeM": [
+        0,
+        -19.095,
+        5.22
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10643",
+      "pointNativeM": [
+        -1.4333333333333331,
+        -6.298333333333333,
+        13.256382751464844
+      ],
+      "sourceFace": 10643,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10644",
+      "pointNativeM": [
+        1.2439355002509223,
+        -6.298333333333333,
+        13.467823961046008
+      ],
+      "sourceFace": 10644,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10645",
+      "pointNativeM": [
+        4.511185822663484,
+        -6.298333333333333,
+        10.505726001880786
+      ],
+      "sourceFace": 10645,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 15270",
+      "pointNativeM": [
+        -3.533566157023112,
+        -6.298333333333333,
+        11.494620287859881
+      ],
+      "sourceFace": 15270,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10653",
+      "pointNativeM": [
+        -0.8949533886379666,
+        -5.923888888888889,
+        13.633704969618055
+      ],
+      "sourceFace": 10653,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10663",
+      "pointNativeM": [
+        2.1962473763359918,
+        -5.923888888888889,
+        12.662344021267362
+      ],
+      "sourceFace": 10663,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10703",
+      "pointNativeM": [
+        4.791200764973959,
+        -5.923888888888889,
+        10.103372361924913
+      ],
+      "sourceFace": 10703,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 14146",
+      "pointNativeM": [
+        -4.440279388427735,
+        -5.923888888888889,
+        10.616534593370226
+      ],
+      "sourceFace": 14146,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 11198",
+      "pointNativeM": [
+        -1.4333333333333331,
+        -6.770555555555555,
+        13.428693644205728
+      ],
+      "sourceFace": 11198,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 11199",
+      "pointNativeM": [
+        1.4791666666666665,
+        -6.770555555555555,
+        13.465277777777779
+      ],
+      "sourceFace": 11199,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 11202",
+      "pointNativeM": [
+        4.472789764404296,
+        -6.770555555555556,
+        10.762053958953373
+      ],
+      "sourceFace": 11202,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 15288",
+      "pointNativeM": [
+        -4.2080041390878185,
+        -6.770555555555556,
+        11.083280633997035
+      ],
+      "sourceFace": 15288,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 11205",
+      "pointNativeM": [
+        -1.4333333333333331,
+        -6.507222222222223,
+        13.428693644205728
+      ],
+      "sourceFace": 11205,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 11206",
+      "pointNativeM": [
+        1.4791666666666665,
+        -6.5072222222222225,
+        13.465277777777779
+      ],
+      "sourceFace": 11206,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 11209",
+      "pointNativeM": [
+        4.472789764404296,
+        -6.5072222222222225,
+        10.762053958953373
+      ],
+      "sourceFace": 11209,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 15279",
+      "pointNativeM": [
+        -4.2080041390878185,
+        -6.5072222222222225,
+        11.083280633997035
+      ],
+      "sourceFace": 15279,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 9961",
+      "pointNativeM": [
+        6.625,
+        -10.215,
+        8.75
+      ],
+      "sourceFace": 9961,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 15399",
+      "pointNativeM": [
+        -6.625,
+        -10.215,
+        8.75
+      ],
+      "sourceFace": 15399,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12143",
+      "pointNativeM": [
+        6.627777777777777,
+        -12.909444444444446,
+        6.966666666666666
+      ],
+      "sourceFace": 12143,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 16568",
+      "pointNativeM": [
+        -6.627777777777778,
+        -12.909444444444446,
+        6.966666666666666
+      ],
+      "sourceFace": 16568,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12991",
+      "pointNativeM": [
+        6.578703703703703,
+        -12.909444444444444,
+        4.347222222222222
+      ],
+      "sourceFace": 12991,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 16760",
+      "pointNativeM": [
+        -6.578703703703705,
+        -12.909444444444444,
+        4.347222222222222
+      ],
+      "sourceFace": 16760,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 12375",
+      "pointNativeM": [
+        0.0,
+        -11.82611111111111,
+        7.597222222222223
+      ],
+      "sourceFace": 12375,
+      "contents": -2
+    },
+    {
+      "name": "Native wall relief frame",
+      "pointNativeM": [
+        -6.845555555555555,
+        -13.8,
+        2.85
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "Native wall relief frame",
+      "pointNativeM": [
+        6.845555555555555,
+        -13.8,
+        2.85
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "High transfer beam",
+      "pointNativeM": [
+        -3.805,
+        -9.0,
+        11.805
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "High transfer beam",
+      "pointNativeM": [
+        3.805,
+        -9.0,
+        11.805
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "Native practical light",
+      "pointNativeM": [
+        0,
+        -11.79,
+        4.915
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 1",
+      "pointNativeM": [
+        4.0166666666666675,
+        4.312777777777778,
+        10.946654764811196
+      ],
+      "sourceFace": 1,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 2",
+      "pointNativeM": [
+        1.7833333333333332,
+        4.312777777777778,
+        13.082539706759983
+      ],
+      "sourceFace": 2,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 3",
+      "pointNativeM": [
+        -1.2439355002509223,
+        4.312777777777778,
+        13.467823961046008
+      ],
+      "sourceFace": 3,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 4",
+      "pointNativeM": [
+        -4.270833333333333,
+        4.312777777777778,
+        10.73611111111111
+      ],
+      "sourceFace": 4,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 2978",
+      "pointNativeM": [
+        4.055555555555555,
+        4.687222222222222,
+        11.02919447157118
+      ],
+      "sourceFace": 2978,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 5987",
+      "pointNativeM": [
+        0.7648569742838541,
+        4.687222222222222,
+        13.723448350694445
+      ],
+      "sourceFace": 5987,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 5992",
+      "pointNativeM": [
+        -1.554919375313653,
+        4.687222222222222,
+        13.19589106241862
+      ],
+      "sourceFace": 5992,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 5993",
+      "pointNativeM": [
+        -4.270833333333333,
+        4.687222222222222,
+        10.73611111111111
+      ],
+      "sourceFace": 5993,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10648",
+      "pointNativeM": [
+        -0.9126649088329739,
+        3.840555555555556,
+        14.027670627170139
+      ],
+      "sourceFace": 10648,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10649",
+      "pointNativeM": [
+        -0.9126649088329739,
+        4.103888888888889,
+        14.027670627170139
+      ],
+      "sourceFace": 10649,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10655",
+      "pointNativeM": [
+        -1.1944444444444444,
+        3.8405555555555555,
+        13.517716937594944
+      ],
+      "sourceFace": 10655,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10657",
+      "pointNativeM": [
+        -1.1944444444444444,
+        4.103888888888889,
+        13.517716937594944
+      ],
+      "sourceFace": 10657,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10664",
+      "pointNativeM": [
+        1.6301691283782322,
+        4.103888888888889,
+        13.356681187947592
+      ],
+      "sourceFace": 10664,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10667",
+      "pointNativeM": [
+        4.39803341456822,
+        4.103888888888889,
+        11.004628378247459
+      ],
+      "sourceFace": 10667,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10673",
+      "pointNativeM": [
+        1.630169128378232,
+        3.8405555555555555,
+        13.356681187947592
+      ],
+      "sourceFace": 10673,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10676",
+      "pointNativeM": [
+        4.39803341456822,
+        3.8405555555555564,
+        11.004628378247459
+      ],
+      "sourceFace": 10676,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10704",
+      "pointNativeM": [
+        4.584475481951678,
+        4.103888888888889,
+        10.411592836733218
+      ],
+      "sourceFace": 10704,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10706",
+      "pointNativeM": [
+        4.584475481951678,
+        3.840555555555556,
+        10.411592836733218
+      ],
+      "sourceFace": 10706,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 14202",
+      "pointNativeM": [
+        -4.640761799282497,
+        4.103888888888889,
+        10.53917407989502
+      ],
+      "sourceFace": 14202,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 14225",
+      "pointNativeM": [
+        -4.640761799282497,
+        3.8405555555555564,
+        10.53917407989502
+      ],
+      "sourceFace": 14225,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 9740",
+      "pointNativeM": [
+        6.627777777777777,
+        -2.4094444444444445,
+        7.137037065294054
+      ],
+      "sourceFace": 9740,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 14335",
+      "pointNativeM": [
+        -6.583333333333334,
+        -2.4094444444444445,
+        7.597222116258409
+      ],
+      "sourceFace": 14335,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 14377",
+      "pointNativeM": [
+        -6.627777777777778,
+        -2.4094444444444445,
+        6.555555470784505
+      ],
+      "sourceFace": 14377,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 10454",
+      "pointNativeM": [
+        6.666666666666666,
+        -2.409444444444445,
+        2.2499999999999996
+      ],
+      "sourceFace": 10454,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 14890",
+      "pointNativeM": [
+        -6.666666666666667,
+        -2.409444444444445,
+        2.2499999999999996
+      ],
+      "sourceFace": 14890,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 9737",
+      "pointNativeM": [
+        6.458333333333334,
+        -2.6038888888888887,
+        8.36111111111111
+      ],
+      "sourceFace": 9737,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 14504",
+      "pointNativeM": [
+        -6.458333333333333,
+        -2.6038888888888887,
+        8.36111111111111
+      ],
+      "sourceFace": 14504,
+      "contents": -2
+    },
+    {
+      "name": "Cast voussoir 11149",
+      "pointNativeM": [
+        0.0,
+        -3.2427777777777775,
+        7.916666666666666
+      ],
+      "sourceFace": 11149,
+      "contents": -2
+    },
+    {
+      "name": "Native wall relief frame",
+      "pointNativeM": [
+        -6.845555555555555,
+        -3.0,
+        2.85
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "Native wall relief frame",
+      "pointNativeM": [
+        6.845555555555555,
+        -3.0,
+        2.85
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "High transfer beam",
+      "pointNativeM": [
+        -3.805,
+        -2.0,
+        11.805
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "High transfer beam",
+      "pointNativeM": [
+        3.805,
+        -2.0,
+        11.805
+      ],
+      "sourceFace": null,
+      "contents": -2
+    },
+    {
+      "name": "Native practical light",
+      "pointNativeM": [
+        0,
+        -3.21,
+        5.555
+      ],
+      "sourceFace": null,
+      "contents": -2
+    }
+  ],
+  "badSupports": [],
+  "scope": "every visible sampled surface within both blocked original h1 and h3 margins, including high architecture. No free-volume blocking solids, no new clip nodes; sampled not exhaustive all tricks."
+}

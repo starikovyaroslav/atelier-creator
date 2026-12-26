@@ -1,0 +1,205 @@
+{
+  "status": "original-authority-materials-derived-existing-licensed-V58-microtexture",
+  "materials": [
+    {
+      "name": "R18_MASON",
+      "source": "AT_STONE",
+      "sourceSha256": "9702d8b04270da68c48aad72daa33ac884967e9d12e243c39c94056dc66ff600",
+      "kind": "mason",
+      "median": [
+        46.0,
+        50.0,
+        52.0
+      ],
+      "normalMinZ": 0.8885886017018487,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "d637461ceac234b0d5c3fec17b95b026165d52dd874f8b497d89f3cf00307c73",
+        "_normal.tga": "d48850b618894ab0f84cab9bcce454b25b90912e7532b1ef7464ca509b71eac8",
+        ".miptex": "dafdd5dc31f5c0a77003788defd6cd68bd8ff1a37eaf7c2639b430e694ecb49f"
+      }
+    },
+    {
+      "name": "R18_VAULT",
+      "source": "AT_STEEL",
+      "sourceSha256": "a6c704bd9a11557198d94c0a3cd8feb6881cc346209077b16be170de564d3e47",
+      "kind": "vault",
+      "median": [
+        43.0,
+        49.0,
+        53.0
+      ],
+      "normalMinZ": 0.9250511563566888,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "946222941b3784857a9f56b4cea6e12357bcdf5a56f862e3d3fc8071b15a865f",
+        "_normal.tga": "21f215ef9e0e3477427236f11e9744a657c76fcf5bdfb9b63c3249b39605acdb",
+        ".miptex": "afb1e8e447517a2dba92ae6a79adb125a446e899f63c26a805cdcb574a64f0cd"
+      }
+    },
+    {
+      "name": "R18_GRATE",
+      "source": "AT_GRATE",
+      "sourceSha256": "073dd9b55cfa50adb27322c58be9f79aab3e16a69402aab3a18009a2d680c725",
+      "kind": "grate",
+      "median": [
+        48.0,
+        52.0,
+        53.0
+      ],
+      "normalMinZ": 0.9231784451203752,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "1b865b46fe29d927eca46c5e06538a0025b400e3b8eedd3231befc4e9704bd44",
+        "_normal.tga": "2d9e355fdbe757b86ef64ba72004056a87e867a8ee503f030842abd4d06eb8b2",
+        ".miptex": "2f02dfa770b34060b88259c484b38be707b0f962fde3cdaa600ad572e785fe49"
+      }
+    },
+    {
+      "name": "R18_FLOOR",
+      "source": "AT_FLOOR",
+      "sourceSha256": "781be5f456e4c482221a1c7732991fdfc47c7aef3f7a6a83ccfb6f499e055c06",
+      "kind": "floor",
+      "median": [
+        50.0,
+        52.0,
+        51.0
+      ],
+      "normalMinZ": 0.9144916971806676,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "669662b88d7bb98f01be3177c632498b78f06f90087ebcef03a2d424c332da3d",
+        "_normal.tga": "32998c6f76db9bce3663978887796e114d95990dbe3bc354575d852f85cec4f5",
+        ".miptex": "4f1d791c2808a88587767ef4d44efecc7451cc2af52645561e259fe39923a4d4"
+      }
+    },
+    {
+      "name": "R18_STEEL",
+      "source": "AT_STEEL",
+      "sourceSha256": "a6c704bd9a11557198d94c0a3cd8feb6881cc346209077b16be170de564d3e47",
+      "kind": "steel",
+      "median": [
+        48.0,
+        53.0,
+        56.0
+      ],
+      "normalMinZ": 0.9413095473523595,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "4fc325a2ce433608c070a0b786d42ca0df765e653380d9b39302b64f9e29345a",
+        "_normal.tga": "fcf99ff27e5cae3e4c35d84fcc7365ac7c6a0b647d283628956f63e6be3409d9",
+        ".miptex": "13c6220f8e01662705bc70c5ee9ed59ce91cb99b90e6d87197c3af1fba23a1ae"
+      }
+    },
+    {
+      "name": "R18_IRON",
+      "source": "AT_IRON",
+      "sourceSha256": "72380dbbe2ed387a7137275956f321a614967329a54b224abe5dde2763bbda17",
+      "kind": "iron",
+      "median": [
+        42.0,
+        45.0,
+        47.0
+      ],
+      "normalMinZ": 0.9432508987387286,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "3b889e0c9f6a6fb0b7e371632ad55bd946dbb3baa7a6c81a85b4058887bf0434",
+        "_normal.tga": "877fe96eb36da6cd141e7a1bfff80151c3d635f3578d6193a47f165aaaf90505",
+        ".miptex": "9a9b9e2b2900ab2762b12186fd6b46927a1ae22da7c685c8885d1f13d20ea53c"
+      }
+    },
+    {
+      "name": "R18_RIB",
+      "source": "AT_RIB",
+      "sourceSha256": "fa6be4f5a43fc820b331cfa0d9af65e100c440025a1f15b8f07b810b5da2740b",
+      "kind": "rib",
+      "median": [
+        48.0,
+        53.0,
+        55.0
+      ],
+      "normalMinZ": 0.9192534597494323,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "db12320eef81dcbef9b6f8b660c221026ecac86b0d85be384f80569b60755772",
+        "_normal.tga": "9dd01bfe0618aa07b193e663fc40fe35313165b28a9f229d0989a4ff546ac32e",
+        ".miptex": "d0543045284331ab674e418e9df4a65279b47e85d93431208ca9076b9a60654c"
+      }
+    },
+    {
+      "name": "R18_BRASS",
+      "source": "AT_BRASS",
+      "sourceSha256": "2497ee48e2f5595903264033796f91e728dd6651748145f15c655a05c08157db",
+      "kind": "brass",
+      "median": [
+        67.0,
+        58.0,
+        43.0
+      ],
+      "normalMinZ": 0.945501121243491,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "c5cd5ec46d45dff6c6c0f83b785d8d7f6071188f710bc4555b6e94dc41a713ce",
+        "_normal.tga": "c1a4b86f5f1fe7483c7b607bf2750abae0115b73aefd6b758dab3d1d5d7c0009",
+        ".miptex": "36c952f5c822b6cc0c7691ca04822fc36a05b1864d7f50babfcb2e91b811b016"
+      }
+    }
+  ]
+}

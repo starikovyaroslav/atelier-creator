@@ -1,0 +1,116 @@
+[
+  {
+    "label": "01-entry-axis",
+    "target": [
+      0,
+      24,
+      0,
+      0,
+      null
+    ],
+    "pose": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "gameTime": 7.25,
+    "wallMs": 67216,
+    "events": 0,
+    "lookSource": "ordinary neutral native eye-level"
+  },
+  {
+    "label": "02-approach-axis",
+    "target": [
+      0,
+      18,
+      0,
+      0,
+      null
+    ],
+    "pose": [
+      0,
+      -654,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "gameTime": 19,
+    "wallMs": 103799,
+    "events": 0,
+    "lookSource": "ordinary neutral native eye-level"
+  },
+  {
+    "label": "03-plaza-eye",
+    "target": [
+      0,
+      12,
+      0,
+      0,
+      null
+    ],
+    "pose": [
+      0,
+      -429,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "gameTime": 29.5,
+    "wallMs": 134748,
+    "events": 0,
+    "lookSource": "ordinary neutral native eye-level"
+  },
+  {
+    "label": "05-queue-eye",
+    "target": [
+      -3.2,
+      7.4,
+      -5.2,
+      7.1,
+      0
+    ],
+    "pose": [
+      -118.31,
+      -263.75,
+      36.03,
+      0,
+      177.81,
+      28,
+      1
+    ],
+    "gameTime": 56.63,
+    "wallMs": 183291,
+    "events": 0,
+    "lookSource": "ordinary neutral native eye-level"
+  },
+  {
+    "label": "06-desk-axis",
+    "target": [
+      0,
+      4,
+      0,
+      -7,
+      0
+    ],
+    "pose": [
+      -3.53,
+      -152.53,
+      36.03,
+      0,
+      76.48,
+      28,
+      1
+    ],
+    "events": 0,
+    "lookSource": "ordinary native eye-level; baseline strict yaw QA failure, retained genuine screenshot",
+    "originalImage": "failure.png"
+  }
+]

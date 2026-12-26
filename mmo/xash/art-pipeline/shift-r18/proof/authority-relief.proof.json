@@ -1,0 +1,101 @@
+{
+  "status": "original exact-paired-wall-UV-relief",
+  "rows": [
+    {
+      "name": "R18_LANCET_A",
+      "source": "R18_MASON original slate derivative",
+      "sourceSha256": "d637461ceac234b0d5c3fec17b95b026165d52dd874f8b497d89f3cf00307c73",
+      "faceIds": [
+        17223,
+        12974
+      ],
+      "centerNativeUV": [
+        8.399999999999977,
+        153.39999999999998
+      ],
+      "worldZ": 21.1,
+      "worldHeight": [
+        0.64,
+        5.24
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "normalMinZ": 0.9256279051844252,
+      "hashes": {
+        ".tga": "eee385bbf848eae69d52d0fb2cda05f41e1b47d2b244e419d6f28592420a3aa8",
+        "_normal.tga": "7c2aac6fa2c4dd43a95069788914bd1f32d82a70d0771796aba90aa146834be4",
+        ".miptex": "d8e40ae1bd7f96ff21b61a05e3ddd1680b5df7145657cdbc273e8e0793e1fb29"
+      }
+    },
+    {
+      "name": "R18_LANCET_B",
+      "source": "R18_MASON original slate derivative",
+      "sourceSha256": "d637461ceac234b0d5c3fec17b95b026165d52dd874f8b497d89f3cf00307c73",
+      "faceIds": [
+        16688,
+        12973
+      ],
+      "centerNativeUV": [
+        15.199999999999989,
+        153.39999999999998
+      ],
+      "worldZ": 13.8,
+      "worldHeight": [
+        0.64,
+        5.24
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "normalMinZ": 0.9315511605124467,
+      "hashes": {
+        ".tga": "4c0cdc0411f4dd47ebed7da72b66f13db2308ce7363e008e853cecf5257e46f1",
+        "_normal.tga": "542ef02eff72ae076b8b00a2522709aac158ede1bf6a59bc7bacdf3ad4f61516",
+        ".miptex": "edfeb062848874070df0381a0f4d78668ea678cbfe3ab4b365e890671e8d90c7"
+      }
+    },
+    {
+      "name": "R18_LANCET_C",
+      "source": "R18_MASON original slate derivative",
+      "sourceSha256": "d637461ceac234b0d5c3fec17b95b026165d52dd874f8b497d89f3cf00307c73",
+      "faceIds": [
+        14527,
+        9993
+      ],
+      "centerNativeUV": [
+        148.0,
+        153.39999999999998
+      ],
+      "worldZ": 3.0,
+      "worldHeight": [
+        0.64,
+        5.24
+      ],
+      "nativeSize": [
+        256,
+        256
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "normalMinZ": 0.9292441436359884,
+      "hashes": {
+        ".tga": "b63055f549a697e8035e2fb051e5de50fd68bda288f1219db7a55fc898bfe25a",
+        "_normal.tga": "d9a28c48035cd84c484b9b8a2d342bfd0e3b3f95027d93d49104042438c80f40",
+        ".miptex": "26f264661b73885f20888c95ba6fae80d2506e0c98158972c9924ceadd57f211"
+      }
+    }
+  ]
+}

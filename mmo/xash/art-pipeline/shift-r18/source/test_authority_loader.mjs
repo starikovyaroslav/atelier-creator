@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+import {loadShiftAuthorityKit,activateShiftAuthorityKit} from './work/source/mmo/xash/view/shift-r18-authority-kit.mjs';
+const writes=[],calls=[];const fs={mkdirTree(){},writeFile:(p,b)=>writes.push([p,b.length])};const r=await loadShiftAuthorityKit(fs,async path=>{const f='hive-r18/kit/native/'+path.split('/').at(-1),b=await readFile(f);return{ok:true,json:()=>JSON.parse(b),arrayBuffer:()=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}});globalThis.document={body:{dataset:{}}};activateShiftAuthorityKit({em:{command:c=>calls.push(c)}},r);
+assert.deepEqual(r.map(x=>x.slot),[10,11,12]);assert.equal(writes.length,3);assert.equal(document.body.dataset.shiftR18AuthorityCount,'3');assert.deepEqual(calls.map(c=>c.split(' ')[1]),['10','11','12']);console.log({status:'PASS',calls,writes});

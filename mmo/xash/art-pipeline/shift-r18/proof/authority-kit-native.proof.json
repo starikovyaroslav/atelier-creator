@@ -1,0 +1,60 @@
+{
+  "status": "native-kit-from-Blender-fit-pass",
+  "sourceBspSha256": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+  "models": [
+    {
+      "id": "hive_r18_authority_entry",
+      "file": "hive_r18_authority_entry.mdl",
+      "slot": 10,
+      "anchorNative": [
+        0.0,
+        -641.469,
+        269.225
+      ],
+      "sha256": "ba2095090e91f44409cb9003c2dc76b03ca29e14843cafdf30895cb60c240c76",
+      "bytes": 765984,
+      "triangles": 3980,
+      "uniqueNativeVertices": 7522,
+      "bspSha256": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+      "decodedNativePositionMaxError": 1.3864040397493227e-05,
+      "parts": 7
+    },
+    {
+      "id": "hive_r18_authority_plaza",
+      "file": "hive_r18_authority_plaza.mdl",
+      "slot": 11,
+      "anchorNative": [
+        0.008,
+        -370.069,
+        276.29
+      ],
+      "sha256": "4626427389ac3df8975a1287a362ade70760e4aa1eed2b349cabad95c966036e",
+      "bytes": 784964,
+      "triangles": 4240,
+      "uniqueNativeVertices": 7992,
+      "bspSha256": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+      "decodedNativePositionMaxError": 7.591247538130119e-06,
+      "parts": 7
+    },
+    {
+      "id": "hive_r18_authority_registrar",
+      "file": "hive_r18_authority_registrar.mdl",
+      "slot": 12,
+      "anchorNative": [
+        0.309,
+        15.331,
+        277.1
+      ],
+      "sha256": "a0037ef527cce0b1d2caf833f517776e7400b95848f96fba3c82d620df932f55",
+      "bytes": 818544,
+      "triangles": 4700,
+      "uniqueNativeVertices": 8824,
+      "bspSha256": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+      "decodedNativePositionMaxError": 7.6141357396863896e-06,
+      "parts": 7
+    }
+  ],
+  "totalBytes": 2369492,
+  "totalTriangles": 12920,
+  "nativeSlotScope": "10/11/12 replace only original low decorative hanging fixture overlays, preserving exact native lamp strips and all role slots"
+}

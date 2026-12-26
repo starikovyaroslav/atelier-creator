@@ -1,0 +1,8 @@
+{
+  "status": "pass-exact-native-material-and-geometry-continuity",
+  "allTriangleVertexAndUVOrderExactV3": true,
+  "allEightStudioPaletteBytesIdentical": true,
+  "allSevenDecodedStudioTextureSharedEdgesExact": true,
+  "nativePaletteSha256": "cb07d03c9fca1ab685b8bd30642a2d7c0049a869ec278c0e1b5fe25f0e39e0ef",
+  "nativeBspUnchanged": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a"
+}

@@ -57,9 +57,44 @@ def require_verified_geological_sky(root, proof_file, rebuild_file):
         if len(raw)!=786476 or h!=p['faces'][face]['sha256'] or h!=r['faceHashes'][name]:raise SystemExit('Unverified or stale geological sky face '+name)
     return faces
 
+def require_verified_rear_bsp(base, root):
+    import struct
+    r=json.loads((root/'native-remap.proof.json').read_text())
+    o=json.loads((root/'rear-union-oracle.proof.json').read_text())
+    old=base.read_bytes();new=(root/'arrakis_basin.bsp').read_bytes()
+    digest=lambda raw:hashlib.sha256(raw).hexdigest()
+    if digest(old)!=r.get('baseSha256') or digest(new)!=r.get('newSha256') or digest(new)!=o.get('newBsp') or r.get('status')!='root-first-native-hulls-semantic-exact' or not r.get('allCanonicalHullsExactV1') or not r.get('physicalOldFallbackGraphExact') or not r.get('noCycles') or o.get('status')!='pass' or o.get('nonBoundaryOracleDifferences')!=0 or o.get('removedExistingSolid')!=0 or o.get('outsideEnvelopeDifferences')!=0 or o.get('routeDifferences')!=0 or o.get('roleDifferences')!=0 or o.get('deterministicSecondIndependentBsp')!='byte-identical':
+        raise SystemExit('Rebuild and verify native rear geology clip union before packaging')
+    def lump(raw,i):
+        p,n=struct.unpack_from('<ii',raw,4+8*i);return raw[p:p+n]
+    if not lump(new,1).startswith(lump(old,1)) or any(lump(new,i)!=lump(old,i) for i in range(15) if i not in (1,9,14)):
+        raise SystemExit('Rear geology altered accepted visual BSP data')
+    clip=list(struct.iter_unpack('<Ihh',lump(new,9)))
+    model=struct.unpack('<9f7i',lump(new,14))
+    for i in range(1,4):
+        row=r['proofs'][str(i)];start=row['root'];end=row['last']
+        if model[9+i]!=start or not (0<=start<end<len(clip)):
+            raise SystemExit('Rear geometry invalid hull bounds')
+        for j in range(start,end+1):
+            if any(ch>=0 and not j<ch<=end for ch in clip[j][1:]):
+                raise SystemExit('Rear geometry invalid native clip child order')
+    rebuilt=json.loads((root/'rear-rebuild.proof.json').read_text());winding=json.loads((root/'rear-outward-winding.proof.json').read_text())
+    if rebuilt.get('status')!='pass' or not rebuilt.get('allEightEvaluatedNPZAndNativeMDLByteExact') or not winding.get('allOriginalVisibleTriangleVertexUVSetsExact') or not winding.get('allTrianglesOutwardMatchedOriginalConvexCorePlane'):
+        raise SystemExit('Rear geometry missing reproducible outward orientation proof')
+    smooth=json.loads((root/'rear-smooth-normals.proof.json').read_text());continuity=json.loads((root/'rear-v4-continuity.proof.json').read_text())
+    if smooth.get('minCrossGroupNormalDot',0)<.999 or not continuity.get('allTriangleVertexAndUVOrderExactV3') or not continuity.get('allSevenDecodedStudioTextureSharedEdgesExact') or continuity.get('nativeBspUnchanged')!=digest(new):
+        raise SystemExit('Rear geometry is missing native material/normal continuity proof')
+    m=json.loads((root/'rear/manifest.json').read_text());assert m['version']==1 and not m['prototype'] and [e['slot'] for e in m['entries']]==list(range(8,16))
+    for e in m['entries']:
+        raw=(root/'rear'/e['file']).read_bytes()
+        if e['bspSha256']!=digest(new) or len(raw)!=e['bytes'] or digest(raw)!=e['sha256'] or rebuilt['hashes']['rear/'+e['file']]!=digest(raw):
+            raise SystemExit('Rear geometry asset not matched to accepted BSP')
+    return digest(new)
+
 if args.include_campaign_worlds:
     require_verified_geological_sky(XASH/'art-pipeline/arrakis-r12/sky',XASH/'art-pipeline/arrakis-r12/sky-bake.proof.json',XASH/'art-pipeline/arrakis-r12/independent-rebuild.proof.json')
     require_verified_compound_bsp(XASH / 'art-pipeline/arrakis-r11/arrakis_basin.bsp', XASH / 'art-pipeline/arrakis-r11/clip-rebuild.proof.json')
+    require_verified_rear_bsp(XASH/'art-pipeline/arrakis-r11/arrakis_basin.bsp',XASH/'art-pipeline/arrakis-r13')
     require_verified_wind_client(XASH / 'view/runtime/hive_client.wasm', XASH / 'art-pipeline/arrakis-r10/native-build.proof.json')
 
 out = args.output.resolve()
@@ -137,7 +172,7 @@ if args.include_campaign_worlds:
         put(hero/'manifest.json',dest+'/hero/manifest.json')
         for entry in m['entries']:put(hero/entry['file'],dest+'/hero/'+entry['file'])
     arr=XASH/'.build/arrakis-textured'
-    put(XASH/'art-pipeline/arrakis-r11/arrakis_basin.bsp','xash/worlds/arrakis/basin/arrakis_basin.bsp')
+    put(XASH/'art-pipeline/arrakis-r13/arrakis_basin.bsp','xash/worlds/arrakis/basin/arrakis_basin.bsp')
     for f in sorted((arr/'materials').iterdir()):
         if f.suffix in ('.tga','.json'):put(f,'xash/worlds/arrakis/basin/materials/'+f.name)
     for face in ('bk','dn','ft','lf','rt','up'):
@@ -178,6 +213,10 @@ if args.include_campaign_worlds:
     assert m['version']==1 and [e['slot'] for e in m['entries']]==[38,39,40,41]
     put(compound/'manifest.json','xash/worlds/arrakis/basin/compound/manifest.json')
     for e in m['entries']:put(compound/e['file'],'xash/worlds/arrakis/basin/compound/'+e['file'])
+    rear=XASH/'art-pipeline/arrakis-r13/rear'
+    m=json.loads((rear/'manifest.json').read_text())
+    put(rear/'manifest.json','xash/worlds/arrakis/basin/rear/manifest.json')
+    for e in m['entries']:put(rear/e['file'],'xash/worlds/arrakis/basin/rear/'+e['file'])
     for f in sorted((XASH/'licenses').iterdir()):
         if f.is_file():put(f,'licenses/'+f.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'

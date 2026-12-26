@@ -1,0 +1,104 @@
+{
+  "status": "pass-outward-winding-correction",
+  "allOriginalBlenderCollisionCoresByteExact": true,
+  "allOriginalVisibleTriangleVertexUVSetsExact": true,
+  "allTrianglesOutwardMatchedOriginalConvexCorePlane": true,
+  "groups": [
+    {
+      "group": 0,
+      "triangles": 1256,
+      "outwardNormalMinDot": 0.17361652851104736,
+      "outwardNormalMedianDot": 0.9986385159552046,
+      "weightedOutwardAreaVector": [
+        -17.370361328125,
+        70.83328247070312,
+        69.8958511352539
+      ],
+      "allTriangleVerticesAndUVsExactIgnoringWinding": true
+    },
+    {
+      "group": 1,
+      "triangles": 1308,
+      "outwardNormalMinDot": 0.9612286855129812,
+      "outwardNormalMedianDot": 0.9991395686579644,
+      "weightedOutwardAreaVector": [
+        -9.442131996154785,
+        85.20825958251953,
+        69.68753814697266
+      ],
+      "allTriangleVerticesAndUVsExactIgnoringWinding": true
+    },
+    {
+      "group": 2,
+      "triangles": 1244,
+      "outwardNormalMinDot": 0.9720184295722615,
+      "outwardNormalMedianDot": 0.9989962910450668,
+      "weightedOutwardAreaVector": [
+        10.586421966552734,
+        72.08328247070312,
+        81.45830535888672
+      ],
+      "allTriangleVerticesAndUVsExactIgnoringWinding": true
+    },
+    {
+      "group": 3,
+      "triangles": 1184,
+      "outwardNormalMinDot": 0.9311480379260019,
+      "outwardNormalMedianDot": 0.9982803679388363,
+      "weightedOutwardAreaVector": [
+        4.1936774253845215,
+        52.91667175292969,
+        67.49994659423828
+      ],
+      "allTriangleVerticesAndUVsExactIgnoringWinding": true
+    },
+    {
+      "group": 4,
+      "triangles": 1020,
+      "outwardNormalMinDot": 0.9499738528240229,
+      "outwardNormalMedianDot": 0.998845313569354,
+      "weightedOutwardAreaVector": [
+        0.13734227418899536,
+        48.02086639404297,
+        70.72916412353516
+      ],
+      "allTriangleVerticesAndUVsExactIgnoringWinding": true
+    },
+    {
+      "group": 5,
+      "triangles": 1124,
+      "outwardNormalMinDot": 0.9607861789012405,
+      "outwardNormalMedianDot": 0.9986265463524949,
+      "weightedOutwardAreaVector": [
+        -6.168214797973633,
+        63.54167556762695,
+        81.77071380615234
+      ],
+      "allTriangleVerticesAndUVsExactIgnoringWinding": true
+    },
+    {
+      "group": 6,
+      "triangles": 1304,
+      "outwardNormalMinDot": 0.9559152196666988,
+      "outwardNormalMedianDot": 0.9990449105355961,
+      "weightedOutwardAreaVector": [
+        -3.7368814945220947,
+        82.39581298828125,
+        66.2499771118164
+      ],
+      "allTriangleVerticesAndUVsExactIgnoringWinding": true
+    },
+    {
+      "group": 7,
+      "triangles": 1478,
+      "outwardNormalMinDot": 0.12552805244922638,
+      "outwardNormalMedianDot": 0.9987253155411859,
+      "weightedOutwardAreaVector": [
+        21.824846267700195,
+        75.83329772949219,
+        72.91653442382812
+      ],
+      "allTriangleVerticesAndUVsExactIgnoringWinding": true
+    }
+  ]
+}

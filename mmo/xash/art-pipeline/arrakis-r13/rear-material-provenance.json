@@ -1,0 +1,72 @@
+{
+  "status": "pass-original-continuous-geology-material-strip",
+  "pinnedCC0": {
+    "clay_plaster_diffuse.jpg": "82e43c68bddebb55a18577ae3cb0d01c02c23f086d342a854ff8a174d9f4fd73",
+    "worn_rock_natural_01_diffuse.jpg": "ef6c74732c61974c5df7f0f7185e7d6a97308198bf10aec7a0e95e953a617d9e",
+    "dry_ground_01_diffuse.jpg": "75222fc97a82b635a09cf8f2891dd58bc42e49599b9fda920b2c50193fe85e9f"
+  },
+  "stripWidth": 4089,
+  "height": 512,
+  "segments": 8,
+  "sharedEdgesExact": true,
+  "nativeAlbedoOnly": true,
+  "segmentsHashes": [
+    {
+      "segment": 0,
+      "albedo": "0b668d88a1d059e9a85df77380584456fb655474e85a19f75eb895c4a3329c55",
+      "_normal": "d528161752b718d90cd534ee6e84ca2ec3abf75628598973e051148bea86295c",
+      "_rough": "86d43fc141f6badcc3cb4e2159fbf07f917b6a98a17feb94de14682637024947"
+    },
+    {
+      "segment": 1,
+      "albedo": "c237296fcc4d733126d13c2b66f58ef60183ab77b5269612b6cc076ecbd518b7",
+      "_normal": "af503c0e1d65ccdc299de9fa1bf28e7a4efb1d23a80944bd6061937909ff5c4f",
+      "_rough": "98231e06698a19acd8476230c1bb6ca42061348956a5436e30f089b3e962e6de"
+    },
+    {
+      "segment": 2,
+      "albedo": "3c9c7c9e50ba6ad4face9161066bb1ac1ba7cfd613956a78eb4532ce3e787962",
+      "_normal": "498cd9d4151ab7abc40a8d478dc9f68d0623cb5c35a9a5cd1b025e6f1d40ddb5",
+      "_rough": "ab93e5c618152302453d72e2247fc60728fd978db0af3eae5c30a64b9335a512"
+    },
+    {
+      "segment": 3,
+      "albedo": "98c8b84d01f04ef07bc393fe32860ea8374fb5975ef6b8428acbdf61a0fd5d8c",
+      "_normal": "9e01ed633a79d964ed47bd154fe83626a505e34b053f35485286bd7faf92346f",
+      "_rough": "2acc1f1eb8b2f8ddfcd14312fae237bf2132014b5f1a75a0ecba889fc1ce7d18"
+    },
+    {
+      "segment": 4,
+      "albedo": "297e22f5c974096d17e77cf48c21fc4d6bd4b735962cd85e1c388eeb84edbd4d",
+      "_normal": "1dfc3c4cae6fd4ad6c87c7a6dd4632f5dd1dd9a076615fba1618a0233cce7e23",
+      "_rough": "ba626c6e93dcd66bb25e472e37ac6c5d133464d5807228df095a9e8a08b47435"
+    },
+    {
+      "segment": 5,
+      "albedo": "5eedc0a4cd95443119c624b75ff36963e26281b99a3ae6554192f1fb9f5bfbea",
+      "_normal": "c94f0ecb6a1bba61d1eab04c67f98cbc8ca99233305d3e1341f3c4c3b9f76183",
+      "_rough": "03af0fe7f2fcff890860f9080f51ef1d3d5bf1da7265b7d75d695ec5d43bcef0"
+    },
+    {
+      "segment": 6,
+      "albedo": "53d9a96d8cde3a8dc6f4b189e0a11a928ac30c97dec9e78722a901b0f14e4378",
+      "_normal": "d1796ece61ce21bf567b33115036b7eb98132f2b71050db429997b0c9326d24f",
+      "_rough": "1f17f59d9af7f6fdc09608138babb4eee7debfe7116768c9040d6de9b90c89ee"
+    },
+    {
+      "segment": 7,
+      "albedo": "8d4b42ae90507d0f1a28e7ecde1f5da91daf4445e524a2f815ce2c07bd7d4e0f",
+      "_normal": "d2be124df899d570a69066efdfa39e2ac0f0b321de0df9cd5404a34fe0adad52",
+      "_rough": "414998d95966fdd8ee6efa47d93dd9faefa3eb5562eb7911a0f750412e3b6b72"
+    }
+  ],
+  "nativeFloorFootTreatment": {
+    "sourceFloorSha256": "ef3f142690be411a26179ee076e4f8b6dfb9806e05784d12ff39dff81531e603",
+    "nativeTexInfoScale": 1.75,
+    "nativeTextureSize": 512,
+    "blendHeightM": 1.8,
+    "floorBlendAtFoot": 0.74,
+    "albedoGainAtFoot": 1.305,
+    "gainAtCrest": 1.045
+  }
+}

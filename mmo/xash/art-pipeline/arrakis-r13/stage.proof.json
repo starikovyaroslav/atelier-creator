@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "fileCount": 518,
+  "manifestSha256": "e4fe61f6f1e972f2fbad16a2e1f03fb9bc4b36da7aca27892ea130f35959fdf4",
+  "nestedHashes": 242,
+  "baseManifest": "8ea95f372feeaf64be83a290673eaf48f1e512adc646129feb88d56ae2e38c66",
+  "changedFiles": {
+    "shift-lab-manifest.json": "76c512b758574aced07eb84b13def1399498b13dde26e4ba43a2628899f569c5",
+    "hive-build-manifest.json": "e4fe61f6f1e972f2fbad16a2e1f03fb9bc4b36da7aca27892ea130f35959fdf4",
+    "xash/runtime/hive.js": "e2e2625535758574f232ef19ca1a7e01cdc485a86bdbd5d1ae716ebf5234ce30",
+    "xash/worlds/arrakis/basin/arrakis_basin.bsp": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+    "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_07.mdl": "bf608fbb42a774e9f99d82acd3af429bd908c5c94f1e9fbc739d471b48b20e17",
+    "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_01.mdl": "9733dafb88addb38d52aa989bdbd06a91c026895263d8f4d3974573971c35430",
+    "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_06.mdl": "40d7472a6e6b53ce92c878003a7d10b06de6b21a39a58b579dc79489cbb6abaa",
+    "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_04.mdl": "32e6004af2fe9a339f8f0b560492742648cda243ea55fe0a0f7539aac981df50",
+    "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_03.mdl": "37363cf2be376c7c7ef54d939fcb2706d77980edaae02641d636499316394b10",
+    "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_05.mdl": "232326c08f8fbf4504e9f8aca869db705f511fb587e1e3ee49406af0daf693b6",
+    "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_02.mdl": "307b667e68c0f39dd0b2efa965b614fcf63230cd0b3b58ef77074f0211d05310",
+    "xash/worlds/arrakis/basin/rear/manifest.json": "2c29202b2c45c0eff6dcea1c803505880ad05ac03cc25100bbf2c9e7653dadbc",
+    "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_00.mdl": "304721f7802f5cc1b2d74eebc7122ae3c4345613f5537cf1882520af7b20922a"
+  }
+}

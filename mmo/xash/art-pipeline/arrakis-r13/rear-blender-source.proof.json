@@ -1,0 +1,772 @@
+{
+  "status": "Blender-authored-continuous-rear-basin-geology",
+  "editableSource": "arrakis_r13_rear_basin_geology.blend",
+  "nativeCoreCount": 24,
+  "visibleModelGroups": [
+    {
+      "group": 0,
+      "triangles": 1256,
+      "vertices": 867,
+      "anchorNative": [
+        -1417.5,
+        -1588,
+        95
+      ],
+      "nativeBounds": [
+        [
+          -1622.192626953125,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -1215.0,
+          -1542.0,
+          148.0
+        ]
+      ]
+    },
+    {
+      "group": 1,
+      "triangles": 1308,
+      "vertices": 827,
+      "anchorNative": [
+        -1012.5,
+        -1588,
+        95
+      ],
+      "nativeBounds": [
+        [
+          -1215.0,
+          -1656.0,
+          0.0
+        ],
+        [
+          -810.0,
+          -1525.0,
+          176.0
+        ]
+      ]
+    },
+    {
+      "group": 2,
+      "triangles": 1244,
+      "vertices": 769,
+      "anchorNative": [
+        -607.5,
+        -1588,
+        95
+      ],
+      "nativeBounds": [
+        [
+          -810.0,
+          -1656.0,
+          -3.9968028886505635e-15
+        ],
+        [
+          -405.0,
+          -1516.0,
+          176.0
+        ]
+      ]
+    },
+    {
+      "group": 3,
+      "triangles": 1184,
+      "vertices": 747,
+      "anchorNative": [
+        -202.5,
+        -1588,
+        95
+      ],
+      "nativeBounds": [
+        [
+          -405.0,
+          -1656.0,
+          0.0
+        ],
+        [
+          7.993605777301127e-15,
+          -1541.0,
+          131.0
+        ]
+      ]
+    },
+    {
+      "group": 4,
+      "triangles": 1020,
+      "vertices": 647,
+      "anchorNative": [
+        202.5,
+        -1588,
+        95
+      ],
+      "nativeBounds": [
+        [
+          -7.993605777301127e-15,
+          -1656.0,
+          -1.043508909754395e-15
+        ],
+        [
+          405.0,
+          -1538.0,
+          94.0
+        ]
+      ]
+    },
+    {
+      "group": 5,
+      "triangles": 1124,
+      "vertices": 693,
+      "anchorNative": [
+        607.5,
+        -1588,
+        95
+      ],
+      "nativeBounds": [
+        [
+          405.0,
+          -1656.0,
+          -3.9968028886505635e-15
+        ],
+        [
+          810.0,
+          -1518.0,
+          137.0
+        ]
+      ]
+    },
+    {
+      "group": 6,
+      "triangles": 1304,
+      "vertices": 802,
+      "anchorNative": [
+        1012.5,
+        -1588,
+        95
+      ],
+      "nativeBounds": [
+        [
+          810.0,
+          -1656.0,
+          0.0
+        ],
+        [
+          1215.0,
+          -1531.0,
+          181.0
+        ]
+      ]
+    },
+    {
+      "group": 7,
+      "triangles": 1478,
+      "vertices": 988,
+      "anchorNative": [
+        1417.5,
+        -1588,
+        95
+      ],
+      "nativeBounds": [
+        [
+          1215.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          1622.05078125,
+          -1536.0,
+          181.0
+        ]
+      ]
+    }
+  ],
+  "coreRecords": [
+    {
+      "name": "Native core 00",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -1620.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -1485.0,
+          -1542.99998,
+          127.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 01",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -1485.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -1350.0,
+          -1541.99995,
+          141.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 02",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -1350.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -1215.0,
+          -1541.99995,
+          148.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 03",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -1215.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -1080.0,
+          -1548.0,
+          148.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 04",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -1080.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -945.0,
+          -1544.00002,
+          169.00001
+        ]
+      ]
+    },
+    {
+      "name": "Native core 05",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -945.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -810.0,
+          -1524.99998,
+          176.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 06",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -810.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -675.0,
+          -1515.99998,
+          176.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 07",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -675.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -540.0,
+          -1515.99998,
+          142.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 08",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -540.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -405.0,
+          -1526.00002,
+          142.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 09",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -405.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -270.0,
+          -1545.00005,
+          131.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 10",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -270.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -135.0,
+          -1548.0,
+          125.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 11",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          -135.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          0.0,
+          -1541.00006,
+          94.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 12",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          0.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          135.0,
+          -1541.00006,
+          94.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 13",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          135.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          270.0,
+          -1542.99998,
+          86.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 14",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          270.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          405.0,
+          -1537.99997,
+          82.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 15",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          405.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          540.0,
+          -1523.00006,
+          115.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 16",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          540.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          675.0,
+          -1518.00005,
+          137.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 17",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          675.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          810.0,
+          -1518.00005,
+          137.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 18",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          810.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          945.0,
+          -1531.00003,
+          165.00001
+        ]
+      ]
+    },
+    {
+      "name": "Native core 19",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          945.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          1080.0,
+          -1550.99995,
+          178.00001
+        ]
+      ]
+    },
+    {
+      "name": "Native core 20",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          1080.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          1215.0,
+          -1549.00003,
+          181.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 21",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          1215.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          1350.0,
+          -1537.99997,
+          181.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 22",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          1350.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          1485.0,
+          -1536.00005,
+          149.0
+        ]
+      ]
+    },
+    {
+      "name": "Native core 23",
+      "vertices": 14,
+      "faces": 24,
+      "boundsNative": [
+        [
+          1485.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          1620.0,
+          -1536.00005,
+          149.0
+        ]
+      ]
+    }
+  ],
+  "worldNodeCrossSections": [
+    {
+      "nativeX": -1620,
+      "frontNativeY": -1547,
+      "crestNativeY": -1598,
+      "crestNativeZ": 97,
+      "rearNativeZ": 81
+    },
+    {
+      "nativeX": -1485,
+      "frontNativeY": -1543,
+      "crestNativeY": -1610,
+      "crestNativeZ": 127,
+      "rearNativeZ": 110
+    },
+    {
+      "nativeX": -1350,
+      "frontNativeY": -1542,
+      "crestNativeY": -1620,
+      "crestNativeZ": 141,
+      "rearNativeZ": 124
+    },
+    {
+      "nativeX": -1215,
+      "frontNativeY": -1548,
+      "crestNativeY": -1620,
+      "crestNativeZ": 148,
+      "rearNativeZ": 131
+    },
+    {
+      "nativeX": -1080,
+      "frontNativeY": -1553,
+      "crestNativeY": -1607,
+      "crestNativeZ": 147,
+      "rearNativeZ": 128
+    },
+    {
+      "nativeX": -945,
+      "frontNativeY": -1544,
+      "crestNativeY": -1594,
+      "crestNativeZ": 169,
+      "rearNativeZ": 143
+    },
+    {
+      "nativeX": -810,
+      "frontNativeY": -1525,
+      "crestNativeY": -1589,
+      "crestNativeZ": 176,
+      "rearNativeZ": 145
+    },
+    {
+      "nativeX": -675,
+      "frontNativeY": -1516,
+      "crestNativeY": -1595,
+      "crestNativeZ": 142,
+      "rearNativeZ": 113
+    },
+    {
+      "nativeX": -540,
+      "frontNativeY": -1526,
+      "crestNativeY": -1603,
+      "crestNativeZ": 142,
+      "rearNativeZ": 110
+    },
+    {
+      "nativeX": -405,
+      "frontNativeY": -1545,
+      "crestNativeY": -1607,
+      "crestNativeZ": 131,
+      "rearNativeZ": 101
+    },
+    {
+      "nativeX": -270,
+      "frontNativeY": -1553,
+      "crestNativeY": -1608,
+      "crestNativeZ": 125,
+      "rearNativeZ": 98
+    },
+    {
+      "nativeX": -135,
+      "frontNativeY": -1548,
+      "crestNativeY": -1611,
+      "crestNativeZ": 81,
+      "rearNativeZ": 65
+    },
+    {
+      "nativeX": 0,
+      "frontNativeY": -1541,
+      "crestNativeY": -1614,
+      "crestNativeZ": 94,
+      "rearNativeZ": 81
+    },
+    {
+      "nativeX": 135,
+      "frontNativeY": -1543,
+      "crestNativeY": -1612,
+      "crestNativeZ": 86,
+      "rearNativeZ": 77
+    },
+    {
+      "nativeX": 270,
+      "frontNativeY": -1546,
+      "crestNativeY": -1602,
+      "crestNativeZ": 82,
+      "rearNativeZ": 76
+    },
+    {
+      "nativeX": 405,
+      "frontNativeY": -1538,
+      "crestNativeY": -1589,
+      "crestNativeZ": 80,
+      "rearNativeZ": 74
+    },
+    {
+      "nativeX": 540,
+      "frontNativeY": -1523,
+      "crestNativeY": -1587,
+      "crestNativeZ": 115,
+      "rearNativeZ": 100
+    },
+    {
+      "nativeX": 675,
+      "frontNativeY": -1518,
+      "crestNativeY": -1597,
+      "crestNativeZ": 137,
+      "rearNativeZ": 114
+    },
+    {
+      "nativeX": 810,
+      "frontNativeY": -1531,
+      "crestNativeY": -1612,
+      "crestNativeZ": 134,
+      "rearNativeZ": 108
+    },
+    {
+      "nativeX": 945,
+      "frontNativeY": -1551,
+      "crestNativeY": -1618,
+      "crestNativeZ": 165,
+      "rearNativeZ": 130
+    },
+    {
+      "nativeX": 1080,
+      "frontNativeY": -1559,
+      "crestNativeY": -1615,
+      "crestNativeZ": 178,
+      "rearNativeZ": 140
+    },
+    {
+      "nativeX": 1215,
+      "frontNativeY": -1549,
+      "crestNativeY": -1607,
+      "crestNativeZ": 181,
+      "rearNativeZ": 143
+    },
+    {
+      "nativeX": 1350,
+      "frontNativeY": -1538,
+      "crestNativeY": -1602,
+      "crestNativeZ": 139,
+      "rearNativeZ": 112
+    },
+    {
+      "nativeX": 1485,
+      "frontNativeY": -1536,
+      "crestNativeY": -1601,
+      "crestNativeZ": 149,
+      "rearNativeZ": 124
+    },
+    {
+      "nativeX": 1620,
+      "frontNativeY": -1539,
+      "crestNativeY": -1598,
+      "crestNativeZ": 130,
+      "rearNativeZ": 113
+    }
+  ],
+  "maxVisualErosionReliefNative": 3,
+  "oldPlayableCoreScope": "native rear y<=-1512 only; spawn y=-1296, all native route geometry elsewhere; no verified collision until compiled."
+}

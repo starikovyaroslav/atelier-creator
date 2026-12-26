@@ -1,0 +1,107 @@
+{
+  "status": "pass",
+  "oldBsp": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+  "newBsp": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+  "oracle": "independent SAT: original convex core face + polyhedron edges cross box axes + box axes, all supports, compare clip tree to union or exact old fallback",
+  "rows": [
+    {
+      "region": "global",
+      "hull": 0,
+      "samples": 128947,
+      "newSolidSamples": 0,
+      "floatBoundaryOnly": 0
+    },
+    {
+      "region": "global",
+      "hull": 1,
+      "samples": 128947,
+      "newSolidSamples": 1195,
+      "floatBoundaryOnly": 0
+    },
+    {
+      "region": "global",
+      "hull": 2,
+      "samples": 128947,
+      "newSolidSamples": 1356,
+      "floatBoundaryOnly": 0
+    },
+    {
+      "region": "global",
+      "hull": 3,
+      "samples": 128947,
+      "newSolidSamples": 1284,
+      "floatBoundaryOnly": 0
+    },
+    {
+      "region": "dense rear",
+      "hull": 0,
+      "samples": 1144710,
+      "newSolidSamples": 0,
+      "floatBoundaryOnly": 0
+    },
+    {
+      "region": "dense rear",
+      "hull": 1,
+      "samples": 1144710,
+      "newSolidSamples": 178651,
+      "floatBoundaryOnly": 0
+    },
+    {
+      "region": "dense rear",
+      "hull": 2,
+      "samples": 1144710,
+      "newSolidSamples": 180522,
+      "floatBoundaryOnly": 0
+    },
+    {
+      "region": "dense rear",
+      "hull": 3,
+      "samples": 1144710,
+      "newSolidSamples": 178650,
+      "floatBoundaryOnly": 1
+    },
+    {
+      "region": "shared joins",
+      "hull": 1,
+      "samples": 222750,
+      "newSolidSamples": 40337,
+      "floatBoundaryOnly": 0
+    },
+    {
+      "region": "shared joins",
+      "hull": 2,
+      "samples": 222750,
+      "newSolidSamples": 41847,
+      "floatBoundaryOnly": 0
+    },
+    {
+      "region": "shared joins",
+      "hull": 3,
+      "samples": 222750,
+      "newSolidSamples": 41163,
+      "floatBoundaryOnly": 0
+    }
+  ],
+  "samples": 5762878,
+  "nonBoundaryOracleDifferences": 0,
+  "floatBoundaryOnly": 1,
+  "removedExistingSolid": 0,
+  "outsideEnvelopeDifferences": 0,
+  "routeSamples": 669680,
+  "roleSamples": 8679,
+  "routeDifferences": 0,
+  "roleDifferences": 0,
+  "floatBoundaryExample": {
+    "pointNative": [
+      528.137,
+      -1547.651,
+      104.611
+    ],
+    "hull": 3,
+    "SATMarginNative": 6.241666528694623e-05,
+    "nativeContents": -1,
+    "oracleClosedBoundaryContents": -2,
+    "note": "A single near-plane tie at 0.0000624 native units = 1.734 micrometres in 36u/m scale; packed BSP float precision, not gameplay-sized gap."
+  },
+  "deterministicSecondIndependentBsp": "byte-identical"
+}

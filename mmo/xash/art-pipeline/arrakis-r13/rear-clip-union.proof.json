@@ -1,0 +1,183 @@
+{
+  "status": "exact-native-clip-convex-union-appended",
+  "baseSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+  "newSha256": "5f9c0b8459b80361410dbe65d5a7066315bf0e6af353dcd660d51994d9551a7b",
+  "blenderSourceSha256": "2fe4666e0ce964c96548295ff68a1667c142668fc3ecf4a34eef9eef0615335a",
+  "oldPlanes": 2604,
+  "newPlanes": 4056,
+  "oldClipNodes": 2228,
+  "newClipNodes": 3680,
+  "oldPlaneAndNodePrefixesExact": true,
+  "exactVisualLumps": [
+    0,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    12,
+    13
+  ],
+  "nativeHalfExtents": {
+    "1": [
+      16,
+      16,
+      36
+    ],
+    "2": [
+      32,
+      32,
+      32
+    ],
+    "3": [
+      16,
+      16,
+      18
+    ]
+  },
+  "nativeHalfExtentSource": "Pinned VHLT hullfile.cpp (1=32x32x72,2=64x64x64,3=32x32x36); pinned hlsdk-portable HUD_GetHullBounds normal and crouched match.",
+  "hulls": {
+    "1": {
+      "oldRoot": 0,
+      "newRoot": 2711,
+      "expandedBounds": [
+        [
+          -1636,
+          -1672,
+          -38
+        ],
+        [
+          1636,
+          -1500,
+          217
+        ]
+      ],
+      "expandedBrushes": 24,
+      "planesPerBrush": [
+        20,
+        20,
+        19,
+        21,
+        20,
+        20,
+        21,
+        20,
+        20,
+        21,
+        20,
+        20,
+        20,
+        19,
+        20,
+        20,
+        18,
+        19,
+        20,
+        20,
+        20,
+        19,
+        21,
+        20
+      ],
+      "totalConvexVolumes": 106779683.0
+    },
+    "2": {
+      "oldRoot": 696,
+      "newRoot": 3195,
+      "expandedBounds": [
+        [
+          -1652,
+          -1688,
+          -34
+        ],
+        [
+          1652,
+          -1484,
+          213
+        ]
+      ],
+      "expandedBrushes": 24,
+      "planesPerBrush": [
+        20,
+        20,
+        19,
+        21,
+        20,
+        20,
+        21,
+        20,
+        20,
+        21,
+        20,
+        20,
+        20,
+        19,
+        20,
+        20,
+        18,
+        19,
+        20,
+        20,
+        20,
+        19,
+        21,
+        20
+      ],
+      "totalConvexVolumes": 153190299.0
+    },
+    "3": {
+      "oldRoot": 1410,
+      "newRoot": 3679,
+      "expandedBounds": [
+        [
+          -1636,
+          -1672,
+          -20
+        ],
+        [
+          1636,
+          -1500,
+          199
+        ]
+      ],
+      "expandedBrushes": 24,
+      "planesPerBrush": [
+        20,
+        20,
+        19,
+        21,
+        20,
+        20,
+        21,
+        20,
+        20,
+        21,
+        20,
+        20,
+        20,
+        19,
+        20,
+        20,
+        18,
+        19,
+        20,
+        20,
+        20,
+        19,
+        21,
+        20
+      ],
+      "totalConvexVolumes": 85302695.0
+    }
+  },
+  "allOutsideFallbacksExactOldRoots": true,
+  "canonicalNewHulls": {
+    "1": "d389e0e7a73ac10233ac7a7494b9e213e86cfffcf6d0b25a90e356dc8dbe7d49",
+    "2": "fc6abb6fec9cd1632338b6eb73ad63816b612de8e6d2a1cb80d8d627538a8a92",
+    "3": "cda2d5250b7aa6161178a6141fd7667aa54d66cc7b6ed3619a06569f9b8dfad1"
+  }
+}

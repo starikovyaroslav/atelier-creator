@@ -1,0 +1,62 @@
+{
+  "status": "pass-Blender-global-smooth-normals",
+  "kernelRadiusM": 1.15,
+  "kernelSigmaM": 0.56,
+  "uniqueSmoothVertices": 5662,
+  "sourceTriangles": 9918,
+  "groups": [
+    {
+      "group": 0,
+      "triangles": 1256,
+      "smoothNormalsOutwardMinDot": 0.21525835990905762,
+      "localOutwardCapCorrections": 14
+    },
+    {
+      "group": 1,
+      "triangles": 1308,
+      "smoothNormalsOutwardMinDot": 0.7516438961029053,
+      "localOutwardCapCorrections": 0
+    },
+    {
+      "group": 2,
+      "triangles": 1244,
+      "smoothNormalsOutwardMinDot": 0.7841916084289551,
+      "localOutwardCapCorrections": 0
+    },
+    {
+      "group": 3,
+      "triangles": 1184,
+      "smoothNormalsOutwardMinDot": 0.7669584155082703,
+      "localOutwardCapCorrections": 0
+    },
+    {
+      "group": 4,
+      "triangles": 1020,
+      "smoothNormalsOutwardMinDot": 0.8585445880889893,
+      "localOutwardCapCorrections": 0
+    },
+    {
+      "group": 5,
+      "triangles": 1124,
+      "smoothNormalsOutwardMinDot": 0.8109759092330933,
+      "localOutwardCapCorrections": 0
+    },
+    {
+      "group": 6,
+      "triangles": 1304,
+      "smoothNormalsOutwardMinDot": 0.6349589824676514,
+      "localOutwardCapCorrections": 0
+    },
+    {
+      "group": 7,
+      "triangles": 1478,
+      "smoothNormalsOutwardMinDot": 0.1642749011516571,
+      "localOutwardCapCorrections": 27
+    }
+  ],
+  "coincidentCrossGroupNormalPairs": 1060,
+  "minCrossGroupNormalDot": 0.9999831735618587,
+  "p05CrossGroupNormalDot": 0.9999999199141127,
+  "crossGroupNormalDotBelow95": 0,
+  "examples": []
+}

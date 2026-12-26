@@ -1,0 +1,450 @@
+{
+  "status": "native-rear-Blender-fit-pass",
+  "scope": "Rear strip only; fixed ordinary native actor slots 8\u201315, no overlap existing 3 cast 0\u20132, worm16\u201327, rocks32\u201337, compound38\u201341, depot42\u201343, player47. No per-frame old static actor distance cutoff; model source and physical alignment verified.",
+  "sourceBspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+  "models": [
+    {
+      "id": "hive_arrakis_r13_rear_geology_00",
+      "file": "hive_arrakis_r13_rear_geology_00.mdl",
+      "slot": 8,
+      "anchorNative": [
+        -1417.5,
+        -1588.0,
+        95.0
+      ],
+      "sha256": "304721f7802f5cc1b2d74eebc7122ae3c4345613f5537cf1882520af7b20922a",
+      "bytes": 320464,
+      "triangles": 1256,
+      "uniqueNativeVertices": 920,
+      "bspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+      "nativeBounds": [
+        [
+          -1622.192626953125,
+          -1656.0,
+          -2.0
+        ],
+        [
+          -1215.0,
+          -1542.0,
+          148.0
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.21525835990905762,
+      "decodedNativePositionMaxError": 3.814697265625e-06,
+      "visibleHull0Samples": 18096,
+      "denseSurfaceSamples": 19971,
+      "surfaceInsideAllNativePlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 19971,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 19971,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 19971,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 920,
+          "triangles": 1256,
+          "emittedStripVertices": 3768
+        }
+      ]
+    },
+    {
+      "id": "hive_arrakis_r13_rear_geology_01",
+      "file": "hive_arrakis_r13_rear_geology_01.mdl",
+      "slot": 9,
+      "anchorNative": [
+        -1012.5,
+        -1588.0,
+        95.0
+      ],
+      "sha256": "9733dafb88addb38d52aa989bdbd06a91c026895263d8f4d3974573971c35430",
+      "bytes": 320128,
+      "triangles": 1308,
+      "uniqueNativeVertices": 855,
+      "bspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+      "nativeBounds": [
+        [
+          -1215.0,
+          -1656.0,
+          0.0
+        ],
+        [
+          -810.0,
+          -1525.0,
+          176.0
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.7516438961029053,
+      "decodedNativePositionMaxError": 7.62939453125e-06,
+      "visibleHull0Samples": 20928,
+      "denseSurfaceSamples": 20928,
+      "surfaceInsideAllNativePlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 20928,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 20928,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 20928,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 855,
+          "triangles": 1308,
+          "emittedStripVertices": 3924
+        }
+      ]
+    },
+    {
+      "id": "hive_arrakis_r13_rear_geology_02",
+      "file": "hive_arrakis_r13_rear_geology_02.mdl",
+      "slot": 10,
+      "anchorNative": [
+        -607.5,
+        -1588.0,
+        95.0
+      ],
+      "sha256": "307b667e68c0f39dd0b2efa965b614fcf63230cd0b3b58ef77074f0211d05310",
+      "bytes": 316696,
+      "triangles": 1244,
+      "uniqueNativeVertices": 787,
+      "bspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+      "nativeBounds": [
+        [
+          -810.0,
+          -1656.0,
+          -3.9968028886505635e-15
+        ],
+        [
+          -405.0,
+          -1516.0,
+          176.0
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.7841916084289551,
+      "decodedNativePositionMaxError": 7.62939453125e-06,
+      "visibleHull0Samples": 19904,
+      "denseSurfaceSamples": 19904,
+      "surfaceInsideAllNativePlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 19904,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 19904,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 19904,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 787,
+          "triangles": 1244,
+          "emittedStripVertices": 3732
+        }
+      ]
+    },
+    {
+      "id": "hive_arrakis_r13_rear_geology_03",
+      "file": "hive_arrakis_r13_rear_geology_03.mdl",
+      "slot": 11,
+      "anchorNative": [
+        -202.5,
+        -1588.0,
+        95.0
+      ],
+      "sha256": "37363cf2be376c7c7ef54d939fcb2706d77980edaae02641d636499316394b10",
+      "bytes": 314488,
+      "triangles": 1184,
+      "uniqueNativeVertices": 762,
+      "bspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+      "nativeBounds": [
+        [
+          -405.0,
+          -1656.0,
+          0.0
+        ],
+        [
+          7.993605777301127e-15,
+          -1541.0,
+          131.0
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.7669584155082703,
+      "decodedNativePositionMaxError": 7.62939453125e-06,
+      "visibleHull0Samples": 18944,
+      "denseSurfaceSamples": 18944,
+      "surfaceInsideAllNativePlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 18944,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 18944,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 18944,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 762,
+          "triangles": 1184,
+          "emittedStripVertices": 3552
+        }
+      ]
+    },
+    {
+      "id": "hive_arrakis_r13_rear_geology_04",
+      "file": "hive_arrakis_r13_rear_geology_04.mdl",
+      "slot": 12,
+      "anchorNative": [
+        202.5,
+        -1588.0,
+        95.0
+      ],
+      "sha256": "32e6004af2fe9a339f8f0b560492742648cda243ea55fe0a0f7539aac981df50",
+      "bytes": 307776,
+      "triangles": 1020,
+      "uniqueNativeVertices": 668,
+      "bspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+      "nativeBounds": [
+        [
+          -7.993605777301127e-15,
+          -1656.0,
+          -1.043508909754395e-15
+        ],
+        [
+          405.0,
+          -1538.0,
+          94.0
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.8585445880889893,
+      "decodedNativePositionMaxError": 7.62939453125e-06,
+      "visibleHull0Samples": 16320,
+      "denseSurfaceSamples": 16320,
+      "surfaceInsideAllNativePlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 16320,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 16320,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 16320,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 668,
+          "triangles": 1020,
+          "emittedStripVertices": 3060
+        }
+      ]
+    },
+    {
+      "id": "hive_arrakis_r13_rear_geology_05",
+      "file": "hive_arrakis_r13_rear_geology_05.mdl",
+      "slot": 13,
+      "anchorNative": [
+        607.5,
+        -1588.0,
+        95.0
+      ],
+      "sha256": "232326c08f8fbf4504e9f8aca869db705f511fb587e1e3ee49406af0daf693b6",
+      "bytes": 311728,
+      "triangles": 1124,
+      "uniqueNativeVertices": 716,
+      "bspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+      "nativeBounds": [
+        [
+          405.0,
+          -1656.0,
+          -3.9968028886505635e-15
+        ],
+        [
+          810.0,
+          -1518.0,
+          137.0
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.8109759092330933,
+      "decodedNativePositionMaxError": 7.62939453125e-06,
+      "visibleHull0Samples": 17984,
+      "denseSurfaceSamples": 17984,
+      "surfaceInsideAllNativePlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 17984,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 17984,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 17984,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 716,
+          "triangles": 1124,
+          "emittedStripVertices": 3372
+        }
+      ]
+    },
+    {
+      "id": "hive_arrakis_r13_rear_geology_06",
+      "file": "hive_arrakis_r13_rear_geology_06.mdl",
+      "slot": 14,
+      "anchorNative": [
+        1012.5,
+        -1588.0,
+        95.0
+      ],
+      "sha256": "40d7472a6e6b53ce92c878003a7d10b06de6b21a39a58b579dc79489cbb6abaa",
+      "bytes": 319144,
+      "triangles": 1304,
+      "uniqueNativeVertices": 821,
+      "bspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+      "nativeBounds": [
+        [
+          810.0,
+          -1656.0,
+          0.0
+        ],
+        [
+          1215.0,
+          -1531.0,
+          181.0
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.6349589824676514,
+      "decodedNativePositionMaxError": 7.62939453125e-06,
+      "visibleHull0Samples": 20864,
+      "denseSurfaceSamples": 20864,
+      "surfaceInsideAllNativePlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 20864,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 20864,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 20864,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 821,
+          "triangles": 1304,
+          "emittedStripVertices": 3912
+        }
+      ]
+    },
+    {
+      "id": "hive_arrakis_r13_rear_geology_07",
+      "file": "hive_arrakis_r13_rear_geology_07.mdl",
+      "slot": 15,
+      "anchorNative": [
+        1417.5,
+        -1588.0,
+        95.0
+      ],
+      "sha256": "bf608fbb42a774e9f99d82acd3af429bd908c5c94f1e9fbc739d471b48b20e17",
+      "bytes": 329956,
+      "triangles": 1478,
+      "uniqueNativeVertices": 1063,
+      "bspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+      "nativeBounds": [
+        [
+          1215.0,
+          -1656.0,
+          -2.0
+        ],
+        [
+          1622.05078125,
+          -1536.0,
+          181.0
+        ]
+      ],
+      "sourceTriangleNormalsMinDot": 0.1642749011516571,
+      "decodedNativePositionMaxError": 3.814697265625e-06,
+      "visibleHull0Samples": 19672,
+      "denseSurfaceSamples": 23523,
+      "surfaceInsideAllNativePlayerHulls": [
+        {
+          "hull": 1,
+          "denseSurfaceSamples": 23523,
+          "empty": 0
+        },
+        {
+          "hull": 2,
+          "denseSurfaceSamples": 23523,
+          "empty": 0
+        },
+        {
+          "hull": 3,
+          "denseSurfaceSamples": 23523,
+          "empty": 0
+        }
+      ],
+      "bodyparts": [
+        {
+          "vertices": 1063,
+          "triangles": 1478,
+          "emittedStripVertices": 4434
+        }
+      ]
+    }
+  ],
+  "totalBytes": 2540380,
+  "totalTriangles": 9918,
+  "fixedCommandsPerFrame": 8
+}

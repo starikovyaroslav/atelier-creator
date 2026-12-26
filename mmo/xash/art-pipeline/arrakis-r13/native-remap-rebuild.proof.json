@@ -1,0 +1,44 @@
+{
+  "status": "root-first-native-hulls-semantic-exact",
+  "baseSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+  "v1UnorderedHoldSha256": "5f9c0b8459b80361410dbe65d5a7066315bf0e6af353dcd660d51994d9551a7b",
+  "newSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+  "engineTraceReference": "https://raw.githubusercontent.com/FWGS/xash3d-fwgs/f9d4ac2771dbf2405ba94331fc3c5229d71cb291/engine/common/pm_trace.c lines 188\u2013245 bounds check",
+  "oldEngineFamilyReference": "https://raw.githubusercontent.com/FWGS/xash3d/master/engine/common/pm_trace.c PM_RecursiveHullCheck first/last index guard",
+  "actualV1Failure": "Host_Error: PM_RecursiveHullCheck: bad node number 0 (old root behind new root); server killed",
+  "allVisualLumpsExact": true,
+  "planesExactV1": true,
+  "allCanonicalHullsExactV1": true,
+  "physicalOldFallbackGraphExact": true,
+  "allHullsIndependent": true,
+  "noCycles": true,
+  "proofs": {
+    "1": {
+      "root": 0,
+      "last": 1179,
+      "nodes": 1180,
+      "oldFallbackMapped": 484,
+      "oldReachableNodes": 696,
+      "allChildrenAfterParentAndWithinHull": true,
+      "oldFallbackGraphExact": true
+    },
+    "2": {
+      "root": 1180,
+      "last": 2377,
+      "nodes": 1198,
+      "oldFallbackMapped": 1664,
+      "oldReachableNodes": 714,
+      "allChildrenAfterParentAndWithinHull": true,
+      "oldFallbackGraphExact": true
+    },
+    "3": {
+      "root": 2378,
+      "last": 3679,
+      "nodes": 1302,
+      "oldFallbackMapped": 2862,
+      "oldReachableNodes": 818,
+      "allChildrenAfterParentAndWithinHull": true,
+      "oldFallbackGraphExact": true
+    }
+  }
+}

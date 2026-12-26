@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {QuickTalk} from '../../../view/shift-quick-talk.mjs';
+const q=new QuickTalk({durationByRole:{'queue-resident':12000}});
+assert.equal(q.start('queue-resident',{},0).end,12000);
+assert.equal(q.tick(4799),null);assert.equal(q.tick(6000),null);
+assert.equal(q.completeAfter('worker',6000,1400),false);assert.equal(q.active.end,12000);
+assert.equal(q.completeAfter('queue-resident',6000,1400),true);assert.equal(q.active.end,7400);
+assert.equal(q.completeAfter('queue-resident',6500,1400),false);assert.equal(q.active.end,7400);
+assert.equal(q.tick(7399),null);assert.equal(q.tick(7400),'queue-resident');
+assert.equal(q.start('worker',{},7500).end,9900);assert.equal(q.tick(9899),null);assert.equal(q.tick(9900),'worker');
+assert.equal(q.start('queue-resident',{},12000).end,24000);
+assert.equal(q.completeAfter('queue-resident',23900,1400),true);assert.equal(q.active.end,24000);
+assert.equal(q.tick(24000),'queue-resident');
+assert.equal(q.start('queue-resident',{},25000).end,37000);assert.equal(q.cancel(),'queue-resident');assert.equal(q.active,null);
+console.log(JSON.stringify({status:'PASS',scope:'resident observed listening shortens bounded 12s cap; other roles unchanged; cancellation/expiry preserved'}));

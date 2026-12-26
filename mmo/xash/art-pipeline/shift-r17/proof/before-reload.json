@@ -1,0 +1,190 @@
+{
+  "version": 1,
+  "worldId": "hive",
+  "zoneId": "shift-vii",
+  "origin": "mechanic",
+  "history": [
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "clerk",
+      "action": "accept",
+      "observation": {
+        "player": {
+          "x": 1.2672222222222222,
+          "y": 0.0008333333333333649,
+          "z": 11.086666666666666
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "clerk",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 11.42086500000004
+            }
+          },
+          {
+            "id": "worker",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "engineer",
+      "action": "service-access",
+      "observation": {
+        "player": {
+          "x": 11.706666666666667,
+          "y": 0.0008333333333333649,
+          "z": 9.431388888888888
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "engineer",
+            "pos": {
+              "x": 11.5,
+              "y": 0,
+              "z": 9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "service-panel",
+      "action": "record-signal",
+      "proof": {
+        "channel": "B",
+        "multiplier": 2,
+        "confirmed": true
+      },
+      "observation": {
+        "player": {
+          "x": 13.890555555555556,
+          "y": 0.0008333333333333649,
+          "z": -2.948888888888889
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "engineer",
+            "pos": {
+              "x": 11.664532295293107,
+              "y": 0,
+              "z": -3.526325167246897
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "service-panel",
+      "action": "print-counter-copy",
+      "proof": [
+        {
+          "verb": "inspect",
+          "field": "number"
+        },
+        {
+          "verb": "take",
+          "field": "copy"
+        }
+      ],
+      "observation": {
+        "player": {
+          "x": 13.890555555555556,
+          "y": 0.0008333333333333649,
+          "z": -2.948888888888889
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "engineer",
+            "pos": {
+              "x": 14,
+              "y": 0,
+              "z": -3.9
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "clerk",
+      "action": "legal",
+      "observation": {
+        "player": {
+          "x": 0.3047222222222222,
+          "y": 0.0008333333333333649,
+          "z": 4.033055555555555
+        },
+        "gateOpen": false,
+        "witnesses": [
+          {
+            "id": "clerk",
+            "pos": {
+              "x": 0,
+              "y": 0,
+              "z": 2
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "ration",
+      "action": "ration",
+      "observation": {
+        "player": {
+          "x": -3.8472222222222223,
+          "y": 0.0008333333333333649,
+          "z": -13.703888888888889
+        },
+        "gateOpen": true,
+        "witnesses": [
+          {
+            "id": "ration-keeper",
+            "pos": {
+              "x": -4,
+              "y": 0,
+              "z": -15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "chapter": "shift-vii",
+      "target": "exit",
+      "action": "exit",
+      "observation": {
+        "player": {
+          "x": 0.19777777777777777,
+          "y": 0.0008333333333333649,
+          "z": -23.438333333333333
+        },
+        "gateOpen": true,
+        "witnesses": []
+      }
+    }
+  ]
+}

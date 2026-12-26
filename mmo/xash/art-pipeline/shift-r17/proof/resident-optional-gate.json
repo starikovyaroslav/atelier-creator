@@ -1,0 +1,408 @@
+{
+  "status": "actual-optional-resident-one-shot-no-ledger-award",
+  "before": null,
+  "after": null,
+  "speechWitness": [
+    {
+      "id": "queue-resident",
+      "action": "quick",
+      "label": "optional",
+      "opening": {
+        "ms": 226342,
+        "mode": "waiting-turn",
+        "sequence": 13,
+        "actor": {
+          "id": "queue-resident",
+          "node": "worker",
+          "next": "queue",
+          "x": -4.8,
+          "y": 0,
+          "z": 9,
+          "yaw": 3.682012153860377,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0,
+          "turn": {
+            "phase": 1,
+            "direction": 1
+          }
+        }
+      },
+      "begin": {
+        "ms": 227473.10000000894,
+        "mode": "single-captured-gesture",
+        "sequence": 11,
+        "actor": {
+          "id": "queue-resident",
+          "node": "worker",
+          "next": "queue",
+          "x": -4.8,
+          "y": 0,
+          "z": 9,
+          "yaw": 4.021025378013431,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        }
+      },
+      "settled": {
+        "ms": 230797.30000001192,
+        "mode": "listening",
+        "sequence": 0,
+        "actor": {
+          "id": "queue-resident",
+          "node": "worker",
+          "next": "queue",
+          "x": -4.8,
+          "y": 0,
+          "z": 9,
+          "yaw": 4.021025378013431,
+          "state": "talk",
+          "sequence": 3,
+          "speed": 0
+        },
+        "explicitFinalRead": true
+      },
+      "samples": [
+        {
+          "ms": 224443.30000001192,
+          "mode": "scheduled",
+          "sequence": 13,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 3.0340829722286884,
+            "state": "turning",
+            "sequence": 0,
+            "speed": 0,
+            "turn": {
+              "phase": 0.589692307692301,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 224803.60000000894,
+          "mode": "scheduled",
+          "sequence": 13,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 3.3151056174916396,
+            "state": "turning",
+            "sequence": 0,
+            "speed": 0,
+            "turn": {
+              "phase": 0.6538076923076901,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 225156.5,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 3.6209531124869425,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.8012692307692374,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 225451.90000000596,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 3.665592480742024,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.8845769230769207,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 226342,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 3.682012153860377,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 1,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 226790.70000000298,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.018985213981463,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 0.9090909090909091,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 226895.5,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 1,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 227074.60000000894,
+          "mode": "waiting-turn",
+          "sequence": 13,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0,
+            "turn": {
+              "phase": 1,
+              "direction": 1
+            }
+          }
+        },
+        {
+          "ms": 227230,
+          "mode": "single-captured-gesture",
+          "sequence": 13,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 227473.10000000894,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 227558.30000001192,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 227757.80000001192,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 228922.30000001192,
+          "mode": "single-captured-gesture",
+          "sequence": 11,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 230248.80000001192,
+          "mode": "listening",
+          "sequence": 11,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 230400,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 230525.5,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 230574,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        },
+        {
+          "ms": 230797.30000001192,
+          "mode": "listening",
+          "sequence": 0,
+          "actor": {
+            "id": "queue-resident",
+            "node": "worker",
+            "next": "queue",
+            "x": -4.8,
+            "y": 0,
+            "z": 9,
+            "yaw": 4.021025378013431,
+            "state": "talk",
+            "sequence": 3,
+            "speed": 0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,827 @@
+[
+  {
+    "clip": "Sitting_Exit",
+    "changedBones": [
+      "Bip01 L Hand",
+      "Bip01 L Forearm",
+      "Bip01 L UpperArm",
+      "Bip01 R Hand",
+      "Bip01 R Forearm",
+      "Bip01 R UpperArm"
+    ],
+    "allRootLegAndOtherChannelsExact": true,
+    "endpointsExact": true,
+    "moves": [
+      {
+        "frame": 1,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 2,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 3,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 4,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 5,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 6,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 7,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 8,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 9,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 10,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 11,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 12,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 13,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 14,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 15,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 16,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.00375,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 17,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.005625,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 18,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.0075,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 19,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.009375,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 20,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.01125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 21,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.013125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 22,
+        "arms": {
+          "L": {
+            "offset": 0.001875,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.015,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 23,
+        "arms": {
+          "L": {
+            "offset": 0.00375,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.015,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      }
+    ]
+  },
+  {
+    "clip": "Sitting_Enter",
+    "changedBones": [
+      "Bip01 L Hand",
+      "Bip01 L Forearm",
+      "Bip01 L UpperArm",
+      "Bip01 R Hand",
+      "Bip01 R Forearm",
+      "Bip01 R UpperArm"
+    ],
+    "allRootLegAndOtherChannelsExact": true,
+    "endpointsExact": true,
+    "moves": [
+      {
+        "frame": 1,
+        "arms": {
+          "L": {
+            "offset": 0.021875000000000002,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.018750000000000003,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 2,
+        "arms": {
+          "L": {
+            "offset": 0.021875000000000002,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.021875000000000002,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 3,
+        "arms": {
+          "L": {
+            "offset": 0.018750000000000003,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.025,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 4,
+        "arms": {
+          "L": {
+            "offset": 0.015625,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.021875000000000002,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 5,
+        "arms": {
+          "L": {
+            "offset": 0.0125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.018750000000000003,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 6,
+        "arms": {
+          "L": {
+            "offset": 0.009375000000000001,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.015625,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 7,
+        "arms": {
+          "L": {
+            "offset": 0.00625,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.0125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 8,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.009375000000000001,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 9,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.00625,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 10,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 11,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 12,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 13,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 14,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 15,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 16,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 17,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 18,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 19,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 20,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 21,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 22,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 23,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 24,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 25,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 26,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 27,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 28,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 29,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      },
+      {
+        "frame": 30,
+        "arms": {
+          "L": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          },
+          "R": {
+            "offset": 0.003125,
+            "forward": 0.0,
+            "reachM": 0.0
+          }
+        }
+      }
+    ]
+  }
+]

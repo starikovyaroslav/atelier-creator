@@ -1,0 +1,38 @@
+{
+  "source": "https://github.com/microsoft/Microsoft-Rocketbox",
+  "revision": "0943055db6ec570bcef9f2c8b41c9e5467c808f9",
+  "license": "MIT",
+  "role": "Construction_Female_01",
+  "files": [
+    {
+      "path": "Assets/Avatars/Professions/Construction_Female_01/Export/Construction_Female_01.fbx",
+      "sha256": "17d236c4e880bc10742a48dba643dc4cc13cd408bc10a18608de7a6cdb8b1e3b",
+      "size": 603248,
+      "gitBlob": "93f554c55a7ef294c5d274b0430d6f6384022ca3"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Female_01/Textures/f101_body_color.tga",
+      "sha256": "1d7cc8b2e04c1664de8243642ffdbb21b97ddc8d004819b13a2bba0123f53145",
+      "size": 12582956,
+      "gitBlob": "50d49e1d549ba369d1a69964b584b7d1c83248f3"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Female_01/Textures/f101_head_color.tga",
+      "sha256": "2c97fa8deac807f40ddb43b628f5ac6ec6866dc9429d17ade1a54a4323ab2e4a",
+      "size": 12582956,
+      "gitBlob": "79c9c380b8496a3a839ba9fe6900c23d57413599"
+    },
+    {
+      "path": "Assets/Avatars/Professions/Construction_Female_01/Textures/f101_helmet_color.tga",
+      "sha256": "5b9f70e2cefb06ad4fdc76a5e3e84b35f9c72f07f397100c2ecc7eeccc3ea5b2",
+      "size": 6291500,
+      "gitBlob": "3f51f17cc0b7f783993b132463a17391fecd04e2"
+    },
+    {
+      "path": "LICENSE.md",
+      "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352",
+      "size": 1066,
+      "gitBlob": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13"
+    }
+  ]
+}

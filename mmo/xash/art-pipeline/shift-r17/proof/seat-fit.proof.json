@@ -1,0 +1,1508 @@
+{
+  "status": "source-motion-seat-fit-diagnostic",
+  "nativeBench": [
+    [
+      -220,
+      -295,
+      20
+    ],
+    [
+      -198,
+      -212,
+      20
+    ]
+  ],
+  "standSourceForwardM": 0.03,
+  "sitPelvisUpM": 0.181,
+  "sitPelvisBackM": 0.04,
+  "sitRows": [
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842265477956,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663763415672,
+      "hipSeatMin": 20.784663763415672,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169809006488016
+    },
+    {
+      "continuousSurfaceMinZ": 20.09842326059882,
+      "continuousTriangleCount": 0,
+      "reachM": 0.0,
+      "pelvisExtraLiftM": 0.0,
+      "footForwardM": {
+        "L": 0.0,
+        "R": 0.0
+      },
+      "belowSeat": 0,
+      "seatMin": 20.784663903401633,
+      "hipSeatMin": 20.784663903401633,
+      "hipContact": 2,
+      "bodyMinZ": -0.05169570714418476
+    }
+  ],
+  "transitions": [
+    {
+      "clip": "Sitting_Enter",
+      "sourceRows": 32,
+      "seatCorrectionRows": [
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": -0.04523195859467189
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": -0.02325264786504292
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.03028654723071774
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.10760676266790485
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.2009909300943947
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.29623266444858914
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.3853727155567708
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.4583739801955285
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.5060689251548229
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.5092335842053015
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.5032789374507122
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.5063474516834758
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.5194279778172497
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.5269285720766357
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.5418263055602939
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.5608255684766307
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 25.641117750415688,
+          "hipSeatMin": 25.641117750415688,
+          "hipContact": 0,
+          "bodyMinZ": 0.5808146542069527
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 24.2019230910973,
+          "hipSeatMin": 24.2019230910973,
+          "hipContact": 0,
+          "bodyMinZ": 0.5863867407738976
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 23.46718895606076,
+          "hipSeatMin": 23.46718895606076,
+          "hipContact": 0,
+          "bodyMinZ": 0.5581139563612467
+        },
+        {
+          "continuousSurfaceMinZ": 20.850815494545913,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 20.996141308847665,
+          "hipSeatMin": 20.996141308847665,
+          "hipContact": 1,
+          "bodyMinZ": 0.49010830767515007
+        },
+        {
+          "continuousSurfaceMinZ": 20.106789745654446,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 20.434086947156267,
+          "hipSeatMin": 20.434086947156267,
+          "hipContact": 2,
+          "bodyMinZ": 0.39303145784310345
+        },
+        {
+          "continuousSurfaceMinZ": 20.10068798290898,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.018986571874696087,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 20.659037348738693,
+          "hipSeatMin": 20.659037348738693,
+          "hipContact": 2,
+          "bodyMinZ": 0.2705882311264884
+        },
+        {
+          "continuousSurfaceMinZ": 20.170607608377146,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.033672323828056766,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 20.949641342088075,
+          "hipSeatMin": 20.949641342088075,
+          "hipContact": 1,
+          "bodyMinZ": 0.1409247842103046
+        },
+        {
+          "continuousSurfaceMinZ": 20.150378821471804,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.03409406507368503,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.017541614688454,
+          "hipSeatMin": 21.017541614688454,
+          "hipContact": 0,
+          "bodyMinZ": 0.05007248510403997
+        },
+        {
+          "continuousSurfaceMinZ": 20.139312275942174,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.031700670271079076,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.099698162879875,
+          "hipSeatMin": 21.099698162879875,
+          "hipContact": 0,
+          "bodyMinZ": 0.009436073442882926
+        },
+        {
+          "continuousSurfaceMinZ": 20.129959720331104,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.029124305134562628,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.181775429164766,
+          "hipSeatMin": 21.181775429164766,
+          "hipContact": 0,
+          "bodyMinZ": -0.01417276770327349
+        },
+        {
+          "continuousSurfaceMinZ": 20.124415907431985,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.026485681377338345,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.248639168891017,
+          "hipSeatMin": 21.248639168891017,
+          "hipContact": 0,
+          "bodyMinZ": -0.031146414417870614
+        },
+        {
+          "continuousSurfaceMinZ": 20.124786129909083,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.023692500510992254,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.291796437487577,
+          "hipSeatMin": 21.291796437487577,
+          "hipContact": 0,
+          "bodyMinZ": -0.04277198555510482
+        },
+        {
+          "continuousSurfaceMinZ": 20.132764991366226,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.02063516115272939,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.30351091135504,
+          "hipSeatMin": 21.30351091135504,
+          "hipContact": 0,
+          "bodyMinZ": -0.04958221324934401
+        },
+        {
+          "continuousSurfaceMinZ": 20.09312264300452,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.011471735853920941,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.087432093509165,
+          "hipSeatMin": 21.087432093509165,
+          "hipContact": 0,
+          "bodyMinZ": -0.052632175331214524
+        },
+        {
+          "continuousSurfaceMinZ": 20.136230976173906,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.008808414117833112,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.05561441446051,
+          "hipSeatMin": 21.05561441446051,
+          "hipContact": 0,
+          "bodyMinZ": -0.052884014129576606
+        },
+        {
+          "continuousSurfaceMinZ": 20.08937465557223,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 20.78709408147354,
+          "hipSeatMin": 20.78709408147354,
+          "hipContact": 2,
+          "bodyMinZ": -0.05169785484641463
+        }
+      ],
+      "endpointPoseExact": true,
+      "maxPelvisDeltaM": 0.3196676656957734
+    },
+    {
+      "clip": "Sitting_Exit",
+      "sourceRows": 25,
+      "seatCorrectionRows": [
+        {
+          "continuousSurfaceMinZ": 20.08937465557223,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 20.78709408147354,
+          "hipSeatMin": 20.78709408147354,
+          "hipContact": 2,
+          "bodyMinZ": -0.05169785484641463
+        },
+        {
+          "continuousSurfaceMinZ": 20.129529732644652,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.008920385403995448,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.123996045381215,
+          "hipSeatMin": 21.123996045381215,
+          "hipContact": 0,
+          "bodyMinZ": -0.007994854074731016
+        },
+        {
+          "continuousSurfaceMinZ": 20.10254287181023,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.010160041190407377,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.268335927662083,
+          "hipSeatMin": 21.268335927662083,
+          "hipContact": 0,
+          "bodyMinZ": 0.09596287357672724
+        },
+        {
+          "continuousSurfaceMinZ": 20.116151240501637,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.009364270360185402,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.356741115162176,
+          "hipSeatMin": 21.356741115162176,
+          "hipContact": 0,
+          "bodyMinZ": 0.2386914621465935
+        },
+        {
+          "continuousSurfaceMinZ": 20.173355964102267,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0064295919058016005,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.42142891173417,
+          "hipSeatMin": 21.42142891173417,
+          "hipContact": 0,
+          "bodyMinZ": 0.3976951123352262
+        },
+        {
+          "continuousSurfaceMinZ": 20.254325023927507,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.41651992446366,
+          "hipSeatMin": 21.41651992446366,
+          "hipContact": 0,
+          "bodyMinZ": 0.5461177624311367
+        },
+        {
+          "continuousSurfaceMinZ": 20.49756729733144,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.606118232941093,
+          "hipSeatMin": 21.606118232941093,
+          "hipContact": 0,
+          "bodyMinZ": 0.6606768045823742
+        },
+        {
+          "continuousSurfaceMinZ": 20.77855073409996,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.760641222415398,
+          "hipSeatMin": 21.760641222415398,
+          "hipContact": 0,
+          "bodyMinZ": 0.7200754884126536
+        },
+        {
+          "continuousSurfaceMinZ": 21.155750080927422,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 21.892095723866834,
+          "hipSeatMin": 21.892095723866834,
+          "hipContact": 0,
+          "bodyMinZ": 0.7044966354514796
+        },
+        {
+          "continuousSurfaceMinZ": 21.793200892566343,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 22.357702525776,
+          "hipSeatMin": 22.357702525776,
+          "hipContact": 0,
+          "bodyMinZ": 0.6175068299937941
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 24.62570306203102,
+          "hipSeatMin": 24.62570306203102,
+          "hipContact": 0,
+          "bodyMinZ": 0.518367299574629
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 25.153450462753337,
+          "hipSeatMin": 25.153450462753337,
+          "hipContact": 0,
+          "bodyMinZ": 0.45192275815074956
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": 26.7050374367545,
+          "hipSeatMin": 26.7050374367545,
+          "hipContact": 0,
+          "bodyMinZ": 0.426925361832071
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.3981368332076286
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.3728508289544415
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.35405308118413853
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.3448091370432024
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.5022371849286905
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.500744998926623
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.45847697787163727
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.3723945498773251
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.2539350605700447
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.1334701920310289
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": 0.029311150746157606
+        },
+        {
+          "continuousSurfaceMinZ": null,
+          "continuousTriangleCount": 0,
+          "reachM": 0.0,
+          "pelvisExtraLiftM": 0.0,
+          "footForwardM": {
+            "L": 0.0,
+            "R": 0.0
+          },
+          "belowSeat": 0,
+          "seatMin": null,
+          "hipSeatMin": null,
+          "hipContact": 0,
+          "bodyMinZ": -0.04523195859467349
+        }
+      ],
+      "endpointPoseExact": true,
+      "maxPelvisDeltaM": 0.26238627191699315
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+[
+  {
+    "clip": "Rocketbox_Female_Walk_Neutral",
+    "best": {
+      "offset": 0.035,
+      "pole": 0.08,
+      "max": 0,
+      "total": 0
+    },
+    "candidates": [
+      {
+        "offset": 0.005,
+        "pole": 0.02,
+        "max": 86,
+        "total": 876
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.05,
+        "max": 84,
+        "total": 579
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.08,
+        "max": 84,
+        "total": 471
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.11,
+        "max": 84,
+        "total": 461
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.14,
+        "max": 84,
+        "total": 457
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.18,
+        "max": 82,
+        "total": 452
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.22,
+        "max": 80,
+        "total": 452
+      },
+      {
+        "offset": 0.015,
+        "pole": 0.02,
+        "max": 71,
+        "total": 651
+      },
+      {
+        "offset": 0.015,
+        "pole": 0.05,
+        "max": 58,
+        "total": 311
+      },
+      {
+        "offset": 0.015,
+        "pole": 0.08,
+        "max": 59,
+        "total": 250
+      },
+      {
+        "offset": 0.015,
+        "pole": 0.11,
+        "max": 59,
+        "total": 249
+      },
+      {
+        "offset": 0.015,
+        "pole": 0.14,
+        "max": 57,
+        "total": 246
+      },
+      {
+        "offset": 0.015,
+        "pole": 0.18,
+        "max": 57,
+        "total": 228
+      },
+      {
+        "offset": 0.015,
+        "pole": 0.22,
+        "max": 57,
+        "total": 226
+      },
+      {
+        "offset": 0.025,
+        "pole": 0.02,
+        "max": 42,
+        "total": 409
+      },
+      {
+        "offset": 0.025,
+        "pole": 0.05,
+        "max": 29,
+        "total": 62
+      },
+      {
+        "offset": 0.025,
+        "pole": 0.08,
+        "max": 25,
+        "total": 39
+      },
+      {
+        "offset": 0.025,
+        "pole": 0.11,
+        "max": 21,
+        "total": 31
+      },
+      {
+        "offset": 0.025,
+        "pole": 0.14,
+        "max": 21,
+        "total": 31
+      },
+      {
+        "offset": 0.025,
+        "pole": 0.18,
+        "max": 17,
+        "total": 27
+      },
+      {
+        "offset": 0.025,
+        "pole": 0.22,
+        "max": 17,
+        "total": 27
+      },
+      {
+        "offset": 0.035,
+        "pole": 0.02,
+        "max": 17,
+        "total": 349
+      },
+      {
+        "offset": 0.035,
+        "pole": 0.05,
+        "max": 1,
+        "total": 5
+      },
+      {
+        "offset": 0.035,
+        "pole": 0.08,
+        "max": 0,
+        "total": 0
+      }
+    ]
+  },
+  {
+    "clip": "Rocketbox_Female_Turn_90",
+    "best": {
+      "offset": 0.015,
+      "pole": 0.02,
+      "max": 0,
+      "total": 0
+    },
+    "candidates": [
+      {
+        "offset": 0.005,
+        "pole": 0.02,
+        "max": 24,
+        "total": 95
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.05,
+        "max": 24,
+        "total": 83
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.08,
+        "max": 24,
+        "total": 81
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.11,
+        "max": 19,
+        "total": 76
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.14,
+        "max": 19,
+        "total": 77
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.18,
+        "max": 19,
+        "total": 74
+      },
+      {
+        "offset": 0.005,
+        "pole": 0.22,
+        "max": 19,
+        "total": 74
+      },
+      {
+        "offset": 0.015,
+        "pole": 0.02,
+        "max": 0,
+        "total": 0
+      }
+    ]
+  }
+]

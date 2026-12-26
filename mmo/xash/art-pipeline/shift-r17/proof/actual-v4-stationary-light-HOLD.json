@@ -1,0 +1,3694 @@
+{
+  "seatWitness": [
+    {
+      "state": "sit-down",
+      "seq": 16,
+      "record": {
+        "ms": 219055.29999999702,
+        "time": 110.87,
+        "actor": {
+          "id": "queue-resident",
+          "node": "bench-seat",
+          "next": null,
+          "x": -5.2,
+          "y": 0,
+          "z": 7.1,
+          "yaw": 3.141592653589793,
+          "state": "sit-down",
+          "sequence": 0,
+          "speed": 0,
+          "seatPhase": 0.1419096774193454
+        },
+        "sequence": 16,
+        "light": "queue",
+        "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+      },
+      "videoSeconds": 219.438
+    },
+    {
+      "state": "rest",
+      "seq": 14,
+      "record": {
+        "ms": 230055.29999999702,
+        "time": 114.82,
+        "actor": {
+          "id": "queue-resident",
+          "node": "bench-seat",
+          "next": null,
+          "x": -5.2,
+          "y": 0,
+          "z": 7.1,
+          "yaw": 3.141592653589793,
+          "state": "rest",
+          "sequence": 0,
+          "speed": 0
+        },
+        "sequence": 14,
+        "light": "queue",
+        "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+      },
+      "videoSeconds": 230.442
+    },
+    {
+      "state": "rise",
+      "seq": 15,
+      "record": {
+        "ms": 238858.90000000596,
+        "time": 120.17,
+        "actor": {
+          "id": "queue-resident",
+          "node": "bench-seat",
+          "next": null,
+          "x": -5.2,
+          "y": 0,
+          "z": 7.1,
+          "yaw": 3.141592653589793,
+          "state": "rise",
+          "sequence": 0,
+          "speed": 0,
+          "seatPhase": 0
+        },
+        "sequence": 15,
+        "light": "queue",
+        "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+      },
+      "videoSeconds": 239.242
+    }
+  ],
+  "rows": [
+    {
+      "ms": 150412.70000000298,
+      "time": 62.23,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.0254006058825746,
+        "y": 0,
+        "z": 4.531691214702667,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 150596.5,
+      "time": 62.48,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.043977170618727,
+        "y": 0,
+        "z": 4.262331026028461,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 150770.60000000894,
+      "time": 62.67,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.0576049385091677,
+        "y": 0,
+        "z": 4.06472839161707,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 150993.79999999702,
+      "time": 62.85,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.071225275773716,
+        "y": 0,
+        "z": 3.867233501281123,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 151178.20000000298,
+      "time": 63.07,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.087320011461116,
+        "y": 0,
+        "z": 3.6338598338138164,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 151410.90000000596,
+      "time": 63.25,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.100947779351559,
+        "y": 0,
+        "z": 3.4362571994023936,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 151687.70000000298,
+      "time": 63.67,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.1319037668278815,
+        "y": 0,
+        "z": 2.987395380995723,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 151852.79999999702,
+      "time": 63.85,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.1455241040924293,
+        "y": 0,
+        "z": 2.789900490659776,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 152018.60000000894,
+      "time": 64,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.156670042934121,
+        "y": 0,
+        "z": 2.6282843774552527,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 152268.5,
+      "time": 64.18,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.1702903801986664,
+        "y": 0,
+        "z": 2.4307894871193385,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 152658.90000000596,
+      "time": 64.52,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "desk-west",
+        "x": -3.1950566563049057,
+        "y": 0,
+        "z": 2.071678483578869,
+        "yaw": 4.781245469685734,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 153488.5,
+      "time": 64.97,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": 1.73,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 154532.60000000894,
+      "time": 65.47,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": 1.19,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 155301.60000000894,
+      "time": 65.72,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": 0.9199999999999999,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 156864.60000000894,
+      "time": 66.22,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": 0.3799999999999999,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 157402.79999999702,
+      "time": 66.72,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": -0.16000000000000014,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 157700.60000000894,
+      "time": 67.12,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": -0.5918919999999939,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 157845.20000000298,
+      "time": 67.3,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": -0.7899639999999875,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 158043.40000000596,
+      "time": 67.47,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": -0.9698919999999935,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 158261,
+      "time": 67.65,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": -1.167855999999981,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 158479.90000000596,
+      "time": 67.78,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": -1.3119280000000062,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 158681.79999999702,
+      "time": 68,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": -1.545855999999981,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 158867.79999999702,
+      "time": 68.2,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": -1.7619639999999874,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 159073.20000000298,
+      "time": 68.38,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "desk-west-south",
+        "x": -3.2,
+        "y": 0,
+        "z": -1.9599280000000063,
+        "yaw": 4.71238898038469,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 159220.90000000596,
+      "time": 68.6,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": null,
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 4.71238898038469,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 159813,
+      "time": 69,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 4.6547843771481165,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.762276728609349,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 160400.10000000894,
+      "time": 69.5,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 4.04983873984375,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.46504833227194664,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 160953.79999999702,
+      "time": 70,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 3.602102682221128,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.16781993593454425,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 161626.20000000298,
+      "time": 70.5,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 3.579929213447751,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 162599.79999999702,
+      "time": 71,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -2.7110521745822114,
+        "y": 0,
+        "z": -2.2291942931645887,
+        "yaw": 3.579929213447751,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 163624.79999999702,
+      "time": 71.5,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -2.222104349164422,
+        "y": 0,
+        "z": -2.458388586329177,
+        "yaw": 3.579929213447751,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 164785.5,
+      "time": 72,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -1.7331565237466333,
+        "y": 0,
+        "z": -2.6875828794937657,
+        "yaw": 3.579929213447751,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 166026.20000000298,
+      "time": 72.5,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -1.2442086983288445,
+        "y": 0,
+        "z": -2.916777172658354,
+        "yaw": 3.579929213447751,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 166869.29999999702,
+      "time": 72.75,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.9997347856199501,
+        "y": 0,
+        "z": -3.0313743192406486,
+        "yaw": 3.579929213447751,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 167612.60000000894,
+      "time": 73.25,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.5107869602021613,
+        "y": 0,
+        "z": -3.260568612405237,
+        "yaw": 3.579929213447751,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 167832.70000000298,
+      "time": 73.65,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "south",
+        "x": -0.11962869986793034,
+        "y": 0,
+        "z": -3.4439240469369077,
+        "yaw": 3.579929213447751,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 168094.20000000298,
+      "time": 73.82,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 168574.5,
+      "time": 74.18,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 169218.10000000894,
+      "time": 74.68,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 170215,
+      "time": 75.18,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 170418.60000000894,
+      "time": 75.43,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 170810,
+      "time": 75.88,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 170997.20000000298,
+      "time": 76.03,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 171170.70000000298,
+      "time": 76.22,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 171409.29999999702,
+      "time": 76.4,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 171997.29999999702,
+      "time": 76.83,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 172471.40000000596,
+      "time": 77.33,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 172693.60000000894,
+      "time": 77.53,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 173184.10000000894,
+      "time": 77.78,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 173502,
+      "time": 78.03,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 173913.10000000894,
+      "time": 78.5,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 174510.90000000596,
+      "time": 78.95,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 175678.40000000596,
+      "time": 79.45,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "original",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 176339.60000000894,
+      "time": 79.95,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 177260.70000000298,
+      "time": 80.45,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 178163.60000000894,
+      "time": 80.95,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 178731.5,
+      "time": 81.45,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": null,
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.579929213447751,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 179410.29999999702,
+      "time": 81.95,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.55958625209003,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.9038461538461539,
+          "direction": -1
+        }
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 179681.79999999702,
+      "time": 82.2,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.4864234220297994,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.8076923076923077,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 179873.90000000596,
+      "time": 82.45,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 3.269453170351378,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.7115384615384616,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 180422.90000000596,
+      "time": 82.88,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 2.183755141988303,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.5448846153846199,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 180696.40000000596,
+      "time": 83.13,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 1.6854874844990333,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.4487307692307737,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 181243.40000000596,
+      "time": 83.63,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0.8133525302007882,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.2564230769230814,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 181554.79999999702,
+      "time": 83.88,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0.4858008657946966,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.16026923076923527,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 181909.70000000298,
+      "time": 84.13,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": 0,
+        "y": 0,
+        "z": -3.5,
+        "yaw": 0.441271339523456,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.06411538461538913,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 182872.70000000298,
+      "time": 84.63,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": -0.24447391270889451,
+        "y": 0,
+        "z": -3.385402853417706,
+        "yaw": 0.43833655985795783,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 183289.29999999702,
+      "time": 85.13,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": -0.7334217381266835,
+        "y": 0,
+        "z": -3.156208560253117,
+        "yaw": 0.43833655985795783,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 183489.5,
+      "time": 85.28,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": -0.8801060857520202,
+        "y": 0,
+        "z": -3.0874502723037405,
+        "yaw": 0.43833655985795783,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 184013.90000000596,
+      "time": 85.73,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": -1.3201591286280303,
+        "y": 0,
+        "z": -2.881175408455611,
+        "yaw": 0.43833655985795783,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 184671.79999999702,
+      "time": 86.23,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": -1.8091069540458191,
+        "y": 0,
+        "z": -2.651981115291022,
+        "yaw": 0.43833655985795783,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 185912.70000000298,
+      "time": 86.73,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": -2.298054779463608,
+        "y": 0,
+        "z": -2.422786822126434,
+        "yaw": 0.43833655985795783,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 186650.20000000298,
+      "time": 87.23,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": -2.7870026048813967,
+        "y": 0,
+        "z": -2.1935925289618456,
+        "yaw": 0.43833655985795783,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 186786.20000000298,
+      "time": 87.48,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": -3.031476517590291,
+        "y": 0,
+        "z": -2.078995382379551,
+        "yaw": 0.43833655985795783,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 186952.60000000894,
+      "time": 87.63,
+      "actor": {
+        "id": "queue-resident",
+        "node": "south",
+        "next": "desk-west-south",
+        "x": -3.1781608652156277,
+        "y": 0,
+        "z": -2.010237094430175,
+        "yaw": 0.43833655985795783,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 187161.70000000298,
+      "time": 87.78,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": null,
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 0.43833655985795783,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 187556.10000000894,
+      "time": 88.17,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 0.524488419446529,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.22785528863226306,
+          "direction": 1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 188188.5,
+      "time": 88.63,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 0.9792182492490317,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.5052288280943131,
+          "direction": 1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 188601.79999999702,
+      "time": 88.88,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 1.3526216407115499,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.6538430262630143,
+          "direction": 1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 189154.90000000596,
+      "time": 89.38,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 1.5681672786419767,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.9510714226004168,
+          "direction": 1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 189366.79999999702,
+      "time": 89.53,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -2,
+        "yaw": 1.5707963267948966,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 1,
+          "direction": 1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 189765.5,
+      "time": 89.88,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -1.6218919999999937,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 190530.70000000298,
+      "time": 90.38,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -1.0819999999999999,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 191087.40000000596,
+      "time": 90.63,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -0.8119999999999998,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 191395,
+      "time": 90.88,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -0.5419999999999998,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 191555.10000000894,
+      "time": 91.13,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -0.2719999999999998,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 192029.29999999702,
+      "time": 91.28,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": -0.10999999999999988,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 193019.90000000596,
+      "time": 91.78,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": 0.43000000000000016,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 193245.29999999702,
+      "time": 92.18,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": 0.8620000000000001,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 193651.90000000596,
+      "time": 92.4,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": 1.0959280000000065,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 194184.5,
+      "time": 92.9,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west-south",
+        "next": "desk-west",
+        "x": -3.2,
+        "y": 0,
+        "z": 1.6359280000000065,
+        "yaw": 1.5707963267948966,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 194809.40000000596,
+      "time": 93.37,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": null,
+        "x": -3.2,
+        "y": 0,
+        "z": 2,
+        "yaw": 1.5707963267948966,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 195506.60000000894,
+      "time": 93.87,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -3.1628468705276958,
+        "y": 0,
+        "z": 2.538720377348411,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 195749.70000000298,
+      "time": 94.2,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -3.1380805944214587,
+        "y": 0,
+        "z": 2.8978313808888494,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 196858.40000000596,
+      "time": 94.45,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -3.1195040296853067,
+        "y": 0,
+        "z": 3.167191569563055,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 199024.60000000894,
+      "time": 94.95,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -3.0823509002130023,
+        "y": 0,
+        "z": 3.705911946911466,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 199658.79999999702,
+      "time": 95.2,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -3.0637743354768503,
+        "y": 0,
+        "z": 3.975272135585671,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 199908.29999999702,
+      "time": 95.62,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -3.032810917374631,
+        "y": 0,
+        "z": 4.424241698067849,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 199993.10000000894,
+      "time": 95.62,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -3.032810917374631,
+        "y": 0,
+        "z": 4.424241698067849,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 200199.40000000596,
+      "time": 95.78,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -3.0204240640085662,
+        "y": 0,
+        "z": 4.603851071875791,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 200393.60000000894,
+      "time": 95.98,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -3.0055702428455393,
+        "y": 0,
+        "z": 4.819231478739679,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 200572.40000000596,
+      "time": 96.18,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.990708991056618,
+        "y": 0,
+        "z": 5.034719629679044,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 200734.40000000596,
+      "time": 96.37,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.9770812231661745,
+        "y": 0,
+        "z": 5.232322264090467,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 200872.20000000298,
+      "time": 96.52,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.9659352843244835,
+        "y": 0,
+        "z": 5.39393837729499,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 201044,
+      "time": 96.67,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.954789345482792,
+        "y": 0,
+        "z": 5.555554490499514,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 201280.60000000894,
+      "time": 96.83,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.942409922742622,
+        "y": 0,
+        "z": 5.735056120231979,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 202001.5,
+      "time": 97.32,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.9064902771687966,
+        "y": 0,
+        "z": 6.255890981052448,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 202130.5,
+      "time": 97.57,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.8879137124326446,
+        "y": 0,
+        "z": 6.525251169726654,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 202348.10000000894,
+      "time": 97.78,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.871811546119347,
+        "y": 0,
+        "z": 6.758732581269467,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 202631.79999999702,
+      "time": 98.03,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.8532349813831948,
+        "y": 0,
+        "z": 7.028092769943673,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 202754.79999999702,
+      "time": 98.03,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.8532349813831948,
+        "y": 0,
+        "z": 7.028092769943673,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 202950.70000000298,
+      "time": 98.28,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.8346658472729374,
+        "y": 0,
+        "z": 7.297345214542403,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 203209.79999999702,
+      "time": 98.47,
+      "actor": {
+        "id": "queue-resident",
+        "node": "desk-west",
+        "next": "queue",
+        "x": -2.8210455100083895,
+        "y": 0,
+        "z": 7.4948401048783495,
+        "yaw": 1.6396528160959412,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 203624.40000000596,
+      "time": 98.9,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": null,
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.6396528160959412,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 203979,
+      "time": 99.13,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.623917358614898,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.8570599121179752,
+          "direction": -1
+        }
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 204541.20000000298,
+      "time": 99.63,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 1.1663878193298203,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.5508472131419075,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 205143.90000000596,
+      "time": 100.12,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 0.6683940354269035,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.254800775771849,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 205788.40000000596,
+      "time": 100.62,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 0.540419500270584,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 205981.90000000596,
+      "time": 100.83,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 0.540419500270584,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 206388.40000000596,
+      "time": 101.02,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -2.8,
+        "y": 0,
+        "z": 7.8,
+        "yaw": 0.540419500270584,
+        "state": "wait-safe",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 0,
+      "light": "original",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 207267.79999999702,
+      "time": 101.52,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -3.263046179884774,
+        "y": 0,
+        "z": 8.077827707930863,
+        "yaw": 0.540419500270584,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 208392.5,
+      "time": 102.02,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -3.7260923597695474,
+        "y": 0,
+        "z": 8.355655415861728,
+        "yaw": 0.540419500270584,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 209271.40000000596,
+      "time": 102.52,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -4.189138539654321,
+        "y": 0,
+        "z": 8.633483123792592,
+        "yaw": 0.540419500270584,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 209882.10000000894,
+      "time": 103.02,
+      "actor": {
+        "id": "queue-resident",
+        "node": "queue",
+        "next": "worker",
+        "x": -4.652184719539095,
+        "y": 0,
+        "z": 8.911310831723458,
+        "yaw": 0.540419500270584,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 210150.40000000596,
+      "time": 103.42,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 0.5346675319386895,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.9422692307692397,
+          "direction": -1
+        }
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 210302.29999999702,
+      "time": 103.42,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 0.5346675319386895,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.9422692307692397,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 210481.90000000596,
+      "time": 103.67,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 0.50726214231355,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.8461153846153936,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 210596,
+      "time": 103.85,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 0.4574452555918045,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.7755769230769343,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 210777.70000000298,
+      "time": 104.07,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 0.29877943755884706,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.6922692307692397,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 210918.60000000894,
+      "time": 104.22,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 0.09107261087458102,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.634576923076932,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 211298.90000000596,
+      "time": 104.47,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": -0.33424841548130524,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.538423076923086,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 211923.29999999702,
+      "time": 104.92,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": -0.817711373929265,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.36534615384616287,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 212352.29999999702,
+      "time": 105.42,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": -1.3199944185619734,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.17303846153847058,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 212813.40000000596,
+      "time": 105.67,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": -1.3607699908769153,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.07688461538462443,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 213270.40000000596,
+      "time": 106.12,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.8444982639067655,
+        "y": 0,
+        "z": 8.788633246442862,
+        "yaw": 4.919885206819893,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 213719,
+      "time": 106.58,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -4.948334962733206,
+        "y": 0,
+        "z": 8.295408927017268,
+        "yaw": 4.919885206819893,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 214278.29999999702,
+      "time": 107.07,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -5.055865017463904,
+        "y": 0,
+        "z": 7.784641167046457,
+        "yaw": 4.919885206819893,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 214793.29999999702,
+      "time": 107.57,
+      "actor": {
+        "id": "queue-resident",
+        "node": "worker",
+        "next": "bench-seat",
+        "x": -5.167110677230818,
+        "y": 0,
+        "z": 7.256224283153613,
+        "yaw": 4.919885206819893,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.08
+      },
+      "sequence": 1,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 215273.5,
+      "time": 108.07,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 4.908370112190503,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.9038461538461539,
+          "direction": -1
+        }
+      },
+      "sequence": 0,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 215659.20000000298,
+      "time": 108.53,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 4.771913221333307,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.7243846153846132,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 215970.40000000596,
+      "time": 108.68,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 4.621919265252408,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.6667307692307692,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 216562.29999999702,
+      "time": 109.18,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.9015598696705203,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.47442307692307695,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 217220.5,
+      "time": 109.68,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.4390648950619367,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.28211538461538466,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 218214.29999999702,
+      "time": 110.18,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.144869418995852,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.08980769230769226,
+          "direction": -1
+        }
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 218918.20000000298,
+      "time": 110.68,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "sit-down",
+        "sequence": 0,
+        "speed": 0,
+        "seatPhase": 0
+      },
+      "sequence": 13,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 219055.29999999702,
+      "time": 110.87,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "sit-down",
+        "sequence": 0,
+        "speed": 0,
+        "seatPhase": 0.1419096774193454
+      },
+      "sequence": 16,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 219127.10000000894,
+      "time": 111,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "sit-down",
+        "sequence": 0,
+        "speed": 0,
+        "seatPhase": 0.24518709677417957
+      },
+      "sequence": 16,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 219700,
+      "time": 111.25,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "sit-down",
+        "sequence": 0,
+        "speed": 0,
+        "seatPhase": 0.43873548387095307
+      },
+      "sequence": 16,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 220143.60000000894,
+      "time": 111.73,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "sit-down",
+        "sequence": 0,
+        "speed": 0,
+        "seatPhase": 0.8129032258064244
+      },
+      "sequence": 16,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 222421.5,
+      "time": 112.2,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 16,
+      "light": "original",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 226213.5,
+      "time": 112.7,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "original",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 228308.79999999702,
+      "time": 113.2,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 228399.90000000596,
+      "time": 113.45,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 228537.60000000894,
+      "time": 113.62,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 228615.20000000298,
+      "time": 113.62,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 228716.90000000596,
+      "time": 113.75,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 229265,
+      "time": 114.18,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 229344.79999999702,
+      "time": 114.18,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 229545.5,
+      "time": 114.37,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 229805.70000000298,
+      "time": 114.57,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 230055.29999999702,
+      "time": 114.82,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 230069.90000000596,
+      "time": 114.82,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 230473.70000000298,
+      "time": 115.25,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 230769.5,
+      "time": 115.48,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 231773.90000000596,
+      "time": 115.98,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 232006.40000000596,
+      "time": 116.23,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 232244.79999999702,
+      "time": 116.45,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 234418,
+      "time": 116.87,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "original",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 236018.20000000298,
+      "time": 117.37,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 236135.5,
+      "time": 117.62,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 236362.70000000298,
+      "time": 117.8,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 236556,
+      "time": 117.95,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 236768.29999999702,
+      "time": 118.15,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 236954.90000000596,
+      "time": 118.37,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 237162.79999999702,
+      "time": 118.55,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 237411.5,
+      "time": 118.75,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 237617.40000000596,
+      "time": 119,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 237878.10000000894,
+      "time": 119.35,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 238311,
+      "time": 119.58,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 238559.40000000596,
+      "time": 119.97,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rest",
+        "sequence": 0,
+        "speed": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 238738.5,
+      "time": 120.17,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rise",
+        "sequence": 0,
+        "speed": 0,
+        "seatPhase": 0
+      },
+      "sequence": 14,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 238858.90000000596,
+      "time": 120.17,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rise",
+        "sequence": 0,
+        "speed": 0,
+        "seatPhase": 0
+      },
+      "sequence": 15,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    },
+    {
+      "ms": 239024,
+      "time": 120.38,
+      "actor": {
+        "id": "queue-resident",
+        "node": "bench-seat",
+        "next": null,
+        "x": -5.2,
+        "y": 0,
+        "z": 7.1,
+        "yaw": 3.141592653589793,
+        "state": "rise",
+        "sequence": 0,
+        "speed": 0,
+        "seatPhase": 0.21659999999999968
+      },
+      "sequence": 15,
+      "light": "queue",
+      "pose": "-112.97,-271.31,36.03,0.00,178.36,28.00,1"
+    }
+  ]
+}

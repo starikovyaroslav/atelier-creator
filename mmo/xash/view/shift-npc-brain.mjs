@@ -75,7 +75,24 @@ export class ShiftNpcBrain{
     const towardFrom=dist(from,desk)+a.u*dist(from,to),towardTo=dist(to,desk)+(1-a.u)*dist(from,to);
     if(towardFrom+.05<towardTo){const old=a.node;a.node=a.next;a.next=old;a.u=1-a.u;}
    }
-   if(a.node==='bench-seat'&&!a.next){if(desired.state==='rest'){if(a.state!=='rest'&&a.state!=='sit-down'){a.state='sit-down';a.transitionUntil=this.time+(this.durations[a.id]?.[16]??.8);}if(a.state==='sit-down'&&this.time>=a.transitionUntil)a.state='rest';if(this.art)this.orient(a,stationYaw['bench-seat'],dt);a.speed=0;continue;}if(a.state==='rest'||a.state==='sit-down'){a.state='rise';a.transitionUntil=this.time+(this.durations[a.id]?.[15]??.8);}if(a.state==='rise'&&this.time<a.transitionUntil){a.speed=0;continue;}}
+   if(a.node==='bench-seat'&&!a.next){
+    if(desired.state==='rest'){
+     if(a.state!=='rest'&&a.state!=='sit-down'){
+      // Finish the actual recorded turn before starting the genuine sit clip.
+      // No seat duration can elapse while a different native sequence plays.
+      if(this.art){this.orient(a,stationYaw['bench-seat'],dt);if(a.recordedTurn||a.turnClip||Math.abs(angleDelta(stationYaw['bench-seat'],a.yaw))>.025){a.state='turning';a.speed=0;continue;}}
+      a.state='sit-down';a.transitionAt=this.time;a.transitionUntil=this.time+(this.durations[a.id]?.[16]??.8);
+     }
+     if(a.state==='sit-down'&&this.time>=a.transitionUntil){a.state='rest';a.transitionAt=null;}
+     a.speed=0;continue;
+    }
+    // If the next schedule begins mid-sit, let the captured entry complete,
+    // then use the matched exit, so no instantaneous change of body pose.
+    if(a.state==='sit-down'&&this.time<a.transitionUntil){a.speed=0;continue;}
+    if(a.state==='rest'||a.state==='sit-down'){a.state='rise';a.transitionAt=this.time;a.transitionUntil=this.time+(this.durations[a.id]?.[15]??.8);}
+    if(a.state==='rise'&&this.time<a.transitionUntil){a.speed=0;continue;}
+    a.transitionAt=null;
+   }
    if(!a.next){
     if(a.node===desired.node){a.state=desired.state;a.speed=0;if(this.art&&Number.isFinite(stationYaw[a.node]))this.orient(a,stationYaw[a.node],dt);continue;}
     const blocked=this.actors.filter(b=>b!==a&&b.node!==a.node&&this.occupied(b.node,a)>=shiftNode(b.node).capacity).map(b=>b.node);
@@ -102,5 +119,5 @@ export class ShiftNpcBrain{
   }
   return this.snapshot();
  }
- snapshot(){return this.actors.map(a=>({id:a.id,node:a.node,next:a.next,x:a.position.x,y:a.position.y,z:a.position.z,yaw:a.yaw,state:a.state,sequence:a.speed>0?1:['talk','work','inspect','relieved','serve','served'].includes(a.state)?3:0,speed:a.speed,...(a.turnClip?{turn:{...a.turnClip}}:{})}));}
+ snapshot(){return this.actors.map(a=>({id:a.id,node:a.node,next:a.next,x:a.position.x,y:a.position.y,z:a.position.z,yaw:a.yaw,state:a.state,sequence:a.speed>0?1:['talk','work','inspect','relieved','serve','served'].includes(a.state)?3:0,speed:a.speed,...(a.turnClip?{turn:{...a.turnClip}}:{}),...(a.id==='queue-resident'&&['sit-down','rise'].includes(a.state)&&Number.isFinite(a.transitionAt)&&a.transitionUntil>a.transitionAt?{seatPhase:Math.max(0,Math.min(.999,(this.time-a.transitionAt)/(a.transitionUntil-a.transitionAt)))}:{})}));}
 }

@@ -22,3 +22,16 @@ export function setShiftServiceLighting(engine,active){
  for(const i of [4,5,7]){const [x,y,z,r,g,b,rad]=active?SERVICE_LIGHTS[i]:CHAPTER_LIGHTS['shift-reconstruction'][i];engine.em.command('hive_chapter_light '+[i,(x*36).toFixed(2),(-z*36).toFixed(2),(y*36).toFixed(2),r,g,b,rad].join(' '));}
  document.body.dataset.shiftR14Lighting=active?'service':'original';
 }
+
+// R17: existing queue wall practical, native AT_LIGHT source faces
+// 14149/15610–13 centre[-210.5,-218,127], use remote gate accent slot3
+// only inside queue. Existing service slot4/5/7 lease is independent.
+const QUEUE_LIGHT=[-210.5/36,126.5/36,218/36,232,174,112,146];
+export function setShiftQueueLighting(engine,active){
+ const [x,y,z,r,g,b,rad]=active?QUEUE_LIGHT:CHAPTER_LIGHTS['shift-reconstruction'][3];
+ engine.em.command('hive_chapter_light '+[3,(x*36).toFixed(2),(-z*36).toFixed(2),(y*36).toFixed(2),r,g,b,rad].join(' '));
+ document.body.dataset.shiftR17QueueLighting=active?'queue':'original';
+}
+export function shiftQueueLightingAt(position){
+ return !!position&&[position.x,position.y,position.z].every(Number.isFinite)&&position.x>=-7.0&&position.x<=-1.8&&position.z>=4.5&&position.z<=10.8&&position.y>=-.8&&position.y<=2.5;
+}

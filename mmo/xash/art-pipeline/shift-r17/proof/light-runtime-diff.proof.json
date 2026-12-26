@@ -1,0 +1,19 @@
+{
+  "status": "exact runtime-only stage differential",
+  "changed": {
+    "shift-lab-manifest.json": [
+      "f98274de75ac3978a6fab0c36a5fd23352acd6eda81fe8c835aa8c5fd175b4b8",
+      "8b3f64c5a4d5f4aecc7bf51cfabee4f480edf6c48fd2ed201351d09d87c28ef9"
+    ],
+    "hive-build-manifest.json": [
+      "1930de7b5d4df5a70f4a679fabf27a726e35d119c8a03a5bcc231045668d7e3f",
+      "4ec7f1f6a6abb590ff9d21d004fb3c87e42326db9563ce3fbeb59cc67fa4f355"
+    ],
+    "xash/runtime/hive.js": [
+      "11e61e4f78d934eea5954b4ae0b0076377ec4135105361f19ca138389e534b79",
+      "a44cd76ec37cf48ae0ab2e56eaae5ac2d5e3fa840c51ed9db859d7e7e526ea6c"
+    ]
+  },
+  "otherFilesUnchanged": 529,
+  "independentBrowserBundleRepeatSHA": "a44cd76ec37cf48ae0ab2e56eaae5ac2d5e3fa840c51ed9db859d7e7e526ea6c"
+}

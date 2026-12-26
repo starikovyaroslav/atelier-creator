@@ -1,0 +1,33 @@
+{
+  "status": "exact-candidate-staged",
+  "base": "e914acf008492a3eff1907806c778b19f2f39574",
+  "baseManifest": "d1e359a529f029b14b975c01d7279cfe286bdd766a18f5feb7bbfe0903e470c6",
+  "manifest": "4ec7f1f6a6abb590ff9d21d004fb3c87e42326db9563ce3fbeb59cc67fa4f355",
+  "files": 532,
+  "nested": 245,
+  "model": {
+    "old": "a_7c8e7a5cda05c7bf7b18.mdl",
+    "new": "a_8ae9938b46a272ef6170.mdl",
+    "sha": "8ae9938b46a272ef617076fb7fe2620c9c6742ade5f6c324ce6a3ebdb7197d57",
+    "bytes": 1202128
+  },
+  "changed": {
+    "xash/shift/cast/a_8ae9938b46a272ef6170.mdl": "8ae9938b46a272ef617076fb7fe2620c9c6742ade5f6c324ce6a3ebdb7197d57",
+    "xash/shift/cast/manifest.json": "baff16e79ec52654b09291fec85083cb7a80e118e7aa7786c339ad0952a8ce05",
+    "xash/shift/hive_shift_vii_art.bsp": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+    "xash/runtime/hive.js": "a44cd76ec37cf48ae0ab2e56eaae5ac2d5e3fa840c51ed9db859d7e7e526ea6c",
+    "xash/shift/materials/R17_BENCH.tga": "7c6b5bf63e2fe1f4b7ead558fa0fdc144437884d62c2df9f352b85637099511e",
+    "xash/shift/materials/R17_BENCH_normal.tga": "d3f91e793cbe9828b4eabefde9a8c5a7d2dd0ca3d50ad1ceab043bf95138f86f",
+    "xash/shift/materials/R17_BRASS.tga": "b1f3e818209dea339e75ab8a2a29d2a66d4c0acaa6698441adb6930517507d70",
+    "xash/shift/materials/R17_BRASS_normal.tga": "e4d22494b5fdf9577a1db69e2ca43b5538eb3ad850e1a0ed12af5b1d6a4f71b5",
+    "xash/shift/materials/R17_QUEUE.tga": "8d451f5c647145aad28fafd58e3fa61f6ef3fc263b1e23286f91ce2e13f673a0",
+    "xash/shift/materials/R17_QUEUE_normal.tga": "1d4b12f72a046f5fcaaca102fef3871fa9a84857531a640b19175525e901d90f",
+    "xash/shift/materials/R17_SEAT.tga": "4d2bc1e58094b26972191ff85f3403c4c12c5d15d32560f500f9e1a5af93aee9",
+    "xash/shift/materials/R17_SEAT_normal.tga": "c1b4727e8592691ece6178c40c7938dc41e8bbb036087868532bbaab0a11d96e"
+  },
+  "removed": {
+    "xash/shift/cast/a_7c8e7a5cda05c7bf7b18.mdl": "7c8e7a5cda05c7bf7b185faeaae3a15e8994daa78cbb5c40adb45a436814d265"
+  },
+  "allOtherPriorBytesExact": true,
+  "bspPhysicalExact": true
+}

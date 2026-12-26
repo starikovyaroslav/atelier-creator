@@ -15,9 +15,12 @@ export function quickTalkLine(id,memory){
  return reaction==='trusting'?role[1]:reaction==='suspicious'?'Я пока не уверен в ваших намерениях.':role[0];
 }
 export class QuickTalk{
- constructor({cooldown=4500,duration=2400}={}){this.cooldown=cooldown;this.duration=duration;this.until=new Map();this.active=null;}
+ constructor({cooldown=4500,duration=2400,durationByRole={}}={}){this.cooldown=cooldown;this.duration=duration;this.durationByRole=durationByRole;this.until=new Map();this.active=null;}
  ready(id,now){return !!lines[id]&&Number.isFinite(now)&&now>=(this.until.get(id)??-Infinity)&&(!this.active||now>=this.active.end);}
- start(id,memory,now){if(!this.ready(id,now))return null;const line=quickTalkLine(id,memory);this.until.set(id,now+this.cooldown);return this.active={id,line,end:now+this.duration};}
+ start(id,memory,now){if(!this.ready(id,now))return null;const line=quickTalkLine(id,memory);this.until.set(id,now+this.cooldown);return this.active={id,line,end:now+(this.durationByRole[id]??this.duration)};}
+ // Finite presentation may finish early after its actual native gesture.
+ // Never extend the original hard maximum or change another role's timer.
+ completeAfter(id,now,quiet=900){const a=this.active;if(!a||a.id!==id||a.settleScheduled||!Number.isFinite(now)||!Number.isFinite(quiet)||quiet<0)return false;a.settleScheduled=true;a.end=Math.min(a.end,now+quiet);return true;}
  tick(now){if(this.active&&now>=this.active.end){const ended=this.active.id;this.active=null;return ended;}return null;}
  cancel(){const ended=this.active?.id??null;this.active=null;return ended;}
 }

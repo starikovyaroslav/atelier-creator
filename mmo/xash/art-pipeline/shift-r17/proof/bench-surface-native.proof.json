@@ -1,0 +1,1604 @@
+[
+  {
+    "name": "idle",
+    "frames": 121,
+    "surfaceMax": 0,
+    "insideMax": 0,
+    "rows": [
+      {
+        "frame": 0.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 0.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 1.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 1.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 2.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 2.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 3.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 3.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 4.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 4.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 5.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 5.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 6.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 6.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 7.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 7.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 8.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 8.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 9.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 9.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 10.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 10.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 11.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 11.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 12.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 12.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 13.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 13.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 14.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 14.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 15.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 15.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 16.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 16.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 17.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 17.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 18.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 18.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 19.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 19.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 20.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 20.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 21.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 21.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 22.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 22.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 23.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 23.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 24.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 24.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 25.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 25.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 26.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 26.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 27.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 27.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 28.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 28.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 29.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 29.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 30.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 30.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 31.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 31.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 32.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 32.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 33.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 33.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 34.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 34.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 35.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 35.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 36.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 36.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 37.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 37.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 38.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 38.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 39.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 39.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 40.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 40.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 41.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 41.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 42.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 42.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 43.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 43.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 44.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 44.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 45.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 45.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 46.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 46.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 47.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 47.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 48.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 48.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 49.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 49.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 50.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 50.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 51.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 51.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 52.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 52.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 53.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 53.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 54.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 54.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 55.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 55.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 56.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 56.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 57.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 57.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 58.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 58.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 59.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 59.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 60.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      }
+    ]
+  },
+  {
+    "name": "sit",
+    "frames": 81,
+    "surfaceMax": 0,
+    "insideMax": 0,
+    "rows": [
+      {
+        "frame": 0.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 0.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 1.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 1.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 2.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 2.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 3.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 3.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 4.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 4.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 5.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 5.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 6.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 6.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 7.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 7.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 8.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 8.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 9.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 9.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 10.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 10.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 11.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 11.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 12.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 12.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 13.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 13.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 14.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 14.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 15.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 15.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 16.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 16.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 17.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 17.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 18.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 18.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 19.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 19.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 20.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 20.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 21.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 21.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 22.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 22.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 23.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 23.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 24.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 24.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 25.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 25.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 26.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 26.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 27.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 27.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 28.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 28.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 29.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 29.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 30.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 30.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 31.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 31.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 32.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 32.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 33.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 33.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 34.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 34.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 35.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 35.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 36.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 36.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 37.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 37.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 38.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 38.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 39.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 39.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 40.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      }
+    ]
+  },
+  {
+    "name": "rise",
+    "frames": 49,
+    "surfaceMax": 0,
+    "insideMax": 0,
+    "rows": [
+      {
+        "frame": 0.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 0.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 1.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 1.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 2.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 2.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 3.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 3.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 4.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 4.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 5.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 5.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 6.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 6.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 7.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 7.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 8.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 8.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 9.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 9.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 10.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 10.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 11.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 11.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 12.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 12.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 13.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 13.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 14.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 14.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 15.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 15.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 16.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 16.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 17.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 17.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 18.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 18.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 19.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 19.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 20.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 20.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 21.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 21.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 22.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 22.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 23.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 23.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 24.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      }
+    ]
+  },
+  {
+    "name": "sitdown",
+    "frames": 63,
+    "surfaceMax": 0,
+    "insideMax": 0,
+    "rows": [
+      {
+        "frame": 0.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 0.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 1.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 1.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 2.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 2.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 3.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 3.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 4.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 4.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 5.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 5.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 6.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 6.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 7.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 7.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 8.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 8.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 9.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 9.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 10.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 10.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 11.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 11.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 12.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 12.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 13.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 13.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 14.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 14.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 15.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 15.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 16.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 16.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 17.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 17.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 18.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 18.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 19.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 19.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 20.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 20.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 21.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 21.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 22.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 22.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 23.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 23.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 24.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 24.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 25.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 25.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 26.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 26.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 27.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 27.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 28.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 28.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 29.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 29.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 30.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 30.5,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      },
+      {
+        "frame": 31.0,
+        "surfaceIntersectionPairs": 0,
+        "insideVertices": 0
+      }
+    ]
+  }
+]

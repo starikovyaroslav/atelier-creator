@@ -1,0 +1,78 @@
+[
+  {
+    "name": "R17_SEAT",
+    "source": "AT_STEEL",
+    "sourceSHA": "a6c704bd9a11557198d94c0a3cd8feb6881cc346209077b16be170de564d3e47",
+    "nativeSize": [
+      128,
+      128
+    ],
+    "HDsize": [
+      512,
+      512
+    ],
+    "sha": {
+      ".tga": "4d2bc1e58094b26972191ff85f3403c4c12c5d15d32560f500f9e1a5af93aee9",
+      "_normal.tga": "c1b4727e8592691ece6178c40c7938dc41e8bbb036087868532bbaab0a11d96e",
+      ".miptex": "35b1149a23c1cf70c4a6c2f84e5e1cde8b274e5d4185aa5dddfcf50cb3befad3"
+    },
+    "normalMinZ": 0.9785989076938216
+  },
+  {
+    "name": "R17_BENCH",
+    "source": "AT_PAINT",
+    "sourceSHA": "7884d155ec7fe84a8645caecab11ad451089383fcfd5b276627ea4cebc573b95",
+    "nativeSize": [
+      128,
+      128
+    ],
+    "HDsize": [
+      512,
+      512
+    ],
+    "sha": {
+      ".tga": "7c6b5bf63e2fe1f4b7ead558fa0fdc144437884d62c2df9f352b85637099511e",
+      "_normal.tga": "d3f91e793cbe9828b4eabefde9a8c5a7d2dd0ca3d50ad1ceab043bf95138f86f",
+      ".miptex": "de72b2c7ebb1d0a897e084ddc3963cc19034ed3f401704b26c9458102940c0c4"
+    },
+    "normalMinZ": 0.9755935757071323
+  },
+  {
+    "name": "R17_QUEUE",
+    "source": "AT_STONE",
+    "sourceSHA": "9702d8b04270da68c48aad72daa33ac884967e9d12e243c39c94056dc66ff600",
+    "nativeSize": [
+      128,
+      256
+    ],
+    "HDsize": [
+      512,
+      1024
+    ],
+    "sha": {
+      ".tga": "8d451f5c647145aad28fafd58e3fa61f6ef3fc263b1e23286f91ce2e13f673a0",
+      "_normal.tga": "1d4b12f72a046f5fcaaca102fef3871fa9a84857531a640b19175525e901d90f",
+      ".miptex": "d5a38f0fba9628b9ed0fd9d9d4d4fdc8d1ae80792ca205b9802a14a7c6844e0b"
+    },
+    "normalMinZ": 0.9132368979114679
+  },
+  {
+    "name": "R17_BRASS",
+    "source": "AT_BRASS",
+    "sourceSHA": "2497ee48e2f5595903264033796f91e728dd6651748145f15c655a05c08157db",
+    "nativeSize": [
+      128,
+      128
+    ],
+    "HDsize": [
+      512,
+      512
+    ],
+    "sha": {
+      ".tga": "b1f3e818209dea339e75ab8a2a29d2a66d4c0acaa6698441adb6930517507d70",
+      "_normal.tga": "e4d22494b5fdf9577a1db69e2ca43b5538eb3ad850e1a0ed12af5b1d6a4f71b5",
+      ".miptex": "3321e1d0816d28fa6dfb4f9997d60b5210ec9ccd5aa2d9eeff024749878c464e"
+    },
+    "normalMinZ": 0.9734637956096367
+  }
+]

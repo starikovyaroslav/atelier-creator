@@ -1,0 +1,70 @@
+// World-scoped, exact-byte material transport. Compression is only delivery:
+// native engine receives the same original TGA bytes, paths, and palettes.
+// No untrusted path aliases, external origin, or arbitrary archive loading.
+import {unzipSync} from 'fflate';
+export const MATERIAL_TRANSPORT_PROFILE='/xash/transport/material-packs.json';
+const GROUPS=Object.freeze({
+ shift:['xash/shift/materials/','xash/transport/shift-materials.zip'],
+ arrakis:['xash/worlds/arrakis/basin/materials/','xash/transport/arrakis-materials.zip'],
+ sky:['xash/worlds/arrakis/basin/sky/','xash/transport/arrakis-sky.zip'],
+ atrium:['xash/atrium/materials/','xash/transport/atrium-materials.zip'],
+ lab:['xash/lab/materials/','xash/transport/lab-materials.zip']
+});
+const HEX=/^[a-f0-9]{64}$/,TGA=/^[A-Za-z0-9_]+\.tga$/,MAX_ENTRY=4*1024*1024,MAX_PACK=48*1024*1024,MAX_DECODED=96*1024*1024;
+const digest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
+function exactSize(n,max){return Number.isSafeInteger(n)&&n>0&&n<=max;}
+export function validateMaterialTransport(data){
+ if(data?.version!==1||data.format!=='exact-tga-deflate-v1'||!Array.isArray(data.groups)||data.groups.length!==Object.keys(GROUPS).length)throw Error('Invalid material transport profile');
+ const aliases=new Map(),groups=new Map();let total=0;
+ for(const g of data.groups){
+  const expected=GROUPS[g.id];if(!expected||groups.has(g.id)||g.prefix!==expected[0]||g.archive!==expected[1]||!exactSize(g.bytes,MAX_PACK)||!HEX.test(g.sha256)||!exactSize(g.decodedBytes,MAX_DECODED)||!Array.isArray(g.members)||!g.members.length||g.members.length>128)throw Error('Invalid material transport group');
+  const members=new Map();let decoded=0;
+  for(const m of g.members){if(!TGA.test(m.name)||members.has(m.name)||!exactSize(m.bytes,MAX_ENTRY)||!HEX.test(m.sha256))throw Error('Invalid material transport member');const path=g.prefix+m.name;if(aliases.has(path))throw Error('Duplicate material transport path');members.set(m.name,{...m,path});aliases.set(path,{id:g.id,name:m.name});decoded+=m.bytes;}
+  if(decoded!==g.decodedBytes||decoded>MAX_DECODED)throw Error('Material transport size mismatch');
+  groups.set(g.id,{...g,members});total+=decoded;
+ }
+ if(total!==data.decodedBytes||total>256*1024*1024)throw Error('Material transport total mismatch');
+ return{aliases,groups};
+}
+export function createMaterialTransport(profile,{origin=location.origin,readArchive}={}){
+ if(typeof readArchive!=='function')throw Error('Material transport archive reader required');
+ const {aliases,groups}=validateMaterialTransport(profile),packs=new Map(),stats={packsLoaded:0,membersVerified:0,decodedBytes:0,mountedVerified:0,mountedBytes:0};
+ function path(url){const u=new URL(url,origin);if(u.origin!==origin)return null;return decodeURIComponent(u.pathname.slice(1));}
+ function has(url){return aliases.has(path(url));}
+ async function archive(g){
+  if(!packs.has(g.id))packs.set(g.id,(async()=>{const b=await readArchive('/'+g.archive);if(!(b instanceof Uint8Array)||b.byteLength!==g.bytes||await digest(b)!==g.sha256)throw Error('Material transport archive integrity mismatch: '+g.archive);stats.packsLoaded++;return b;})().catch(e=>{packs.delete(g.id);throw e;}));
+  return packs.get(g.id);
+ }
+ async function read(url){
+  const item=aliases.get(path(url));if(!item)throw Error('Resource absent from material transport');
+  const g=groups.get(item.id),expected=g.members.get(item.name),b=await archive(g),seen=new Set();let total=0;
+  // Validate all central entries on every selective decode. Never allocate
+  // every original world's TGA simultaneously just to mount one texture.
+  const files=unzipSync(b,{filter(info){
+    const r=g.members.get(info.name);
+    if(!r||seen.has(info.name)||r.bytes!==info.originalSize||![0,8].includes(info.compression)||!exactSize(info.originalSize,MAX_ENTRY))throw Error('Unexpected material transport ZIP member');
+    total+=info.originalSize;if(total>MAX_DECODED)throw Error('Material transport expanded beyond budget');seen.add(info.name);
+    return info.name===item.name;
+  }});
+  if(seen.size!==g.members.size||total!==g.decodedBytes||Object.keys(files).length!==1)throw Error('Incomplete material transport archive');
+  const data=files[item.name];if(!(data instanceof Uint8Array)||data.byteLength!==expected.bytes||await digest(data)!==expected.sha256)throw Error('Material transport decoded SHA mismatch: '+expected.path);
+  stats.membersVerified++;stats.decodedBytes+=data.byteLength;return data;
+ }
+ async function verifyMounted(url,data){
+  const item=aliases.get(path(url));if(!item)throw Error('Mounted resource absent from transport');
+  const r=groups.get(item.id).members.get(item.name);
+  if(!(data instanceof Uint8Array)||data.byteLength!==r.bytes||await digest(data)!==r.sha256)throw Error('Mounted material SHA mismatch: '+r.path);
+  stats.mountedVerified++;stats.mountedBytes+=data.byteLength;return data;
+ }
+ return{has,read,verifyMounted,stats};
+}
+// Gate supplied by the same verified physical Site inventory; absence means
+// an old/unpacked distribution. If declared, corruption/absence fails closed.
+export async function openMaterialTransport(gate,{origin=location.origin}={}){
+ if(!gate)throw Error('Material transport inventory required');
+ try{gate.record(MATERIAL_TRANSPORT_PROFILE);}catch(e){if(String(e.message).includes('Resource absent from verified inventory:'))return null;throw e;}
+ const bytes=await gate.bytes(MATERIAL_TRANSPORT_PROFILE);
+ if(bytes.byteLength>128*1024)throw Error('Oversized material transport profile');
+ let data;try{data=JSON.parse(new TextDecoder().decode(bytes));}catch{throw Error('Invalid material transport JSON');}
+ return createMaterialTransport(data,{origin,readArchive:path=>gate.bytes(path)});
+}

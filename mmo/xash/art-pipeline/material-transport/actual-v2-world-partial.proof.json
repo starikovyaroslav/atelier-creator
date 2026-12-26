@@ -1,0 +1,185 @@
+[
+  {
+    "id": "shift-normal",
+    "status": "PASS",
+    "readyMs": 36444,
+    "normalUrl": "http://127.0.0.1:18889/xash/?shift-story=1&npc=1&art-pass=1&cast=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1&cinematic=1&tithe=1",
+    "mountedMembers": 72,
+    "mountedBytes": 62917728,
+    "verifiedMembers": 72,
+    "packs": 1,
+    "motion": {
+      "before": [
+        0,
+        -864,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "after": [
+        0,
+        -789,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    "receipts": [
+      {
+        "path": "/xash/transport/material-packs.json",
+        "sha256": "0a77045c698a1ca3780aec1f946e124ce098c0aba9f4ede540734443f7b534c3",
+        "bytes": 28096,
+        "status": 200
+      },
+      {
+        "path": "/xash/transport/shift-materials.zip",
+        "sha256": "00cab9336b973c6bd0a9b291b58d5c4909991701815e7bffc74d0cc7c0c5d393",
+        "bytes": 29259967,
+        "status": 200
+      }
+    ],
+    "requests": 81,
+    "faults": 0,
+    "errors": [],
+    "external": [],
+    "sockets": 0
+  },
+  {
+    "id": "shift-integrity-pack",
+    "status": "PASS",
+    "readyMs": 32502,
+    "normalUrl": "http://127.0.0.1:18889/xash/?shift-story=1&npc=1&art-pass=1&cast=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1&cinematic=1&tithe=1&integrity=1&pack=1",
+    "mountedMembers": 72,
+    "mountedBytes": 62917728,
+    "verifiedMembers": 72,
+    "packs": 1,
+    "motion": null,
+    "receipts": [
+      {
+        "path": "/xash/transport/material-packs.json",
+        "sha256": "0a77045c698a1ca3780aec1f946e124ce098c0aba9f4ede540734443f7b534c3",
+        "bytes": 28096,
+        "status": 200
+      },
+      {
+        "path": "/xash/transport/shift-materials.zip",
+        "sha256": "00cab9336b973c6bd0a9b291b58d5c4909991701815e7bffc74d0cc7c0c5d393",
+        "bytes": 29259967,
+        "status": 200
+      }
+    ],
+    "requests": 81,
+    "faults": 0,
+    "errors": [],
+    "external": [],
+    "sockets": 0
+  },
+  {
+    "id": "atrium-story",
+    "status": "PASS",
+    "readyMs": 15146,
+    "normalUrl": "http://127.0.0.1:18889/xash/?atrium=1&story=1",
+    "mountedMembers": 22,
+    "mountedBytes": 17181799,
+    "verifiedMembers": 22,
+    "packs": 1,
+    "motion": {
+      "before": [
+        -360,
+        -684,
+        198.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "after": [
+        -360,
+        -596.81,
+        198.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    "receipts": [
+      {
+        "path": "/xash/transport/material-packs.json",
+        "sha256": "0a77045c698a1ca3780aec1f946e124ce098c0aba9f4ede540734443f7b534c3",
+        "bytes": 28096,
+        "status": 200
+      },
+      {
+        "path": "/xash/transport/atrium-materials.zip",
+        "sha256": "b3a9acbea0d63183fd94be21aaeef8e54df20187f5b461d3a0343c53d3b59aec",
+        "bytes": 6557825,
+        "status": 200
+      }
+    ],
+    "requests": 43,
+    "faults": 0,
+    "errors": [],
+    "external": [],
+    "sockets": 0
+  },
+  {
+    "id": "arrakis-normal",
+    "status": "PASS",
+    "readyMs": 12986,
+    "normalUrl": "http://127.0.0.1:18889/xash/?world=arrakis",
+    "mountedMembers": 18,
+    "mountedBytes": 33030936,
+    "verifiedMembers": 18,
+    "packs": 2,
+    "motion": {
+      "before": [
+        0,
+        -1296,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "after": [
+        0,
+        -1204.69,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ]
+    },
+    "receipts": [
+      {
+        "path": "/xash/transport/material-packs.json",
+        "sha256": "0a77045c698a1ca3780aec1f946e124ce098c0aba9f4ede540734443f7b534c3",
+        "bytes": 28096,
+        "status": 200
+      },
+      {
+        "path": "/xash/transport/arrakis-materials.zip",
+        "sha256": "dc9db56cb2c0dd3160b393657db354bebd98b66d44012a60b5aab923cb828cf1",
+        "bytes": 19900258,
+        "status": 200
+      },
+      {
+        "path": "/xash/transport/arrakis-sky.zip",
+        "sha256": "2fbceb9f33426932c0c78d278fd639ee788c9072557423540be7181e8f12743e",
+        "bytes": 271144,
+        "status": 200
+      }
+    ],
+    "requests": 74,
+    "faults": 0,
+    "errors": [],
+    "external": [],
+    "sockets": 0
+  }
+]

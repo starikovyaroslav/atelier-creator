@@ -34,28 +34,32 @@ TRANSPORT_GROUPS = {
  'lab':('xash/lab/materials/','xash/transport/lab-materials.zip'),
 }
 TRANSPORT_ARCHIVES={a for _,a in TRANSPORT_GROUPS.values()}
+SHIFT_SHARDS={f'shift-{i:02d}':(TRANSPORT_GROUPS['shift'][0],f'xash/transport/shift-materials-{i:02d}.zip') for i in range(1,9)}
+ALL_TRANSPORT_ARCHIVES=TRANSPORT_ARCHIVES|{a for _,a in SHIFT_SHARDS.values()}
+MAX_SHARD=20*1024*1024
 TGA=re.compile(r'^[A-Za-z0-9_]+\.tga$')
 MAX_MEMBER=4*1024*1024; MAX_PACK=48*1024*1024; MAX_DECODED=96*1024*1024
 def transport_records(root,physical):
     # Strict allowlisted logical texture inventory; archive entries are not
     # physical file records. Verify each exact decoded byte hash and size.
-    present=TRANSPORT_ARCHIVES.intersection(physical)
+    present=ALL_TRANSPORT_ARCHIVES.intersection(physical)
     if TRANSPORT_PROFILE not in physical:
         if present: raise ValueError('Material archive without transport profile')
         return {},None
-    if present!=TRANSPORT_ARCHIVES: raise ValueError('Incomplete material transport archive set')
     pp=root/TRANSPORT_PROFILE
     if pp.stat().st_size>128*1024: raise ValueError('Oversized material transport profile')
     data=json.loads(pp.read_text())
-    if data.get('version')!=1 or data.get('format')!='exact-tga-deflate-v1' or not isinstance(data.get('groups'),list) or len(data['groups'])!=len(TRANSPORT_GROUPS):
+    sharded=data.get('version')==2 and data.get('format')=='exact-tga-deflate-v2'
+    if (not sharded and (data.get('version')!=1 or data.get('format')!='exact-tga-deflate-v1')) or not isinstance(data.get('groups'),list) or not (6<=len(data['groups'])<=12 if sharded else len(data['groups'])==5):
         raise ValueError('Invalid material transport profile')
-    groups=set();logical={};total=0
+    groups=set();logical={};total=0;shift_shards=set();shift_total=0;shift_members=0;expected_archives=set()
     def size(x,limit):return type(x)==int and 0<x<=limit
     for g in data['groups']:
-        id=g.get('id');pair=TRANSPORT_GROUPS.get(id)
-        if not pair or id in groups or (g.get('prefix'),g.get('archive'))!=pair:raise ValueError('Invalid material transport group')
-        groups.add(id);prefix,archive=pair;physicalArchive=physical[archive]
-        if not size(g.get('bytes'),MAX_PACK) or physicalArchive['bytes']!=g['bytes'] or physicalArchive['sha256']!=g.get('sha256') or not size(g.get('decodedBytes'),MAX_DECODED):
+        id=g.get('id');shard=sharded and id in SHIFT_SHARDS;pair=SHIFT_SHARDS[id] if shard else TRANSPORT_GROUPS.get(id)
+        if not pair or (sharded and id=='shift') or id in groups or (g.get('prefix'),g.get('archive'))!=pair:raise ValueError('Invalid material transport group')
+        groups.add(id);prefix,archive=pair;expected_archives.add(archive);physicalArchive=physical.get(archive)
+        if not physicalArchive:raise ValueError('Missing material archive')
+        if not size(g.get('bytes'),MAX_SHARD if sharded else MAX_PACK) or physicalArchive['bytes']!=g['bytes'] or physicalArchive['sha256']!=g.get('sha256') or not size(g.get('decodedBytes'),MAX_DECODED):
             raise ValueError('Material archive hash/size mismatch')
         members=g.get('members')
         if not isinstance(members,list) or not 1<=len(members)<=128:raise ValueError('Invalid material member list')
@@ -81,7 +85,10 @@ def transport_records(root,physical):
                     b=inp.read(r['bytes']+1)
                 if len(b)!=r['bytes'] or hashlib.sha256(b).hexdigest()!=r['sha256']:raise ValueError('Material decoded SHA mismatch')
             if seen!=set(expected):raise ValueError('Incomplete material ZIP')
+        if shard:shift_shards.add(int(id[-2:]));shift_total+=subtotal;shift_members+=len(expected)
         total+=subtotal
+    if present!=expected_archives:raise ValueError('Unexpected material transport archive set')
+    if sharded and (len(shift_shards)<2 or shift_shards!=set(range(1,len(shift_shards)+1)) or shift_total>MAX_DECODED or shift_members>128 or not {'arrakis','sky','atrium','lab'}<=groups):raise ValueError('Invalid Shift shard set')
     if total!=data.get('decodedBytes') or total>256*1024*1024:raise ValueError('Material transport total mismatch')
     return logical,{'profile':TRANSPORT_PROFILE,'groups':len(groups),'logicalMaterialsVerified':len(logical),'logicalMaterialBytes':total,'physicalArchiveBytes':sum(physical[a]['bytes'] for a in present)}
 
@@ -155,7 +162,7 @@ def inventory(root, source_commit, *, required=REQUIRED):
             raise ValueError(f'Not a regular distribution file: {name}')
         if any(part.startswith('.') for part in PurePosixPath(name).parts):
             raise ValueError(f'Hidden file forbidden: {name}')
-        if path.suffix.lower() in ARCHIVES and name != EXTRAS and name not in TRANSPORT_ARCHIVES:
+        if path.suffix.lower() in ARCHIVES and name != EXTRAS and name not in ALL_TRANSPORT_ARCHIVES:
             raise ValueError(f'Unapproved archive: {name}')
         if 'uplink' in name.lower() or 'demo.zip' in name.lower():
             raise ValueError(f'External game data forbidden: {name}')

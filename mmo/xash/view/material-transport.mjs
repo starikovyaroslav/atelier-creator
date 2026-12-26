@@ -10,19 +10,21 @@ const GROUPS=Object.freeze({
  atrium:['xash/atrium/materials/','xash/transport/atrium-materials.zip'],
  lab:['xash/lab/materials/','xash/transport/lab-materials.zip']
 });
-const HEX=/^[a-f0-9]{64}$/,TGA=/^[A-Za-z0-9_]+\.tga$/,MAX_ENTRY=4*1024*1024,MAX_PACK=48*1024*1024,MAX_DECODED=96*1024*1024;
+const HEX=/^[a-f0-9]{64}$/,TGA=/^[A-Za-z0-9_]+\.tga$/,MAX_ENTRY=4*1024*1024,MAX_PACK=48*1024*1024,MAX_DECODED=96*1024*1024,MAX_SHARD=20*1024*1024,MAX_SHIFT_SHARDS=8;
 const digest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
 function exactSize(n,max){return Number.isSafeInteger(n)&&n>0&&n<=max;}
 export function validateMaterialTransport(data){
- if(data?.version!==1||data.format!=='exact-tga-deflate-v1'||!Array.isArray(data.groups)||data.groups.length!==Object.keys(GROUPS).length)throw Error('Invalid material transport profile');
- const aliases=new Map(),groups=new Map();let total=0;
+ const sharded=data?.version===2&&data.format==='exact-tga-deflate-v2';
+ if(!sharded&&(data?.version!==1||data.format!=='exact-tga-deflate-v1')||!Array.isArray(data.groups)||data.groups.length<(sharded?6:5)||data.groups.length>(sharded?4+MAX_SHIFT_SHARDS:5))throw Error('Invalid material transport profile');
+ const aliases=new Map(),groups=new Map(),shiftShards=new Set();let total=0,shiftDecoded=0,shiftMembers=0;
  for(const g of data.groups){
-  const expected=GROUPS[g.id];if(!expected||groups.has(g.id)||g.prefix!==expected[0]||g.archive!==expected[1]||!exactSize(g.bytes,MAX_PACK)||!HEX.test(g.sha256)||!exactSize(g.decodedBytes,MAX_DECODED)||!Array.isArray(g.members)||!g.members.length||g.members.length>128)throw Error('Invalid material transport group');
+  const shard=sharded&&/^shift-0[1-8]$/.test(g.id),expected=shard?[GROUPS.shift[0],`xash/transport/shift-materials-${g.id.slice(-2)}.zip`]:Object.hasOwn(GROUPS,g.id)?GROUPS[g.id]:null;if(!expected||sharded&&g.id==='shift'||groups.has(g.id)||g.prefix!==expected[0]||g.archive!==expected[1]||!exactSize(g.bytes,sharded?MAX_SHARD:MAX_PACK)||!HEX.test(g.sha256)||!exactSize(g.decodedBytes,MAX_DECODED)||!Array.isArray(g.members)||!g.members.length||g.members.length>128)throw Error('Invalid material transport group');
   const members=new Map();let decoded=0;
   for(const m of g.members){if(!TGA.test(m.name)||members.has(m.name)||!exactSize(m.bytes,MAX_ENTRY)||!HEX.test(m.sha256))throw Error('Invalid material transport member');const path=g.prefix+m.name;if(aliases.has(path))throw Error('Duplicate material transport path');members.set(m.name,{...m,path});aliases.set(path,{id:g.id,name:m.name});decoded+=m.bytes;}
   if(decoded!==g.decodedBytes||decoded>MAX_DECODED)throw Error('Material transport size mismatch');
-  groups.set(g.id,{...g,members});total+=decoded;
+  if(shard){shiftShards.add(Number(g.id.slice(-2)));shiftDecoded+=decoded;shiftMembers+=members.size;}groups.set(g.id,{...g,members});total+=decoded;
  }
+ if(sharded){if(shiftShards.size<2||shiftShards.size>MAX_SHIFT_SHARDS||shiftDecoded>MAX_DECODED||shiftMembers>128||Array.from({length:shiftShards.size},(_,i)=>i+1).some(i=>!shiftShards.has(i))||['arrakis','sky','atrium','lab'].some(id=>!groups.has(id)))throw Error('Invalid Shift shard set');}
  if(total!==data.decodedBytes||total>256*1024*1024)throw Error('Material transport total mismatch');
  return{aliases,groups};
 }

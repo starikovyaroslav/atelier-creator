@@ -3,13 +3,14 @@
   "logicalMembers": 153,
   "exactBytes": 138691307,
   "requestedOnlyPhysicalZipArchives": [
-    "/xash/transport/shift-materials.zip",
+    "/xash/transport/shift-materials-01.zip",
+    "/xash/transport/shift-materials-02.zip",
     "/xash/transport/arrakis-materials.zip",
     "/xash/transport/arrakis-sky.zip",
     "/xash/transport/atrium-materials.zip",
     "/xash/transport/lab-materials.zip"
   ],
-  "groupsLoadedOnDemand": 5,
+  "groupsLoadedOnDemand": 6,
   "allDecodedBytesExact": true,
   "allMountedVerificationExact": true,
   "physicalProfileAndPacksVerified": true,

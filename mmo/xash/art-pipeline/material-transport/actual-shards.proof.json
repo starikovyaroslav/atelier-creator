@@ -1,0 +1,96 @@
+{
+  "status": "actual-normal-world-material-transport-and-alternate-mode-smoke-pass",
+  "results": [
+    {
+      "id": "shift-normal",
+      "status": "PASS",
+      "readyMs": 37296,
+      "normalUrl": "http://127.0.0.1:18889/xash/?shift-story=1&npc=1&art-pass=1&cast=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1&cinematic=1&tithe=1",
+      "mountedMembers": 72,
+      "mountedBytes": 62917728,
+      "verifiedMembers": 72,
+      "packs": 2,
+      "motion": {
+        "before": [
+          0,
+          -864,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ],
+        "after": [
+          0,
+          -819,
+          36.03,
+          0,
+          90,
+          28,
+          1
+        ]
+      },
+      "receipts": [
+        {
+          "path": "/xash/transport/material-packs.json",
+          "sha256": "e0fc77d259fb1064541f27b4ae0282e7431a5ae41f089b5ba1910ea11edec842",
+          "bytes": 28404,
+          "status": 200
+        },
+        {
+          "path": "/xash/transport/shift-materials-01.zip",
+          "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360",
+          "bytes": 20601878,
+          "status": 200
+        },
+        {
+          "path": "/xash/transport/shift-materials-02.zip",
+          "sha256": "d88e14f399133888596490e8c540c021d8d9231b3424e650d9602ecf98f8ddca",
+          "bytes": 8658111,
+          "status": 200
+        }
+      ],
+      "requests": 82,
+      "faults": 0,
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    },
+    {
+      "id": "shift-integrity-pack",
+      "status": "PASS",
+      "readyMs": 34764,
+      "normalUrl": "http://127.0.0.1:18889/xash/?shift-story=1&npc=1&art-pass=1&cast=1&readyProps=1&reconstruction=1&reconstructionFx=1&industrialProps=1&shrineArt=1&galleryArt=1&cinematic=1&tithe=1&integrity=1&pack=1",
+      "mountedMembers": 72,
+      "mountedBytes": 62917728,
+      "verifiedMembers": 72,
+      "packs": 2,
+      "motion": null,
+      "receipts": [
+        {
+          "path": "/xash/transport/material-packs.json",
+          "sha256": "e0fc77d259fb1064541f27b4ae0282e7431a5ae41f089b5ba1910ea11edec842",
+          "bytes": 28404,
+          "status": 200
+        },
+        {
+          "path": "/xash/transport/shift-materials-01.zip",
+          "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360",
+          "bytes": 20601878,
+          "status": 200
+        },
+        {
+          "path": "/xash/transport/shift-materials-02.zip",
+          "sha256": "d88e14f399133888596490e8c540c021d8d9231b3424e650d9602ecf98f8ddca",
+          "bytes": 8658111,
+          "status": 200
+        }
+      ],
+      "requests": 82,
+      "faults": 0,
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    }
+  ]
+}

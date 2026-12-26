@@ -1,0 +1,38 @@
+{
+  "status": "exact-lossless-shift-archive-shards-candidate",
+  "base": "01e7ce191908351b51853ae660711623defbd93d",
+  "baseManifest": "562c3f390954f45a3a26b21840843afbb6e87ad5dba46cc72aa0e1388c69785a",
+  "manifest": "c0d3c9d28505b268ac16bedc9551d1848ac611f8f40755c715b671575a515b81",
+  "shiftManifest": "83b413ed250ea8a2d08ac0864378de752bcf02fd433a20dc152570f7680ff7c5",
+  "runtime": "594426226dea25a332e995152c9337d8bb0b48d16934086ff94745701433968b",
+  "profile": "e0fc77d259fb1064541f27b4ae0282e7431a5ae41f089b5ba1910ea11edec842",
+  "physicalFiles": 412,
+  "nested": 248,
+  "logical": 153,
+  "logicalBytes": 138691307,
+  "allShiftLogicalBytesExact": true,
+  "otherFourArchivesByteExact": true,
+  "expandedBytes": 204766582,
+  "maxFileBytes": 20601878,
+  "maxFilePath": "xash/transport/shift-materials-01.zip",
+  "shards": [
+    {
+      "id": "shift-01",
+      "prefix": "xash/shift/materials/",
+      "archive": "xash/transport/shift-materials-01.zip",
+      "bytes": 20601878,
+      "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360",
+      "decodedBytes": 42469396,
+      "count": 47
+    },
+    {
+      "id": "shift-02",
+      "prefix": "xash/shift/materials/",
+      "archive": "xash/transport/shift-materials-02.zip",
+      "bytes": 8658111,
+      "sha256": "d88e14f399133888596490e8c540c021d8d9231b3424e650d9602ecf98f8ddca",
+      "decodedBytes": 20448332,
+      "count": 25
+    }
+  ]
+}

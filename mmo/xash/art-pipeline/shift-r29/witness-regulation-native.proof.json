@@ -1,0 +1,27 @@
+{
+  "status": "exact-V67-native-world-BSP-supported-witness-regulation-lane",
+  "bsp": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "nativeLane": [
+    [
+      -352.8,
+      -324.0,
+      0
+    ],
+    [
+      -370.8,
+      -468.0,
+      0
+    ]
+  ],
+  "lengthMeters": 4.031128874149275,
+  "denseCentres": 601,
+  "sampleCountPerHull": 64908,
+  "standingAndCrouchNonAir": {
+    "1": 0,
+    "3": 0
+  },
+  "soleSupportPairs": 15025,
+  "soleSupportExact": true,
+  "allExistingGeometryUnchanged": true,
+  "scope": "World BSP only, original physical scene/hull unchanged. Native animation and actor/player clearance pending actual. No artificial movement/teleport."
+}

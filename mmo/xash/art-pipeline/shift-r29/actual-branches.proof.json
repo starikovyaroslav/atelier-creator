@@ -1,0 +1,194 @@
+{
+  "status": "actual-both-witness-copy-custody-durable-native-pass",
+  "candidateManifest": "f38b693e2709d25c069a3e248ea291b88b19ae421c33727ebda96a4c308d712b",
+  "runtime": "5c2387c12ba5f7954957cc636d71646752d08f320c89a90f7ee2503cc23d1a28",
+  "base": "e5ab627b737e4c1b2efb4e5bdf137b4837e231f9",
+  "scope": "Both separate normal browser sessions import identical genuine V28 six-event native save through visible slot UI. Each actual native E choice, actual motion/reply, journal 720 and1280, exact normal reload, then final native exit. Not earlier full uninterrupted quest. No state injection, no QA camera/pose setters. Actual dialogue first frame cropped witness head, no character-art claim; existing journal scroll at lower viewport remains.",
+  "branches": {
+    "return": {
+      "auditSHA": "d750bcc493bfbfd698ea9ef09d26a08cbae4b6a32b783b5f0918df15a01ac7ea",
+      "motionObserverSHA": "58b1ada8ee2248df1cbbb05f8102764c5f316bf80b5fe66717502f276e6a8739",
+      "status": "actual-r29-witness-copy-return-native-choice-reload-exit",
+      "seedSHA": "fbff66d28b69bdb380dffdb31e3c26e3c2a5e44b9ac9be9dcd019e1c02474c05",
+      "actions": [
+        "accept",
+        "listen",
+        "worker-copy",
+        "confirm-witness",
+        "witness",
+        "ration",
+        "return-witness-copy",
+        "exit"
+      ],
+      "actualChoiceObservation": {
+        "player": {
+          "x": -9.166666666666666,
+          "y": 0.0008333333333333649,
+          "z": 9.416666666666666
+        },
+        "gateOpen": true,
+        "witnesses": [
+          {
+            "id": "queue-witness",
+            "pos": {
+              "x": -9.8,
+              "y": 0,
+              "z": 9
+            }
+          }
+        ]
+      },
+      "custody": {
+        "issued": 1,
+        "retained": 0,
+        "returned": 1
+      },
+      "exactRestore": true,
+      "nativeFinalExit": true,
+      "httpReceipts": 50,
+      "mountReceipts": [
+        {
+          "stage": "normal-import-native-FS",
+          "mounted": 92,
+          "verified": 92,
+          "bytes": 78647248,
+          "packs": 2,
+          "expected": 92
+        },
+        {
+          "stage": "normal-reloaded-native-FS",
+          "mounted": 92,
+          "verified": 92,
+          "bytes": 78647248,
+          "packs": 2,
+          "expected": 92
+        }
+      ],
+      "motionRows": 84,
+      "walkRows": 11,
+      "actualNodes": [
+        "regulation",
+        "west-wait"
+      ],
+      "lastActor": {
+        "id": "queue-witness",
+        "node": "regulation",
+        "next": null,
+        "x": -10.3,
+        "y": 0,
+        "z": 13,
+        "yaw": 0,
+        "state": "inspect",
+        "sequence": 3,
+        "speed": 0
+      },
+      "actualScreenshots": {
+        "actual-completed.png": "2684695f025c0a2a1debfac018917df8601c80db0a9673e649a21652a73735c7",
+        "actual-custody-journal-1280.png": "342ffd08ad6451a57009db5585b9b97bbee2138db9adce4ef17812ccbab14bea",
+        "actual-custody-journal-720.png": "9307791cf0765edb3f639336e622fd4703ebbcf67fa655611579c70706d67325",
+        "actual-restored-journal-1280.png": "2065615357ef3eda64873ba963baa1a3f3b002a9cb7bfb8e046242b1e7bfe8ba",
+        "actual-restored-journal-720.png": "8b67bab8282e2ddeafbc9cd43a2b6412e6018aed7810a3ec11a6c05ccd00a78b",
+        "actual-visible-save-import.png": "965a93f8a7520c3e6d55bf110cdcdd6d2e802150d267df361d19a65a5641cd4a",
+        "actual-witness-consent-dialogue.png": "6adfb1b87f76401ba16a8e74251a8abdda9f171dae650fe4b3a6be2b50a3e4f4",
+        "actual-witness-immediate-reply.png": "ac7a496db3638f7e596d5b175172a5bae24acca4a58e8ef89e9e9b33bee8497f",
+        "actual-witness-walked-to-regulation.png": "649ff2923fe5af61946a49f123e7fc100b4fda738ad25dbfdd7e0f0b5045cfd7",
+        "normal-first-person-spawn.png": "fc252a93674544f40df937e7eaabc46ca4069a9478ec679bbc28a109756a6d92"
+      },
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    },
+    "retain": {
+      "auditSHA": "2e9c0e0dfa8c7eea38bd464897aca9f106e2ccec6fa233543fc5ec2085019f32",
+      "motionObserverSHA": "c7e16a20c99b190239b6ea1a4b69f1f11d7713422dab5e78ede627a5cd163fbe",
+      "status": "actual-r29-witness-copy-retain-native-choice-reload-exit",
+      "seedSHA": "fbff66d28b69bdb380dffdb31e3c26e3c2a5e44b9ac9be9dcd019e1c02474c05",
+      "actions": [
+        "accept",
+        "listen",
+        "worker-copy",
+        "confirm-witness",
+        "witness",
+        "ration",
+        "retain-witness-copy",
+        "exit"
+      ],
+      "actualChoiceObservation": {
+        "player": {
+          "x": -8.683055555555555,
+          "y": 0.0008333333333333649,
+          "z": 9.416666666666666
+        },
+        "gateOpen": true,
+        "witnesses": [
+          {
+            "id": "queue-witness",
+            "pos": {
+              "x": -9.8,
+              "y": 0,
+              "z": 9
+            }
+          }
+        ]
+      },
+      "custody": {
+        "issued": 1,
+        "retained": 1,
+        "returned": 0
+      },
+      "exactRestore": true,
+      "nativeFinalExit": true,
+      "httpReceipts": 50,
+      "mountReceipts": [
+        {
+          "stage": "normal-import-native-FS",
+          "mounted": 92,
+          "verified": 92,
+          "bytes": 78647248,
+          "packs": 2,
+          "expected": 92
+        },
+        {
+          "stage": "normal-reloaded-native-FS",
+          "mounted": 92,
+          "verified": 92,
+          "bytes": 78647248,
+          "packs": 2,
+          "expected": 92
+        }
+      ],
+      "motionRows": 75,
+      "walkRows": 14,
+      "actualNodes": [
+        "west-wait"
+      ],
+      "lastActor": {
+        "id": "queue-witness",
+        "node": "west-wait",
+        "next": "registry",
+        "x": -10.24567620742239,
+        "y": 0,
+        "z": 4.364967442807153,
+        "yaw": 4.808248127494703,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.1
+      },
+      "actualScreenshots": {
+        "actual-completed.png": "970d3a522ab7f0103eb75613674298b8bcd84ab51ef200be2082035473086b72",
+        "actual-custody-journal-1280.png": "2cc2d189333b6f6b70f6d1ab842d937c21135ade2b0d2d1b01f9c173301ea7b9",
+        "actual-custody-journal-720.png": "cb4a6fa4172661f68f1194a23630245f8030d0f12364056eb0bd4e6f36850a84",
+        "actual-restored-journal-1280.png": "bd2897e8fd1174173f731eb83fbe4ba32e9082a8ebeb8d7485b69c6884b66d35",
+        "actual-restored-journal-720.png": "9f6bf4a86a17f49901c8875f1ea3d312cd4c134dbd0e84cc92630b7d0323fba3",
+        "actual-visible-save-import.png": "965a93f8a7520c3e6d55bf110cdcdd6d2e802150d267df361d19a65a5641cd4a",
+        "actual-witness-consent-dialogue.png": "ef4d5a3e1f7471f69829a0800b4603089a191a44d61fa1f046be1cefc64efe99",
+        "actual-witness-immediate-reply.png": "ff644e366b58db9a5b56d97ea2c12300b48bc41ce16426317a54bbcc9e7dd373",
+        "actual-witness-ordinary-schedule.png": "4e020414c5193f8759539b3715f5d9e516d0c8888efea476173d738bd11132d8",
+        "normal-first-person-spawn.png": "01bbf407fd4cd845e460d5de257ee5234e806ba5c123c42783ee431987cd9c47"
+      },
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "status": "OFFLINE_ONLY",
+  "genuineSource": {
+    "file": "../../hive-resume/Hive-V28-R2-actual-witness-ration-checkpoint.json",
+    "sha": "126212c7e15a5692d32e03232e6104720d69f7f2750d19ffdacd99e07e94b70c",
+    "events": 6
+  },
+  "oldSavePrefixesExact": 87,
+  "oldSaveInputs": [
+    {
+      "file": "../../hive-resume/Hive-V28-R2-actual-witness-ration-checkpoint.json",
+      "sha": "126212c7e15a5692d32e03232e6104720d69f7f2750d19ffdacd99e07e94b70c",
+      "events": 6
+    },
+    {
+      "file": "../../hive-r17/actual-r17-full/audit.json",
+      "sha": "eb143c45c2368b7f9aa4696d35f3971a026324b574673e9e9463374ed04bb693",
+      "events": 7
+    },
+    {
+      "file": "../../hive-r18/actual-r18-full/audit.json",
+      "sha": "6671e05475d39803dd1f4e09f75dd7e1e6fe7089268139c2d53ead7d442c4c95",
+      "events": 7
+    },
+    {
+      "file": "../../hive-r15/actual-r15-resume/audit.json",
+      "sha": "4b5deeed6c04aba4c4fa3e62f499c5a269c923c74e18d16060bf1b4560331c4a",
+      "events": 12
+    },
+    {
+      "file": "../../hive-r16/actual-r16-archive-resume/audit.json",
+      "sha": "009d97319efdd6a0506c8d2d397ece8b2fc58a31d6610be977cfa9759e98ce30",
+      "events": 12
+    },
+    {
+      "file": "../../hive-r19-archive-v6/actual-r19-v6-shards-downstream/ledger-progress.json",
+      "sha": "7c627681a2248923f2daabfaaa40d3638c10747ebdb385b1ab83540b168be96e",
+      "events": 7
+    },
+    {
+      "file": "../../hive-r22-signal/actual-r22-v5-full-v2/service-native-save.json",
+      "sha": "f69e2abcffffe410642dbc665eb527eb433d47ddfa6fceb4eac077a732882e96",
+      "events": 4
+    },
+    {
+      "file": "../../hive-r23/actual-keep/ledger-progress.json",
+      "sha": "1e2729e12b94532a7353dca71b4a9a829330a909a3c8a0730428b7369fdc037a",
+      "events": 8
+    },
+    {
+      "file": "../../hive-r23/v2-share-genuine-choice-import.json",
+      "sha": "3f108cc1a72698ed7c901825b0762d9cef3a0985d664ce54eda50782de32d9e2",
+      "events": 7
+    },
+    {
+      "file": "../../hive-r23/v2-keep-genuine-choice-import.json",
+      "sha": "e019a8db5d1ac6112cf955b1d8c075f3f0dcb864442a1ad3f166a65a6a623f6f",
+      "events": 7
+    }
+  ],
+  "mutualExclusive": true,
+  "correctDirectObservationRequired": true,
+  "noAlteredFactAwardPermitRation": true,
+  "noDuplicate": true,
+  "return-witness-copy": {
+    "copy": {
+      "issued": 1,
+      "retained": 0,
+      "returned": 1
+    },
+    "physicalItem": 0,
+    "unchangedEvidence": true,
+    "reply": "Копия снова у меня. Спасибо. Сверюсь с регламентом — подпись в деле остаётся.",
+    "maxMotionStep": 0.11000000000000114,
+    "motionSteps": 37,
+    "node": "regulation",
+    "state": "inspect",
+    "exit": true
+  },
+  "retain-witness-copy": {
+    "copy": {
+      "issued": 1,
+      "retained": 1,
+      "returned": 0
+    },
+    "physicalItem": 1,
+    "unchangedEvidence": true,
+    "reply": "Оставьте копию у себя. Подпись уже в деле. Если спросят, я повторю то, что видел.",
+    "maxMotionStep": 0.11000000000000114,
+    "motionSteps": 74,
+    "node": "west-wait",
+    "state": "wait",
+    "exit": true
+  }
+}

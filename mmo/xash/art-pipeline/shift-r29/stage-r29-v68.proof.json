@@ -1,0 +1,38 @@
+{
+  "status": "R29 V68 offline exact, actual pending",
+  "base": "e5ab627b737e4c1b2efb4e5bdf137b4837e231f9",
+  "parentManifest": "41750d72ffa56ec5bf8f701112fcff4b58a7703bef3e0d043937e756edb135c4",
+  "manifest": "f38b693e2709d25c069a3e248ea291b88b19ae421c33727ebda96a4c308d712b",
+  "shiftManifest": "8cdfb73edef8127a186aed06197d0c71b433848c56f03a4a0d5642d20ff944c0",
+  "runtime": "5c2387c12ba5f7954957cc636d71646752d08f320c89a90f7ee2503cc23d1a28",
+  "bsp": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "client": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f",
+  "profile": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a",
+  "castManifest": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+  "allOtherPhysicalBytesExact": true,
+  "sourceModuleChanges": {
+    "design/shift-vii-contract.mjs": "f45b0ec14aade2019217d4c2a59ecc7a1f6b5514984174d30d5720699f7b6180",
+    "view/shift-evidence-ui.mjs": "df3545a9727b0874e591946815ca03274021d76c6fc1f424754a21afeedb3cae",
+    "view/shift-narrative.mjs": "732304ebab82a04e1bde5a84743a4dfb33f47cfd6992b29ccaf7ab7dc785f4de",
+    "view/shift-npc-brain.mjs": "c84fafd1ce692d32c14b3a0823975febcb3eb89347e9c26c4dcd065086b5c660",
+    "view/shift-playable-domain.mjs": "58a8fc55314746bb33e9b0939d7d379fe7ff3a82459f7ddf79d8810fde29cc2e",
+    "view/shift-quick-talk.mjs": "4574e3d2dc4cd990598dfc0d2668418b92e38c2087737dcfe8fc8fe3a9a38159",
+    "view/shift-ui.mjs": "eec3fbb8287ea210c531dba8db405b397c895fb9d6c046d4c2caab418b4b25c5",
+    "view/shift-vii-domain.mjs": "91c46ceac33ede46d202fad894c6262f51557546b4a32cd3e333d6659f119b66",
+    "view/shift-vii-runtime.mjs": "18a2e07db9d2375a21d26179853f5022a79f0d5b436da3f947dfb829c16157e3"
+  },
+  "sourceParentHashes": {
+    "design/shift-vii-contract.mjs": "f3c19bccb51773151ac1dd1fee475173e68b9b71a2011a74fd2fd3c12fed23c4",
+    "view/shift-evidence-ui.mjs": "72856b3c423dec473c51a6c1086d15cfe93e25688fdeaf36df8c380bc90e0657",
+    "view/shift-narrative.mjs": "5b8ea0135eb3b737a1a8c08e32d39b4216c22b1387f66bf6418505b4b383e36c",
+    "view/shift-npc-brain.mjs": "0fc5a38e9411ab723b1cf938ed8e1add460284284baa61656081ff3e43d3a851",
+    "view/shift-playable-domain.mjs": "a7a4693e492ca2600436f42a720b65007bd48d9315f33eb7b4167d64e9b54d62",
+    "view/shift-quick-talk.mjs": "ec8d888a529bbbeda15cbef2a84f70b4cda1e673d21c0a79ab2ff701eeb4297a",
+    "view/shift-ui.mjs": "60d96a3b21f7ce63f9e1a82768bacf6e423dd6ce98b6a383aa87972fb76945d2",
+    "view/shift-vii-domain.mjs": "b8bb1b5b68559c7f9a2bc00313d8dcaa13384c9fb06a91c0febe113a46d534bf",
+    "view/shift-vii-runtime.mjs": "0786098db0c44fb247e77d1fc51cf51e08bfe2e8d40644850404f15902ac2cc6"
+  },
+  "files": 424,
+  "physicalBytes": 219605629,
+  "maxFile": 20601878
+}

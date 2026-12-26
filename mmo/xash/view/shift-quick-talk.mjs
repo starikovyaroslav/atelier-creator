@@ -9,6 +9,8 @@ export function quickTalkLine(id,memory){
  const role=lines[id];if(!role)return null;
  if(id==='worker'&&memory[id]?.events?.some(e=>e.action==='share-personal-ration'))return 'Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.';
  if(id==='worker'&&memory[id]?.events?.some(e=>e.action==='keep-personal-ration'))return 'Ваш паёк — ваше дело. Я ещё подожду сверку.';
+ if(id==='queue-witness'&&memory[id]?.events?.some(e=>e.action==='return-witness-copy'))return 'Копия снова у меня. Спасибо. Сверюсь с регламентом — подпись в деле остаётся.';
+ if(id==='queue-witness'&&memory[id]?.events?.some(e=>e.action==='retain-witness-copy'))return 'Оставьте копию у себя. Подпись уже в деле. Если спросят, я повторю то, что видел.';
  const reaction=memoryReaction(memory,id),event=memory[id]?.events?.find(e=>e.action==='legal'||e.action==='witness');
  if(event?.action==='witness'&&['worker','queue-witness','queue-resident','ration-keeper'].includes(id))return 'Я видел, как вы восстановили запись Иво. Это важно.';
  if(event?.action==='legal'&&['worker','queue-witness','queue-resident','ration-keeper'].includes(id))return 'Я видел, что вы выбрали личный допуск. Остальные всё ещё ждут.';
@@ -23,6 +25,7 @@ export class QuickTalk{
  // This is an immediate reply after an already accepted native choice.
  // No extra trace, story event, reward or cooldown bypass for normal F.
  startRationReply(memory,now){if(!Number.isFinite(now)||this.active)return null;this.until.set('worker',now+this.cooldown);return this.active={id:'worker',line:quickTalkLine('worker',memory),end:now+12000};}
+ startWitnessCopyReply(memory,now){if(!Number.isFinite(now)||this.active)return null;this.until.set('queue-witness',now+this.cooldown);return this.active={id:'queue-witness',line:quickTalkLine('queue-witness',memory),end:now+12000};}
  // Finite presentation may finish early after its actual native gesture.
  // Never extend the original hard maximum or change another role's timer.
  completeAfter(id,now,quiet=900){const a=this.active;if(!a||a.id!==id||a.settleScheduled||!Number.isFinite(now)||!Number.isFinite(quiet)||quiet<0)return false;a.settleScheduled=true;a.end=Math.min(a.end,now+quiet);return true;}

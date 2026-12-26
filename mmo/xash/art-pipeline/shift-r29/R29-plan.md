@@ -1,0 +1,7 @@
+# R29: custody of an actual witness copy
+- V68 exact source base e5ab627b737e4c1b2efb4e5bdf137b4837e231f9; independent V67 authored work rebased without altering R28 hall slots/light/controller. Nine scoped source files changed; native geometry/cast/transport unchanged.
+- Only after genuine witness copy acquired and actual witness decision + ration, the witness offers voluntary return or retain. Direct native E and verified same-deck observation, exclusive durable events. Return transfers physical carried item; official filed record, permit, original proof, all reward accounting and previous Ivo choice unchanged. No fabricated second copy.
+- Returned witness aims toward original existing regulation node using native ordinary lanes; retain schedule unchanged. Static BSP support and offline movement check pass. Actual gesture/animation quality not claimed; existing native witness presentation remains.
+- Journal top summary and historical record label distinguish custody. 87 previous real save prefixes unchanged. Both outcomes deterministic, fail absent/wrong/distant observation, no duplicated choice; actual browser pending.
+- Genuine seed source V28 real six-event acquired copy,witness,ration checkpoint SHA126212c7e15a5692d32e03232e6104720d69f7f2750d19ffdacd99e07e94b70c; wrapped verbatim in supported visible import.
+- Root-only renderer and source CAS; R28 art and native hall verified; R29 controller regression identical.

@@ -36,6 +36,9 @@ export const ACTIONS=Object.freeze([
  // Optional after-ration personal choice. It never changes official access.
  action('share-personal-ration','worker','split-personal-ration',['rationReceipt'],[],{optional:true,afterDecision:'legal',exclusive:'personal-ration'}),
  action('keep-personal-ration','worker','retain-personal-ration',['rationReceipt'],[],{optional:true,afterDecision:'legal',exclusive:'personal-ration'}),
+ // The copy is physically borrowed; returning it does not erase any filed evidence.
+ action('return-witness-copy','queue-witness','return-borrowed-copy',['rationReceipt','witnessCounterCopy'],[],{optional:true,afterDecision:'witness',exclusive:'witness-copy-custody'}),
+ action('retain-witness-copy','queue-witness','retain-borrowed-copy',['rationReceipt','witnessCounterCopy'],[],{optional:true,afterDecision:'witness',exclusive:'witness-copy-custody'}),
  action('exit','exit','depart',['permit','rationReceipt'],[],{finish:true})
 ]);
 export const TARGETS=Object.freeze(['clerk','worker','queue-witness','engineer','service-panel','public-regulation','public-registry','public-archive','ration','exit']);

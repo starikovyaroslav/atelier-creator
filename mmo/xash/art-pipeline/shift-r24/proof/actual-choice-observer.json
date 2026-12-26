@@ -1,0 +1,1262 @@
+{
+  "mode": "share",
+  "rows": [
+    {
+      "ms": 198628.79999999702,
+      "mode": "waiting-turn",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.072314084851679,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0,
+        "turn": {
+          "phase": 0.775739332729642,
+          "direction": 1
+        }
+      },
+      "toast": null,
+      "events": 6
+    },
+    {
+      "ms": 198982.89999999106,
+      "mode": "waiting-turn",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0,
+        "turn": {
+          "phase": 1,
+          "direction": 1
+        }
+      },
+      "toast": null,
+      "events": 6
+    },
+    {
+      "ms": 199167.79999999702,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 6
+    },
+    {
+      "ms": 199554.69999998808,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 6
+    },
+    {
+      "ms": 199662.59999999404,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 6
+    },
+    {
+      "ms": 199784.5,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 6
+    },
+    {
+      "ms": 200022.69999998808,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 200185,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 200412.09999999404,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 200541.79999999702,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 200640.59999999404,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 200852.79999999702,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 201239.29999999702,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 201890.59999999404,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 202222.19999998808,
+      "mode": "single-captured-gesture",
+      "sequence": 11,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 202372.29999999702,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 202454.09999999404,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 202513.89999999106,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 202668.89999999106,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 202733,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 202836.39999999106,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 202868,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 202983.39999999106,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 203094,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 203172.09999999404,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 203253.19999998808,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 203407,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 203562.69999998808,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 203710.59999999404,
+      "mode": "listening",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": null,
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.175442153400229,
+        "state": "talk",
+        "sequence": 3,
+        "speed": 0
+      },
+      "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+      "events": 7
+    },
+    {
+      "ms": 203787,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 3.130839694913401,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.8857755119059858,
+          "direction": -1
+        }
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 204049.89999999106,
+      "mode": "scheduled",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 2.9783897252557536,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.6954775147413625,
+          "direction": -1
+        }
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 204188.09999999404,
+      "mode": "scheduled",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 2.9783897252557536,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.6954775147413625,
+          "direction": -1
+        }
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 204358.79999999702,
+      "mode": "scheduled",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 2.6689655481410943,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.5304612042748679,
+          "direction": -1
+        }
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 204509.29999999702,
+      "mode": "scheduled",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 2.324924272304202,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.3908027301652576,
+          "direction": -1
+        }
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 204593.39999999106,
+      "mode": "scheduled",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 2.079649680951466,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.2766543917299772,
+          "direction": -1
+        }
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 204971.5,
+      "mode": "scheduled",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.8,
+        "y": 0,
+        "z": 9,
+        "yaw": 1.9451482698953877,
+        "state": "turning",
+        "sequence": 0,
+        "speed": 0,
+        "turn": {
+          "phase": 0.14971291062815395,
+          "direction": -1
+        }
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 205277,
+      "mode": "scheduled",
+      "sequence": 13,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.739377556115738,
+        "y": 0,
+        "z": 9.181867331652786,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 205487.29999999702,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.684828266477833,
+        "y": 0,
+        "z": 9.345515200566501,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 205669.09999999404,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.6120958802939604,
+        "y": 0,
+        "z": 9.563712359118119,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 205892.29999999702,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.5454366483564455,
+        "y": 0,
+        "z": 9.763690054930663,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 206102.5,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.460594319872952,
+        "y": 0,
+        "z": 10.018217040381145,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 206262.59999999404,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.387861933689079,
+        "y": 0,
+        "z": 10.236414198932763,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 206476.29999999702,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.27876335441327,
+        "y": 0,
+        "z": 10.56370993676019,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 206688.09999999404,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.230287219021723,
+        "y": 0,
+        "z": 10.709138342934832,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 206863.79999999702,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.175737929383819,
+        "y": 0,
+        "z": 10.872786211848545,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 207081.89999999106,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.115151851692651,
+        "y": 0,
+        "z": 11.05454444492205,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 207306.69999998808,
+      "mode": "scheduled",
+      "sequence": 1,
+      "actor": {
+        "id": "worker",
+        "node": "worker",
+        "next": "west-personal-wait",
+        "x": -4.030273157016073,
+        "y": 0,
+        "z": 11.309180528951781,
+        "yaw": 1.8925468811915387,
+        "state": "walk",
+        "sequence": 1,
+        "speed": 1.15
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 207419.5,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 207723.59999999404,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 207948.69999998808,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 208184.09999999404,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 208594.5,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 208831.5,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 209259,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 209833.29999999702,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 210011.29999999702,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 210200.59999999404,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 210525.19999998808,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 211120.39999999106,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 212940.59999999404,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 213651.59999999404,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    },
+    {
+      "ms": 213801.59999999404,
+      "mode": "scheduled",
+      "sequence": 0,
+      "actor": {
+        "id": "worker",
+        "node": "west-personal-wait",
+        "next": null,
+        "x": -4,
+        "y": 0,
+        "z": 11.4,
+        "yaw": 1.8925468811915387,
+        "state": "helped-but-denied",
+        "sequence": 0,
+        "speed": 0
+      },
+      "toast": null,
+      "events": 7
+    }
+  ],
+  "gesture": {
+    "ms": 200022.69999998808,
+    "mode": "single-captured-gesture",
+    "sequence": 11,
+    "actor": {
+      "id": "worker",
+      "node": "worker",
+      "next": null,
+      "x": -4.8,
+      "y": 0,
+      "z": 9,
+      "yaw": 3.175442153400229,
+      "state": "talk",
+      "sequence": 3,
+      "speed": 0
+    },
+    "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+    "events": 7
+  },
+  "quiet": {
+    "ms": 202372.29999999702,
+    "mode": "listening",
+    "sequence": 0,
+    "actor": {
+      "id": "worker",
+      "node": "worker",
+      "next": null,
+      "x": -4.8,
+      "y": 0,
+      "z": 9,
+      "yaw": 3.175442153400229,
+      "state": "talk",
+      "sequence": 3,
+      "speed": 0
+    },
+    "toast": "Половина пайка у меня. Спасибо. Отойду чуть в сторону, к площади. Моего имени всё ещё нет в ведомости.",
+    "events": 7
+  },
+  "allocation": {
+    "issued": 1,
+    "retained": 0.5,
+    "transferredToIvo": 0.5
+  }
+}

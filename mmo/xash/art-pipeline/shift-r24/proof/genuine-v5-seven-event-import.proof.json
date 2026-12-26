@@ -1,0 +1,9 @@
+{
+  "importSha256": "5a822f36afe9afb3d3713a956635f5b853f82b651dcb5fa05b4ca7c3daf9263c",
+  "sourceFailureAuditSha256": "c99db2eb8775c740cda20c195238b64de3d75b4f9c11e42e4e0029657c6d6a74",
+  "sourceLedgerSha256": "a1ea2979c27dbc09082929acbd6e42ac81be4812766b4090a2aec2202d5a31c5",
+  "sourceObserverSha256": "7c5b272dacd8d0c9f61a31ce6e05e59ea1d85f38b20799f55c4c8b76f5143c11",
+  "exactLedgerEquality": true,
+  "genuineNativeSevenEvents": true,
+  "staleHarnessAssertionOnly": "V64 journal full summary no exact standalone label"
+}

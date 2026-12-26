@@ -1,0 +1,70 @@
+{
+  "anim-clerk-CMU_Turn_90.glb": {
+    "sha256": "dbb1534150fed9b9d70e201d72edc060f7e286e0d7daedf2a4d6924efaee74f0",
+    "bytes": 1427668
+  },
+  "anim-clerk-Crouch_Fwd_Loop.glb": {
+    "sha256": "e191334870b4cca942a4e63ad1b0e59b4cfe32641739b2cdc4634ab4fe7e7cde",
+    "bytes": 1437324
+  },
+  "anim-clerk-Crouch_Idle_Loop.glb": {
+    "sha256": "3689792bb36707bd34eb2b678b3b63cb3209144952eb2cc42e03f8c086f6631b",
+    "bytes": 1474148
+  },
+  "anim-clerk-Fixing_Kneeling.glb": {
+    "sha256": "d1ea73026e67128e9e7d0b2b8120eba2e1c314b1090e1cbf97e83f36c40c94e7",
+    "bytes": 1561472
+  },
+  "anim-clerk-Idle_Loop.glb": {
+    "sha256": "d18eed921845f080b01aa42caae16e155d4aadb06deb3c379e61dd4e37e6c9c9",
+    "bytes": 1456716
+  },
+  "anim-clerk-Idle_Talking_Loop.glb": {
+    "sha256": "a61d8e9502a3f73ea9877cd7fd7dab5217ac93e21285d0a9fe0e523d4c6b50f2",
+    "bytes": 1474264
+  },
+  "anim-clerk-Interact.glb": {
+    "sha256": "1475987b1b788bdcd60b045c5bb1394ea43f96487c3abd1c708de28540566ef3",
+    "bytes": 1437332
+  },
+  "anim-clerk-Jog_Fwd_Loop.glb": {
+    "sha256": "2c20d4c69c2639db2f631fbf9a6d0e3b5da21c2905686ed417f55d8a8813619e",
+    "bytes": 1396400
+  },
+  "anim-clerk-Jump_Land.glb": {
+    "sha256": "15a6ddda120cbbeec40d9320c0a2da9f5bf27d45f39c793c2e984ef2b7344251",
+    "bytes": 1408284
+  },
+  "anim-clerk-Jump_Loop.glb": {
+    "sha256": "d4d9fd79ac6fdf502bb3663c56993aca380b91a99c2408b5cdb072347ecedcff",
+    "bytes": 1456716
+  },
+  "anim-clerk-Jump_Start.glb": {
+    "sha256": "869b4b8a6c7bba38579dcfedf261202d2f73656c94ac01962c5a7ce35e3abd7d",
+    "bytes": 1412656
+  },
+  "anim-clerk-Sitting_Enter.glb": {
+    "sha256": "1b33c6d01fc623175dc3de77c0916c85bf41404dbdc32ce0f514212b9549e0cc",
+    "bytes": 1411064
+  },
+  "anim-clerk-Sitting_Exit.glb": {
+    "sha256": "8e8a078347affbc85d658c64fadf246d844634a96b8f82df21056021aa500800",
+    "bytes": 1398524
+  },
+  "anim-clerk-Sitting_Idle_Loop.glb": {
+    "sha256": "8e24f85e7dcce9f175a6ad8f85864f854f3e3ce9fe811341b5950848f2760887",
+    "bytes": 1425716
+  },
+  "anim-clerk-Walk_Loop.glb": {
+    "sha256": "755702ba80daedd715358e72d89e30f9f2d4a5d045b95194d7fcf657ec608c69",
+    "bytes": 1417452
+  },
+  "clean-report.json": {
+    "sha256": "e0268bb21516a63381cf71844d44fd83a33d891202cb9c920fefe169366d40ce",
+    "bytes": 34371
+  },
+  "worker-rig.blend": {
+    "sha256": "fa31cfb57210a5796514ed2c1efb0bcd171bae8b9b690f430c86cb55258cb7b8",
+    "bytes": 2773876
+  }
+}

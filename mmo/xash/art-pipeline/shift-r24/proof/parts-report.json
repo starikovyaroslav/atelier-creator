@@ -1,0 +1,32 @@
+[
+  {
+    "file": "parts/m103_tools.glb",
+    "material": "m103_tools",
+    "vertices": 847,
+    "triangles": 1636
+  },
+  {
+    "file": "parts/m103_body.glb",
+    "material": "m103_body",
+    "vertices": 2206,
+    "triangles": 4390
+  },
+  {
+    "file": "parts/m103_head.glb",
+    "material": "m103_head",
+    "vertices": 1592,
+    "triangles": 3122
+  },
+  {
+    "file": "parts/m103_helmet.glb",
+    "material": "m103_helmet",
+    "vertices": 424,
+    "triangles": 840
+  },
+  {
+    "file": "parts/r24_ivo_capfit.glb",
+    "material": "r24_ivo_capfit",
+    "vertices": 48,
+    "triangles": 66
+  }
+]

@@ -1,0 +1,122 @@
+{
+  "format": "atelier-shift-vii",
+  "version": 1,
+  "save": {
+    "version": 1,
+    "worldId": "hive",
+    "zoneId": "shift-vii",
+    "origin": "mechanic",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "clerk",
+        "action": "accept",
+        "observation": {
+          "player": {
+            "x": 0,
+            "y": 0.0008333333333333649,
+            "z": 3.066111111111111
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "clerk",
+              "pos": {
+                "x": 0,
+                "y": 0,
+                "z": 2
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-regulation",
+        "action": "read-rule",
+        "observation": {
+          "player": {
+            "x": -10.31611111111111,
+            "y": 0.0008333333333333649,
+            "z": 11.041666666666666
+          },
+          "gateOpen": false,
+          "witnesses": [
+            {
+              "id": "queue-witness",
+              "pos": {
+                "x": -9.8,
+                "y": 0,
+                "z": 9
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-registry",
+        "action": "inspect-seal",
+        "proof": [
+          {
+            "verb": "inspect",
+            "field": "number"
+          },
+          {
+            "verb": "flip",
+            "field": "back"
+          },
+          {
+            "verb": "inspect",
+            "field": "stamp"
+          },
+          {
+            "verb": "inspect",
+            "field": "correction"
+          },
+          {
+            "verb": "return",
+            "field": "registry"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -10.375,
+            "y": 0.0008333333333333649,
+            "z": 5.629444444444444
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "shift-vii",
+        "target": "public-archive",
+        "action": "archive-copy",
+        "proof": [
+          {
+            "verb": "apply",
+            "field": "right"
+          },
+          {
+            "verb": "take",
+            "field": "copy"
+          }
+        ],
+        "observation": {
+          "player": {
+            "x": -12.279444444444444,
+            "y": 3.0008333333333335,
+            "z": 0.19444444444444445
+          },
+          "gateOpen": false,
+          "witnesses": []
+        }
+      }
+    ]
+  }
+}

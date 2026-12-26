@@ -1,0 +1,16 @@
+{
+  "source": "hive-r19-archive-v6/actual-r19-v6-shards-resumed/archive-native-save.json",
+  "sourceSha256": "daabc9c4cd9cf3743710bb716bdc5653ad89bbcef6db9521c5125daa29de927e",
+  "sourceAudit": "hive-r19-archive-v6/actual-r19-v6-shards-resumed/audit-failure.json",
+  "sourceAuditSha256": "9ddac9bbd6f2edcb2842030e1e5b5b6cd55d0a89f3044c78add6802c38c596b3",
+  "originalThreePrefix": "hive-r19-archive-v6/actual-r19-v6-shards-full/ledger-progress.json",
+  "originalThreePrefixSha256": "cde4f98baf9eb12b6b109473022d082716d8b175de442776292b5a50f06b2c28",
+  "importFileSha256": "44eba3fd59e945ded7b5d6788f0d036025dba5377b166810f07a2bd3241dab8d",
+  "priorActions": [
+    "accept",
+    "read-rule",
+    "inspect-seal",
+    "archive-copy"
+  ],
+  "scope": "Actual archive-copy in unchanged exact prefix through normal UI. Whole save unchanged and only wrapped for ordinary import; no synthetic observations."
+}

@@ -1,0 +1,3288 @@
+{
+  "status": "PASS",
+  "baseSHA": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+  "rows": [
+    {
+      "id": "records_approach",
+      "samples": 179990,
+      "visible": 139322,
+      "outsideOldBothHullMargin": 0,
+      "examples": [],
+      "badBoundsNative": null,
+      "triangles": 3632,
+      "windingMin": 0.999999854459924,
+      "badTriangleIds": []
+    },
+    {
+      "id": "records_stair",
+      "samples": 193659,
+      "visible": 140857,
+      "outsideOldBothHullMargin": 0,
+      "examples": [],
+      "badBoundsNative": null,
+      "triangles": 5304,
+      "windingMin": 0.9999998907445465,
+      "badTriangleIds": []
+    },
+    {
+      "id": "records_rackwall",
+      "samples": 153701,
+      "visible": 107552,
+      "outsideOldBothHullMargin": 0,
+      "examples": [],
+      "badBoundsNative": null,
+      "triangles": 4032,
+      "windingMin": 0.9999998837922358,
+      "badTriangleIds": []
+    }
+  ],
+  "sourceSupports": [
+    {
+      "name": "Actual cast archive pier 16285",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.791666666666668,
+        1.6527777777777777
+      ],
+      "sourceFace": 16285,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16285 -1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.989027777777777,
+        1.6527777777777777
+      ],
+      "sourceFace": 16285,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16285 0",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.791666666666668,
+        1.6527777777777777
+      ],
+      "sourceFace": 16285,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16285 1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.594305555555557,
+        1.6527777777777777
+      ],
+      "sourceFace": 16285,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 16285",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.791666666666668,
+        0.4297222222222222
+      ],
+      "sourceFace": 16285,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 16285",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.791666666666668,
+        2.8758333333333335
+      ],
+      "sourceFace": 16285,
+      "contents": -2
+    },
+    {
+      "name": "Actual cast archive pier 16286",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.791666666666666,
+        4.958333333333334
+      ],
+      "sourceFace": 16286,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16286 -1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.989027777777775,
+        4.958333333333334
+      ],
+      "sourceFace": 16286,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16286 0",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.791666666666666,
+        4.958333333333334
+      ],
+      "sourceFace": 16286,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16286 1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.594305555555557,
+        4.958333333333334
+      ],
+      "sourceFace": 16286,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 16286",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.791666666666666,
+        3.8997222222222216
+      ],
+      "sourceFace": 16286,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 16286",
+      "pointNativeM": [
+        -17.38911111111111,
+        -10.791666666666666,
+        6.016944444444444
+      ],
+      "sourceFace": 16286,
+      "contents": -2
+    },
+    {
+      "name": "Actual cast archive pier 18045",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.0,
+        1.6527777777777777
+      ],
+      "sourceFace": 18045,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 18045 -1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.190555555555555,
+        1.6527777777777777
+      ],
+      "sourceFace": 18045,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 18045 0",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.0,
+        1.6527777777777777
+      ],
+      "sourceFace": 18045,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 18045 1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -14.809444444444445,
+        1.6527777777777777
+      ],
+      "sourceFace": 18045,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 18045",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.0,
+        0.4297222222222222
+      ],
+      "sourceFace": 18045,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 18045",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.0,
+        2.8758333333333335
+      ],
+      "sourceFace": 18045,
+      "contents": -2
+    },
+    {
+      "name": "Actual cast archive pier 18046",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.0,
+        4.958333333333334
+      ],
+      "sourceFace": 18046,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 18046 -1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.190555555555555,
+        4.958333333333334
+      ],
+      "sourceFace": 18046,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 18046 0",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.0,
+        4.958333333333334
+      ],
+      "sourceFace": 18046,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 18046 1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -14.809444444444445,
+        4.958333333333334
+      ],
+      "sourceFace": 18046,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 18046",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.0,
+        3.8997222222222216
+      ],
+      "sourceFace": 18046,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 18046",
+      "pointNativeM": [
+        -17.38911111111111,
+        -15.0,
+        6.016944444444444
+      ],
+      "sourceFace": 18046,
+      "contents": -2
+    },
+    {
+      "name": "Lower records sign relief backplane",
+      "pointNativeM": [
+        -18.028,
+        -13.05,
+        1.96
+      ],
+      "sourceFace": 16328,
+      "contents": -2
+    },
+    {
+      "name": "Lower records sign",
+      "pointNativeM": [
+        -18.028,
+        -13.05,
+        1.96
+      ],
+      "sourceFace": 16328,
+      "contents": -2
+    },
+    {
+      "name": "Lower registry blank docket panel",
+      "pointNativeM": [
+        -18.028,
+        -8.49,
+        1.73
+      ],
+      "sourceFace": 15771,
+      "contents": -2
+    },
+    {
+      "name": "lower_records_cabinet supported base",
+      "pointNativeM": [
+        -16.899,
+        -12.201,
+        0.11088888890000001
+      ],
+      "sourceFace": 18024,
+      "contents": -2
+    },
+    {
+      "name": "Actual cast archive pier 16265",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.597222222222222,
+        4.958333333333334
+      ],
+      "sourceFace": 16265,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16265 -1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.794583333333333,
+        4.958333333333334
+      ],
+      "sourceFace": 16265,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16265 0",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.597222222222222,
+        4.958333333333334
+      ],
+      "sourceFace": 16265,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16265 1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.399861111111111,
+        4.958333333333334
+      ],
+      "sourceFace": 16265,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 16265",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.597222222222222,
+        3.8997222222222216
+      ],
+      "sourceFace": 16265,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 16265",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.597222222222222,
+        6.016944444444444
+      ],
+      "sourceFace": 16265,
+      "contents": -2
+    },
+    {
+      "name": "Actual cast archive pier 16266",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.597222222222222,
+        1.6527777777777777
+      ],
+      "sourceFace": 16266,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16266 -1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.794583333333333,
+        1.6527777777777777
+      ],
+      "sourceFace": 16266,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16266 0",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.597222222222222,
+        1.6527777777777777
+      ],
+      "sourceFace": 16266,
+      "contents": -2
+    },
+    {
+      "name": "Structural pier fluting 16266 1",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.399861111111111,
+        1.6527777777777777
+      ],
+      "sourceFace": 16266,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 16266",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.597222222222222,
+        0.4297222222222222
+      ],
+      "sourceFace": 16266,
+      "contents": -2
+    },
+    {
+      "name": "Cast pier collar 16266",
+      "pointNativeM": [
+        -17.38911111111111,
+        -4.597222222222222,
+        2.8758333333333335
+      ],
+      "sourceFace": 16266,
+      "contents": -2
+    },
+    {
+      "name": "Actual stair header relief backplane",
+      "pointNativeM": [
+        -18.028,
+        -6.780000000000001,
+        2.68
+      ],
+      "sourceFace": 15771,
+      "contents": -2
+    },
+    {
+      "name": "Actual stair header",
+      "pointNativeM": [
+        -18.028,
+        -6.779999999999999,
+        2.68
+      ],
+      "sourceFace": 15771,
+      "contents": -2
+    },
+    {
+      "name": "Recessed stair docket detail",
+      "pointNativeM": [
+        -18.028,
+        -7.82,
+        1.3
+      ],
+      "sourceFace": 15771,
+      "contents": -2
+    },
+    {
+      "name": "Ascent docket collar",
+      "pointNativeM": [
+        -18.028,
+        -7.82,
+        0.7200000000000002
+      ],
+      "sourceFace": 15771,
+      "contents": -2
+    },
+    {
+      "name": "Ascent docket collar",
+      "pointNativeM": [
+        -18.028,
+        -7.82,
+        1.88
+      ],
+      "sourceFace": 15771,
+      "contents": -2
+    },
+    {
+      "name": "Recessed stair docket detail",
+      "pointNativeM": [
+        -18.028,
+        -2.65,
+        3.5
+      ],
+      "sourceFace": 15768,
+      "contents": -2
+    },
+    {
+      "name": "Ascent docket collar",
+      "pointNativeM": [
+        -18.028,
+        -2.65,
+        2.92
+      ],
+      "sourceFace": 15768,
+      "contents": -2
+    },
+    {
+      "name": "Ascent docket collar",
+      "pointNativeM": [
+        -18.028,
+        -2.65,
+        4.08
+      ],
+      "sourceFace": 15768,
+      "contents": -2
+    },
+    {
+      "name": "Recessed stair docket detail",
+      "pointNativeM": [
+        -18.028,
+        -0.72,
+        4.63
+      ],
+      "sourceFace": 15769,
+      "contents": -2
+    },
+    {
+      "name": "Ascent docket collar",
+      "pointNativeM": [
+        -18.028,
+        -0.72,
+        4.05
+      ],
+      "sourceFace": 15769,
+      "contents": -2
+    },
+    {
+      "name": "Ascent docket collar",
+      "pointNativeM": [
+        -18.028,
+        -0.72,
+        5.21
+      ],
+      "sourceFace": 15769,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8911 AT_IRON",
+      "pointNativeM": [
+        -17.305777777777774,
+        5.791666666666667,
+        5.916666666666667
+      ],
+      "sourceFace": 8911,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8948 AT_ARCHIVE",
+      "pointNativeM": [
+        -16.916888888888888,
+        5.5,
+        4.208333333333333
+      ],
+      "sourceFace": 8948,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8962 AT_IRON",
+      "pointNativeM": [
+        -17.305777777777777,
+        4.311111111111112,
+        5.172222222222222
+      ],
+      "sourceFace": 8962,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8983 AT_ARCHIVE",
+      "pointNativeM": [
+        -16.916888888888888,
+        5.597222222222222,
+        3.1666666666666674
+      ],
+      "sourceFace": 8983,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8984 AT_ARCHIVE",
+      "pointNativeM": [
+        -16.916888888888888,
+        5.5,
+        3.791666666666667
+      ],
+      "sourceFace": 8984,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 16022 AT_IRON",
+      "pointNativeM": [
+        -17.305777777777774,
+        1.8492063492063493,
+        5.900793650793651
+      ],
+      "sourceFace": 16022,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 16023 AT_IRON",
+      "pointNativeM": [
+        -17.305777777777774,
+        3.8134920634920633,
+        5.900793650793651
+      ],
+      "sourceFace": 16023,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 16055 AT_IRON",
+      "pointNativeM": [
+        -17.305777777777774,
+        4.152777777777779,
+        4.375
+      ],
+      "sourceFace": 16055,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 16073 AT_ARCHIVE",
+      "pointNativeM": [
+        -16.916888888888888,
+        3.032407407407407,
+        5.648148148148149
+      ],
+      "sourceFace": 16073,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 16075 AT_ARCHIVE",
+      "pointNativeM": [
+        -16.916888888888888,
+        3.032407407407407,
+        3.1944444444444446
+      ],
+      "sourceFace": 16075,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 16085 AT_IRON",
+      "pointNativeM": [
+        -17.305777777777774,
+        1.8683574879227047,
+        4.713768115942028
+      ],
+      "sourceFace": 16085,
+      "contents": -2
+    },
+    {
+      "name": "upper_records_cabinet_A supported base",
+      "pointNativeM": [
+        -17.03,
+        1.6949999999999998,
+        2.972
+      ],
+      "sourceFace": 15982,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7187 AT_STEEL",
+      "pointNativeM": [
+        -8.402777777777779,
+        7.055777777777777,
+        6.472222222222222
+      ],
+      "sourceFace": 7187,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7220 AT_RIB",
+      "pointNativeM": [
+        -7.677777777777777,
+        7.111333333333333,
+        5.622222222222223
+      ],
+      "sourceFace": 7220,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7267 AT_RIB",
+      "pointNativeM": [
+        -9.10493827160494,
+        7.1113333333333335,
+        5.660493827160494
+      ],
+      "sourceFace": 7267,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7272 AT_STEEL",
+      "pointNativeM": [
+        -8.38888888888889,
+        7.055777777777777,
+        5.222222222222222
+      ],
+      "sourceFace": 7272,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7329 AT_STEEL",
+      "pointNativeM": [
+        -10.1,
+        7.055777777777776,
+        6.477777777777779
+      ],
+      "sourceFace": 7329,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7455 AT_STEEL",
+      "pointNativeM": [
+        -10.208333333333334,
+        7.055777777777777,
+        5.222222222222222
+      ],
+      "sourceFace": 7455,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7461 AT_BRASS",
+      "pointNativeM": [
+        -11.727777777777778,
+        7.000222222222223,
+        6.427777777777777
+      ],
+      "sourceFace": 7461,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7545 AT_RIB",
+      "pointNativeM": [
+        -11.416666666666668,
+        7.111333333333333,
+        5.711111111111111
+      ],
+      "sourceFace": 7545,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7573 AT_STEEL",
+      "pointNativeM": [
+        -12.055555555555555,
+        7.055777777777777,
+        5.222222222222222
+      ],
+      "sourceFace": 7573,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7651 AT_BRASS",
+      "pointNativeM": [
+        -13.567460317460316,
+        7.000222222222222,
+        6.448412698412698
+      ],
+      "sourceFace": 7651,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7686 AT_RIB",
+      "pointNativeM": [
+        -13.177777777777777,
+        7.111333333333333,
+        5.711111111111111
+      ],
+      "sourceFace": 7686,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7698 AT_RIB",
+      "pointNativeM": [
+        -13.51666666666667,
+        7.111333333333333,
+        5.711111111111111
+      ],
+      "sourceFace": 7698,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7737 AT_STEEL",
+      "pointNativeM": [
+        -14.511111111111111,
+        7.055777777777776,
+        6.477777777777777
+      ],
+      "sourceFace": 7737,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7810 AT_RIB",
+      "pointNativeM": [
+        -15.27777777777778,
+        7.111333333333333,
+        5.847222222222222
+      ],
+      "sourceFace": 7810,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7812 AT_STEEL",
+      "pointNativeM": [
+        -14.63888888888889,
+        7.055777777777777,
+        5.222222222222222
+      ],
+      "sourceFace": 7812,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7923 AT_STEEL",
+      "pointNativeM": [
+        -10.208333333333334,
+        7.055777777777777,
+        3.2361111111111107
+      ],
+      "sourceFace": 7923,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7924 AT_STEEL",
+      "pointNativeM": [
+        -10.208333333333334,
+        7.055777777777777,
+        4.222222222222222
+      ],
+      "sourceFace": 7924,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7927 AT_STEEL",
+      "pointNativeM": [
+        -8.38888888888889,
+        7.055777777777777,
+        3.2361111111111107
+      ],
+      "sourceFace": 7927,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7928 AT_STEEL",
+      "pointNativeM": [
+        -8.38888888888889,
+        7.055777777777777,
+        4.222222222222222
+      ],
+      "sourceFace": 7928,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7950 AT_RIB",
+      "pointNativeM": [
+        -7.675925925925925,
+        7.111333333333333,
+        4.722222222222222
+      ],
+      "sourceFace": 7950,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 7980 AT_RIB",
+      "pointNativeM": [
+        -9.157407407407407,
+        7.111333333333333,
+        4.749999999999999
+      ],
+      "sourceFace": 7980,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8021 AT_RIB",
+      "pointNativeM": [
+        -11.083333333333334,
+        7.111333333333333,
+        4.722222222222222
+      ],
+      "sourceFace": 8021,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8060 AT_RIB",
+      "pointNativeM": [
+        -7.675925925925925,
+        7.111333333333333,
+        3.736111111111112
+      ],
+      "sourceFace": 8060,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8090 AT_RIB",
+      "pointNativeM": [
+        -9.157407407407407,
+        7.111333333333333,
+        3.7476851851851847
+      ],
+      "sourceFace": 8090,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8131 AT_RIB",
+      "pointNativeM": [
+        -11.083333333333334,
+        7.111333333333333,
+        3.736111111111112
+      ],
+      "sourceFace": 8131,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8185 AT_RIB",
+      "pointNativeM": [
+        -11.416666666666666,
+        7.111333333333333,
+        4.722222222222222
+      ],
+      "sourceFace": 8185,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8254 AT_STEEL",
+      "pointNativeM": [
+        -12.291666666666666,
+        7.055777777777777,
+        3.2361111111111107
+      ],
+      "sourceFace": 8254,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8255 AT_STEEL",
+      "pointNativeM": [
+        -12.291666666666666,
+        7.055777777777777,
+        4.222222222222222
+      ],
+      "sourceFace": 8255,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8279 AT_RIB",
+      "pointNativeM": [
+        -11.416666666666666,
+        7.111333333333333,
+        3.736111111111112
+      ],
+      "sourceFace": 8279,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8311 AT_RIB",
+      "pointNativeM": [
+        -13.175925925925926,
+        7.111333333333333,
+        3.736111111111112
+      ],
+      "sourceFace": 8311,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8350 AT_STEEL",
+      "pointNativeM": [
+        -14.402777777777779,
+        7.055777777777777,
+        4.222222222222222
+      ],
+      "sourceFace": 8350,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8351 AT_STEEL",
+      "pointNativeM": [
+        -14.402777777777779,
+        7.055777777777777,
+        3.2361111111111107
+      ],
+      "sourceFace": 8351,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8364 AT_RIB",
+      "pointNativeM": [
+        -13.518518518518519,
+        7.111333333333333,
+        4.722222222222222
+      ],
+      "sourceFace": 8364,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8404 AT_RIB",
+      "pointNativeM": [
+        -15.27777777777778,
+        7.111333333333333,
+        4.722222222222222
+      ],
+      "sourceFace": 8404,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8423 AT_RIB",
+      "pointNativeM": [
+        -13.518518518518519,
+        7.111333333333333,
+        3.736111111111112
+      ],
+      "sourceFace": 8423,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8463 AT_RIB",
+      "pointNativeM": [
+        -15.27777777777778,
+        7.111333333333333,
+        3.736111111111112
+      ],
+      "sourceFace": 8463,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8599 AT_STEEL",
+      "pointNativeM": [
+        -16.5,
+        7.055777777777777,
+        6.472222222222222
+      ],
+      "sourceFace": 8599,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8611 AT_RIB",
+      "pointNativeM": [
+        -15.620370370370372,
+        7.111333333333333,
+        5.833333333333333
+      ],
+      "sourceFace": 8611,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8697 AT_RIB",
+      "pointNativeM": [
+        -17.37962962962963,
+        7.111333333333333,
+        5.833333333333333
+      ],
+      "sourceFace": 8697,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8701 AT_STEEL",
+      "pointNativeM": [
+        -16.5,
+        7.055777777777777,
+        5.222222222222222
+      ],
+      "sourceFace": 8701,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8705 AT_STEEL",
+      "pointNativeM": [
+        -16.5,
+        7.055777777777777,
+        4.222222222222222
+      ],
+      "sourceFace": 8705,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8716 AT_RIB",
+      "pointNativeM": [
+        -15.620370370370372,
+        7.111333333333333,
+        4.722222222222222
+      ],
+      "sourceFace": 8716,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8758 AT_RIB",
+      "pointNativeM": [
+        -17.37962962962963,
+        7.111333333333333,
+        4.722222222222222
+      ],
+      "sourceFace": 8758,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8776 AT_RIB",
+      "pointNativeM": [
+        -15.620370370370372,
+        7.111333333333333,
+        3.736111111111112
+      ],
+      "sourceFace": 8776,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8819 AT_RIB",
+      "pointNativeM": [
+        -17.37962962962963,
+        7.111333333333333,
+        3.736111111111112
+      ],
+      "sourceFace": 8819,
+      "contents": -2
+    },
+    {
+      "name": "BSP relief 8832 AT_STEEL",
+      "pointNativeM": [
+        -16.5,
+        7.055777777777777,
+        3.2361111111111107
+      ],
+      "sourceFace": 8832,
+      "contents": -2
+    },
+    {
+      "name": "Native archive rail seal 8964",
+      "pointNativeM": [
+        -15.1,
+        6.639111110999999,
+        3.5199999999999996
+      ],
+      "sourceFace": 8964,
+      "contents": -2
+    },
+    {
+      "name": "Native archive rail seal 8963",
+      "pointNativeM": [
+        -9.45,
+        6.639111110999999,
+        3.5199999999999996
+      ],
+      "sourceFace": 8963,
+      "contents": -2
+    },
+    {
+      "name": "upper_records_cabinet_B supported base",
+      "pointNativeM": [
+        -16.88,
+        4.795,
+        2.972
+      ],
+      "sourceFace": 8875,
+      "contents": -2
+    }
+  ],
+  "badSupports": [],
+  "visibleDesign": [
+    {
+      "name": "Actual cast archive pier 16285",
+      "center": [
+        -17.266111111111112,
+        -10.791666666666668,
+        1.6527777777777777
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16285,
+      "sizeMeters": [
+        0.0,
+        0.7733333333333317,
+        3.173333333333333
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Actual cast archive pier 16286",
+      "center": [
+        -17.266111111111112,
+        -10.791666666666666,
+        4.958333333333334
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16286,
+      "sizeMeters": [
+        0.0,
+        0.7733333333333317,
+        2.746666666666667
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Actual cast archive pier 18045",
+      "center": [
+        -17.266111111111112,
+        -15.0,
+        1.6527777777777777
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 18045,
+      "sizeMeters": [
+        0.0,
+        0.7466666666666661,
+        3.173333333333333
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Actual cast archive pier 18046",
+      "center": [
+        -17.266111111111112,
+        -15.0,
+        4.958333333333334
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 18046,
+      "sizeMeters": [
+        0.0,
+        0.7466666666666661,
+        2.746666666666667
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Lower records sign relief backplane",
+      "center": [
+        -17.932,
+        -13.05,
+        1.96
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16328,
+      "sizeMeters": [
+        0.0,
+        2.277000000000001,
+        2.257199999999999
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "name": "Lower records sign",
+      "center": [
+        -17.875,
+        -13.05,
+        1.96
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16328,
+      "sizeMeters": [
+        0.0,
+        1.7130399999999995,
+        1.698144
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "name": "Lower registry blank docket panel",
+      "center": [
+        -17.926,
+        -8.49,
+        1.73
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 15771,
+      "sizeMeters": [
+        0.0,
+        0.7153999999999989,
+        1.1171999999999995
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        12
+      ]
+    },
+    {
+      "name": "lower_records_cabinet",
+      "center": [
+        -16.626,
+        -12.201,
+        0.9303500000000001
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "sourceFace": 18024,
+      "sizeMeters": [
+        0.565999999999999,
+        1.177999999999999,
+        1.199
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Actual cast archive pier 16265",
+      "center": [
+        -17.266111111111112,
+        -4.597222222222222,
+        4.958333333333334
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16265,
+      "sizeMeters": [
+        0.0,
+        0.7733333333333334,
+        2.746666666666667
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "name": "Actual cast archive pier 16266",
+      "center": [
+        -17.266111111111112,
+        -4.597222222222222,
+        1.6527777777777777
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16266,
+      "sizeMeters": [
+        0.0,
+        0.7733333333333334,
+        3.173333333333333
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "Actual stair header relief backplane",
+      "center": [
+        -17.932,
+        -6.780000000000001,
+        2.68
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 15771,
+      "sizeMeters": [
+        0.0,
+        1.9008000000000003,
+        1.9007999999999996
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "name": "Actual stair header",
+      "center": [
+        -17.875,
+        -6.779999999999999,
+        2.68
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 15771,
+      "sizeMeters": [
+        0.0,
+        1.4300160000000002,
+        1.4300160000000002
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        12
+      ]
+    },
+    {
+      "name": "Recessed stair docket detail",
+      "center": [
+        -17.925,
+        -7.82,
+        1.3
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 15771,
+      "sizeMeters": [
+        0.0,
+        0.41159999999999997,
+        1.3719999999999999
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        12
+      ]
+    },
+    {
+      "name": "Recessed stair docket detail",
+      "center": [
+        -17.925,
+        -2.65,
+        3.5
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 15768,
+      "sizeMeters": [
+        0.0,
+        0.41159999999999997,
+        1.3719999999999999
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "Recessed stair docket detail",
+      "center": [
+        -17.925,
+        -0.72,
+        4.63
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 15769,
+      "sizeMeters": [
+        0.0,
+        0.41159999999999997,
+        1.3719999999999999
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8911 AT_IRON",
+      "center": [
+        -17.231777777777776,
+        5.791666666666667,
+        5.916666666666667
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 8911,
+      "sizeMeters": [
+        0.0,
+        1.081944444444444,
+        0.1583333333333341
+      ],
+      "centerVisibleStations": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "BSP relief 8948 AT_ARCHIVE",
+      "center": [
+        -16.84288888888889,
+        5.5,
+        4.208333333333333
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 8948,
+      "sizeMeters": [
+        0.0,
+        1.9000000000000004,
+        0.29027777777777786
+      ],
+      "centerVisibleStations": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8962 AT_IRON",
+      "center": [
+        -17.23177777777778,
+        4.311111111111112,
+        5.172222222222222
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 8962,
+      "sizeMeters": [
+        0.0,
+        0.07916666666666661,
+        1.8208333333333337
+      ],
+      "centerVisibleStations": [
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8983 AT_ARCHIVE",
+      "center": [
+        -16.84288888888889,
+        5.597222222222222,
+        3.1666666666666674
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 8983,
+      "sizeMeters": [
+        0.0,
+        1.8999999999999995,
+        0.3958333333333335
+      ],
+      "centerVisibleStations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8984 AT_ARCHIVE",
+      "center": [
+        -16.84288888888889,
+        5.5,
+        3.791666666666667
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 8984,
+      "sizeMeters": [
+        0.0,
+        1.9000000000000004,
+        0.5013888888888891
+      ],
+      "centerVisibleStations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 16022 AT_IRON",
+      "center": [
+        -17.231777777777776,
+        1.8492063492063493,
+        5.900793650793651
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16022,
+      "sizeMeters": [
+        0.0,
+        1.0819444444444444,
+        0.15833333333333321
+      ],
+      "centerVisibleStations": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "BSP relief 16023 AT_IRON",
+      "center": [
+        -17.231777777777776,
+        3.8134920634920633,
+        5.900793650793651
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16023,
+      "sizeMeters": [
+        0.0,
+        1.0027777777777778,
+        0.15833333333333321
+      ],
+      "centerVisibleStations": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "BSP relief 16055 AT_IRON",
+      "center": [
+        -17.231777777777776,
+        4.152777777777779,
+        4.375
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16055,
+      "sizeMeters": [
+        0.0,
+        0.1583333333333341,
+        2.6388888888888884
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 16073 AT_ARCHIVE",
+      "center": [
+        -16.84288888888889,
+        3.032407407407407,
+        5.648148148148149
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16073,
+      "sizeMeters": [
+        0.0,
+        1.8208333333333324,
+        0.44861111111111107
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 16075 AT_ARCHIVE",
+      "center": [
+        -16.84288888888889,
+        3.032407407407407,
+        3.1944444444444446
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16075,
+      "sizeMeters": [
+        0.0,
+        1.8208333333333324,
+        0.3958333333333335
+      ],
+      "centerVisibleStations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 16085 AT_IRON",
+      "center": [
+        -17.231777777777776,
+        1.8683574879227047,
+        4.713768115942028
+      ],
+      "normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "sourceFace": 16085,
+      "sizeMeters": [
+        0.0,
+        0.9236111111111112,
+        2.322222222222222
+      ],
+      "centerVisibleStations": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "name": "upper_records_cabinet_A",
+      "center": [
+        -16.75,
+        1.6949999999999998,
+        4.515000000000001
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "sourceFace": 15982,
+      "sizeMeters": [
+        0.5800000000000018,
+        1.41,
+        2.3000000000000003
+      ],
+      "centerVisibleStations": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7187 AT_STEEL",
+      "center": [
+        -8.402777777777779,
+        6.988777777777778,
+        6.472222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7187,
+      "sizeMeters": [
+        1.0291666666666668,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7220 AT_RIB",
+      "center": [
+        -7.677777777777777,
+        7.029333333333333,
+        5.622222222222223
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7220,
+      "sizeMeters": [
+        0.18472222222222268,
+        0.0,
+        0.8180555555555564
+      ],
+      "centerVisibleStations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7267 AT_RIB",
+      "center": [
+        -9.10493827160494,
+        7.029333333333334,
+        5.660493827160494
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7267,
+      "sizeMeters": [
+        0.29027777777777786,
+        0.0,
+        0.8180555555555555
+      ],
+      "centerVisibleStations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7272 AT_STEEL",
+      "center": [
+        -8.38888888888889,
+        6.988777777777778,
+        5.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7272,
+      "sizeMeters": [
+        1.372222222222221,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7329 AT_STEEL",
+      "center": [
+        -10.1,
+        6.988777777777777,
+        6.477777777777779
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7329,
+      "sizeMeters": [
+        1.2138888888888868,
+        0.0,
+        0.10555555555555429
+      ],
+      "centerVisibleStations": [
+        0,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7455 AT_STEEL",
+      "center": [
+        -10.208333333333334,
+        6.988777777777778,
+        5.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7455,
+      "sizeMeters": [
+        1.6625000000000014,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7461 AT_BRASS",
+      "center": [
+        -11.727777777777778,
+        6.929222222222223,
+        6.427777777777777
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7461,
+      "sizeMeters": [
+        1.530555555555555,
+        0.0,
+        0.13194444444444553
+      ],
+      "centerVisibleStations": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7545 AT_RIB",
+      "center": [
+        -11.416666666666668,
+        7.029333333333333,
+        5.711111111111111
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7545,
+      "sizeMeters": [
+        0.15833333333333321,
+        0.0,
+        1.0291666666666668
+      ],
+      "centerVisibleStations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7573 AT_STEEL",
+      "center": [
+        -12.055555555555555,
+        6.988777777777778,
+        5.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7573,
+      "sizeMeters": [
+        1.2138888888888886,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7651 AT_BRASS",
+      "center": [
+        -13.567460317460316,
+        6.929222222222222,
+        6.448412698412698
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7651,
+      "sizeMeters": [
+        1.2402777777777771,
+        0.0,
+        0.13194444444444464
+      ],
+      "centerVisibleStations": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7686 AT_RIB",
+      "center": [
+        -13.177777777777777,
+        7.029333333333333,
+        5.711111111111111
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7686,
+      "sizeMeters": [
+        0.1847222222222218,
+        0.0,
+        1.0291666666666668
+      ],
+      "centerVisibleStations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7698 AT_RIB",
+      "center": [
+        -13.51666666666667,
+        7.029333333333333,
+        5.711111111111111
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7698,
+      "sizeMeters": [
+        0.1847222222222218,
+        0.0,
+        1.0291666666666668
+      ],
+      "centerVisibleStations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7737 AT_STEEL",
+      "center": [
+        -14.511111111111111,
+        6.988777777777777,
+        6.477777777777777
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7737,
+      "sizeMeters": [
+        1.2138888888888886,
+        0.0,
+        0.10555555555555518
+      ],
+      "centerVisibleStations": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7810 AT_RIB",
+      "center": [
+        -15.27777777777778,
+        7.029333333333333,
+        5.847222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7810,
+      "sizeMeters": [
+        0.15833333333333321,
+        0.0,
+        1.081944444444444
+      ],
+      "centerVisibleStations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7812 AT_STEEL",
+      "center": [
+        -14.63888888888889,
+        6.988777777777778,
+        5.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7812,
+      "sizeMeters": [
+        1.2138888888888886,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7923 AT_STEEL",
+      "center": [
+        -10.208333333333334,
+        6.988777777777778,
+        3.2361111111111107
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7923,
+      "sizeMeters": [
+        1.6625000000000014,
+        0.0,
+        0.1319444444444442
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 7924 AT_STEEL",
+      "center": [
+        -10.208333333333334,
+        6.988777777777778,
+        4.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7924,
+      "sizeMeters": [
+        1.6625000000000014,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7927 AT_STEEL",
+      "center": [
+        -8.38888888888889,
+        6.988777777777778,
+        3.2361111111111107
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7927,
+      "sizeMeters": [
+        1.372222222222221,
+        0.0,
+        0.1319444444444442
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 7928 AT_STEEL",
+      "center": [
+        -8.38888888888889,
+        6.988777777777778,
+        4.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7928,
+      "sizeMeters": [
+        1.372222222222221,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7950 AT_RIB",
+      "center": [
+        -7.675925925925925,
+        7.029333333333333,
+        4.722222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7950,
+      "sizeMeters": [
+        0.18472222222222268,
+        0.0,
+        0.844444444444445
+      ],
+      "centerVisibleStations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 7980 AT_RIB",
+      "center": [
+        -9.157407407407407,
+        7.029333333333333,
+        4.749999999999999
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 7980,
+      "sizeMeters": [
+        0.3694444444444436,
+        0.0,
+        0.844444444444445
+      ],
+      "centerVisibleStations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8021 AT_RIB",
+      "center": [
+        -11.083333333333334,
+        7.029333333333333,
+        4.722222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8021,
+      "sizeMeters": [
+        0.15833333333333321,
+        0.0,
+        0.844444444444445
+      ],
+      "centerVisibleStations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8060 AT_RIB",
+      "center": [
+        -7.675925925925925,
+        7.029333333333333,
+        3.736111111111112
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8060,
+      "sizeMeters": [
+        0.18472222222222268,
+        0.0,
+        0.8180555555555555
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8090 AT_RIB",
+      "center": [
+        -9.157407407407407,
+        7.029333333333333,
+        3.7476851851851847
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8090,
+      "sizeMeters": [
+        0.3694444444444436,
+        0.0,
+        0.8180555555555564
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8131 AT_RIB",
+      "center": [
+        -11.083333333333334,
+        7.029333333333333,
+        3.736111111111112
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8131,
+      "sizeMeters": [
+        0.15833333333333321,
+        0.0,
+        0.8180555555555555
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8185 AT_RIB",
+      "center": [
+        -11.416666666666666,
+        7.029333333333333,
+        4.722222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8185,
+      "sizeMeters": [
+        0.15833333333333321,
+        0.0,
+        0.844444444444445
+      ],
+      "centerVisibleStations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8254 AT_STEEL",
+      "center": [
+        -12.291666666666666,
+        6.988777777777778,
+        3.2361111111111107
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8254,
+      "sizeMeters": [
+        1.6625000000000014,
+        0.0,
+        0.1319444444444442
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8255 AT_STEEL",
+      "center": [
+        -12.291666666666666,
+        6.988777777777778,
+        4.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8255,
+      "sizeMeters": [
+        1.6625000000000014,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8279 AT_RIB",
+      "center": [
+        -11.416666666666666,
+        7.029333333333333,
+        3.736111111111112
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8279,
+      "sizeMeters": [
+        0.15833333333333321,
+        0.0,
+        0.8180555555555555
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8311 AT_RIB",
+      "center": [
+        -13.175925925925926,
+        7.029333333333333,
+        3.736111111111112
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8311,
+      "sizeMeters": [
+        0.1847222222222218,
+        0.0,
+        0.8180555555555555
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8350 AT_STEEL",
+      "center": [
+        -14.402777777777779,
+        6.988777777777778,
+        4.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8350,
+      "sizeMeters": [
+        1.6625000000000014,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8351 AT_STEEL",
+      "center": [
+        -14.402777777777779,
+        6.988777777777778,
+        3.2361111111111107
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8351,
+      "sizeMeters": [
+        1.6625000000000014,
+        0.0,
+        0.1319444444444442
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8364 AT_RIB",
+      "center": [
+        -13.518518518518519,
+        7.029333333333333,
+        4.722222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8364,
+      "sizeMeters": [
+        0.1847222222222218,
+        0.0,
+        0.844444444444445
+      ],
+      "centerVisibleStations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8404 AT_RIB",
+      "center": [
+        -15.27777777777778,
+        7.029333333333333,
+        4.722222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8404,
+      "sizeMeters": [
+        0.15833333333333321,
+        0.0,
+        0.844444444444445
+      ],
+      "centerVisibleStations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8423 AT_RIB",
+      "center": [
+        -13.518518518518519,
+        7.029333333333333,
+        3.736111111111112
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8423,
+      "sizeMeters": [
+        0.1847222222222218,
+        0.0,
+        0.8180555555555555
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8463 AT_RIB",
+      "center": [
+        -15.27777777777778,
+        7.029333333333333,
+        3.736111111111112
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8463,
+      "sizeMeters": [
+        0.15833333333333321,
+        0.0,
+        0.8180555555555555
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8599 AT_STEEL",
+      "center": [
+        -16.5,
+        6.988777777777778,
+        6.472222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8599,
+      "sizeMeters": [
+        1.3194444444444446,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8611 AT_RIB",
+      "center": [
+        -15.620370370370372,
+        7.029333333333333,
+        5.833333333333333
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8611,
+      "sizeMeters": [
+        0.18472222222222,
+        0.0,
+        1.0555555555555562
+      ],
+      "centerVisibleStations": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8697 AT_RIB",
+      "center": [
+        -17.37962962962963,
+        7.029333333333333,
+        5.833333333333333
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8697,
+      "sizeMeters": [
+        0.18472222222222,
+        0.0,
+        1.0555555555555562
+      ],
+      "centerVisibleStations": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8701 AT_STEEL",
+      "center": [
+        -16.5,
+        6.988777777777778,
+        5.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8701,
+      "sizeMeters": [
+        1.68888888888889,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8705 AT_STEEL",
+      "center": [
+        -16.5,
+        6.988777777777778,
+        4.222222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8705,
+      "sizeMeters": [
+        1.68888888888889,
+        0.0,
+        0.10555555555555607
+      ],
+      "centerVisibleStations": [
+        0,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8716 AT_RIB",
+      "center": [
+        -15.620370370370372,
+        7.029333333333333,
+        4.722222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8716,
+      "sizeMeters": [
+        0.18472222222222,
+        0.0,
+        0.844444444444445
+      ],
+      "centerVisibleStations": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8758 AT_RIB",
+      "center": [
+        -17.37962962962963,
+        7.029333333333333,
+        4.722222222222222
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8758,
+      "sizeMeters": [
+        0.18472222222222,
+        0.0,
+        0.844444444444445
+      ],
+      "centerVisibleStations": [
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "BSP relief 8776 AT_RIB",
+      "center": [
+        -15.620370370370372,
+        7.029333333333333,
+        3.736111111111112
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8776,
+      "sizeMeters": [
+        0.18472222222222,
+        0.0,
+        0.8180555555555555
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8819 AT_RIB",
+      "center": [
+        -17.37962962962963,
+        7.029333333333333,
+        3.736111111111112
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8819,
+      "sizeMeters": [
+        0.18472222222222,
+        0.0,
+        0.8180555555555555
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "BSP relief 8832 AT_STEEL",
+      "center": [
+        -16.5,
+        6.988777777777778,
+        3.2361111111111107
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8832,
+      "sizeMeters": [
+        1.68888888888889,
+        0.0,
+        0.1319444444444442
+      ],
+      "centerVisibleStations": []
+    },
+    {
+      "name": "Native archive rail seal 8964",
+      "center": [
+        -15.1,
+        6.566111111,
+        3.5199999999999996
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8964,
+      "sizeMeters": [
+        0.7274999999999991,
+        0.0,
+        0.6983999999999995
+      ],
+      "centerVisibleStations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "Native archive rail seal 8963",
+      "center": [
+        -9.45,
+        6.566111111,
+        3.5199999999999996
+      ],
+      "normal": [
+        -0.0,
+        -1.0,
+        -0.0
+      ],
+      "sourceFace": 8963,
+      "sizeMeters": [
+        0.7274999999999991,
+        0.0,
+        0.6983999999999995
+      ],
+      "centerVisibleStations": [
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "name": "upper_records_cabinet_B",
+      "center": [
+        -16.44,
+        4.795,
+        4.515000000000001
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "sourceFace": 8875,
+      "sizeMeters": [
+        0.8999999999999986,
+        1.5700000000000003,
+        2.3000000000000003
+      ],
+      "centerVisibleStations": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "visibleDesignCount": 61,
+  "sourceFaceOverlapR18": 0,
+  "scope": "visible surfaces within both old expanded physical hulls, all source anchors in existing solid, old native geometry unchanged; samples not exhaustive"
+}

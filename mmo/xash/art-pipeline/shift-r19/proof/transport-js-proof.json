@@ -1,0 +1,886 @@
+{
+  "status": "PASS",
+  "logicalMembers": 173,
+  "exactBytes": 154420827,
+  "requestedOnlyPhysicalZipArchives": [
+    "/xash/transport/shift-materials-01.zip",
+    "/xash/transport/shift-materials-02.zip",
+    "/xash/transport/arrakis-materials.zip",
+    "/xash/transport/arrakis-sky.zip",
+    "/xash/transport/atrium-materials.zip",
+    "/xash/transport/lab-materials.zip"
+  ],
+  "groupsLoadedOnDemand": 6,
+  "allDecodedBytesExact": true,
+  "allMountedVerificationExact": true,
+  "physicalProfileAndPacksVerified": true,
+  "corruptionAndPathTraversalRejected": true,
+  "oldUnpackedInventoryFallback": true,
+  "rows": [
+    {
+      "path": "xash/shift/materials/AT_ARCHIVE.tga",
+      "bytes": 786476,
+      "sha256": "a5555e90f1ccea5e759a305a0004bd06135298b93e23c8dfbb999ba29d9d378b"
+    },
+    {
+      "path": "xash/shift/materials/AT_ARCHIVE_normal.tga",
+      "bytes": 786476,
+      "sha256": "8b3bf9a44bc478349e33ae74790607196f2d1e29c260c298f1bc47a912aadbf9"
+    },
+    {
+      "path": "xash/shift/materials/AT_BRASS.tga",
+      "bytes": 786476,
+      "sha256": "2497ee48e2f5595903264033796f91e728dd6651748145f15c655a05c08157db"
+    },
+    {
+      "path": "xash/shift/materials/AT_BRASS_normal.tga",
+      "bytes": 786476,
+      "sha256": "47ae9cb58b42180dcf77072e493af4d70bd5c168879d1fbd97e27a3b6f9d6c10"
+    },
+    {
+      "path": "xash/shift/materials/AT_COOL.tga",
+      "bytes": 196652,
+      "sha256": "30638501e6154ffd7c4fa13114a8da7b891fc024bc47589449f156ca22f745eb"
+    },
+    {
+      "path": "xash/shift/materials/AT_COOL_luma.tga",
+      "bytes": 196652,
+      "sha256": "9148443c5cec2acc89da14c6cd47274dc8a035e7fb0fc2735adc8b9483ea9f05"
+    },
+    {
+      "path": "xash/shift/materials/AT_COOL_normal.tga",
+      "bytes": 196652,
+      "sha256": "22363dca7402cae3c8e22ea17fe1b57b881a8ddeb65cffa7f9c4c0d3f0a02c6c"
+    },
+    {
+      "path": "xash/shift/materials/AT_FABRIC.tga",
+      "bytes": 196652,
+      "sha256": "da73a3d44fd2c15b1ce5cfbe70177668a0f361418ff7d61685dc2e59e160a1e9"
+    },
+    {
+      "path": "xash/shift/materials/AT_FABRIC_normal.tga",
+      "bytes": 196652,
+      "sha256": "2a289cb54f3025c93e47b0c01fa8c40cda5489220ded4c3843fe6fec995b9917"
+    },
+    {
+      "path": "xash/shift/materials/AT_FLOOR.tga",
+      "bytes": 786476,
+      "sha256": "781be5f456e4c482221a1c7732991fdfc47c7aef3f7a6a83ccfb6f499e055c06"
+    },
+    {
+      "path": "xash/shift/materials/AT_FLOOR_normal.tga",
+      "bytes": 786476,
+      "sha256": "fd8f581bd77a9eb25a48f76aca47ce710964fbec8feeb8ed38f4f88ce965e2e5"
+    },
+    {
+      "path": "xash/shift/materials/AT_GLASS.tga",
+      "bytes": 196652,
+      "sha256": "d0e45f37257e2269fa43a0b20c664fd70f9e60a13a1429639d0533f6ff45acd2"
+    },
+    {
+      "path": "xash/shift/materials/AT_GLASS_normal.tga",
+      "bytes": 196652,
+      "sha256": "a63ef1c2b1f6862ce30f36475e9f82b01eef1456c7cae332d986529c150ea8e4"
+    },
+    {
+      "path": "xash/shift/materials/AT_GRATE.tga",
+      "bytes": 786476,
+      "sha256": "073dd9b55cfa50adb27322c58be9f79aab3e16a69402aab3a18009a2d680c725"
+    },
+    {
+      "path": "xash/shift/materials/AT_GRATE_normal.tga",
+      "bytes": 786476,
+      "sha256": "29134c74ed9c3dbbafdcaf89081a67865a0f25a87d92ca471819f6d139a968b1"
+    },
+    {
+      "path": "xash/shift/materials/AT_IRON.tga",
+      "bytes": 196652,
+      "sha256": "72380dbbe2ed387a7137275956f321a614967329a54b224abe5dde2763bbda17"
+    },
+    {
+      "path": "xash/shift/materials/AT_IRON_normal.tga",
+      "bytes": 196652,
+      "sha256": "c69ea411a78ee807b3ae6664e94d6e842b09629c178a0192c8e3313199238fcf"
+    },
+    {
+      "path": "xash/shift/materials/AT_LIGHT.tga",
+      "bytes": 196652,
+      "sha256": "557fa145670bc21f407881858c28f7a6d1aec558aa53b5d1955200c297475aed"
+    },
+    {
+      "path": "xash/shift/materials/AT_LIGHT_luma.tga",
+      "bytes": 196652,
+      "sha256": "e61e4f6e0da71a6544f4ab723a6403926a51b9fc21f0a05efc0792e7824e87c6"
+    },
+    {
+      "path": "xash/shift/materials/AT_LIGHT_normal.tga",
+      "bytes": 196652,
+      "sha256": "22363dca7402cae3c8e22ea17fe1b57b881a8ddeb65cffa7f9c4c0d3f0a02c6c"
+    },
+    {
+      "path": "xash/shift/materials/AT_MARBLE.tga",
+      "bytes": 786476,
+      "sha256": "dd67029b3229a01190df972b2a3394bbc813a181883b87b37b9043dd16644cdf"
+    },
+    {
+      "path": "xash/shift/materials/AT_MARBLE_normal.tga",
+      "bytes": 786476,
+      "sha256": "dbd78e5e1c42015513e5ee180d97be1c306a4260674b375a8ee1b5229266378f"
+    },
+    {
+      "path": "xash/shift/materials/AT_MARK.tga",
+      "bytes": 196652,
+      "sha256": "f0c98e0bbc8cd356b029556d0a9238102dc127aad62505d86a55afa4246602a5"
+    },
+    {
+      "path": "xash/shift/materials/AT_MARK_normal.tga",
+      "bytes": 196652,
+      "sha256": "ffacefd86ac58a4f3f51891b108e1127cadca38195fd28853001ace78f705971"
+    },
+    {
+      "path": "xash/shift/materials/AT_MEDIEVAL.tga",
+      "bytes": 786476,
+      "sha256": "58b5ce549263d4847c3122319f706ab14efedc23a3cdffd7989c36088cf55b9b"
+    },
+    {
+      "path": "xash/shift/materials/AT_MEDIEVAL_normal.tga",
+      "bytes": 786476,
+      "sha256": "f2e6f54d8bfd0f35a74b317ef9fb931e027aeabcf1acfd972fb4da711ea63e7e"
+    },
+    {
+      "path": "xash/shift/materials/AT_MOSAIC.tga",
+      "bytes": 786476,
+      "sha256": "71b56f7ce6e5120d96747f9a184344392f04ca8e712174cb5b74e31b2f5fe374"
+    },
+    {
+      "path": "xash/shift/materials/AT_MOSAIC_normal.tga",
+      "bytes": 786476,
+      "sha256": "4b0b0b41906cd5d22d1ef7d753d85045e3dbdf281830b25428e2094ea0d3428e"
+    },
+    {
+      "path": "xash/shift/materials/AT_PAINT.tga",
+      "bytes": 786476,
+      "sha256": "7884d155ec7fe84a8645caecab11ad451089383fcfd5b276627ea4cebc573b95"
+    },
+    {
+      "path": "xash/shift/materials/AT_PAINT_normal.tga",
+      "bytes": 786476,
+      "sha256": "4f6aad1fc0cf24fa9dbe8514e027bbb04238f9f816fe133996142b138ae6adba"
+    },
+    {
+      "path": "xash/shift/materials/AT_RAIL.tga",
+      "bytes": 196652,
+      "sha256": "0e5234d4e280506dd30bc9aa947ee5ca7c63d4f63b08f09271f2cfa4d8794c79"
+    },
+    {
+      "path": "xash/shift/materials/AT_RAIL_normal.tga",
+      "bytes": 196652,
+      "sha256": "55d1c7ac8235a5599053e56aa4885cc0295fc2d5933c9e42b5807d3ee7f7b2a8"
+    },
+    {
+      "path": "xash/shift/materials/AT_RIB.tga",
+      "bytes": 786476,
+      "sha256": "fa6be4f5a43fc820b331cfa0d9af65e100c440025a1f15b8f07b810b5da2740b"
+    },
+    {
+      "path": "xash/shift/materials/AT_RIB_normal.tga",
+      "bytes": 786476,
+      "sha256": "ea35031aa58af327cfa19091b9f5ed80bcccc07b8faa94f9acd71d3640e92756"
+    },
+    {
+      "path": "xash/shift/materials/AT_SERVICE.tga",
+      "bytes": 786476,
+      "sha256": "44555b957ade526698701cbe508fd2cc76492c5c4728c4e2b0743786f1911aa9"
+    },
+    {
+      "path": "xash/shift/materials/AT_SERVICE_normal.tga",
+      "bytes": 786476,
+      "sha256": "09d2ec2c59de4c0515484586a3ba8978f6a60e2bf39ecf6148b34e26e9747a9e"
+    },
+    {
+      "path": "xash/shift/materials/AT_STEEL.tga",
+      "bytes": 3145772,
+      "sha256": "a6c704bd9a11557198d94c0a3cd8feb6881cc346209077b16be170de564d3e47"
+    },
+    {
+      "path": "xash/shift/materials/AT_STEEL_normal.tga",
+      "bytes": 3145772,
+      "sha256": "37665c6e6487fd4752752c4c59379e5963f69ab96f81f8a79b151d4907477bbd"
+    },
+    {
+      "path": "xash/shift/materials/AT_STONE.tga",
+      "bytes": 3145772,
+      "sha256": "9702d8b04270da68c48aad72daa33ac884967e9d12e243c39c94056dc66ff600"
+    },
+    {
+      "path": "xash/shift/materials/AT_STONE_normal.tga",
+      "bytes": 3145772,
+      "sha256": "c9e5455f2a580b2ac9012935865bdd372e1a4d452a7c5c23ebb9b7e7ca745b35"
+    },
+    {
+      "path": "xash/shift/materials/R14_WALL.tga",
+      "bytes": 3145772,
+      "sha256": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f"
+    },
+    {
+      "path": "xash/shift/materials/R14_WALL_normal.tga",
+      "bytes": 3145772,
+      "sha256": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b"
+    },
+    {
+      "path": "xash/shift/materials/R17_BENCH.tga",
+      "bytes": 786476,
+      "sha256": "7c6b5bf63e2fe1f4b7ead558fa0fdc144437884d62c2df9f352b85637099511e"
+    },
+    {
+      "path": "xash/shift/materials/R17_BENCH_normal.tga",
+      "bytes": 786476,
+      "sha256": "d3f91e793cbe9828b4eabefde9a8c5a7d2dd0ca3d50ad1ceab043bf95138f86f"
+    },
+    {
+      "path": "xash/shift/materials/R17_BRASS.tga",
+      "bytes": 786476,
+      "sha256": "b1f3e818209dea339e75ab8a2a29d2a66d4c0acaa6698441adb6930517507d70"
+    },
+    {
+      "path": "xash/shift/materials/R17_BRASS_normal.tga",
+      "bytes": 786476,
+      "sha256": "e4d22494b5fdf9577a1db69e2ca43b5538eb3ad850e1a0ed12af5b1d6a4f71b5"
+    },
+    {
+      "path": "xash/shift/materials/R17_QUEUE.tga",
+      "bytes": 1572908,
+      "sha256": "8d451f5c647145aad28fafd58e3fa61f6ef3fc263b1e23286f91ce2e13f673a0"
+    },
+    {
+      "path": "xash/shift/materials/R17_QUEUE_normal.tga",
+      "bytes": 1572908,
+      "sha256": "1d4b12f72a046f5fcaaca102fef3871fa9a84857531a640b19175525e901d90f"
+    },
+    {
+      "path": "xash/shift/materials/R17_SEAT.tga",
+      "bytes": 786476,
+      "sha256": "4d2bc1e58094b26972191ff85f3403c4c12c5d15d32560f500f9e1a5af93aee9"
+    },
+    {
+      "path": "xash/shift/materials/R17_SEAT_normal.tga",
+      "bytes": 786476,
+      "sha256": "c1b4727e8592691ece6178c40c7938dc41e8bbb036087868532bbaab0a11d96e"
+    },
+    {
+      "path": "xash/shift/materials/R18_BRASS.tga",
+      "bytes": 786476,
+      "sha256": "c5cd5ec46d45dff6c6c0f83b785d8d7f6071188f710bc4555b6e94dc41a713ce"
+    },
+    {
+      "path": "xash/shift/materials/R18_BRASS_normal.tga",
+      "bytes": 786476,
+      "sha256": "c1a4b86f5f1fe7483c7b607bf2750abae0115b73aefd6b758dab3d1d5d7c0009"
+    },
+    {
+      "path": "xash/shift/materials/R18_FLOOR.tga",
+      "bytes": 786476,
+      "sha256": "669662b88d7bb98f01be3177c632498b78f06f90087ebcef03a2d424c332da3d"
+    },
+    {
+      "path": "xash/shift/materials/R18_FLOOR_normal.tga",
+      "bytes": 786476,
+      "sha256": "32998c6f76db9bce3663978887796e114d95990dbe3bc354575d852f85cec4f5"
+    },
+    {
+      "path": "xash/shift/materials/R18_GRATE.tga",
+      "bytes": 786476,
+      "sha256": "1b865b46fe29d927eca46c5e06538a0025b400e3b8eedd3231befc4e9704bd44"
+    },
+    {
+      "path": "xash/shift/materials/R18_GRATE_normal.tga",
+      "bytes": 786476,
+      "sha256": "2d9e355fdbe757b86ef64ba72004056a87e867a8ee503f030842abd4d06eb8b2"
+    },
+    {
+      "path": "xash/shift/materials/R18_IRON.tga",
+      "bytes": 786476,
+      "sha256": "3b889e0c9f6a6fb0b7e371632ad55bd946dbb3baa7a6c81a85b4058887bf0434"
+    },
+    {
+      "path": "xash/shift/materials/R18_IRON_normal.tga",
+      "bytes": 786476,
+      "sha256": "877fe96eb36da6cd141e7a1bfff80151c3d635f3578d6193a47f165aaaf90505"
+    },
+    {
+      "path": "xash/shift/materials/R18_LANCET_A.tga",
+      "bytes": 786476,
+      "sha256": "eee385bbf848eae69d52d0fb2cda05f41e1b47d2b244e419d6f28592420a3aa8"
+    },
+    {
+      "path": "xash/shift/materials/R18_LANCET_A_normal.tga",
+      "bytes": 786476,
+      "sha256": "7c2aac6fa2c4dd43a95069788914bd1f32d82a70d0771796aba90aa146834be4"
+    },
+    {
+      "path": "xash/shift/materials/R18_LANCET_B.tga",
+      "bytes": 786476,
+      "sha256": "4c0cdc0411f4dd47ebed7da72b66f13db2308ce7363e008e853cecf5257e46f1"
+    },
+    {
+      "path": "xash/shift/materials/R18_LANCET_B_normal.tga",
+      "bytes": 786476,
+      "sha256": "542ef02eff72ae076b8b00a2522709aac158ede1bf6a59bc7bacdf3ad4f61516"
+    },
+    {
+      "path": "xash/shift/materials/R18_LANCET_C.tga",
+      "bytes": 786476,
+      "sha256": "b63055f549a697e8035e2fb051e5de50fd68bda288f1219db7a55fc898bfe25a"
+    },
+    {
+      "path": "xash/shift/materials/R18_LANCET_C_normal.tga",
+      "bytes": 786476,
+      "sha256": "d9a28c48035cd84c484b9b8a2d342bfd0e3b3f95027d93d49104042438c80f40"
+    },
+    {
+      "path": "xash/shift/materials/R18_MASON.tga",
+      "bytes": 786476,
+      "sha256": "d637461ceac234b0d5c3fec17b95b026165d52dd874f8b497d89f3cf00307c73"
+    },
+    {
+      "path": "xash/shift/materials/R18_MASON_normal.tga",
+      "bytes": 786476,
+      "sha256": "d48850b618894ab0f84cab9bcce454b25b90912e7532b1ef7464ca509b71eac8"
+    },
+    {
+      "path": "xash/shift/materials/R18_RIB.tga",
+      "bytes": 786476,
+      "sha256": "db12320eef81dcbef9b6f8b660c221026ecac86b0d85be384f80569b60755772"
+    },
+    {
+      "path": "xash/shift/materials/R18_RIB_normal.tga",
+      "bytes": 786476,
+      "sha256": "9dd01bfe0618aa07b193e663fc40fe35313165b28a9f229d0989a4ff546ac32e"
+    },
+    {
+      "path": "xash/shift/materials/R18_STEEL.tga",
+      "bytes": 786476,
+      "sha256": "4fc325a2ce433608c070a0b786d42ca0df765e653380d9b39302b64f9e29345a"
+    },
+    {
+      "path": "xash/shift/materials/R18_STEEL_normal.tga",
+      "bytes": 786476,
+      "sha256": "fcf99ff27e5cae3e4c35d84fcc7365ac7c6a0b647d283628956f63e6be3409d9"
+    },
+    {
+      "path": "xash/shift/materials/R18_VAULT.tga",
+      "bytes": 786476,
+      "sha256": "946222941b3784857a9f56b4cea6e12357bcdf5a56f862e3d3fc8071b15a865f"
+    },
+    {
+      "path": "xash/shift/materials/R18_VAULT_normal.tga",
+      "bytes": 786476,
+      "sha256": "21f215ef9e0e3477427236f11e9744a657c76fcf5bdfb9b63c3249b39605acdb"
+    },
+    {
+      "path": "xash/shift/materials/R19_ARCH.tga",
+      "bytes": 786476,
+      "sha256": "837c914c4de81a358b81a31a9fa67a36118b204937c5cb7979b5efc07987b9ef"
+    },
+    {
+      "path": "xash/shift/materials/R19_ARCH_normal.tga",
+      "bytes": 786476,
+      "sha256": "f05148f127edd2d81eba1768560ceaf4ec8a3e1a61aefc99371d090107a1c621"
+    },
+    {
+      "path": "xash/shift/materials/R19_BRASS.tga",
+      "bytes": 786476,
+      "sha256": "e1e56ae7c9fc19e327825fa1d5605ed898147f7fad61b5a2d3c2bb35edbe92f2"
+    },
+    {
+      "path": "xash/shift/materials/R19_BRASS_normal.tga",
+      "bytes": 786476,
+      "sha256": "a3c21e2b00b83dde3119f1c922c0fc60645604d9208f800f3b9c32e1d2ce36b4"
+    },
+    {
+      "path": "xash/shift/materials/R19_FLOOR.tga",
+      "bytes": 786476,
+      "sha256": "84999f32d2c3ee5517780029994f82ab665d28f08647def7fd763874ecc2ca40"
+    },
+    {
+      "path": "xash/shift/materials/R19_FLOOR_normal.tga",
+      "bytes": 786476,
+      "sha256": "a7a99989ef8490035594501293a9bf353703be26cbfed498551d53cfbc0c4378"
+    },
+    {
+      "path": "xash/shift/materials/R19_FOLIO.tga",
+      "bytes": 786476,
+      "sha256": "21ce238df3d13ea2532a97fd90acf5632db2b66a61b76d3638556271a8f84521"
+    },
+    {
+      "path": "xash/shift/materials/R19_FOLIO_normal.tga",
+      "bytes": 786476,
+      "sha256": "54fe529e23ed993505e9fa687e02ff839e69bd70df718b0e98ac6c4b72c38c24"
+    },
+    {
+      "path": "xash/shift/materials/R19_IRON.tga",
+      "bytes": 786476,
+      "sha256": "1e72f1c55cd692ad0a09a1e39a0e86bb7d99d51bfcdadd1aef1a79a890486313"
+    },
+    {
+      "path": "xash/shift/materials/R19_IRON_normal.tga",
+      "bytes": 786476,
+      "sha256": "546096404f882e4242c038e03fc0ef8e04da13f87d71bc4e559daf08fe1d24e2"
+    },
+    {
+      "path": "xash/shift/materials/R19_PAINT.tga",
+      "bytes": 786476,
+      "sha256": "68c7add917957e4d59a08e5f0247f53f826d9630eacde74d6f2ad94598481d5c"
+    },
+    {
+      "path": "xash/shift/materials/R19_PAINT_normal.tga",
+      "bytes": 786476,
+      "sha256": "3152c7d6370ca154831956332598bcc19b8f7bfb2c525403a907b1a2d0e91589"
+    },
+    {
+      "path": "xash/shift/materials/R19_RAIL.tga",
+      "bytes": 786476,
+      "sha256": "f0f6dd5769f25c154db3870f096c8cccfa0378e1366a65c3824c65134963c72f"
+    },
+    {
+      "path": "xash/shift/materials/R19_RAIL_normal.tga",
+      "bytes": 786476,
+      "sha256": "1f4312d8dec34f6893990e054e7562146461aba5fbccfeaa24fd31a429e0db97"
+    },
+    {
+      "path": "xash/shift/materials/R19_RIB.tga",
+      "bytes": 786476,
+      "sha256": "85182cf9411da3e7c4d11b4c003bc0f944149b991e541bddf13d20965cccd65a"
+    },
+    {
+      "path": "xash/shift/materials/R19_RIB_normal.tga",
+      "bytes": 786476,
+      "sha256": "73b9cdaf64f1d61dd7794cac993a87eaaacb334baca639237bf730a5064d5830"
+    },
+    {
+      "path": "xash/shift/materials/R19_STEEL.tga",
+      "bytes": 786476,
+      "sha256": "3b6888071830770b986e32d1245bf81be906ae5141d32818aad416781899bc4e"
+    },
+    {
+      "path": "xash/shift/materials/R19_STEEL_normal.tga",
+      "bytes": 786476,
+      "sha256": "c4009a6ddd0d06c0af887fc0a455cfc130eda4023184a740069ad9aa9d831255"
+    },
+    {
+      "path": "xash/shift/materials/R19_STONE.tga",
+      "bytes": 786476,
+      "sha256": "0f1e57904197eed38c60eb1f3b3950f7aade610870d076d6a7c1a64e293c850b"
+    },
+    {
+      "path": "xash/shift/materials/R19_STONE_normal.tga",
+      "bytes": 786476,
+      "sha256": "98e775f8f1e52d613094adb448d91cf4ffc2b459a36384189e2768a401738d7d"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_BOLT.tga",
+      "bytes": 786476,
+      "sha256": "cce8237cfc44d988c1a49cc6fc978400cb4f197d088f094e0ec3815648031f89"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_BOLT_normal.tga",
+      "bytes": 786476,
+      "sha256": "58501983ac97aea8ab8cdf47f477a678dab830fc6f4212f110fa701938e60564"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_CARVE.tga",
+      "bytes": 786476,
+      "sha256": "33b2ab16b77c756796fda8f26aa8ba904ecb9fb2e1a5b7e39d94e06e1719071a"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_CARVE_normal.tga",
+      "bytes": 786476,
+      "sha256": "276336ee21309ae8dabe6c3de0a193e44ad1eba38f1a87196336994e3ddd4aad"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_CERAMIC.tga",
+      "bytes": 786476,
+      "sha256": "1b7fd3c9ead73ab8457b689430258e15820f84d6466498368f62aefae7911179"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_CERAMIC_normal.tga",
+      "bytes": 786476,
+      "sha256": "b3e23062d97d840bcac8e1acb17f96073b5b6cb9dee500f428fd2bd832ad5ca8"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_COPPER.tga",
+      "bytes": 786476,
+      "sha256": "5282785d8176f2aec030b256f4dd3614acdab3968b4ffbdd56c357e3fa501947"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_COPPER_normal.tga",
+      "bytes": 786476,
+      "sha256": "739346e2d5aae8ad9daa3c7bb8e199c2ed6c368daff5d858dc7a911de2218568"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_DARK.tga",
+      "bytes": 786476,
+      "sha256": "6ee870751bba31ec9ee4ac918c71274c2c4b6b0743842d8cfb9111a1cbd1d369"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_DARK_normal.tga",
+      "bytes": 786476,
+      "sha256": "4c3c0970dae3531d666647dd851c099cd007a0a1bf1e1205b62026e170f864fa"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_FABRIC.tga",
+      "bytes": 786476,
+      "sha256": "c9fde09f2d888b7043a5e8defb13180936b47152382a3bad2f1c4157ca062fdf"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_FABRIC_O.tga",
+      "bytes": 786476,
+      "sha256": "7e66da712e06fca5feaf6c6c25c7f2d855d314f875dac55d33bbb7c8840eac55"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_FABRIC_O_normal.tga",
+      "bytes": 786476,
+      "sha256": "05f459065fddc79560a1d32b79b5600ca9f6160c9d3888da6b1b634f03cb8299"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_FABRIC_normal.tga",
+      "bytes": 786476,
+      "sha256": "4ea720e674dbd502e3e7384b58f7b0a5d60cd4311c6d517d95112a0d4c30c7b4"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_FLOOR.tga",
+      "bytes": 3145772,
+      "sha256": "ef3f142690be411a26179ee076e4f8b6dfb9806e05784d12ff39dff81531e603"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_FLOOR_normal.tga",
+      "bytes": 3145772,
+      "sha256": "cea4b031402b562d858b98e8adbe68954de2b229465b0df9cdd360e5f7cf3e43"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_GRATE.tga",
+      "bytes": 786476,
+      "sha256": "9149a5de8203f66f572dc01bc55bdd2712cbc59ce73d497e53e4962f042c3daa"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_GRATE_normal.tga",
+      "bytes": 786476,
+      "sha256": "562dfb6dbeef869ac31dd8e9171a9f9bed06ec779c6a09c400b96ba2142bc167"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_LAMP.tga",
+      "bytes": 786476,
+      "sha256": "0a7b4883ca964a4df51e6c11e1694f75960bceaa1f467dc3515d97734cfeb6d7"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_LAMP_normal.tga",
+      "bytes": 786476,
+      "sha256": "e3a618fbd86286fb35d35b4311477adef6d737184a4a3fb64035dc18c958f079"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_PLASTER.tga",
+      "bytes": 3145772,
+      "sha256": "91b754c069180ee572ad791efbabefcf89eb59d12986839c88f7f2c5e6a814eb"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_PLASTER_normal.tga",
+      "bytes": 3145772,
+      "sha256": "29bd90b280cb1ad007480d33ea731ccf013289f6dc3c73b15da49c6081f0571e"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_ROCK.tga",
+      "bytes": 3145772,
+      "sha256": "508418077cd14aa722755fddc5c3cb128084172cf05c25f490e9a332d898303f"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_ROCK_normal.tga",
+      "bytes": 3145772,
+      "sha256": "a60b7aed11a7d0b3081ed38abc04c2bf40d53f952c41ac3691d7ca1954bb3f93"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SAND.tga",
+      "bytes": 3145772,
+      "sha256": "2d8b099543548468bf77d1a11897f751587d55c5d80ce3253b0e50e4a97d5034"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SAND_normal.tga",
+      "bytes": 3145772,
+      "sha256": "23d052ce65fd4ab24c3b1861ee311f274f3ad3ab0f02f26e6e566f8c78886536"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SERVICE.tga",
+      "bytes": 786476,
+      "sha256": "06ce2da919bad1325c9f0d73be641be5ca296bb7f02d9af3fd5c07a2bbf70e49"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SERVICE_normal.tga",
+      "bytes": 786476,
+      "sha256": "5f2af40d49603b9eed06bc6a944b0514fae45c8cb7739cff3b65b708966c9ab5"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SIGN_EXIT.tga",
+      "bytes": 98348,
+      "sha256": "586f023248e0205a1e036a9d08f99c6e1eb59a77393be87098d8a0eda62afeb4"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SIGN_EXIT_normal.tga",
+      "bytes": 98348,
+      "sha256": "c13a68bec81f5d0e4d782d5ed5015e8a7c9f9dfc127d8d732aa1a4e9783c1d14"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SIGN_SHADE.tga",
+      "bytes": 98348,
+      "sha256": "ac0e71ea8ec06ec0aaa8f265a3b6d810713b7e9be24e3ce180aacc8c464f88ee"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SIGN_SHADE_normal.tga",
+      "bytes": 98348,
+      "sha256": "c13a68bec81f5d0e4d782d5ed5015e8a7c9f9dfc127d8d732aa1a4e9783c1d14"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SIGN_STATION.tga",
+      "bytes": 98348,
+      "sha256": "0b64b4f7204697b0aec5c62c34d896225b445bc2241a64154a477f7d8d338e6f"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SIGN_STATION_normal.tga",
+      "bytes": 98348,
+      "sha256": "c13a68bec81f5d0e4d782d5ed5015e8a7c9f9dfc127d8d732aa1a4e9783c1d14"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SIGN_WATER.tga",
+      "bytes": 98348,
+      "sha256": "9f9170116ca6acd8d3386d74fe766307d9f6b879d216d169d9ff4c39b719c2a4"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_SIGN_WATER_normal.tga",
+      "bytes": 98348,
+      "sha256": "c13a68bec81f5d0e4d782d5ed5015e8a7c9f9dfc127d8d732aa1a4e9783c1d14"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_TRIM.tga",
+      "bytes": 786476,
+      "sha256": "a9d25a81e68e0f6ab8ece8e62cc65c4ace1223dac68e0ec6d871255a24be5ab6"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/AR_TRIM_normal.tga",
+      "bytes": 786476,
+      "sha256": "6daeeae79d319ff1c78eed9b6c897bf8f41b0f1058475d4b2ae06ddc4496c1a3"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/SKY.tga",
+      "bytes": 196652,
+      "sha256": "465815b5bcf889756c2b9070dbad9c8578e9fa5837b2ea3dde1fd0a27054ef2c"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/materials/SKY_normal.tga",
+      "bytes": 196652,
+      "sha256": "bbd10b8bc42b128498932786fed96cc4598a27542670478530fc7ef2777e5cff"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/sky/arrakisbk.tga",
+      "bytes": 786476,
+      "sha256": "ddc9e4377498a3d27d4c1eff1d8493d51638b5c308bd59a70599bdd3b61e2f88"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/sky/arrakisdn.tga",
+      "bytes": 786476,
+      "sha256": "ea65ad00c522ce4c4876ebfbcb0b15b18ce0e24334dd4baa41441152b0f3c1ee"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/sky/arrakisft.tga",
+      "bytes": 786476,
+      "sha256": "9a19d78852993818a866609713deec1a21ef44711265435774a46707878dd375"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/sky/arrakislf.tga",
+      "bytes": 786476,
+      "sha256": "278ecdb173306f58b11b0ae4210f1863b8b2d0cde496a4aab7209437848ee894"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/sky/arrakisrt.tga",
+      "bytes": 786476,
+      "sha256": "5f6b91fb282e441b6318eeb630ec9a37abb475f4ff853e0b64e21846b8f562ed"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/sky/arrakisup.tga",
+      "bytes": 786476,
+      "sha256": "4a4a1867ddd3b0b986ef6039c6d52ffa03b27014cb4a21ab84226bbb02582046"
+    },
+    {
+      "path": "xash/atrium/materials/AT_BRASS.tga",
+      "bytes": 672593,
+      "sha256": "961df20b5b040e2519b0646f671c0fb205151377b8dabffda6453898daa2af9b"
+    },
+    {
+      "path": "xash/atrium/materials/AT_BRASS_normal.tga",
+      "bytes": 707160,
+      "sha256": "87e49fc3e317e69b4e3433755d53da47f852e2a62c196d3b63b44a3d401d04b9"
+    },
+    {
+      "path": "xash/atrium/materials/AT_COOL.tga",
+      "bytes": 8236,
+      "sha256": "a77e62cc6fb2879848dafb5bc71c744ebf8a751bdd7a878b66b5f55054411ffe"
+    },
+    {
+      "path": "xash/atrium/materials/AT_COOL_luma.tga",
+      "bytes": 8236,
+      "sha256": "a77e62cc6fb2879848dafb5bc71c744ebf8a751bdd7a878b66b5f55054411ffe"
+    },
+    {
+      "path": "xash/atrium/materials/AT_COOL_normal.tga",
+      "bytes": 110881,
+      "sha256": "6929049339ade72c41e95d034ee8512e8ecd43287aad206d41b1b5cde0381eeb"
+    },
+    {
+      "path": "xash/atrium/materials/AT_FABRIC.tga",
+      "bytes": 638543,
+      "sha256": "3c9af9b2561ae4a3f36350fb64a1f68fb10f28a807c9e60cce3e86b91f52b8ed"
+    },
+    {
+      "path": "xash/atrium/materials/AT_FABRIC_normal.tga",
+      "bytes": 788524,
+      "sha256": "cadd669034ed6d73665bc4aecafe09ca8a1d14982c2d336121ad41d19ee0b8fd"
+    },
+    {
+      "path": "xash/atrium/materials/AT_FLOOR.tga",
+      "bytes": 780771,
+      "sha256": "d0574e432c45e3ac9a062212a92f7008f6cd6775f4f5b71605b022565d78b9a9"
+    },
+    {
+      "path": "xash/atrium/materials/AT_FLOOR_normal.tga",
+      "bytes": 730532,
+      "sha256": "c1e6629452aae37b840c0758eefa031a5c6706606a6c388ca6003619be73c186"
+    },
+    {
+      "path": "xash/atrium/materials/AT_GLASS.tga",
+      "bytes": 459495,
+      "sha256": "d5f6aaade9348cc7ba2de80a401aed8e5f5057e04d665fa3e8b4e011da082fc9"
+    },
+    {
+      "path": "xash/atrium/materials/AT_GLASS_normal.tga",
+      "bytes": 110881,
+      "sha256": "6929049339ade72c41e95d034ee8512e8ecd43287aad206d41b1b5cde0381eeb"
+    },
+    {
+      "path": "xash/atrium/materials/AT_LIGHT.tga",
+      "bytes": 8236,
+      "sha256": "7d79ea40c41156f373a7457a0dd18b65ccacd76490fc0c08e75573d7be56584d"
+    },
+    {
+      "path": "xash/atrium/materials/AT_LIGHT_luma.tga",
+      "bytes": 8236,
+      "sha256": "7d79ea40c41156f373a7457a0dd18b65ccacd76490fc0c08e75573d7be56584d"
+    },
+    {
+      "path": "xash/atrium/materials/AT_LIGHT_normal.tga",
+      "bytes": 14284,
+      "sha256": "585586b023ba030e049410a2cbc4228bf729b29422aa9c55ddc45edb539bca01"
+    },
+    {
+      "path": "xash/atrium/materials/AT_PAINT.tga",
+      "bytes": 766094,
+      "sha256": "e6365171c8381ef75f9368c9f783bfe6010071e35813e8ed0c254cc6245a636f"
+    },
+    {
+      "path": "xash/atrium/materials/AT_PAINT_normal.tga",
+      "bytes": 707160,
+      "sha256": "87e49fc3e317e69b4e3433755d53da47f852e2a62c196d3b63b44a3d401d04b9"
+    },
+    {
+      "path": "xash/atrium/materials/AT_RAIL.tga",
+      "bytes": 775752,
+      "sha256": "7f0bc42991062cff8a817c7bcf1e3156e14fb1884dd201584f82208af6a517e1"
+    },
+    {
+      "path": "xash/atrium/materials/AT_RAIL_normal.tga",
+      "bytes": 722243,
+      "sha256": "ac1fd9feecff9d1dd7f07a3e19eb66be28c95e7e26e7b68eb1e116d5b4de79a2"
+    },
+    {
+      "path": "xash/atrium/materials/AT_STEEL.tga",
+      "bytes": 3082593,
+      "sha256": "0217e4ea33a82a9c75ca94ebf276f4f793d900366b89c5c00a35496bb49973f4"
+    },
+    {
+      "path": "xash/atrium/materials/AT_STEEL_normal.tga",
+      "bytes": 1341619,
+      "sha256": "d2c277b60f9fb46679799832482ae2a202edf536d93334892049e82e1fa09c50"
+    },
+    {
+      "path": "xash/atrium/materials/AT_STONE.tga",
+      "bytes": 3102941,
+      "sha256": "8883b8745bc7262d7ad1230a4c4e0281239b928b2dab2f3f4a29dc839e96fe3f"
+    },
+    {
+      "path": "xash/atrium/materials/AT_STONE_normal.tga",
+      "bytes": 1636789,
+      "sha256": "bffd514546b477eef213f18f16a74ead8519b39fc84bcab90c3ba17b11e53225"
+    },
+    {
+      "path": "xash/lab/materials/LAB_CLOTH.tga",
+      "bytes": 786476,
+      "sha256": "15f4a82cceb39be61d0a298af79b97e3bc81ff8fbd35ad6c4b9c59d8d4a7c24b"
+    },
+    {
+      "path": "xash/lab/materials/LAB_CLOTH_normal.tga",
+      "bytes": 786476,
+      "sha256": "ac6b85070335e754818a763109c2f855f5f5099f450621856d306e564322dd53"
+    },
+    {
+      "path": "xash/lab/materials/LAB_CONCRETE.tga",
+      "bytes": 786476,
+      "sha256": "b237b9f780537e5bac413d4cbd0683fea02380d181707dc3b77ed3d9edeb643a"
+    },
+    {
+      "path": "xash/lab/materials/LAB_CONCRETE_normal.tga",
+      "bytes": 786476,
+      "sha256": "d5c1fdce9e31d6a5078ddb39f981d7e630cabd5d142435582afdcdf797e20db6"
+    },
+    {
+      "path": "xash/lab/materials/LAB_GLASS.tga",
+      "bytes": 786476,
+      "sha256": "18c98d7df61166f9e62da02769f8f227f1a8f99014e40cfd677bb2dd487b889b"
+    },
+    {
+      "path": "xash/lab/materials/LAB_GLASS_normal.tga",
+      "bytes": 786476,
+      "sha256": "ab6cb207f8f886accba9b273888b9a07fb1619334cef629f341fbf626546b46c"
+    },
+    {
+      "path": "xash/lab/materials/LAB_METAL.tga",
+      "bytes": 786476,
+      "sha256": "b3664bd560142ad7aa0975f557d903d3279507148cfefd5d570a76630498071e"
+    },
+    {
+      "path": "xash/lab/materials/LAB_METAL_normal.tga",
+      "bytes": 786476,
+      "sha256": "f7629db4e447c14cf91110ad2208bbfe183bd5e1bf7be0fbe8b563035e3c2217"
+    },
+    {
+      "path": "xash/lab/materials/LAB_PAINT.tga",
+      "bytes": 786476,
+      "sha256": "38a250f4a126a36cdd205a163df106052c36e9fc249a99947ce62eb18fed0936"
+    },
+    {
+      "path": "xash/lab/materials/LAB_PAINT_normal.tga",
+      "bytes": 786476,
+      "sha256": "108f0e8b76fd72c9563d89b13da9729e980d0456537b42ba01bc7dda94a4b913"
+    },
+    {
+      "path": "xash/lab/materials/LAB_SIGNAL.tga",
+      "bytes": 786476,
+      "sha256": "309da5fb9860b9ef873e2c4cd78a11d3114481bb22568cad876715f75ffad505"
+    },
+    {
+      "path": "xash/lab/materials/LAB_SIGNAL_luma.tga",
+      "bytes": 786476,
+      "sha256": "7eb917ef33becbde19e7045ef090187aa35b96cacccd3a4c2c5ef9a59e6c9dac"
+    },
+    {
+      "path": "xash/lab/materials/LAB_SIGNAL_normal.tga",
+      "bytes": 786476,
+      "sha256": "616893ac56045e9a31231b72bf895b3446095887054577f749f3b53da77256e6"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+// R19 actual normal route gate. This is static QA source, run only with
+// exclusive renderer permission. No debug flags, no camera setter, no save
+// injection, no story-state writes. All locomotion through native key input.
+// HIVE_MODE=art-base/art-candidate uses 1280x720 matched views;
+// HIVE_MODE=full uses 720x480 efficient public-records legal quest proof.
+import assert from 'node:assert/strict';
+import {shiftState} from './view/shift-vii-domain.mjs';
+import {chromium} from '/opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright/index.mjs';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+const mode=process.env.HIVE_MODE||'full';assert(['full','art-base','art-candidate'].includes(mode));
+const isArt=mode!=='full',isCandidate=mode!=='art-base',base=process.env.HIVE_SOLO_URL,out=process.env.HIVE_ARRIVAL_ARTIFACTS;
+const slice=isArt?(process.env.HIVE_ART_SLICE||'all'):'all';assert(['all','lower','upper'].includes(slice));const stationCount=slice==='all'?4:2;
+assert(base&&out&&process.env.HIVE_HALL_BSP&&process.env.HIVE_RUNTIME_FILE&&process.env.CHROMIUM_PATH);
+const sha=async f=>createHash('sha256').update(await readFile(f)).digest('hex');
+const bspSha=await sha(process.env.HIVE_HALL_BSP),runtimeSha=await sha(process.env.HIVE_RUNTIME_FILE);
+const stage=isCandidate?JSON.parse(await readFile(process.env.R19_STAGE_PROOF,'utf8')):null;
+if(stage){assert.equal(stage.bsp,bspSha);assert.equal(stage.runtime,runtimeSha);assert(Object.keys(stage.changed).filter(x=>x.startsWith('xash/shift/records-kit/')).length===4);assert(Object.keys(stage.changed).filter(x=>/^xash\/shift\/materials\/R19_/.test(x)).length===20);}
+const expected=stage?stage.changed:{'xash/shift/hive_shift_vii_art.bsp':bspSha,'xash/runtime/hive.js':runtimeSha};
+const rootRefs=mode==='art-candidate'?JSON.parse(await readFile(process.env.HIVE_REFERENCE,'utf8')):null;
+if(rootRefs)assert(rootRefs.length===stationCount);
+await mkdir(out,{recursive:true});
+const b=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']});
+const p=await b.newPage({viewport:{width:720,height:480}}),errors=[],external=[],stations=[],nativeMotion=[],nativeRequests=[],requestWork=[],responses=[],scenes=[];
+let sockets=0;const started=Date.now();
+p.on('pageerror',e=>errors.push(e.message));p.on('websocket',()=>sockets++);
+await p.route('**/*',r=>{const url=r.request().url();if(new URL(url).origin===new URL(base).origin)return r.continue();external.push(url);return r.abort();});
+p.on('response',r=>{const path=new URL(r.url()).pathname.replace(/^\//,'');if(Object.hasOwn(expected,path)||/^xash\/shift\/hero\/(?:manifest\.json|shift_hero_(?:archive|clerk)\.mdl)$/.test(path)||/^xash\/shift\/cast\/manifest\.json$/.test(path)){requestWork.push(r.body().then(data=>nativeRequests.push({path,status:r.status(),bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')})));}});
+const pose=()=>p.evaluate(()=>document.body.dataset.nativePose.split(',').map(Number));
+const saveNow=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('hive.shift-vii.lab.v1')));
+const shot=n=>p.screenshot({path:out+'/'+n+'.png',timeout:60000});
+const snapshot=()=>p.evaluate(()=>JSON.parse(document.body.dataset.shiftNpcSnapshot||'[]'));
+async function writeProgress(){await writeFile(out+'/stations.json',JSON.stringify(stations,null,2));await writeFile(out+'/motion-progress.json',JSON.stringify(nativeMotion,null,2));}
+async function grab(){
+ const state=await p.evaluate(()=>({locked:document.pointerLockElement===document.querySelector('canvas'),dialog:document.querySelector('.shift-action-dialog')?.open,title:document.querySelector('.shift-action-dialog .arrival-dialog-title')?.textContent}));
+ if(state.dialog&&state.title==='Пауза'){await p.locator('.shift-action-dialog').getByRole('button',{name:'Закрыть',exact:true}).click({timeout:10000});await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:10000});}
+ else if(state.dialog)throw Error('Unexpected modal '+state.title);else if(state.locked)return;
+ await p.locator('.fps-capture').click();await p.waitForFunction(()=>document.pointerLockElement===document.querySelector('canvas'),{},{timeout:15000});
+}
+async function walk(x,z,tol=12,approachActor=null,maxSteps=90){
+ await grab();const xx=x*36,yy=-z*36;
+ for(let i=0;i<maxSteps;i++){if(i%4===0)await grab();const [px,py,pz,_,yaw]=await pose(),dx=xx-px,dy=yy-py;if(Math.hypot(dx,dy)<tol)return;
+  if(approachActor){const actor=(await snapshot()).find(a=>a.id===approachActor);if(actor&&Math.abs(pz/36-1-actor.y)<.55&&Math.hypot(px/36-actor.x,-py/36-actor.z)<=2.2)return;}
+  const a=yaw*Math.PI/180,fore=dx*Math.cos(a)+dy*Math.sin(a),right=dx*Math.sin(a)-dy*Math.cos(a),keys=[];
+  if(Math.abs(fore)>tol*.45)keys.push(fore>0?'w':'s');if(Math.abs(right)>tol*.45)keys.push(right>0?'d':'a');
+  for(const key of keys)await p.keyboard.down(key);try{await p.waitForTimeout(Math.min(460,Math.max(65,Math.hypot(dx,dy)*1.6)));}finally{for(const key of keys)await p.keyboard.up(key);}await p.waitForTimeout(130);
+  if(i%20===19)console.log('native walk',i,await pose(),{x,z});
+ }throw Error('Blocked native route '+JSON.stringify({x,z,actual:await pose()}));
+}
+async function faceYaw(desired){
+ for(let i=0;i<24;i++){const q=await pose(),delta=((desired-q[4]+540)%360)-180;if(Math.abs(delta)<12)return;
+  const key=delta>0?'ArrowLeft':'ArrowRight';await p.keyboard.press(key,{delay:Math.abs(delta)<20?6:Math.min(100,Math.abs(delta))});await p.waitForTimeout(200);}
+ throw Error('native yaw match failed '+JSON.stringify({desired,pose:await pose()}));
+}
+async function face(x,z){const q=await pose();return faceYaw(Math.atan2(-z*36-q[1],x*36-q[0])*180/Math.PI);}
+async function crossOpening(x,z,toX){
+ await walk(x,z,10);const dir=toX>x?1:-1;let stagnant=0;
+ for(let i=0;i<60;i++){if(i%5===0)await grab();const before=await pose();if(dir*(before[0]/36-toX)>=-.35){await p.waitForTimeout(120);nativeMotion.push({kind:'actual-opening',x,z,toX,pose:await pose()});return;}
+  const dx=dir*Math.min(65,Math.abs((toX+dir*.55)*36-before[0])),dy=-z*36-before[1],a=before[4]*Math.PI/180,advance=Math.abs(dy)>18?0:dx,fore=advance*Math.cos(a)+dy*Math.sin(a),right=advance*Math.sin(a)-dy*Math.cos(a),keys=[];
+  if(Math.abs(fore)>4)keys.push(fore>0?'w':'s');if(Math.abs(right)>4)keys.push(right>0?'d':'a');for(const key of keys)await p.keyboard.down(key);
+  try{await p.waitForTimeout(Math.min(250,Math.max(75,Math.hypot(advance,dy)*3)));}finally{for(const key of keys)await p.keyboard.up(key);}
+  await p.waitForTimeout(100);const after=await pose();stagnant=Math.hypot(after[0]-before[0],after[1]-before[1])<2?stagnant+1:0;if(i%5===0)console.log('native opening',i,after,stagnant);if(stagnant>7)break;
+ }throw Error('blocked actual opening '+JSON.stringify({x,z,toX,pose:await pose()}));
+}
+async function station(label,x,z,tx,tz,deck){
+ const ref=rootRefs?.find(a=>a.label===label);if(rootRefs)assert(ref,label);
+ if(ref){await walk(ref.pose[0]/36,-ref.pose[1]/36,10);await faceYaw(ref.pose[4]);}
+ else {await walk(x,z,10);await face(tx,tz);}
+ await p.waitForTimeout(220);const oldView=p.viewportSize(),preResizePose=await pose();if(isArt){await p.setViewportSize({width:1280,height:720});await p.waitForTimeout(400);}
+ const q=await pose(),raw=await saveNow();if(isArt)assert(Math.hypot(q[0]-preResizePose[0],q[1]-preResizePose[1],q[2]-preResizePose[2])<3,'viewport change moved player');assert(Math.abs(q[2]-(deck*36+36))<14,'wrong deck '+label+' '+q[2]);
+ const delta=ref?{positionU:Math.hypot(q[0]-ref.pose[0],q[1]-ref.pose[1],q[2]-ref.pose[2]),yawDeg:Math.abs(((q[4]-ref.pose[4]+540)%360)-180),pitchDeg:Math.abs(q[3]-ref.pose[3])}:null;
+ if(ref)assert(delta.positionU<12.5&&delta.yawDeg<15&&delta.pitchDeg<2,JSON.stringify({label,delta,q,ref}));
+ if(isArt)assert((raw?.history?.length??0)===0);
+ await shot(label);if(isArt){assert.deepEqual(p.viewportSize(),{width:1280,height:720});await p.setViewportSize(oldView);await p.waitForTimeout(160);}stations.push({label,pose:q,lookAt:[tx,tz],events:raw?.history?.length??0,gameTime:Number(await p.locator('body').getAttribute('data-shift-npc-time')),delta,lookSource:'ordinary eye-level native keyboard only'});await writeProgress();console.log('actual station',label,q);
+}
+async function jumpCrouch(label){
+ await grab();const prior=await saveNow(),ground=await pose(),jump=[];
+ await p.keyboard.down('Space');try{for(let i=0;i<8;i++){await p.waitForTimeout(95);jump.push(await pose());}}finally{await p.keyboard.up('Space');}
+ await p.waitForTimeout(1250);const landed=await pose();assert(Math.max(...jump.map(q=>q[2]))>ground[2]+10&&Math.abs(landed[2]-ground[2])<3);
+ await p.keyboard.down('ControlLeft');try{await p.waitForTimeout(1350);}finally{const duck=await pose();await p.keyboard.up('ControlLeft');await p.waitForTimeout(1350);const rise=await pose();assert(duck[5]<ground[5]-8&&Math.abs(rise[5]-ground[5])<3);assert.deepEqual(await saveNow(),prior);nativeMotion.push({kind:label,ground,jump,landed,duck,rise});await writeProgress();}
+}
+async function approachClerk(){
+ const id='clerk',find=()=>p.evaluate(()=>document.body.dataset.shiftTarget==='clerk');
+ for(let i=0;i<10;i++){await grab();if(await find())return;const a=(await snapshot()).find(x=>x.id===id);assert(a);const q=await pose(),rad=q[4]*Math.PI/180,d=[1.35,1.7,1.15][i%3],x=a.x-Math.cos(rad)*d,z=a.z+Math.sin(rad)*d;
+  try{await walk(x,z,12,null,24);}catch(e){console.log('actual clerk reapproach blocked',String(e));}
+  if(await find())return;const now=(await snapshot()).find(a=>a.id===id);assert(now);if(i>=2){try{await face(now.x,now.z);}catch{}}
+  try{await p.waitForFunction(()=>document.body.dataset.shiftTarget==='clerk',{},{timeout:2000});return;}catch{}
+ }throw Error('Cannot approach actual moving clerk');
+}
+async function clerk(action){
+ const before=await saveNow(),btn=p.locator('[data-shift-action="'+action+'"]');let opened=false;
+ for(let i=0;i<6&&!opened;i++){await approachClerk();await p.keyboard.press('e',{delay:70});try{await btn.waitFor({timeout:8000});opened=true;}catch{if(await p.locator('.shift-action-dialog').evaluate(n=>n.open))throw Error('Wrong actual clerk dialogue');}}
+ assert(opened);await shot('dialogue-clerk-'+action);await btn.click();await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open&&document.body.dataset.shiftDialogueFocus==='false',{},{timeout:10000});await verifyEvent('clerk',action,before);
+}
+async function openTarget(id,action){
+ await grab();await p.waitForFunction(id=>document.body.dataset.shiftTarget===id,id,{timeout:10000});
+ for(let i=0;i<4;i++){await p.keyboard.press('e',{delay:70});if(await p.locator('.shift-action-dialog').evaluate(n=>n.open))break;await p.waitForTimeout(120);}
+ await p.locator('[data-shift-action="'+action+'"]').click({timeout:8000});
+}
+async function verifyEvent(id,action,before){
+ const prior=before?.history??[],now=await saveNow();assert.deepEqual(now.history.slice(0,prior.length),prior);
+ assert.equal(now.history.length,prior.length+1);const last=now.history.at(-1);assert.equal(last.target,id);assert.equal(last.action,action);assert(last.observation&&last.observation.player,'native observation absent');shiftState(now);console.log('actual event',id,action,now.history.length);
+ await writeFile(out+'/ledger-progress.json',JSON.stringify(now,null,2));return now;
+}
+async function simple(id,action){const before=await saveNow();await openTarget(id,action);await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:8000});return verifyEvent(id,action,before);}
+async function objectAction(id,action,steps){
+ const before=await saveNow();await openTarget(id,action);await shot(action+'-object');
+ for(const [verb,field] of steps)await p.locator('[data-object-verb="'+verb+'"][data-object-field="'+field+'"]').click();
+ await p.waitForFunction(()=>!document.querySelector('.shift-action-dialog')?.open,{},{timeout:8000});return verifyEvent(id,action,before);
+}
+async function scene(kind){
+ await p.waitForFunction(kind=>document.body.dataset.shiftSceneId==='shift-consequence-'+kind&&['playing','complete'].includes(document.body.dataset.shiftSceneState),kind,{timeout:18000});
+ const before=await pose(),save=await saveNow();await p.waitForFunction(kind=>document.body.dataset.shiftSceneId==='shift-consequence-'+kind&&document.body.dataset.shiftSceneState==='complete',kind,{timeout:25000});const after=await pose();assert(Math.hypot(...before.slice(0,3).map((v,i)=>v-after[i]))<2);assert.deepEqual(await saveNow(),save);scenes.push({kind,before,after,events:save.history.length});
+}
+// V59 baseline at full-resolution software exposed a real test guidance flaw:
+// coarse yaw 99.52 instead of 90 + held W walked along the lower side wall
+// (x=-631.97, h36) three times. This is a feedback-only native centerline
+// controller at 720×480 movement; no direct pose/angle changes, no jumping
+// around the stair. Native actual target x=-540, old stair clear ~[-574,-498].
+async function stairPulse(dx,dy,yaw){
+ const a=yaw*Math.PI/180,fore=dx*Math.cos(a)+dy*Math.sin(a),right=dx*Math.sin(a)-dy*Math.cos(a);
+ const keys=[];if(Math.abs(fore)>3)keys.push({key:fore>0?'w':'s',amount:Math.abs(fore)});
+ if(Math.abs(right)>3)keys.push({key:right>0?'d':'a',amount:Math.abs(right)});
+ if(!keys.length)return;keys.sort((q,w)=>q.amount-w.amount);
+ const max=keys.at(-1).amount,total=Math.min(220,Math.max(75,max*5.0));
+ for(const k of keys)await p.keyboard.down(k.key);
+ try{
+  let last=0;for(const k of keys){const t=Math.min(total,Math.max(30,total*k.amount/max));await p.waitForTimeout(Math.max(0,t-last));await p.keyboard.up(k.key);last=t;}
+ }finally{for(const k of keys)await p.keyboard.up(k.key);}
+ await p.waitForTimeout(130);
+}
+async function followStair(direction){
+ const start=await pose(),samples=[start];let stagnant=0;const targetY=direction>0?-5:-324;
+ for(let i=0;i<100;i++){
+  if(i%5===0)await grab();const q=await pose();const dx0=-540-q[0],dy0=targetY-q[1];
+  if(direction>0&&q[2]>125&&q[1]>-22&&Math.abs(dx0)<26){nativeMotion.push({kind:'actual-supported-archive-stair-up',samples});await writeProgress();return;}
+  if(direction<0&&q[2]<50&&q[1]<-300&&Math.abs(dx0)<26){nativeMotion.push({kind:'actual-supported-archive-stair-down',samples});await writeProgress();return;}
+  assert(q[0]>-581&&q[0]<-499,'native stair centerline exceeded '+JSON.stringify(q));
+  // Small yaw errors are corrected every pulse rather than accumulating.
+  // Recenter independently if drift is significant, advance only while
+  // centered. Direction +Y climbs, -Y descends. Crouch/jump tested elsewhere.
+  const dx=Math.max(-24,Math.min(24,dx0)),dy=Math.abs(dx0)>13?0:Math.max(-28,Math.min(28,dy0));
+  const pushY=Math.abs(dy)<5&&Math.abs(dx0)<12?direction*18:dy;
+  await stairPulse(Math.abs(dx0)<5?0:dx,pushY,q[4]);const after=await pose();samples.push(after);
+  if(i%4===0){console.log('real native stair feedback',direction,i,after);nativeMotion.push({kind:'stair-feedback-progress',direction,pose:after});await writeProgress();}
+  stagnant=Math.hypot(after[0]-q[0],after[1]-q[1],after[2]-q[2])<1?stagnant+1:0;
+  if(stagnant>9)throw Error('native stair feedback stalled '+JSON.stringify({direction,after}));
+  if(direction>0&&after[1]>-160&&after[2]<50)throw Error('native stair below supported deck '+JSON.stringify(after));
+ }
+ throw Error('bounded native stair feedback horizon '+JSON.stringify({direction,last:samples.at(-1)}));
+}
+async function ascend(){
+ await walk(-15,9,7);await p.waitForTimeout(250);await faceYaw(90);assert(Math.abs((await pose())[0]+540)<18);
+ await followStair(1);
+ await walk(-15,.2,10);assert((await pose())[2]>125);
+ await walk(-13.6,.2,8);assert((await pose())[2]>125);
+ await walk(-12,.3,12);assert((await pose())[2]>125);
+}
+async function descend(){
+ await grab();await walk(-13.6,.2,8);assert((await pose())[2]>125);
+ await walk(-15,.9,10);assert((await pose())[2]>125);await faceYaw(270);
+ await followStair(-1);assert((await pose())[2]<50);
+}
+async function goLeft(){await walk(0,9);await walk(-3.8,9);await crossOpening(-3.8,9,-8.8);await walk(-10.3,9);}
+async function artLower(){await walk(-15,9,8);await walk(-14,11,10);await station('01-records-approach',-13.6,13.1,-17.875,13.05,0);await walk(-14,11,10);await walk(-15,9,8);await station('02-stair-wayfinding',-15,9,-17.875,6.78,0);}
+async function artUpper(){
+ await station('03-upper-rack-wall',-12,.3,-12.5,-7.05,3);
+ await walk(-13.6,.2,8);assert((await pose())[2]>125);
+ await station('04-upper-archive-side',-13.6,.2,-16.89,-4.8,3);
+ await walk(-12,.3,10);assert((await pose())[2]>125);
+}
+async function receipts(){
+ await Promise.all(requestWork);for(const [path,h] of Object.entries(expected))assert(nativeRequests.some(r=>r.path===path&&r.sha256===h&&r.status===200),'missing exact HTTP receipt '+path);
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.equal(sockets,0);
+}
+try{
+ await p.goto(base);await p.getByRole('link',{name:'Начать смену VII',exact:true}).click();
+ assert(!new URL(p.url()).searchParams.has('debug')&&!new URL(p.url()).searchParams.has('npcProbe'));await shot('normal-start-screen');
+ // Read-only native log history, before start. No native pose/state writes.
+ await p.evaluate(()=>{window.__r19NativeAcks=[];const log=document.querySelector('#log');const scan=()=>{for(const l of log.textContent.split('\n'))if(/HIVE_ACTOR_LOADED models\/hive\//.test(l)&&!window.__r19NativeAcks.includes(l))window.__r19NativeAcks.push(l);};scan();new MutationObserver(scan).observe(log,{subtree:true,childList:true,characterData:true});});
+ await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftNpcSnapshot,{},{timeout:180000});const initialLoadMs=Date.now()-started;
+ assert.equal(await p.locator('body').getAttribute('data-hive-map'),'hive_shift_vii_art');
+ if(isCandidate)await p.waitForFunction(()=>document.body.dataset.shiftR19RecordsCount==='3'&&['approach','stair','rackwall'].every(n=>window.__r19NativeAcks.some(l=>l.includes('HIVE_ACTOR_LOADED models/hive/hive_r19_records_'+n+'.mdl'))),{},{timeout:30000});
+ await grab();await shot('normal-first-person-spawn');
+ if(isArt){
+  await goLeft();if(slice!=='upper')await artLower();if(slice!=='lower'){await ascend();await artUpper();}await receipts();assert(stations.length===stationCount&&stations.every(s=>s.events===0&&s.pose[6]===1));
+  await writeFile(out+'/audit.json',JSON.stringify({status:'actual-r19-normal-archive-eye-level-art-'+mode,artSlice:slice,locomotionViewport:[720,480],targetScreenshotViewport:[1280,720],initialLoadMs,stations,nativeMotion,nativeRequests,errors,external,sockets,normalUrl:p.url(),nativeMapSha256:bspSha,nativeAcks:await p.evaluate(()=>window.__r19NativeAcks)},null,2));
+ }else{
+  // Exact valid legal alternative: public regulation + native registry +
+  // actual archive independent copy (no arbitrary repeated queue/service route).
+  await walk(0,10);await walk(0,4);await clerk('accept');await goLeft();
+  await walk(-10.3,11.2);await face(-10.3,13);await simple('public-regulation','read-rule');
+  await grab();await walk(-10.3,9);await walk(-10.3,5.5);await face(-10.3,3.8);await objectAction('public-registry','inspect-seal',[['inspect','number'],['flip','back'],['inspect','stamp'],['inspect','correction'],['return','registry']]);
+  await grab();await walk(-10.3,9);await jumpCrouch('native-lower-records-jump-crouch');
+  await artLower();await ascend();await artUpper();
+  // Slot7 and native archive target must exist independent of decorative R19.
+  await p.waitForFunction(()=>window.__r19NativeAcks.some(l=>l.includes('HIVE_ACTOR_LOADED models/hive/shift_hero_archive.mdl')),{},{timeout:15000});
+  await walk(-12,.3,12);assert((await pose())[2]>125);await jumpCrouch('native-upper-records-jump-crouch');await face(-12,-1);await shot('actual-archive-hero-before-copy');
+  const archiveSave=await objectAction('public-archive','archive-copy',[['apply','right'],['take','copy']]);assert.deepEqual(archiveSave.history.map(e=>e.action),['accept','read-rule','inspect-seal','archive-copy']);assert(shiftState(archiveSave).facts.includes('archiveCounterCopy'));
+  await writeFile(out+'/archive-native-save.json',JSON.stringify(archiveSave,null,2));await receipts();
+  await descend();await walk(-10.3,9,12);await crossOpening(-10.3,9,0);await walk(0,4);await clerk('legal');
+  await p.waitForFunction(()=>document.body.dataset.shiftGateNative==='true',{},{timeout:15000});await scene('legal');await grab();await shot('actual-consequence-gate');
+  await walk(-3.2,2);await walk(-3.2,-2);await walk(0,-6);await walk(0,-10);await walk(-4,-13.3);if(await p.locator('body').getAttribute('data-shift-target')!=='ration')await face(-4,-15);await simple('ration','ration');await scene('ration');await p.waitForFunction(()=>document.body.dataset.shiftRationMode==='legal_paid',{},{timeout:15000});await grab();await shot('ration-paid');
+  await walk(0,-23.2);if(await p.locator('body').getAttribute('data-shift-target')!=='exit')await face(0,-25);await simple('exit','exit');await shot('finished');const stored=await saveNow(),state=shiftState(stored);
+  assert(state.finished&&state.decision==='legal');assert.deepEqual(stored.history.map(x=>x.action),['accept','read-rule','inspect-seal','archive-copy','legal','ration','exit']);assert.deepEqual(stored.history.slice(0,4),archiveSave.history);
+  const observedNativeAcks=await p.evaluate(()=>window.__r19NativeAcks);await writeFile(out+'/before-reload.json',JSON.stringify(stored,null,2));
+  await p.reload();await p.locator('#demo').click();await p.waitForFunction(()=>document.body.dataset.shiftStoryReady==='true'&&document.body.dataset.shiftGateNative==='true'&&document.body.dataset.shiftRationMode==='legal_paid'&&document.body.dataset.shiftR19RecordsCount==='3',{},{timeout:180000});
+  const restored=await saveNow();assert.deepEqual(restored,stored);await shot('restored');await receipts();
+  await writeFile(out+'/audit.json',JSON.stringify({status:'actual-r19-normal-public-records-legal-seven-event-archive-jump-crouch-save-exact-restoration',initialLoadMs,elapsedMs:Date.now()-started,stations,nativeMotion,scenes,nativeRequests,observedNativeAcks,archiveSave,save:stored,restored,errors,external,sockets,normalUrl:p.url(),nativeMapSha256:bspSha},null,2));
+ }
+}catch(e){await shot('audit-failure').catch(()=>{});await writeFile(out+'/audit-failure.json',JSON.stringify({error:String(e),mode,stations,nativeMotion,nativeRequests,pose:await pose().catch(()=>null),save:await saveNow().catch(()=>null),errors,external,sockets,log:((await p.locator('#log').textContent().catch(()=>''))||'').slice(-20000)},null,2));throw e;}finally{await b.close();}

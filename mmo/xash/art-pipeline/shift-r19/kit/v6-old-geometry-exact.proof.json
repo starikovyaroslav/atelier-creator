@@ -1,0 +1,109 @@
+{
+  "status": "bounded-v6-cabinet-only-exact-v5-geometry",
+  "groups": [
+    {
+      "group": "records_approach",
+      "previousTriangles": 1844,
+      "previousGeometryNormalsUVMaterialExact": true,
+      "newCabinetTriangles": 1788,
+      "cabinetId": "lower_records_cabinet"
+    },
+    {
+      "group": "records_stair",
+      "previousTriangles": 3264,
+      "previousGeometryNormalsUVMaterialExact": true,
+      "newCabinetTriangles": 2040,
+      "cabinetId": "upper_records_cabinet_A"
+    },
+    {
+      "group": "records_rackwall",
+      "previousTriangles": 1992,
+      "previousGeometryNormalsUVMaterialExact": true,
+      "newCabinetTriangles": 2040,
+      "cabinetId": "upper_records_cabinet_B"
+    }
+  ],
+  "cabinetFootprints": [
+    {
+      "id": "lower_records_cabinet",
+      "slot": 36,
+      "oldWorldMin": [
+        -17.18908332188924,
+        -12.801750002966987,
+        0.15
+      ],
+      "oldWorldMax": [
+        -16.608444436391192,
+        -11.600388876597085,
+        1.3620277616712781
+      ],
+      "newWorldMin": [
+        -17.173999786376953,
+        -12.78499984741211,
+        0.1509999930858612
+      ],
+      "newWorldMax": [
+        -16.624000549316406,
+        -11.616999626159668,
+        1.3339999914169312
+      ],
+      "sourceBaseFace": 18024,
+      "objects": 41,
+      "originalBoundsContainAllVertices": true
+    },
+    {
+      "id": "upper_records_cabinet_A",
+      "slot": 18,
+      "oldWorldMin": [
+        -17.41213886472914,
+        0.7390555699666342,
+        3.0
+      ],
+      "oldWorldMax": [
+        -16.290777768029105,
+        2.460944430033366,
+        5.362916734483507
+      ],
+      "newWorldMin": [
+        -17.312000274658203,
+        0.9950000047683716,
+        3.0199999809265137
+      ],
+      "newWorldMax": [
+        -16.74799919128418,
+        2.3949999809265137,
+        5.303999900817871
+      ],
+      "sourceBaseFace": 15982,
+      "objects": 50,
+      "originalBoundsContainAllVertices": true
+    },
+    {
+      "id": "upper_records_cabinet_B",
+      "slot": 17,
+      "oldWorldMin": [
+        -17.41213886472914,
+        3.939055569966634,
+        3.0
+      ],
+      "oldWorldMax": [
+        -16.290777768029105,
+        5.660944430033366,
+        5.362916734483507
+      ],
+      "newWorldMin": [
+        -17.32200050354004,
+        4.014999866485596,
+        3.0199999809265137
+      ],
+      "newWorldMax": [
+        -16.437999725341797,
+        5.574999809265137,
+        5.303999900817871
+      ],
+      "sourceBaseFace": 8875,
+      "objects": 50,
+      "originalBoundsContainAllVertices": true
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "status": "original-records-palette-and-Cyrillic-graphics-from-pinned-V58-grain",
+  "materials": [
+    {
+      "name": "R19_STONE",
+      "source": "AT_STONE",
+      "sourceSha256": "9702d8b04270da68c48aad72daa33ac884967e9d12e243c39c94056dc66ff600",
+      "median": [
+        65.0,
+        64.0,
+        56.0
+      ],
+      "normalMinZ": 0.9020748321417154,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "0f1e57904197eed38c60eb1f3b3950f7aade610870d076d6a7c1a64e293c850b",
+        "_normal.tga": "98e775f8f1e52d613094adb448d91cf4ffc2b459a36384189e2768a401738d7d",
+        ".miptex": "bf6df11c4c66d0db9cf51b73142dd6f25a102f9dba603f19b057428bdf73de48"
+      }
+    },
+    {
+      "name": "R19_FLOOR",
+      "source": "AT_FLOOR",
+      "sourceSha256": "781be5f456e4c482221a1c7732991fdfc47c7aef3f7a6a83ccfb6f499e055c06",
+      "median": [
+        56.0,
+        56.0,
+        48.0
+      ],
+      "normalMinZ": 0.9009125029789672,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "84999f32d2c3ee5517780029994f82ab665d28f08647def7fd763874ecc2ca40",
+        "_normal.tga": "a7a99989ef8490035594501293a9bf353703be26cbfed498551d53cfbc0c4378",
+        ".miptex": "387ab0d6ff4fa3a6c41dc32f55fc2e7fc0814b17d2e3be3fd542e9a92efe6778"
+      }
+    },
+    {
+      "name": "R19_STEEL",
+      "source": "AT_STEEL",
+      "sourceSha256": "a6c704bd9a11557198d94c0a3cd8feb6881cc346209077b16be170de564d3e47",
+      "median": [
+        56.0,
+        62.0,
+        62.0
+      ],
+      "normalMinZ": 0.938680700454966,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "3b6888071830770b986e32d1245bf81be906ae5141d32818aad416781899bc4e",
+        "_normal.tga": "c4009a6ddd0d06c0af887fc0a455cfc130eda4023184a740069ad9aa9d831255",
+        ".miptex": "bccc7cb3ea33f7987b70733e9f0cb03ec4d25efe3abd7de139355f8ac5ef5cf6"
+      }
+    },
+    {
+      "name": "R19_IRON",
+      "source": "AT_IRON",
+      "sourceSha256": "72380dbbe2ed387a7137275956f321a614967329a54b224abe5dde2763bbda17",
+      "median": [
+        40.0,
+        46.0,
+        46.0
+      ],
+      "normalMinZ": 0.9533841786874948,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "1e72f1c55cd692ad0a09a1e39a0e86bb7d99d51bfcdadd1aef1a79a890486313",
+        "_normal.tga": "546096404f882e4242c038e03fc0ef8e04da13f87d71bc4e559daf08fe1d24e2",
+        ".miptex": "a45765a51898a007d814f628b725f0f37628ef19c672083a39d608c9c6485b3b"
+      }
+    },
+    {
+      "name": "R19_RIB",
+      "source": "AT_RIB",
+      "sourceSha256": "fa6be4f5a43fc820b331cfa0d9af65e100c440025a1f15b8f07b810b5da2740b",
+      "median": [
+        63.0,
+        65.0,
+        57.0
+      ],
+      "normalMinZ": 0.9239860844274106,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "85182cf9411da3e7c4d11b4c003bc0f944149b991e541bddf13d20965cccd65a",
+        "_normal.tga": "73b9cdaf64f1d61dd7794cac993a87eaaacb334baca639237bf730a5064d5830",
+        ".miptex": "ae69338a7f71ccd95f91d78a349c8c5df078865322271ca75a743221e4f682fa"
+      }
+    },
+    {
+      "name": "R19_BRASS",
+      "source": "AT_BRASS",
+      "sourceSha256": "2497ee48e2f5595903264033796f91e728dd6651748145f15c655a05c08157db",
+      "median": [
+        96.0,
+        76.0,
+        48.0
+      ],
+      "normalMinZ": 0.9426104673597686,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "e1e56ae7c9fc19e327825fa1d5605ed898147f7fad61b5a2d3c2bb35edbe92f2",
+        "_normal.tga": "a3c21e2b00b83dde3119f1c922c0fc60645604d9208f800f3b9c32e1d2ce36b4",
+        ".miptex": "d91cc2e2e3cbc893f84b0bc97cc0b2488d4aa15c34644b52d1ec8c28323ef23c"
+      }
+    },
+    {
+      "name": "R19_FOLIO",
+      "source": "AT_ARCHIVE",
+      "sourceSha256": "a5555e90f1ccea5e759a305a0004bd06135298b93e23c8dfbb999ba29d9d378b",
+      "median": [
+        64.0,
+        71.0,
+        64.0
+      ],
+      "normalMinZ": 0.9395575777368478,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "21ce238df3d13ea2532a97fd90acf5632db2b66a61b76d3638556271a8f84521",
+        "_normal.tga": "54fe529e23ed993505e9fa687e02ff839e69bd70df718b0e98ac6c4b72c38c24",
+        ".miptex": "106d003df0e7a03a57fd579c8e7501cef1832b9b49392edc2e09420e3fa69f00"
+      }
+    },
+    {
+      "name": "R19_PAINT",
+      "source": "AT_PAINT",
+      "sourceSha256": "7884d155ec7fe84a8645caecab11ad451089383fcfd5b276627ea4cebc573b95",
+      "median": [
+        91.0,
+        60.0,
+        51.0
+      ],
+      "normalMinZ": 0.9402842619735499,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "68c7add917957e4d59a08e5f0247f53f826d9630eacde74d6f2ad94598481d5c",
+        "_normal.tga": "3152c7d6370ca154831956332598bcc19b8f7bfb2c525403a907b1a2d0e91589",
+        ".miptex": "6b0abca49af30cf6109e09430d991c64d1d51ca763aa6cc6cd0a5a34b95cb90f"
+      }
+    },
+    {
+      "name": "R19_RAIL",
+      "source": "AT_RAIL",
+      "sourceSha256": "0e5234d4e280506dd30bc9aa947ee5ca7c63d4f63b08f09271f2cfa4d8794c79",
+      "median": [
+        57.0,
+        66.0,
+        60.0
+      ],
+      "normalMinZ": 0.9542105115777839,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "f0f6dd5769f25c154db3870f096c8cccfa0378e1366a65c3824c65134963c72f",
+        "_normal.tga": "1f4312d8dec34f6893990e054e7562146461aba5fbccfeaa24fd31a429e0db97",
+        ".miptex": "2d541f76a096955cf08165f765adb2453a338fab8b4b4209e622fcca84a10956"
+      }
+    },
+    {
+      "name": "R19_ARCH",
+      "source": "AT_MEDIEVAL",
+      "sourceSha256": "58b5ce549263d4847c3122319f706ab14efedc23a3cdffd7989c36088cf55b9b",
+      "median": [
+        82.0,
+        72.0,
+        53.0
+      ],
+      "normalMinZ": 0.9345919649142532,
+      "nativeSize": [
+        128,
+        128
+      ],
+      "hdSize": [
+        512,
+        512
+      ],
+      "hashes": {
+        ".tga": "837c914c4de81a358b81a31a9fa67a36118b204937c5cb7979b5efc07987b9ef",
+        "_normal.tga": "f05148f127edd2d81eba1768560ceaf4ec8a3e1a61aefc99371d090107a1c621",
+        ".miptex": "12bd177e5c501c491820fdaed0c600c3959d3ee37b366452db7fdd4a1a43efd0"
+      }
+    }
+  ],
+  "kit": [
+    {
+      "id": "blackened",
+      "source": "AT_IRON",
+      "sourceSha256": "72380dbbe2ed387a7137275956f321a614967329a54b224abe5dde2763bbda17",
+      "albedo": "4f941d925a784d038655c3a5283a28224ca8e7352bd08d54df16601751e453b3",
+      "normal": "a0d49b09743a878d6441bf74ed60b804110986be04fb7b7f6f5e3d6cc7f8b802"
+    },
+    {
+      "id": "antiqued",
+      "source": "AT_BRASS",
+      "sourceSha256": "2497ee48e2f5595903264033796f91e728dd6651748145f15c655a05c08157db",
+      "albedo": "07b8316d42acea616f9a06741262014b8d162c08d7c2cde29c05efd0bddfe84f",
+      "normal": "2815e49f65ec3ab23d441aaf7a9cf3dcca0f2199ffcc102a7e030db670d2f459"
+    },
+    {
+      "id": "burgundy",
+      "source": "AT_PAINT",
+      "sourceSha256": "7884d155ec7fe84a8645caecab11ad451089383fcfd5b276627ea4cebc573b95",
+      "albedo": "588f42543b388305a2f533e8d3defe3b5baecbe038a33a3e6c06e6a0b2a824c4",
+      "normal": "3831d6a5344fb461081398e9058954091253e2ded42ac8fd4aefaf7c7708435f"
+    },
+    {
+      "id": "archiveGreen",
+      "source": "AT_ARCHIVE",
+      "sourceSha256": "a5555e90f1ccea5e759a305a0004bd06135298b93e23c8dfbb999ba29d9d378b",
+      "albedo": "632e5aaeda9f33fe8045ac727e26f99b412959f96af449ae6123226cadd962e7",
+      "normal": "22b1d6157d534ec020f1eb38eefa3978fa5b92bf6c8a1aa276f63a35ecb8aa79"
+    },
+    {
+      "id": "recordsSign",
+      "source": "original graphic + AT_PAINT",
+      "sourceSha256": "7884d155ec7fe84a8645caecab11ad451089383fcfd5b276627ea4cebc573b95",
+      "albedo": "c257ccfe618649cde0d46c5f33813be6f4a8ff6bd47121c6933e49c02501eaeb",
+      "normal": "3831d6a5344fb461081398e9058954091253e2ded42ac8fd4aefaf7c7708435f",
+      "text": [
+        "УЧЁТ",
+        "ПУБЛИЧНЫЙ АРХИВ",
+        "СЕКТОР VII",
+        "СВЕРКА НАРЯДОВ",
+        "ДОПУСК ПО ЗАПИСИ",
+        "АРХИВ  +3 М  →"
+      ]
+    },
+    {
+      "id": "stairsSign",
+      "source": "original graphic + AT_PAINT",
+      "sourceSha256": "7884d155ec7fe84a8645caecab11ad451089383fcfd5b276627ea4cebc573b95",
+      "albedo": "7a0ad03f3392014c5c6d914c92f1bc2705f2ba55e9bbcc5eea4192b43d0af73d",
+      "normal": "3831d6a5344fb461081398e9058954091253e2ded42ac8fd4aefaf7c7708435f",
+      "text": [
+        "АРХИВ",
+        "УРОВЕНЬ +3 М",
+        "КНИГА СМЕНЫ",
+        "ДЕЛА И КОПИИ",
+        "СВЕРКА ЗАПИСЕЙ",
+        "ПРОХОД  ↑"
+      ]
+    },
+    {
+      "id": "archiveSeal",
+      "source": "original graphic + AT_PAINT",
+      "sourceSha256": "7884d155ec7fe84a8645caecab11ad451089383fcfd5b276627ea4cebc573b95",
+      "albedo": "04811d52db904366af9bf9a6bdf1dd82197b82c882ac084f5ae23a4bad6c518c",
+      "normal": "3831d6a5344fb461081398e9058954091253e2ded42ac8fd4aefaf7c7708435f",
+      "text": [
+        "VII",
+        "ПУБЛИЧНАЯ ОПИСЬ",
+        "ОПИСЬ  •  НАРЯДЫ",
+        "ХРАНИТЬ В ПОРЯДКЕ",
+        "ПРОВЕРЕНО ПЕЧАТЬЮ",
+        "УЧЁТ НЕ ПРЕРЫВАТЬ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"status":"PASS","normal":3,"commands":["hive_static 36 hive_r19_records_approach -623.502 -423.101 115.160 0 0","hive_static 18 hive_r19_records_stair -625.734 -28.903 115.160 0 0","hive_static 17 hive_r19_records_rackwall -451.000 200.040 171.815 0 0"],"mutationsRejectedBeforeMount":4}

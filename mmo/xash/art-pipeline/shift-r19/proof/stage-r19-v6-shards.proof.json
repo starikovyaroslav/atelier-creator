@@ -1,0 +1,716 @@
+{
+  "status": "R19_V6_ACCEPTED_SHARDS_COMPOSITE_OFFLINE_ACTUAL_PENDING",
+  "packed": true,
+  "base": "fd4895c87ad378e53a2cac8f57ad6d852be3ffd5",
+  "baseManifest": "c66554f8a09ac5c8906bd77a3776362a655d6e38a60a64259c276ceb70f0cc4d",
+  "manifest": "66ad44c7e2e6bf0518b4154e9bf2276f6db02bc82f3438102395ef364302523d",
+  "shiftManifest": "7ead3623fafaf5bf8c7436bb775c43b0fdfe66c65ca35329315b9d66358fa916",
+  "bsp": "1083bbbe12f80fd43a246a45ff81745a250ed0cae36a7ed53b1ba2e7b46d07d4",
+  "runtime": "7d094be54bf29bcc0c6371d91389e3ef2921b2dc0f3a394af4ddfe5923a0650e",
+  "profile": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a",
+  "shiftPacks": [
+    {
+      "id": "shift-01",
+      "prefix": "xash/shift/materials/",
+      "archive": "xash/transport/shift-materials-01.zip",
+      "bytes": 20601878,
+      "sha256": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360",
+      "decodedBytes": 42469396,
+      "members": [
+        {
+          "name": "AT_ARCHIVE.tga",
+          "bytes": 786476,
+          "sha256": "a5555e90f1ccea5e759a305a0004bd06135298b93e23c8dfbb999ba29d9d378b"
+        },
+        {
+          "name": "AT_ARCHIVE_normal.tga",
+          "bytes": 786476,
+          "sha256": "8b3bf9a44bc478349e33ae74790607196f2d1e29c260c298f1bc47a912aadbf9"
+        },
+        {
+          "name": "AT_BRASS.tga",
+          "bytes": 786476,
+          "sha256": "2497ee48e2f5595903264033796f91e728dd6651748145f15c655a05c08157db"
+        },
+        {
+          "name": "AT_BRASS_normal.tga",
+          "bytes": 786476,
+          "sha256": "47ae9cb58b42180dcf77072e493af4d70bd5c168879d1fbd97e27a3b6f9d6c10"
+        },
+        {
+          "name": "AT_COOL.tga",
+          "bytes": 196652,
+          "sha256": "30638501e6154ffd7c4fa13114a8da7b891fc024bc47589449f156ca22f745eb"
+        },
+        {
+          "name": "AT_COOL_luma.tga",
+          "bytes": 196652,
+          "sha256": "9148443c5cec2acc89da14c6cd47274dc8a035e7fb0fc2735adc8b9483ea9f05"
+        },
+        {
+          "name": "AT_COOL_normal.tga",
+          "bytes": 196652,
+          "sha256": "22363dca7402cae3c8e22ea17fe1b57b881a8ddeb65cffa7f9c4c0d3f0a02c6c"
+        },
+        {
+          "name": "AT_FABRIC.tga",
+          "bytes": 196652,
+          "sha256": "da73a3d44fd2c15b1ce5cfbe70177668a0f361418ff7d61685dc2e59e160a1e9"
+        },
+        {
+          "name": "AT_FABRIC_normal.tga",
+          "bytes": 196652,
+          "sha256": "2a289cb54f3025c93e47b0c01fa8c40cda5489220ded4c3843fe6fec995b9917"
+        },
+        {
+          "name": "AT_FLOOR.tga",
+          "bytes": 786476,
+          "sha256": "781be5f456e4c482221a1c7732991fdfc47c7aef3f7a6a83ccfb6f499e055c06"
+        },
+        {
+          "name": "AT_FLOOR_normal.tga",
+          "bytes": 786476,
+          "sha256": "fd8f581bd77a9eb25a48f76aca47ce710964fbec8feeb8ed38f4f88ce965e2e5"
+        },
+        {
+          "name": "AT_GLASS.tga",
+          "bytes": 196652,
+          "sha256": "d0e45f37257e2269fa43a0b20c664fd70f9e60a13a1429639d0533f6ff45acd2"
+        },
+        {
+          "name": "AT_GLASS_normal.tga",
+          "bytes": 196652,
+          "sha256": "a63ef1c2b1f6862ce30f36475e9f82b01eef1456c7cae332d986529c150ea8e4"
+        },
+        {
+          "name": "AT_GRATE.tga",
+          "bytes": 786476,
+          "sha256": "073dd9b55cfa50adb27322c58be9f79aab3e16a69402aab3a18009a2d680c725"
+        },
+        {
+          "name": "AT_GRATE_normal.tga",
+          "bytes": 786476,
+          "sha256": "29134c74ed9c3dbbafdcaf89081a67865a0f25a87d92ca471819f6d139a968b1"
+        },
+        {
+          "name": "AT_IRON.tga",
+          "bytes": 196652,
+          "sha256": "72380dbbe2ed387a7137275956f321a614967329a54b224abe5dde2763bbda17"
+        },
+        {
+          "name": "AT_IRON_normal.tga",
+          "bytes": 196652,
+          "sha256": "c69ea411a78ee807b3ae6664e94d6e842b09629c178a0192c8e3313199238fcf"
+        },
+        {
+          "name": "AT_LIGHT.tga",
+          "bytes": 196652,
+          "sha256": "557fa145670bc21f407881858c28f7a6d1aec558aa53b5d1955200c297475aed"
+        },
+        {
+          "name": "AT_LIGHT_luma.tga",
+          "bytes": 196652,
+          "sha256": "e61e4f6e0da71a6544f4ab723a6403926a51b9fc21f0a05efc0792e7824e87c6"
+        },
+        {
+          "name": "AT_LIGHT_normal.tga",
+          "bytes": 196652,
+          "sha256": "22363dca7402cae3c8e22ea17fe1b57b881a8ddeb65cffa7f9c4c0d3f0a02c6c"
+        },
+        {
+          "name": "AT_MARBLE.tga",
+          "bytes": 786476,
+          "sha256": "dd67029b3229a01190df972b2a3394bbc813a181883b87b37b9043dd16644cdf"
+        },
+        {
+          "name": "AT_MARBLE_normal.tga",
+          "bytes": 786476,
+          "sha256": "dbd78e5e1c42015513e5ee180d97be1c306a4260674b375a8ee1b5229266378f"
+        },
+        {
+          "name": "AT_MARK.tga",
+          "bytes": 196652,
+          "sha256": "f0c98e0bbc8cd356b029556d0a9238102dc127aad62505d86a55afa4246602a5"
+        },
+        {
+          "name": "AT_MARK_normal.tga",
+          "bytes": 196652,
+          "sha256": "ffacefd86ac58a4f3f51891b108e1127cadca38195fd28853001ace78f705971"
+        },
+        {
+          "name": "AT_MEDIEVAL.tga",
+          "bytes": 786476,
+          "sha256": "58b5ce549263d4847c3122319f706ab14efedc23a3cdffd7989c36088cf55b9b"
+        },
+        {
+          "name": "AT_MEDIEVAL_normal.tga",
+          "bytes": 786476,
+          "sha256": "f2e6f54d8bfd0f35a74b317ef9fb931e027aeabcf1acfd972fb4da711ea63e7e"
+        },
+        {
+          "name": "AT_MOSAIC.tga",
+          "bytes": 786476,
+          "sha256": "71b56f7ce6e5120d96747f9a184344392f04ca8e712174cb5b74e31b2f5fe374"
+        },
+        {
+          "name": "AT_MOSAIC_normal.tga",
+          "bytes": 786476,
+          "sha256": "4b0b0b41906cd5d22d1ef7d753d85045e3dbdf281830b25428e2094ea0d3428e"
+        },
+        {
+          "name": "AT_PAINT.tga",
+          "bytes": 786476,
+          "sha256": "7884d155ec7fe84a8645caecab11ad451089383fcfd5b276627ea4cebc573b95"
+        },
+        {
+          "name": "AT_PAINT_normal.tga",
+          "bytes": 786476,
+          "sha256": "4f6aad1fc0cf24fa9dbe8514e027bbb04238f9f816fe133996142b138ae6adba"
+        },
+        {
+          "name": "AT_RAIL.tga",
+          "bytes": 196652,
+          "sha256": "0e5234d4e280506dd30bc9aa947ee5ca7c63d4f63b08f09271f2cfa4d8794c79"
+        },
+        {
+          "name": "AT_RAIL_normal.tga",
+          "bytes": 196652,
+          "sha256": "55d1c7ac8235a5599053e56aa4885cc0295fc2d5933c9e42b5807d3ee7f7b2a8"
+        },
+        {
+          "name": "AT_RIB.tga",
+          "bytes": 786476,
+          "sha256": "fa6be4f5a43fc820b331cfa0d9af65e100c440025a1f15b8f07b810b5da2740b"
+        },
+        {
+          "name": "AT_RIB_normal.tga",
+          "bytes": 786476,
+          "sha256": "ea35031aa58af327cfa19091b9f5ed80bcccc07b8faa94f9acd71d3640e92756"
+        },
+        {
+          "name": "AT_SERVICE.tga",
+          "bytes": 786476,
+          "sha256": "44555b957ade526698701cbe508fd2cc76492c5c4728c4e2b0743786f1911aa9"
+        },
+        {
+          "name": "AT_SERVICE_normal.tga",
+          "bytes": 786476,
+          "sha256": "09d2ec2c59de4c0515484586a3ba8978f6a60e2bf39ecf6148b34e26e9747a9e"
+        },
+        {
+          "name": "AT_STEEL.tga",
+          "bytes": 3145772,
+          "sha256": "a6c704bd9a11557198d94c0a3cd8feb6881cc346209077b16be170de564d3e47"
+        },
+        {
+          "name": "AT_STEEL_normal.tga",
+          "bytes": 3145772,
+          "sha256": "37665c6e6487fd4752752c4c59379e5963f69ab96f81f8a79b151d4907477bbd"
+        },
+        {
+          "name": "AT_STONE.tga",
+          "bytes": 3145772,
+          "sha256": "9702d8b04270da68c48aad72daa33ac884967e9d12e243c39c94056dc66ff600"
+        },
+        {
+          "name": "AT_STONE_normal.tga",
+          "bytes": 3145772,
+          "sha256": "c9e5455f2a580b2ac9012935865bdd372e1a4d452a7c5c23ebb9b7e7ca745b35"
+        },
+        {
+          "name": "R14_WALL.tga",
+          "bytes": 3145772,
+          "sha256": "be7b08b44e58e3794b8769a5d2c3559ab9fa95f9146c34b24e05e915cb4fff5f"
+        },
+        {
+          "name": "R14_WALL_normal.tga",
+          "bytes": 3145772,
+          "sha256": "1b291766cbfea335db099fa9d421bc9bd0f439deab0fbfe84f099be9ee8a9a9b"
+        },
+        {
+          "name": "R17_BENCH.tga",
+          "bytes": 786476,
+          "sha256": "7c6b5bf63e2fe1f4b7ead558fa0fdc144437884d62c2df9f352b85637099511e"
+        },
+        {
+          "name": "R17_BENCH_normal.tga",
+          "bytes": 786476,
+          "sha256": "d3f91e793cbe9828b4eabefde9a8c5a7d2dd0ca3d50ad1ceab043bf95138f86f"
+        },
+        {
+          "name": "R17_BRASS.tga",
+          "bytes": 786476,
+          "sha256": "b1f3e818209dea339e75ab8a2a29d2a66d4c0acaa6698441adb6930517507d70"
+        },
+        {
+          "name": "R17_BRASS_normal.tga",
+          "bytes": 786476,
+          "sha256": "e4d22494b5fdf9577a1db69e2ca43b5538eb3ad850e1a0ed12af5b1d6a4f71b5"
+        },
+        {
+          "name": "R17_QUEUE.tga",
+          "bytes": 1572908,
+          "sha256": "8d451f5c647145aad28fafd58e3fa61f6ef3fc263b1e23286f91ce2e13f673a0"
+        }
+      ]
+    },
+    {
+      "id": "shift-02",
+      "prefix": "xash/shift/materials/",
+      "archive": "xash/transport/shift-materials-02.zip",
+      "bytes": 16411845,
+      "sha256": "6932f036ff57839c8cf3d231e349a5f94c554648a38e7e440a701729115dcbfe",
+      "decodedBytes": 36177852,
+      "members": [
+        {
+          "name": "R17_QUEUE_normal.tga",
+          "bytes": 1572908,
+          "sha256": "1d4b12f72a046f5fcaaca102fef3871fa9a84857531a640b19175525e901d90f"
+        },
+        {
+          "name": "R17_SEAT.tga",
+          "bytes": 786476,
+          "sha256": "4d2bc1e58094b26972191ff85f3403c4c12c5d15d32560f500f9e1a5af93aee9"
+        },
+        {
+          "name": "R17_SEAT_normal.tga",
+          "bytes": 786476,
+          "sha256": "c1b4727e8592691ece6178c40c7938dc41e8bbb036087868532bbaab0a11d96e"
+        },
+        {
+          "name": "R18_BRASS.tga",
+          "bytes": 786476,
+          "sha256": "c5cd5ec46d45dff6c6c0f83b785d8d7f6071188f710bc4555b6e94dc41a713ce"
+        },
+        {
+          "name": "R18_BRASS_normal.tga",
+          "bytes": 786476,
+          "sha256": "c1a4b86f5f1fe7483c7b607bf2750abae0115b73aefd6b758dab3d1d5d7c0009"
+        },
+        {
+          "name": "R18_FLOOR.tga",
+          "bytes": 786476,
+          "sha256": "669662b88d7bb98f01be3177c632498b78f06f90087ebcef03a2d424c332da3d"
+        },
+        {
+          "name": "R18_FLOOR_normal.tga",
+          "bytes": 786476,
+          "sha256": "32998c6f76db9bce3663978887796e114d95990dbe3bc354575d852f85cec4f5"
+        },
+        {
+          "name": "R18_GRATE.tga",
+          "bytes": 786476,
+          "sha256": "1b865b46fe29d927eca46c5e06538a0025b400e3b8eedd3231befc4e9704bd44"
+        },
+        {
+          "name": "R18_GRATE_normal.tga",
+          "bytes": 786476,
+          "sha256": "2d9e355fdbe757b86ef64ba72004056a87e867a8ee503f030842abd4d06eb8b2"
+        },
+        {
+          "name": "R18_IRON.tga",
+          "bytes": 786476,
+          "sha256": "3b889e0c9f6a6fb0b7e371632ad55bd946dbb3baa7a6c81a85b4058887bf0434"
+        },
+        {
+          "name": "R18_IRON_normal.tga",
+          "bytes": 786476,
+          "sha256": "877fe96eb36da6cd141e7a1bfff80151c3d635f3578d6193a47f165aaaf90505"
+        },
+        {
+          "name": "R18_LANCET_A.tga",
+          "bytes": 786476,
+          "sha256": "eee385bbf848eae69d52d0fb2cda05f41e1b47d2b244e419d6f28592420a3aa8"
+        },
+        {
+          "name": "R18_LANCET_A_normal.tga",
+          "bytes": 786476,
+          "sha256": "7c2aac6fa2c4dd43a95069788914bd1f32d82a70d0771796aba90aa146834be4"
+        },
+        {
+          "name": "R18_LANCET_B.tga",
+          "bytes": 786476,
+          "sha256": "4c0cdc0411f4dd47ebed7da72b66f13db2308ce7363e008e853cecf5257e46f1"
+        },
+        {
+          "name": "R18_LANCET_B_normal.tga",
+          "bytes": 786476,
+          "sha256": "542ef02eff72ae076b8b00a2522709aac158ede1bf6a59bc7bacdf3ad4f61516"
+        },
+        {
+          "name": "R18_LANCET_C.tga",
+          "bytes": 786476,
+          "sha256": "b63055f549a697e8035e2fb051e5de50fd68bda288f1219db7a55fc898bfe25a"
+        },
+        {
+          "name": "R18_LANCET_C_normal.tga",
+          "bytes": 786476,
+          "sha256": "d9a28c48035cd84c484b9b8a2d342bfd0e3b3f95027d93d49104042438c80f40"
+        },
+        {
+          "name": "R18_MASON.tga",
+          "bytes": 786476,
+          "sha256": "d637461ceac234b0d5c3fec17b95b026165d52dd874f8b497d89f3cf00307c73"
+        },
+        {
+          "name": "R18_MASON_normal.tga",
+          "bytes": 786476,
+          "sha256": "d48850b618894ab0f84cab9bcce454b25b90912e7532b1ef7464ca509b71eac8"
+        },
+        {
+          "name": "R18_RIB.tga",
+          "bytes": 786476,
+          "sha256": "db12320eef81dcbef9b6f8b660c221026ecac86b0d85be384f80569b60755772"
+        },
+        {
+          "name": "R18_RIB_normal.tga",
+          "bytes": 786476,
+          "sha256": "9dd01bfe0618aa07b193e663fc40fe35313165b28a9f229d0989a4ff546ac32e"
+        },
+        {
+          "name": "R18_STEEL.tga",
+          "bytes": 786476,
+          "sha256": "4fc325a2ce433608c070a0b786d42ca0df765e653380d9b39302b64f9e29345a"
+        },
+        {
+          "name": "R18_STEEL_normal.tga",
+          "bytes": 786476,
+          "sha256": "fcf99ff27e5cae3e4c35d84fcc7365ac7c6a0b647d283628956f63e6be3409d9"
+        },
+        {
+          "name": "R18_VAULT.tga",
+          "bytes": 786476,
+          "sha256": "946222941b3784857a9f56b4cea6e12357bcdf5a56f862e3d3fc8071b15a865f"
+        },
+        {
+          "name": "R18_VAULT_normal.tga",
+          "bytes": 786476,
+          "sha256": "21f215ef9e0e3477427236f11e9744a657c76fcf5bdfb9b63c3249b39605acdb"
+        },
+        {
+          "name": "R19_ARCH.tga",
+          "bytes": 786476,
+          "sha256": "837c914c4de81a358b81a31a9fa67a36118b204937c5cb7979b5efc07987b9ef"
+        },
+        {
+          "name": "R19_ARCH_normal.tga",
+          "bytes": 786476,
+          "sha256": "f05148f127edd2d81eba1768560ceaf4ec8a3e1a61aefc99371d090107a1c621"
+        },
+        {
+          "name": "R19_BRASS.tga",
+          "bytes": 786476,
+          "sha256": "e1e56ae7c9fc19e327825fa1d5605ed898147f7fad61b5a2d3c2bb35edbe92f2"
+        },
+        {
+          "name": "R19_BRASS_normal.tga",
+          "bytes": 786476,
+          "sha256": "a3c21e2b00b83dde3119f1c922c0fc60645604d9208f800f3b9c32e1d2ce36b4"
+        },
+        {
+          "name": "R19_FLOOR.tga",
+          "bytes": 786476,
+          "sha256": "84999f32d2c3ee5517780029994f82ab665d28f08647def7fd763874ecc2ca40"
+        },
+        {
+          "name": "R19_FLOOR_normal.tga",
+          "bytes": 786476,
+          "sha256": "a7a99989ef8490035594501293a9bf353703be26cbfed498551d53cfbc0c4378"
+        },
+        {
+          "name": "R19_FOLIO.tga",
+          "bytes": 786476,
+          "sha256": "21ce238df3d13ea2532a97fd90acf5632db2b66a61b76d3638556271a8f84521"
+        },
+        {
+          "name": "R19_FOLIO_normal.tga",
+          "bytes": 786476,
+          "sha256": "54fe529e23ed993505e9fa687e02ff839e69bd70df718b0e98ac6c4b72c38c24"
+        },
+        {
+          "name": "R19_IRON.tga",
+          "bytes": 786476,
+          "sha256": "1e72f1c55cd692ad0a09a1e39a0e86bb7d99d51bfcdadd1aef1a79a890486313"
+        },
+        {
+          "name": "R19_IRON_normal.tga",
+          "bytes": 786476,
+          "sha256": "546096404f882e4242c038e03fc0ef8e04da13f87d71bc4e559daf08fe1d24e2"
+        },
+        {
+          "name": "R19_PAINT.tga",
+          "bytes": 786476,
+          "sha256": "68c7add917957e4d59a08e5f0247f53f826d9630eacde74d6f2ad94598481d5c"
+        },
+        {
+          "name": "R19_PAINT_normal.tga",
+          "bytes": 786476,
+          "sha256": "3152c7d6370ca154831956332598bcc19b8f7bfb2c525403a907b1a2d0e91589"
+        },
+        {
+          "name": "R19_RAIL.tga",
+          "bytes": 786476,
+          "sha256": "f0f6dd5769f25c154db3870f096c8cccfa0378e1366a65c3824c65134963c72f"
+        },
+        {
+          "name": "R19_RAIL_normal.tga",
+          "bytes": 786476,
+          "sha256": "1f4312d8dec34f6893990e054e7562146461aba5fbccfeaa24fd31a429e0db97"
+        },
+        {
+          "name": "R19_RIB.tga",
+          "bytes": 786476,
+          "sha256": "85182cf9411da3e7c4d11b4c003bc0f944149b991e541bddf13d20965cccd65a"
+        },
+        {
+          "name": "R19_RIB_normal.tga",
+          "bytes": 786476,
+          "sha256": "73b9cdaf64f1d61dd7794cac993a87eaaacb334baca639237bf730a5064d5830"
+        },
+        {
+          "name": "R19_STEEL.tga",
+          "bytes": 786476,
+          "sha256": "3b6888071830770b986e32d1245bf81be906ae5141d32818aad416781899bc4e"
+        },
+        {
+          "name": "R19_STEEL_normal.tga",
+          "bytes": 786476,
+          "sha256": "c4009a6ddd0d06c0af887fc0a455cfc130eda4023184a740069ad9aa9d831255"
+        },
+        {
+          "name": "R19_STONE.tga",
+          "bytes": 786476,
+          "sha256": "0f1e57904197eed38c60eb1f3b3950f7aade610870d076d6a7c1a64e293c850b"
+        },
+        {
+          "name": "R19_STONE_normal.tga",
+          "bytes": 786476,
+          "sha256": "98e775f8f1e52d613094adb448d91cf4ffc2b459a36384189e2768a401738d7d"
+        }
+      ]
+    }
+  ],
+  "physicalExpected": {
+    "xash/shift/records-kit/hive_r19_records_rackwall.mdl": "7ff4ac49c832482170a863ee8546009875c59a5b524e596e1d7c4d0c9315e2d8",
+    "xash/shift/records-kit/manifest.json": "de7f9a5a3a699649cc8eb927355dbc3925865182ff2ee695571469c1bc0b537a",
+    "xash/runtime/hive.js": "7d094be54bf29bcc0c6371d91389e3ef2921b2dc0f3a394af4ddfe5923a0650e",
+    "xash/transport/shift-materials-02.zip": "6932f036ff57839c8cf3d231e349a5f94c554648a38e7e440a701729115dcbfe",
+    "xash/shift/records-kit/hive_r19_records_stair.mdl": "3fd4e9d8d8ffbf0c8bc88ae5459a9428b4ae20b07bc3da3d731e9f2a5facb8b5",
+    "xash/transport/shift-materials-01.zip": "eb14ce4225fb5b7076cf17b5a142badc688a534720fc4dc3c4940cbe94bcb360",
+    "xash/transport/material-packs.json": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a",
+    "xash/shift/records-kit/hive_r19_records_approach.mdl": "1fa58c078423369b55931e9fedc02aadb4cb4e295d5e2c17722f19ccb4829708",
+    "xash/shift/hive_shift_vii_art.bsp": "1083bbbe12f80fd43a246a45ff81745a250ed0cae36a7ed53b1ba2e7b46d07d4"
+  },
+  "logicalR19": {
+    "R19_ARCH.tga": {
+      "name": "R19_ARCH.tga",
+      "bytes": 786476,
+      "sha256": "837c914c4de81a358b81a31a9fa67a36118b204937c5cb7979b5efc07987b9ef"
+    },
+    "R19_ARCH_normal.tga": {
+      "name": "R19_ARCH_normal.tga",
+      "bytes": 786476,
+      "sha256": "f05148f127edd2d81eba1768560ceaf4ec8a3e1a61aefc99371d090107a1c621"
+    },
+    "R19_BRASS.tga": {
+      "name": "R19_BRASS.tga",
+      "bytes": 786476,
+      "sha256": "e1e56ae7c9fc19e327825fa1d5605ed898147f7fad61b5a2d3c2bb35edbe92f2"
+    },
+    "R19_BRASS_normal.tga": {
+      "name": "R19_BRASS_normal.tga",
+      "bytes": 786476,
+      "sha256": "a3c21e2b00b83dde3119f1c922c0fc60645604d9208f800f3b9c32e1d2ce36b4"
+    },
+    "R19_FLOOR.tga": {
+      "name": "R19_FLOOR.tga",
+      "bytes": 786476,
+      "sha256": "84999f32d2c3ee5517780029994f82ab665d28f08647def7fd763874ecc2ca40"
+    },
+    "R19_FLOOR_normal.tga": {
+      "name": "R19_FLOOR_normal.tga",
+      "bytes": 786476,
+      "sha256": "a7a99989ef8490035594501293a9bf353703be26cbfed498551d53cfbc0c4378"
+    },
+    "R19_FOLIO.tga": {
+      "name": "R19_FOLIO.tga",
+      "bytes": 786476,
+      "sha256": "21ce238df3d13ea2532a97fd90acf5632db2b66a61b76d3638556271a8f84521"
+    },
+    "R19_FOLIO_normal.tga": {
+      "name": "R19_FOLIO_normal.tga",
+      "bytes": 786476,
+      "sha256": "54fe529e23ed993505e9fa687e02ff839e69bd70df718b0e98ac6c4b72c38c24"
+    },
+    "R19_IRON.tga": {
+      "name": "R19_IRON.tga",
+      "bytes": 786476,
+      "sha256": "1e72f1c55cd692ad0a09a1e39a0e86bb7d99d51bfcdadd1aef1a79a890486313"
+    },
+    "R19_IRON_normal.tga": {
+      "name": "R19_IRON_normal.tga",
+      "bytes": 786476,
+      "sha256": "546096404f882e4242c038e03fc0ef8e04da13f87d71bc4e559daf08fe1d24e2"
+    },
+    "R19_PAINT.tga": {
+      "name": "R19_PAINT.tga",
+      "bytes": 786476,
+      "sha256": "68c7add917957e4d59a08e5f0247f53f826d9630eacde74d6f2ad94598481d5c"
+    },
+    "R19_PAINT_normal.tga": {
+      "name": "R19_PAINT_normal.tga",
+      "bytes": 786476,
+      "sha256": "3152c7d6370ca154831956332598bcc19b8f7bfb2c525403a907b1a2d0e91589"
+    },
+    "R19_RAIL.tga": {
+      "name": "R19_RAIL.tga",
+      "bytes": 786476,
+      "sha256": "f0f6dd5769f25c154db3870f096c8cccfa0378e1366a65c3824c65134963c72f"
+    },
+    "R19_RAIL_normal.tga": {
+      "name": "R19_RAIL_normal.tga",
+      "bytes": 786476,
+      "sha256": "1f4312d8dec34f6893990e054e7562146461aba5fbccfeaa24fd31a429e0db97"
+    },
+    "R19_RIB.tga": {
+      "name": "R19_RIB.tga",
+      "bytes": 786476,
+      "sha256": "85182cf9411da3e7c4d11b4c003bc0f944149b991e541bddf13d20965cccd65a"
+    },
+    "R19_RIB_normal.tga": {
+      "name": "R19_RIB_normal.tga",
+      "bytes": 786476,
+      "sha256": "73b9cdaf64f1d61dd7794cac993a87eaaacb334baca639237bf730a5064d5830"
+    },
+    "R19_STEEL.tga": {
+      "name": "R19_STEEL.tga",
+      "bytes": 786476,
+      "sha256": "3b6888071830770b986e32d1245bf81be906ae5141d32818aad416781899bc4e"
+    },
+    "R19_STEEL_normal.tga": {
+      "name": "R19_STEEL_normal.tga",
+      "bytes": 786476,
+      "sha256": "c4009a6ddd0d06c0af887fc0a455cfc130eda4023184a740069ad9aa9d831255"
+    },
+    "R19_STONE.tga": {
+      "name": "R19_STONE.tga",
+      "bytes": 786476,
+      "sha256": "0f1e57904197eed38c60eb1f3b3950f7aade610870d076d6a7c1a64e293c850b"
+    },
+    "R19_STONE_normal.tga": {
+      "name": "R19_STONE_normal.tga",
+      "bytes": 786476,
+      "sha256": "98e775f8f1e52d613094adb448d91cf4ffc2b459a36384189e2768a401738d7d"
+    }
+  },
+  "logicalShiftPaths": [
+    "/xash/shift/materials/AT_ARCHIVE.tga",
+    "/xash/shift/materials/AT_ARCHIVE_normal.tga",
+    "/xash/shift/materials/AT_BRASS.tga",
+    "/xash/shift/materials/AT_BRASS_normal.tga",
+    "/xash/shift/materials/AT_COOL.tga",
+    "/xash/shift/materials/AT_COOL_luma.tga",
+    "/xash/shift/materials/AT_COOL_normal.tga",
+    "/xash/shift/materials/AT_FABRIC.tga",
+    "/xash/shift/materials/AT_FABRIC_normal.tga",
+    "/xash/shift/materials/AT_FLOOR.tga",
+    "/xash/shift/materials/AT_FLOOR_normal.tga",
+    "/xash/shift/materials/AT_GLASS.tga",
+    "/xash/shift/materials/AT_GLASS_normal.tga",
+    "/xash/shift/materials/AT_GRATE.tga",
+    "/xash/shift/materials/AT_GRATE_normal.tga",
+    "/xash/shift/materials/AT_IRON.tga",
+    "/xash/shift/materials/AT_IRON_normal.tga",
+    "/xash/shift/materials/AT_LIGHT.tga",
+    "/xash/shift/materials/AT_LIGHT_luma.tga",
+    "/xash/shift/materials/AT_LIGHT_normal.tga",
+    "/xash/shift/materials/AT_MARBLE.tga",
+    "/xash/shift/materials/AT_MARBLE_normal.tga",
+    "/xash/shift/materials/AT_MARK.tga",
+    "/xash/shift/materials/AT_MARK_normal.tga",
+    "/xash/shift/materials/AT_MEDIEVAL.tga",
+    "/xash/shift/materials/AT_MEDIEVAL_normal.tga",
+    "/xash/shift/materials/AT_MOSAIC.tga",
+    "/xash/shift/materials/AT_MOSAIC_normal.tga",
+    "/xash/shift/materials/AT_PAINT.tga",
+    "/xash/shift/materials/AT_PAINT_normal.tga",
+    "/xash/shift/materials/AT_RAIL.tga",
+    "/xash/shift/materials/AT_RAIL_normal.tga",
+    "/xash/shift/materials/AT_RIB.tga",
+    "/xash/shift/materials/AT_RIB_normal.tga",
+    "/xash/shift/materials/AT_SERVICE.tga",
+    "/xash/shift/materials/AT_SERVICE_normal.tga",
+    "/xash/shift/materials/AT_STEEL.tga",
+    "/xash/shift/materials/AT_STEEL_normal.tga",
+    "/xash/shift/materials/AT_STONE.tga",
+    "/xash/shift/materials/AT_STONE_normal.tga",
+    "/xash/shift/materials/R14_WALL.tga",
+    "/xash/shift/materials/R14_WALL_normal.tga",
+    "/xash/shift/materials/R17_BENCH.tga",
+    "/xash/shift/materials/R17_BENCH_normal.tga",
+    "/xash/shift/materials/R17_BRASS.tga",
+    "/xash/shift/materials/R17_BRASS_normal.tga",
+    "/xash/shift/materials/R17_QUEUE.tga",
+    "/xash/shift/materials/R17_QUEUE_normal.tga",
+    "/xash/shift/materials/R17_SEAT.tga",
+    "/xash/shift/materials/R17_SEAT_normal.tga",
+    "/xash/shift/materials/R18_BRASS.tga",
+    "/xash/shift/materials/R18_BRASS_normal.tga",
+    "/xash/shift/materials/R18_FLOOR.tga",
+    "/xash/shift/materials/R18_FLOOR_normal.tga",
+    "/xash/shift/materials/R18_GRATE.tga",
+    "/xash/shift/materials/R18_GRATE_normal.tga",
+    "/xash/shift/materials/R18_IRON.tga",
+    "/xash/shift/materials/R18_IRON_normal.tga",
+    "/xash/shift/materials/R18_LANCET_A.tga",
+    "/xash/shift/materials/R18_LANCET_A_normal.tga",
+    "/xash/shift/materials/R18_LANCET_B.tga",
+    "/xash/shift/materials/R18_LANCET_B_normal.tga",
+    "/xash/shift/materials/R18_LANCET_C.tga",
+    "/xash/shift/materials/R18_LANCET_C_normal.tga",
+    "/xash/shift/materials/R18_MASON.tga",
+    "/xash/shift/materials/R18_MASON_normal.tga",
+    "/xash/shift/materials/R18_RIB.tga",
+    "/xash/shift/materials/R18_RIB_normal.tga",
+    "/xash/shift/materials/R18_STEEL.tga",
+    "/xash/shift/materials/R18_STEEL_normal.tga",
+    "/xash/shift/materials/R18_VAULT.tga",
+    "/xash/shift/materials/R18_VAULT_normal.tga",
+    "/xash/shift/materials/R19_ARCH.tga",
+    "/xash/shift/materials/R19_ARCH_normal.tga",
+    "/xash/shift/materials/R19_BRASS.tga",
+    "/xash/shift/materials/R19_BRASS_normal.tga",
+    "/xash/shift/materials/R19_FLOOR.tga",
+    "/xash/shift/materials/R19_FLOOR_normal.tga",
+    "/xash/shift/materials/R19_FOLIO.tga",
+    "/xash/shift/materials/R19_FOLIO_normal.tga",
+    "/xash/shift/materials/R19_IRON.tga",
+    "/xash/shift/materials/R19_IRON_normal.tga",
+    "/xash/shift/materials/R19_PAINT.tga",
+    "/xash/shift/materials/R19_PAINT_normal.tga",
+    "/xash/shift/materials/R19_RAIL.tga",
+    "/xash/shift/materials/R19_RAIL_normal.tga",
+    "/xash/shift/materials/R19_RIB.tga",
+    "/xash/shift/materials/R19_RIB_normal.tga",
+    "/xash/shift/materials/R19_STEEL.tga",
+    "/xash/shift/materials/R19_STEEL_normal.tga",
+    "/xash/shift/materials/R19_STONE.tga",
+    "/xash/shift/materials/R19_STONE_normal.tga"
+  ],
+  "logicalShiftCount": 92,
+  "logicalShiftBytes": 78647248,
+  "physicalFiles": 416,
+  "nested": 251,
+  "logicalTotal": 173,
+  "physicalBytes": 217143996,
+  "capacityMargin256MiB": 51291460,
+  "maxFileBytes": 20601878,
+  "maxFilePath": "xash/transport/shift-materials-01.zip",
+  "allOld153LogicalBytesExact": true,
+  "otherFourPacksExact": true,
+  "R18FaceOverlap": 0,
+  "allOtherPhysicalUnchanged": true,
+  "noRenderer": true,
+  "noCommit": true,
+  "noDeploy": true
+}

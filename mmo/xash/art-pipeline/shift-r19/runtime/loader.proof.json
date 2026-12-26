@@ -1,0 +1,30 @@
+{
+  "v58": {
+    "inputSha256": "1148f61c7658a067f7ecd9e285ffcb910975cd7e44aed7c3accde32fa3fcc86c",
+    "outputSha256": "764d832bc1440e2fe27cefb45d61900f6cb176c603ee9e0a590774dacfc8350b",
+    "priorR18": false
+  },
+  "r18": {
+    "inputSha256": "1661374ff72f7942038e35194efcfc0fa23d260ea9563c84e95b47325d921de1",
+    "outputSha256": "0e10d6ed40614a7e0c72e2d7453e52ac503ef88efc5e88f452476aba48e585da",
+    "priorR18": true
+  },
+  "materials": [
+    "R19_STONE",
+    "R19_FLOOR",
+    "R19_STEEL",
+    "R19_IRON",
+    "R19_RIB",
+    "R19_BRASS",
+    "R19_FOLIO",
+    "R19_PAINT",
+    "R19_RAIL",
+    "R19_ARCH"
+  ],
+  "slotScope": [
+    36,
+    18,
+    17
+  ],
+  "workerLogicOnlyUnchanged": true
+}

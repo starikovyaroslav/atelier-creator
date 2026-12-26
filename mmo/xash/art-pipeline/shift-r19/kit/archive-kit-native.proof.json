@@ -1,0 +1,113 @@
+{
+  "status": "native-from-evaluated-Blender-fit-pass",
+  "sourceBspSha256": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+  "models": [
+    {
+      "id": "hive_r19_records_approach",
+      "file": "hive_r19_records_approach.mdl",
+      "slot": 36,
+      "anchorNative": [
+        -623.502,
+        -423.101,
+        115.16
+      ],
+      "sha256": "1fa58c078423369b55931e9fedc02aadb4cb4e295d5e2c17722f19ccb4829708",
+      "bytes": 1586976,
+      "triangles": 3632,
+      "uniqueNativeVertices": 6760,
+      "textures": 5,
+      "bspSha256": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+      "decodedNativePositionMaxError": 5.889892577215505e-06,
+      "decodedNormalMaxError": 0.0,
+      "nativeUVChecks": 21792,
+      "nativeUVMaxQuantizedError": 0,
+      "materialIds": [
+        "blackened",
+        "antiqued",
+        "burgundy",
+        "archiveGreen",
+        "recordsSign"
+      ],
+      "embeddedTextureNames": [
+        "r19_records_approach_blackened.bmp",
+        "r19_records_approach_antiqued.bmp",
+        "r19_records_approach_burgundy.bmp",
+        "r19_records_approach_archiveGreen.bmp",
+        "r19_records_approach_recordsSign.bmp"
+      ],
+      "embeddedPaletteBytesExact": true,
+      "parts": 5
+    },
+    {
+      "id": "hive_r19_records_stair",
+      "file": "hive_r19_records_stair.mdl",
+      "slot": 18,
+      "anchorNative": [
+        -625.734,
+        -28.903,
+        115.16
+      ],
+      "sha256": "3fd4e9d8d8ffbf0c8bc88ae5459a9428b4ae20b07bc3da3d731e9f2a5facb8b5",
+      "bytes": 1445656,
+      "triangles": 5304,
+      "uniqueNativeVertices": 9744,
+      "textures": 4,
+      "bspSha256": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+      "decodedNativePositionMaxError": 1.5136718729991117e-05,
+      "decodedNormalMaxError": 0.0,
+      "nativeUVChecks": 31824,
+      "nativeUVMaxQuantizedError": 0,
+      "materialIds": [
+        "blackened",
+        "antiqued",
+        "archiveGreen",
+        "stairsSign"
+      ],
+      "embeddedTextureNames": [
+        "r19_records_stair_blackened.bmp",
+        "r19_records_stair_antiqued.bmp",
+        "r19_records_stair_archiveGreen.bmp",
+        "r19_records_stair_stairsSign.bmp"
+      ],
+      "embeddedPaletteBytesExact": true,
+      "parts": 8
+    },
+    {
+      "id": "hive_r19_records_rackwall",
+      "file": "hive_r19_records_rackwall.mdl",
+      "slot": 17,
+      "anchorNative": [
+        -451.0,
+        200.04,
+        171.815
+      ],
+      "sha256": "7ff4ac49c832482170a863ee8546009875c59a5b524e596e1d7c4d0c9315e2d8",
+      "bytes": 1358336,
+      "triangles": 4032,
+      "uniqueNativeVertices": 7674,
+      "textures": 4,
+      "bspSha256": "6b7feb67d24bf173ef5f0911fba161e4083ec87a5eb1367a359181a8dcd191e0",
+      "decodedNativePositionMaxError": 7.6293945028282906e-06,
+      "decodedNormalMaxError": 0.0,
+      "nativeUVChecks": 24192,
+      "nativeUVMaxQuantizedError": 0,
+      "materialIds": [
+        "blackened",
+        "antiqued",
+        "burgundy",
+        "archiveSeal"
+      ],
+      "embeddedTextureNames": [
+        "r19_records_rackwall_blackened.bmp",
+        "r19_records_rackwall_antiqued.bmp",
+        "r19_records_rackwall_burgundy.bmp",
+        "r19_records_rackwall_archiveSeal.bmp"
+      ],
+      "embeddedPaletteBytesExact": true,
+      "parts": 6
+    }
+  ],
+  "totalBytes": 4390968,
+  "totalTriangles": 12968,
+  "nativeSlotScope": "36/18/17 replace only old commode and two stock archive cabinet overlays; all native objects and physical story interactions preserved"
+}

@@ -1,0 +1,116 @@
+{
+  "status": "exact-stock-native-world-bounds-v59-source",
+  "baseBspSha": "93d65efab7282e2e7aa9ce1276efe03331b8b7366986349e55623da2a3a96ea3",
+  "placements": [
+    {
+      "id": "lower_records_cabinet",
+      "slot": 36,
+      "sourceFile": "gallery/ph_commode.mdl",
+      "anchorNativeM": [
+        -16.9,
+        -12.2,
+        0.15
+      ],
+      "oldBodyWorldMin": [
+        -17.18908332188924,
+        -12.801750002966987,
+        0.15
+      ],
+      "oldBodyWorldMax": [
+        -16.608444436391192,
+        -11.600388876597085,
+        1.3620277616712781
+      ],
+      "originalNativeFootprintSourceFaces": [
+        18024,
+        16252
+      ],
+      "sha256": "836870579794677f5e48f490007c2355d8432a2e70921c804580595b70d95b61",
+      "localMin": [
+        -0.6017500029669868,
+        0.0,
+        -0.2890833218892415
+      ],
+      "localMax": [
+        0.5996111234029134,
+        1.2120277616712782,
+        0.29155556360880536
+      ],
+      "vertices": 2095,
+      "rootXRotationRad": 1.5707963705062866
+    },
+    {
+      "id": "upper_records_cabinet_A",
+      "slot": 18,
+      "sourceFile": "ready-props/ph_cabinet.mdl",
+      "anchorNativeM": [
+        -16.95,
+        1.6,
+        3.0
+      ],
+      "oldBodyWorldMin": [
+        -17.41213886472914,
+        0.7390555699666342,
+        3.0
+      ],
+      "oldBodyWorldMax": [
+        -16.290777768029105,
+        2.460944430033366,
+        5.362916734483507
+      ],
+      "originalNativeFootprintSourceFaces": [
+        15982
+      ],
+      "sha256": "7cf92816195fafb5c29cfbde2d407f816e789970a4c9e6ee1edb2351a6d5937a",
+      "localMin": [
+        -0.8609444300333658,
+        0.0,
+        -0.46213886472913956
+      ],
+      "localMax": [
+        0.8609444300333658,
+        2.362916734483507,
+        0.659222231970893
+      ],
+      "vertices": 3616,
+      "rootXRotationRad": 1.5707963705062866
+    },
+    {
+      "id": "upper_records_cabinet_B",
+      "slot": 17,
+      "sourceFile": "ready-props/ph_cabinet.mdl",
+      "anchorNativeM": [
+        -16.95,
+        4.8,
+        3.0
+      ],
+      "oldBodyWorldMin": [
+        -17.41213886472914,
+        3.939055569966634,
+        3.0
+      ],
+      "oldBodyWorldMax": [
+        -16.290777768029105,
+        5.660944430033366,
+        5.362916734483507
+      ],
+      "originalNativeFootprintSourceFaces": [
+        8875,
+        15982
+      ],
+      "sha256": "7cf92816195fafb5c29cfbde2d407f816e789970a4c9e6ee1edb2351a6d5937a",
+      "localMin": [
+        -0.8609444300333658,
+        0.0,
+        -0.46213886472913956
+      ],
+      "localMax": [
+        0.8609444300333658,
+        2.362916734483507,
+        0.659222231970893
+      ],
+      "vertices": 3616,
+      "rootXRotationRad": 1.5707963705062866
+    }
+  ]
+}

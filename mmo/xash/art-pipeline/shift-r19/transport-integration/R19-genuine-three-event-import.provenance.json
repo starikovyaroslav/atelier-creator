@@ -1,0 +1,11 @@
+{
+  "source": "hive-r19-archive-v6/actual-r19-v6-shards-full/audit-failure.json",
+  "sourceSha256": "f38dd4a8d7c28fb6546bdd2c075359222d1d7c1467ba4bd316673dba66fb3cd2",
+  "importFileSha256": "ac402f14faa73d3dc8a2fe2ed92860bfd4af33a212662c4bc44aff6f8f9fd65f",
+  "priorActions": [
+    "accept",
+    "read-rule",
+    "inspect-seal"
+  ],
+  "scope": "exact prior actual native save history wrapped only for standard visible save slot import; no edits"
+}

@@ -1,0 +1,57 @@
+{
+  "status": "pass",
+  "identicalAllSixTgaBytes": true,
+  "exactEvaluatedGeometry": true,
+  "exactDepthAudit": true,
+  "blenderEditableMetadataNotClaimedByteExact": true,
+  "nativeTgaHeaderAndFooterSameFormatAsV52": true,
+  "v2GeometryAndDepthExactlyPreserved": true,
+  "horizonFootAdjacentTexelDeltas": [
+    {
+      "face": "rt",
+      "oldHorizonStepP99": 107.0,
+      "newHorizonStepP99": 2.0,
+      "oldMax": 111,
+      "newMax": 3,
+      "oldCentralRowMax": 111,
+      "newCentralRowMax": 1
+    },
+    {
+      "face": "lf",
+      "oldHorizonStepP99": 90.0,
+      "newHorizonStepP99": 2.0,
+      "oldMax": 93,
+      "newMax": 2,
+      "oldCentralRowMax": 93,
+      "newCentralRowMax": 1
+    },
+    {
+      "face": "bk",
+      "oldHorizonStepP99": 72.28999999999996,
+      "newHorizonStepP99": 2.0,
+      "oldMax": 77,
+      "newMax": 2,
+      "oldCentralRowMax": 77,
+      "newCentralRowMax": 1
+    },
+    {
+      "face": "ft",
+      "oldHorizonStepP99": 107.0,
+      "newHorizonStepP99": 2.0,
+      "oldMax": 109,
+      "newMax": 3,
+      "oldCentralRowMax": 109,
+      "newCentralRowMax": 1
+    }
+  ],
+  "faceHashes": {
+    "arrakisrt.tga": "5f6b91fb282e441b6318eeb630ec9a37abb475f4ff853e0b64e21846b8f562ed",
+    "arrakisft.tga": "9a19d78852993818a866609713deec1a21ef44711265435774a46707878dd375",
+    "arrakisbk.tga": "ddc9e4377498a3d27d4c1eff1d8493d51638b5c308bd59a70599bdd3b61e2f88",
+    "arrakisup.tga": "4a4a1867ddd3b0b986ef6039c6d52ffa03b27014cb4a21ab84226bbb02582046",
+    "arrakislf.tga": "278ecdb173306f58b11b0ae4210f1863b8b2d0cde496a4aab7209437848ee894",
+    "arrakisdn.tga": "ea65ad00c522ce4c4876ebfbcb0b15b18ce0e24334dd4baa41441152b0f3c1ee"
+  },
+  "evaluatedSha256": "45dc0ccc8284fb3f1b4e55f1c87ea418024c49d4b946b1e2b3d3750dc7eff711",
+  "depthSha256": "7d6c37eaaebc42da740801e8d3fde1e54debe22247d6facf3127746b69a0d64b"
+}

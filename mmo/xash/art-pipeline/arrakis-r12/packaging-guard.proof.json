@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "acceptedExactSix": {
+    "arrakisbk.tga": "ddc9e4377498a3d27d4c1eff1d8493d51638b5c308bd59a70599bdd3b61e2f88",
+    "arrakisdn.tga": "ea65ad00c522ce4c4876ebfbcb0b15b18ce0e24334dd4baa41441152b0f3c1ee",
+    "arrakisft.tga": "9a19d78852993818a866609713deec1a21ef44711265435774a46707878dd375",
+    "arrakislf.tga": "278ecdb173306f58b11b0ae4210f1863b8b2d0cde496a4aab7209437848ee894",
+    "arrakisrt.tga": "5f6b91fb282e441b6318eeb630ec9a37abb475f4ff853e0b64e21846b8f562ed",
+    "arrakisup.tga": "4a4a1867ddd3b0b986ef6039c6d52ffa03b27014cb4a21ab84226bbb02582046"
+  },
+  "rejectedV2": {
+    "arrakisbk.tga": "b3d891cc376279416d023e66cc6f3cf6230558cd324883a3bd9463bcdaa9fdb5",
+    "arrakisdn.tga": "d31e7a4d13b8da4f2ecaebf3e0958777fd65088f4cedf960d7f2b7a9fea2fcd3",
+    "arrakisft.tga": "10fe7b68586671721b16430e28031811be1ddd92d1876a28e86e36b431be0669",
+    "arrakislf.tga": "746df2261a27f0b552224d02daae38be254827185d7adf260351b1af00a5e63a",
+    "arrakisrt.tga": "6574c39657f97e9e87909872e6757ad1044f99562e86d6546549d40b077ea843",
+    "arrakisup.tga": "4a4a1867ddd3b0b986ef6039c6d52ffa03b27014cb4a21ab84226bbb02582046"
+  },
+  "rejectedV52": {
+    "arrakisbk.tga": "0e61ce5d7ddf3a80e26d022350fb239d6553848f2f90f951e27adb7212b5a74d",
+    "arrakisdn.tga": "73ce7009bbaeae475479df8ed8cfa6c9910a5a7a3f50d7ecb2531fa0d658ac6a",
+    "arrakisft.tga": "ac9408f9854001185045109f801e935254312da6864dee5b403b284c3eeee66b",
+    "arrakislf.tga": "6ca723d63f8247066060c8ff2fa037220975d0d4514107cd2f771d575e58b873",
+    "arrakisrt.tga": "90c566e1787817ce8d9f50fc4e31aaedf1419610b29761531e868351cd3ec9ac",
+    "arrakisup.tga": "db12f6d463123975734071901db111ffba947a390e558ef45c7091dce5f9fe90"
+  },
+  "priorCompoundAndNativeClientGuardsRetained": true,
+  "selectsCheckedSkyFacesNotStaleBuildDir": true
+}

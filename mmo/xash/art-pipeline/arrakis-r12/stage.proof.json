@@ -1,0 +1,46 @@
+{
+  "status": "exact-R12-Blender-far-geology-sky-only-offline",
+  "actual": "pending",
+  "physicalFiles": 509,
+  "changed": [
+    "hive-build-manifest.json",
+    "shift-lab-manifest.json",
+    "xash/worlds/arrakis/basin/sky/arrakisbk.tga",
+    "xash/worlds/arrakis/basin/sky/arrakisdn.tga",
+    "xash/worlds/arrakis/basin/sky/arrakisft.tga",
+    "xash/worlds/arrakis/basin/sky/arrakislf.tga",
+    "xash/worlds/arrakis/basin/sky/arrakisrt.tga",
+    "xash/worlds/arrakis/basin/sky/arrakisup.tga"
+  ],
+  "manifestSha256": "8ea95f372feeaf64be83a290673eaf48f1e512adc646129feb88d56ae2e38c66",
+  "runtimeSha256": "c748a6cfde6a202be4238255c3deb0168527dfa18fa0dec1fcffdf55bbbf6619",
+  "bspSha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb",
+  "nativeClientSha256": "2f93892169cef3a510bb8c6470e85b670ce251617f63e52364503db0c54c4869",
+  "nestedHashes": 234,
+  "skyFaces": {
+    "rt": {
+      "sha256": "5f6b91fb282e441b6318eeb630ec9a37abb475f4ff853e0b64e21846b8f562ed",
+      "bytes": 786476
+    },
+    "lf": {
+      "sha256": "278ecdb173306f58b11b0ae4210f1863b8b2d0cde496a4aab7209437848ee894",
+      "bytes": 786476
+    },
+    "bk": {
+      "sha256": "ddc9e4377498a3d27d4c1eff1d8493d51638b5c308bd59a70599bdd3b61e2f88",
+      "bytes": 786476
+    },
+    "ft": {
+      "sha256": "9a19d78852993818a866609713deec1a21ef44711265435774a46707878dd375",
+      "bytes": 786476
+    },
+    "up": {
+      "sha256": "4a4a1867ddd3b0b986ef6039c6d52ffa03b27014cb4a21ab84226bbb02582046",
+      "bytes": 786476
+    },
+    "dn": {
+      "sha256": "ea65ad00c522ce4c4876ebfbcb0b15b18ce0e24334dd4baa41441152b0f3c1ee",
+      "bytes": 786476
+    }
+  }
+}

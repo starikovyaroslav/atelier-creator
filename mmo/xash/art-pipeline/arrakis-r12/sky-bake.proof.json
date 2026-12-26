@@ -1,0 +1,206 @@
+{
+  "status": "original-blender-evaluated-native-direction-sky-bake",
+  "farBackgroundNotPlayable": true,
+  "engineMappingSource": "Official FWGS/xash3d-fwgs f9d4ac2771dbf2405ba94331fc3c5229d71cb291: ref/gl/gl_warp.c and engine/client/ref_common.c classic native sky suffix/direction mapping",
+  "objects": [
+    {
+      "name": "Near wind-cut escarpments",
+      "vertices": 20160,
+      "triangles": 38880,
+      "material": "Near wind-cut escarpments mineral strata",
+      "uvLayers": 1,
+      "radialMeters": 1600,
+      "boundsMeters": [
+        [
+          -2008.701416015625,
+          -1997.2291259765625,
+          3.0
+        ],
+        [
+          2021.9820556640625,
+          2065.318115234375,
+          324.01983642578125
+        ]
+      ]
+    },
+    {
+      "name": "Mid layered tablelands",
+      "vertices": 20160,
+      "triangles": 38880,
+      "material": "Mid layered tablelands mineral strata",
+      "uvLayers": 1,
+      "radialMeters": 3400,
+      "boundsMeters": [
+        [
+          -4212.74072265625,
+          -4309.7353515625,
+          10.0
+        ],
+        [
+          4282.4287109375,
+          4236.6611328125,
+          913.0482177734375
+        ]
+      ]
+    },
+    {
+      "name": "Far evaporite mountain chains",
+      "vertices": 20160,
+      "triangles": 38880,
+      "material": "Far evaporite mountain chains mineral strata",
+      "uvLayers": 1,
+      "radialMeters": 6200,
+      "boundsMeters": [
+        [
+          -7795.89306640625,
+          -7712.958984375,
+          16.0
+        ],
+        [
+          7567.0712890625,
+          7541.97509765625,
+          1862.4451904296875
+        ]
+      ]
+    }
+  ],
+  "blenderVersion": "4.3.2",
+  "nativeDirectionalSun": [
+    0.42380911697952056,
+    -0.7346691060847821,
+    0.5297613962244007
+  ],
+  "evaluatedMeshSha256": "45dc0ccc8284fb3f1b4e55f1c87ea418024c49d4b946b1e2b3d3750dc7eff711",
+  "blendSha256": "713d3e5208cbc647fb545c7011e1b5e2e8e153b06d106131db24d86d75d8e609",
+  "size": 512,
+  "faceCounts": {
+    "rt": {
+      "terrainPixels": 25651,
+      "byLayer": [
+        16812,
+        8546,
+        293
+      ],
+      "terrainDistanceMeters": [
+        1151.96,
+        6178.79
+      ]
+    },
+    "lf": {
+      "terrainPixels": 28302,
+      "byLayer": [
+        17852,
+        5867,
+        4583
+      ],
+      "terrainDistanceMeters": [
+        1128.65,
+        6327.1
+      ]
+    },
+    "bk": {
+      "terrainPixels": 21257,
+      "byLayer": [
+        9977,
+        10680,
+        600
+      ],
+      "terrainDistanceMeters": [
+        1126.41,
+        6100.77
+      ]
+    },
+    "ft": {
+      "terrainPixels": 33035,
+      "byLayer": [
+        13166,
+        9057,
+        10812
+      ],
+      "terrainDistanceMeters": [
+        1138.95,
+        6382.17
+      ]
+    },
+    "up": {
+      "terrainPixels": 0,
+      "byLayer": [
+        0,
+        0,
+        0
+      ],
+      "terrainDistanceMeters": null
+    },
+    "dn": {
+      "terrainPixels": 0,
+      "byLayer": [
+        0,
+        0,
+        0
+      ],
+      "terrainDistanceMeters": null
+    }
+  },
+  "canonicalSeams": [
+    {
+      "face": "rt",
+      "pairedEdgeSamples": 0,
+      "preCanonicalMaxRgbDelta": 0
+    },
+    {
+      "face": "lf",
+      "pairedEdgeSamples": 0,
+      "preCanonicalMaxRgbDelta": 0
+    },
+    {
+      "face": "bk",
+      "pairedEdgeSamples": 1024,
+      "preCanonicalMaxRgbDelta": 0
+    },
+    {
+      "face": "ft",
+      "pairedEdgeSamples": 1024,
+      "preCanonicalMaxRgbDelta": 0
+    },
+    {
+      "face": "up",
+      "pairedEdgeSamples": 2044,
+      "preCanonicalMaxRgbDelta": 0
+    },
+    {
+      "face": "dn",
+      "pairedEdgeSamples": 2044,
+      "preCanonicalMaxRgbDelta": 0
+    }
+  ],
+  "edgePairs": 6120,
+  "cornerTriples": 8,
+  "edgeRgbMaxDifference": 0,
+  "faces": {
+    "rt": {
+      "sha256": "5f6b91fb282e441b6318eeb630ec9a37abb475f4ff853e0b64e21846b8f562ed",
+      "bytes": 786476
+    },
+    "lf": {
+      "sha256": "278ecdb173306f58b11b0ae4210f1863b8b2d0cde496a4aab7209437848ee894",
+      "bytes": 786476
+    },
+    "bk": {
+      "sha256": "ddc9e4377498a3d27d4c1eff1d8493d51638b5c308bd59a70599bdd3b61e2f88",
+      "bytes": 786476
+    },
+    "ft": {
+      "sha256": "9a19d78852993818a866609713deec1a21ef44711265435774a46707878dd375",
+      "bytes": 786476
+    },
+    "up": {
+      "sha256": "4a4a1867ddd3b0b986ef6039c6d52ffa03b27014cb4a21ab84226bbb02582046",
+      "bytes": 786476
+    },
+    "dn": {
+      "sha256": "ea65ad00c522ce4c4876ebfbcb0b15b18ce0e24334dd4baa41441152b0f3c1ee",
+      "bytes": 786476
+    }
+  },
+  "noExternalAssets": true
+}

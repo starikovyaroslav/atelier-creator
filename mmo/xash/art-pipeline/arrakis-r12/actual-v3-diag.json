@@ -1,0 +1,225 @@
+{
+  "status": "actual-sky-art-diagnostic-only",
+  "skyViews": [
+    {
+      "label": "sky-native-yaw-90-0",
+      "requestedYaw": 90,
+      "matchedTargetYaw": 90,
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-native-yaw-135-1",
+      "requestedYaw": 135,
+      "matchedTargetYaw": 135.65,
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        135.77,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-native-yaw-180-2",
+      "requestedYaw": 180,
+      "matchedTargetYaw": 179.32,
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        181.21,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-native-yaw-225-3",
+      "requestedYaw": 225,
+      "matchedTargetYaw": 220.03,
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        218.81,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-native-yaw-270-4",
+      "requestedYaw": 270,
+      "matchedTargetYaw": 270.93,
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        267.67,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-native-yaw-315-5",
+      "requestedYaw": 315,
+      "matchedTargetYaw": 310.8,
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        310.13,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-native-yaw-0-6",
+      "requestedYaw": 0,
+      "matchedTargetYaw": 359.8,
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        356.71,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-native-yaw-45-7",
+      "requestedYaw": 45,
+      "matchedTargetYaw": 44.16,
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        40.67,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-native-yaw-90-8",
+      "requestedYaw": 90,
+      "matchedTargetYaw": 89.51,
+      "actualPose": [
+        0,
+        -1296,
+        36.03,
+        0,
+        90.49,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-compound-mid-approach",
+      "actualPose": [
+        168.69,
+        -325.78,
+        36.03,
+        0,
+        61.35,
+        1
+      ],
+      "rawSaveUnchanged": true
+    },
+    {
+      "label": "sky-compound-full-silhouette",
+      "actualPose": [
+        513.31,
+        11.91,
+        36.03,
+        0,
+        61.35,
+        1
+      ],
+      "rawSaveUnchanged": true
+    }
+  ],
+  "skyResponses": [
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisbk.tga",
+      "bytes": 786476,
+      "sha256": "ddc9e4377498a3d27d4c1eff1d8493d51638b5c308bd59a70599bdd3b61e2f88"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisft.tga",
+      "bytes": 786476,
+      "sha256": "9a19d78852993818a866609713deec1a21ef44711265435774a46707878dd375"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisdn.tga",
+      "bytes": 786476,
+      "sha256": "ea65ad00c522ce4c4876ebfbcb0b15b18ce0e24334dd4baa41441152b0f3c1ee"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakislf.tga",
+      "bytes": 786476,
+      "sha256": "278ecdb173306f58b11b0ae4210f1863b8b2d0cde496a4aab7209437848ee894"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisrt.tga",
+      "bytes": 786476,
+      "sha256": "5f6b91fb282e441b6318eeb630ec9a37abb475f4ff853e0b64e21846b8f562ed"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/sky/arrakisup.tga",
+      "bytes": 786476,
+      "sha256": "4a4a1867ddd3b0b986ef6039c6d52ffa03b27014cb4a21ab84226bbb02582046"
+    }
+  ],
+  "compoundProof": [
+    {
+      "mode": "native-compound-ack",
+      "frames": 23,
+      "commands": 92,
+      "loaded": 4
+    }
+  ],
+  "compoundResponses": [
+    {
+      "url": "/xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "bytes": 3452184,
+      "sha256": "38f39adfe882b2716d2d920d6eccc4b4cbebee42138ac8ced66e271cd63553fb"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/compound/hive_arrakis_r11_roof_main.mdl",
+      "bytes": 1213812,
+      "sha256": "fe92b56a2b72feae97423ada1c9f32ea0b51133ae1a4f617be4bae5985701cb3"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/compound/hive_arrakis_r11_wall_west.mdl",
+      "bytes": 1181160,
+      "sha256": "5874b61431b7380de1af1775c967039d7f393a2fb7262af50686e2a6191ebb89"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/compound/hive_arrakis_r11_roof_secondary.mdl",
+      "bytes": 1187012,
+      "sha256": "3ac24347a2719b2e5f179d1fba3862c04db19a1b8fcd9522f23483a928b25d02"
+    },
+    {
+      "url": "/xash/worlds/arrakis/basin/compound/hive_arrakis_r11_wall_east_entry.mdl",
+      "bytes": 1195040,
+      "sha256": "19b37e6efe76932953248de3e0ccdd304e96aa05df02c669c1fd8e4023e082dd"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

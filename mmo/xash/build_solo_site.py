@@ -47,7 +47,18 @@ def require_verified_compound_bsp(bsp, proof_file):
         raise SystemExit('Rebuild and verify the accepted Blender-derived Arrakis roof clip merge before packaging campaign worlds')
     return actual
 
+def require_verified_geological_sky(root, proof_file, rebuild_file):
+    p=json.loads(proof_file.read_text());r=json.loads(rebuild_file.read_text())
+    faces=('bk','dn','ft','lf','rt','up')
+    if p.get('status')!='original-blender-evaluated-native-direction-sky-bake' or p.get('edgeRgbMaxDifference')!=0 or p.get('edgePairs')!=6120 or p.get('cornerTriples')!=8 or r.get('status')!='pass' or not r.get('identicalAllSixTgaBytes') or set(p.get('faces',{}))!=set(faces):
+        raise SystemExit('Rebuild and verify all six native Blender geological sky faces before packaging')
+    for face in faces:
+        name='arrakis'+face+'.tga';raw=(root/name).read_bytes();h=hashlib.sha256(raw).hexdigest()
+        if len(raw)!=786476 or h!=p['faces'][face]['sha256'] or h!=r['faceHashes'][name]:raise SystemExit('Unverified or stale geological sky face '+name)
+    return faces
+
 if args.include_campaign_worlds:
+    require_verified_geological_sky(XASH/'art-pipeline/arrakis-r12/sky',XASH/'art-pipeline/arrakis-r12/sky-bake.proof.json',XASH/'art-pipeline/arrakis-r12/independent-rebuild.proof.json')
     require_verified_compound_bsp(XASH / 'art-pipeline/arrakis-r11/arrakis_basin.bsp', XASH / 'art-pipeline/arrakis-r11/clip-rebuild.proof.json')
     require_verified_wind_client(XASH / 'view/runtime/hive_client.wasm', XASH / 'art-pipeline/arrakis-r10/native-build.proof.json')
 
@@ -127,9 +138,10 @@ if args.include_campaign_worlds:
         for entry in m['entries']:put(hero/entry['file'],dest+'/hero/'+entry['file'])
     arr=XASH/'.build/arrakis-textured'
     put(XASH/'art-pipeline/arrakis-r11/arrakis_basin.bsp','xash/worlds/arrakis/basin/arrakis_basin.bsp')
-    for d in ('materials','sky'):
-        for f in sorted((arr/d).iterdir()):
-            if f.suffix in ('.tga','.json'):put(f,'xash/worlds/arrakis/basin/'+d+'/'+f.name)
+    for f in sorted((arr/'materials').iterdir()):
+        if f.suffix in ('.tga','.json'):put(f,'xash/worlds/arrakis/basin/materials/'+f.name)
+    for face in ('bk','dn','ft','lf','rt','up'):
+        f=XASH/'art-pipeline/arrakis-r12/sky'/('arrakis'+face+'.tga');put(f,'xash/worlds/arrakis/basin/sky/'+f.name)
     for d,source in [('worm',XASH/'.build/arrakis/worm'),('hero',XASH/'.build/chapter-hero/basin'),('r4-objects',XASH/'art-pipeline/arrakis-r4/objects')]:
         m=json.loads((source/'manifest.json').read_text())
         put(source/'manifest.json','xash/worlds/arrakis/basin/'+d+'/manifest.json')

@@ -1,0 +1,73 @@
+{
+  "scope": "real JS, local read of staged Studio files, recorded C commands without WASM",
+  "rejectedDamaged": true,
+  "badCases": [
+    "altered counter",
+    "altered west",
+    "altered east",
+    "altered rose",
+    "altered piers",
+    "manifest slot",
+    "manifest anchorNative",
+    "manifest parts",
+    "manifest bounds",
+    "manifest sha256",
+    "manifest bspSha256"
+  ],
+  "changed": [
+    37,
+    41,
+    42,
+    45,
+    46
+  ],
+  "before": [
+    "hive_static 38 ph_saint -171.35999999999999 225.35999999999999 30.24 0 0",
+    "hive_static 39 ph_cart 185.76 -775.8000000000001 7.92 0 0",
+    "hive_static 40 ph_cart 586.8000000000001 -387.71999999999997 0 0 0",
+    "hive_static 41 ph_cart 527.4 428.40000000000003 5.3999999999999995 0 0",
+    "hive_static 42 ph_cart 527.4 730.8000000000001 5.3999999999999995 0 0",
+    "hive_static 43 ph_barrel 606.6 -441 0 0 0",
+    "hive_static 44 ph_barrel 216.71999999999997 -804.6 7.92 0 0",
+    "hive_static 45 ph_barrel 576 428.40000000000003 5.3999999999999995 0 0",
+    "hive_static 46 ph_barrel 576 730.8000000000001 5.3999999999999995 0 0",
+    "hive_static 22 ph_sconce 268.56 -183.6 109.44 90 0",
+    "hive_static 23 ph_pipe 270.71999999999997 -162 149.4 90 0",
+    "hive_static 35 ph_toolchest 280.8 -183.6 38.88 90 0",
+    "hive_static 36 ph_commode -608.4 -439.2 5.3999999999999995 90 0",
+    "hive_static 37 ph_toolchest -259.2 586.8000000000001 7.92 0 0",
+    "hive_static 47 ph_sconce 268.56 -18 109.44 90 0"
+  ],
+  "after": [
+    "hive_static 38 ph_saint -171.35999999999999 225.35999999999999 30.24 0 0",
+    "hive_static 39 ph_cart 185.76 -775.8000000000001 7.92 0 0",
+    "hive_static 40 ph_cart 586.8000000000001 -387.71999999999997 0 0 0",
+    "hive_static 43 ph_barrel 606.6 -441 0 0 0",
+    "hive_static 44 ph_barrel 216.71999999999997 -804.6 7.92 0 0",
+    "hive_static 22 ph_sconce 268.56 -183.6 109.44 90 0",
+    "hive_static 23 ph_pipe 270.71999999999997 -162 149.4 90 0",
+    "hive_static 35 ph_toolchest 280.8 -183.6 38.88 90 0",
+    "hive_static 36 ph_commode -608.4 -439.2 5.3999999999999995 90 0",
+    "hive_static 47 ph_sconce 268.56 -18 109.44 90 0",
+    "hive_static 37 hive_weigh_counter -181.446 573.593 69.326 0 0",
+    "hive_static 41 hive_weigh_west 56.592 613.697 290.556 0 0",
+    "hive_static 42 hive_weigh_east 276.142 616.166 290.556 0 0",
+    "hive_static 45 hive_weigh_rose 215.622 712.683 286.236 0 0",
+    "hive_static 46 hive_weigh_piers 7.452 864.180 250.290 0 0"
+  ],
+  "lights": [
+    "hive_chapter_light 0 -182.70 542.88 68.76 246 159 78 122",
+    "hive_chapter_light 1 -150.84 935.64 95.04 107 192 212 177",
+    "hive_chapter_light 2 150.84 935.64 95.04 107 192 212 177",
+    "hive_chapter_light 0 0.00 -687.42 175.68 205 193 163 188",
+    "hive_chapter_light 1 0.00 -424.44 164.16 136 174 187 190",
+    "hive_chapter_light 2 0.00 -115.56 187.20 245 197 142 248",
+    "hive_chapter_light 0 -182.70 542.88 68.76 246 159 78 122",
+    "hive_chapter_light 1 -150.84 935.64 95.04 107 192 212 177",
+    "hive_chapter_light 2 150.84 935.64 95.04 107 192 212 177",
+    "hive_chapter_light 0 0.00 -687.42 175.68 205 193 163 188",
+    "hive_chapter_light 1 0.00 -424.44 164.16 136 174 187 190",
+    "hive_chapter_light 2 0.00 -115.56 187.20 245 197 142 248"
+  ],
+  "originalLightsRestored": true
+}

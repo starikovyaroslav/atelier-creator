@@ -1,0 +1,42 @@
+[
+  {
+    "name": "hive_weigh_counter",
+    "positionErrorNative": 3.7155151488832416e-06,
+    "parts": 3,
+    "vertices": 3936,
+    "bytes": 457840,
+    "triangles": 2080
+  },
+  {
+    "name": "hive_weigh_west",
+    "positionErrorNative": 1.5253067033427214e-05,
+    "parts": 8,
+    "vertices": 10536,
+    "bytes": 855768,
+    "triangles": 5672
+  },
+  {
+    "name": "hive_weigh_east",
+    "positionErrorNative": 1.5253067033427214e-05,
+    "parts": 8,
+    "vertices": 10536,
+    "bytes": 855768,
+    "triangles": 5672
+  },
+  {
+    "name": "hive_weigh_rose",
+    "positionErrorNative": 1.5197753896245558e-05,
+    "parts": 11,
+    "vertices": 13176,
+    "bytes": 839268,
+    "triangles": 6784
+  },
+  {
+    "name": "hive_weigh_piers",
+    "positionErrorNative": 3.018188476744399e-05,
+    "parts": 9,
+    "vertices": 10176,
+    "bytes": 777712,
+    "triangles": 5576
+  }
+]

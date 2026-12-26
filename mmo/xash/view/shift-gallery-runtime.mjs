@@ -16,7 +16,7 @@ export async function loadShiftGallery(fs){
   fs.writeFile('/rodir/valve/models/hive/'+e.file,b);
  }));
 }
-export function activateShiftGallery(engine){
- GALLERY_PLACEMENTS.forEach(([slot,id,x,y,z,yaw])=>engine.em.command('hive_static '+[slot,id,x*36,-z*36,y*36,yaw,0].join(' ')));
- document.body.dataset.shiftGalleryCount=String(GALLERY_PLACEMENTS.length);
+export function activateShiftGallery(engine,weighHall=false){
+ GALLERY_PLACEMENTS.filter(([slot])=>!weighHall||slot!==37).forEach(([slot,id,x,y,z,yaw])=>engine.em.command('hive_static '+[slot,id,x*36,-z*36,y*36,yaw,0].join(' ')));
+ document.body.dataset.shiftGalleryCount=String(GALLERY_PLACEMENTS.length-(weighHall?1:0));
 }

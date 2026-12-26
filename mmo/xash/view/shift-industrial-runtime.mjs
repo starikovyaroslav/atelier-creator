@@ -19,7 +19,10 @@ export async function loadShiftIndustrial(fs){
   fs.writeFile('/rodir/valve/models/hive/'+e.file,b);
  }));
 }
-export function activateShiftIndustrial(engine){
- SHIFT_INDUSTRIAL_PLACEMENTS.forEach(([id,x,y,z,yaw],i)=>engine.em.command('hive_static '+[38+i,id,x*36,-z*36,y*36,yaw,0].join(' ')));
- document.body.dataset.shiftIndustrialCount=String(SHIFT_INDUSTRIAL_PLACEMENTS.length);
+export function activateShiftIndustrial(engine,weighHall=false){
+ SHIFT_INDUSTRIAL_PLACEMENTS.forEach(([id,x,y,z,yaw],i)=>{
+  if(weighHall&&[41,42,45,46].includes(38+i))return;
+  engine.em.command('hive_static '+[38+i,id,x*36,-z*36,y*36,yaw,0].join(' '));
+ });
+ document.body.dataset.shiftIndustrialCount=String(SHIFT_INDUSTRIAL_PLACEMENTS.length-(weighHall?4:0));
 }

@@ -5,6 +5,7 @@ import {createShiftAudio} from './shift-audio.mjs';
 import {readSettings} from './campaign-settings.mjs';
 import {SHIFT_SIDE_SCENES} from './shift-side-scenes.mjs';
 import {ShiftSpeechPresentation,shiftServiceLightingAt} from './shift-r15-performance.mjs';
+import {weighHallLight} from './shift-weigh-hall.mjs';
 import {setShiftServiceLighting,setShiftQueueLighting,shiftQueueLightingAt} from './hive-chapter-lights.mjs';
 import {shiftAreaAt} from './shift-map.mjs';
 import {shiftGoal} from './shift-ui.mjs';
@@ -40,13 +41,13 @@ const lines={
  ration:['Окно пайка','Наряд принят. Получите паёк согласно решению регистратора.'],exit:['Выход из сектора','Смена закрыта. Ваше решение сохранится.'],
  'public-regulation':['Регламент смены','Пайковая ведомость принимается только с действительной печатью и независимой отметкой счётчика. Публичная копия хранится в архиве.']
 };
-export async function createShiftRuntime(engine,canvas,{storage=localStorage,slot=null,presenter=null,origin=null,npc=false,npcProbe=false,art=false,cinematic=false,fresh=false,presentation=false,r14Service=false}={}){
+export async function createShiftRuntime(engine,canvas,{storage=localStorage,slot=null,presenter=null,origin=null,npc=false,npcProbe=false,art=false,cinematic=false,fresh=false,presentation=false,r14Service=false,weighHall=false}={}){
  const activeDomain=createShiftPlayableDomain();
  const body=document.body,command=c=>engine.em.command(c),saved=fresh?{status:'empty'}:readShift(storage);
  if(saved.status==='invalid')throw Error('Не удалось прочитать изолированное сохранение Смены VII.');
  const soundSettings=readSettings(),sound=createShiftAudio(soundSettings),panel=await loadShiftPanel(engine),prefs=nativeStorySettings(engine,{soundAvailable:presentation?sound.available:null,onApply:s=>{Object.assign(soundSettings,s);sound.apply();if(art)engine.em.command('hive_shift_fx '+(s.atriumEffects?'1':'0'));}}),brain=npc&&presenter?new ShiftNpcBrain(presenter.artCast?SHIFT_ART_NPCS:undefined,{turnPolicies:presenter.turnPolicies,durations:presenter.durations}):null;const activeBindings=normalizeStoryBindings(prefs.settings.bindings);let frozenNpc=null,frozenAt=0,dialogueFocus=null;const visitedAreas=new Set();const nativeNpc={},quickTalk=brain?new QuickTalk({durationByRole:presenter.artCast?{'queue-resident':12000}:{}}):null,quickTrace=brain?new NativeInteraction(layout.bounds):null;if(quickTrace)quickTrace.seq=50000000;
  const rationIndicator=brain?await loadShiftRation(engine):null;
- const speechPresentation=new ShiftSpeechPresentation(),serviceZone=layout.zones.find(z=>z.id==='service-gallery');let serviceLighting=false,queueLighting=false,journalFocusSkill=null,chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false,scene=null,rationPresented=!!saved.state?.used.ration;
+ const speechPresentation=new ShiftSpeechPresentation(),serviceZone=layout.zones.find(z=>z.id==='service-gallery');let hallLight=false,serviceLighting=false,queueLighting=false,journalFocusSkill=null,chapter,object=null,modal=false,journalOpen=false,pauseOpen=false,wasLocked=false,ready=true,gateRequested=false,gateNative=false,scene=null,rationPresented=!!saved.state?.used.ration;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone','СМЕНА VII'),goal=el('div','arrival-goal'),journal=el('small','arrival-save','');
  hud.append(zone,goal,journal);
  const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Кликните для управления');
@@ -82,6 +83,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
   // expired/unstable interaction trace, not a physical exit; preserve last
   // known presentation membership until a new valid pose confirms change.
   // New runtime/map starts with original light state; interaction stays strict.
+  if(weighHall&&position)hallLight=weighHallLight(engine,position,hallLight);
   if(r14Service&&position){const active=shiftServiceLightingAt(position,serviceZone);if(active!==serviceLighting){serviceLighting=active;setShiftServiceLighting(engine,active);}const queueActive=shiftQueueLightingAt(position);if(queueActive!==queueLighting){queueLighting=queueActive;setShiftQueueLighting(engine,queueActive);}}
   goal.textContent=shiftGoal(state,activeDomain.options(state),gateNative);
   journal.textContent='Наряд: '+(state.items.entrySlip?'получен':'ожидается')+' · факты '+state.facts.length+' · '+state.progress.credits+' кр. · '+state.progress.xp+' ОП · I — дело';

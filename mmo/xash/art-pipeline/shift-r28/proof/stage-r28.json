@@ -1,0 +1,34 @@
+{
+  "status": "offline R28 candidate pending art/native QA",
+  "sourceCommit": "da32ce0fd3ff958f43c05498275cbcac9999e417",
+  "parentManifest": "8fed4bb2a7871b2121f972f92160d4fb7c882c4034f01292c59b9f43cb70a1a5",
+  "manifest": "8c17f5c09a9cc14acd058ba447cb3a9c0137279c205f9b491cb4147c4ede9610",
+  "shift": "72d85c54760ceca842a0afb83571460912616aa7b29f383e8be97a6f79c32d56",
+  "runtime": "1196dc51967f99547e78ec9c1e2eb3b58f8b6650b235bf5747906ded2455690e",
+  "bsp": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "cast": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+  "client": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f",
+  "profile": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a",
+  "physicalBytes": 219597236,
+  "maxFile": 20601878,
+  "files": 424,
+  "new": 6,
+  "nested": 257,
+  "materialTransport": {
+    "profile": "xash/transport/material-packs.json",
+    "groups": 6,
+    "logicalMaterialsVerified": 173,
+    "logicalMaterialBytes": 154420827,
+    "physicalArchiveBytes": 64727923
+  },
+  "changed": {
+    "xash/runtime/hive.js": "1196dc51967f99547e78ec9c1e2eb3b58f8b6650b235bf5747906ded2455690e",
+    "xash/shift/weigh-kit/hive_weigh_rose.mdl": "d70d628c4f90d06fe7487f8d276996876775e6ce63a02ab66fd7c41dbce6763c",
+    "xash/shift/weigh-kit/hive_weigh_east.mdl": "e6e00c18ca3c0175da9c5e76af41f9c0a4ac0455da19c0048abb941f3ebc8d2e",
+    "xash/shift/weigh-kit/hive_weigh_piers.mdl": "cefcc8a700ed3a718bd5b50d39dc92f9386b24fd7a86d113f4443fdc2ef064e4",
+    "xash/shift/weigh-kit/hive_weigh_counter.mdl": "e7356120b4e7500c66f4b264c9bfc8049c26bd4fa327d151b6349c88b7bdf583",
+    "xash/shift/weigh-kit/hive_weigh_west.mdl": "d9d706f306783467c9458ad80b169c917fdfb7f776e20ff0bb6758ae3dc26da8",
+    "xash/shift/weigh-kit/manifest.json": "8a6910eadaf286c5ab39d40bc798388c0c4f9b359bc94c51060d79251e414f51"
+  },
+  "allOtherPhysicalBytesExact": true
+}

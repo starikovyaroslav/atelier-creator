@@ -1,0 +1,67 @@
+[
+  {
+    "label": "before-entry",
+    "state": "original",
+    "pose": [
+      -2.19,
+      220.88,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ]
+  },
+  {
+    "label": "first-entry",
+    "state": "hall",
+    "pose": [
+      -2.19,
+      368.12,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ]
+  },
+  {
+    "label": "return-beyond-threshold",
+    "state": "original",
+    "pose": [
+      4.81,
+      205.03,
+      36.03,
+      0,
+      11.13,
+      28,
+      1
+    ]
+  },
+  {
+    "label": "second-entry",
+    "state": "hall",
+    "pose": [
+      -4.56,
+      364.12,
+      36.03,
+      0,
+      11.13,
+      28,
+      1
+    ]
+  },
+  {
+    "label": "reload-native-spawn",
+    "state": "original",
+    "pose": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "scope": "exact R2 native observed unique legal decision checkpoint; no history edits, supported import envelope only",
+  "sourceCheckpoint": "Hive-V28-R2-actual-legal-decision-checkpoint.json",
+  "sourceCheckpointSha256": "37e200e84333314bccc98b68f9bd2342e971f8c73022104b395938ca2bc80ec1",
+  "priorActions": [
+    "accept",
+    "listen",
+    "service-access",
+    "record-signal",
+    "print-counter-copy",
+    "legal"
+  ],
+  "importFileSha256": "3e83d996ffe6a48125e85983f21b1609f6293cfd23f79d9f8df99aa6bc97cc27"
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "hive_weigh_counter",
+    "triangles": 2080,
+    "maxPartVertices": 1680,
+    "textureNames": [
+      "hive_weigh_counter_0.bmp",
+      "hive_weigh_counter_1.bmp",
+      "hive_weigh_counter_2.bmp",
+      "hive_weigh_counter_3.bmp",
+      "hive_weigh_counter_4.bmp",
+      "hive_weigh_counter_5.bmp"
+    ],
+    "worldCentroidErrorNative": 3.796940674601023e-06,
+    "triangleVerticesAllMatched": true
+  },
+  {
+    "id": "hive_weigh_west",
+    "triangles": 5672,
+    "maxPartVertices": 1728,
+    "textureNames": [
+      "hive_weigh_west_0.bmp",
+      "hive_weigh_west_1.bmp",
+      "hive_weigh_west_2.bmp",
+      "hive_weigh_west_3.bmp",
+      "hive_weigh_west_4.bmp",
+      "hive_weigh_west_5.bmp",
+      "hive_weigh_west_6.bmp"
+    ],
+    "worldCentroidErrorNative": 1.9756172765748727e-05,
+    "triangleVerticesAllMatched": true
+  },
+  {
+    "id": "hive_weigh_east",
+    "triangles": 5672,
+    "maxPartVertices": 1728,
+    "textureNames": [
+      "hive_weigh_east_0.bmp",
+      "hive_weigh_east_1.bmp",
+      "hive_weigh_east_2.bmp",
+      "hive_weigh_east_3.bmp",
+      "hive_weigh_east_4.bmp",
+      "hive_weigh_east_5.bmp",
+      "hive_weigh_east_6.bmp"
+    ],
+    "worldCentroidErrorNative": 1.9138439964687636e-05,
+    "triangleVerticesAllMatched": true
+  },
+  {
+    "id": "hive_weigh_rose",
+    "triangles": 6784,
+    "maxPartVertices": 1488,
+    "textureNames": [
+      "hive_weigh_rose_0.bmp",
+      "hive_weigh_rose_1.bmp",
+      "hive_weigh_rose_2.bmp",
+      "hive_weigh_rose_3.bmp",
+      "hive_weigh_rose_4.bmp",
+      "hive_weigh_rose_5.bmp",
+      "hive_weigh_rose_6.bmp"
+    ],
+    "worldCentroidErrorNative": 2.1433106045667e-05,
+    "triangleVerticesAllMatched": true
+  },
+  {
+    "id": "hive_weigh_piers",
+    "triangles": 5576,
+    "maxPartVertices": 1728,
+    "textureNames": [
+      "hive_weigh_piers_0.bmp",
+      "hive_weigh_piers_1.bmp",
+      "hive_weigh_piers_2.bmp",
+      "hive_weigh_piers_3.bmp",
+      "hive_weigh_piers_4.bmp",
+      "hive_weigh_piers_5.bmp"
+    ],
+    "worldCentroidErrorNative": 3.038972180811406e-05,
+    "triangleVerticesAllMatched": true
+  }
+]

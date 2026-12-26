@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "prototype": false,
+  "entries": [
+    {
+      "id": "hive_weigh_counter",
+      "file": "hive_weigh_counter.mdl",
+      "slot": 37,
+      "anchorNative": [
+        -181.446,
+        573.593,
+        69.326
+      ],
+      "triangles": 2080,
+      "uniqueNativeVertices": 3936,
+      "bytes": 457840,
+      "sha256": "e7356120b4e7500c66f4b264c9bfc8049c26bd4fa327d151b6349c88b7bdf583",
+      "bspSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+      "textures": 6,
+      "parts": 3,
+      "bounds": [
+        [
+          -90.72587585449219,
+          -20.18552589416504,
+          -61.10179901123047
+        ],
+        [
+          90.72599792480469,
+          20.1854190826416,
+          61.10199737548828
+        ]
+      ]
+    },
+    {
+      "id": "hive_weigh_west",
+      "file": "hive_weigh_west.mdl",
+      "slot": 41,
+      "anchorNative": [
+        56.592,
+        613.697,
+        290.556
+      ],
+      "triangles": 5672,
+      "uniqueNativeVertices": 10536,
+      "bytes": 855768,
+      "sha256": "d9d706f306783467c9458ad80b169c917fdfb7f776e20ff0bb6758ae3dc26da8",
+      "bspSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+      "textures": 7,
+      "parts": 8,
+      "bounds": [
+        [
+          -499.26678466796875,
+          -205.12362670898438,
+          -285.0840148925781
+        ],
+        [
+          499.2665100097656,
+          205.12295532226562,
+          285.083984375
+        ]
+      ]
+    },
+    {
+      "id": "hive_weigh_east",
+      "file": "hive_weigh_east.mdl",
+      "slot": 42,
+      "anchorNative": [
+        276.142,
+        616.166,
+        290.556
+      ],
+      "triangles": 5672,
+      "uniqueNativeVertices": 10536,
+      "bytes": 855768,
+      "sha256": "e6e00c18ca3c0175da9c5e76af41f9c0a4ac0455da19c0048abb941f3ebc8d2e",
+      "bspSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+      "textures": 7,
+      "parts": 8,
+      "bounds": [
+        [
+          -279.7160339355469,
+          -202.6541290283203,
+          -285.0840148925781
+        ],
+        [
+          279.7165222167969,
+          202.65396118164062,
+          285.083984375
+        ]
+      ]
+    },
+    {
+      "id": "hive_weigh_rose",
+      "file": "hive_weigh_rose.mdl",
+      "slot": 45,
+      "anchorNative": [
+        215.622,
+        712.683,
+        286.236
+      ],
+      "triangles": 6784,
+      "uniqueNativeVertices": 13176,
+      "bytes": 839268,
+      "sha256": "d70d628c4f90d06fe7487f8d276996876775e6ce63a02ab66fd7c41dbce6763c",
+      "bspSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+      "textures": 7,
+      "parts": 11,
+      "bounds": [
+        [
+          -371.5019836425781,
+          -295.4070129394531,
+          -280.7640075683594
+        ],
+        [
+          371.50201416015625,
+          295.4070129394531,
+          280.7640075683594
+        ]
+      ]
+    },
+    {
+      "id": "hive_weigh_piers",
+      "file": "hive_weigh_piers.mdl",
+      "slot": 46,
+      "anchorNative": [
+        7.452,
+        864.18,
+        250.29
+      ],
+      "triangles": 5576,
+      "uniqueNativeVertices": 10176,
+      "bytes": 777712,
+      "sha256": "cefcc8a700ed3a718bd5b50d39dc92f9386b24fd7a86d113f4443fdc2ef064e4",
+      "bspSha256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+      "textures": 6,
+      "parts": 9,
+      "bounds": [
+        [
+          -579.6719970703125,
+          -144.5040283203125,
+          -250.11000061035156
+        ],
+        [
+          579.6719970703125,
+          144.50396728515625,
+          250.1099853515625
+        ]
+      ]
+    }
+  ]
+}

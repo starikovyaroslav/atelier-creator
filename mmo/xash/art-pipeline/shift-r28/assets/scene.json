@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hive_weigh_counter",
+    "slot": 37,
+    "triangles": 2080,
+    "objects": 121
+  },
+  {
+    "id": "hive_weigh_west",
+    "slot": 41,
+    "triangles": 5672,
+    "objects": 268
+  },
+  {
+    "id": "hive_weigh_east",
+    "slot": 42,
+    "triangles": 5672,
+    "objects": 268
+  },
+  {
+    "id": "hive_weigh_rose",
+    "slot": 45,
+    "triangles": 6784,
+    "objects": 252
+  },
+  {
+    "id": "hive_weigh_piers",
+    "slot": 46,
+    "triangles": 5576,
+    "objects": 232
+  }
+]

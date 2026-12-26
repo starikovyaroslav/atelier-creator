@@ -1,0 +1,62 @@
+[
+  {
+    "id": "hive_weigh_counter",
+    "slot": 37,
+    "triangles": 2080,
+    "objects": 121,
+    "samples": 59404,
+    "unblockedLow": 0,
+    "visible": 58235,
+    "lowVisible": 58235,
+    "samplePitchNative": 3,
+    "problemTriangles": []
+  },
+  {
+    "id": "hive_weigh_west",
+    "slot": 41,
+    "triangles": 5672,
+    "objects": 268,
+    "samples": 1901492,
+    "unblockedLow": 0,
+    "visible": 1897498,
+    "lowVisible": 25352,
+    "samplePitchNative": 3,
+    "problemTriangles": []
+  },
+  {
+    "id": "hive_weigh_east",
+    "slot": 42,
+    "triangles": 5672,
+    "objects": 268,
+    "samples": 1901492,
+    "unblockedLow": 0,
+    "visible": 1897498,
+    "lowVisible": 25352,
+    "samplePitchNative": 3,
+    "problemTriangles": []
+  },
+  {
+    "id": "hive_weigh_rose",
+    "slot": 45,
+    "triangles": 6784,
+    "objects": 252,
+    "samples": 274584,
+    "unblockedLow": 0,
+    "visible": 269914,
+    "lowVisible": 43764,
+    "samplePitchNative": 3,
+    "problemTriangles": []
+  },
+  {
+    "id": "hive_weigh_piers",
+    "slot": 46,
+    "triangles": 5576,
+    "objects": 232,
+    "samples": 1202596,
+    "unblockedLow": 0,
+    "visible": 1096095,
+    "lowVisible": 633114,
+    "samplePitchNative": 3,
+    "problemTriangles": []
+  }
+]

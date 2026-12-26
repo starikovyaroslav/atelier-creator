@@ -1,0 +1,348 @@
+{
+  "status": "completed exact native idle contact comparison",
+  "sourceSHA": "5399e67aed6233e65977a0a1e4143469309e9136fd7e5debe0920732175b3742",
+  "candidateSHA": "78d1e75ba1552cd59a99fba8cd9cf1422f445d850d7320f48832df434bb14aa7",
+  "frames": 245,
+  "allNonHandVerticesExact": true,
+  "handInfluencedVertices": 836,
+  "summary": [
+    {
+      "pair": "Lhand/torso",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "Lhand/lower",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "Lhand/Larm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "Rhand/torso",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "Rhand/lower",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "Rhand/Rarm",
+      "oldMax": 5,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": -4
+    },
+    {
+      "pair": "Lhand/Rhand",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L0/L1",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L0/L2",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L0/L3",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L0/L4",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L1/L2",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L1/L3",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L1/L4",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L2/L3",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L2/L4",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L3/L4",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L0/Lpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L1/Lpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L2/Lpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L3/Lpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "L4/Lpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R0/R1",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R0/R2",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R0/R3",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R0/R4",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R1/R2",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R1/R3",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R1/R4",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R2/R3",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R2/R4",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R3/R4",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R0/Rpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R1/Rpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R2/Rpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R3/Rpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "R4/Rpalm",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "Lhand/tools",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "Rhand/tools",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "Lhand/head",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    },
+    {
+      "pair": "Rhand/head",
+      "oldMax": 0,
+      "newMax": 0,
+      "addedMax": 0,
+      "deltaMax": 0
+    }
+  ],
+  "fullProofSHA256": "b97fc1dffac4027eb1d190c187c09a271c1c302e30559198e646a4c4e682e73f",
+  "anatomySummary": {
+    "L": {
+      "Old": {
+        "wristSwingMedian": 59.351209947856,
+        "wristSwingMin": 58.04562459736982,
+        "wristSwingMax": 60.23742815122236,
+        "PIPMedian": [
+          43.00196440015921,
+          40.22222493100881,
+          38.216329204922225,
+          35.49138772102131
+        ]
+      },
+      "New": {
+        "wristSwingMedian": 20.77399959994348,
+        "wristSwingMin": 20.31563567446381,
+        "wristSwingMax": 21.08473073356719,
+        "PIPMedian": [
+          25.595430690296194,
+          22.724709787754804,
+          20.74858149673258,
+          17.743555833628456
+        ]
+      }
+    },
+    "R": {
+      "Old": {
+        "wristSwingMedian": 69.98861112784824,
+        "wristSwingMin": 66.46471978877923,
+        "wristSwingMax": 71.19406926445251,
+        "PIPMedian": [
+          43.00250488760168,
+          40.221886050581865,
+          38.21629597587297,
+          35.49103256591202
+        ]
+      },
+      "New": {
+        "wristSwingMedian": 22.999973208283986,
+        "wristSwingMin": 22.997128304141746,
+        "wristSwingMax": 23.002046640226887,
+        "PIPMedian": [
+          25.595996996384944,
+          22.724387033613485,
+          20.74855473457437,
+          17.743186813356957
+        ]
+      }
+    }
+  }
+}

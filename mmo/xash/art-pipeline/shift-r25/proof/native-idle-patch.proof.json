@@ -1,0 +1,469 @@
+{
+  "status": "exact fixed-size idle block patch",
+  "sourceSHA": "5399e67aed6233e65977a0a1e4143469309e9136fd7e5debe0920732175b3742",
+  "candidateSHA": "78d1e75ba1552cd59a99fba8cd9cf1422f445d850d7320f48832df434bb14aa7",
+  "length": 1511800,
+  "idleRange": [
+    21468,
+    29540
+  ],
+  "idleBlockEncoded": 7962,
+  "idleBlockCapacity": 8072,
+  "editedRotationStreams": 96,
+  "untouchedExistingCompressedStreams": 53,
+  "untouchedLocalPoseSamples": 136048,
+  "allBytesOutsideOriginalIdleRangeExact": true,
+  "allTranslationsBindModelAndNonIdleExact": true,
+  "allUnchangedIdleLocalRotationsExact": true,
+  "maxNativeAuthoredErrorDegrees": 0.003385149839533522,
+  "tracks": [
+    {
+      "bone": "Bip01 L Hand",
+      "maxQuantizationErrorDeg": 0.0033851498395335226,
+      "minimum": [
+        -17092,
+        4551,
+        14738
+      ],
+      "maximum": [
+        -15254,
+        5265,
+        15967
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger0",
+      "maxQuantizationErrorDeg": 0.00026422600542389874,
+      "minimum": [
+        -5824,
+        4091,
+        -5418
+      ],
+      "maximum": [
+        -5824,
+        4091,
+        -5418
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger01",
+      "maxQuantizationErrorDeg": 0.0005205970535791753,
+      "minimum": [
+        -1044,
+        -6362,
+        -3397
+      ],
+      "maximum": [
+        -1044,
+        -6362,
+        -3397
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger02",
+      "maxQuantizationErrorDeg": 0.0011491484542360136,
+      "minimum": [
+        2006,
+        -11618,
+        -6063
+      ],
+      "maximum": [
+        2006,
+        -11618,
+        -6063
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger1",
+      "maxQuantizationErrorDeg": 0.0005502911081008424,
+      "minimum": [
+        5851,
+        -6628,
+        -7286
+      ],
+      "maximum": [
+        5851,
+        -6628,
+        -7286
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger11",
+      "maxQuantizationErrorDeg": 0.0009727773555396382,
+      "minimum": [
+        5769,
+        -4948,
+        -6543
+      ],
+      "maximum": [
+        5769,
+        -4948,
+        -6543
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger12",
+      "maxQuantizationErrorDeg": 0.0006517346359641705,
+      "minimum": [
+        5523,
+        -4424,
+        -6150
+      ],
+      "maximum": [
+        5523,
+        -4424,
+        -6150
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger2",
+      "maxQuantizationErrorDeg": 0.0012390286044123109,
+      "minimum": [
+        6406,
+        -6284,
+        -7246
+      ],
+      "maximum": [
+        6406,
+        -6284,
+        -7246
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger21",
+      "maxQuantizationErrorDeg": 0.0004127332440790021,
+      "minimum": [
+        1719,
+        -5981,
+        -6472
+      ],
+      "maximum": [
+        1719,
+        -5981,
+        -6472
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger22",
+      "maxQuantizationErrorDeg": 0.000275486627541014,
+      "minimum": [
+        2603,
+        -5246,
+        -6087
+      ],
+      "maximum": [
+        2603,
+        -5246,
+        -6087
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger3",
+      "maxQuantizationErrorDeg": 0.0004283466273621148,
+      "minimum": [
+        6769,
+        -5219,
+        -7333
+      ],
+      "maximum": [
+        6769,
+        -5219,
+        -7333
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger31",
+      "maxQuantizationErrorDeg": 0.00039359561314352066,
+      "minimum": [
+        1572,
+        -6164,
+        -6461
+      ],
+      "maximum": [
+        1572,
+        -6164,
+        -6461
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger32",
+      "maxQuantizationErrorDeg": 0.000490852250654773,
+      "minimum": [
+        1762,
+        -5715,
+        -6060
+      ],
+      "maximum": [
+        1762,
+        -5715,
+        -6060
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger4",
+      "maxQuantizationErrorDeg": 0.0003358502765704549,
+      "minimum": [
+        9198,
+        -646,
+        -7951
+      ],
+      "maximum": [
+        9198,
+        -646,
+        -7951
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger41",
+      "maxQuantizationErrorDeg": 0.00044344053532925415,
+      "minimum": [
+        -73,
+        -5251,
+        -6529
+      ],
+      "maximum": [
+        -73,
+        -5251,
+        -6529
+      ]
+    },
+    {
+      "bone": "Bip01 L Finger42",
+      "maxQuantizationErrorDeg": 0.0009993687587332885,
+      "minimum": [
+        -491,
+        -5521,
+        -6092
+      ],
+      "maximum": [
+        -491,
+        -5521,
+        -6092
+      ]
+    },
+    {
+      "bone": "Bip01 R Hand",
+      "maxQuantizationErrorDeg": 0.003234000926707604,
+      "minimum": [
+        -11032,
+        -3972,
+        -2153
+      ],
+      "maximum": [
+        -8362,
+        -3743,
+        29
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger0",
+      "maxQuantizationErrorDeg": 0.00028821158514086054,
+      "minimum": [
+        5824,
+        -4091,
+        -7367
+      ],
+      "maximum": [
+        5824,
+        -4091,
+        -7367
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger01",
+      "maxQuantizationErrorDeg": 0.00035184069211993213,
+      "minimum": [
+        1044,
+        6794,
+        -7514
+      ],
+      "maximum": [
+        1044,
+        6794,
+        -7514
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger02",
+      "maxQuantizationErrorDeg": 0.0011421736124061152,
+      "minimum": [
+        -2006,
+        11616,
+        -6063
+      ],
+      "maximum": [
+        -2006,
+        11616,
+        -6063
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger1",
+      "maxQuantizationErrorDeg": 0.0006520589715340143,
+      "minimum": [
+        -5851,
+        6628,
+        -7286
+      ],
+      "maximum": [
+        -5851,
+        6628,
+        -7286
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger11",
+      "maxQuantizationErrorDeg": 0.0009956552098667132,
+      "minimum": [
+        -5769,
+        4948,
+        -6543
+      ],
+      "maximum": [
+        -5769,
+        4948,
+        -6543
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger12",
+      "maxQuantizationErrorDeg": 0.0005916153145715652,
+      "minimum": [
+        -5523,
+        4424,
+        -6150
+      ],
+      "maximum": [
+        -5523,
+        4424,
+        -6150
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger2",
+      "maxQuantizationErrorDeg": 0.0014361962632170136,
+      "minimum": [
+        -6406,
+        6284,
+        -7247
+      ],
+      "maximum": [
+        -6406,
+        6284,
+        -7247
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger21",
+      "maxQuantizationErrorDeg": 0.0004357684220495115,
+      "minimum": [
+        -1719,
+        5981,
+        -6472
+      ],
+      "maximum": [
+        -1719,
+        5981,
+        -6472
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger22",
+      "maxQuantizationErrorDeg": 0.00027111999125823446,
+      "minimum": [
+        -2603,
+        5246,
+        -6087
+      ],
+      "maximum": [
+        -2603,
+        5246,
+        -6087
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger3",
+      "maxQuantizationErrorDeg": 0.0005031354261678584,
+      "minimum": [
+        -6770,
+        5499,
+        -7333
+      ],
+      "maximum": [
+        -6770,
+        5499,
+        -7333
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger31",
+      "maxQuantizationErrorDeg": 0.0004209859107673595,
+      "minimum": [
+        -1572,
+        6164,
+        -6461
+      ],
+      "maximum": [
+        -1572,
+        6164,
+        -6461
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger32",
+      "maxQuantizationErrorDeg": 0.0004700818330018961,
+      "minimum": [
+        -1762,
+        5715,
+        -6060
+      ],
+      "maximum": [
+        -1762,
+        5715,
+        -6060
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger4",
+      "maxQuantizationErrorDeg": 0.000362392245975691,
+      "minimum": [
+        -9863,
+        702,
+        -7951
+      ],
+      "maximum": [
+        -9863,
+        702,
+        -7951
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger41",
+      "maxQuantizationErrorDeg": 0.00044519828881274667,
+      "minimum": [
+        73,
+        5251,
+        -6529
+      ],
+      "maximum": [
+        73,
+        5251,
+        -6529
+      ]
+    },
+    {
+      "bone": "Bip01 R Finger42",
+      "maxQuantizationErrorDeg": 0.0010179478943859296,
+      "minimum": [
+        491,
+        5521,
+        -6092
+      ],
+      "maximum": [
+        491,
+        5521,
+        -6092
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 // Authored presentation, independent of campaign state mutations; wrong
 // observations remain inside the same trace-authorized dialogue.
+import {r34ChapterDialogue} from './shift-campaign-narrative.mjs';
 const texts={
  tithe:{
   mara:['Мара · старшая кладовщица','«Десятину требуют к концу смены, а ведомость не сходится. Проверь обе партии. Если печать поставить сейчас, недостачу спишут на моих людей».'],
@@ -35,6 +36,7 @@ const texts={
 };
 const decisions={legal:'Проверенная печать',witness:'Свидетельство Иво',report:'Официальная недостача',bargain:'Исправленная ведомость',mercy:'Провизия жителям',official:'Официальный доклад',truth:'Доклад с показаниями',order:'Ведомственный порядок',compromise:'Прозрачный компромисс',residents:'Контроль жителей'};
 export function chapterDialogue(zone,id,state){
+ const shifted=r34ChapterDialogue(zone,id,state);if(shifted)return shifted;
  const [title,text]=texts[zone]?.[id]??[id,'Запись личного дела.'];
  if(zone==='verdict'&&id==='docket')return{title,text:text+' '+Object.values(state.decisions).map(d=>decisions[d]??d).join(' · ')+'.'};
  if(zone==='epilogue'){

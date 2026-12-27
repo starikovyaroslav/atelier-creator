@@ -13,10 +13,11 @@ import {chapterActor} from './hive-chapter-ambient.mjs';
 import {cycleMenuFocus} from './arrival-input.mjs';
 import {HIVE_CHAPTER_INDEX} from './hive-chapter-data.mjs';
 import {availableActions} from './hive-campaign-state.mjs';
+import {r34StoryRecords} from './shift-campaign-narrative.mjs';
 import {NATIVE_HIVE_LAYOUTS,nativeChapterUrl} from './hive-chapter-launch.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const fmt=n=>Number(n).toFixed(3);
-export async function createHiveChapterRuntime(engine,canvas,layout,save,storage=localStorage,{onLoaded=()=>{}}={}){
+export async function createHiveChapterRuntime(engine,canvas,layout,save,storage=localStorage,{onLoaded=()=>{},domain=null,chapterUrl=nativeChapterUrl,menuUrl='/xash/?atrium=1&story=1'}={}){
  const prefs=nativeStorySettings(engine),activeBindings=normalizeStoryBindings(prefs.settings.bindings);const body=document.body;body.classList.add('arrival-story');let ready=false,menu=null,modal=null,lockedBefore=false,chapter;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone',HIVE_CHAPTER_INDEX[layout.zoneId].title.toUpperCase()),goal=el('div','arrival-goal'),saved=el('small','arrival-save','Сохранено');
  hud.append(zone,goal,saved);
@@ -38,7 +39,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
    if(!s.decisions.tithe)return 'Передайте решение у окна учёта в северной части зала.';
    return 'Пройдите к грузовому подъёмнику на севере.';
   }
-  return availableActions(s).map(a=>a.label).slice(0,3).join(' · ');
+  return (domain?domain.options(s):availableActions(s)).map(a=>a.label).slice(0,3).join(' · ');
  }
  function update(){
   const visible=ready&&!menu&&!modal,locked=document.pointerLockElement===canvas;
@@ -49,7 +50,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  function show(kind,h,p){menu=kind;release();chapter.pause(kind!=='interaction');layer.hidden=false;heading.textContent=h;paragraph.textContent=p;choices.replaceChildren();feedback.textContent='';close.hidden=false;layer.classList.toggle('arrival-journal',kind==='journal');update();}
  function dismiss(){if(menu==='transition')return;if(modal){chapter.close();return;}menu=null;chapter.pause(false);layer.hidden=true;update();capture.focus();}
  close.addEventListener('click',dismiss);
- chapter=new NativeHiveChapter(layout,save,{storage,emit:packet=>{
+ chapter=new NativeHiveChapter(layout,save,{storage,...(domain?{domain}:{}),emit:packet=>{
   if(packet.type==='chapter-modal'){
    modal=packet.target;
    if(modal){const d=chapterDialogue(layout.zoneId,modal,chapter.state);show('interaction',d.title,d.text);for(const a of packet.options)button(a.label,()=>challenge(a,0));(choices.querySelector('button')??close).focus();}
@@ -60,9 +61,9 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
    if(packet.transition||packet.state.finished){
     show('transition',packet.state.finished?'История завершена':'Наряд закрыт',packet.state.finished?'Решения внесены в личное дело.':'Грузовой подъёмник готов. Прогресс сохранён.');
     close.hidden=true;
-    if(packet.transition&&NATIVE_HIVE_LAYOUTS[packet.transition])button('Следующая глава',()=>location.assign(nativeChapterUrl(packet.transition)));
+    if(packet.transition&&NATIVE_HIVE_LAYOUTS[packet.transition])button('Следующая глава',()=>location.assign(chapterUrl(packet.transition)));
     else if(packet.transition)paragraph.textContent='Прогресс сохранён у подъёмника. Следующая глава ещё не включена в эту сборку.';
-    button('Главное меню',()=>location.assign('/xash/?atrium=1&story=1')); 
+    button('Главное меню',()=>location.assign(menuUrl)); 
    }
    update();
   }else if(packet.type==='chapter-training'){journal();saved.textContent='Навык улучшен · сохранено';}else if(packet.type==='chapter-error'){feedback.textContent=packet.message;saved.textContent='Сохранение недоступно';}
@@ -73,8 +74,8 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
   for(const [i,label] of step.options.entries())button(label,()=>{if(i!==step.correct){feedback.textContent='Сверьте показание с записью выше.';return;}challenge(action,index+1);});
   (choices.querySelector('button')??close).focus();
  }
- function journal(){const p=chapter.state.progress,pose=chapter.motion.current(),targets=chapter.targets();show('journal','Личное дело',currentGoal());paragraph.textContent+='  •  '+p.credits+' кр.  •  '+p.xp+' ОП';choices.append(createZoneJournalMap(layout,pose,targets));const records=el('div','arrival-archive-ledger');for(const a of HIVE_CHAPTER_INDEX[layout.zoneId].actions.filter(a=>chapter.state.used[a.id]))records.append(el('p','', '✓ '+a.label));choices.append(records);const persona=personaSnapshot(chapter.state.player.persona,p.xp),skills=el('details','arrival-persona'),sum=el('summary','',persona.originName+' · '+persona.points+' очк. навыков');skills.append(sum);for(const sk of persona.skills){const row=el('div','arrival-setting');row.append(el('span','',sk.label+' / '+sk.level+' из 3'));const b=el('button','arrival-option','Улучшить '+sk.label);b.type='button';b.disabled=!sk.canTrain;b.onclick=()=>chapter.train(sk.id);row.append(b);skills.append(row);}choices.append(skills);close.focus();}
- function pause(){show('pause','Пауза','Наряд и решения сохраняются после каждого действия.');button('Продолжить',dismiss);button('Журнал',journal);choices.append(prefs.panel(),prefs.fullscreen());button('Главное меню',()=>location.assign('/xash/?atrium=1&story=1'));close.focus();}
+ function journal(){const p=chapter.state.progress,pose=chapter.motion.current(),targets=chapter.targets();show('journal','Личное дело',currentGoal());paragraph.textContent+='  •  '+p.credits+' кр.  •  '+p.xp+' ОП';choices.append(createZoneJournalMap(layout,pose,targets));const records=el('div','arrival-archive-ledger');for(const a of HIVE_CHAPTER_INDEX[layout.zoneId].actions.filter(a=>chapter.state.used[a.id]))records.append(el('p','', '✓ '+a.label));choices.append(records);if(domain){paragraph.textContent+=' · Ведомство '+p.reputation.authority+' / жители '+p.reputation.residents;const upstream=el('section','arrival-archive-ledger');for(const r of r34StoryRecords(chapter.state))upstream.append(el('h3','',r.title),el('p','',r.text));choices.append(upstream);}const actualPersona=chapter.state.player.persona,persona=actualPersona?personaSnapshot(actualPersona,p.xp):null,skills=el('details','arrival-persona'),sum=el('summary','',persona?persona.originName+' · '+persona.points+' очк. навыков':'Без специализации');skills.append(sum);if(!persona)skills.append(el('p','','Базовые способы решения доступны.'));for(const sk of persona?.skills??[]){const row=el('div','arrival-setting');row.append(el('span','',sk.label+' / '+sk.level+' из 3'));const b=el('button','arrival-option','Улучшить '+sk.label);b.type='button';b.disabled=!sk.canTrain;b.onclick=()=>chapter.train(sk.id);row.append(b);skills.append(row);}choices.append(skills);close.focus();}
+ function pause(){show('pause','Пауза','Наряд и решения сохраняются после каждого действия.');button('Продолжить',dismiss);button('Журнал',journal);choices.append(prefs.panel(),prefs.fullscreen());button('Главное меню',()=>location.assign(menuUrl));close.focus();}
  const rawRoster=actorRoster(layout),roster=layout.zoneId!=='epilogue'?rawRoster:rawRoster.map(a=>a[5]==='resident-b'&&chapter.state.decisions.verdict==='order'?Object.freeze(['guard',...a.slice(1)]):a),models=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';fs.mkdirTree(dir);
  const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет моделей жителей');return r.json();});
  for(const style of new Set(roster.map(a=>a[0]))){const item=manifest.find(m=>m.style===style&&/^[a-f0-9]{20}$/.test(m.hash)&&m.file==='a_'+m.hash+'.mdl');if(!item)throw Error('Нет модели '+style);const raw=await fetch('/xash/avatars/'+item.file).then(r=>{if(!r.ok)throw Error('Нет модели '+style);return r.arrayBuffer();});const bytes=new Uint8Array(raw);const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');if(bytes.length>2**21||hash!==item.sha||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);}
@@ -107,6 +108,6 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  }else body.dataset.chapterIntro='resume';
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;command('hive_arrival_look '+(locked&&!menu&&!modal?'1':'0'));if(lockedBefore&&!locked&&!menu&&!modal)pause();lockedBefore=locked;update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)release();});
- release();ready=true;prefs.camera.resume();body.dataset.chapterHistory=String(save.history.length);body.dataset.chapterReady='true';command('hive_arrival_look 0');update();requestAnimationFrame(tick);if(chapter.state.finished){show('transition','История завершена','Личное дело сохранено.');close.hidden=true;button('Главное меню',()=>location.assign('/'));}
+ release();ready=true;prefs.camera.resume();body.dataset.chapterHistory=String(save.history.length);body.dataset.chapterReady='true';command('hive_arrival_look 0');update();requestAnimationFrame(tick);if(chapter.state.finished){show('transition','История завершена','Личное дело сохранено.');close.hidden=true;button('Главное меню',()=>location.assign(domain?menuUrl:'/'));}
  return {onEngineLine(line){if(chapter.observe(line))update();},handleKey(e){if(!ready||e.type!=='keydown'||e.repeat)return false;if((modal||menu)&&e.target?.closest?.('button,input,select,textarea,summary,a')&&['Space','Enter','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return false;const code=canonicalStoryCode(e.code,activeBindings),keys=[...MOVE_KEYS,'KeyE'];if(code==='Escape'){if(menu||modal)dismiss();else pause();return true;}if(menu||modal){if(code==='Tab')return cycleMenuFocus(panel,e.shiftKey);if(code==='KeyI'&&menu==='journal'){dismiss();return true;}if(e.target instanceof HTMLElement&&e.target.closest('button,input,select'))return false;return keys.includes(code);}if(code==='KeyI'||code==='KeyJ'){journal();return true;}if(code==='KeyV'){prefs.camera.toggle();return true;}if(document.pointerLockElement!==canvas)return keys.includes(code)&&!(e.target===capture&&code==='Space');if(code==='KeyE'){const r=chapter.request();if(r)command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));return true;}return false;}};
 }

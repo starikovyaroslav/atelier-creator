@@ -1,0 +1,39 @@
+{
+  "pitchMatrixSign": 1.0,
+  "status": "whole convex cap disks conservatively contained in neighboring exact native outer shell along original spline",
+  "pairs": 3627,
+  "minFullDiskMargin": -5.961263052984526,
+  "failed": 3547,
+  "worst": [
+    {
+      "ms": 4275,
+      "slot": 0,
+      "back": -3.745808495492672,
+      "front": -5.961263052984526
+    },
+    {
+      "ms": 4250,
+      "slot": 0,
+      "back": -3.8587813754363216,
+      "front": -5.930113376994491
+    },
+    {
+      "ms": 4225,
+      "slot": 0,
+      "back": -3.9644688255044818,
+      "front": -5.895409573771158
+    },
+    {
+      "ms": 4300,
+      "slot": 0,
+      "back": -3.625752877044466,
+      "front": -5.89494891176666
+    },
+    {
+      "ms": 4200,
+      "slot": 0,
+      "back": -4.063560512024035,
+      "front": -5.85972124421213
+    }
+  ]
+}

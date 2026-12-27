@@ -1,0 +1,1137 @@
+{
+  "status": "pass",
+  "mode": "full-default",
+  "scope": "fresh normal direct entire physical route, full worm, exact mid/final reload",
+  "initialLoadMs": 22586,
+  "elapsedMs": 274089,
+  "lookoutPose": [
+    -26.22,
+    185.66,
+    36.03,
+    0,
+    74.72,
+    1
+  ],
+  "sceneViews": [
+    {
+      "label": "native-worm-emergence",
+      "target": 2650,
+      "before": {
+        "ms": 2717,
+        "segments": 3,
+        "headHeight": 3.800677141632419,
+        "cameraSamples": 67
+      },
+      "after": {
+        "ms": 4333,
+        "segments": 7,
+        "cameraSamples": 86
+      },
+      "matchedReferenceMs": 2650
+    },
+    {
+      "label": "native-worm-front",
+      "target": 5366,
+      "before": {
+        "ms": 5433,
+        "segments": 9,
+        "headHeight": 18.07445342962837,
+        "cameraSamples": 111
+      },
+      "after": {
+        "ms": 7366,
+        "segments": 12,
+        "cameraSamples": 128
+      },
+      "matchedReferenceMs": 5366
+    },
+    {
+      "label": "native-worm-crest",
+      "target": 7133,
+      "before": {
+        "ms": 7466,
+        "segments": 12,
+        "headHeight": 8.931641936286566,
+        "cameraSamples": 131
+      },
+      "after": {
+        "ms": 8716,
+        "segments": 12,
+        "cameraSamples": 148
+      },
+      "matchedReferenceMs": 7133
+    },
+    {
+      "label": "native-worm-descent",
+      "target": 9016,
+      "before": {
+        "ms": 9033,
+        "segments": 12,
+        "headHeight": 1.499688097116672,
+        "cameraSamples": 158
+      },
+      "after": {
+        "ms": 10866,
+        "segments": 12,
+        "cameraSamples": 176
+      },
+      "matchedReferenceMs": 9016
+    }
+  ],
+  "scene": {
+    "mode": "complete",
+    "samples": 239,
+    "segments": 12,
+    "airMax": 36,
+    "lastMs": 15383
+  },
+  "nativeAcks": [
+    "[11:42:36] HIVE_ACTOR_LOADED models/hive/arrakis_worm_head.mdl",
+    "[11:42:36] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:37] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:37] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:38] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:38] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:38] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:39] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:39] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:40] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:40] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl",
+    "[11:42:41] HIVE_ACTOR_LOADED models/hive/arrakis_worm_body.mdl"
+  ],
+  "physical": [
+    {
+      "kind": "existing-water-platform-native-wall",
+      "proof": {
+        "poses": [
+          [
+            -100.59,
+            -979.06,
+            36.03,
+            0,
+            175.55,
+            1
+          ],
+          [
+            -129.25,
+            -976.81,
+            36.03,
+            0,
+            175.55,
+            1
+          ],
+          [
+            -166.84,
+            -973.91,
+            36.03,
+            0,
+            175.55,
+            1
+          ],
+          [
+            -195.19,
+            -971.69,
+            36.03,
+            0,
+            175.55,
+            1
+          ],
+          [
+            -199.97,
+            -968.47,
+            36.03,
+            0,
+            175.55,
+            1
+          ],
+          [
+            -199.97,
+            -966.53,
+            36.03,
+            0,
+            175.55,
+            1
+          ],
+          [
+            -199.97,
+            -965.62,
+            36.03,
+            0,
+            175.55,
+            1
+          ]
+        ],
+        "stopped": 2,
+        "rawSaveUnchanged": true
+      }
+    },
+    {
+      "kind": "native-ground-jump-crouch",
+      "ground": [
+        -26.22,
+        185.66,
+        36.03,
+        0,
+        74.72,
+        28,
+        1
+      ],
+      "jump": [
+        [
+          -26.22,
+          185.66,
+          59.03,
+          0,
+          74.72,
+          28,
+          0
+        ],
+        [
+          -26.22,
+          185.66,
+          59.03,
+          0,
+          74.72,
+          28,
+          0
+        ],
+        [
+          -26.22,
+          185.66,
+          80.66,
+          0,
+          74.72,
+          28,
+          0
+        ],
+        [
+          -26.22,
+          185.66,
+          73,
+          0,
+          74.72,
+          28,
+          0
+        ],
+        [
+          -26.22,
+          185.66,
+          73,
+          0,
+          74.72,
+          28,
+          0
+        ],
+        [
+          -26.22,
+          185.66,
+          40.66,
+          0,
+          74.72,
+          28,
+          0
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ],
+        [
+          -26.22,
+          185.66,
+          36.03,
+          0,
+          74.72,
+          28,
+          1
+        ]
+      ],
+      "landed": [
+        -26.22,
+        185.66,
+        36.03,
+        0,
+        74.72,
+        28,
+        1
+      ],
+      "crouch": [
+        -26.22,
+        185.66,
+        18.03,
+        0,
+        74.72,
+        12,
+        1
+      ],
+      "rise": [
+        -26.22,
+        185.66,
+        36.03,
+        0,
+        74.72,
+        28,
+        1
+      ]
+    }
+  ],
+  "visits": [
+    {
+      "id": "water",
+      "action": "take-water",
+      "pose": [
+        -469.66,
+        -1020.97,
+        36.03,
+        0,
+        85.09,
+        1
+      ],
+      "proof": {
+        "steps": [
+          {
+            "verb": "inspect",
+            "field": "seal"
+          },
+          {
+            "verb": "operate",
+            "field": "valve",
+            "mode": "open"
+          },
+          {
+            "verb": "fill",
+            "field": "two-measures",
+            "mode": "filled"
+          },
+          {
+            "verb": "confirm",
+            "field": "dispensed"
+          }
+        ],
+        "reading": {
+          "measures": 2,
+          "valve": "open",
+          "record": "dispensed"
+        }
+      }
+    },
+    {
+      "id": "guide",
+      "action": "hear-guide",
+      "pose": [
+        475.22,
+        -973.84,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "proof": null
+    },
+    {
+      "id": "shelter",
+      "action": "route-short",
+      "pose": [
+        -640.09,
+        -355.19,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "proof": null
+    },
+    {
+      "id": "direct-route",
+      "action": "cross-direct",
+      "pose": [
+        -137.5,
+        -153.69,
+        36.03,
+        0,
+        97.94,
+        1
+      ],
+      "proof": null
+    },
+    {
+      "id": "lookout",
+      "action": "observe-worm",
+      "pose": [
+        -26.22,
+        185.66,
+        36.03,
+        0,
+        74.72,
+        1
+      ],
+      "proof": null
+    },
+    {
+      "id": "station",
+      "action": "recover-water",
+      "pose": [
+        640.84,
+        360.25,
+        36.03,
+        0,
+        90.68,
+        1
+      ],
+      "proof": {
+        "steps": [
+          {
+            "verb": "inspect",
+            "field": "pressure",
+            "mode": "inspected"
+          },
+          {
+            "verb": "select",
+            "field": "available-reserve"
+          },
+          {
+            "verb": "operate",
+            "field": "reserve-valve",
+            "mode": "recovered"
+          },
+          {
+            "verb": "confirm",
+            "field": "collected"
+          }
+        ],
+        "reading": {
+          "reserve": 1,
+          "pressure": "stable",
+          "record": "collected"
+        }
+      }
+    },
+    {
+      "id": "station",
+      "action": "water-expedition",
+      "pose": [
+        640.84,
+        360.25,
+        36.03,
+        0,
+        90.68,
+        1
+      ],
+      "proof": {
+        "steps": [
+          {
+            "verb": "select",
+            "field": "expedition",
+            "mode": "expedition"
+          },
+          {
+            "verb": "confirm",
+            "field": "expedition"
+          }
+        ],
+        "reading": {
+          "destination": "expedition",
+          "reserve": 1
+        }
+      }
+    },
+    {
+      "id": "exit",
+      "action": "finish",
+      "pose": [
+        -1069.53,
+        802.62,
+        36.03,
+        0,
+        107.15,
+        1
+      ],
+      "proof": null
+    }
+  ],
+  "controls": [
+    {
+      "action": "take-water",
+      "wrongRejected": true
+    },
+    {
+      "action": "take-water",
+      "verb": "inspect",
+      "field": "seal",
+      "mode": null,
+      "actual": true
+    },
+    {
+      "action": "take-water",
+      "verb": "operate",
+      "field": "valve",
+      "mode": "open",
+      "actual": true
+    },
+    {
+      "action": "take-water",
+      "verb": "fill",
+      "field": "two-measures",
+      "mode": "filled",
+      "actual": true
+    },
+    {
+      "action": "recover-water",
+      "wrongRejected": true
+    },
+    {
+      "action": "recover-water",
+      "verb": "inspect",
+      "field": "pressure",
+      "mode": "inspected",
+      "actual": true
+    },
+    {
+      "action": "recover-water",
+      "verb": "select",
+      "field": "available-reserve",
+      "mode": null,
+      "actual": true
+    },
+    {
+      "action": "recover-water",
+      "verb": "operate",
+      "field": "reserve-valve",
+      "mode": "recovered",
+      "actual": true
+    },
+    {
+      "action": "water-expedition",
+      "wrongRejected": true
+    },
+    {
+      "action": "water-expedition",
+      "verb": "select",
+      "field": "expedition",
+      "mode": "expedition",
+      "actual": true
+    }
+  ],
+  "ack": [
+    {
+      "kind": "water",
+      "mode": "sealed",
+      "actual": true
+    },
+    {
+      "kind": "water",
+      "mode": "open",
+      "actual": true
+    },
+    {
+      "kind": "water",
+      "mode": "filled",
+      "actual": true
+    },
+    {
+      "kind": "water",
+      "mode": "filled",
+      "actual": true
+    },
+    {
+      "kind": "direct",
+      "mode": "marker",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "idle",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "inspected",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "recovered",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "recovered",
+      "actual": true
+    },
+    {
+      "kind": "condenser",
+      "mode": "expedition",
+      "actual": true
+    }
+  ],
+  "save": {
+    "version": 2,
+    "worldId": "arrakis",
+    "zoneId": "basin",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "water",
+        "action": "take-water",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "seal"
+            },
+            {
+              "verb": "operate",
+              "field": "valve",
+              "mode": "open"
+            },
+            {
+              "verb": "fill",
+              "field": "two-measures",
+              "mode": "filled"
+            },
+            {
+              "verb": "confirm",
+              "field": "dispensed"
+            }
+          ],
+          "reading": {
+            "measures": 2,
+            "valve": "open",
+            "record": "dispensed"
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "guide",
+        "action": "hear-guide"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "shelter",
+        "action": "route-short"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "direct-route",
+        "action": "cross-direct"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "lookout",
+        "action": "observe-worm"
+      },
+      {
+        "type": "scene-complete",
+        "id": "shai-hulud",
+        "mode": "complete"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "station",
+        "action": "recover-water",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "pressure",
+              "mode": "inspected"
+            },
+            {
+              "verb": "select",
+              "field": "available-reserve"
+            },
+            {
+              "verb": "operate",
+              "field": "reserve-valve",
+              "mode": "recovered"
+            },
+            {
+              "verb": "confirm",
+              "field": "collected"
+            }
+          ],
+          "reading": {
+            "reserve": 1,
+            "pressure": "stable",
+            "record": "collected"
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "station",
+        "action": "water-expedition",
+        "proof": {
+          "steps": [
+            {
+              "verb": "select",
+              "field": "expedition",
+              "mode": "expedition"
+            },
+            {
+              "verb": "confirm",
+              "field": "expedition"
+            }
+          ],
+          "reading": {
+            "destination": "expedition",
+            "reserve": 1
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "exit",
+        "action": "finish"
+      }
+    ]
+  },
+  "restored": {
+    "version": 2,
+    "worldId": "arrakis",
+    "zoneId": "basin",
+    "history": [
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "water",
+        "action": "take-water",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "seal"
+            },
+            {
+              "verb": "operate",
+              "field": "valve",
+              "mode": "open"
+            },
+            {
+              "verb": "fill",
+              "field": "two-measures",
+              "mode": "filled"
+            },
+            {
+              "verb": "confirm",
+              "field": "dispensed"
+            }
+          ],
+          "reading": {
+            "measures": 2,
+            "valve": "open",
+            "record": "dispensed"
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "guide",
+        "action": "hear-guide"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "shelter",
+        "action": "route-short"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "direct-route",
+        "action": "cross-direct"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "lookout",
+        "action": "observe-worm"
+      },
+      {
+        "type": "scene-complete",
+        "id": "shai-hulud",
+        "mode": "complete"
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "station",
+        "action": "recover-water",
+        "proof": {
+          "steps": [
+            {
+              "verb": "inspect",
+              "field": "pressure",
+              "mode": "inspected"
+            },
+            {
+              "verb": "select",
+              "field": "available-reserve"
+            },
+            {
+              "verb": "operate",
+              "field": "reserve-valve",
+              "mode": "recovered"
+            },
+            {
+              "verb": "confirm",
+              "field": "collected"
+            }
+          ],
+          "reading": {
+            "reserve": 1,
+            "pressure": "stable",
+            "record": "collected"
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "station",
+        "action": "water-expedition",
+        "proof": {
+          "steps": [
+            {
+              "verb": "select",
+              "field": "expedition",
+              "mode": "expedition"
+            },
+            {
+              "verb": "confirm",
+              "field": "expedition"
+            }
+          ],
+          "reading": {
+            "destination": "expedition",
+            "reserve": 1
+          }
+        }
+      },
+      {
+        "type": "choice",
+        "chapter": "basin",
+        "target": "exit",
+        "action": "finish"
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "path": "xash/runtime/hive.js",
+      "status": 200,
+      "bytes": 1856906,
+      "sha256": "c399ee678bf1f814a68f960c616a073da00f268837bb759faef3ce00b0827d30"
+    },
+    {
+      "path": "xash/transport/material-packs.json",
+      "status": 200,
+      "bytes": 31865,
+      "sha256": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "bytes": 3492840,
+      "sha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a"
+    },
+    {
+      "path": "xash/runtime/hive_client.wasm",
+      "status": 200,
+      "bytes": 262021,
+      "sha256": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f"
+    },
+    {
+      "path": "xash/transport/arrakis-materials.zip",
+      "status": 200,
+      "bytes": 19900258,
+      "sha256": "dc9db56cb2c0dd3160b393657db354bebd98b66d44012a60b5aab923cb828cf1"
+    },
+    {
+      "path": "xash/transport/arrakis-sky.zip",
+      "status": 200,
+      "bytes": 271144,
+      "sha256": "2fbceb9f33426932c0c78d278fd639ee788c9072557423540be7181e8f12743e"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/worm/manifest.json",
+      "status": 200,
+      "bytes": 1027,
+      "sha256": "04ade161ba2b7d4b56df286fd13d7d76765042ca556bcd38534857f95c4ab880"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "bytes": 845988,
+      "sha256": "60cfc1604d5ada5b414bf2e67646c74ed573951b3975e4347a7227bacaa4802b"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "bytes": 1651148,
+      "sha256": "861f3661ca07d0550bf91f1a56729e5f293fb3ad7eb67d31bb8d7e617549403d"
+    },
+    {
+      "path": "xash/runtime/hive.js",
+      "status": 200,
+      "bytes": 1856906,
+      "sha256": "c399ee678bf1f814a68f960c616a073da00f268837bb759faef3ce00b0827d30"
+    },
+    {
+      "path": "xash/transport/material-packs.json",
+      "status": 200,
+      "bytes": 31865,
+      "sha256": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "bytes": 3492840,
+      "sha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a"
+    },
+    {
+      "path": "xash/transport/arrakis-materials.zip",
+      "status": 200,
+      "bytes": 19900258,
+      "sha256": "dc9db56cb2c0dd3160b393657db354bebd98b66d44012a60b5aab923cb828cf1"
+    },
+    {
+      "path": "xash/transport/arrakis-sky.zip",
+      "status": 200,
+      "bytes": 271144,
+      "sha256": "2fbceb9f33426932c0c78d278fd639ee788c9072557423540be7181e8f12743e"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/worm/manifest.json",
+      "status": 200,
+      "bytes": 1027,
+      "sha256": "04ade161ba2b7d4b56df286fd13d7d76765042ca556bcd38534857f95c4ab880"
+    },
+    {
+      "path": "xash/runtime/hive_client.wasm",
+      "status": 200,
+      "bytes": 262021,
+      "sha256": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "bytes": 845988,
+      "sha256": "60cfc1604d5ada5b414bf2e67646c74ed573951b3975e4347a7227bacaa4802b"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "bytes": 1651148,
+      "sha256": "861f3661ca07d0550bf91f1a56729e5f293fb3ad7eb67d31bb8d7e617549403d"
+    },
+    {
+      "path": "xash/runtime/hive.js",
+      "status": 200,
+      "bytes": 1856906,
+      "sha256": "c399ee678bf1f814a68f960c616a073da00f268837bb759faef3ce00b0827d30"
+    },
+    {
+      "path": "xash/transport/material-packs.json",
+      "status": 200,
+      "bytes": 31865,
+      "sha256": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/arrakis_basin.bsp",
+      "status": 200,
+      "bytes": 3492840,
+      "sha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a"
+    },
+    {
+      "path": "xash/transport/arrakis-materials.zip",
+      "status": 200,
+      "bytes": 19900258,
+      "sha256": "dc9db56cb2c0dd3160b393657db354bebd98b66d44012a60b5aab923cb828cf1"
+    },
+    {
+      "path": "xash/transport/arrakis-sky.zip",
+      "status": 200,
+      "bytes": 271144,
+      "sha256": "2fbceb9f33426932c0c78d278fd639ee788c9072557423540be7181e8f12743e"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/worm/manifest.json",
+      "status": 200,
+      "bytes": 1027,
+      "sha256": "04ade161ba2b7d4b56df286fd13d7d76765042ca556bcd38534857f95c4ab880"
+    },
+    {
+      "path": "xash/runtime/hive_client.wasm",
+      "status": 200,
+      "bytes": 262021,
+      "sha256": "ca35e2c7257a5be993b76eb0802fef04d74d252c769dda4f88fd5da414095c6f"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "status": 200,
+      "bytes": 845988,
+      "sha256": "60cfc1604d5ada5b414bf2e67646c74ed573951b3975e4347a7227bacaa4802b"
+    },
+    {
+      "path": "xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "status": 200,
+      "bytes": 1651148,
+      "sha256": "861f3661ca07d0550bf91f1a56729e5f293fb3ad7eb67d31bb8d7e617549403d"
+    }
+  ],
+  "mountReceipts": [
+    {
+      "label": "initial",
+      "archiveMembers": 46,
+      "archiveLogicalBytes": 48367592,
+      "verifiedMembers": 18,
+      "mountedMembers": 18,
+      "mountedBytes": 33030936,
+      "packs": 2
+    },
+    {
+      "label": "mid-water-reload",
+      "archiveMembers": 46,
+      "archiveLogicalBytes": 48367592,
+      "verifiedMembers": 18,
+      "mountedMembers": 18,
+      "mountedBytes": 33030936,
+      "packs": 2
+    },
+    {
+      "label": "final-reload",
+      "archiveMembers": 46,
+      "archiveLogicalBytes": 48367592,
+      "verifiedMembers": 18,
+      "mountedMembers": 18,
+      "mountedBytes": 33030936,
+      "packs": 2
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0
+}

@@ -1,0 +1,35 @@
+{
+  "status": "R30 V4 default exact model bytes + one byte worm presentation pitch correction; offline only pending native visual acceptance",
+  "baseV69Manifest": "586ad46487436d905f7043898a4c2f8724142778425bbda31d05e6c02cd29df7",
+  "baseDefaultManifest": "1182418dcfdf361b9f6b3b8d1ea930f6efe080263a14d4c31ce587780ec06582",
+  "physicalFiles": 424,
+  "physicalBytes": 221441782,
+  "manifest": "a79a935b47e2b5b4f64676b1919d006ae82b5ec9d0fd04be9d5b4a4bd8039ae5",
+  "shiftManifest": "a444ad0cc03ba766f0927837ce9e8a072fa400a76d87e321c51eb42c039cd1a6",
+  "nested": 257,
+  "logical": 173,
+  "runtime": "c399ee678bf1f814a68f960c616a073da00f268837bb759faef3ce00b0827d30",
+  "originalRuntime": "5c2387c12ba5f7954957cc636d71646752d08f320c89a90f7ee2503cc23d1a28",
+  "bundleUnaryMinusOffset": 678207,
+  "sourceBefore": "6ea63284347d486e86681cbd848c52f3fc38e54df0b66e87d55e184aa8dae8f0",
+  "sourceAfter": "71b22f7fc3797b34d7461fa69a3c33e257ea9db2530ccb8d52002aa9f727d43c",
+  "sourceGitBlobBefore": "1bc2e2896f4742ae81520bbbe66195b6c7177441",
+  "sourceGitBlobAfter": "c51de4cac7da248cc129b92d14a8d4f328b49ade",
+  "changedVsV4": {
+    "hive-build-manifest.json": "a79a935b47e2b5b4f64676b1919d006ae82b5ec9d0fd04be9d5b4a4bd8039ae5",
+    "shift-lab-manifest.json": "a444ad0cc03ba766f0927837ce9e8a072fa400a76d87e321c51eb42c039cd1a6",
+    "xash/runtime/hive.js": "c399ee678bf1f814a68f960c616a073da00f268837bb759faef3ce00b0827d30"
+  },
+  "changedVsV69": {
+    "hive-build-manifest.json": "a79a935b47e2b5b4f64676b1919d006ae82b5ec9d0fd04be9d5b4a4bd8039ae5",
+    "shift-lab-manifest.json": "a444ad0cc03ba766f0927837ce9e8a072fa400a76d87e321c51eb42c039cd1a6",
+    "xash/runtime/hive.js": "c399ee678bf1f814a68f960c616a073da00f268837bb759faef3ce00b0827d30",
+    "xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl": "60cfc1604d5ada5b414bf2e67646c74ed573951b3975e4347a7227bacaa4802b",
+    "xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl": "861f3661ca07d0550bf91f1a56729e5f293fb3ad7eb67d31bb8d7e617549403d",
+    "xash/worlds/arrakis/basin/worm/manifest.json": "04ade161ba2b7d4b56df286fd13d7d76765042ca556bcd38534857f95c4ab880"
+  },
+  "allOtherPhysicalBytesExact": true,
+  "authorModelBytesUnchanged": true,
+  "splineCameraCentersPhysicsSaveDustUnchanged": true,
+  "buildMethod": "Exact source byte diff + verified equivalent one-byte insertion in exact previously source-bundled runtime; no unrelated bundle modifications"
+}

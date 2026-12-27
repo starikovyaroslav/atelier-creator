@@ -1,0 +1,142 @@
+{
+  "status": "exact AR_SAND native triangle barycentric surface at every decoded old/new vertex",
+  "pathSha256": "4d86cf69549171bb6a4005fb36e525e3371e3952706b22ab6f4664bcaee6d873",
+  "bspSha256": "d9b7b769581ec0e0946cbd37a5c141f5fe61074606277d03d6b36d4625eda33a",
+  "terrainTriangles": 681,
+  "segmentFrames": 4163,
+  "vertices": {
+    "old": 4415427,
+    "new": 11129892
+  },
+  "missingTerrain": 0,
+  "oldStates": {
+    "air": 2293,
+    "contact": 1134,
+    "buried": 736
+  },
+  "newStates": {
+    "air": 2257,
+    "contact": 1210,
+    "buried": 696
+  },
+  "stateTransitions": 78,
+  "newTouchesPreviouslyAir": 37,
+  "newTouchOriginMax": 8.785686214311179,
+  "newTouchWorst": [
+    {
+      "ms": 3175,
+      "slot": 0,
+      "originZ": 7.894738404442028,
+      "originTerrain": 2.642816810315267,
+      "old": {
+        "min": 0.13509690998815405,
+        "max": 12.273019956615212,
+        "below": 0,
+        "above": 3465,
+        "total": 3465,
+        "state": "air"
+      },
+      "new": {
+        "min": -0.9085352169619627,
+        "max": 12.204855652005673,
+        "below": 77,
+        "above": 3823,
+        "total": 3900,
+        "state": "contact"
+      }
+    },
+    {
+      "ms": 3200,
+      "slot": 0,
+      "originZ": 8.117719287108843,
+      "originTerrain": 2.646833617772785,
+      "old": {
+        "min": 0.34357762599980823,
+        "max": 12.482944421780006,
+        "below": 0,
+        "above": 3465,
+        "total": 3465,
+        "state": "air"
+      },
+      "new": {
+        "min": -0.6967630309317099,
+        "max": 12.414794729659578,
+        "below": 50,
+        "above": 3849,
+        "total": 3900,
+        "state": "contact"
+      }
+    },
+    {
+      "ms": 3225,
+      "slot": 0,
+      "originZ": 8.340560901584519,
+      "originTerrain": 2.6508947920602246,
+      "old": {
+        "min": 0.5519269751986511,
+        "max": 12.693128799932676,
+        "below": 0,
+        "above": 3465,
+        "total": 3465,
+        "state": "air"
+      },
+      "new": {
+        "min": -0.4874208813361718,
+        "max": 12.624996497536756,
+        "below": 37,
+        "above": 3863,
+        "total": 3900,
+        "state": "contact"
+      }
+    },
+    {
+      "ms": 7350,
+      "slot": 10,
+      "originZ": 6.831234890723707,
+      "originTerrain": 2.6237828881945804,
+      "old": {
+        "min": 0.01690890395026967,
+        "max": 8.390850898306834,
+        "below": 0,
+        "above": 842,
+        "total": 842,
+        "state": "air"
+      },
+      "new": {
+        "min": -0.3432151062305855,
+        "max": 8.793647860948417,
+        "below": 23,
+        "above": 2539,
+        "total": 2562,
+        "state": "contact"
+      }
+    },
+    {
+      "ms": 6525,
+      "slot": 8,
+      "originZ": 6.84659985025501,
+      "originTerrain": 2.6240620662935643,
+      "old": {
+        "min": 0.03125070976435085,
+        "max": 8.405925819648504,
+        "below": 0,
+        "above": 842,
+        "total": 842,
+        "state": "air"
+      },
+      "new": {
+        "min": -0.3281184515808846,
+        "max": 8.808726633223337,
+        "below": 22,
+        "above": 2539,
+        "total": 2562,
+        "state": "contact"
+      }
+    }
+  ],
+  "highAerialOriginThreshold": 11.5,
+  "highAerialInstances": 1598,
+  "highAerialNonAir": 0,
+  "highAerialWorst": [],
+  "maxFullyAirCandidateDelta": 0.00145088533162685
+}

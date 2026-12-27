@@ -1,0 +1,92 @@
+{
+  "steady16": {
+    "pairs": 5444,
+    "outsideAxial": 0,
+    "minMargin": 0.2308570159621497,
+    "failed": 0,
+    "worst": [
+      {
+        "ms": 4900.009800000014,
+        "slot": 0,
+        "back": 0.2308570159621497,
+        "front": 1.2309848895375435
+      }
+    ],
+    "exceptions": []
+  },
+  "steady33": {
+    "pairs": 2720,
+    "outsideAxial": 0,
+    "minMargin": 0.23217141197403857,
+    "failed": 0,
+    "worst": [
+      {
+        "ms": 4899.950999999998,
+        "slot": 0,
+        "back": 0.23217141197403857,
+        "front": 1.233629869406701
+      }
+    ],
+    "exceptions": []
+  },
+  "steady66": {
+    "pairs": 1361,
+    "outsideAxial": 0,
+    "minMargin": 0.23215075699005316,
+    "failed": 0,
+    "worst": [
+      {
+        "ms": 4866.691000000001,
+        "slot": 0,
+        "back": 0.23215075699005316,
+        "front": 1.233653305289606
+      }
+    ],
+    "exceptions": []
+  },
+  "steady100": {
+    "pairs": 907,
+    "outsideAxial": 0,
+    "minMargin": 0.2614223012355268,
+    "failed": 0,
+    "worst": [
+      {
+        "ms": 4800,
+        "slot": 0,
+        "back": 0.2614223012355268,
+        "front": 1.2259905918369816
+      }
+    ],
+    "exceptions": []
+  },
+  "slow200": {
+    "pairs": 452,
+    "outsideAxial": 0,
+    "minMargin": 0.2711291374091158,
+    "failed": 0,
+    "worst": [
+      {
+        "ms": 4800,
+        "slot": 0,
+        "back": 0.2711291374091158,
+        "front": 1.2238472709014077
+      }
+    ],
+    "exceptions": []
+  },
+  "jitter": {
+    "pairs": 1447,
+    "outsideAxial": 0,
+    "minMargin": 0.24701638056396735,
+    "failed": 0,
+    "worst": [
+      {
+        "ms": 4936,
+        "slot": 0,
+        "back": 0.24701638056396735,
+        "front": 1.2266194096887002
+      }
+    ],
+    "exceptions": []
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "wasmSHA256": "0e8577b917ac69d9c0315018ad0f8c6a46fc06ceea27708b2b9d878d542d3583",
+  "export": "Server_GetPhysicsInterface",
+  "exportIndex": 445,
+  "importedFuncs": 47,
+  "definedIndex": 398,
+  "bodyHex": "00230041fcc60b6a41013a000041000b",
+  "instructions": [
+    "locals 0",
+    "global.get 0",
+    "i32.const offset",
+    "i32.add",
+    "i32.const 1",
+    "i32.store8 align=0 offset=0",
+    "i32.const 0",
+    "end"
+  ],
+  "unconditionalReturn": 0,
+  "source": "x8BitRain/hlsdk-portable@371cdf3b28998f4f3278d1eacd1b1250096324cc:dlls/cbase.cpp#L130",
+  "engineFailurePath": "x8BitRain/xash3d-fwgs@592e3e60d0b6ade50b2b71beb1aa93b2eddb00f4:engine/server/sv_phys.c#L2119",
+  "engineFeatureFlagsRequested": 0,
+  "pitchFlipIfNoCompensation": "x8BitRain/xash3d-fwgs@592e3e60d0b6ade50b2b71beb1aa93b2eddb00f4:ref/gl/gl_studio.c#L527",
+  "unmodifiedPresentation": "starikovyaroslav/atelier-creator@6179cf4e92801e3ae7d2914666ef946dee0cc537:mmo/xash/view/arrakis-runtime.mjs"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "native-format-static-pass",
+  "models": [
+    {
+      "id": "arrakis_worm_body",
+      "parts": 3,
+      "verticesPerPart": [
+        944,
+        1200,
+        719
+      ],
+      "triangles": 4320,
+      "normalAgreementWorst": 0.381621306198783,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 845988,
+      "sha256": "60cfc1604d5ada5b414bf2e67646c74ed573951b3975e4347a7227bacaa4802b"
+    },
+    {
+      "id": "arrakis_worm_head",
+      "parts": 4,
+      "verticesPerPart": [
+        1230,
+        1327,
+        1577,
+        490
+      ],
+      "triangles": 6918,
+      "normalAgreementWorst": 0.38873021471185176,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 1651148,
+      "sha256": "861f3661ca07d0550bf91f1a56729e5f293fb3ad7eb67d31bb8d7e617549403d"
+    }
+  ]
+}

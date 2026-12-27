@@ -1,0 +1,112 @@
+{
+  "rows": [
+    {
+      "slot": 3,
+      "name": "west",
+      "anchor": [
+        -37,
+        42,
+        12
+      ],
+      "triangles": 335,
+      "objects": 90
+    },
+    {
+      "slot": 4,
+      "name": "east",
+      "anchor": [
+        34,
+        44,
+        12
+      ],
+      "triangles": 279,
+      "objects": 76
+    },
+    {
+      "slot": 5,
+      "name": "divide",
+      "anchor": [
+        1,
+        59,
+        14
+      ],
+      "triangles": 381,
+      "objects": 110
+    },
+    {
+      "slot": 6,
+      "name": "erg_w",
+      "anchor": [
+        -19,
+        34,
+        7
+      ],
+      "triangles": 317,
+      "objects": 84
+    },
+    {
+      "slot": 7,
+      "name": "erg_e",
+      "anchor": [
+        19,
+        34,
+        8
+      ],
+      "triangles": 252,
+      "objects": 66
+    },
+    {
+      "slot": 44,
+      "name": "weir",
+      "anchor": [
+        0,
+        29.7,
+        3.6
+      ],
+      "triangles": 1491,
+      "objects": 329
+    },
+    {
+      "slot": 45,
+      "name": "breather",
+      "anchor": [
+        16.5,
+        12.8,
+        9.8
+      ],
+      "triangles": 1572,
+      "objects": 99
+    },
+    {
+      "slot": 46,
+      "name": "tithe",
+      "anchor": [
+        24.4,
+        12.4,
+        11
+      ],
+      "triangles": 1620,
+      "objects": 73
+    }
+  ],
+  "mats": [
+    "black",
+    "bronze",
+    "chalk",
+    "far",
+    "field_divide",
+    "field_east",
+    "field_erg_e",
+    "field_erg_w",
+    "field_west",
+    "light",
+    "loess",
+    "mark",
+    "ochre",
+    "oxide",
+    "saffron",
+    "slate",
+    "sun",
+    "umber"
+  ]
+}

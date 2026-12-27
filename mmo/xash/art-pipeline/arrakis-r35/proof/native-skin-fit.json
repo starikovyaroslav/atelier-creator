@@ -1,0 +1,107 @@
+{
+  "models": {
+    "west": {
+      "triangleCount": 335,
+      "sourceFaces": 90,
+      "interiorProbes": 18425,
+      "supportedInward": 18425,
+      "clearOutward": 18425,
+      "maxDisplacement": 0.014,
+      "maxNativeSourcePlaneError": 1.8367060974355809e-06,
+      "minNormalAgreement": 0.9999992322506648,
+      "unclassifiedRemainingTriangles": 0
+    },
+    "east": {
+      "triangleCount": 279,
+      "sourceFaces": 76,
+      "interiorProbes": 15345,
+      "supportedInward": 15345,
+      "clearOutward": 15345,
+      "maxDisplacement": 0.014,
+      "maxNativeSourcePlaneError": 1.8712046312430175e-06,
+      "minNormalAgreement": 0.9999998872783236,
+      "unclassifiedRemainingTriangles": 0
+    },
+    "divide": {
+      "triangleCount": 381,
+      "sourceFaces": 110,
+      "interiorProbes": 20955,
+      "supportedInward": 20955,
+      "clearOutward": 20955,
+      "maxDisplacement": 0.014,
+      "maxNativeSourcePlaneError": 1.8367060974355809e-06,
+      "minNormalAgreement": 0.9999998643958783,
+      "unclassifiedRemainingTriangles": 0
+    },
+    "erg_w": {
+      "triangleCount": 317,
+      "sourceFaces": 84,
+      "interiorProbes": 17435,
+      "supportedInward": 17435,
+      "clearOutward": 17435,
+      "maxDisplacement": 0.014,
+      "maxNativeSourcePlaneError": 1.9000407860403357e-06,
+      "minNormalAgreement": 0.9999998846267601,
+      "unclassifiedRemainingTriangles": 0
+    },
+    "erg_e": {
+      "triangleCount": 252,
+      "sourceFaces": 66,
+      "interiorProbes": 13860,
+      "supportedInward": 13860,
+      "clearOutward": 13860,
+      "maxDisplacement": 0.014,
+      "maxNativeSourcePlaneError": 1.8922388704822879e-06,
+      "minNormalAgreement": 0.999999255865319,
+      "unclassifiedRemainingTriangles": 0
+    },
+    "weir": {
+      "triangleCount": 93,
+      "sourceFaces": 26,
+      "interiorProbes": 5115,
+      "supportedInward": 5115,
+      "clearOutward": 5115,
+      "maxDisplacement": 0.012,
+      "maxNativeSourcePlaneError": 8.697509770172474e-07,
+      "minNormalAgreement": 0.9999999403953552,
+      "unclassifiedRemainingTriangles": 1398,
+      "originalInlayTriangles": 550,
+      "exactInlay": true,
+      "roofGaugeTriangles": 848,
+      "roofGaugeBounds": [
+        [
+          15.347390174865723,
+          16.15999984741211,
+          4.869999885559082
+        ],
+        [
+          25.64902687072754,
+          16.71697425842285,
+          7.460000038146973
+        ]
+      ]
+    }
+  },
+  "roof": {
+    "moatPositions": 4150,
+    "verticalStep": 0.05,
+    "xyStep": 0.25,
+    "maxOutsideStationHeight": 0.0,
+    "nearbyPhysicalStartClearanceRegion": [
+      10,
+      31,
+      6,
+      23
+    ],
+    "stationFootprint": [
+      14.5,
+      26.5,
+      10,
+      18.5
+    ],
+    "gaugeRoofSupportProbes": 430,
+    "roofTopNativeUnits": 176,
+    "priorActualCrouchJumpFootMax": 1.75,
+    "noIntermediateSupport": true
+  }
+}

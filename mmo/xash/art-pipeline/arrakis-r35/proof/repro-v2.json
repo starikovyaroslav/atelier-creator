@@ -1,0 +1,12 @@
+{
+  "status": "fresh authoring/export and exact full stage verified",
+  "exact": {
+    "art/*.png": 18,
+    "native/*": 9,
+    "kit/*.npz": 8,
+    "candidate/*manifest.json": 2
+  },
+  "stage": "9236c81f45584f4ebfcf0e072489488c1d96adbd94540155d4ed5150a878bbad",
+  "note": "Fresh source copy initial packaging omitted the existing literal lights.json configuration; after restoring exact source config, candidate packaged and independently verified. No asset bytes changed.",
+  "sameBlenderMetadataNotCompared": true
+}

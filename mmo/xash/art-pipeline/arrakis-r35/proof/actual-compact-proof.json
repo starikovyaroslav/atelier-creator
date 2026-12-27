@@ -1,0 +1,400 @@
+{
+  "status": "All actual domains validated by exact unchanged V73 source reducer, direct raw equals prior build, alternate outcome valid, prior genuine slot bytes preserved",
+  "records": [
+    {
+      "branch": "direct",
+      "dest": "expedition",
+      "actualAuditSHA": "723b10191364ce7bf5f5318e5afb3c3da62a18bd64be4b2281ba00a5cbedcbb6",
+      "saveRawSHA": "fd096b2b2bdcedd6c0938b4e1ed91b4558482128089c669feb7e806fdeea4068",
+      "protectedBytesSHA": "23751ef13642fbebb419615da12b199d8f532452ac2fbc4a4dcc64733415bb6b",
+      "receipts": 108,
+      "scene": {
+        "mode": "complete",
+        "samples": 224,
+        "segments": 12,
+        "airMax": 36,
+        "lastMs": 15499
+      },
+      "prefixes": [
+        {
+          "events": 0,
+          "water": 0,
+          "route": null,
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 1,
+          "water": 2,
+          "route": null,
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 2,
+          "water": 2,
+          "route": null,
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 3,
+          "water": 1,
+          "route": "direct",
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 4,
+          "water": 1,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 5,
+          "water": 1,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 6,
+          "water": 1,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": true,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 7,
+          "water": 2,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": true,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 8,
+          "water": 2,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": true,
+          "decision": "expedition",
+          "finished": false
+        },
+        {
+          "events": 9,
+          "water": 2,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": true,
+          "decision": "expedition",
+          "finished": true
+        }
+      ],
+      "actualControls": 10,
+      "nativeAcks": 10,
+      "physical": [
+        "existing-water-platform-native-wall",
+        "native-ground-jump-crouch"
+      ],
+      "run": "V73 baseline direct"
+    },
+    {
+      "branch": "direct",
+      "dest": "expedition",
+      "actualAuditSHA": "52aa1bcbff3e657726b0d9c3d8fca383995f7ecff4b9e24134983af76ad614f6",
+      "saveRawSHA": "fd096b2b2bdcedd6c0938b4e1ed91b4558482128089c669feb7e806fdeea4068",
+      "protectedBytesSHA": "f6339e23b93c7dcdf5088b3df093f9a2f55e4ce748558b2aafe55f04a7224c31",
+      "receipts": 135,
+      "scene": {
+        "mode": "complete",
+        "samples": 210,
+        "segments": 12,
+        "airMax": 36,
+        "lastMs": 15399
+      },
+      "prefixes": [
+        {
+          "events": 0,
+          "water": 0,
+          "route": null,
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 1,
+          "water": 2,
+          "route": null,
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 2,
+          "water": 2,
+          "route": null,
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 3,
+          "water": 1,
+          "route": "direct",
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 4,
+          "water": 1,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 5,
+          "water": 1,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 6,
+          "water": 1,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": true,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 7,
+          "water": 2,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": true,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 8,
+          "water": 2,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": true,
+          "decision": "expedition",
+          "finished": false
+        },
+        {
+          "events": 9,
+          "water": 2,
+          "route": "direct",
+          "routePass": "direct",
+          "sceneSeen": true,
+          "decision": "expedition",
+          "finished": true
+        }
+      ],
+      "actualControls": 10,
+      "nativeAcks": 10,
+      "physical": [
+        "existing-water-platform-native-wall",
+        "native-ground-jump-crouch"
+      ],
+      "run": "V2 actual direct"
+    },
+    {
+      "branch": "shade",
+      "dest": "community",
+      "actualAuditSHA": "6c5de640af6c2b480344f1c95fb2c1d64b01f09b8dbb966a62727af91a2b4ff5",
+      "saveRawSHA": "0351d317372ecfa6086dd1fcd9a71b329fe9b198217538a9afb5cc2d051409c0",
+      "protectedBytesSHA": "1e5a7dee3dea7530d6bc821ce835f4e8efdc58b661b91a3a0f74be8fa5ce4ae6",
+      "receipts": 126,
+      "scene": {
+        "mode": "complete",
+        "samples": 222,
+        "segments": 12,
+        "airMax": 36,
+        "lastMs": 15416
+      },
+      "prefixes": [
+        {
+          "events": 0,
+          "water": 0,
+          "route": null,
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 1,
+          "water": 2,
+          "route": null,
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 2,
+          "water": 2,
+          "route": null,
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 3,
+          "water": 2,
+          "route": "shade",
+          "routePass": null,
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 4,
+          "water": 2,
+          "route": "shade",
+          "routePass": "shade",
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 5,
+          "water": 2,
+          "route": "shade",
+          "routePass": "shade",
+          "sceneSeen": false,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 6,
+          "water": 2,
+          "route": "shade",
+          "routePass": "shade",
+          "sceneSeen": true,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 7,
+          "water": 3,
+          "route": "shade",
+          "routePass": "shade",
+          "sceneSeen": true,
+          "decision": null,
+          "finished": false
+        },
+        {
+          "events": 8,
+          "water": 2,
+          "route": "shade",
+          "routePass": "shade",
+          "sceneSeen": true,
+          "decision": "community",
+          "finished": false
+        },
+        {
+          "events": 9,
+          "water": 2,
+          "route": "shade",
+          "routePass": "shade",
+          "sceneSeen": true,
+          "decision": "community",
+          "finished": true
+        }
+      ],
+      "actualControls": 10,
+      "nativeAcks": 10,
+      "physical": [
+        "existing-water-platform-native-wall",
+        "native-ground-jump-crouch"
+      ],
+      "run": "V2 actual shade"
+    }
+  ],
+  "oldV73ContinuedOnV2": true,
+  "oldV73ContinuationSHA": "55829e0e4e623f6984dcebc29aa79ad730dfc8e9a3218c9ff631229b4e880d0e",
+  "reviewedCandidateManifest": "9236c81f45584f4ebfcf0e072489488c1d96adbd94540155d4ed5150a878bbad",
+  "reviewedModelManifest": "6752fcbda393a89220f492d7caa38990fb092187f92e5d0314493485915876e6",
+  "scope": "Root narrow actual art acceptance of station, wayfinding and native terrain skin; R32 dust hold unchanged; no AAA claim.",
+  "sourceReducerProofSHA": "2e30fb082f20659146eca23cb69ede3de4753b7c3cbcebc94c44cf7cfea05c28",
+  "boundaryProofSHA": "85d99766b3b07da3cbe87f9d6decb3ad5bba1d86db0d22e492eb9e3887f09460",
+  "actualHullProofSHA": "5bd9eeb0b7d7e1da26cc9d64329888866a84039aa14a25195ed12af235245c9b",
+  "boundaryActualNativeSamples": 104,
+  "actualPriorHullSamples": 390,
+  "newVolumetricContactCount": 0,
+  "thinSurfaceToleranceMeters": 0.014003,
+  "terrainSupportProbes": 91135,
+  "geometryProofSHA": "c5ee488b6a6146829fabd8b5b608166bac22d53e06f3b7c3e775ec347098ad1d",
+  "wormNativeSupportContactSamePose": 1699,
+  "wormContactMarginOnly": 2,
+  "wormHeadSightlines": 459,
+  "wormSightlineObstruction": 0,
+  "inlayAlias": {
+    "sourceProofSHA": "2977f11925532e585dd433ba604b2d7477026f56072eb2878428baf559062a74",
+    "exactPriorTriangles": 550,
+    "samePlaneOverlapPairs": 16,
+    "samePlaneOverlapAreaM2": 0.018833844556378373,
+    "allSameMaterial": true,
+    "minorFarSubpixelAliasAccepted": true,
+    "nearDialStationReadable": true
+  },
+  "matchedArt": {
+    "posePairs": [
+      {
+        "label": "r35-approach",
+        "positionDeltaNative": 7.1,
+        "yawDeltaDegrees": 2.7
+      },
+      {
+        "label": "r35-crossing",
+        "positionDeltaNative": 14.2,
+        "yawDeltaDegrees": 1.02
+      },
+      {
+        "label": "r35-intake",
+        "positionDeltaNative": 14.99,
+        "yawDeltaDegrees": 2.23
+      }
+    ],
+    "sceneStartsDeltaMs": [
+      34,
+      51,
+      16,
+      0
+    ]
+  },
+  "genuinePriorShiftScope": "Supported visible UI import of six-event prior real Shift save into new test profiles, exact protected slot and named game keys before/after, normal native movement and journal; no actual complete R34 late-campaign import claim."
+}

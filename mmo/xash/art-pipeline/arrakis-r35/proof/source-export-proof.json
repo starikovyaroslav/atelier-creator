@@ -1,0 +1,46 @@
+{
+  "parentPackagerGitBlob": "048f0159fdc0a56ea77ad5fa8e5ede6cae874574",
+  "exactPackagerInsertionLines": 3,
+  "reviewedManifestSHA": "6752fcbda393a89220f492d7caa38990fb092187f92e5d0314493485915876e6",
+  "exactModelFiles": 8,
+  "declaredFiles": [
+    [
+      "manifest.json",
+      "manifest.json"
+    ],
+    [
+      "ar35_west.mdl",
+      "ar35_west.mdl"
+    ],
+    [
+      "ar35_east.mdl",
+      "ar35_east.mdl"
+    ],
+    [
+      "ar35_divide.mdl",
+      "ar35_divide.mdl"
+    ],
+    [
+      "ar35_erg_w.mdl",
+      "ar35_erg_w.mdl"
+    ],
+    [
+      "ar35_erg_e.mdl",
+      "ar35_erg_e.mdl"
+    ],
+    [
+      "ar35_weir.mdl",
+      "ar35_weir.mdl"
+    ],
+    [
+      "ar35_breather.mdl",
+      "ar35_breather.mdl"
+    ],
+    [
+      "ar35_tithe.mdl",
+      "ar35_tithe.mdl"
+    ]
+  ],
+  "negativeFixturesRejected": 2,
+  "scope": "offline source prep, no main/Site; actual gate pending"
+}

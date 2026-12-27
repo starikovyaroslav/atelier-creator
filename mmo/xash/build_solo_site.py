@@ -221,6 +221,9 @@ if args.include_campaign_worlds:
     m=json.loads((rear/'manifest.json').read_text())
     put(rear/'manifest.json','xash/worlds/arrakis/basin/rear/manifest.json')
     for e in m['entries']:put(rear/e['file'],'xash/worlds/arrakis/basin/rear/'+e['file'])
+    from arrakis_r35_package import verified_arrakis_r35_files
+    for source,name in verified_arrakis_r35_files(XASH/'.build/arrakis/watershed'):
+        put(source,'xash/worlds/arrakis/basin/watershed/'+name)
     for f in sorted((XASH/'licenses').iterdir()):
         if f.is_file():put(f,'licenses/'+f.name)
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'

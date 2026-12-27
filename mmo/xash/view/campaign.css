@@ -555,3 +555,40 @@ body:has(.shift-r14-dialog.shift-r14-workbench[open]) .arrival-hud{visibility:hi
  .shift-r14-dialog.shift-r14-workbench{width:min(282px,calc(47vw - 10px));padding:8px}
  .shift-r14-dialog.shift-r14-conversation{width:min(262px,calc(44vw - 12px))}
 }
+
+/* R31: Shift-only case journal. Stable header and real-accounting footer
+   outside a single scroll surface; no sticky control overlays the records. */
+.shift-r14-dialog.shift-journal-open[open]{
+ position:fixed;inset:0;margin:auto;transform:none;box-sizing:border-box;
+ display:grid;grid-template-columns:minmax(0,1fr) auto;
+ grid-template-rows:auto auto minmax(0,1fr) auto;
+ grid-template-areas:'heading heading' 'summary summary' 'body body' 'progress close';
+ gap:8px 12px;width:min(64rem,calc(100vw - 24px));max-width:calc(100vw - 24px);
+ height:min(740px,calc(100dvh - 24px));max-height:calc(100dvh - 24px);
+ padding:18px;overflow:hidden;overscroll-behavior:contain;
+}
+.shift-r14-dialog.shift-journal-open>.arrival-dialog-title{grid-area:heading;margin:0;font-size:clamp(18px,2.2vw,23px)}
+.shift-r14-dialog.shift-journal-open>.arrival-dialog-text{grid-area:summary;margin:0;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.shift-r14-dialog.shift-journal-open>.arrival-choices{grid-area:body;min-height:0;min-width:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:#887650 #11191d;padding-right:4px;align-content:start}
+.shift-r14-dialog.shift-journal-open>.arrival-choices:focus-visible{outline:2px solid #e1c78d;outline-offset:-2px}
+.shift-r14-dialog.shift-journal-open .shift-evidence-journal{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:'records map' 'hints hints';align-items:start;gap:10px}
+.shift-r14-dialog.shift-journal-open .shift-journal-record-column{grid-area:records;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-content:start}
+.shift-r14-dialog.shift-journal-open .shift-evidence-records{grid-area:auto;max-height:none;overflow:visible;min-width:0;gap:7px}
+.shift-r14-dialog.shift-journal-open .shift-journal-record-column>.shift-evidence-status{margin:0}
+.shift-r14-dialog.shift-journal-open .shift-evidence-record{overflow-wrap:anywhere}
+.shift-r14-dialog.shift-journal-open .shift-map-panel{grid-area:map;min-width:0;align-self:start}
+.shift-r14-dialog.shift-journal-open .shift-map-panel svg{height:clamp(165px,36vh,365px);max-height:none;display:block}
+.shift-r14-dialog.shift-journal-open .shift-evidence-notes{grid-area:hints}
+.shift-r14-dialog.shift-journal-open>.shift-journal-progress{grid-area:progress;align-self:center;min-width:0;margin:0;font-size:12px;line-height:1.35;color:#dfc98e;overflow-wrap:anywhere}
+.shift-r14-dialog.shift-journal-open>.arrival-close{grid-area:close;position:static;align-self:center;justify-self:end;min-height:36px;margin:0;padding:7px 12px;box-shadow:none;background:#1d292d}
+@media(max-height:620px){
+ .shift-r14-dialog.shift-journal-open[open]{padding:12px;gap:6px 9px}
+ .shift-r14-dialog.shift-journal-open>.arrival-dialog-text{font-size:13px}
+ .shift-r14-dialog.shift-journal-open .shift-map-panel svg{height:clamp(155px,35vh,235px)}
+}
+@media(max-width:580px){
+ .shift-r14-dialog.shift-journal-open[open]{width:calc(100vw - 16px);max-width:calc(100vw - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);padding:10px;gap:6px}
+ .shift-r14-dialog.shift-journal-open .shift-evidence-journal{grid-template-columns:minmax(0,1fr);grid-template-areas:'map' 'records' 'hints';gap:8px}
+ .shift-r14-dialog.shift-journal-open .shift-map-panel svg{height:clamp(160px,35vh,260px)}
+ .shift-r14-dialog.shift-journal-open>.shift-journal-progress{font-size:11px}
+}

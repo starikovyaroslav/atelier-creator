@@ -1,0 +1,134 @@
+{
+  "status": "Actual normal game and root visual review PASS",
+  "sourceBase": "0d6a3f1076ee4deaa0e6d4377e7e14241bb82672",
+  "sourceTree": "20eb375219e67043bff688a94a15b0168b79b52d",
+  "stage": "617361c44415d6888bb9c0113d23ef6f6ddf5b6b1f7fa9d2c65607035d9ed82c",
+  "runtime": "10bfc0dcd1f948891bcd1ae36ebee1c95ebe53b7940396bde7fc3971c9c0712e",
+  "css": "0b2fed3421ea2d7a535777010fbaf59adc4f24124e6ad6be189c0ba3ebd4e580",
+  "physicalFiles": 424,
+  "physicalBytes": 221448023,
+  "nested": 257,
+  "logical": 173,
+  "sourceChanged": {
+    "view/campaign.css": "0b2fed3421ea2d7a535777010fbaf59adc4f24124e6ad6be189c0ba3ebd4e580",
+    "view/shift-evidence-ui.mjs": "58a3796080a59ffbc63bbd8fa411b339f7225fc0e6d76b2d84d4fe1a60f276b1",
+    "view/shift-journal-layout.mjs": "6fe2d070f5c887136cf892d0ec884920b766ee3ab11726a6d0a1c361cfd96ccf",
+    "view/shift-vii-runtime.mjs": "c16b1bbd9e7ad603036c16cc6a1a3812eb1b990bacb08226032031905298a353"
+  },
+  "cameraUnchanged": "777fd7cf4ff4ce9bd265148ac5cd4c64cd81106c992ab1872b9422da57600076",
+  "r30PreservedWorm": {
+    "xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl": "60cfc1604d5ada5b414bf2e67646c74ed573951b3975e4347a7227bacaa4802b",
+    "xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl": "861f3661ca07d0550bf91f1a56729e5f293fb3ad7eb67d31bb8d7e617549403d",
+    "xash/worlds/arrakis/basin/worm/manifest.json": "04ade161ba2b7d4b56df286fd13d7d76765042ca556bcd38534857f95c4ab880"
+  },
+  "r30PitchCorrectionExact": true,
+  "genuineImport": "fbff66d28b69bdb380dffdb31e3c26e3c2a5e44b9ac9be9dcd019e1c02474c05",
+  "initialEvents": [
+    "accept",
+    "listen",
+    "worker-copy",
+    "confirm-witness",
+    "witness",
+    "ration"
+  ],
+  "newEvent": "retain-witness-copy",
+  "exactSaveAfterAllJournals": true,
+  "actualHTTPReceipts": 29,
+  "pack": [
+    {
+      "stage": "normal-import-native-FS",
+      "mounted": 92,
+      "verified": 92,
+      "bytes": 78647248,
+      "packs": 2,
+      "expected": 92
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "journal": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "recordColumnWidth": 434.234375,
+      "recordListWidth": 434.234375,
+      "cardWidth": 434.234375,
+      "footerTop": 662.90625,
+      "footerBottom": 679.09375,
+      "scrollHeight": 572,
+      "scrollClient": 546,
+      "scrollEnd": 26,
+      "keyboardBothWays": true,
+      "hintReachable": true,
+      "skillReachable": true,
+      "saveExact": true
+    },
+    {
+      "viewport": [
+        720,
+        480
+      ],
+      "recordColumnWidth": 335.75,
+      "recordListWidth": 335.75,
+      "cardWidth": 335.75,
+      "footerTop": 428.90625,
+      "footerBottom": 445.09375,
+      "scrollHeight": 613,
+      "scrollClient": 334,
+      "scrollEnd": 279,
+      "keyboardBothWays": true,
+      "hintReachable": true,
+      "skillReachable": true,
+      "saveExact": true
+    },
+    {
+      "viewport": [
+        560,
+        480
+      ],
+      "recordColumnWidth": 503,
+      "recordListWidth": 503,
+      "cardWidth": 503,
+      "footerTop": 435.578125,
+      "footerBottom": 450.421875,
+      "scrollHeight": 894,
+      "scrollClient": 346,
+      "scrollEnd": 548,
+      "keyboardBothWays": true,
+      "hintReachable": true,
+      "skillReachable": true,
+      "saveExact": true
+    }
+  ],
+  "farNearBeforeGrid": [
+    {
+      "label": "far",
+      "distanceM": 1.4862667623575827,
+      "nativeFrames": 25,
+      "ms": 5260.100000000559,
+      "unchangedSave": true
+    },
+    {
+      "label": "near",
+      "distanceM": 0.7175595751065991,
+      "nativeFrames": 26,
+      "ms": 6585.799999999814,
+      "unchangedSave": true
+    }
+  ],
+  "nearAfterGrid": {
+    "distanceM": 0.7222957227556526,
+    "nativeFrames": 23,
+    "unchangedSave": true
+  },
+  "originalActualAudit": "0f922bc7769a438708504239baf891ba525659268b19d6e18ec46aac25841687",
+  "gridActualAudit": "7d1877faa70cb0c157e9e30dc13df2e3530c475ce25b1591ed6cd16390d5ebcf",
+  "navigationFailureAudit": "0f1f834e905e8ca88a670fec867bde2a28155018e4d2e1b5cc6c19854474addd",
+  "originalLayoutHold": "Inherited grid-area:records on nested list created implicit column; fix explicit single child grid track and auto placement",
+  "navigationRetry": "NPC naturally relocated from west-wait to registry between far/near; targeted near-only retry preserved all journal checks; original far/near actual already passed",
+  "rawArchiveSha256": "1eeaa534ee054ef21d30ae18d271669e3f5d1a08ce4a0ab3f80ac8596eed4646",
+  "originalActualArchiveSha256": "dd844c2df77aa17fecb280b806731d9ab937df3dffa2004bb38d795162312d73"
+}

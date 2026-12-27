@@ -12,6 +12,7 @@ import {shiftGoal} from './shift-ui.mjs';
 import {createShiftScene} from './shift-scene-director.mjs';
 import {dialoguePlan,createDialogueFocus} from './shift-dialogue-director.mjs';
 import {shiftConversationSide} from './shift-r14-layout.mjs';
+import {shiftJournalScrollKey,shiftModalFocusNext} from './shift-journal-layout.mjs';
 import {NativeInteraction} from './native-interaction.mjs';
 import {QuickTalk} from './shift-quick-talk.mjs';
 import {collectShiftObservation,memoryReaction} from './shift-actor-memory.mjs';
@@ -53,7 +54,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
  const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Кликните для управления');
  capture.type='button';
  const dialog=el('dialog','shift-action-dialog shift-r14-dialog'),title=el('h2','arrival-dialog-title'),text=el('p','arrival-dialog-text'),choices=el('div','arrival-choices'),close=el('button','arrival-close','Закрыть');
- title.id='shift-r14-dialog-title';text.id='shift-r14-dialog-text';dialog.setAttribute('aria-label','Взаимодействие');close.type='button';dialog.append(title,text,choices,close);const interactionScroll=el('div','shift-r14-scroll');
+ title.id='shift-r14-dialog-title';text.id='shift-r14-dialog-text';dialog.setAttribute('aria-label','Взаимодействие');close.type='button';const journalProgress=el('p','shift-journal-progress');journalProgress.hidden=true;dialog.append(title,text,choices,journalProgress,close);const interactionScroll=el('div','shift-r14-scroll');
  body.classList.add('arrival-story');body.append(hud,reticle,prompt,capture,dialog);const quickToast=el('div','shift-quick-toast');quickToast.hidden=true;quickToast.setAttribute('aria-live','polite');body.append(quickToast);
  const sceneOverlay=el('dialog','shift-consequence-overlay'),sceneCaption=el('p','arrival-intro-caption'),sceneSkip=el('button','arrival-skip','Пропустить сцену');
  sceneOverlay.setAttribute('aria-label','Последствие решения');sceneSkip.type='button';sceneSkip.dataset.shiftSceneSkip='true';sceneOverlay.append(sceneCaption,sceneSkip);body.append(sceneOverlay);
@@ -91,6 +92,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
   syncInteractionHud();body.dataset.shiftEventCount=String(state.eventCount);body.dataset.shiftDecision=state.decision??'';body.dataset.shiftOutcome=state.projection?.ivo??'';
  }
  function clearInteractionLayout(){
+  journalProgress.hidden=true;choices.removeAttribute('tabindex');choices.removeAttribute('role');choices.removeAttribute('aria-label');
   dialog.classList.remove('shift-r14-conversation','shift-r14-workbench');delete dialog.dataset.shiftR14Side;dialog.style.removeProperty('--shift-r14-hud-bottom');dialog.removeAttribute('aria-labelledby');dialog.removeAttribute('aria-describedby');
   if(interactionScroll.parentNode===dialog){for(const node of [text,choices])dialog.insertBefore(node,close);interactionScroll.remove();}
  }
@@ -105,9 +107,9 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
   dialog.setAttribute('aria-labelledby',title.id);dialog.setAttribute('aria-describedby',text.id);dialog.insertBefore(interactionScroll,close);interactionScroll.append(text,choices);interactionScroll.scrollTop=0;syncInteractionHud();
  }
  function releaseNpc(){if(brain&&frozenNpc){brain.freeze(frozenNpc,false);frozenNpc=null;}}
- function dismiss(){if(scene){finishScene('skipped');return;}if(journalOpen||pauseOpen){journalOpen=false;pauseOpen=false;modal=false;dialog.classList.remove('shift-journal-open');chapter.pause(false);if(dialog.open)dialog.close();update();}else chapter.close();}
+ function dismiss(){if(scene){finishScene('skipped');return;}if(journalOpen||pauseOpen){journalOpen=false;pauseOpen=false;modal=false;dialog.classList.remove('shift-journal-open');chapter.pause(false);if(dialog.open)dialog.close();clearInteractionLayout();update();}else chapter.close();}
  function renderJournal(focusSkill=null){
-   const state=chapter.state,p=state.progress;choices.replaceChildren(evidenceUI(state,{navigation:true,visited:[...visitedAreas],position:chapter.motion.current(performance.now())}),el('p','shift-evidence-status','Кредиты: '+p.credits+' · ОП: '+p.xp+' · ведомство '+p.reputation.authority+' / жители '+p.reputation.residents));
+   const state=chapter.state,p=state.progress;choices.replaceChildren(evidenceUI(state,{navigation:true,visited:[...visitedAreas],position:chapter.motion.current(performance.now())}));journalProgress.textContent='Кредиты: '+p.credits+' · ОП: '+p.xp+' · ведомство '+p.reputation.authority+' / жители '+p.reputation.residents;
    const section=el('section','shift-persona-section');
    if(state.persona){const profile=personaSnapshot(state.persona,p.xp);section.append(el('h3','',profile.originName+' · очки навыков: '+profile.points),el('p','shift-map-note',state.finished?'Смена закрыта. Накопленные очки сохранены в личном деле.':'Каждые 25 ОП дают 1 очко навыка. Навыки открывают дополнительные способы исследования, но не закрывают базовые пути.'));for(const skill of profile.skills){const row=el('div','shift-skill-row'),b=el('button','arrival-option',skill.label+' '+skill.level+'/3'+(!state.finished&&skill.canTrain?' · развить':skill.level===3?' · освоен':''));b.type='button';b.disabled=state.finished||!skill.canTrain;b.dataset.shiftTrain=skill.id;b.onclick=()=>{journalFocusSkill=skill.id;if(!chapter.train(skill.id))journalFocusSkill=null;};row.append(b,el('small','shift-map-note',skill.description));if(focusSkill===skill.id){const notice=el('p','shift-training-confirmed','Навык развит: '+skill.label+' '+skill.level+'/3. Осталось очков: '+profile.points);notice.setAttribute('role','status');row.append(notice);}section.append(row);}}
    else section.append(el('h3','','Без специализации'),el('p','shift-map-note','Все базовые пути доступны. Для развития навыков начните новую смену с предысторией.'));
@@ -115,18 +117,17 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
    if(focusSkill){const updated=section.querySelector('[data-shift-train="'+focusSkill+'"]'),row=updated?.closest('.shift-skill-row');if(row){row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center',behavior:'instant'});}}
  }
  function openPause(){if(modal)return;clearInteractionLayout();pauseOpen=true;modal=true;chapter.pause(true);release();title.textContent='Пауза';text.textContent=storyBindingLegend(activeBindings);choices.replaceChildren(prefs.panel(),prefs.fullscreen());const menuButton=el('button','arrival-option','Вернуться к стартовому экрану');menuButton.type='button';menuButton.onclick=()=>location.reload();choices.append(menuButton);if(slot!==null){const checkpoint=el('button','arrival-option','Сохранить текущую смену · слот '+slot);checkpoint.type='button';checkpoint.onclick=()=>{checkpoint.textContent=writeShift(storage,chapter.save)?'Контрольная запись сохранена':'Не удалось сохранить';};choices.append(checkpoint);}dialog.showModal();close.focus({preventScroll:true});update();}
- function openJournal(){if(modal)return;clearInteractionLayout();journalOpen=true;modal=true;dialog.classList.add('shift-journal-open');chapter.pause(true);release();title.textContent='Личное дело';text.textContent=chapter.state.rationAllocation?(chapter.state.rationAllocation.transferredToIvo===.5?'Личный паёк: половина у вас, половина передана Иво. Его допуск не изменён.':'Личный паёк: весь сохранён у вас. Допуск Иво не изменён.'):chapter.state.witnessCopyCustody?(chapter.state.witnessCopyCustody.returned?'Копия свидетеля возвращена. Подтверждённая запись и подпись остались в деле.':'Копия свидетеля у вас. Подтверждённая запись и подпись остались в деле.'):'Собранные материалы и источник каждого наблюдения.';renderJournal();dialog.showModal();close.focus({preventScroll:true});update();}
+ function openJournal(){if(modal)return;clearInteractionLayout();journalOpen=true;modal=true;dialog.classList.add('shift-journal-open');chapter.pause(true);release();title.textContent='Личное дело';text.textContent=chapter.state.rationAllocation?(chapter.state.rationAllocation.transferredToIvo===.5?'Личный паёк: половина у вас, половина передана Иво. Его допуск не изменён.':'Личный паёк: весь сохранён у вас. Допуск Иво не изменён.'):chapter.state.witnessCopyCustody?(chapter.state.witnessCopyCustody.returned?'Копия свидетеля возвращена. Подтверждённая запись и подпись остались в деле.':'Копия свидетеля у вас. Подтверждённая запись и подпись остались в деле.'):'Собранные материалы и источник каждого наблюдения.';renderJournal();journalProgress.hidden=false;choices.tabIndex=0;choices.setAttribute('role','region');choices.setAttribute('aria-label','Материалы дела, карта и навыки');dialog.setAttribute('aria-labelledby',title.id);dialog.setAttribute('aria-describedby',text.id);dialog.showModal();choices.scrollTop=0;close.focus({preventScroll:true});update();}
  close.onclick=dismiss;
  dialog.addEventListener('cancel',e=>{e.preventDefault();dismiss();});
  // Loader's earliest window-capture delegates to handleKey before its
  // native input shield stops button events. Returning true there consumes
  // Tab and prevents browser chrome/body focus escape.
  function cycleInteractionTab(e){
-  if(e.code!=='Tab'||!dialog.open||!dialog.matches('.shift-r14-conversation,.shift-r14-workbench'))return false;
-  const options=[...dialog.querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n=>!n.hidden&&n.tabIndex>=0&&n.getClientRects().length>0);
-  if(!options.length)return true;
-  const i=options.indexOf(document.activeElement),next=i<0?(e.shiftKey?options.length-1:0):(i+(e.shiftKey?-1:1)+options.length)%options.length;
-  options[next].focus();return true;
+  if(e.code!=='Tab'||!dialog.open||!dialog.matches('.shift-r14-conversation,.shift-r14-workbench,.shift-journal-open'))return false;
+  const selector='button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'+(journalOpen?',summary':'');
+  const options=[...dialog.querySelectorAll(selector)].filter(n=>!n.hidden&&n.tabIndex>=0&&n.getClientRects().length>0);
+  const next=shiftModalFocusNext(options,document.activeElement,!!e.shiftKey);if(next)next.focus();return true;
  }
  chapter=new NativeHiveChapter(layout,saved.save??newShiftSave(origin),{storage,domain:activeDomain,emit:packet=>{
   if(packet.type==='chapter-modal'){
@@ -193,7 +194,7 @@ export async function createShiftRuntime(engine,canvas,{storage=localStorage,slo
  panel.show(chapter.state.facts.includes('panelRecordedSignal')?'matched':'idle');prefs.camera.resume();update();setTimeout(requestGate,0);
  syncConsequences();body.dataset.shiftStoryReady='true';startBrain();
  return {onEngineLine(line){const m=npcProbe&&/HIVE_NPC_RENDER (\d+) ([^\n]+)/.exec(line);if(m){const a=m[2].trim().split(/\s+/).map(Number);if(a.length===5&&a.every(Number.isFinite)){nativeNpc[m[1]]={x:a[0]/36,y:a[2]/36,z:-a[1]/36,sequence:a[3],submitted:a[4],at:performance.now()};body.dataset.shiftNpcNative=JSON.stringify(nativeNpc);}}if(line.includes('HIVE_SHIFT_GATE_NATIVE')&&gateRequested&&!gateNative){gateNative=true;body.dataset.shiftGateNative='true';presentIvo();update();if(!saved.state?.decision)startConsequence(chapter.state.decision);}if(chapter.observe(line))update();if(quickTrace){const r=quickTrace.resolve(line,quickTargets());if(r.status==='accepted'){const speech=quickTalk.start(r.target.id,chapter.state.memory,performance.now());if(speech){brain.freeze(speech.id,true,r.pose);quickToast.textContent=speech.line;quickToast.hidden=false;body.dataset.shiftQuickSpoken=speech.id;body.dataset.shiftQuickCount=String(Number(body.dataset.shiftQuickCount||0)+1);}else releaseNpc();}else if(r.status==='rejected')releaseNpc();}},handleKey(e){
-   const code=canonicalStoryCode(e.code,activeBindings);if(e.type!=='keydown'||e.repeat)return false;if(cycleInteractionTab(e))return true;if(modal&&e.target?.closest?.('button,input,select,textarea,summary,a')&&['Space','Enter','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return false;
+   const code=canonicalStoryCode(e.code,activeBindings);if(e.type!=='keydown'||e.repeat)return false;if(cycleInteractionTab(e))return true;if(journalOpen&&e.target===choices&&shiftJournalScrollKey(choices,e.code))return true;if(modal&&e.target?.closest?.('button,input,select,textarea,summary,a')&&['Space','Enter','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return false;
    if(scene){if(code==='Escape'){finishScene('skipped');return true;}return [...MOVE_KEYS,'KeyE','KeyF','KeyV','KeyI','KeyJ'].includes(code)&&!(code==='Space'&&e.target===sceneSkip);}
    if(modal){if(code==='KeyF')return true;if(code==='Escape'||journalOpen&&code==='KeyI'){dismiss();return true;}return MOVE_KEYS.includes(code)&&!(code==='Space'&&e.target.closest?.('button,summary'))||code==='KeyE';}
    if(code==='KeyI'||code==='KeyJ'){openJournal();return true;}if(code==='Escape'){openPause();return true;}if(code==='KeyV'){prefs.camera.toggle();return true;}

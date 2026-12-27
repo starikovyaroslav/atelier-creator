@@ -5,9 +5,9 @@ export function evidenceUI(state,{navigation=false,visited=[],position=null}={})
  const graph=shiftEvidence(state),section=el('section','shift-evidence-journal'),list=el('div','shift-evidence-records');
  for(const r of graph.records){const card=el('article','shift-evidence-record');card.append(el('small','shift-evidence-source',r.source),el('h3','',r.title),el('p','',r.record));if(r.id==='witness'&&state.witnessCopyCustody)card.append(el('p','shift-evidence-status',state.witnessCopyCustody.returned?'Историческая запись сохранена; бумажная копия возвращена свидетелю.':'Историческая запись сохранена; бумажная копия у вас.'));list.append(card);}
  if(!graph.records.length)list.append(el('p','','Дело пока пусто. Получите временный наряд.'));
- section.append(list);
+ const recordColumn=navigation?el('div','shift-journal-record-column'):section;if(navigation)section.append(recordColumn);recordColumn.append(list);
  const status=el('p','shift-evidence-status',graph.missing.length?'Не хватает: '+graph.missing.join(', ')+'.':graph.corroborated?'Наряд, печать и независимая запись сопоставлены.':'Источники ещё не подтверждают друг друга.');
- section.append(status);
+ recordColumn.append(status);
  if(navigation){
   const map=shiftMapProjection(state,visited,position),local=el('section','shift-map-panel');local.append(el('h3','','Известная местность'));
   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg'),bounds=shiftMapBounds(map);

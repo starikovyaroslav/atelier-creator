@@ -1,0 +1,140 @@
+[
+  {
+    "path": "mmo/xash/build_hive_chapters.py",
+    "sha": "1d40f4cdc493e546bd56bcdd8a42adfdb908d27e",
+    "expected": "1d40f4cdc493e546bd56bcdd8a42adfdb908d27e",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/build_chapter_hero.mjs",
+    "sha": "098655a750a51ee051e58b121bd38e7ab3d302e8",
+    "expected": "098655a750a51ee051e58b121bd38e7ab3d302e8",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-chapter-ambient.mjs",
+    "sha": "8ee617c0b19011340497ec7ab56d33bf672760d7",
+    "expected": "8ee617c0b19011340497ec7ab56d33bf672760d7",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-chapter-hero.mjs",
+    "sha": "a149e1b967bed80ca62ca218e53ebee879c15207",
+    "expected": "a149e1b967bed80ca62ca218e53ebee879c15207",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-chapter-scenes.mjs",
+    "sha": "17e7842e8606de63e81d3d8fc75ce179b79a7bf1",
+    "expected": "17e7842e8606de63e81d3d8fc75ce179b79a7bf1",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/shift-campaign-domain.mjs",
+    "sha": "deda2cffbec182732cf235f12fc1afe50d62c93b",
+    "expected": "deda2cffbec182732cf235f12fc1afe50d62c93b",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-chapter-decor.mjs",
+    "sha": "9893add12124dfe690c15d060e364d3f57a018d3",
+    "expected": "9893add12124dfe690c15d060e364d3f57a018d3",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-chapter-launch.mjs",
+    "sha": "434e027cd7929ba9fef4927487b37d02c34e03f8",
+    "expected": "434e027cd7929ba9fef4927487b37d02c34e03f8",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-chapter-runtime.mjs",
+    "sha": "1b236225eef6451f9ccfabfc59231dc982ac5a6e",
+    "expected": "1b236225eef6451f9ccfabfc59231dc982ac5a6e",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-campaign-state.mjs",
+    "sha": "59f03814c075fdf1bb63d482f4388e74b0bee8a8",
+    "expected": "59f03814c075fdf1bb63d482f4388e74b0bee8a8",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/verdict-layout.json",
+    "sha": "71870e8b2b7742ba40aa2122f0eb3a7efdb73e79",
+    "expected": "71870e8b2b7742ba40aa2122f0eb3a7efdb73e79",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/shift-campaign-narrative.mjs",
+    "sha": "398df5836792831e1a019dfb2ce37a613bf84cf2",
+    "expected": "398df5836792831e1a019dfb2ce37a613bf84cf2",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-native-chapter.mjs",
+    "sha": "e0eb7b9774a205b227b88c1bcce55d25e11ee9a7",
+    "expected": "e0eb7b9774a205b227b88c1bcce55d25e11ee9a7",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-chapter-data.mjs",
+    "sha": "c937ff0d6a24000ce7042c363c6fe2935bf8174e",
+    "expected": "c937ff0d6a24000ce7042c363c6fe2935bf8174e",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-dialog-content.mjs",
+    "sha": "f77bb438308b3f52adad5674861de210dabf9e1b",
+    "expected": "f77bb438308b3f52adad5674861de210dabf9e1b",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/epilogue-layout.json",
+    "sha": "8c0fe77f38a193d59fd5c9c403705ff8668bdd79",
+    "expected": "8c0fe77f38a193d59fd5c9c403705ff8668bdd79",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/atrium-decor-layout.json",
+    "sha": "d2366f8e8c5deee25e564dd888fa5bbd52be3fb0",
+    "expected": "d2366f8e8c5deee25e564dd888fa5bbd52be3fb0",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/loader.mjs",
+    "sha": "f0a9fb1a591d62fdc5277422ddd0594633063df3",
+    "expected": "f0a9fb1a591d62fdc5277422ddd0594633063df3",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/hive-chapter-lights.mjs",
+    "sha": "b7e60c7466904a3aecc726aeee4784b183a4f4b4",
+    "expected": "b7e60c7466904a3aecc726aeee4784b183a4f4b4",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/view/atrium-decor.mjs",
+    "sha": "ba01b3ea073ae5e872117bd1787fa2180896f392",
+    "expected": "ba01b3ea073ae5e872117bd1787fa2180896f392",
+    "ok": true
+  },
+  {
+    "path": "mmo/xash/sdk/hive_client.cpp",
+    "sha": "78d51692e723706483e514d50037039a51f966e8",
+    "expected": "78d51692e723706483e514d50037039a51f966e8",
+    "ok": true
+  },
+  {
+    "path": "docs/HIVE_PRODUCTION_ROADMAP.md",
+    "sha": "6e7c428c81ca8efa292508c72348054c9bce9613",
+    "expected": "6e7c428c81ca8efa292508c72348054c9bce9613",
+    "ok": true
+  },
+  {
+    "path": "docs/HIVE_GAMEPLAY_ROADMAP.md",
+    "sha": "4dd0f508b874e5c4cf2353c8fa477ad3e92b96cf",
+    "expected": "4dd0f508b874e5c4cf2353c8fa477ad3e92b96cf",
+    "ok": true
+  }
+]

@@ -41,7 +41,8 @@ export function chapterDialogue(zone,id,state){
  if(zone==='verdict'&&id==='docket')return{title,text:text+' '+Object.values(state.decisions).map(d=>decisions[d]??d).join(' · ')+'.'};
  if(zone==='epilogue'){
   const result={order:'Распределение снова контролирует ведомство. Пайки выдают по прежней очереди; часть жителей ушла.',compromise:'Ведомость открыта обеим сторонам. Две подписи на каждой выдаче; спорные строки видны всем.',residents:'Теперь сами жители распределяют свободный запас. Ведомство отстранилось; на квартале появились новые обязанности.'}[state.decisions.verdict];
-  if(id==='square'||id==='ivo')return{title,text:text+' '+(result??'')};
+  if(id==='square'&&result)return{title,text:result};
+  if(id==='ivo'&&result)return{title,text:'«'+{order:'Здесь за каждую строку по-прежнему отвечает ведомство.',compromise:'Погляди-ка. Теперь мы с тобой видим те же строки, что и чиновник.',residents:'За свободный запас отвечаем мы сами. Придётся смотреть соседям в глаза, когда будем делить.'}[state.decisions.verdict]+'»'};
  }
  return{title,text};
 }

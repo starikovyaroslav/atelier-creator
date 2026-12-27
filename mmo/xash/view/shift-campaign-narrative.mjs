@@ -23,8 +23,13 @@ export function r34ChapterDialogue(zone,id,state){
  if(zone==='verdict'&&id==='docket')return{title:'Личное дело жителя сектора',text:'Подняты реальные документы нарядов. '+summary};
  if(zone==='verdict'&&id==='raven')return{title:'Равен · префект',text:'«'+titheOutcome[d.tithe]+' '+(voxOutcome[d.vox]??'')+' Теперь нужно решить, как учесть свободный запас. Нужен порядок, который можно проверить». '};
  if(zone==='verdict'&&id==='ivo')return{title:'Иво · рабочий',text:d.shift==='witness'?'«Ты подтвердил моё дело. Сейчас важно, чтобы жители видели, что подписано от их имени. '+titheOutcome[d.tithe]+'»':'«Тогда ты получил личный допуск, моё дело осталось без общего допуска. Сейчас важно, чтобы жители видели, что подписано от их имени. '+titheOutcome[d.tithe]+'»'};
- // Final physical variant is still selected by the real verdict. Append the
- // source outcome only, do not claim new geometry or world reactions.
- if(zone==='epilogue'&&(id==='square'||id==='ivo'))return{title:id==='square'?'Доска жилого квартала':'Иво · рабочий',text:(id==='square'?'На смену вывешена итоговая ведомость. ':'«Город всё ещё шумит. В личном деле видно, какое решение было принято». ')+summary};
+ if(zone==='epilogue'&&finalOutcome[d.verdict]){
+  if(id==='square')return{title:'Доска жилого квартала',text:[finalOutcome[d.verdict],rows.some(r=>r.id==='tithe')?titheOutcome[d.tithe]:null,voxOutcome[d.vox]].filter(Boolean).join(' ')};
+  if(id==='ivo'){
+   const recall={legal:'Помнишь проходную? Печать тогда поставили только тебе.',witness:'Помнишь проходную? После твоих показаний нас пропустили обоих.'}[d.shift];
+   const reaction={order:'Здесь за каждую строку по-прежнему отвечает ведомство.',compromise:'Погляди-ка. Теперь мы с тобой видим те же строки, что и чиновник.',residents:'За свободный запас отвечаем мы сами. Придётся смотреть соседям в глаза, когда будем делить.'}[d.verdict];
+   return{title:'Иво · рабочий',text:'«'+[recall,reaction].filter(Boolean).join(' ')+'»'};
+  }
+ }
  return null;
 }

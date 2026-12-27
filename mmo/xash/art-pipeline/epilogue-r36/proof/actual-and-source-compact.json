@@ -1,0 +1,333 @@
+{
+  "status": "actual gameplay and narrow art accepted; source-only release preparation; no repository or Site write",
+  "parentCommit": "7c3be71544faf63f752f5fe4fef760491e075d53",
+  "parentTree": "d5087e959a06b1a294e75e9963de32cc9943cc50",
+  "parentManifest": "1a7d9c9c2966304b8dd706f907b2a4fd466989782d41d4a559821385cfe36ff0",
+  "candidateManifest": "7643b0744f98c173f0ff26ed6078a8aa3a66189d0d967ca5588b87d3f1fbd0af",
+  "candidateShiftManifest": "8d6a0b718dcbf8385b882f2674ee4b533e67dbe24507036e05940c7ef2f5d52a",
+  "runtime": "d7a0ffd6f213b9e3af5c9debe4a197e6873652bc2fe5eaf8458c9233f05e1098",
+  "districtManifest": "dde629eee6a54c661ce5b15850d89782547351ccccf48e542d4aed5c26011ab6",
+  "physicalFiles": 462,
+  "physicalBytes": 238769962,
+  "nestedAssets": 292,
+  "logicalMaterials": 173,
+  "unchangedParentPhysical": 438,
+  "modifiedParentPhysical": [
+    "shift-lab-manifest.json",
+    "hive-build-manifest.json",
+    "xash/runtime/hive.js"
+  ],
+  "addedPhysical": [
+    "xash/worlds/hive/epilogue/district/manifest.json",
+    "xash/worlds/hive/epilogue/district/r36_compromise0.mdl",
+    "xash/worlds/hive/epilogue/district/r36_compromise1.mdl",
+    "xash/worlds/hive/epilogue/district/r36_hab1.mdl",
+    "xash/worlds/hive/epilogue/district/r36_hab2.mdl",
+    "xash/worlds/hive/epilogue/district/r36_hab3.mdl",
+    "xash/worlds/hive/epilogue/district/r36_hab4.mdl",
+    "xash/worlds/hive/epilogue/district/r36_hab5.mdl",
+    "xash/worlds/hive/epilogue/district/r36_hab6.mdl",
+    "xash/worlds/hive/epilogue/district/r36_hab7.mdl",
+    "xash/worlds/hive/epilogue/district/r36_hab8.mdl",
+    "xash/worlds/hive/epilogue/district/r36_optics1.mdl",
+    "xash/worlds/hive/epilogue/district/r36_optics2.mdl",
+    "xash/worlds/hive/epilogue/district/r36_optics3.mdl",
+    "xash/worlds/hive/epilogue/district/r36_optics4.mdl",
+    "xash/worlds/hive/epilogue/district/r36_optics5.mdl",
+    "xash/worlds/hive/epilogue/district/r36_optics6.mdl",
+    "xash/worlds/hive/epilogue/district/r36_order0.mdl",
+    "xash/worlds/hive/epilogue/district/r36_order1.mdl",
+    "xash/worlds/hive/epilogue/district/r36_residents0.mdl",
+    "xash/worlds/hive/epilogue/district/r36_residents1.mdl"
+  ],
+  "independentFullStageExact": true,
+  "sourceExport": {
+    "originalBlenderAndProceduralAtlas": true,
+    "defaultNativeExportAll21Exact": true,
+    "regenerateBlenderAll21Exact": true,
+    "exportBytes": 8958538,
+    "sourceMeshFileCount": 20,
+    "manifestSha256": "dde629eee6a54c661ce5b15850d89782547351ccccf48e542d4aed5c26011ab6",
+    "fitSha256": "c4d1eabd6782d1a89c872f0f64c6cdbb39d57f00e3e0216a19c5975e5528baff",
+    "studioSha256": "43b6aa2cc1f1d88a5d3e85e1774748e0393c597daa6dc3f9c10e699189840b4b",
+    "offlineReducerReplaySha256": "c75dc2343ad845dc94696eaff107a1e9205329613d2586ed3a8c1dc8cea40b6a",
+    "packagerCorruptRejected": true,
+    "packagerWrongBspRejected": true,
+    "packagerUnrelatedIgnored": true,
+    "initialRegenerationWrapperFailure": "Explicit temp PWD/script path corrected; no game assets changed",
+    "firstRegenerationLogSha256": "06f5f1294c19f81b9c3d382e59aa178c8a021767b0b593a4fc54f61852ae1878",
+    "finalRegenerationLogSha256": "9f064ca5837317776bbf1c277fa2039a3df1932b879dd0a7ead8ae0271aeffcb"
+  },
+  "geometry": {
+    "bspSha256": "e12ec03569d11525c42d7ecb7703dae2d9822810cb68b37170c67a0c82e74294",
+    "nativeLowSurfaceSupportSamples": 951768,
+    "nativeAllBarycentricSamples": 15915188,
+    "maxSupportOffsetMeters": 0.01499,
+    "testedActiveDynamicSlots": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "additionalLights": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "nativeLightLimit": 8,
+    "nearestActiveLimit": 4,
+    "actualBoundaryClassificationSha256": "50679e26c2301ebad50698680723d557e70584a0928d5b9478a7b7a3b40daf84",
+    "actualBoundary": [
+      {
+        "verdict": "compromise",
+        "actualSamples": 258,
+        "conservativeInterpolatedSamples": 706,
+        "originalFlags": 5,
+        "classifiedThinSupported": 5,
+        "volumetricContacts": 0,
+        "clippedNativeSupportSamples": 33210,
+        "maximumClippedContactHeight": 2.5370138888888887,
+        "planeFilmOffsetMeters": 0.013000022040472459
+      },
+      {
+        "verdict": "order",
+        "actualSamples": 258,
+        "conservativeInterpolatedSamples": 706,
+        "originalFlags": 5,
+        "classifiedThinSupported": 5,
+        "volumetricContacts": 0,
+        "clippedNativeSupportSamples": 33210,
+        "maximumClippedContactHeight": 2.5370138888888887,
+        "planeFilmOffsetMeters": 0.013000022040472459
+      },
+      {
+        "verdict": "residents",
+        "actualSamples": 258,
+        "conservativeInterpolatedSamples": 706,
+        "originalFlags": 5,
+        "classifiedThinSupported": 5,
+        "volumetricContacts": 0,
+        "clippedNativeSupportSamples": 33210,
+        "maximumClippedContactHeight": 2.5370138888888887,
+        "planeFilmOffsetMeters": 0.013000022040472459
+      }
+    ]
+  },
+  "actual": [
+    {
+      "label": "baseline-compromise",
+      "reportSha256": "44b288988f12fcce6028f5c6d0f71fa9e9a0008e1288139e273ca413ecf39d59",
+      "archiveSha256": "f0495ad046a15608016e9390ab6675d85dd0d540932df976f4055edf0532ea34",
+      "sourceLineage": "shift-tithe",
+      "verdict": "verdict-compromise",
+      "events": 16,
+      "actualReceipts": 75,
+      "sourcePreserved": true,
+      "exactSameSessionReload": true,
+      "protectedNamedGameKeysUnchanged": true,
+      "errors": 0,
+      "external": 0,
+      "sockets": 0,
+      "softwareFrameTiming": {
+        "native": "120,35.21,106.00",
+        "canvas": [
+          720,
+          480
+        ]
+      },
+      "actualEntryPose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "label": "candidate-compromise",
+      "reportSha256": "e095f2d7e36cb70d73c7ac9ea94aa359658cb62e032c79a3d3034e75908ebf00",
+      "archiveSha256": "82227049728f54bd1a47ed229ab2feebec29b42b826c715449e5be6508482486",
+      "sourceLineage": "shift-tithe",
+      "verdict": "verdict-compromise",
+      "events": 16,
+      "actualReceipts": 126,
+      "sourcePreserved": true,
+      "exactSameSessionReload": true,
+      "protectedNamedGameKeysUnchanged": true,
+      "errors": 0,
+      "external": 0,
+      "sockets": 0,
+      "softwareFrameTiming": {
+        "native": "120,37.45,83.00",
+        "canvas": [
+          720,
+          480
+        ]
+      },
+      "actualEntryPose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "label": "candidate-order-resumed",
+      "reportSha256": "d1a4823fa0ce147c1a2e724c9773c76862bc1b5273b9572ad826b860212882cf",
+      "archiveSha256": "d3e762868c101ea4148e33ab7149b489522061aa80010cb0cdb0455c7e96c0db",
+      "sourceLineage": "shift-tithe",
+      "verdict": "verdict-order",
+      "events": 16,
+      "actualReceipts": 126,
+      "sourcePreserved": true,
+      "exactSameSessionReload": true,
+      "protectedNamedGameKeysUnchanged": true,
+      "errors": 0,
+      "external": 0,
+      "sockets": 0,
+      "softwareFrameTiming": {
+        "native": "120,42.16,129.00",
+        "canvas": [
+          720,
+          480
+        ]
+      },
+      "actualEntryPose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "initialUnchangedVoxNavigationFailurePreserved": "4ae98517ef381fb42ace61759abebcab9027e3f2c13556ed9156b460600c951a",
+      "normalSameProfileResume": {
+        "history": [
+          {
+            "type": "choice",
+            "chapter": "vox",
+            "target": "sigma",
+            "action": "open-vox"
+          },
+          {
+            "type": "choice",
+            "chapter": "vox",
+            "target": "diagnostic",
+            "action": "diagnose-vox"
+          },
+          {
+            "type": "choice",
+            "chapter": "vox",
+            "target": "reserve",
+            "action": "take-module"
+          }
+        ],
+        "sourceExact": true,
+        "checkpointExact": true
+      }
+    },
+    {
+      "label": "candidate-residents",
+      "reportSha256": "c738c4459dfe7f461266b4a886c6f9d245128d1a42aee7b5e5bdcb8695386567",
+      "archiveSha256": "da392789974553de7232674b55be02cc448ee4fdec4ddf196fe5d7c3e0893260",
+      "sourceLineage": "shift-tithe",
+      "verdict": "verdict-residents",
+      "events": 16,
+      "actualReceipts": 126,
+      "sourcePreserved": true,
+      "exactSameSessionReload": true,
+      "protectedNamedGameKeysUnchanged": true,
+      "errors": 0,
+      "external": 0,
+      "sockets": 0,
+      "softwareFrameTiming": {
+        "native": "120,35.82,73.00",
+        "canvas": [
+          720,
+          480
+        ]
+      },
+      "actualEntryPose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    },
+    {
+      "label": "candidate-legacy",
+      "reportSha256": "c44fcfb000f07c770f277ca293c644871083a95a50fbfc769e435b5113732dcf",
+      "archiveSha256": "644df09392ddf6eeaa85fcf0cf073e631ff4882236515e8a5b142d272db926e1",
+      "sourceLineage": "legacy",
+      "verdict": "verdict-residents",
+      "events": 21,
+      "actualReceipts": 123,
+      "sourcePreserved": true,
+      "exactSameSessionReload": true,
+      "protectedNamedGameKeysUnchanged": true,
+      "errors": 0,
+      "external": 0,
+      "sockets": 0,
+      "softwareFrameTiming": {
+        "native": "120,39.07,117.00",
+        "canvas": [
+          720,
+          480
+        ]
+      },
+      "actualEntryPose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        1
+      ]
+    }
+  ],
+  "arrakisSmoke": {
+    "status": "unchanged native function smoke pass; no new Arrakis art acceptance",
+    "reportSha256": "6f6e4e944e1807146bd54110c56d2b129876df4f69cb09d571707282ad9cd82c",
+    "archiveSha256": "5514923c98ca4fb778a999e136c1afa5493080e2d897362b068f478c0089fd51",
+    "visits": 8,
+    "events": 9,
+    "scene": {
+      "mode": "complete",
+      "samples": 215,
+      "segments": 12,
+      "airMax": 36,
+      "lastMs": 15466
+    },
+    "receipts": 126,
+    "saveRestored": true,
+    "errors": 0,
+    "external": 0,
+    "sockets": 0
+  },
+  "limitations": [
+    "Actual narrow scene art accepted, not an engine or AAA overhaul; minor floor distant raster alias; original NPC motion unchanged",
+    "Finite normal boundary and crouch-jump tests, not every possible trick",
+    "Normal native intro and resume captured; no new independent dedicated reduced-motion epilogue run; camera source unchanged",
+    "No new R32 dust or R27 hand-animation work",
+    "Different independent genuine runs may have different NPC observations; exact same-session restoration verified, no claim cross-run whole-save byte equality",
+    "No new quest rewards, routes, collision, physics, game domain or native engine changed"
+  ]
+}

@@ -1,0 +1,1401 @@
+{
+  "mapPins": {
+    "epilogue": "e12ec03569d11525c42d7ecb7703dae2d9822810cb68b37170c67a0c82e74294",
+    "verdict": "f0ec0c147ec634c6695890017254921007eb71d129897dfd21b175321740ab12"
+  },
+  "stageManifest": "1a7d9c9c2966304b8dd706f907b2a4fd466989782d41d4a559821385cfe36ff0",
+  "mapSource": "exact main 7c3be715\u2026, build_hive_chapters.py and layout files independently pinned",
+  "nativeEpMap": {
+    "faces": 678,
+    "planes": 278,
+    "headNodes": [
+      0,
+      0,
+      147,
+      290
+    ],
+    "models": 1,
+    "lightmapBytes": 214782,
+    "sourceLightAllocationsMatched": 677,
+    "sourceLightAllocationsTotalPairs": 677,
+    "textureNames": [
+      "AT_BRASS",
+      "AT_COOL",
+      "AT_FLOOR",
+      "AT_LIGHT",
+      "AT_RAIL",
+      "AT_STEEL",
+      "AT_STONE"
+    ]
+  },
+  "nativeVerdictMap": {
+    "faces": 745,
+    "planes": 318,
+    "models": 1
+  },
+  "route": [
+    {
+      "from": [
+        0,
+        0,
+        20
+      ],
+      "to": [
+        0.0,
+        0.0,
+        11.8
+      ],
+      "points": 328,
+      "standBlocked": 0,
+      "crouchBlocked": 0,
+      "nativeGroundSupported": 328,
+      "groundSurfaceAir": 328
+    },
+    {
+      "from": [
+        0.0,
+        0.0,
+        11.8
+      ],
+      "to": [
+        -12,
+        0,
+        12
+      ],
+      "points": 481,
+      "standBlocked": 0,
+      "crouchBlocked": 0,
+      "nativeGroundSupported": 481,
+      "groundSurfaceAir": 481
+    },
+    {
+      "from": [
+        -12,
+        0,
+        12
+      ],
+      "to": [
+        -12.0,
+        0.0,
+        2.8
+      ],
+      "points": 368,
+      "standBlocked": 0,
+      "crouchBlocked": 0,
+      "nativeGroundSupported": 368,
+      "groundSurfaceAir": 368
+    },
+    {
+      "from": [
+        -12.0,
+        0.0,
+        2.8
+      ],
+      "to": [
+        -10,
+        0,
+        -8
+      ],
+      "points": 440,
+      "standBlocked": 0,
+      "crouchBlocked": 0,
+      "nativeGroundSupported": 440,
+      "groundSurfaceAir": 440
+    },
+    {
+      "from": [
+        -10,
+        0,
+        -8
+      ],
+      "to": [
+        0,
+        0,
+        -8
+      ],
+      "points": 401,
+      "standBlocked": 0,
+      "crouchBlocked": 0,
+      "nativeGroundSupported": 401,
+      "groundSurfaceAir": 401
+    },
+    {
+      "from": [
+        0,
+        0,
+        -8
+      ],
+      "to": [
+        0.0,
+        0.0,
+        -17.2
+      ],
+      "points": 368,
+      "standBlocked": 0,
+      "crouchBlocked": 0,
+      "nativeGroundSupported": 368,
+      "groundSurfaceAir": 368
+    }
+  ],
+  "npcRouteReadOnly": {
+    "resident-a": [
+      {
+        "from": [
+          -14,
+          0,
+          6
+        ],
+        "to": [
+          -11,
+          0,
+          6
+        ],
+        "points": 121,
+        "standBlocked": 0,
+        "crouchBlocked": 0,
+        "nativeGroundSupported": 121,
+        "groundSurfaceAir": 121
+      }
+    ],
+    "resident-b": [
+      {
+        "from": [
+          9,
+          0,
+          -5
+        ],
+        "to": [
+          12,
+          0,
+          -5
+        ],
+        "points": 121,
+        "standBlocked": 0,
+        "crouchBlocked": 0,
+        "nativeGroundSupported": 121,
+        "groundSurfaceAir": 121
+      }
+    ],
+    "ivo": [
+      {
+        "from": [
+          -12,
+          0,
+          0
+        ],
+        "to": [
+          -12.0,
+          0.0,
+          2.8
+        ],
+        "points": 112,
+        "standBlocked": 0,
+        "crouchBlocked": 0,
+        "nativeGroundSupported": 112,
+        "groundSurfaceAir": 112
+      }
+    ],
+    "sari": [
+      {
+        "from": [
+          12,
+          0,
+          2
+        ],
+        "to": [
+          12,
+          0,
+          3
+        ],
+        "points": 41,
+        "standBlocked": 0,
+        "crouchBlocked": 0,
+        "nativeGroundSupported": 41,
+        "groundSurfaceAir": 41
+      }
+    ]
+  },
+  "facadeLowAttachmentSamples": [
+    {
+      "side": -1,
+      "centreZ": -15,
+      "axis": 0,
+      "interface": -15.194444444444445,
+      "normalSign": 1,
+      "ranges": [
+        [
+          0.12,
+          3.3
+        ],
+        [
+          -17.8,
+          -12.2
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "side": -1,
+      "centreZ": -5,
+      "axis": 0,
+      "interface": -15.194444444444445,
+      "normalSign": 1,
+      "ranges": [
+        [
+          0.12,
+          3.3
+        ],
+        [
+          -7.8,
+          -2.2
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "side": -1,
+      "centreZ": 5,
+      "axis": 0,
+      "interface": -15.194444444444445,
+      "normalSign": 1,
+      "ranges": [
+        [
+          0.12,
+          3.3
+        ],
+        [
+          2.2,
+          7.8
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "side": -1,
+      "centreZ": 15,
+      "axis": 0,
+      "interface": -15.194444444444445,
+      "normalSign": 1,
+      "ranges": [
+        [
+          0.12,
+          3.3
+        ],
+        [
+          12.2,
+          17.8
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "side": 1,
+      "centreZ": -15,
+      "axis": 0,
+      "interface": 15.194444444444445,
+      "normalSign": -1,
+      "ranges": [
+        [
+          0.12,
+          3.3
+        ],
+        [
+          -17.8,
+          -12.2
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "side": 1,
+      "centreZ": -5,
+      "axis": 0,
+      "interface": 15.194444444444445,
+      "normalSign": -1,
+      "ranges": [
+        [
+          0.12,
+          3.3
+        ],
+        [
+          -7.8,
+          -2.2
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "side": 1,
+      "centreZ": 5,
+      "axis": 0,
+      "interface": 15.194444444444445,
+      "normalSign": -1,
+      "ranges": [
+        [
+          0.12,
+          3.3
+        ],
+        [
+          2.2,
+          7.8
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "side": 1,
+      "centreZ": 15,
+      "axis": 0,
+      "interface": 15.194444444444445,
+      "normalSign": -1,
+      "ranges": [
+        [
+          0.12,
+          3.3
+        ],
+        [
+          12.2,
+          17.8
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    }
+  ],
+  "northVistaExactPaneSamples": [
+    {
+      "face": 100,
+      "bounds": [
+        [
+          7.36111,
+          2.19444,
+          -23.13889
+        ],
+        [
+          13.63889,
+          5.77778,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          7.41111,
+          13.58889
+        ],
+        [
+          2.24444,
+          5.72778
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 101,
+      "bounds": [
+        [
+          7.36111,
+          5.77778,
+          -23.13889
+        ],
+        [
+          13.63889,
+          12.0,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          7.41111,
+          13.58889
+        ],
+        [
+          5.82778,
+          11.95
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 102,
+      "bounds": [
+        [
+          14.36111,
+          2.19444,
+          -23.13889
+        ],
+        [
+          16.0,
+          5.77778,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          14.41111,
+          15.95
+        ],
+        [
+          2.24444,
+          5.72778
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 103,
+      "bounds": [
+        [
+          14.36111,
+          5.77778,
+          -23.13889
+        ],
+        [
+          16.0,
+          12.0,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          14.41111,
+          15.95
+        ],
+        [
+          5.82778,
+          11.95
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 104,
+      "bounds": [
+        [
+          0.36111,
+          2.19444,
+          -23.13889
+        ],
+        [
+          6.63889,
+          5.77778,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          0.41111,
+          6.58889
+        ],
+        [
+          2.24444,
+          5.72778
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 105,
+      "bounds": [
+        [
+          0.36111,
+          5.77778,
+          -23.13889
+        ],
+        [
+          6.63889,
+          12.0,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          0.41111,
+          6.58889
+        ],
+        [
+          5.82778,
+          11.95
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 287,
+      "bounds": [
+        [
+          -16.0,
+          2.19444,
+          -23.13889
+        ],
+        [
+          -14.36111,
+          5.77778,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          -15.95,
+          -14.41111
+        ],
+        [
+          2.24444,
+          5.72778
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 288,
+      "bounds": [
+        [
+          -16.0,
+          5.77778,
+          -23.13889
+        ],
+        [
+          -14.36111,
+          12.0,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          -15.95,
+          -14.41111
+        ],
+        [
+          5.82778,
+          11.95
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 289,
+      "bounds": [
+        [
+          -6.63889,
+          2.19444,
+          -23.13889
+        ],
+        [
+          -0.36111,
+          5.77778,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          -6.58889,
+          -0.41111
+        ],
+        [
+          2.24444,
+          5.72778
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 290,
+      "bounds": [
+        [
+          -6.63889,
+          5.77778,
+          -23.13889
+        ],
+        [
+          -0.36111,
+          12.0,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          -6.58889,
+          -0.41111
+        ],
+        [
+          5.82778,
+          11.95
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 291,
+      "bounds": [
+        [
+          -13.63889,
+          2.19444,
+          -23.13889
+        ],
+        [
+          -7.36111,
+          5.77778,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          -13.58889,
+          -7.41111
+        ],
+        [
+          2.24444,
+          5.72778
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    },
+    {
+      "face": 292,
+      "bounds": [
+        [
+          -13.63889,
+          5.77778,
+          -23.13889
+        ],
+        [
+          -7.36111,
+          12.0,
+          -23.13889
+        ]
+      ],
+      "axis": 2,
+      "interface": -23.13889,
+      "normalSign": 1,
+      "ranges": [
+        [
+          -13.58889,
+          -7.41111
+        ],
+        [
+          5.82778,
+          11.95
+        ]
+      ],
+      "samples": 324,
+      "innerSolid": 324,
+      "outerAir": 324
+    }
+  ],
+  "nativeOriginLightingCandidates": [
+    {
+      "family": "tenement",
+      "sample": {
+        "world": [
+          -14.45,
+          3.15,
+          -15
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 202,
+          "point": [
+            -520.1999999999999,
+            540.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            183,
+            170
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "tenement",
+      "sample": {
+        "world": [
+          -14.45,
+          3.15,
+          -5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 222,
+          "point": [
+            -520.1999999999999,
+            180.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            183,
+            170
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "tenement",
+      "sample": {
+        "world": [
+          -14.45,
+          3.15,
+          5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 532,
+          "point": [
+            -520.1999999999999,
+            -180.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            187,
+            177
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "tenement",
+      "sample": {
+        "world": [
+          -14.45,
+          3.15,
+          15
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 550,
+          "point": [
+            -520.1999999999999,
+            -540.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            186,
+            175
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "tenement",
+      "sample": {
+        "world": [
+          14.45,
+          3.15,
+          -15
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 4,
+          "point": [
+            520.1999999999999,
+            540.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            183,
+            170
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "tenement",
+      "sample": {
+        "world": [
+          14.45,
+          3.15,
+          -5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 26,
+          "point": [
+            520.1999999999999,
+            180.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            183,
+            170
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "tenement",
+      "sample": {
+        "world": [
+          14.45,
+          3.15,
+          5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 402,
+          "point": [
+            520.1999999999999,
+            -180.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            187,
+            177
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "tenement",
+      "sample": {
+        "world": [
+          14.45,
+          3.15,
+          15
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 415,
+          "point": [
+            520.1999999999999,
+            -540.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            186,
+            175
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "canopy",
+      "sample": {
+        "world": [
+          -8,
+          3.05,
+          -8.5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 209,
+          "point": [
+            -288.0,
+            306.0,
+            0.0
+          ],
+          "rgb": [
+            162,
+            182,
+            188
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "canopy",
+      "sample": {
+        "world": [
+          8,
+          3.05,
+          -8.5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 15,
+          "point": [
+            288.0,
+            306.0,
+            0.0
+          ],
+          "rgb": [
+            162,
+            182,
+            188
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "vista",
+      "sample": {
+        "world": [
+          -15.18,
+          4.2,
+          -21.6
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 227,
+          "point": [
+            -546.48,
+            777.6,
+            0.0
+          ],
+          "rgb": [
+            133,
+            146,
+            149
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "vista",
+      "sample": {
+        "world": [
+          -10.5,
+          4.2,
+          -21.6
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 227,
+          "point": [
+            -378.0,
+            777.6,
+            0.0
+          ],
+          "rgb": [
+            160,
+            181,
+            188
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "vista",
+      "sample": {
+        "world": [
+          -3.5,
+          4.2,
+          -21.6
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 225,
+          "point": [
+            -126.0,
+            777.6,
+            0.0
+          ],
+          "rgb": [
+            154,
+            178,
+            188
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "vista",
+      "sample": {
+        "world": [
+          3.5,
+          4.2,
+          -21.6
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 33,
+          "point": [
+            126.0,
+            777.6,
+            0.0
+          ],
+          "rgb": [
+            154,
+            178,
+            188
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "vista",
+      "sample": {
+        "world": [
+          10.5,
+          4.2,
+          -21.6
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 32,
+          "point": [
+            378.0,
+            777.6,
+            0.0
+          ],
+          "rgb": [
+            160,
+            181,
+            188
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "family": "vista",
+      "sample": {
+        "world": [
+          15.18,
+          4.2,
+          -21.6
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 31,
+          "point": [
+            546.48,
+            777.6,
+            0.0
+          ],
+          "rgb": [
+            132,
+            146,
+            149
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    }
+  ],
+  "extraLightLocations": [
+    [
+      [
+        -8,
+        3.05,
+        -8.5
+      ],
+      -1
+    ],
+    [
+      [
+        8,
+        3.05,
+        -8.5
+      ],
+      -1
+    ],
+    [
+      [
+        -10,
+        4.2,
+        -21.6
+      ],
+      -1
+    ],
+    [
+      [
+        10,
+        4.2,
+        -21.6
+      ],
+      -1
+    ]
+  ],
+  "canopySupportMoat": [
+    {
+      "side": -8,
+      "moatGridPositions": 1876,
+      "maxOutsideCanopyNativeHeightMeters": 0.0,
+      "positionsAbove1m": 0,
+      "note": "sampled 0.25m XY/0.05m Z; actual crouch-jump attempts still required"
+    },
+    {
+      "side": 8,
+      "moatGridPositions": 1876,
+      "maxOutsideCanopyNativeHeightMeters": 0.0,
+      "positionsAbove1m": 0,
+      "note": "sampled 0.25m XY/0.05m Z; actual crouch-jump attempts still required"
+    }
+  ],
+  "staticCutoffAnalysis": [
+    {
+      "family": "tenement",
+      "origin": [
+        -14.45,
+        3.15,
+        -15
+      ],
+      "maxRouteEyeDistance": 37.890360251652396,
+      "maxCoarseReachableEyeDistance": 52.69281931615131,
+      "coarseEyePositionsBeyond1600Units": 227
+    },
+    {
+      "family": "tenement",
+      "origin": [
+        -14.45,
+        3.15,
+        -5
+      ],
+      "maxRouteEyeDistance": 28.908119966542273,
+      "maxCoarseReachableEyeDistance": 45.896984731946915,
+      "coarseEyePositionsBeyond1600Units": 13
+    },
+    {
+      "family": "tenement",
+      "origin": [
+        -14.45,
+        3.15,
+        5
+      ],
+      "maxRouteEyeDistance": 28.908119966542273,
+      "maxCoarseReachableEyeDistance": 45.896984731946915,
+      "coarseEyePositionsBeyond1600Units": 13
+    },
+    {
+      "family": "tenement",
+      "origin": [
+        -14.45,
+        3.15,
+        15
+      ],
+      "maxRouteEyeDistance": 37.890360251652396,
+      "maxCoarseReachableEyeDistance": 52.69281931615131,
+      "coarseEyePositionsBeyond1600Units": 195
+    },
+    {
+      "family": "tenement",
+      "origin": [
+        14.45,
+        3.15,
+        -15
+      ],
+      "maxRouteEyeDistance": 37.890360251652396,
+      "maxCoarseReachableEyeDistance": 52.69281931615131,
+      "coarseEyePositionsBeyond1600Units": 227
+    },
+    {
+      "family": "tenement",
+      "origin": [
+        14.45,
+        3.15,
+        -5
+      ],
+      "maxRouteEyeDistance": 28.908119966542273,
+      "maxCoarseReachableEyeDistance": 45.896984731946915,
+      "coarseEyePositionsBeyond1600Units": 13
+    },
+    {
+      "family": "tenement",
+      "origin": [
+        14.45,
+        3.15,
+        5
+      ],
+      "maxRouteEyeDistance": 28.908119966542273,
+      "maxCoarseReachableEyeDistance": 45.896984731946915,
+      "coarseEyePositionsBeyond1600Units": 13
+    },
+    {
+      "family": "tenement",
+      "origin": [
+        14.45,
+        3.15,
+        15
+      ],
+      "maxRouteEyeDistance": 37.890360251652396,
+      "maxCoarseReachableEyeDistance": 52.69281931615131,
+      "coarseEyePositionsBeyond1600Units": 195
+    },
+    {
+      "family": "canopy",
+      "origin": [
+        -8,
+        3.05,
+        -8.5
+      ],
+      "maxRouteEyeDistance": 29.628751239294576,
+      "maxCoarseReachableEyeDistance": 43.541548315451415,
+      "coarseEyePositionsBeyond1600Units": 0
+    },
+    {
+      "family": "canopy",
+      "origin": [
+        8,
+        3.05,
+        -8.5
+      ],
+      "maxRouteEyeDistance": 29.628751239294576,
+      "maxCoarseReachableEyeDistance": 43.541548315451415,
+      "coarseEyePositionsBeyond1600Units": 0
+    },
+    {
+      "family": "vista",
+      "origin": [
+        -15.18,
+        4.2,
+        -21.6
+      ],
+      "maxRouteEyeDistance": 44.349169101573935,
+      "maxCoarseReachableEyeDistance": 58.1832924829047,
+      "coarseEyePositionsBeyond1600Units": 808
+    },
+    {
+      "family": "vista",
+      "origin": [
+        -10.5,
+        4.2,
+        -21.6
+      ],
+      "maxRouteEyeDistance": 42.97285654922186,
+      "maxCoarseReachableEyeDistance": 55.352263947838985,
+      "coarseEyePositionsBeyond1600Units": 583
+    },
+    {
+      "family": "vista",
+      "origin": [
+        -3.5,
+        4.2,
+        -21.6
+      ],
+      "maxRouteEyeDistance": 41.81705872009652,
+      "maxCoarseReachableEyeDistance": 51.62240912773478,
+      "coarseEyePositionsBeyond1600Units": 477
+    },
+    {
+      "family": "vista",
+      "origin": [
+        3.5,
+        4.2,
+        -21.6
+      ],
+      "maxRouteEyeDistance": 41.81705872009652,
+      "maxCoarseReachableEyeDistance": 51.62240912773478,
+      "coarseEyePositionsBeyond1600Units": 477
+    },
+    {
+      "family": "vista",
+      "origin": [
+        10.5,
+        4.2,
+        -21.6
+      ],
+      "maxRouteEyeDistance": 42.97285654922186,
+      "maxCoarseReachableEyeDistance": 55.352263947838985,
+      "coarseEyePositionsBeyond1600Units": 583
+    },
+    {
+      "family": "vista",
+      "origin": [
+        15.18,
+        4.2,
+        -21.6
+      ],
+      "maxRouteEyeDistance": 44.349169101573935,
+      "maxCoarseReachableEyeDistance": 58.1832924829047,
+      "coarseEyePositionsBeyond1600Units": 808
+    }
+  ],
+  "disclosure": "Planning probes only, no authored mesh and no rendered candidate. Native hull center support and exact existing surface planes are independently audited; final authored triangle-level support, jump/crouch accessible volume, model origin light, fixed slots and true baseline/candidate art remain release gates. No BSP change."
+}

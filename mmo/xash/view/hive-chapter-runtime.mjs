@@ -7,6 +7,7 @@ import {CHAPTER_INTROS,chapterSceneSample} from './hive-chapter-scenes.mjs';
 import {chapterDialogue,CHAPTER_CHALLENGES} from './hive-dialog-content.mjs';
 import {NativeHiveChapter} from './hive-native-chapter.mjs';
 import {syncVoxR33Light} from './vox-r33-machine-kit.mjs';
+import {prepareDistrict36} from './epilogue-r36.mjs';
 import {actorRoster} from './zone-contract.mjs';
 import {actorAnimation} from './arrival-ambient.mjs';
 import {chapterActor} from './hive-chapter-ambient.mjs';
@@ -80,9 +81,11 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет моделей жителей');return r.json();});
  for(const style of new Set(roster.map(a=>a[0]))){const item=manifest.find(m=>m.style===style&&/^[a-f0-9]{20}$/.test(m.hash)&&m.file==='a_'+m.hash+'.mdl');if(!item)throw Error('Нет модели '+style);const raw=await fetch('/xash/avatars/'+item.file).then(r=>{if(!r.ok)throw Error('Нет модели '+style);return r.arrayBuffer();});const bytes=new Uint8Array(raw);const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');if(bytes.length>2**21||hash!==item.sha||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);}
  if(layout.zoneId==='vox')syncVoxR33Light(engine,chapter.state);
+ const district36=layout.zoneId==='epilogue'?await prepareDistrict36(fs,chapter.state):null;
+ district36?.light(command);
  onLoaded();const start=performance.now(),clocks=new Map();let last=0;
  function draw(now,view=null){
-  const s=(now-start)/1000;command('hive_begin');
+  const s=(now-start)/1000;command('hive_begin');district36?.draw(command);
   for(const [slot,[style,x,y,z,yaw,id]] of roster.entries()){const a=chapterActor(layout.zoneId,id,[x,y,z,yaw],s,{talking:modal===id,player:chapter.motion.current()});const clock=actorAnimation(id,a,s,clocks.get(id));clocks.set(id,clock);command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence,fmt(clock.phase),fmt(clock.rate)].join(' '));}
   if(view){command('hive_camera '+view.map(fmt).join(' '));command('hive_commit');}else command('hive_native_commit');
   body.dataset.chapterActors=String(roster.length);

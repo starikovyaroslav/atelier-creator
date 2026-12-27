@@ -1,0 +1,253 @@
+{
+  "rows": [
+    {
+      "slot": 16,
+      "name": "hab1",
+      "anchor": [
+        -14.45,
+        3.15,
+        -15
+      ],
+      "triangles": 1956,
+      "objects": 222
+    },
+    {
+      "slot": 17,
+      "name": "hab2",
+      "anchor": [
+        -14.45,
+        3.15,
+        -5
+      ],
+      "triangles": 1932,
+      "objects": 220
+    },
+    {
+      "slot": 18,
+      "name": "hab3",
+      "anchor": [
+        -14.45,
+        3.15,
+        5
+      ],
+      "triangles": 1936,
+      "objects": 224
+    },
+    {
+      "slot": 19,
+      "name": "hab4",
+      "anchor": [
+        -14.45,
+        3.15,
+        15
+      ],
+      "triangles": 1920,
+      "objects": 219
+    },
+    {
+      "slot": 20,
+      "name": "hab5",
+      "anchor": [
+        14.45,
+        3.15,
+        -15
+      ],
+      "triangles": 1956,
+      "objects": 222
+    },
+    {
+      "slot": 21,
+      "name": "hab6",
+      "anchor": [
+        14.45,
+        3.15,
+        -5
+      ],
+      "triangles": 1932,
+      "objects": 220
+    },
+    {
+      "slot": 22,
+      "name": "hab7",
+      "anchor": [
+        14.45,
+        3.15,
+        5
+      ],
+      "triangles": 1936,
+      "objects": 224
+    },
+    {
+      "slot": 23,
+      "name": "hab8",
+      "anchor": [
+        14.45,
+        3.15,
+        15
+      ],
+      "triangles": 1920,
+      "objects": 219
+    },
+    {
+      "slot": 24,
+      "name": "optics1",
+      "anchor": [
+        -15.18,
+        4.2,
+        -21.6
+      ],
+      "triangles": 448,
+      "objects": 54
+    },
+    {
+      "slot": 25,
+      "name": "optics2",
+      "anchor": [
+        -10.5,
+        4.2,
+        -21.6
+      ],
+      "triangles": 496,
+      "objects": 78
+    },
+    {
+      "slot": 26,
+      "name": "optics3",
+      "anchor": [
+        -3.5,
+        4.2,
+        -21.6
+      ],
+      "triangles": 496,
+      "objects": 78
+    },
+    {
+      "slot": 27,
+      "name": "optics4",
+      "anchor": [
+        3.5,
+        4.2,
+        -21.6
+      ],
+      "triangles": 496,
+      "objects": 78
+    },
+    {
+      "slot": 28,
+      "name": "optics5",
+      "anchor": [
+        10.5,
+        4.2,
+        -21.6
+      ],
+      "triangles": 496,
+      "objects": 78
+    },
+    {
+      "slot": 29,
+      "name": "optics6",
+      "anchor": [
+        15.18,
+        4.2,
+        -21.6
+      ],
+      "triangles": 448,
+      "objects": 54
+    },
+    {
+      "slot": 30,
+      "name": "order0",
+      "anchor": [
+        -8,
+        3.05,
+        -8.5
+      ],
+      "triangles": 638,
+      "objects": 76
+    },
+    {
+      "slot": 31,
+      "name": "order1",
+      "anchor": [
+        8,
+        3.05,
+        -8.5
+      ],
+      "triangles": 638,
+      "objects": 76
+    },
+    {
+      "slot": 30,
+      "name": "compromise0",
+      "anchor": [
+        -8,
+        3.05,
+        -8.5
+      ],
+      "triangles": 860,
+      "objects": 98
+    },
+    {
+      "slot": 31,
+      "name": "compromise1",
+      "anchor": [
+        8,
+        3.05,
+        -8.5
+      ],
+      "triangles": 860,
+      "objects": 98
+    },
+    {
+      "slot": 30,
+      "name": "residents0",
+      "anchor": [
+        -8,
+        3.05,
+        -8.5
+      ],
+      "triangles": 952,
+      "objects": 102
+    },
+    {
+      "slot": 31,
+      "name": "residents1",
+      "anchor": [
+        8,
+        3.05,
+        -8.5
+      ],
+      "triangles": 952,
+      "objects": 102
+    }
+  ],
+  "mats": [
+    "amber",
+    "basalt",
+    "black",
+    "brass",
+    "claret",
+    "compromise",
+    "ice",
+    "ivory",
+    "lens0",
+    "lens1",
+    "lens2",
+    "lens3",
+    "lens4",
+    "lens5",
+    "ochre",
+    "order",
+    "oxide",
+    "residents",
+    "sector0",
+    "sector1",
+    "sector2",
+    "sector3",
+    "sector4",
+    "sector5",
+    "sector6",
+    "sector7",
+    "umber"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "exact source-equivalent V71 runtime patch, no unrelated bytes",
+  "parent": "10bfc0dcd1f948891bcd1ae36ebee1c95ebe53b7940396bde7fc3971c9c0712e",
+  "candidate": "f3ab5aa686beb8e8b2c1e19af3f0521bd66d41735064d1b77bbfea1659c8fd7c",
+  "patches": 6,
+  "source": {
+    "hive-chapter-runtime.mjs": "3828c70488045de7828313f12e2d9dd514e9459e4823adee4671402330cb672e",
+    "loader.mjs": "cad5aa0537304a72bb481d446883ed84ba31e98d0b6abec3c424193200c41d19",
+    "vox-r33-machine-kit.mjs": "3f7178b98e9453ae64835366c13c7ba9fd7778fac9944cb643352f3e135e772d"
+  },
+  "module": "3f7178b98e9453ae64835366c13c7ba9fd7778fac9944cb643352f3e135e772d"
+}

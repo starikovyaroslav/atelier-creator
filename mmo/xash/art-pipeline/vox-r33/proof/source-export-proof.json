@@ -1,0 +1,31 @@
+{
+  "status": "production exporter 7 native MDL and manifest byte-identical to actual; package exact only declared, mutations rejected; existing production packaging byte-identical after one isolated insertion",
+  "files": [
+    {
+      "manifest.json": "a2e40615f7a11c55bd8397c7c898e47673c43fb5659b38971bc3f31e0521602c"
+    },
+    {
+      "vox_r33_stack_l.mdl": "f22742499ee1d3313471cb42d4935bc711f7a49c12d2e4ff677675e532b81d63"
+    },
+    {
+      "vox_r33_stack_r.mdl": "7b3aecdecc784b815af243cd92a53a864e77284e4291fa3716af706bb3612cfe"
+    },
+    {
+      "vox_r33_arch.mdl": "14fbac8a025cf75eecd6ff3bf43ca0850e57a4d003759247026d8f61c5c5cc46"
+    },
+    {
+      "vox_r33_wall.mdl": "16662f4d500a0ab3ece0a106882711b1caf6c1b3b186d9219d1e57780d4d68fc"
+    },
+    {
+      "vox_r33_wall_upper.mdl": "c9fcf6ab6fa8aeccd05ff68d2f20f34c3c0825538273725513ba82f892352d90"
+    },
+    {
+      "vox_r33_relay.mdl": "9b43edccbbbd711ee587d99458bbe19a347e272b1720fe381d0cc9bdb3fc3264"
+    },
+    {
+      "vox_r33_rear.mdl": "838b535c47316b11dbd5142893fd19f26c3fb2cd1a41ad68021a4d353b670243"
+    }
+  ],
+  "priorPackagingSha": "6ae66eec665d849683a94661f8e70b85a323834795f508ceabb57b638d166355",
+  "newPackagingSha": "1cee36a25a3183fc547450f9989a5595fc7995704a8ea128d8a752d0f9c9b912"
+}

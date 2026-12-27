@@ -171,6 +171,10 @@ if args.include_campaign_worlds:
         m=json.loads((hero/'manifest.json').read_text())
         put(hero/'manifest.json',dest+'/hero/manifest.json')
         for entry in m['entries']:put(hero/entry['file'],dest+'/hero/'+entry['file'])
+    # R33 is isolated to the legacy Vox chapter; never copy undeclared files.
+    from vox_r33_package import verified_vox_r33_files
+    for source,name in verified_vox_r33_files(XASH/'.build/chapters/vox/r33-machine'):
+        put(source,'xash/worlds/hive/vox/r33-machine/'+name)
     arr=XASH/'.build/arrakis-textured'
     put(XASH/'art-pipeline/arrakis-r13/arrakis_basin.bsp','xash/worlds/arrakis/basin/arrakis_basin.bsp')
     for f in sorted((arr/'materials').iterdir()):

@@ -1,0 +1,19 @@
+{
+  "status": "PASS: exact mount, atomic rejection six mutations, unique native slots, exact state-only local light cues, no other-zone effects",
+  "models": 7,
+  "placements": 19,
+  "fault": [
+    "hive_chapter_light 3 -432.00 216.00 108.00 240 151 83 240",
+    "hive_chapter_light 4 0.00 648.00 194.40 99 143 156 190",
+    "hive_chapter_light 5 -168.48 -144.00 95.40 126 180 185 158",
+    "hive_chapter_light 6 168.48 -144.00 95.40 219 154 86 158",
+    "hive_chapter_light 7 288.00 842.40 253.44 93 139 145 128"
+  ],
+  "repaired": [
+    "hive_chapter_light 3 -432.00 216.00 108.00 105 194 163 240",
+    "hive_chapter_light 4 0.00 648.00 194.40 99 238 213 290",
+    "hive_chapter_light 5 -168.48 -144.00 95.40 126 180 185 158",
+    "hive_chapter_light 6 168.48 -144.00 95.40 219 154 86 158",
+    "hive_chapter_light 7 288.00 842.40 253.44 110 231 201 200"
+  ]
+}

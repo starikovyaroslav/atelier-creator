@@ -1,0 +1,217 @@
+{
+  "status": "Native quantized geometry and original BSP hull fit PASS",
+  "bspSha256": "d5a5b3a53df83983b08ec2d986f6c7d958782dd1a2669bddd00e85bda90e7cc4",
+  "models": [
+    {
+      "id": "vox_r33_stack_l",
+      "triangles": 6452,
+      "sourceVertexMaxErrorM": 4.805480091749757e-07
+    },
+    {
+      "id": "vox_r33_stack_r",
+      "triangles": 6452,
+      "sourceVertexMaxErrorM": 4.805480091749757e-07
+    },
+    {
+      "id": "vox_r33_arch",
+      "triangles": 2992,
+      "sourceVertexMaxErrorM": 2.457562461863554e-07
+    },
+    {
+      "id": "vox_r33_wall",
+      "triangles": 2624,
+      "sourceVertexMaxErrorM": 4.770699320310986e-07
+    },
+    {
+      "id": "vox_r33_wall_upper",
+      "triangles": 2624,
+      "sourceVertexMaxErrorM": 2.6656007498500226e-07
+    },
+    {
+      "id": "vox_r33_relay",
+      "triangles": 2024,
+      "sourceVertexMaxErrorM": 5.331201499700045e-07
+    },
+    {
+      "id": "vox_r33_rear",
+      "triangles": 2840,
+      "sourceVertexMaxErrorM": 4.76837158203125e-07
+    }
+  ],
+  "placements": [
+    {
+      "slot": 16,
+      "id": "vox_r33_stack_l",
+      "sampled": 180656,
+      "solid": 15150,
+      "air": 165506,
+      "lowVisibleBlockedByOriginalCrouchHull": 51334,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 17,
+      "id": "vox_r33_stack_r",
+      "sampled": 180656,
+      "solid": 15150,
+      "air": 165506,
+      "lowVisibleBlockedByOriginalCrouchHull": 51334,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 18,
+      "id": "vox_r33_arch",
+      "sampled": 83776,
+      "solid": 6234,
+      "air": 77542,
+      "lowVisibleBlockedByOriginalCrouchHull": 0,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 19,
+      "id": "vox_r33_stack_l",
+      "sampled": 180656,
+      "solid": 15150,
+      "air": 165506,
+      "lowVisibleBlockedByOriginalCrouchHull": 51334,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 20,
+      "id": "vox_r33_stack_r",
+      "sampled": 180656,
+      "solid": 15150,
+      "air": 165506,
+      "lowVisibleBlockedByOriginalCrouchHull": 51334,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 21,
+      "id": "vox_r33_arch",
+      "sampled": 83776,
+      "solid": 6234,
+      "air": 77542,
+      "lowVisibleBlockedByOriginalCrouchHull": 0,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 22,
+      "id": "vox_r33_stack_l",
+      "sampled": 180656,
+      "solid": 15150,
+      "air": 165506,
+      "lowVisibleBlockedByOriginalCrouchHull": 51334,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 23,
+      "id": "vox_r33_stack_r",
+      "sampled": 180656,
+      "solid": 15150,
+      "air": 165506,
+      "lowVisibleBlockedByOriginalCrouchHull": 51334,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 24,
+      "id": "vox_r33_arch",
+      "sampled": 83776,
+      "solid": 6234,
+      "air": 77542,
+      "lowVisibleBlockedByOriginalCrouchHull": 0,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 25,
+      "id": "vox_r33_wall",
+      "sampled": 73472,
+      "solid": 6744,
+      "air": 66728,
+      "lowVisibleBlockedByOriginalCrouchHull": 9848,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 26,
+      "id": "vox_r33_wall",
+      "sampled": 73472,
+      "solid": 6744,
+      "air": 66728,
+      "lowVisibleBlockedByOriginalCrouchHull": 9848,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 27,
+      "id": "vox_r33_wall",
+      "sampled": 73472,
+      "solid": 6744,
+      "air": 66728,
+      "lowVisibleBlockedByOriginalCrouchHull": 9848,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 28,
+      "id": "vox_r33_wall",
+      "sampled": 73472,
+      "solid": 6744,
+      "air": 66728,
+      "lowVisibleBlockedByOriginalCrouchHull": 9848,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 29,
+      "id": "vox_r33_wall",
+      "sampled": 73472,
+      "solid": 6744,
+      "air": 66728,
+      "lowVisibleBlockedByOriginalCrouchHull": 9848,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 30,
+      "id": "vox_r33_wall",
+      "sampled": 73472,
+      "solid": 6744,
+      "air": 66728,
+      "lowVisibleBlockedByOriginalCrouchHull": 9848,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 31,
+      "id": "vox_r33_relay",
+      "sampled": 56672,
+      "solid": 13336,
+      "air": 43336,
+      "lowVisibleBlockedByOriginalCrouchHull": 3878,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 32,
+      "id": "vox_r33_wall_upper",
+      "sampled": 73472,
+      "solid": 6744,
+      "air": 66728,
+      "lowVisibleBlockedByOriginalCrouchHull": 9848,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 33,
+      "id": "vox_r33_wall_upper",
+      "sampled": 73472,
+      "solid": 6744,
+      "air": 66728,
+      "lowVisibleBlockedByOriginalCrouchHull": 9848,
+      "lowVisibleHullMiss": 0
+    },
+    {
+      "slot": 34,
+      "id": "vox_r33_rear",
+      "sampled": 79520,
+      "solid": 9184,
+      "air": 70336,
+      "lowVisibleBlockedByOriginalCrouchHull": 0,
+      "lowVisibleHullMiss": 0
+    }
+  ],
+  "totalSamples": 2059232,
+  "lowSurfaceChecks": 390666,
+  "scope": "six subdivisions per triangle, ground jump-head conservative y<=3.4, rear upper y<=6.4. No BSP bytes modified."
+}

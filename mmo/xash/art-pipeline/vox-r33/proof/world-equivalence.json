@@ -1,0 +1,349 @@
+{
+  "status": "V2 origin-only: all 19 world-space mesh placements same, normals/UV/palette exact",
+  "placedTriangles": 73544,
+  "maxWorldPositionErrorM": 7.629394529473643e-07,
+  "rows": [
+    {
+      "slot": 16,
+      "before": [
+        -6,
+        0,
+        12
+      ],
+      "after": [
+        -4.35,
+        1.2,
+        12
+      ],
+      "idBefore": "vox_r33_stack",
+      "idAfter": "vox_r33_stack_l",
+      "triangles": 6452,
+      "maxWorldPositionErrorM": 7.629394529473643e-07,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 17,
+      "before": [
+        6,
+        0,
+        12
+      ],
+      "after": [
+        4.35,
+        1.2,
+        12
+      ],
+      "idBefore": "vox_r33_stack",
+      "idAfter": "vox_r33_stack_r",
+      "triangles": 6452,
+      "maxWorldPositionErrorM": 7.629394529473643e-07,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 18,
+      "before": [
+        0,
+        0,
+        12
+      ],
+      "after": [
+        0,
+        0,
+        12
+      ],
+      "idBefore": "vox_r33_arch",
+      "idAfter": "vox_r33_arch",
+      "triangles": 2992,
+      "maxWorldPositionErrorM": 0.0,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 19,
+      "before": [
+        -6,
+        0,
+        4
+      ],
+      "after": [
+        -4.35,
+        1.2,
+        4
+      ],
+      "idBefore": "vox_r33_stack",
+      "idAfter": "vox_r33_stack_l",
+      "triangles": 6452,
+      "maxWorldPositionErrorM": 7.629394529473643e-07,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 20,
+      "before": [
+        6,
+        0,
+        4
+      ],
+      "after": [
+        4.35,
+        1.2,
+        4
+      ],
+      "idBefore": "vox_r33_stack",
+      "idAfter": "vox_r33_stack_r",
+      "triangles": 6452,
+      "maxWorldPositionErrorM": 7.629394529473643e-07,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 21,
+      "before": [
+        0,
+        0,
+        4
+      ],
+      "after": [
+        0,
+        0,
+        4
+      ],
+      "idBefore": "vox_r33_arch",
+      "idAfter": "vox_r33_arch",
+      "triangles": 2992,
+      "maxWorldPositionErrorM": 0.0,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 22,
+      "before": [
+        -6,
+        0,
+        -4
+      ],
+      "after": [
+        -4.35,
+        1.2,
+        -4
+      ],
+      "idBefore": "vox_r33_stack",
+      "idAfter": "vox_r33_stack_l",
+      "triangles": 6452,
+      "maxWorldPositionErrorM": 7.629394529473643e-07,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 23,
+      "before": [
+        6,
+        0,
+        -4
+      ],
+      "after": [
+        4.35,
+        1.2,
+        -4
+      ],
+      "idBefore": "vox_r33_stack",
+      "idAfter": "vox_r33_stack_r",
+      "triangles": 6452,
+      "maxWorldPositionErrorM": 7.629394529473643e-07,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 24,
+      "before": [
+        0,
+        0,
+        -4
+      ],
+      "after": [
+        0,
+        0,
+        -4
+      ],
+      "idBefore": "vox_r33_arch",
+      "idAfter": "vox_r33_arch",
+      "triangles": 2992,
+      "maxWorldPositionErrorM": 0.0,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 25,
+      "before": [
+        -20,
+        0,
+        14
+      ],
+      "after": [
+        -20,
+        0,
+        14
+      ],
+      "idBefore": "vox_r33_wall",
+      "idAfter": "vox_r33_wall",
+      "triangles": 2624,
+      "maxWorldPositionErrorM": 0.0,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 26,
+      "before": [
+        20,
+        0,
+        14
+      ],
+      "after": [
+        20,
+        0,
+        14
+      ],
+      "idBefore": "vox_r33_wall",
+      "idAfter": "vox_r33_wall",
+      "triangles": 2624,
+      "maxWorldPositionErrorM": 0.0,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 27,
+      "before": [
+        -20,
+        0,
+        3
+      ],
+      "after": [
+        -20,
+        0,
+        3
+      ],
+      "idBefore": "vox_r33_wall",
+      "idAfter": "vox_r33_wall",
+      "triangles": 2624,
+      "maxWorldPositionErrorM": 0.0,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 28,
+      "before": [
+        20,
+        0,
+        3
+      ],
+      "after": [
+        20,
+        0,
+        3
+      ],
+      "idBefore": "vox_r33_wall",
+      "idAfter": "vox_r33_wall",
+      "triangles": 2624,
+      "maxWorldPositionErrorM": 0.0,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 29,
+      "before": [
+        -20,
+        0,
+        -8
+      ],
+      "after": [
+        -20,
+        0,
+        -8
+      ],
+      "idBefore": "vox_r33_wall",
+      "idAfter": "vox_r33_wall",
+      "triangles": 2624,
+      "maxWorldPositionErrorM": 0.0,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 30,
+      "before": [
+        20,
+        0,
+        -8
+      ],
+      "after": [
+        20,
+        0,
+        -8
+      ],
+      "idBefore": "vox_r33_wall",
+      "idAfter": "vox_r33_wall",
+      "triangles": 2624,
+      "maxWorldPositionErrorM": 0.0,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 31,
+      "before": [
+        0,
+        0,
+        -21.6
+      ],
+      "after": [
+        0,
+        4.2,
+        -17.2
+      ],
+      "idBefore": "vox_r33_relay",
+      "idAfter": "vox_r33_relay",
+      "triangles": 2024,
+      "maxWorldPositionErrorM": 6.675720216620107e-07,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 32,
+      "before": [
+        -7,
+        0,
+        -24
+      ],
+      "after": [
+        -7,
+        4.2,
+        -20
+      ],
+      "idBefore": "vox_r33_wall",
+      "idAfter": "vox_r33_wall_upper",
+      "triangles": 2624,
+      "maxWorldPositionErrorM": 6.675720216620107e-07,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 33,
+      "before": [
+        7,
+        0,
+        -24
+      ],
+      "after": [
+        7,
+        4.2,
+        -20
+      ],
+      "idBefore": "vox_r33_wall",
+      "idAfter": "vox_r33_wall_upper",
+      "triangles": 2624,
+      "maxWorldPositionErrorM": 6.675720216620107e-07,
+      "exactNormalsUVAndPalette": true
+    },
+    {
+      "slot": 34,
+      "before": [
+        0,
+        0,
+        -24
+      ],
+      "after": [
+        0,
+        4.2,
+        -17.2
+      ],
+      "idBefore": "vox_r33_rear",
+      "idAfter": "vox_r33_rear",
+      "triangles": 2840,
+      "maxWorldPositionErrorM": 6.675720216620107e-07,
+      "exactNormalsUVAndPalette": true
+    }
+  ]
+}

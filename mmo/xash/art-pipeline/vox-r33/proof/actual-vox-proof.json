@@ -1,0 +1,494 @@
+{
+  "status": "Actual normal native Vox and matched art PASS, owner-private release candidate; Shift entry smoke PASS",
+  "base": "b54adc3395b824257bfa92fce6406687d440c75a",
+  "stage": "ef290d3b388179f9f1167e78178db3ab9e08df08b6cf3526b6f1a82b7eec5cce",
+  "rawActualAuditSha256": "13d66250beeac1148971cb7595cd7af577ab65cf3b8071438d0af14698886962",
+  "rawActualArchiveSha256": "c12d31519984caaa1d6785e6057644c8385e1781b8ef82e3f8f7bd6f1c31fb54",
+  "rawHeldBaselineArchiveSha256": "70859fdb9cb34c6adddb1846112e01e540ee1844c47d052cc48869d46b2c5bee",
+  "rawShiftSmokeSha256": "f0c5bd597e394d00ab02bc6ab305bbf920055466812210fab84dce64bd0d6391",
+  "actualReceipts": [
+    {
+      "mode": "candidate",
+      "path": "/xash/runtime/hive.js",
+      "sha256": "f3ab5aa686beb8e8b2c1e19af3f0521bd66d41735064d1b77bbfea1659c8fd7c",
+      "bytes": 1865724,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/hive_vox.bsp",
+      "sha256": "d5a5b3a53df83983b08ec2d986f6c7d958782dd1a2669bddd00e85bda90e7cc4",
+      "bytes": 426508,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/manifest.json",
+      "sha256": "a2e40615f7a11c55bd8397c7c898e47673c43fb5659b38971bc3f31e0521602c",
+      "bytes": 6135,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_stack_l.mdl",
+      "sha256": "f22742499ee1d3313471cb42d4935bc711f7a49c12d2e4ff677675e532b81d63",
+      "bytes": 1044312,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_stack_r.mdl",
+      "sha256": "7b3aecdecc784b815af243cd92a53a864e77284e4291fa3716af706bb3612cfe",
+      "bytes": 1044312,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_arch.mdl",
+      "sha256": "14fbac8a025cf75eecd6ff3bf43ca0850e57a4d003759247026d8f61c5c5cc46",
+      "bytes": 512980,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_wall.mdl",
+      "sha256": "16662f4d500a0ab3ece0a106882711b1caf6c1b3b186d9219d1e57780d4d68fc",
+      "bytes": 616240,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_wall_upper.mdl",
+      "sha256": "c9fcf6ab6fa8aeccd05ff68d2f20f34c3c0825538273725513ba82f892352d90",
+      "bytes": 616240,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_relay.mdl",
+      "sha256": "9b43edccbbbd711ee587d99458bbe19a347e272b1720fe381d0cc9bdb3fc3264",
+      "bytes": 495956,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_rear.mdl",
+      "sha256": "838b535c47316b11dbd5142893fd19f26c3fb2cd1a41ad68021a4d353b670243",
+      "bytes": 498396,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/runtime/hive.js",
+      "sha256": "f3ab5aa686beb8e8b2c1e19af3f0521bd66d41735064d1b77bbfea1659c8fd7c",
+      "bytes": 1865724,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/hive_vox.bsp",
+      "sha256": "d5a5b3a53df83983b08ec2d986f6c7d958782dd1a2669bddd00e85bda90e7cc4",
+      "bytes": 426508,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/manifest.json",
+      "sha256": "a2e40615f7a11c55bd8397c7c898e47673c43fb5659b38971bc3f31e0521602c",
+      "bytes": 6135,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_stack_l.mdl",
+      "sha256": "f22742499ee1d3313471cb42d4935bc711f7a49c12d2e4ff677675e532b81d63",
+      "bytes": 1044312,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_stack_r.mdl",
+      "sha256": "7b3aecdecc784b815af243cd92a53a864e77284e4291fa3716af706bb3612cfe",
+      "bytes": 1044312,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_arch.mdl",
+      "sha256": "14fbac8a025cf75eecd6ff3bf43ca0850e57a4d003759247026d8f61c5c5cc46",
+      "bytes": 512980,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_wall.mdl",
+      "sha256": "16662f4d500a0ab3ece0a106882711b1caf6c1b3b186d9219d1e57780d4d68fc",
+      "bytes": 616240,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_wall_upper.mdl",
+      "sha256": "c9fcf6ab6fa8aeccd05ff68d2f20f34c3c0825538273725513ba82f892352d90",
+      "bytes": 616240,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_relay.mdl",
+      "sha256": "9b43edccbbbd711ee587d99458bbe19a347e272b1720fe381d0cc9bdb3fc3264",
+      "bytes": 495956,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/worlds/hive/vox/r33-machine/vox_r33_rear.mdl",
+      "sha256": "838b535c47316b11dbd5142893fd19f26c3fb2cd1a41ad68021a4d353b670243",
+      "bytes": 498396,
+      "status": 200
+    },
+    {
+      "mode": "candidate",
+      "path": "/xash/runtime/hive.js",
+      "sha256": "f3ab5aa686beb8e8b2c1e19af3f0521bd66d41735064d1b77bbfea1659c8fd7c",
+      "bytes": 1865724,
+      "status": 200
+    }
+  ],
+  "actualMatchedPairs": [
+    {
+      "name": "entry",
+      "baseline": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "candidate": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        28,
+        1
+      ],
+      "positionDeltaU": 0.0,
+      "yawDeltaDeg": 0,
+      "pitchDeltaDeg": 0,
+      "deck": 0
+    },
+    {
+      "name": "west-machine",
+      "baseline": [
+        -353.69,
+        -422.03,
+        36.03,
+        0,
+        19.52,
+        28,
+        1
+      ],
+      "candidate": [
+        -351.5,
+        -419.06,
+        36.03,
+        0,
+        18.27,
+        28,
+        1
+      ],
+      "positionDeltaU": 3.690121949204364,
+      "yawDeltaDeg": 1.25,
+      "pitchDeltaDeg": 0,
+      "deck": 0
+    },
+    {
+      "name": "east-machine",
+      "baseline": [
+        349.84,
+        -431.62,
+        36.03,
+        0,
+        164.01,
+        28,
+        1
+      ],
+      "candidate": [
+        356.47,
+        -446.94,
+        36.03,
+        0,
+        163.23,
+        28,
+        1
+      ],
+      "positionDeltaU": 16.693091385360606,
+      "yawDeltaDeg": 0.7799999999999727,
+      "pitchDeltaDeg": 0,
+      "deck": 0
+    },
+    {
+      "name": "central-depth",
+      "baseline": [
+        -7.69,
+        -56.19,
+        36.03,
+        0,
+        87.53,
+        28,
+        1
+      ],
+      "candidate": [
+        -1.75,
+        -60.03,
+        36.03,
+        0,
+        86.65,
+        28,
+        1
+      ],
+      "positionDeltaU": 7.0731322623007715,
+      "yawDeltaDeg": 0.8799999999999955,
+      "pitchDeltaDeg": 0,
+      "deck": 0
+    },
+    {
+      "name": "upper-relay",
+      "baseline": [
+        13.88,
+        462.5,
+        144.03,
+        0,
+        87.53,
+        28,
+        1
+      ],
+      "candidate": [
+        14.12,
+        465.69,
+        144.03,
+        0,
+        89.58,
+        28,
+        1
+      ],
+      "positionDeltaU": 3.1990154735480703,
+      "yawDeltaDeg": 2.0499999999999545,
+      "pitchDeltaDeg": 0,
+      "deck": 3
+    },
+    {
+      "name": "upper-gallery",
+      "baseline": [
+        -339.34,
+        559.47,
+        144.03,
+        0,
+        12.86,
+        28,
+        1
+      ],
+      "candidate": [
+        -332.91,
+        561.59,
+        144.03,
+        0,
+        11.4,
+        28,
+        1
+      ],
+      "positionDeltaU": 6.770472657060169,
+      "yawDeltaDeg": 1.4600000000000364,
+      "pitchDeltaDeg": 0,
+      "deck": 3
+    }
+  ],
+  "actualMovement": {
+    "ground": [
+      7.69,
+      -9.22,
+      36.03,
+      0,
+      92.47,
+      28,
+      1
+    ],
+    "jump": [
+      [
+        17.47,
+        -4.22,
+        36.03,
+        0,
+        92.47,
+        28,
+        1
+      ],
+      [
+        23.94,
+        -0.94,
+        72.09,
+        0,
+        92.47,
+        28,
+        0
+      ],
+      [
+        23.94,
+        -0.94,
+        72.09,
+        0,
+        92.47,
+        28,
+        0
+      ],
+      [
+        29.84,
+        2.06,
+        80.84,
+        0,
+        92.47,
+        28,
+        0
+      ],
+      [
+        35.91,
+        5.12,
+        65.88,
+        0,
+        92.47,
+        28,
+        0
+      ],
+      [
+        35.91,
+        5.12,
+        65.88,
+        0,
+        92.47,
+        28,
+        0
+      ],
+      [
+        42.22,
+        8.34,
+        36.03,
+        0,
+        92.47,
+        28,
+        1
+      ],
+      [
+        42.78,
+        8.66,
+        36.03,
+        0,
+        92.47,
+        28,
+        1
+      ]
+    ],
+    "landed": [
+      42.78,
+      8.66,
+      36.03,
+      0,
+      92.47,
+      28,
+      1
+    ],
+    "duck": [
+      42.78,
+      8.66,
+      18.03,
+      0,
+      92.47,
+      12,
+      1
+    ],
+    "rise": [
+      42.78,
+      8.66,
+      36.03,
+      0,
+      92.47,
+      28,
+      1
+    ],
+    "saveExact": true
+  },
+  "actualSeedParity": {
+    "timestamps": {
+      "candidate": 1798379188526,
+      "baseline": 1798378135741
+    },
+    "allOtherFieldsExactlyEqual": true,
+    "rawPersistentSaveSha256": "0ce654d92639af7160c792d33667bc168eb5caa1a126fc13055eb554b1349c79"
+  },
+  "actualActions": [
+    "open-vox",
+    "diagnose-vox",
+    "take-module",
+    "take-filter",
+    "repair-vox",
+    "check-signal",
+    "vox-truth",
+    "vox-depart"
+  ],
+  "sourceReplayPrefixes": 14,
+  "finalCampaignChapter": "verdict",
+  "finalVoxDecision": "truth",
+  "rewardDelta": {
+    "credits": 120,
+    "xp": 75,
+    "authority": -1,
+    "residents": 3
+  },
+  "midSaveByteExactAfterReload": true,
+  "nativeSignalAfterRepair": true,
+  "actualFinalSaveByteExactAtNextScreen": true,
+  "optionalFilter": true,
+  "shiftNormalSmoke": {
+    "status": "normal Shift entry, native movement, journal, no Vox requests",
+    "before": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "after": [
+      0,
+      -789,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "receipts": [
+      {
+        "path": "/xash/runtime/hive.js",
+        "sha": "f3ab5aa686beb8e8b2c1e19af3f0521bd66d41735064d1b77bbfea1659c8fd7c",
+        "status": 200
+      },
+      {
+        "path": "/xash/shift/hive_shift_vii_art.bsp",
+        "sha": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+        "status": 200
+      }
+    ],
+    "errors": [],
+    "external": [],
+    "sockets": 0
+  },
+  "errors": [],
+  "external": [],
+  "sockets": 0,
+  "artScope": "Root inspected genuine matched native entry, west, central, upper and clear gallery. Narrow native-era improvement, not AAA. R33 only legacy Vox second card."
+}

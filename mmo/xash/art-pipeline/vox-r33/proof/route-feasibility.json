@@ -1,0 +1,151 @@
+{
+  "status": "Read-only exact native route feasibility; not actual input/step-up proof",
+  "route": [
+    {
+      "name": "ground-approaches",
+      "samples": 7384,
+      "misses": []
+    },
+    {
+      "name": "upper",
+      "samples": 330,
+      "misses": []
+    },
+    {
+      "name": "ground-exit",
+      "samples": 1458,
+      "misses": []
+    }
+  ],
+  "stairCenterAndClearance": [
+    {
+      "step": 1,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        5.35,
+        1.6509999999999998
+      ]
+    },
+    {
+      "step": 2,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        6.05,
+        1.951
+      ]
+    },
+    {
+      "step": 3,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        6.75,
+        2.251
+      ]
+    },
+    {
+      "step": 4,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        7.449999999999999,
+        2.5509999999999997
+      ]
+    },
+    {
+      "step": 5,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        8.15,
+        2.851
+      ]
+    },
+    {
+      "step": 6,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        8.85,
+        3.151
+      ]
+    },
+    {
+      "step": 7,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        9.55,
+        3.451
+      ]
+    },
+    {
+      "step": 8,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        10.25,
+        3.751
+      ]
+    },
+    {
+      "step": 9,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        10.95,
+        4.050999999999999
+      ]
+    },
+    {
+      "step": 10,
+      "nativeHull1": -1,
+      "nativeHull3": -1,
+      "nativePoint": [
+        0.0,
+        11.649999999999999,
+        4.350999999999999
+      ]
+    }
+  ],
+  "lightOrigins": [
+    [
+      -12,
+      6,
+      3
+    ],
+    [
+      0,
+      18,
+      5.4
+    ],
+    [
+      -4.68,
+      -4,
+      2.65
+    ],
+    [
+      4.68,
+      -4,
+      2.65
+    ],
+    [
+      8,
+      23.4,
+      7.04
+    ]
+  ],
+  "allLightOriginsAir": true,
+  "limits": "Native movement stair transition handled by actual engine; required baseline and candidate normal route."
+}

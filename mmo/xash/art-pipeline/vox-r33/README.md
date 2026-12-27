@@ -1,0 +1,13 @@
+# R33 · Vox machine cathedral
+
+Original industrial-gothic visualization of the legacy Hive campaign's Vox chapter ("Голоса в статике"), reached from the second homepage card through native Arrival and Tithe. It is not a continuation of the newer first-card Shift VII storyline. No native BSP, hull, story, quest, camera, audio, or shared shader changes.
+
+Five original Blender model families (editable .blend, original evaluated NPZ, and seeded color/height maps): transmitter pylon wraps, pointed truss spans, wall machine bays, relay crown, rear elevated-gallery arch. Nineteen native static placements; seven MDL definitions because source-proven static studio lighting samples at entity origin + 8 engine units vertically down; six prior origins were inside solid, three rear placements sampled below the gallery. Origin-relative translation reuses the same Blender geometry and preserves 73,544 placed triangles, normals, quantized UV and palette bytes, with max world-space position error under one micrometre. No fullbright/skylight or engine change. Eight existing native light slots (nearest four drawn), read-only repair-state lighting only in Vox.
+
+## Reproducible source
+- Python source/materials.py creates original seeded material maps; label text uses DejaVu Sans Bold from the existing project/tooling, see ../tithe-r7/source/DEJAVU-LICENSE.txt; no external game imagery, trademarks, models or music sampled.
+- Blender 4.3.2 headless (blender -b -t 2 --python .../source/build_vox_blender.py) authors the editable model and original evaluated arrays.
+- node mmo/xash/build_vox_r33.mjs deterministically exports seven reviewed native MDLs and exact manifest to .build/chapters/vox/r33-machine, validating all hashes. VOX_R33_OUT allows an isolated copy. The production campaign-world packager copies only the exact manifest and seven declared models; no MDL or generated dist committed here.
+- Native source engine reference: pinned x8BitRain/xash3d-fwgs commit 592e3e60d0b6ade50b2b71beb1aa93b2eddb00f4, ref/common/ref_light.c (R_EntityDynamicLight) and ref/gl/gl_studio.c; original game client retains its existing shared static actor slots. See proof files for exact source hashes, native fit, stage and actual acceptance.
+
+Actual ordinary keyboard-driven campaign route and matched first-person 1280×720 art were checked on the actual native renderer; the initial black model-origin variant was held and corrected. Diagnostic Blender renders are not claimed as game screenshots. Full gate details and raw private proof hash recorded in proof/actual-vox-proof.json. This is a material atmospheric improvement within the old native engine, not a claim of AAA quality.

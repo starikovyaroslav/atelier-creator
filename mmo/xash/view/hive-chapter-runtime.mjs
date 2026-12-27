@@ -6,6 +6,7 @@ import {createZoneJournalMap} from './hive-zone-map.mjs';
 import {CHAPTER_INTROS,chapterSceneSample} from './hive-chapter-scenes.mjs';
 import {chapterDialogue,CHAPTER_CHALLENGES} from './hive-dialog-content.mjs';
 import {NativeHiveChapter} from './hive-native-chapter.mjs';
+import {syncVoxR33Light} from './vox-r33-machine-kit.mjs';
 import {actorRoster} from './zone-contract.mjs';
 import {actorAnimation} from './arrival-ambient.mjs';
 import {chapterActor} from './hive-chapter-ambient.mjs';
@@ -54,6 +55,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
    if(modal){const d=chapterDialogue(layout.zoneId,modal,chapter.state);show('interaction',d.title,d.text);for(const a of packet.options)button(a.label,()=>challenge(a,0));(choices.querySelector('button')??close).focus();}
    else {menu=null;layer.hidden=true;chapter.pause(false);update();capture.focus();}
   }else if(packet.type==='chapter-state'){
+   if(layout.zoneId==='vox')syncVoxR33Light(engine,packet.state);
    body.dataset.chapterHistory=String(chapter.save.history.length);body.dataset.chapterDecision=packet.state.decisions.tithe??'';saved.textContent='Сохранено';
    if(packet.transition||packet.state.finished){
     show('transition',packet.state.finished?'История завершена':'Наряд закрыт',packet.state.finished?'Решения внесены в личное дело.':'Грузовой подъёмник готов. Прогресс сохранён.');
@@ -76,6 +78,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  const rawRoster=actorRoster(layout),roster=layout.zoneId!=='epilogue'?rawRoster:rawRoster.map(a=>a[5]==='resident-b'&&chapter.state.decisions.verdict==='order'?Object.freeze(['guard',...a.slice(1)]):a),models=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';fs.mkdirTree(dir);
  const manifest=await fetch('/xash/avatars/manifest.json').then(r=>{if(!r.ok)throw Error('Нет моделей жителей');return r.json();});
  for(const style of new Set(roster.map(a=>a[0]))){const item=manifest.find(m=>m.style===style&&/^[a-f0-9]{20}$/.test(m.hash)&&m.file==='a_'+m.hash+'.mdl');if(!item)throw Error('Нет модели '+style);const raw=await fetch('/xash/avatars/'+item.file).then(r=>{if(!r.ok)throw Error('Нет модели '+style);return r.arrayBuffer();});const bytes=new Uint8Array(raw);const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');if(bytes.length>2**21||hash!==item.sha||String.fromCharCode(...bytes.slice(0,4))!=='IDST')throw Error('Модель не прошла контроль');fs.writeFile(dir+'/'+item.file,bytes);models.set(style,'a_'+item.hash);}
+ if(layout.zoneId==='vox')syncVoxR33Light(engine,chapter.state);
  onLoaded();const start=performance.now(),clocks=new Map();let last=0;
  function draw(now,view=null){
   const s=(now-start)/1000;command('hive_begin');

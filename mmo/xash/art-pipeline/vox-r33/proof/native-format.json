@@ -1,0 +1,133 @@
+{
+  "status": "native-format-static-pass",
+  "models": [
+    {
+      "id": "vox_r33_stack_l",
+      "parts": 10,
+      "verticesPerPart": [
+        1200,
+        1728,
+        1200,
+        1200,
+        1200,
+        1200,
+        1632,
+        1560,
+        720,
+        1536
+      ],
+      "triangles": 6452,
+      "normalAgreementWorst": 0.99999993021532,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 1044312,
+      "sha256": "f22742499ee1d3313471cb42d4935bc711f7a49c12d2e4ff677675e532b81d63"
+    },
+    {
+      "id": "vox_r33_stack_r",
+      "parts": 10,
+      "verticesPerPart": [
+        1200,
+        1728,
+        1200,
+        1200,
+        1200,
+        1200,
+        1632,
+        1560,
+        720,
+        1536
+      ],
+      "triangles": 6452,
+      "normalAgreementWorst": 0.9999999302391251,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 1044312,
+      "sha256": "7b3aecdecc784b815af243cd92a53a864e77284e4291fa3716af706bb3612cfe"
+    },
+    {
+      "id": "vox_r33_arch",
+      "parts": 5,
+      "verticesPerPart": [
+        1200,
+        1584,
+        1200,
+        1200,
+        1272
+      ],
+      "triangles": 2992,
+      "normalAgreementWorst": 0.9999999283976887,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 512980,
+      "sha256": "14fbac8a025cf75eecd6ff3bf43ca0850e57a4d003759247026d8f61c5c5cc46"
+    },
+    {
+      "id": "vox_r33_wall",
+      "parts": 5,
+      "verticesPerPart": [
+        576,
+        1200,
+        1104,
+        1200,
+        1608
+      ],
+      "triangles": 2624,
+      "normalAgreementWorst": 0.9999999316893612,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 616240,
+      "sha256": "16662f4d500a0ab3ece0a106882711b1caf6c1b3b186d9219d1e57780d4d68fc"
+    },
+    {
+      "id": "vox_r33_wall_upper",
+      "parts": 5,
+      "verticesPerPart": [
+        576,
+        1200,
+        1104,
+        1200,
+        1608
+      ],
+      "triangles": 2624,
+      "normalAgreementWorst": 0.9999999316848432,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 616240,
+      "sha256": "c9fcf6ab6fa8aeccd05ff68d2f20f34c3c0825538273725513ba82f892352d90"
+    },
+    {
+      "id": "vox_r33_relay",
+      "parts": 4,
+      "verticesPerPart": [
+        672,
+        1200,
+        1488,
+        864
+      ],
+      "triangles": 2024,
+      "normalAgreementWorst": 0.9999999556611944,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 495956,
+      "sha256": "9b43edccbbbd711ee587d99458bbe19a347e272b1720fe381d0cc9bdb3fc3264"
+    },
+    {
+      "id": "vox_r33_rear",
+      "parts": 5,
+      "verticesPerPart": [
+        1200,
+        1584,
+        1200,
+        1296,
+        768
+      ],
+      "triangles": 2840,
+      "normalAgreementWorst": 0.9999999386488645,
+      "degenerate": 0,
+      "negativeFaces": 0,
+      "size": 498396,
+      "sha256": "838b535c47316b11dbd5142893fd19f26c3fb2cd1a41ad68021a4d353b670243"
+    }
+  ]
+}

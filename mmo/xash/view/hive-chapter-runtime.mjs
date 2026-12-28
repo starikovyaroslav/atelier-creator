@@ -1,3 +1,4 @@
+import {VerdictR45Session,verdictR45Presentation,mountVerdictR45Folio} from './verdict-r45-folio.mjs';
 import {prepareVoxR44,voxR44Layout,voxR44Presentation,voxR44Dialogue} from './vox-r44-team.mjs';
 import {prepareR41} from './r41-character-art.mjs';
 import {prepareLate37} from './late-cast-r37.mjs';
@@ -24,7 +25,7 @@ import {NATIVE_HIVE_LAYOUTS,nativeChapterUrl} from './hive-chapter-launch.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const fmt=n=>Number(n).toFixed(3);
 export async function createHiveChapterRuntime(engine,canvas,layout,save,storage=localStorage,{onLoaded=()=>{},domain=null,chapterUrl=nativeChapterUrl,menuUrl='/xash/?atrium=1&story=1'}={}){
- const prefs=nativeStorySettings(engine),activeBindings=normalizeStoryBindings(prefs.settings.bindings);const body=document.body;body.classList.add('arrival-story');let ready=false,menu=null,modal=null,lockedBefore=false,chapter,voxSession=null,voxTeam=null;
+ const prefs=nativeStorySettings(engine),activeBindings=normalizeStoryBindings(prefs.settings.bindings);const body=document.body;body.classList.add('arrival-story');let ready=false,menu=null,modal=null,lockedBefore=false,chapter,voxSession=null,voxTeam=null,folioSession=null;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone',HIVE_CHAPTER_INDEX[layout.zoneId].title.toUpperCase()),goal=el('div','arrival-goal'),saved=el('small','arrival-save','Сохранено');
  hud.append(zone,goal,saved);
  const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Кликните для управления'),controls=el('div','arrival-control-hint','WASD · движение   E · действие   I · журнал   V · камера   Esc · меню');
@@ -54,21 +55,27 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
   const t=visible&&locked?chapter.candidate():null;prompt.hidden=!t;prompt.textContent=t?keyLabel(activeBindings.interact)+' · '+t.description:'';body.dataset.chapterTarget=t?.id??'';
   goal.textContent=currentGoal();
  }
- function show(kind,h,p){menu=kind;release();chapter.pause(kind!=='interaction');layer.hidden=false;heading.textContent=h;paragraph.textContent=p;choices.replaceChildren();feedback.textContent='';close.hidden=false;layer.classList.toggle('arrival-journal',kind==='journal');layer.classList.remove('vox-workbench');update();}
+ function show(kind,h,p){menu=kind;release();chapter.pause(kind!=='interaction');layer.hidden=false;heading.textContent=h;paragraph.textContent=p;choices.replaceChildren();feedback.textContent='';close.hidden=false;layer.classList.toggle('arrival-journal',kind==='journal');layer.classList.remove('vox-workbench','verdict-folio');update();}
  function dismiss(){if(menu==='transition')return;if(modal){chapter.close();return;}menu=null;chapter.pause(false);layer.hidden=true;update();capture.focus();}
  close.addEventListener('click',dismiss);
- chapter=new NativeHiveChapter(layout.zoneId==='vox'?voxR44Layout(layout):layout,save,{storage,...(domain?{domain}:{}),...(layout.zoneId==='vox'?{presentation:s=>[...voxR40Presentation(s),...voxR44Presentation(s,voxTeam?.snapshot())]}:{}),emit:packet=>{
+ chapter=new NativeHiveChapter(layout.zoneId==='vox'?voxR44Layout(layout):layout,save,{storage,...(domain?{domain}:{}),...(layout.zoneId==='vox'?{presentation:s=>[...voxR40Presentation(s),...voxR44Presentation(s,voxTeam?.snapshot())]}:layout.zoneId==='verdict'||layout.zoneId==='epilogue'?{presentation:verdictR45Presentation}:{}),emit:packet=>{
   if(packet.type==='chapter-modal'){
-   voxSession?.close();voxSession=null;modal=packet.target;
+   voxSession?.close();voxSession=null;folioSession?.close();folioSession=null;modal=packet.target;
    if(modal){const team=layout.zoneId==='vox'&&packet.presentation?voxR44Dialogue(chapter.state,modal):null;const d=team??chapterDialogue(layout.zoneId,modal,chapter.state);const text=team&&modal==='report'?team.text+' '+voxR40Evidence(chapter.state).join(' '): d.text;show('interaction',d.title,text);
     const instrument=layout.zoneId==='vox'&&packet.options.find(a=>voxR40Action(a.id)?.target===modal);
-    if(layout.zoneId==='vox'&&packet.presentation&&mountVoxR40Archive(choices,modal,chapter.state)){layer.classList.add('vox-workbench');close.focus();}
+    if((layout.zoneId==='verdict'&&['docket','allocation','council'].includes(modal))||(layout.zoneId==='epilogue'&&modal==='square')){
+     const target=modal,session=folioSession=new VerdictR45Session(layout.zoneId,target,chapter.state,packet.options,!!packet.presentation);
+     const current=()=>folioSession===session&&modal===target&&chapter.modal?.target===target&&chapter.state===session.state;
+     layer.classList.add('verdict-folio');
+     paragraph.textContent=target==='docket'?'Архив и подлинные записи нарядов.':target==='allocation'?'Сверка ведомости перед решением.':target==='square'?'Решение совета и его последствия.':d.text;
+     mountVerdictR45Folio(choices,session,{answer:id=>current()&&!chapter.modal.presentation&&chapter.answer(id),optional:id=>{if(!current()||chapter.modal.presentation||!session.has(id))return;const a=packet.options.find(a=>a.id===id);if(!a)return;session.close();folioSession=null;layer.classList.remove('verdict-folio');challenge(a,0);},close});
+    }else if(layout.zoneId==='vox'&&packet.presentation&&mountVoxR40Archive(choices,modal,chapter.state)){layer.classList.add('vox-workbench');close.focus();}
     else if(instrument){
      const session=voxSession=new VoxR40Session(instrument.id,chapter.state),target=modal;layer.classList.add('vox-workbench');
      mountVoxR40Console(choices,session,{commit:action=>voxSession===session&&modal===target&&chapter.modal?.target===target&&chapter.answer(action)});
     }else{for(const a of packet.options)button(a.label,()=>challenge(a,0));(choices.querySelector('button')??close).focus();}
    }
-   else {menu=null;layer.hidden=true;layer.classList.remove('vox-workbench');chapter.pause(false);update();capture.focus();}
+   else {menu=null;layer.hidden=true;layer.classList.remove('vox-workbench','verdict-folio');chapter.pause(false);update();capture.focus();}
   }else if(packet.type==='chapter-state'){
    if(layout.zoneId==='vox')syncVoxR33Light(engine,packet.state);
    body.dataset.chapterHistory=String(chapter.save.history.length);body.dataset.chapterDecision=packet.state.decisions.tithe??'';saved.textContent='Сохранено';
@@ -133,5 +140,5 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;command('hive_arrival_look '+(locked&&!menu&&!modal?'1':'0'));if(lockedBefore&&!locked&&!menu&&!modal)pause();lockedBefore=locked;update();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){late37?.freeze?.();r41?.freeze?.();voxTeam?.freeze();}if(document.hidden)release();});
  release();ready=true;prefs.camera.resume();body.dataset.chapterHistory=String(save.history.length);body.dataset.chapterReady='true';command('hive_arrival_look 0');update();requestAnimationFrame(tick);if(chapter.state.finished){show('transition','История завершена','Личное дело сохранено.');close.hidden=true;button('Главное меню',()=>location.assign(domain?menuUrl:'/'));}
- return {onEngineLine(line){if(chapter.observe(line))update();},handleKey(e){if(!ready||e.type!=='keydown'||e.repeat)return false;if(modal&&layer.classList.contains('vox-workbench')&&e.code==='Tab'){const moved=cycleMenuFocus(panel,e.shiftKey);if(moved)document.activeElement?.scrollIntoView?.({block:'nearest',inline:'nearest'});return moved;}if((modal||menu)&&e.target?.closest?.('button,input,select,textarea,summary,a')&&['Space','Enter','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return false;const code=canonicalStoryCode(e.code,activeBindings),keys=[...MOVE_KEYS,'KeyE'];if(code==='Escape'){if(menu||modal)dismiss();else pause();return true;}if(menu||modal){if(code==='Tab')return cycleMenuFocus(panel,e.shiftKey);if(code==='KeyI'&&menu==='journal'){dismiss();return true;}if(e.target instanceof HTMLElement&&e.target.closest('button,input,select'))return false;return keys.includes(code);}if(code==='KeyI'||code==='KeyJ'){journal();return true;}if(code==='KeyV'){prefs.camera.toggle();return true;}if(document.pointerLockElement!==canvas)return keys.includes(code)&&!(e.target===capture&&code==='Space');if(code==='KeyE'){const r=chapter.request();if(r)command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));return true;}return false;}};
+ return {onEngineLine(line){if(chapter.observe(line))update();},handleKey(e){if(!ready||e.type!=='keydown'||e.repeat)return false;if(modal&&(layer.classList.contains('vox-workbench')||layer.classList.contains('verdict-folio'))&&e.code==='Tab'){const moved=cycleMenuFocus(panel,e.shiftKey);if(moved)document.activeElement?.scrollIntoView?.({block:'nearest',inline:'nearest'});return moved;}if((modal||menu)&&e.target?.closest?.('button,input,select,textarea,summary,a')&&['Space','Enter','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return false;const code=canonicalStoryCode(e.code,activeBindings),keys=[...MOVE_KEYS,'KeyE'];if(code==='Escape'){if(menu||modal)dismiss();else pause();return true;}if(menu||modal){if(code==='Tab')return cycleMenuFocus(panel,e.shiftKey);if(code==='KeyI'&&menu==='journal'){dismiss();return true;}if(e.target instanceof HTMLElement&&e.target.closest('button,input,select'))return false;return keys.includes(code);}if(code==='KeyI'||code==='KeyJ'){journal();return true;}if(code==='KeyV'){prefs.camera.toggle();return true;}if(document.pointerLockElement!==canvas)return keys.includes(code)&&!(e.target===capture&&code==='Space');if(code==='KeyE'){const r=chapter.request();if(r)command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));return true;}return false;}};
 }

@@ -1,0 +1,973 @@
+{
+  "scope": "actual verified lossless material lifecycle; finite local QA timing only, no RSS/GC, network-speed or crash-cause guarantee",
+  "exactTestStage": {
+    "physicalFiles": 478,
+    "physicalBytes": 247586968,
+    "manifest": "54e73fadcfa3b930940ea272c9b6e2089d7316a4b252f463717a484da884ce60",
+    "shiftManifest": "79ec39435dd16a6a90d120aa77e17629dfc9d7fa367ebdf49c8fc43a4a847849",
+    "nested": 305,
+    "logical": 173,
+    "parent": "af319c8dcd225749d7d269315c74ed40eb16022bd4989ed9a7b3edd146a63a5d",
+    "unchangedPhysical": 475,
+    "changedFromParent": [
+      "hive-build-manifest.json",
+      "shift-lab-manifest.json",
+      "xash/runtime/hive.js"
+    ],
+    "runtime": "a40c62225231d514a67fcdb7eec6522651f78b9bd36027960ee05c8cf0b902bf",
+    "patch": "7cd1513d01c0de181ea901eda86236160a8af682596a346317fd8eac651b7f14",
+    "deltaBytes": 5377,
+    "scope": "Offline exact V80, actual gate pending"
+  },
+  "actualPairedHive": {
+    "scenes": [
+      {
+        "scene": "hive_atrium_vii",
+        "baseline": {
+          "pose": [
+            -360,
+            -684,
+            198.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_atrium_vii",
+          "bootstrap": "original",
+          "loadedMs": 10504,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 0
+            },
+            {
+              "stage": 2,
+              "ms": 607
+            },
+            {
+              "stage": 3,
+              "ms": 884
+            },
+            {
+              "stage": "textures-start",
+              "ms": 891
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 1367
+            },
+            {
+              "stage": "engine-main",
+              "ms": 1627
+            },
+            {
+              "stage": 4,
+              "ms": 8406
+            },
+            {
+              "stage": "ready",
+              "ms": 10504
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 22,
+          "mounted": 22,
+          "mountedBytes": 17181799,
+          "selected": null,
+          "skipped": null,
+          "released": null,
+          "releasedPacks": null,
+          "live": null,
+          "livePacks": null,
+          "normalShader": true,
+          "lights": null,
+          "lightAcks": []
+        },
+        "candidate": {
+          "pose": [
+            -360,
+            -684,
+            198.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_atrium_vii",
+          "bootstrap": "original",
+          "loadedMs": 8220,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 0
+            },
+            {
+              "stage": 2,
+              "ms": 128
+            },
+            {
+              "stage": 3,
+              "ms": 262
+            },
+            {
+              "stage": "textures-start",
+              "ms": 264
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 554
+            },
+            {
+              "stage": "engine-main",
+              "ms": 661
+            },
+            {
+              "stage": 4,
+              "ms": 6399
+            },
+            {
+              "stage": "ready",
+              "ms": 8220
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 18,
+          "mounted": 18,
+          "mountedBytes": 15184356,
+          "mode": "pinned-map-palette",
+          "selected": 18,
+          "skipped": 4,
+          "released": 6557825,
+          "releasedPacks": 1,
+          "live": 0,
+          "livePacks": 0,
+          "lifecycle": "released",
+          "normalShader": true,
+          "lights": null,
+          "lightAcks": []
+        },
+        "exactNamedKeysExceptDocumentedArrivalTimestamp": true,
+        "imageDifference": {
+          "exactRGBFraction": 0.9727459490740741,
+          "meanAbsoluteRGB": 0.09596547067901234,
+          "p95AbsoluteRGB": 0.0
+        }
+      },
+      {
+        "scene": "hive_tithe",
+        "baseline": {
+          "pose": [
+            0,
+            -720,
+            36.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_tithe",
+          "bootstrap": "original",
+          "loadedMs": 9093,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 0
+            },
+            {
+              "stage": 2,
+              "ms": 174
+            },
+            {
+              "stage": 3,
+              "ms": 308
+            },
+            {
+              "stage": "textures-start",
+              "ms": 311
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 602
+            },
+            {
+              "stage": "engine-main",
+              "ms": 949
+            },
+            {
+              "stage": 4,
+              "ms": 7061
+            },
+            {
+              "stage": "ready",
+              "ms": 9093
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 22,
+          "mounted": 22,
+          "mountedBytes": 17181799,
+          "selected": null,
+          "skipped": null,
+          "released": null,
+          "releasedPacks": null,
+          "live": null,
+          "livePacks": null,
+          "normalShader": true,
+          "lights": null,
+          "lightAcks": [
+            "HIVE_CHAPTER_LIGHTS 1",
+            "HIVE_CHAPTER_LIGHTS 3"
+          ]
+        },
+        "candidate": {
+          "pose": [
+            0,
+            -720,
+            36.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_tithe",
+          "bootstrap": "original",
+          "loadedMs": 9486,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 0
+            },
+            {
+              "stage": 2,
+              "ms": 154
+            },
+            {
+              "stage": 3,
+              "ms": 274
+            },
+            {
+              "stage": "textures-start",
+              "ms": 276
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 409
+            },
+            {
+              "stage": "engine-main",
+              "ms": 527
+            },
+            {
+              "stage": 4,
+              "ms": 7463
+            },
+            {
+              "stage": "ready",
+              "ms": 9486
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 12,
+          "mounted": 12,
+          "mountedBytes": 4509111,
+          "mode": "pinned-map-palette",
+          "selected": 12,
+          "skipped": 10,
+          "released": 6557825,
+          "releasedPacks": 1,
+          "live": 0,
+          "livePacks": 0,
+          "lifecycle": "released",
+          "normalShader": true,
+          "lights": null,
+          "lightAcks": [
+            "HIVE_CHAPTER_LIGHTS 1",
+            "HIVE_CHAPTER_LIGHTS 3"
+          ]
+        },
+        "exactNamedKeysExceptDocumentedArrivalTimestamp": true,
+        "imageDifference": {
+          "exactRGBFraction": 0.9989467592592592,
+          "meanAbsoluteRGB": 0.003967978395061729,
+          "p95AbsoluteRGB": 0.0
+        }
+      },
+      {
+        "scene": "hive_vox",
+        "baseline": {
+          "pose": [
+            0,
+            -720,
+            36.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_vox",
+          "bootstrap": "original",
+          "loadedMs": 8612,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 0
+            },
+            {
+              "stage": 2,
+              "ms": 298
+            },
+            {
+              "stage": 3,
+              "ms": 434
+            },
+            {
+              "stage": "textures-start",
+              "ms": 436
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 704
+            },
+            {
+              "stage": "engine-main",
+              "ms": 978
+            },
+            {
+              "stage": 4,
+              "ms": 7536
+            },
+            {
+              "stage": "ready",
+              "ms": 8612
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 22,
+          "mounted": 22,
+          "mountedBytes": 17181799,
+          "selected": null,
+          "skipped": null,
+          "released": null,
+          "releasedPacks": null,
+          "live": null,
+          "livePacks": null,
+          "normalShader": true,
+          "lights": "fault",
+          "lightAcks": [
+            "HIVE_CHAPTER_LIGHTS 1"
+          ]
+        },
+        "candidate": {
+          "pose": [
+            0,
+            -720,
+            36.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_vox",
+          "bootstrap": "original",
+          "loadedMs": 8332,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 0
+            },
+            {
+              "stage": 2,
+              "ms": 161
+            },
+            {
+              "stage": 3,
+              "ms": 948
+            },
+            {
+              "stage": "textures-start",
+              "ms": 950
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 1214
+            },
+            {
+              "stage": "engine-main",
+              "ms": 1461
+            },
+            {
+              "stage": 4,
+              "ms": 7115
+            },
+            {
+              "stage": "ready",
+              "ms": 8332
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 13,
+          "mounted": 13,
+          "mountedBytes": 13680346,
+          "mode": "pinned-map-palette",
+          "selected": 13,
+          "skipped": 9,
+          "released": 6557825,
+          "releasedPacks": 1,
+          "live": 0,
+          "livePacks": 0,
+          "lifecycle": "released",
+          "normalShader": true,
+          "lights": "fault",
+          "lightAcks": [
+            "HIVE_CHAPTER_LIGHTS 1"
+          ]
+        },
+        "exactNamedKeysExceptDocumentedArrivalTimestamp": true,
+        "imageDifference": {
+          "exactRGBFraction": 1.0,
+          "meanAbsoluteRGB": 0.0,
+          "p95AbsoluteRGB": 0.0
+        }
+      },
+      {
+        "scene": "hive_verdict",
+        "baseline": {
+          "pose": [
+            0,
+            -720,
+            36.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_verdict",
+          "bootstrap": "original",
+          "loadedMs": 8483,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 0
+            },
+            {
+              "stage": 2,
+              "ms": 130
+            },
+            {
+              "stage": 3,
+              "ms": 288
+            },
+            {
+              "stage": "textures-start",
+              "ms": 291
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 663
+            },
+            {
+              "stage": "engine-main",
+              "ms": 1328
+            },
+            {
+              "stage": 4,
+              "ms": 7749
+            },
+            {
+              "stage": "ready",
+              "ms": 8482
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 22,
+          "mounted": 22,
+          "mountedBytes": 17181799,
+          "selected": null,
+          "skipped": null,
+          "released": null,
+          "releasedPacks": null,
+          "live": null,
+          "livePacks": null,
+          "normalShader": true,
+          "lights": null,
+          "lightAcks": [
+            "HIVE_CHAPTER_LIGHTS 1",
+            "HIVE_CHAPTER_LIGHTS 4"
+          ]
+        },
+        "candidate": {
+          "pose": [
+            0,
+            -720,
+            36.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_verdict",
+          "bootstrap": "original",
+          "loadedMs": 6981,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 0
+            },
+            {
+              "stage": 2,
+              "ms": 86
+            },
+            {
+              "stage": 3,
+              "ms": 211
+            },
+            {
+              "stage": "textures-start",
+              "ms": 213
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 788
+            },
+            {
+              "stage": "engine-main",
+              "ms": 886
+            },
+            {
+              "stage": 4,
+              "ms": 6494
+            },
+            {
+              "stage": "ready",
+              "ms": 6981
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 14,
+          "mounted": 14,
+          "mountedBytes": 12213107,
+          "mode": "pinned-map-palette",
+          "selected": 14,
+          "skipped": 8,
+          "released": 6557825,
+          "releasedPacks": 1,
+          "live": 0,
+          "livePacks": 0,
+          "lifecycle": "released",
+          "normalShader": true,
+          "lights": null,
+          "lightAcks": [
+            "HIVE_CHAPTER_LIGHTS 1",
+            "HIVE_CHAPTER_LIGHTS 4"
+          ]
+        },
+        "exactNamedKeysExceptDocumentedArrivalTimestamp": true,
+        "imageDifference": {
+          "exactRGBFraction": 0.9985734953703703,
+          "meanAbsoluteRGB": 0.030244020061728397,
+          "p95AbsoluteRGB": 0.0
+        }
+      },
+      {
+        "scene": "hive_epilogue",
+        "baseline": {
+          "pose": [
+            0,
+            -720,
+            36.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_epilogue",
+          "bootstrap": "original",
+          "loadedMs": 8182,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 0
+            },
+            {
+              "stage": 2,
+              "ms": 109
+            },
+            {
+              "stage": 3,
+              "ms": 262
+            },
+            {
+              "stage": "textures-start",
+              "ms": 263
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 547
+            },
+            {
+              "stage": "engine-main",
+              "ms": 647
+            },
+            {
+              "stage": 4,
+              "ms": 6664
+            },
+            {
+              "stage": "ready",
+              "ms": 8182
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 22,
+          "mounted": 22,
+          "mountedBytes": 17181799,
+          "selected": null,
+          "skipped": null,
+          "released": null,
+          "releasedPacks": null,
+          "live": null,
+          "livePacks": null,
+          "normalShader": true,
+          "lights": null,
+          "lightAcks": [
+            "HIVE_CHAPTER_LIGHTS 1"
+          ]
+        },
+        "candidate": {
+          "pose": [
+            0,
+            -720,
+            36.03,
+            0,
+            90,
+            28,
+            1
+          ],
+          "map": "hive_epilogue",
+          "bootstrap": "original",
+          "loadedMs": 8478,
+          "loadTimings": [
+            {
+              "stage": 1,
+              "ms": 1
+            },
+            {
+              "stage": 2,
+              "ms": 387
+            },
+            {
+              "stage": 3,
+              "ms": 821
+            },
+            {
+              "stage": "textures-start",
+              "ms": 823
+            },
+            {
+              "stage": "textures-mounted",
+              "ms": 1061
+            },
+            {
+              "stage": "engine-main",
+              "ms": 1151
+            },
+            {
+              "stage": 4,
+              "ms": 6972
+            },
+            {
+              "stage": "ready",
+              "ms": 8478
+            }
+          ],
+          "materialTransport": "verified-material-transport",
+          "packs": 1,
+          "members": 16,
+          "mounted": 16,
+          "mountedBytes": 13711102,
+          "mode": "pinned-map-palette",
+          "selected": 16,
+          "skipped": 6,
+          "released": 6557825,
+          "releasedPacks": 1,
+          "live": 0,
+          "livePacks": 0,
+          "lifecycle": "released",
+          "normalShader": true,
+          "lights": null,
+          "lightAcks": [
+            "HIVE_CHAPTER_LIGHTS 1"
+          ]
+        },
+        "exactNamedKeysExceptDocumentedArrivalTimestamp": true,
+        "imageDifference": {
+          "exactRGBFraction": 0.9971527777777778,
+          "meanAbsoluteRGB": 0.03454861111111111,
+          "p95AbsoluteRGB": 0.0
+        }
+      }
+    ],
+    "archiveSHA": "d2533af5845ec79eadb4d333356a20da5af308ae1dba60241df9bf954a12c5f7",
+    "nativeLegacyActions": [
+      "open-tithe",
+      "inspect-west",
+      "inspect-east",
+      "tithe-report",
+      "tithe-depart",
+      "open-vox",
+      "diagnose-vox",
+      "take-module",
+      "take-filter",
+      "repair-vox",
+      "check-signal",
+      "vox-calibrate",
+      "vox-truth",
+      "vox-depart",
+      "review-records",
+      "hear-prefect",
+      "hear-residents",
+      "check-stock",
+      "verdict-compromise",
+      "verdict-depart",
+      "visit-epilogue",
+      "epilogue-reaction",
+      "finish"
+    ],
+    "exactPhysicalReceipts": 390,
+    "versionedPackResponses": 14,
+    "actualFinalRawRestore": true,
+    "protectedNamedKeysExact": true,
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "observerNotes": "Initial strict Arrival updatedAt assertion; same actual parsed progress and five keys exact, observed finite timestamp-only change under native Arrival join. First saved-game observer chose fresh #demo and merely waited on confirmation; never confirmed. Ordinary Continue selector corrected. No game state writes."
+  },
+  "ordinaryTiming": {
+    "scope": "one cold/warm pair per arm per scene; local HTTP no Playwright routing, ResourceTiming only; no universal speed claim",
+    "shiftArchiveSHA": "c9c7e6a2101f05b6ab102d911626bf8d024c972d929098062e88248d742cf3cf",
+    "arrakisArchiveSHA": "41b1ac5cc685e6f3a39007acb4bd60bb7cd3dd2f13f837b0ed85b81e9e5d55c7",
+    "measurements": [
+      {
+        "scene": "shift",
+        "arm": "baseline",
+        "measurements": [
+          {
+            "phase": "cold",
+            "loadMs": 47738,
+            "mountedBytes": 78647248,
+            "releaseBytes": null,
+            "liveBytes": null,
+            "normalShader": true,
+            "transferSizeObserved": 83208530,
+            "encodedBodySizeObserved": 85223617,
+            "zeroTransferEntries": 5,
+            "entryCount": 92
+          },
+          {
+            "phase": "warm",
+            "loadMs": 26798,
+            "mountedBytes": 78647248,
+            "releaseBytes": null,
+            "liveBytes": null,
+            "normalShader": true,
+            "transferSizeObserved": 37014623,
+            "encodedBodySizeObserved": 85223617,
+            "zeroTransferEntries": 89,
+            "entryCount": 92
+          }
+        ],
+        "genuineWarmRawExact": true,
+        "errors": [],
+        "external": [],
+        "sockets": 0
+      },
+      {
+        "scene": "shift",
+        "arm": "candidate",
+        "measurements": [
+          {
+            "phase": "cold",
+            "loadMs": 41646,
+            "mountedBytes": 78647248,
+            "releaseBytes": 37013723,
+            "liveBytes": 0,
+            "normalShader": true,
+            "transferSizeObserved": 83208556,
+            "encodedBodySizeObserved": 85228994,
+            "zeroTransferEntries": 5,
+            "entryCount": 92
+          },
+          {
+            "phase": "warm",
+            "loadMs": 5760,
+            "mountedBytes": 78647248,
+            "releaseBytes": 37013723,
+            "liveBytes": 0,
+            "normalShader": true,
+            "transferSizeObserved": 37014623,
+            "encodedBodySizeObserved": 85228994,
+            "zeroTransferEntries": 89,
+            "entryCount": 92
+          }
+        ],
+        "genuineWarmRawExact": true,
+        "errors": [],
+        "external": [],
+        "sockets": 0
+      },
+      {
+        "scene": "arrakis",
+        "arm": "baseline",
+        "measurements": [
+          {
+            "phase": "cold",
+            "loadMs": 14320,
+            "mountedBytes": 33030936,
+            "releaseBytes": null,
+            "liveBytes": null,
+            "normalShader": false,
+            "transferSizeObserved": 64763202,
+            "encodedBodySizeObserved": 64741122,
+            "zeroTransferEntries": 1,
+            "entryCount": 81
+          },
+          {
+            "phase": "warm",
+            "loadMs": 12255,
+            "mountedBytes": 33030936,
+            "releaseBytes": null,
+            "liveBytes": null,
+            "normalShader": false,
+            "transferSizeObserved": 19900858,
+            "encodedBodySizeObserved": 64741122,
+            "zeroTransferEntries": 79,
+            "entryCount": 81
+          }
+        ],
+        "genuineWarmRawExact": true,
+        "errors": [],
+        "external": [],
+        "sockets": 0
+      },
+      {
+        "scene": "arrakis",
+        "arm": "candidate",
+        "measurements": [
+          {
+            "phase": "cold",
+            "loadMs": 16157,
+            "mountedBytes": 33030936,
+            "releaseBytes": 20171402,
+            "liveBytes": 0,
+            "normalShader": false,
+            "transferSizeObserved": 64768579,
+            "encodedBodySizeObserved": 64746499,
+            "zeroTransferEntries": 1,
+            "entryCount": 81
+          },
+          {
+            "phase": "warm",
+            "loadMs": 12500,
+            "mountedBytes": 33030936,
+            "releaseBytes": 20171402,
+            "liveBytes": 0,
+            "normalShader": false,
+            "transferSizeObserved": 19900858,
+            "encodedBodySizeObserved": 64746499,
+            "zeroTransferEntries": 79,
+            "entryCount": 81
+          }
+        ],
+        "genuineWarmRawExact": true,
+        "errors": [],
+        "external": [],
+        "sockets": 0
+      }
+    ]
+  },
+  "actualArrakisSplit": {
+    "archiveSHA": "cb30423bedda22fc589dee95f3b92853f841a80958a4aa05bca4f11ce9868142",
+    "observerNotes": "Initial real target crash after two events; no cause demonstrated. Normal exact two-event resume reached five events and real worm emergence; obsolete observer assumed normal blend, exact V80/R42 same screen module. Normal genuine pending resume-worm action without a duplicate observation event, completed full actual worm and remaining route; no repeated target crash. R32 dust HOLD unchanged.",
+    "events": 9,
+    "realScene": {
+      "mode": "complete",
+      "samples": 221,
+      "segments": 12,
+      "airMax": 36,
+      "lastMs": 15483
+    },
+    "nativeMountReceipts": [
+      {
+        "label": "initial-before-target-crash",
+        "archiveMembers": 46,
+        "archiveLogicalBytes": 48367592,
+        "verifiedMembers": 18,
+        "mountedMembers": 18,
+        "mountedBytes": 33030936,
+        "packs": 2,
+        "releasedArchiveBytes": 20171402,
+        "liveArchiveBytes": 0
+      },
+      {
+        "label": "mid-water-reload-before-target-crash",
+        "archiveMembers": 46,
+        "archiveLogicalBytes": 48367592,
+        "verifiedMembers": 18,
+        "mountedMembers": 18,
+        "mountedBytes": 33030936,
+        "packs": 2,
+        "releasedArchiveBytes": 20171402,
+        "liveArchiveBytes": 0
+      },
+      {
+        "label": "genuine-two-event-resume",
+        "archiveMembers": 46,
+        "archiveLogicalBytes": 48367592,
+        "verifiedMembers": 18,
+        "mountedMembers": 18,
+        "mountedBytes": 33030936,
+        "packs": 2,
+        "releasedArchiveBytes": 20171402,
+        "liveArchiveBytes": 0
+      },
+      {
+        "label": "genuine-pending-worm-resume",
+        "archiveMembers": 46,
+        "archiveLogicalBytes": 48367592,
+        "verifiedMembers": 18,
+        "mountedMembers": 18,
+        "mountedBytes": 33030936,
+        "packs": 2,
+        "releasedArchiveBytes": 20171402,
+        "liveArchiveBytes": 0
+      },
+      {
+        "label": "final-reload",
+        "archiveMembers": 46,
+        "archiveLogicalBytes": 48367592,
+        "verifiedMembers": 18,
+        "mountedMembers": 18,
+        "mountedBytes": 33030936,
+        "packs": 2,
+        "releasedArchiveBytes": 20171402,
+        "liveArchiveBytes": 0
+      }
+    ],
+    "exactPhysicalReceipts": 84,
+    "rawFinalRestore": true,
+    "protectedNamedKeysExact": true,
+    "errors": [],
+    "external": [],
+    "sockets": 0
+  }
+}

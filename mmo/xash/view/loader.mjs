@@ -1,6 +1,7 @@
 import {SHIFT_MATERIALS,loadShiftMaterialPack} from './shift-material-pack.mjs';
 import {createAssetGate,loadAssetInventory} from './asset-gate.mjs';
 import {openMaterialTransport} from './material-transport.mjs';
+import {planR42AtriumMaterials} from './material-plan-r42.mjs';
 import {canonicalStoryCode,normalizeStoryBindings} from './story-bindings.mjs';
 import {MOVE_KEYS,RELEASE_NATIVE_MOVEMENT,nativeMovementCommands} from './native-movement-profile.mjs';
 import {activateChapterLights} from './hive-chapter-lights.mjs';
@@ -223,7 +224,12 @@ function loadMark(name){if(loadPanel)loadTimings.push({stage:name,ms:Math.round(
 function finishLoad(){if(assetGate)document.body.dataset.integrityStats=JSON.stringify(assetGate.stats);if(!loadPanel)return;loadPanel.remove();loadPanel=null;loadTimings.push({stage:'ready',ms:Math.round(performance.now()-loadStarted)});document.body.dataset.loadTimings=JSON.stringify(loadTimings);document.body.dataset.loadPhase='ready';document.body.dataset.loadMs=String(Math.round(performance.now()-loadStarted));$('launch').hidden=true;}
 function failLoad(){if(loadPanel){loadPanel.remove();loadPanel=null;}document.body.dataset.loadPhase='error';$('launch').hidden=false;}
 async function bytes(url){if(materialTransport?.has(url)){const data=await materialTransport.read(url);document.body.dataset.materialTransportMembers=String(materialTransport.stats.membersVerified);document.body.dataset.materialTransportPacks=String(materialTransport.stats.packsLoaded);if(loadPanel){received+=data.length;loadBytes.textContent=(received/1048576).toFixed(1)+' МБ проверено · подготовка ресурсов';}return data;}if(assetGate){const data=await assetGate.bytes(url);if(loadPanel){received+=data.length;loadBytes.textContent=(received/1048576).toFixed(1)+' МБ проверено · подготовка ресурсов';}return data;}const r=await fetch(url,{signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(90000):undefined});if(!r.ok)throw Error('HTTP '+r.status+' '+url);const data=new Uint8Array(await r.arrayBuffer());if(loadPanel){received+=data.length;loadBytes.textContent=(received/1048576).toFixed(1)+' МБ получено · подготовка ресурсов';}return data;}
-async function batches(entries,fn,limit=4){for(let i=0;i<entries.length;i+=limit){await Promise.all(entries.slice(i,i+limit).map(fn));}}
+async function batches(entries,fn,limit=4){for(let i=0;i<entries.length;i+=limit){const settled=await Promise.allSettled(entries.slice(i,i+limit).map(fn));const failure=settled.find(x=>x.status==='rejected');if(failure)throw failure.reason;}}
+async function releaseMaterialArchives(){
+ if(!materialTransport)return;
+ const released=await materialTransport.releaseArchives(),body=document.body;
+ body.dataset.materialTransportLifecycle='released';body.dataset.materialTransportReleasedPacks=String(released.releasedArchives);body.dataset.materialTransportReleasedBytes=String(released.releasedArchiveBytes);body.dataset.materialTransportLivePacks=String(released.liveArchives);body.dataset.materialTransportLiveBytes=String(released.liveArchiveBytes);
+}
 function write(fs,path,data){fs.mkdirTree(path.slice(0,path.lastIndexOf('/')));fs.writeFile(path,data);}
 function clean(name){const p=name.replaceAll('\\','/').replace(/^\.\//,'');if(p.startsWith('/')||p.split('/').includes('..'))throw Error('Недопустимый путь в ZIP');return p;}
 function busy(on){if(menu)menu.setBusy(on);shiftMenu?.setBusy(on);shiftTitheMenu?.setBusy(on);if(shiftStoryRequested&&on)shiftLaunchLabel=$('demo').textContent||shiftLaunchLabel;$('demo').disabled=on;$('game').disabled=on;$('start').disabled=on||!$('game').files.length;if(!menu)$('demo').textContent=on?'Загрузка…':r34LateRequested?(reloadRequired?'Повторить запуск':'Продолжить · '+HIVE_CHAPTER_INDEX[chapterId].title):shiftStoryRequested?(reloadRequired?'Повторить запуск':shiftLaunchLabel):titheContinuationRequested?(reloadRequired?'Повторить запуск':titheLaunchLabel):soloRequested?'Играть':onlineRequested?'Войти в сектор':'Запустить карту';if(!on&&shiftStoryRequested&&!$('launch').hidden)$('demo').focus({preventScroll:true});}
@@ -268,7 +274,7 @@ async function start(load){
   // no-integrity entry; old unpacked stages retain individual file loading.
   if(spaceRequested){
    const transportGate=assetGate??createAssetGate(await loadAssetInventory());
-   materialTransport=await openMaterialTransport(transportGate);
+   materialTransport=null;materialTransport=await openMaterialTransport(transportGate);
    if(materialTransport)document.body.dataset.materialTransport='verified-material-transport';
   }
   if(campaignRequested||spaceRequested){
@@ -333,7 +339,9 @@ async function start(load){
   if(appearance){const player=asPlayerModel(appearance.bytes);write(fs,'/rodir/valve/models/player.mdl',player);write(fs,'/rodir/valve/models/player/hive/hive.mdl',player);if(bridgeRequested)write(fs,'/rodir/valve/models/hive/local.mdl',appearance.bytes);if(shiftArtRequested)write(fs,'/rodir/valve/models/hive/hive_player.mdl',appearance.bytes);document.body.dataset.avatar=appearance.state.head;}
   if(spaceRequested&&params.get('materials')!=='0'){loadMark('textures-start');
    const materials=shiftArtRequested?(params.get('shrineArt')==='1'?[...SHIFT_MATERIALS,'AT_MARBLE','AT_MOSAIC','AT_MEDIEVAL','R14_WALL','R17_SEAT','R17_BENCH','R17_QUEUE','R17_BRASS','R18_MASON','R18_VAULT','R18_GRATE','R18_FLOOR','R18_STEEL','R18_IRON','R18_RIB','R18_BRASS','R18_LANCET_A','R18_LANCET_B','R18_LANCET_C','R19_STONE','R19_FLOOR','R19_STEEL','R19_IRON','R19_RIB','R19_BRASS','R19_FOLIO','R19_PAINT','R19_RAIL','R19_ARCH']:[...SHIFT_MATERIALS,'R14_WALL','R17_SEAT','R17_BENCH','R17_QUEUE','R17_BRASS','R18_MASON','R18_VAULT','R18_GRATE','R18_FLOOR','R18_STEEL','R18_IRON','R18_RIB','R18_BRASS','R18_LANCET_A','R18_LANCET_B','R18_LANCET_C','R19_STONE','R19_FLOOR','R19_STEEL','R19_IRON','R19_RIB','R19_BRASS','R19_FOLIO','R19_PAINT','R19_RAIL','R19_ARCH']):arrakisRequested?['AR_SAND','AR_FLOOR','AR_ROCK','AR_PLASTER','AR_COPPER','AR_DARK']:labRequested?['LAB_METAL','LAB_CONCRETE','LAB_PAINT','LAB_CLOTH','LAB_GLASS','LAB_SIGNAL']:['AT_STONE','AT_STEEL','AT_PAINT','AT_BRASS','AT_FLOOR','AT_RAIL','AT_GLASS','AT_FABRIC','AT_LIGHT','AT_COOL'];
-   const textures=materials.flatMap(name=>((name==='LAB_SIGNAL'||name==='AT_LIGHT'||name==='AT_COOL')?['','_normal','_luma']:['','_normal']).filter(suffix=>suffix!=='_normal'||params.get('normals')!=='0').map(suffix=>name+suffix+'.tga'));
+   const plan=await planR42AtriumMaterials(mapName,map,materials,!!materialTransport&&!shiftRequested&&!arrakisRequested&&!labRequested&&!debugRequested);
+   const expand=names=>names.flatMap(name=>((name==='LAB_SIGNAL'||name==='AT_LIGHT'||name==='AT_COOL')?['','_normal','_luma']:['','_normal']).filter(suffix=>suffix!=='_normal'||params.get('normals')!=='0').map(suffix=>name+suffix+'.tga'));
+   const textures=expand(plan.names);document.body.dataset.materialPlanMode=plan.mode;document.body.dataset.materialPlanReason=plan.reason;document.body.dataset.materialPlanSelected=String(textures.length);document.body.dataset.materialPlanSkipped=String(expand(materials).length-textures.length);
    const packed=!materialTransport&&shiftArtRequested&&assetGate&&params.get('pack')==='1'&&params.get('normals')!=='0'?await loadShiftMaterialPack(assetGate,bytes):null;
    document.body.dataset.materialTransport=materialTransport?'verified-material-transport':packed?'verified-pack':'individual';
    await batches(textures,async file=>{
@@ -353,9 +361,9 @@ async function start(load){
   if(atriumRequested){atriumHero=await loadAtriumHero(fs);await loadAtriumFx(fs);atriumDecor=await loadAtriumDecor(fs);if(storyRequested)await loadArrivalPermit(fs);}
   write(fs,'/rodir/valve/extras.pk3',extra);write(fs,'/rodir/valve/maps/'+mapName+'.bsp',map);for(const asset of art)write(fs,'/rodir/valve/models/hive/'+asset.name+'.mdl',asset.data);document.body.dataset.art=String(art.length);document.body.dataset.hiveMap=mapName;
   write(fs,'/rodir/valve/maps/'+mapName+'_load.cfg',new TextEncoder().encode('bind w +forward\nbind a +moveleft\nbind s +back\nbind d +moveright\nbind SPACE +jump\n'+(spaceRequested?'bind e +use\nbind l hive_lab_light\n':'')));
-  fs.chdir('/rodir');loadMark('engine-main');engine.main();
+  await releaseMaterialArchives();fs.chdir('/rodir');loadMark('engine-main');engine.main();
  }catch(error){if(r34LateRequested)r34Lease?.release();failLoad();append(String(error));$('error').textContent=titheContinuationRequested&&!debugRequested?'Склад не загрузился. Повторите запуск или вернитесь к Смене VII. Записи сохранены.':shiftStoryRequested&&!debugRequested&&!/WebGL|графическ|сохранен/i.test(error.message)?'Не удалось запустить смену. Проверьте соединение и попробуйте снова.':'Не удалось запустить: '+error.message;status.textContent='Ошибка запуска';if(campaignRequested&&!/WebGL|графическ/i.test(error.message))menu?.showRecovery();if(engine)reloadRequired=true;engine=undefined;}
- finally{starting=false;if(!engine)busy(false);}
+ finally{await releaseMaterialArchives();starting=false;if(!engine)busy(false);}
 }
 if(spaceRequested){const release=()=>{if(engine&&document.body.dataset.labReady==='true')for(const cmd of RELEASE_NATIVE_MOVEMENT)engine.em.command(cmd);};window.addEventListener('blur',release);document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement!==canvas)release();});}
 if(!r34HubRequested&&!r34InvalidRoute&&!campaignRequested&&!storyRequested&&!chapterRequested)$('demo').addEventListener('click',()=>{if(reloadRequired){location.reload();return;}if(onlineGame)onlineGame.join();else start(loadDemo);});$('game').addEventListener('change',()=>{$('start').disabled=!$('game').files.length;});$('start').addEventListener('click',()=>{if(campaignRequested)audio.init();start(async()=>new Uint8Array(await $('game').files[0].arrayBuffer()));});

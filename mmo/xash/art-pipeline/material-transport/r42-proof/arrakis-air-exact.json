@@ -1,0 +1,6 @@
+{
+  "exactModuleSHA256": "be4672e22dc917d0e68ba8acecb0249d1a420a2c7951af98d1e2e43f1d777761",
+  "baselineAndCandidateExact": true,
+  "existingMixBlendMode": "screen",
+  "scope": "observer expectation only; R32 remains HOLD"
+}

@@ -11,7 +11,7 @@ const GROUPS=Object.freeze({
  lab:['xash/lab/materials/','xash/transport/lab-materials.zip']
 });
 const HEX=/^[a-f0-9]{64}$/,TGA=/^[A-Za-z0-9_]+\.tga$/,MAX_ENTRY=4*1024*1024,MAX_PACK=48*1024*1024,MAX_DECODED=96*1024*1024,MAX_SHARD=20*1024*1024,MAX_SHIFT_SHARDS=8;
-const digest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
+const r42MaterialDigest=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),v=>v.toString(16).padStart(2,'0')).join('');
 function exactSize(n,max){return Number.isSafeInteger(n)&&n>0&&n<=max;}
 export function validateMaterialTransport(data){
  const sharded=data?.version===2&&data.format==='exact-tga-deflate-v2';
@@ -30,14 +30,17 @@ export function validateMaterialTransport(data){
 }
 export function createMaterialTransport(profile,{origin=location.origin,readArchive}={}){
  if(typeof readArchive!=='function')throw Error('Material transport archive reader required');
- const {aliases,groups}=validateMaterialTransport(profile),packs=new Map(),stats={packsLoaded:0,membersVerified:0,decodedBytes:0,mountedVerified:0,mountedBytes:0};
+ const {aliases,groups}=validateMaterialTransport(profile),packs=new Map(),activeReads=new Set(),stats={packsLoaded:0,membersVerified:0,decodedBytes:0,mountedVerified:0,mountedBytes:0,liveArchives:0,liveArchiveBytes:0,releasedArchives:0,releasedArchiveBytes:0,closed:false};let releasePromise=null,closed=false;
  function path(url){const u=new URL(url,origin);if(u.origin!==origin)return null;return decodeURIComponent(u.pathname.slice(1));}
  function has(url){return aliases.has(path(url));}
  async function archive(g){
-  if(!packs.has(g.id))packs.set(g.id,(async()=>{const b=await readArchive('/'+g.archive);if(!(b instanceof Uint8Array)||b.byteLength!==g.bytes||await digest(b)!==g.sha256)throw Error('Material transport archive integrity mismatch: '+g.archive);stats.packsLoaded++;return b;})().catch(e=>{packs.delete(g.id);throw e;}));
-  return packs.get(g.id);
+  if(!packs.has(g.id)){
+   const entry={bytes:0,promise:null};packs.set(g.id,entry);
+   entry.promise=(async()=>{const b=await readArchive('/'+g.archive);if(!(b instanceof Uint8Array)||b.byteLength!==g.bytes||await r42MaterialDigest(b)!==g.sha256)throw Error('Material transport archive integrity mismatch: '+g.archive);entry.bytes=b.byteLength;stats.packsLoaded++;stats.liveArchives++;stats.liveArchiveBytes+=entry.bytes;return b;})().catch(e=>{if(packs.get(g.id)===entry)packs.delete(g.id);throw e;});
+  }
+  return packs.get(g.id).promise;
  }
- async function read(url){
+ async function decode(url){
   const item=aliases.get(path(url));if(!item)throw Error('Resource absent from material transport');
   const g=groups.get(item.id),expected=g.members.get(item.name),b=await archive(g),seen=new Set();let total=0;
   // Validate all central entries on every selective decode. Never allocate
@@ -49,16 +52,36 @@ export function createMaterialTransport(profile,{origin=location.origin,readArch
     return info.name===item.name;
   }});
   if(seen.size!==g.members.size||total!==g.decodedBytes||Object.keys(files).length!==1)throw Error('Incomplete material transport archive');
-  const data=files[item.name];if(!(data instanceof Uint8Array)||data.byteLength!==expected.bytes||await digest(data)!==expected.sha256)throw Error('Material transport decoded SHA mismatch: '+expected.path);
+  const data=files[item.name];if(!(data instanceof Uint8Array)||data.byteLength!==expected.bytes||await r42MaterialDigest(data)!==expected.sha256)throw Error('Material transport decoded SHA mismatch: '+expected.path);
   stats.membersVerified++;stats.decodedBytes+=data.byteLength;return data;
+ }
+ function read(url){
+  if(closed)return Promise.reject(Error('Material transport archive lifecycle closed'));
+  const task=decode(url);activeReads.add(task);
+  return task.then(data=>{activeReads.delete(task);return data;},error=>{activeReads.delete(task);throw error;});
+ }
+ // Called after all required native mount verifications (including sky). The
+ // batch owner settles in-flight mount tasks even on failure. Closing is
+ // idempotent and waits all existing reads; new archive reads fail closed.
+ // Exact byte lengths are application-held payloads, not measured JS heap/RSS.
+ function releaseArchives(){
+  if(releasePromise)return releasePromise;
+  closed=true;stats.closed=true;
+  releasePromise=(async()=>{
+   await Promise.allSettled([...activeReads]);
+   for(const entry of packs.values())if(entry.bytes){stats.releasedArchives++;stats.releasedArchiveBytes+=entry.bytes;}
+   packs.clear();stats.liveArchives=0;stats.liveArchiveBytes=0;
+   return {releasedArchives:stats.releasedArchives,releasedArchiveBytes:stats.releasedArchiveBytes,liveArchives:0,liveArchiveBytes:0};
+  })();
+  return releasePromise;
  }
  async function verifyMounted(url,data){
   const item=aliases.get(path(url));if(!item)throw Error('Mounted resource absent from transport');
   const r=groups.get(item.id).members.get(item.name);
-  if(!(data instanceof Uint8Array)||data.byteLength!==r.bytes||await digest(data)!==r.sha256)throw Error('Mounted material SHA mismatch: '+r.path);
+  if(!(data instanceof Uint8Array)||data.byteLength!==r.bytes||await r42MaterialDigest(data)!==r.sha256)throw Error('Mounted material SHA mismatch: '+r.path);
   stats.mountedVerified++;stats.mountedBytes+=data.byteLength;return data;
  }
- return{has,read,verifyMounted,stats};
+ return{has,read,verifyMounted,releaseArchives,stats};
 }
 // Gate supplied by the same verified physical Site inventory; absence means
 // an old/unpacked distribution. If declared, corruption/absence fails closed.

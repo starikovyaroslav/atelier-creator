@@ -1,0 +1,89 @@
+{
+  "status": "pass",
+  "tests": [
+    "all 173 exact packed members independent copies, once per six archive, release idempotent",
+    "exact map hive_atrium_vii",
+    "exact map hive_movement_lab",
+    "exact map hive_shift_vii_story",
+    "exact map hive_epilogue",
+    "exact map hive_vox",
+    "exact map hive_verdict",
+    "exact map hive_tithe",
+    "unknown modified and malformed map fallback exact full list, no debug selection",
+    "normals off retains selected base/luma only; materials off no pack; sky still two scopes",
+    "Shift shards and Arrakis textures+sky each retained until all mounts",
+    "concurrent read and release settle all in-flight, reject new reads, exact one archive",
+    "archive checksum failure releases no invalid archive, retry exact then release",
+    "member and mounted checksum failure closed cleanup; no silent corrupt fallback",
+    "profile malformed/path external/duplicates rejected",
+    "batch failure waits siblings before cleanup and never starts next batch"
+  ],
+  "sceneMounts": [
+    {
+      "map": "hive_atrium_vii",
+      "mode": "pinned-map-palette",
+      "selected": 18,
+      "mountedBytes": 15184356,
+      "archiveBytes": 6557825,
+      "releasedBytes": 6557825,
+      "reads": 1
+    },
+    {
+      "map": "hive_movement_lab",
+      "mode": "full-list",
+      "selected": 22,
+      "mountedBytes": 17181799,
+      "archiveBytes": 6557825,
+      "releasedBytes": 6557825,
+      "reads": 1
+    },
+    {
+      "map": "hive_shift_vii_story",
+      "mode": "full-list",
+      "selected": 22,
+      "mountedBytes": 17181799,
+      "archiveBytes": 6557825,
+      "releasedBytes": 6557825,
+      "reads": 1
+    },
+    {
+      "map": "hive_epilogue",
+      "mode": "pinned-map-palette",
+      "selected": 16,
+      "mountedBytes": 13711102,
+      "archiveBytes": 6557825,
+      "releasedBytes": 6557825,
+      "reads": 1
+    },
+    {
+      "map": "hive_vox",
+      "mode": "pinned-map-palette",
+      "selected": 13,
+      "mountedBytes": 13680346,
+      "archiveBytes": 6557825,
+      "releasedBytes": 6557825,
+      "reads": 1
+    },
+    {
+      "map": "hive_verdict",
+      "mode": "pinned-map-palette",
+      "selected": 14,
+      "mountedBytes": 12213107,
+      "archiveBytes": 6557825,
+      "releasedBytes": 6557825,
+      "reads": 1
+    },
+    {
+      "map": "hive_tithe",
+      "mode": "pinned-map-palette",
+      "selected": 12,
+      "mountedBytes": 4509111,
+      "archiveBytes": 6557825,
+      "releasedBytes": 6557825,
+      "reads": 1
+    }
+  ],
+  "sourceBundleExactNewModules": true,
+  "allNativeArraysAndPhysicalPacksUnchanged": true,
+  "scope": "offline exact real archive decoder and mounting-copy/hash tests; no actual native FS/browser or GC/RSS claim"
+}

@@ -1,0 +1,255 @@
+{
+  "sourceCommit": "29280b27d8b25e126bde65d5a0591b96d06ef71c",
+  "manifestSha256": "af319c8dcd225749d7d269315c74ed40eb16022bd4989ed9a7b3edd146a63a5d",
+  "unusedAtriumPalette": [
+    {
+      "map": "xash/atrium/hive_atrium_vii.bsp",
+      "sha256": "e2a8ff46e30f6b3dd48094a739b5486c77c95e5ffbb2b3b82043c542d16e106f",
+      "miptexNames": [
+        "AT_BRASS",
+        "AT_COOL",
+        "AT_FLOOR",
+        "AT_LIGHT",
+        "AT_PAINT",
+        "AT_RAIL",
+        "AT_STEEL",
+        "AT_STONE"
+      ],
+      "oldMembers": 22,
+      "oldMountedBytes": 17181799,
+      "absentMembers": [
+        "AT_GLASS.tga",
+        "AT_GLASS_normal.tga",
+        "AT_FABRIC.tga",
+        "AT_FABRIC_normal.tga"
+      ],
+      "avoidableDecodedMountedBytes": 1997443,
+      "retainedMembers": 18,
+      "retainedMountedBytes": 15184356
+    },
+    {
+      "map": "xash/shift/hive_movement_lab.bsp",
+      "sha256": "1de9c6dfa568578c121e4bc67900c2c4b3c6cff710422e85d41200454fecda47",
+      "miptexNames": [
+        "AT_BRASS",
+        "AT_COOL",
+        "AT_FLOOR",
+        "AT_LIGHT",
+        "AT_PAINT",
+        "AT_STEEL",
+        "AT_STONE"
+      ],
+      "oldMembers": 22,
+      "oldMountedBytes": 17181799,
+      "absentMembers": [
+        "AT_RAIL.tga",
+        "AT_RAIL_normal.tga",
+        "AT_GLASS.tga",
+        "AT_GLASS_normal.tga",
+        "AT_FABRIC.tga",
+        "AT_FABRIC_normal.tga"
+      ],
+      "avoidableDecodedMountedBytes": 3495438,
+      "retainedMembers": 16,
+      "retainedMountedBytes": 13686361
+    },
+    {
+      "map": "xash/shift/hive_shift_vii_story.bsp",
+      "sha256": "12a4d688a6f98785e8d6448db01506907269e5ac44619c5d8d10f3885c9a1ac8",
+      "miptexNames": [
+        "AT_BRASS",
+        "AT_COOL",
+        "AT_FLOOR",
+        "AT_LIGHT",
+        "AT_PAINT",
+        "AT_RAIL",
+        "AT_STEEL",
+        "AT_STONE"
+      ],
+      "oldMembers": 22,
+      "oldMountedBytes": 17181799,
+      "absentMembers": [
+        "AT_GLASS.tga",
+        "AT_GLASS_normal.tga",
+        "AT_FABRIC.tga",
+        "AT_FABRIC_normal.tga"
+      ],
+      "avoidableDecodedMountedBytes": 1997443,
+      "retainedMembers": 18,
+      "retainedMountedBytes": 15184356
+    },
+    {
+      "map": "xash/worlds/hive/epilogue/hive_epilogue.bsp",
+      "sha256": "e12ec03569d11525c42d7ecb7703dae2d9822810cb68b37170c67a0c82e74294",
+      "miptexNames": [
+        "AT_BRASS",
+        "AT_COOL",
+        "AT_FLOOR",
+        "AT_LIGHT",
+        "AT_RAIL",
+        "AT_STEEL",
+        "AT_STONE"
+      ],
+      "oldMembers": 22,
+      "oldMountedBytes": 17181799,
+      "absentMembers": [
+        "AT_PAINT.tga",
+        "AT_PAINT_normal.tga",
+        "AT_GLASS.tga",
+        "AT_GLASS_normal.tga",
+        "AT_FABRIC.tga",
+        "AT_FABRIC_normal.tga"
+      ],
+      "avoidableDecodedMountedBytes": 3470697,
+      "retainedMembers": 16,
+      "retainedMountedBytes": 13711102
+    },
+    {
+      "map": "xash/worlds/hive/vox/hive_vox.bsp",
+      "sha256": "d5a5b3a53df83983b08ec2d986f6c7d958782dd1a2669bddd00e85bda90e7cc4",
+      "miptexNames": [
+        "AT_BRASS",
+        "AT_COOL",
+        "AT_FLOOR",
+        "AT_RAIL",
+        "AT_STEEL",
+        "AT_STONE"
+      ],
+      "oldMembers": 22,
+      "oldMountedBytes": 17181799,
+      "absentMembers": [
+        "AT_PAINT.tga",
+        "AT_PAINT_normal.tga",
+        "AT_GLASS.tga",
+        "AT_GLASS_normal.tga",
+        "AT_FABRIC.tga",
+        "AT_FABRIC_normal.tga",
+        "AT_LIGHT.tga",
+        "AT_LIGHT_normal.tga",
+        "AT_LIGHT_luma.tga"
+      ],
+      "avoidableDecodedMountedBytes": 3501453,
+      "retainedMembers": 13,
+      "retainedMountedBytes": 13680346
+    },
+    {
+      "map": "xash/worlds/hive/verdict/hive_verdict.bsp",
+      "sha256": "f0ec0c147ec634c6695890017254921007eb71d129897dfd21b175321740ab12",
+      "miptexNames": [
+        "AT_BRASS",
+        "AT_COOL",
+        "AT_FLOOR",
+        "AT_LIGHT",
+        "AT_STEEL",
+        "AT_STONE"
+      ],
+      "oldMembers": 22,
+      "oldMountedBytes": 17181799,
+      "absentMembers": [
+        "AT_PAINT.tga",
+        "AT_PAINT_normal.tga",
+        "AT_RAIL.tga",
+        "AT_RAIL_normal.tga",
+        "AT_GLASS.tga",
+        "AT_GLASS_normal.tga",
+        "AT_FABRIC.tga",
+        "AT_FABRIC_normal.tga"
+      ],
+      "avoidableDecodedMountedBytes": 4968692,
+      "retainedMembers": 14,
+      "retainedMountedBytes": 12213107
+    },
+    {
+      "map": "xash/worlds/hive/tithe/hive_tithe.bsp",
+      "sha256": "e139ff7ec0e96c5cd385b2eeadf7fb2112db157a03bfc4dbaff36bed2ca7f6ca",
+      "miptexNames": [
+        "AT_BRASS",
+        "AT_COOL",
+        "AT_LIGHT",
+        "AT_PAINT",
+        "AT_RAIL",
+        "TT2_CAST",
+        "TT2_INSPECT",
+        "TT2_OXIDE",
+        "TT2_PANEL",
+        "TT2_PIPE",
+        "TT2_RECESS",
+        "TT2_STONE",
+        "TT2_VENT",
+        "TT3_CAST",
+        "TT3_DARK",
+        "TT3_HAZARD",
+        "TT3_MOTOR",
+        "TT3_OXIDE",
+        "TT_A17",
+        "TT_B04",
+        "TT_BRONZE",
+        "TT_CIVIC",
+        "TT_COLUMN",
+        "TT_FLOOR",
+        "TT_GRATE",
+        "TT_LEDGER",
+        "TT_LIFT",
+        "TT_METAL",
+        "TT_OBSERVE",
+        "TT_ROOF",
+        "TT_WALL"
+      ],
+      "oldMembers": 22,
+      "oldMountedBytes": 17181799,
+      "absentMembers": [
+        "AT_STONE.tga",
+        "AT_STONE_normal.tga",
+        "AT_STEEL.tga",
+        "AT_STEEL_normal.tga",
+        "AT_FLOOR.tga",
+        "AT_FLOOR_normal.tga",
+        "AT_GLASS.tga",
+        "AT_GLASS_normal.tga",
+        "AT_FABRIC.tga",
+        "AT_FABRIC_normal.tga"
+      ],
+      "avoidableDecodedMountedBytes": 12672688,
+      "retainedMembers": 12,
+      "retainedMountedBytes": 4509111
+    }
+  ],
+  "packedGroups": [
+    {
+      "id": "shift-01",
+      "archiveBytes": 20601878,
+      "decodedBytes": 42469396,
+      "members": 47
+    },
+    {
+      "id": "shift-02",
+      "archiveBytes": 16411845,
+      "decodedBytes": 36177852,
+      "members": 45
+    },
+    {
+      "id": "arrakis",
+      "archiveBytes": 19900258,
+      "decodedBytes": 43648736,
+      "members": 40
+    },
+    {
+      "id": "sky",
+      "archiveBytes": 271144,
+      "decodedBytes": 4718856,
+      "members": 6
+    },
+    {
+      "id": "atrium",
+      "archiveBytes": 6557825,
+      "decodedBytes": 17181799,
+      "members": 22
+    },
+    {
+      "id": "lab",
+      "archiveBytes": 984973,
+      "decodedBytes": 10224188,
+      "members": 13
+    }
+  ]
+}

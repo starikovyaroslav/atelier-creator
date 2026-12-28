@@ -1,0 +1,1389 @@
+{
+  "nativeNormalPatch": "V80 exact renderer patch attaches normal to GL texture names under materials/maps/hive_, not unrelated MDL/sky paths",
+  "nativeNormalPatchSha256": "798ef5e2bd69a854266b474a4278458d63d57d55c91115d2f438e68b6a637bbe",
+  "studioMDLCount": 225,
+  "allEmbeddedNativePalettes": true,
+  "models": [
+    {
+      "asset": "xash/art/art_00.mdl",
+      "sha256": "4965195d75e5412d34567567d29f6d0399cbcfae7da9c62e040d6695b8eb8561",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_01.mdl",
+      "sha256": "0cc98b35e5b3eafe9e5ed9d132cf54d0840447a125a19433deb2ceecabb9ba5d",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_02.mdl",
+      "sha256": "017dd4babe6b4cea47145108d2fcd257ee9c32730fc034b8985fca2ef9f0594f",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_03.mdl",
+      "sha256": "80a7b5ac6d14cd89948b276dc46fa290c9ab530aee469752df796a96714b076b",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_04.mdl",
+      "sha256": "12ff1c5a2904763a451cd4212350e157192baa53a0a732df3d8fb448bc25c13f",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_05.mdl",
+      "sha256": "aa507c2ced1bd381495de053168ee9171b24b58e8f678eaee0fa97347eadabf2",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_06.mdl",
+      "sha256": "fd3ae0f5bc65780d1b2940c4063eac627f1179027675b9261f297862715da133",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_07.mdl",
+      "sha256": "b15b916ec5d8cfc1006ab68677d50d3864a5f8698abe8d22c60640784f256ce4",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_08.mdl",
+      "sha256": "decec354a6b865e493790e50d1a708c5579e16b94acc613941d420a34104e348",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_09.mdl",
+      "sha256": "0c7b43c84b63431395c82473e6023863127595f15865a9bbb04d3f6cbd780d40",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_10.mdl",
+      "sha256": "717e6271606b9f2620ee0085a65700972d4d58f7895d6690774c683c92fe3d90",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_11.mdl",
+      "sha256": "f6f8eb420c15cc2715edc67cc903f86a5c30add8b6bd0be8f2d46fa44ecb6347",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_12.mdl",
+      "sha256": "02c6b992d48478807b07aa0ed10b1f8667eee55ad787e81b9b7bf6cbd768c25d",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_13.mdl",
+      "sha256": "02c6b992d48478807b07aa0ed10b1f8667eee55ad787e81b9b7bf6cbd768c25d",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_14.mdl",
+      "sha256": "0f7172b2556f3955369e3d63328d48f3b0d471dcb08a2a256ebf84e463f95019",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_15.mdl",
+      "sha256": "0f7172b2556f3955369e3d63328d48f3b0d471dcb08a2a256ebf84e463f95019",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_16.mdl",
+      "sha256": "74425461971805b0a951f195fe2e83c0711fb8d4b14f96a7f0854c2b4688de33",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_17.mdl",
+      "sha256": "74425461971805b0a951f195fe2e83c0711fb8d4b14f96a7f0854c2b4688de33",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_18.mdl",
+      "sha256": "dd95512e1b96b1825d253d495c79d5d09161de6a54f3b39539c267a14ed1f818",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_19.mdl",
+      "sha256": "dd95512e1b96b1825d253d495c79d5d09161de6a54f3b39539c267a14ed1f818",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_20.mdl",
+      "sha256": "96a5afba04f8873a5c812d1deee161cc4f73f415ce7a8b99d509bfa7d9ee9a4b",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_21.mdl",
+      "sha256": "36014b142b1cec03d881786d546883cb7ba83f217a866c3bb2b3884f0147f8f6",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_22.mdl",
+      "sha256": "afb652ff883f6f74d0061e0472e0369fbcc1a82f09c93d087e91cfb8f5d1fabb",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_23.mdl",
+      "sha256": "afb652ff883f6f74d0061e0472e0369fbcc1a82f09c93d087e91cfb8f5d1fabb",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_24.mdl",
+      "sha256": "6d561116c4c06181181a0fe74673d6e8ed08725a3db812f711e765f7271b8468",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_25.mdl",
+      "sha256": "2dd6a4d0250a645bfe917be998c22e194f89e0bbecc33f8044d17f8d16843008",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_26.mdl",
+      "sha256": "49dcfbc14acf98c77a1556b6b3fd1bab97e2031d456736ea6f827d39a46c6df0",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_27.mdl",
+      "sha256": "49dcfbc14acf98c77a1556b6b3fd1bab97e2031d456736ea6f827d39a46c6df0",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_28.mdl",
+      "sha256": "1705f583df43080841a95645bd748af2ea8ead1048b803ea34a99dc9355a9253",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_29.mdl",
+      "sha256": "1705f583df43080841a95645bd748af2ea8ead1048b803ea34a99dc9355a9253",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_30.mdl",
+      "sha256": "f537eab9c10258a991c59bce414a76f389a8dbd21959bbb7a5cb413419794aa5",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_31.mdl",
+      "sha256": "fa86c3b4bcc924074b9acb6a85bd9fd81cb8d8d0f99de514b2c1763415bef65b",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_32.mdl",
+      "sha256": "9be4f6098cb797b1060b161afc44de32e61839a243ec3f1e4a02428b8bf472a8",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_33.mdl",
+      "sha256": "e6f5b65f76f3645e21b2a87dfbcf1c55e711f126e5bdafa0127a1cfaa316901d",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_34.mdl",
+      "sha256": "4138e2f81505803e00b420f553d8e238c74fcf9ecbeba954df35d9197ee47601",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_35.mdl",
+      "sha256": "7d7148833ce042b6b856a1c48d20432ce48f34c62f90ab5dae4b374ebab69e68",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/art/art_36.mdl",
+      "sha256": "c280a4ac5d86cacede22bb762f2fda3afaf2bd02220d612693fafdeb69f6e79e",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/atrium/decor/atrium_banner.mdl",
+      "sha256": "9852cc888bed5bbace670ed6c30f666ad2675c10f1574473cd7d7448dd44a3f6",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/atrium/decor/atrium_carriage.mdl",
+      "sha256": "d3ce5f3a22d79198572db82139aced81e711521ebbe93964f35d408e71e97577",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/atrium/decor/atrium_lantern.mdl",
+      "sha256": "ccac7111289dc24edc8c36f293bdd55ff61459e1288d84fa39a60fa8415b0fe4",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/atrium/hero/atrium_archive_console.mdl",
+      "sha256": "1d4e2bf3bfe98880f239e391942287155f493a19ab791a91419450f2693a2612",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/atrium/hero/atrium_ration_counter.mdl",
+      "sha256": "db85a21cbffc13ce34e473afa2c14a74669d385411bc15cd064d73fe602b9f31",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/atrium/hero/atrium_ration_no.mdl",
+      "sha256": "1155fe0cd9bfcd68e55e0af1b098054cdb477063408282588caee42dc3edb779",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/atrium/hero/atrium_ration_yes.mdl",
+      "sha256": "916745f8814cce87b1f9e5384ca9fccc4c946a23286c7f985a56ee367dfaee86",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/atrium/hero/atrium_service_sign.mdl",
+      "sha256": "097c103e688dacef05121060d2956d6bb04ca94b70dc3018e4b4a61c53c7cff1",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/atrium/permit/atrium_permit.mdl",
+      "sha256": "8fe4826864ba8e75ec0aba2246e328f5454b681d62e164aef35030a16ccccd17",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_205ba46497d1c11fe63c.mdl",
+      "sha256": "98eebf3a204589dae461254a256607cc7055dc8df03ea2a3075d0422359108df",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_21a3f923598db3dd88ce.mdl",
+      "sha256": "11e02888aa26ccfcae0052b94c9033a38b4e92dabdccedafd840d9f404184748",
+      "embeddedTextures": 13,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_226fbbfce666e6986f6c.mdl",
+      "sha256": "b561d15649cab3cd0651cf1b7dcd107ebedbab5ed590e38be8f9b4341ef84e3d",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_56762649ef93a28e2dcf.mdl",
+      "sha256": "4b557df56600c48d20e94eb27704ac4339acb0636637f769fb6557667fa632a3",
+      "embeddedTextures": 10,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_6dd1510653078d22b972.mdl",
+      "sha256": "297f73f26234fdfde17d2627ff14ee4eac66b8a65e2b40cd81c8ae99a72a3d74",
+      "embeddedTextures": 13,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_73659920f49901e3362d.mdl",
+      "sha256": "49d195a7d051ea77e4ac94e35d156b7fef2afc9a8ce1f876088f0abe6477d59e",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_a5c232d49b52d7f4e62e.mdl",
+      "sha256": "1f5f358238bfd701148c81204ce64009ae1b54da1458d6b020183619c1e57895",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_af72c67fa1779f56e367.mdl",
+      "sha256": "287e535b6e3d3ab087c054517e09da42e036aa39ade295ece82b4d9208b30ecb",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_d297f1717d6d0f248e01.mdl",
+      "sha256": "b76924dba2702dab62fb09c4c5ea84565ff868e22ed862957c0cf374eae68a1e",
+      "embeddedTextures": 9,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/avatars/a_e255fe13788afb729641.mdl",
+      "sha256": "5b800c7dbc89f72e2e26d767d7c23f3b26be82d384523452714cc9732187d85f",
+      "embeddedTextures": 13,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/authority-kit/hive_r18_authority_entry.mdl",
+      "sha256": "ba2095090e91f44409cb9003c2dc76b03ca29e14843cafdf30895cb60c240c76",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/authority-kit/hive_r18_authority_plaza.mdl",
+      "sha256": "4626427389ac3df8975a1287a362ade70760e4aa1eed2b349cabad95c966036e",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/authority-kit/hive_r18_authority_registrar.mdl",
+      "sha256": "a0037ef527cce0b1d2caf833f517776e7400b95848f96fba3c82d620df932f55",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/cast/a_3960c1bb6eec088ec020.mdl",
+      "sha256": "3960c1bb6eec088ec02048ed2fd1add3a160835b5f54e2e57b56e5687168bdd0",
+      "embeddedTextures": 9,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/cast/a_672169c2f14a16993adb.mdl",
+      "sha256": "672169c2f14a16993adbd09b99618da2fa6b0b1f83ffc43029ecb5511e028d53",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+      "sha256": "78d1e75ba1552cd59a99fba8cd9cf1422f445d850d7320f48832df434bb14aa7",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/cast/a_a7defc0611ce007e6ec0.mdl",
+      "sha256": "a7defc0611ce007e6ec0e4d719d8c965a37043b010d743889433554e8f71728b",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/cast/a_a971bf7f7681c0d04648.mdl",
+      "sha256": "b0c427b18468ebacb4516cbd45ff9c177c0fa170c46cba07bbaebe6dfacad4b0",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/cast/a_e336f14d88c8d2fd7e5b.mdl",
+      "sha256": "e336f14d88c8d2fd7e5bd5e092be8a68e757726fe1de6bf8467ae5d382702295",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/cast/a_e36292c696c460d70da0.mdl",
+      "sha256": "e36292c696c460d70da0eb519f65fce83493e9b8b894081f54a6ad78661b8bdf",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/cast/a_eb9c2f2c779574e1917d.mdl",
+      "sha256": "eb9c2f2c779574e1917da7534d9c5b44255f23a2a22f2503ef563c31c556a33e",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/gallery/ph_commode.mdl",
+      "sha256": "836870579794677f5e48f490007c2355d8432a2e70921c804580595b70d95b61",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/gallery/ph_toolchest.mdl",
+      "sha256": "5814b61956b0e9e6067e91b0b39bae36ebfc06702840f651ef5864fe7ccb2cdb",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/hero/shift_hero_archive.mdl",
+      "sha256": "00459831e42cf92fa5e8c3881a2ecd9b43f4820ed9cb3be529c86a72b1a6ef2c",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/hero/shift_hero_clerk.mdl",
+      "sha256": "50ba1474c535f109c740b99406a9926d5faef3e4cc1e960d14cd22609f103560",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/hero/shift_hero_panel.mdl",
+      "sha256": "5cf26663fcac0129822db42588d6a7f7e582b4a829ca98eab0375a2dc993c473",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/hero/shift_hero_ration.mdl",
+      "sha256": "6fad1a2f85ed048d48e30b4ee565a65fb960ffbd028ea11f286b679c96bc7569",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/hero/shift_hero_registry.mdl",
+      "sha256": "38b85285bb81177a8254b45a104da2ab98550d8744779833d873fe0cd57114f8",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/hero/shift_hero_regulation.mdl",
+      "sha256": "b404aef2a1540ba4bcb5b9f93bf322ef731f7e5e44b3b0f9b1fdac6b50cea864",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/industrial/ph_barrel.mdl",
+      "sha256": "635298b279e676d3f94c2031ac5606434ecb4874d8e9b956f98b08ef943626d9",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/industrial/ph_cart.mdl",
+      "sha256": "d86eb1915c64cab495a6bba787d3d6f690a29012249cf004d484c1a7158d69a3",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/industrial/ph_saint.mdl",
+      "sha256": "c4975426ff7a9a9c68deb9200411ff199231617f9c77ebf394db39017de47c39",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/lore/hive_aquila_gantry.mdl",
+      "sha256": "6d561116c4c06181181a0fe74673d6e8ed08725a3db812f711e765f7271b8468",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/lore/hive_aquila_large.mdl",
+      "sha256": "2dd6a4d0250a645bfe917be998c22e194f89e0bbecc33f8044d17f8d16843008",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/lore/hive_banner.mdl",
+      "sha256": "3e0070c283ac8830b858568c1bb7cec5a921002b4fa15ac1a82f5ea0f7f861bb",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/lore/hive_cargo.mdl",
+      "sha256": "4965195d75e5412d34567567d29f6d0399cbcfae7da9c62e040d6695b8eb8561",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/lore/hive_decree.mdl",
+      "sha256": "d2e87530bcbee2d97fd43165f23659a4d9fef82fab2324243607653ebd8baf80",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/lore/hive_generator.mdl",
+      "sha256": "fd3ae0f5bc65780d1b2940c4063eac627f1179027675b9261f297862715da133",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/lore/hive_reliquary.mdl",
+      "sha256": "02c6b992d48478807b07aa0ed10b1f8667eee55ad787e81b9b7bf6cbd768c25d",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/panel/shift_panel_idle.mdl",
+      "sha256": "060324ff9104f3e5cce1a5677a5e68aa3da96b65f8a293ad9520257f6f654d7d",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/panel/shift_panel_matched.mdl",
+      "sha256": "8a43f721aa320893e4d8201cebc8695ea37e4a7025fd41c4cbaf9ab6b96ef1c4",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/panel/shift_panel_mismatch.mdl",
+      "sha256": "bc6915e717de3f066650bf5f72e35c1b7a31a8e532bad7395edf7ef1128c9e62",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ration/shift_ration_legal.mdl",
+      "sha256": "96824fa224033eaf18db052052d7850c5a332f55746dea6ad0094011348901a6",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ration/shift_ration_legal_paid.mdl",
+      "sha256": "df775a85307d2ab50e794150e25ec5ad6ab6e81acad4eeee0f1bc1e0eb90039e",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ration/shift_ration_wait.mdl",
+      "sha256": "9b3c1dd5e645d1e9ff70a95b55fcfd8c78b7db88e5150f6f9bd74b6874058711",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ration/shift_ration_witness.mdl",
+      "sha256": "5fb73ed6621ee25d4e8974de6926e973fef45a3e57fbefbf3a602c0f353dd09a",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ration/shift_ration_witness_paid.mdl",
+      "sha256": "933c112d479ef2d4ed0521f5d4bc2aa6eeab8d0d88a2df88670db2c7ddeb65ae",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ready-props/ph_cabinet.mdl",
+      "sha256": "7cf92816195fafb5c29cfbde2d407f816e789970a4c9e6ee1edb2351a6d5937a",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ready-props/ph_gate.mdl",
+      "sha256": "40c81e604b58ba0895de78c09283fca0f01d2354c6f55f6b5460ef867ce106ca",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ready-props/ph_hanging.mdl",
+      "sha256": "b6b409b6d52f3948a127a8cf7d820943a9df683e9823b02784e25a9ec74622c2",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ready-props/ph_pipe.mdl",
+      "sha256": "1f778925b3a12d9dc580238fd97ec4213276cd1cac96a881d1a09ed55f57c8aa",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ready-props/ph_sconce.mdl",
+      "sha256": "a72fdc482cb9e498c9fd4d99c5679f9e15a2af9d004a8960b4893a774e104fb1",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/ready-props/ph_valve.mdl",
+      "sha256": "b38801ad467d7bca917ac76e05727080d0844f4199cc4fe6307a659922c948ea",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/records-kit/hive_r19_records_approach.mdl",
+      "sha256": "1fa58c078423369b55931e9fedc02aadb4cb4e295d5e2c17722f19ccb4829708",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/records-kit/hive_r19_records_rackwall.mdl",
+      "sha256": "7ff4ac49c832482170a863ee8546009875c59a5b524e596e1d7c4d0c9315e2d8",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/records-kit/hive_r19_records_stair.mdl",
+      "sha256": "3fd4e9d8d8ffbf0c8bc88ae5459a9428b4ae20b07bc3da3d731e9f2a5facb8b5",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/service-kit/hive_r14_service_arch_spans.mdl",
+      "sha256": "e1613c991a82367dc8224a91088540b713c862d84db1efe2d501640427cce6c7",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/service-kit/hive_r14_service_signal_gantry.mdl",
+      "sha256": "d7cf6a80c149f0990a80b1c1297e5a8e007fbcb7e60cb5621a9badb96e894a5c",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/service-kit/hive_r14_service_wall_bays.mdl",
+      "sha256": "b92c3dfe9a4f0268c46477370cdeeada05878081a800db167007a9586da2f10c",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/weigh-kit/hive_weigh_counter.mdl",
+      "sha256": "e7356120b4e7500c66f4b264c9bfc8049c26bd4fa327d151b6349c88b7bdf583",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/weigh-kit/hive_weigh_east.mdl",
+      "sha256": "e6e00c18ca3c0175da9c5e76af41f9c0a4ac0455da19c0048abb941f3ebc8d2e",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/weigh-kit/hive_weigh_piers.mdl",
+      "sha256": "cefcc8a700ed3a718bd5b50d39dc92f9386b24fd7a86d113f4443fdc2ef064e4",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/weigh-kit/hive_weigh_rose.mdl",
+      "sha256": "d70d628c4f90d06fe7487f8d276996876775e6ce63a02ab66fd7c41dbce6763c",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/shift/weigh-kit/hive_weigh_west.mdl",
+      "sha256": "d9d706f306783467c9458ad80b169c917fdfb7f776e20ff0bb6758ae3dc26da8",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/cast/a_4bb20473db73c8ffc3a5.mdl",
+      "sha256": "4bb20473db73c8ffc3a59feff6344681aa00e548524e275406fd3f0fe900e2e4",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/cast/a_cb1f47ff3c575d4e71f6.mdl",
+      "sha256": "cb1f47ff3c575d4e71f6ccab7ecea37e45c04a5f12e52e189cf4db8e298103ad",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/cast/a_ed1a66066c4bbc0ae56d.mdl",
+      "sha256": "ed1a66066c4bbc0ae56d42066ef0675b81b1b204eaa820cab9baf424ae0e06b1",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/compound/hive_arrakis_r11_roof_main.mdl",
+      "sha256": "fe92b56a2b72feae97423ada1c9f32ea0b51133ae1a4f617be4bae5985701cb3",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/compound/hive_arrakis_r11_roof_secondary.mdl",
+      "sha256": "3ac24347a2719b2e5f179d1fba3862c04db19a1b8fcd9522f23483a928b25d02",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/compound/hive_arrakis_r11_wall_east_entry.mdl",
+      "sha256": "19b37e6efe76932953248de3e0ccdd304e96aa05df02c669c1fd8e4023e082dd",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/compound/hive_arrakis_r11_wall_west.mdl",
+      "sha256": "5874b61431b7380de1af1775c967039d7f393a2fb7262af50686e2a6191ebb89",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/hero/hive_basin_station.mdl",
+      "sha256": "a20ac364ba41ea0bd317a973ac34ae3eb46ed63667791fd8bf7c44ee8e0ab3fa",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/hero/hive_basin_waterrack.mdl",
+      "sha256": "3b2e429dd96a89ac6bf0881f874310b5730b26a42e67fcdf37d629b04392f3c9",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_community.mdl",
+      "sha256": "dddda21b25edecc8d1706dc1f0def83eb6be168ee1ea6646504a6852e3f3ef57",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_expedition.mdl",
+      "sha256": "ee602f482303aef32b22734919259f6b72281ce39b0ecfcc86ff535155631c8b",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_idle.mdl",
+      "sha256": "6a976c3c782b09699b1ba8ef9d541926fa8b1335045422cc304802d40d585a75",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_inspected.mdl",
+      "sha256": "5e281d6f50eb1ffb0e0c5796a7ce13a2d879eeb1a55832562cc10ddfc1e5d9c9",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_condenser_recovered.mdl",
+      "sha256": "93c03d207b2fcb64db0b1837c4155ea5ee54ad582ba4150ea63c1f1298007f75",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_direct_marker.mdl",
+      "sha256": "248fba6bbdb13ed674adad10d509146d8b9e93bb645d8145f0f90c33dd6e453f",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_shade_marker.mdl",
+      "sha256": "9a46fea9fa5b3731bf70b69eaa45d32134dd1608274eb8e124ba67af5ad42ec7",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_filled.mdl",
+      "sha256": "8af8410f1e77e9df89f51294903d86e7b01ee27399b41a2e68ad738209d11a48",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_open.mdl",
+      "sha256": "fbc50633ba8ddca4a7d4069b7e6ff30357bf0cb70cd729d260c695ee175ab0ae",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/r4-objects/hive_arrakis_r4_water_sealed.mdl",
+      "sha256": "f3f87e4012f4111f5b83d1e196c595ed5ecea9369229c8ea0e10d5f877e28373",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_00.mdl",
+      "sha256": "304721f7802f5cc1b2d74eebc7122ae3c4345613f5537cf1882520af7b20922a",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_01.mdl",
+      "sha256": "9733dafb88addb38d52aa989bdbd06a91c026895263d8f4d3974573971c35430",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_02.mdl",
+      "sha256": "307b667e68c0f39dd0b2efa965b614fcf63230cd0b3b58ef77074f0211d05310",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_03.mdl",
+      "sha256": "37363cf2be376c7c7ef54d939fcb2706d77980edaae02641d636499316394b10",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_04.mdl",
+      "sha256": "32e6004af2fe9a339f8f0b560492742648cda243ea55fe0a0f7539aac981df50",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_05.mdl",
+      "sha256": "232326c08f8fbf4504e9f8aca869db705f511fb587e1e3ee49406af0daf693b6",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_06.mdl",
+      "sha256": "40d7472a6e6b53ce92c878003a7d10b06de6b21a39a58b579dc79489cbb6abaa",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rear/hive_arrakis_r13_rear_geology_07.mdl",
+      "sha256": "bf608fbb42a774e9f99d82acd3af429bd908c5c94f1e9fbc739d471b48b20e17",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_00.mdl",
+      "sha256": "b8d3a36e05ff3988f5f9aa08ef47b6fa3425db9c9772e73a9835e2885dc19ca0",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_01.mdl",
+      "sha256": "8e97ca4ce1669a7a9c49e7cf981fab358f8eccba865ae8f7ae40669388b144e3",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_02.mdl",
+      "sha256": "ef2c496a767094daf51efdc0248a87cfbe310b31d9e5a8ba0e8dd027cca3d6c9",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_03.mdl",
+      "sha256": "d9aabe2748efcdbaed31966941a15651831645227cf50d41187b6e9edc90c5f9",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_04.mdl",
+      "sha256": "0ea743aa0cc556fe6236b7382574ea133fb9d0891a7bc9501b4a611670b4bcca",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/rocks/hive_arrakis_r7_rock_05.mdl",
+      "sha256": "cb5bc490931b6ece3e221cd4b22797d869b8f6958cba4fc98a9ea423bc674a95",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_east.mdl",
+      "sha256": "d21e6e9743e124bc4f303c1362ec502e93805ca72a57f9686deb73c6060fc19c",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/water-depot/hive_arrakis_r9_water_entry.mdl",
+      "sha256": "3a80632db279dab0cfb0b7b0753e0ed29cbbc7ab7a433fabe8b5e49c0bf47ec5",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/watershed/ar35_breather.mdl",
+      "sha256": "3761919f82f206d0ac9db357ecdb5bda0317815640f447d0b263579d84f59786",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/watershed/ar35_divide.mdl",
+      "sha256": "a49cacaa555c1086a9c95d462397ab72abdaf47d8dbc55e03fb37053ffc9fb95",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/watershed/ar35_east.mdl",
+      "sha256": "dd03c7c2b63522bbe8d7565d5955c8d5533f25ba23b48860a73ad9a165ca4a0a",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/watershed/ar35_erg_e.mdl",
+      "sha256": "e69a0d2a32a409a56417759e03c8619759160151f4e36cdc27f00549f8661ffc",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/watershed/ar35_erg_w.mdl",
+      "sha256": "ab2f870331a9b5e79da078aa894c006de90c3bd3dd1c9e167d45c90079f863a8",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/watershed/ar35_tithe.mdl",
+      "sha256": "722f8299d6baa4f7574564525833d33bd17fd21217cb7065531144cccae47991",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/watershed/ar35_weir.mdl",
+      "sha256": "da944e9a58ad080182fcafda50b9821f08d91718fd9e3ed0283c82052d3f8d29",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/watershed/ar35_west.mdl",
+      "sha256": "fc07f6864854fd2bf088ac0a22d65f488396c42eb845dc5cd9e83bb5df71f85a",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/worm/arrakis_worm_body.mdl",
+      "sha256": "60cfc1604d5ada5b414bf2e67646c74ed573951b3975e4347a7227bacaa4802b",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/arrakis/basin/worm/arrakis_worm_head.mdl",
+      "sha256": "861f3661ca07d0550bf91f1a56729e5f293fb3ad7eb67d31bb8d7e617549403d",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_compromise0.mdl",
+      "sha256": "cd13f95a6b9e117c493eb82f8a9cbf841649bf26ba1342b68048201542b578d5",
+      "embeddedTextures": 9,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_compromise1.mdl",
+      "sha256": "7e3ac273771650514607834002f7916350c8dcb4883dd8169f25e3725baec665",
+      "embeddedTextures": 9,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_hab1.mdl",
+      "sha256": "1abaf0a49cd033ab0deb6ad2d014bade11ca9421fcadeed7683eb06a464ca925",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_hab2.mdl",
+      "sha256": "c4276b4379133f7c3340546c4fa2d1fe8447c417baeda5cbd46a9efe35b666a4",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_hab3.mdl",
+      "sha256": "646a60de61f74d713ab90ce2fffa47486fae6451a79ab237bcda5047fb2d520e",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_hab4.mdl",
+      "sha256": "d2af8fe4fd8331fc659c8d15b52d172991f23582eedd21131ab9b0cf0d76e12d",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_hab5.mdl",
+      "sha256": "9ddeca8a2fe6d21ae2e060757fce3ff05c5d0e4b82c2a1b1f9989bde721f70b3",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_hab6.mdl",
+      "sha256": "a68b99e75273c5cafc6b426d8df758f9c5f9461373200ac41d155c35887b1a71",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_hab7.mdl",
+      "sha256": "e2843b3511b89345a4e395e671eff52f290e970da08aa7d1308dac569733ef80",
+      "embeddedTextures": 7,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_hab8.mdl",
+      "sha256": "e1b27141ad09e515d9dbde0b71c688f92608f648d10a1977b43400c4e06bd756",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_optics1.mdl",
+      "sha256": "0921926292a671024d4263d87fb57d792b3dd8e55806cee5db4514b4b0d615bf",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_optics2.mdl",
+      "sha256": "d3318b8aefc28055d362c411b3788dd1c2338362743cfcfeec60f85862a237a8",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_optics3.mdl",
+      "sha256": "289f5f763fc3f5f7c4c4e8d6497368d0baf63feada61c7b7e40b4487c62b3c44",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_optics4.mdl",
+      "sha256": "b4e9b282990505dd4bfa5c83707a727b654dbddd09193ccd0e8cc45ee2612766",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_optics5.mdl",
+      "sha256": "7e46ee96f2f12aaa0d673de89a38e817c78b927adf66e237b9fa3acab949967d",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_optics6.mdl",
+      "sha256": "ce2054d069875d04d929866ccea5d0976f4fb0eb473ce4b107b5605390360cf8",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_order0.mdl",
+      "sha256": "54895396a688a63c91c31022e01a6ea2b914791dba727f7e1d42d59115816b39",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_order1.mdl",
+      "sha256": "d539c1297c13e86645d17abddc7ce5bdc17d0714bc86efe0c26a672965ef44ae",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_residents0.mdl",
+      "sha256": "77e0dc67e625331fc5f86b5644d51d4aaa40d33cf0a4bca3cd5c9524e9d4b6a1",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/district/r36_residents1.mdl",
+      "sha256": "75b2685c70b3bba0d1d720f86ddbac3159f90f41ddf59c17090273931b8cd51a",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/hero/hive_epilogue_notice_compromise.mdl",
+      "sha256": "ee131dc27995565fdf5212979e01746ebd0b678289882b3335fe0602b5933061",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/hero/hive_epilogue_notice_order.mdl",
+      "sha256": "acf97c3c009120a3d5faab78cea26ab8cbe30af2b7fa480b0278773cc69625b6",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/hero/hive_epilogue_notice_residents.mdl",
+      "sha256": "a555e68178179000df0d557eb17225f91389e3872efe6de84a902ac80beef2bb",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/r37b/a_30f45d1702c14a561976.mdl",
+      "sha256": "30f45d1702c14a561976e85a1d7dd50500cc82eb2be4604879b2f65f19512838",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/r37b/a_9cd1cb548d4f016be588.mdl",
+      "sha256": "9cd1cb548d4f016be588771ad479468cdbc6c3d39246d453110bd47ae90f833b",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/epilogue/r37b/a_dca6e704e84bcab29a12.mdl",
+      "sha256": "dca6e704e84bcab29a1238e1555c9a14582eac5c40824cc8871287066c73e430",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/r41/a_bcb00817ad5b60b3e5ee.mdl",
+      "sha256": "bcb00817ad5b60b3e5eede120644ee372a34910ddbadebf95a37cb868e786091",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/cast/a_296213445ffb004b9f9a.mdl",
+      "sha256": "296213445ffb004b9f9a3319bee24f5a39b4ff03c33ac448b366e6373db6a130",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/cast/a_5cb51c5ec820f25c8ae6.mdl",
+      "sha256": "5cb51c5ec820f25c8ae69ba5501c713e6ed6b5d249c304f2df162084b99d35ec",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+      "sha256": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+      "embeddedTextures": 10,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/cast/a_b0d3739efb36fc6d20ef.mdl",
+      "sha256": "b0d3739efb36fc6d20efc9b743ea3dca55c0bf295af61db6d5dde1aa0ae09e37",
+      "embeddedTextures": 3,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/cast/a_ed296f38ceb4fb63feec.mdl",
+      "sha256": "ed296f38ceb4fb63feec95193a31c7595eb36267ee7c771980936e79b71bdb31",
+      "embeddedTextures": 2,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/hero/hive_tithe_eastbox.mdl",
+      "sha256": "255c0d90a9a876b6d103176b9f69a0bea561b01b602a9b54c415e352ac2d8099",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/hero/hive_tithe_ledger.mdl",
+      "sha256": "7857c1604a81ecca8392967d0bfb33839f99252f65aa7f05bf8aff13816be738",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/hero/hive_tithe_westbox.mdl",
+      "sha256": "9352665ec91edd23eab60f58d1a703a5a2581ec2040de0a15257e66a41ebf31a",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_negotiated.mdl",
+      "sha256": "43d7d42f74185a2a9c5cd99fa63a7866e77a1410cb4923554a9b056078621a64",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_pending.mdl",
+      "sha256": "475ae666b6480ad3d92a8c87d8b1dc9d55f2c9c69046380c09062e51490cd74c",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_redistribute.mdl",
+      "sha256": "fc596ef8b48fdaab6df15e842c2dd4dc1ff869b7f6857eced490aa7c7e99b1f8",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_ledger_report.mdl",
+      "sha256": "a93e7821bc41771f820a77ffa962b902a51d68824e7e4b8afb9a670b37f92473",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_idle.mdl",
+      "sha256": "a1574507bbe793f9b65af49fcaf7a16ba34ef2bcb46ef922d972c1c3b5c8d042",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_negotiated.mdl",
+      "sha256": "20b74338a8862b98a8f8bf07760373bf1143f248f0ba850425ec4dd7a1f4747a",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_reading.mdl",
+      "sha256": "64f48727306e59475e16cb4dbc31a2373bb6a6c05293da59418c9e70a293582b",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_recorded.mdl",
+      "sha256": "941bedcda1c33fd47aca738e3438974874a02e1ae6231fb29fd3a87f5ea973a4",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_redistribute.mdl",
+      "sha256": "9d60071de2abed9ba695b684c2c138463e473901de757c1040ae6ec2cdba047b",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_report.mdl",
+      "sha256": "3cb5ec73d05c9d840221a1de069d2b48a50c35e2fe2b69c2fd49fb97305affa9",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/tithe/r7-visuals/hive_tithe_r7_scale_zeroed.mdl",
+      "sha256": "b808706bdee1dafd3f9939219a6f5e7849cf5ce19220f87bd508c6b2dbc97590",
+      "embeddedTextures": 23,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/hero/hive_verdict_council.mdl",
+      "sha256": "87955ee1cf771ece13c75123291be7097a555e4d77a9112bbc59c9a63a9eec81",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/hero/hive_verdict_docket.mdl",
+      "sha256": "7fe83be21258d7f6ee27471794d6c5623c20800bcf0605f7447b6f1d2d4644b4",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/hero/hive_verdict_stock.mdl",
+      "sha256": "72c411abcb249b4db1e4bbf65a46bfef5705bbe26c707e22393fd72a749c4d49",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/tribunal/r39_east.mdl",
+      "sha256": "ea6d6f4dd795d2387323745b2b37b0673d5ad4ac54e5389413f649637379d0c1",
+      "embeddedTextures": 10,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/tribunal/r39_inlay.mdl",
+      "sha256": "28b9ef7fed95f4bb4fdc123425784a6b9b513f2f02d28eb6d71859389964dbfe",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/tribunal/r39_nave.mdl",
+      "sha256": "20ae60e292d477009f7defbcaafd9e3d646fca3cfd952268f5ea790b7f18ea27",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/tribunal/r39_rear.mdl",
+      "sha256": "72ae1166f06908e67e4195d96949be6fc00efbaa86543da9c2d7a19078aa0851",
+      "embeddedTextures": 11,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/tribunal/r39_seal_compromise.mdl",
+      "sha256": "89b329fdca6d367d2a593da214dfaac464bfa8e50c6b793dc3431444e4800460",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/tribunal/r39_seal_order.mdl",
+      "sha256": "b0cf48779275d1cd34fae1dbe9eecf7c2d648bc1bdde3ccec924c10dbdf95a1b",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/tribunal/r39_seal_pending.mdl",
+      "sha256": "4adb37c7ce2fc9a57f51d74c9d079d9e95e3efe4d04bdc726e25e79958f6adfd",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/tribunal/r39_seal_residents.mdl",
+      "sha256": "8539a270e267e3a1203c707889290f1b071123bd8bde427f9b8d4c5ffbd66ab9",
+      "embeddedTextures": 1,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/verdict/tribunal/r39_west.mdl",
+      "sha256": "0c704118c1e4848aeb9517d6940ed56180749fa8daf5b8ce574f0373f7956b11",
+      "embeddedTextures": 9,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/hero/hive_vox_diagnostic.mdl",
+      "sha256": "31860dc3af13d8a270a05f5b230d4b693cd805dae7e385ca1674bbc05756bc76",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/hero/hive_vox_distribution.mdl",
+      "sha256": "149e863339e4ccac3f3fa529bcc346434867a4fecb8d573c69e7eff9981c3570",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/hero/hive_vox_filter.mdl",
+      "sha256": "3fd7d5c30a8bc81d1480a87f2929de4dd73e76a830e117c0800aca75f2ab1cf6",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/hero/hive_vox_relay.mdl",
+      "sha256": "4433cfda032a2247ec26e04e0f182f02e86699dce702e4fdbaf9868108c60ce1",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/hero/hive_vox_reserve.mdl",
+      "sha256": "fab354a01a7781f6a9d467405d3c4988bbe44ea90ae55249e99e936438ddfd90",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/r33-machine/vox_r33_arch.mdl",
+      "sha256": "14fbac8a025cf75eecd6ff3bf43ca0850e57a4d003759247026d8f61c5c5cc46",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/r33-machine/vox_r33_rear.mdl",
+      "sha256": "838b535c47316b11dbd5142893fd19f26c3fb2cd1a41ad68021a4d353b670243",
+      "embeddedTextures": 4,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/r33-machine/vox_r33_relay.mdl",
+      "sha256": "9b43edccbbbd711ee587d99458bbe19a347e272b1720fe381d0cc9bdb3fc3264",
+      "embeddedTextures": 5,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/r33-machine/vox_r33_stack_l.mdl",
+      "sha256": "f22742499ee1d3313471cb42d4935bc711f7a49c12d2e4ff677675e532b81d63",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/r33-machine/vox_r33_stack_r.mdl",
+      "sha256": "7b3aecdecc784b815af243cd92a53a864e77284e4291fa3716af706bb3612cfe",
+      "embeddedTextures": 8,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/r33-machine/vox_r33_wall.mdl",
+      "sha256": "16662f4d500a0ab3ece0a106882711b1caf6c1b3b186d9219d1e57780d4d68fc",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    },
+    {
+      "asset": "xash/worlds/hive/vox/r33-machine/vox_r33_wall_upper.mdl",
+      "sha256": "c9fcf6ab6fa8aeccd05ff68d2f20f34c3c0825538273725513ba82f892352d90",
+      "embeddedTextures": 6,
+      "allPaletteBytesInMDL": true
+    }
+  ],
+  "mapEntityLumps": [
+    {
+      "map": "xash/atrium/hive_atrium_vii.bsp",
+      "entityLumpSha256": "6ea22193e99a4a9c81e4ab7db4600146538641763fe0aa9ac31faf9a531e65ab",
+      "externalMapTextureOrSkyEntityReferences": []
+    },
+    {
+      "map": "xash/worlds/hive/epilogue/hive_epilogue.bsp",
+      "entityLumpSha256": "5833ac999e1fe4c3df02fac138d8e8aa01688282e812bf4f97a41637dd121b25",
+      "externalMapTextureOrSkyEntityReferences": []
+    },
+    {
+      "map": "xash/worlds/hive/vox/hive_vox.bsp",
+      "entityLumpSha256": "818cb8f070c16fefa65a7d5395a3ba541c32562365f48d8db9d1df741feae1b8",
+      "externalMapTextureOrSkyEntityReferences": []
+    },
+    {
+      "map": "xash/worlds/hive/verdict/hive_verdict.bsp",
+      "entityLumpSha256": "69287dfdd9e7466bb6a41286c675bd4a240e3c1de9af496ba155df1499a52c18",
+      "externalMapTextureOrSkyEntityReferences": []
+    },
+    {
+      "map": "xash/worlds/hive/tithe/hive_tithe.bsp",
+      "entityLumpSha256": "a9a251e43c2e886dfcc8671b5428d626fcedc0d78c0a35ab04304fac427ca851",
+      "externalMapTextureOrSkyEntityReferences": []
+    }
+  ],
+  "extrasPk3Sha256": "2460323748d68a51f0888f1fe37262063e86f5910ae9d75180b57c071b605089",
+  "extrasEntries": 123,
+  "extrasMaterialSkyPathAndTextMatches": [],
+  "scope": "independent native file structure and source-path audit, final actual screenshots/shader/lighting necessary"
+}

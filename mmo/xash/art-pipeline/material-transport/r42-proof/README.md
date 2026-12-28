@@ -1,0 +1,5 @@
+# R42 verified material mount lifecycle
+
+The runtime closes the per-page verified compressed pack cache only after required texture and optional sky mount/hash checks; failure settles all started batch work and closes safely. Exact packed source/decoded textures/native FS paths unchanged. Pinned exact map BSP SHA+palette allows omission of never-named Atrium map texture bases for Arrival/Tithe/Vox/Verdict/Epilogue only. Unknown/modified/malformed maps, debug/other routes, and absent verified transport use original full list. No shader/model/physics/story changes, no bandwidth/RSS/GC/crash-cause guarantee.
+
+Offline test against exact checked distribution: `R42_TEST_DIST=<checked candidate> R42_BASE_DIST=<exact V80 parent> node mmo/xash/art-pipeline/material-transport/test_r42_lifecycle.mjs`. Tests use the exact bundled fflate and verify every original member plus corruption/failure/concurrent close; standalone test mock copies not real native FS. Exact actual screenshots/receipts and raw gameplay are retained privately, not source.

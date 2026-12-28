@@ -1,0 +1,149 @@
+{
+  "scope": "R41a Sigma only, V3 Raven excluded by actual art rejection; no AAA or full native bone ground truth claim",
+  "parentCommit": "3375caa376b81ab0a225af8b53c83f5d2ebd440d",
+  "parentTree": "ce7b1242314de87beb013da303cd936c3cda5f88",
+  "exactTestStage": {
+    "physicalFiles": 478,
+    "physicalBytes": 247580224,
+    "manifest": "772a930da7b2cbc47c6eb7f3fdcf1bdb2e46bca64906c4b4928abf30acd2abef",
+    "shiftManifest": "f4fc94bf467ca411ffbd7a0fcb266b1cab12a1e4dbf595d47b5537d7273fc8ba",
+    "nested": 305,
+    "logical": 173,
+    "parent": "b13042d48e37f199867eade1d8f030a45b9913eca3897d90ac65f302d5e71c8e",
+    "unchangedPhysical": 473,
+    "changedFromParent": [
+      "hive-build-manifest.json",
+      "shift-lab-manifest.json",
+      "xash/runtime/hive.js"
+    ],
+    "added": [
+      "xash/worlds/hive/r41/a_bcb00817ad5b60b3e5ee.mdl",
+      "xash/worlds/hive/r41/manifest.json"
+    ],
+    "runtime": "8e5756ee51adacbdc717fb580fc5e97f8cb4217ad6afd7b34f5e071934de0198",
+    "castManifest": "9d468cb738d9516960703ab19bff169792f208ac891e0405fb55ba4585b4becf",
+    "patch": "f80cced6efffdc6633f23d02a84dba6f0ab6814c82daff063b1b4fe1d3834f35",
+    "deltaBytes": 1471645,
+    "scope": "Offline exact V79, actual/visual gate pending"
+  },
+  "actualFreshSplit": {
+    "archiveSHA": "5a73401e3f6bd41d27d1c98d8d05a5d3820870a0e919876d5a1156bb99860d73",
+    "splitReason": "Unchanged Shift crossing observer silent; ordinary exact four-event own-profile resume. First strict assumed three-event observer rejection; no state writes. Tithe status literal and exact missing observer fixture recovered. No game stage changes.",
+    "shiftEvents": 7,
+    "titheEvents": 10,
+    "lateActions": [
+      "open-vox",
+      "diagnose-vox",
+      "take-module",
+      "take-filter",
+      "repair-vox",
+      "check-signal",
+      "vox-calibrate",
+      "vox-truth",
+      "vox-depart",
+      "review-records",
+      "hear-prefect",
+      "hear-residents",
+      "check-stock",
+      "verdict-compromise",
+      "verdict-depart",
+      "visit-epilogue",
+      "epilogue-reaction",
+      "finish"
+    ],
+    "lateHTTP": 216,
+    "requiredHTTP": 54,
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "finalRawExact": true,
+    "protectedNamedKeysExact": true,
+    "oldRavenExact": true,
+    "oldGenericReportAndUpperTechExact": true,
+    "zeroR41FetchInVerdict": true,
+    "sigmaActualMotionProxy": {
+      "actualCommands": 459,
+      "actualBrowserFrames": 954,
+      "nativeSamples": 151,
+      "nativeAllSubmitted": true,
+      "nativeAnchorDepartureM": 0,
+      "staleActualCommands": 1,
+      "exactCommandContact": {
+        "all": {
+          "samples": 678,
+          "windows": 50,
+          "p95_mm": 0.06746504764149053,
+          "max_mm": 0.11330922919162134
+        },
+        "complete": {
+          "samples": 640,
+          "windows": 48,
+          "p95_mm": 0.06783346854636335,
+          "max_mm": 0.11330922919162134
+        },
+        "turnComplete": {
+          "samples": 140,
+          "windows": 20,
+          "p95_mm": 0.0754937081787072,
+          "max_mm": 0.11330922919162134
+        },
+        "leftCensored": {
+          "samples": 38,
+          "windows": 2,
+          "p95_mm": 0.05067434370405874,
+          "max_mm": 0.052057204362367125
+        }
+      },
+      "nativeYawBlendProxy": {
+        "all": {
+          "samples": 1453,
+          "windows": 54,
+          "p95_mm": 4.343700595359194,
+          "max_mm": 12.156896437650934
+        },
+        "complete": {
+          "samples": 1341,
+          "windows": 52,
+          "p95_mm": 4.360091115565854,
+          "max_mm": 12.156896437650934
+        },
+        "turnComplete": {
+          "samples": 251,
+          "windows": 20,
+          "p95_mm": 9.581512346161862,
+          "max_mm": 12.156896437650934
+        },
+        "leftCensored": {
+          "samples": 112,
+          "windows": 2,
+          "p95_mm": 0.05147441452176249,
+          "max_mm": 0.052057204362367125
+        }
+      },
+      "scope": "Actual JS submitted actor phase/positions and real browser frame times, exact MDL foot joints and reconstructed 48ms native yaw interpolation. No native per-bone ground truth. Left-censored first contact separate."
+    }
+  },
+  "actualLegacySplit": {
+    "archiveSHA": "bbdfa127ad0a4ae437be556303d3579c330d2e3bcc741cc88dfd40b0be9b355c",
+    "prefixEvents": 14,
+    "actualRemainingActions": [
+      "hear-residents",
+      "check-stock",
+      "verdict-residents",
+      "verdict-depart",
+      "visit-epilogue",
+      "epilogue-reaction",
+      "finish"
+    ],
+    "totalEvents": 21,
+    "prefixRawExact": true,
+    "finalRawExact": true,
+    "protectedNamedKeysExact": true,
+    "lateHTTP": 162,
+    "requiredHTTP": 43,
+    "zeroR41Fetch": true,
+    "errors": [],
+    "external": [],
+    "sockets": 0
+  }
+}

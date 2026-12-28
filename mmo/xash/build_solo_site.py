@@ -187,6 +187,9 @@ if args.include_campaign_worlds:
     from epilogue_r37b_package import verified_epilogue_r37b_files
     for source,name in verified_epilogue_r37b_files(XASH/'.build/chapters/epilogue/r37b-late',XASH/'.build/chapters/epilogue/hive_epilogue.bsp'):
         put(source,'xash/worlds/hive/epilogue/r37b/'+name)
+    from r41_roles_package import verified_r41_files
+    for source,name in verified_r41_files(XASH/'.build/chapters/r41-roles',XASH/'.build/chapters/vox/hive_vox.bsp',XASH/'.build/chapters/verdict/hive_verdict.bsp'):
+        put(source,'xash/worlds/hive/r41/'+name)
     arr=XASH/'.build/arrakis-textured'
     put(XASH/'art-pipeline/arrakis-r13/arrakis_basin.bsp','xash/worlds/arrakis/basin/arrakis_basin.bsp')
     for f in sorted((arr/'materials').iterdir()):

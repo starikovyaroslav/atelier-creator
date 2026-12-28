@@ -1,0 +1,95 @@
+{
+  "sigma": {
+    "sourceSHA": "9cd1cb548d4f016be588771ad479468cdbc6c3d39246d453110bd47ae90f833b",
+    "candidateSHA": "bcb00817ad5b60b3e5eede120644ee372a34910ddbadebf95a37cb868e786091",
+    "bytes": 1451876,
+    "unchangedOutOfMaskBytes": 529104,
+    "controlledBytes": 922772,
+    "actualDifferentBytes": 920537,
+    "mesh": [
+      {
+        "material": "m105_tools",
+        "changedNativeVertices": 0,
+        "normals": 0,
+        "maxSharedNormalDivergenceDeg": 0,
+        "maxNormalChangeDeg": 0,
+        "vertexDeltaMaxMM": 0.0
+      },
+      {
+        "material": "m105_body",
+        "changedNativeVertices": 19,
+        "normals": 22,
+        "maxSharedNormalDivergenceDeg": 8.537736462515939e-07,
+        "maxNormalChangeDeg": 21.65302097791368,
+        "vertexDeltaMaxMM": 10.814324021339417
+      },
+      {
+        "material": "m105_head",
+        "changedNativeVertices": 0,
+        "normals": 0,
+        "maxSharedNormalDivergenceDeg": 0,
+        "maxNormalChangeDeg": 0,
+        "vertexDeltaMaxMM": 0.0
+      },
+      {
+        "material": "m105_helmet",
+        "changedNativeVertices": 75,
+        "normals": 67,
+        "maxSharedNormalDivergenceDeg": 5.269769836672253,
+        "maxNormalChangeDeg": 7.04208957353783,
+        "vertexDeltaMaxMM": 10.999798774719238
+      }
+    ],
+    "textures": [
+      {
+        "name": "m105_tools",
+        "flags": 0,
+        "size": [
+          512,
+          512
+        ],
+        "meanAbsoluteRGB": 0.9634259541829427,
+        "p95RGB": 4.0,
+        "maximumRGB": 81.0,
+        "changedPixelCount": 261827
+      },
+      {
+        "name": "m105_body",
+        "flags": 0,
+        "size": [
+          512,
+          512
+        ],
+        "meanAbsoluteRGB": 0.586388905843099,
+        "p95RGB": 3.0,
+        "maximumRGB": 44.0,
+        "changedPixelCount": 261813
+      },
+      {
+        "name": "m105_head",
+        "flags": 0,
+        "size": [
+          512,
+          512
+        ],
+        "meanAbsoluteRGB": 0.8369852701822916,
+        "p95RGB": 3.0,
+        "maximumRGB": 71.0,
+        "changedPixelCount": 261876
+      },
+      {
+        "name": "m105_helmet",
+        "flags": 0,
+        "size": [
+          512,
+          256
+        ],
+        "meanAbsoluteRGB": 0.12810770670572916,
+        "p95RGB": 1.0,
+        "maximumRGB": 20.0,
+        "changedPixelCount": 130951
+      }
+    ],
+    "allNativeRigAnimationWeightCommandAndHeaderBytesExact": true
+  }
+}

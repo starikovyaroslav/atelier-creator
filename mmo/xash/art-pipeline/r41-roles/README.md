@@ -1,0 +1,7 @@
+# R41a — Vox technician Sigma (not Raven)
+
+Original Blender costume materials and support-safe relief over the exact existing MIT Rocketbox R37B2 weighted Construction Male 06 anonymous asset. Source `source/sigma.blend`, provenance and licence included. Original armature, skin weights, 17 native clips, UV command strips, native contacts, placement/anchor and narrative are unchanged. Raven V3 was rejected in actual gameplay; no Raven resources/role override are included. Old Verdict cast and exact late-cast module remain V79.
+
+Rebuild: `python3 mmo/xash/build_r41_roles.py --base-dist <exact verified V79>` using Blender 4.3.2 and Python NumPy/Pillow. Existing R37B2 donor kit is expected at sibling source path. See source hashes and native proof JSON. No generated model binaries or distribution in Git. Native manifest is a source-side expectation, not unverified runtime content. Actual silhouette and motion separately checked.
+
+Proof: set `R41_TEST_DIST` to an exact checked test distribution and run `node tools/runtime-gates.mjs`. Pose gate uses the existing decoded Studio v10 weighting and Blender BVH; run from the isolated rebuild root (tools, work, native, proof) using Blender Python with SciPy/Numpy after `tools/rebuild.sh`. Actual proof summaries deliberately exclude raw game save contents, profiles, screenshots and game binaries; complete actual archive is retained separately. R41a is Sigma-only because the Raven V3 actual helmet obscured his face; original Raven restored without changes.

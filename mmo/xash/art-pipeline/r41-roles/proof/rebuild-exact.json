@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "sigmaNative": "bcb00817ad5b60b3e5eede120644ee372a34910ddbadebf95a37cb868e786091",
+  "manifest": "9d468cb738d9516960703ab19bff169792f208ac891e0405fb55ba4585b4becf",
+  "allOutputBytesExact": true,
+  "oldRavenV79Exact": true,
+  "oldLateCastV79Exact": true
+}

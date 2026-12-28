@@ -1,3 +1,4 @@
+import {prepareVoxR44,voxR44Layout,voxR44Presentation,voxR44Dialogue} from './vox-r44-team.mjs';
 import {prepareR41} from './r41-character-art.mjs';
 import {prepareLate37} from './late-cast-r37.mjs';
 import {canonicalStoryCode,normalizeStoryBindings,storyBindingLegend,keyLabel} from './story-bindings.mjs';
@@ -11,7 +12,7 @@ import {NativeHiveChapter} from './hive-native-chapter.mjs';
 import {syncVoxR33Light} from './vox-r33-machine-kit.mjs';
 import {prepareDistrict36} from './epilogue-r36.mjs';
 import {prepareTribunal39} from './verdict-tribunal-r39.mjs';
-import {VoxR40Session,voxR40Action,voxR40Goal,voxR40Presentation,mountVoxR40Console,mountVoxR40Archive} from './vox-r40-console.mjs';
+import {VoxR40Session,voxR40Action,voxR40Goal,voxR40Presentation,voxR40Evidence,mountVoxR40Console,mountVoxR40Archive} from './vox-r40-console.mjs';
 import {actorRoster} from './zone-contract.mjs';
 import {actorAnimation} from './arrival-ambient.mjs';
 import {chapterActor} from './hive-chapter-ambient.mjs';
@@ -23,7 +24,7 @@ import {NATIVE_HIVE_LAYOUTS,nativeChapterUrl} from './hive-chapter-launch.mjs';
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
 const fmt=n=>Number(n).toFixed(3);
 export async function createHiveChapterRuntime(engine,canvas,layout,save,storage=localStorage,{onLoaded=()=>{},domain=null,chapterUrl=nativeChapterUrl,menuUrl='/xash/?atrium=1&story=1'}={}){
- const prefs=nativeStorySettings(engine),activeBindings=normalizeStoryBindings(prefs.settings.bindings);const body=document.body;body.classList.add('arrival-story');let ready=false,menu=null,modal=null,lockedBefore=false,chapter,voxSession=null;
+ const prefs=nativeStorySettings(engine),activeBindings=normalizeStoryBindings(prefs.settings.bindings);const body=document.body;body.classList.add('arrival-story');let ready=false,menu=null,modal=null,lockedBefore=false,chapter,voxSession=null,voxTeam=null;
  const hud=el('aside','arrival-hud'),zone=el('div','arrival-zone',HIVE_CHAPTER_INDEX[layout.zoneId].title.toUpperCase()),goal=el('div','arrival-goal'),saved=el('small','arrival-save','Сохранено');
  hud.append(zone,goal,saved);
  const reticle=el('span','fps-reticle'),prompt=el('span','fps-use'),capture=el('button','fps-capture','Кликните для управления'),controls=el('div','arrival-control-hint','WASD · движение   E · действие   I · журнал   V · камера   Esc · меню');
@@ -56,10 +57,10 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  function show(kind,h,p){menu=kind;release();chapter.pause(kind!=='interaction');layer.hidden=false;heading.textContent=h;paragraph.textContent=p;choices.replaceChildren();feedback.textContent='';close.hidden=false;layer.classList.toggle('arrival-journal',kind==='journal');layer.classList.remove('vox-workbench');update();}
  function dismiss(){if(menu==='transition')return;if(modal){chapter.close();return;}menu=null;chapter.pause(false);layer.hidden=true;update();capture.focus();}
  close.addEventListener('click',dismiss);
- chapter=new NativeHiveChapter(layout,save,{storage,...(domain?{domain}:{}),...(layout.zoneId==='vox'?{presentation:voxR40Presentation}:{}),emit:packet=>{
+ chapter=new NativeHiveChapter(layout.zoneId==='vox'?voxR44Layout(layout):layout,save,{storage,...(domain?{domain}:{}),...(layout.zoneId==='vox'?{presentation:s=>[...voxR40Presentation(s),...voxR44Presentation(s,voxTeam?.snapshot())]}:{}),emit:packet=>{
   if(packet.type==='chapter-modal'){
    voxSession?.close();voxSession=null;modal=packet.target;
-   if(modal){const d=chapterDialogue(layout.zoneId,modal,chapter.state);show('interaction',d.title,d.text);
+   if(modal){const team=layout.zoneId==='vox'&&packet.presentation?voxR44Dialogue(chapter.state,modal):null;const d=team??chapterDialogue(layout.zoneId,modal,chapter.state);const text=team&&modal==='report'?team.text+' '+voxR40Evidence(chapter.state).join(' '): d.text;show('interaction',d.title,text);
     const instrument=layout.zoneId==='vox'&&packet.options.find(a=>voxR40Action(a.id)?.target===modal);
     if(layout.zoneId==='vox'&&packet.presentation&&mountVoxR40Archive(choices,modal,chapter.state)){layer.classList.add('vox-workbench');close.focus();}
     else if(instrument){
@@ -91,6 +92,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  function pause(){show('pause','Пауза','Наряд и решения сохраняются после каждого действия.');button('Продолжить',dismiss);button('Журнал',journal);choices.append(prefs.panel(),prefs.fullscreen());button('Главное меню',()=>location.assign(menuUrl));close.focus();}
  const rawRoster=actorRoster(layout),roster=layout.zoneId!=='epilogue'?rawRoster:rawRoster.map(a=>a[5]==='resident-b'&&chapter.state.decisions.verdict==='order'?Object.freeze(['guard',...a.slice(1)]):a),models=new Map(),fs=engine.em.FS,dir='/rodir/valve/models/hive';fs.mkdirTree(dir);
  const role41=await prepareR41(layout.zoneId,roster);const r41=role41?role41(fs,command):null;
+ const role44=await prepareVoxR44(layout.zoneId,roster,chapter.state);voxTeam=role44?role44(fs,command):null;
  const isLate37=layout.zoneId==='verdict'||layout.zoneId==='epilogue';
  const late37=isLate37?(await prepareLate37(layout.zoneId,roster,chapter.state))(fs,models,command):null;
  if(!late37){
@@ -105,7 +107,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
  onLoaded();const start=performance.now(),clocks=new Map();let last=0;
  function draw(now,view=null){
   const s=(now-start)/1000;command('hive_begin');district36?.draw(command);tribunal39?.draw(command,chapter.state.decisions.verdict);
-  for(const [slot,[style,x,y,z,yaw,id]] of roster.entries()){if(r41?.(slot,now,chapter.motion.current(),modal===id,!!menu&&menu!=='interaction'))continue;if(late37?.(slot,now,chapter.motion.current(),modal===id,!!menu&&menu!=='interaction'))continue;const a=chapterActor(layout.zoneId,id,[x,y,z,yaw],s,{talking:modal===id,player:chapter.motion.current()});const clock=actorAnimation(id,a,s,clocks.get(id));clocks.set(id,clock);command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence,fmt(clock.phase),fmt(clock.rate)].join(' '));}
+  for(const [slot,[style,x,y,z,yaw,id]] of roster.entries()){if(r41?.(slot,now,chapter.motion.current(),modal===id,!!menu&&menu!=='interaction'))continue;if(voxTeam?.submit(slot,now,chapter.state,chapter.motion.current(),modal==='tech-east'||modal==='tech-west',!!menu&&menu!=='interaction'))continue;if(late37?.(slot,now,chapter.motion.current(),modal===id,!!menu&&menu!=='interaction'))continue;const a=chapterActor(layout.zoneId,id,[x,y,z,yaw],s,{talking:modal===id,player:chapter.motion.current()});const clock=actorAnimation(id,a,s,clocks.get(id));clocks.set(id,clock);command('hive_actor '+[slot,models.get(style),fmt(a.x*36),fmt(-a.z*36),fmt(a.y*36),fmt(a.yaw*180/Math.PI-180),a.sequence,fmt(clock.phase),fmt(clock.rate)].join(' '));}
   if(view){command('hive_camera '+view.map(fmt).join(' '));command('hive_commit');}else command('hive_native_commit');
   body.dataset.chapterActors=String(roster.length);
  }
@@ -129,7 +131,7 @@ export async function createHiveChapterRuntime(engine,canvas,layout,save,storage
   draw(performance.now());caption.remove();skip.remove();body.classList.remove('arrival-intro-active');
  }else body.dataset.chapterIntro='resume';
  document.addEventListener('pointerlockchange',()=>{const locked=document.pointerLockElement===canvas;command('hive_arrival_look '+(locked&&!menu&&!modal?'1':'0'));if(lockedBefore&&!locked&&!menu&&!modal)pause();lockedBefore=locked;update();});
- document.addEventListener('visibilitychange',()=>{if(document.hidden){late37?.freeze?.();r41?.freeze?.();}if(document.hidden)release();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){late37?.freeze?.();r41?.freeze?.();voxTeam?.freeze();}if(document.hidden)release();});
  release();ready=true;prefs.camera.resume();body.dataset.chapterHistory=String(save.history.length);body.dataset.chapterReady='true';command('hive_arrival_look 0');update();requestAnimationFrame(tick);if(chapter.state.finished){show('transition','История завершена','Личное дело сохранено.');close.hidden=true;button('Главное меню',()=>location.assign(domain?menuUrl:'/'));}
  return {onEngineLine(line){if(chapter.observe(line))update();},handleKey(e){if(!ready||e.type!=='keydown'||e.repeat)return false;if(modal&&layer.classList.contains('vox-workbench')&&e.code==='Tab'){const moved=cycleMenuFocus(panel,e.shiftKey);if(moved)document.activeElement?.scrollIntoView?.({block:'nearest',inline:'nearest'});return moved;}if((modal||menu)&&e.target?.closest?.('button,input,select,textarea,summary,a')&&['Space','Enter','Tab','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.code))return false;const code=canonicalStoryCode(e.code,activeBindings),keys=[...MOVE_KEYS,'KeyE'];if(code==='Escape'){if(menu||modal)dismiss();else pause();return true;}if(menu||modal){if(code==='Tab')return cycleMenuFocus(panel,e.shiftKey);if(code==='KeyI'&&menu==='journal'){dismiss();return true;}if(e.target instanceof HTMLElement&&e.target.closest('button,input,select'))return false;return keys.includes(code);}if(code==='KeyI'||code==='KeyJ'){journal();return true;}if(code==='KeyV'){prefs.camera.toggle();return true;}if(document.pointerLockElement!==canvas)return keys.includes(code)&&!(e.target===capture&&code==='Space');if(code==='KeyE'){const r=chapter.request();if(r)command('hive_native_trace '+[r.token,...r.coordinates.map(fmt)].join(' '));return true;}return false;}};
 }

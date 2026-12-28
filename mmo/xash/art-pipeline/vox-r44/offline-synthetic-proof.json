@@ -1,0 +1,720 @@
+{
+  "source": {
+    "manifestSHA": "3fbd1a563db8da85fb3d779d8fd459e62f26cb66afa2d0df849422163b5559cb",
+    "assetSHA": "9cd1cb548d4f016be588771ad479468cdbc6c3d39246d453110bd47ae90f833b",
+    "layoutSHA": "1b76be268e8d444c46bd525322214846cbea4025f9b1e8889fd7a63446d8fd97"
+  },
+  "controller": {
+    "fault-60": {
+      "frames": 784,
+      "metres": 14.999999999999934,
+      "maxStep": 0.05519999999999925
+    },
+    "fault-125": {
+      "frames": 377,
+      "metres": 15.000000000000002,
+      "maxStep": 0.11500000000000021
+    },
+    "fault-137": {
+      "frames": 344,
+      "metres": 14.999999999999993,
+      "maxStep": 0.1260399999999997
+    },
+    "transition-60-rest": {
+      "changeAt": 1,
+      "verifiedAt": 84,
+      "frames": 1584,
+      "metres": 6.0000000000000036
+    },
+    "transition-60-launch": {
+      "changeAt": 13,
+      "verifiedAt": 84,
+      "frames": 1584,
+      "metres": 6.0000000000000036
+    },
+    "transition-60-walk": {
+      "changeAt": 24,
+      "verifiedAt": 84,
+      "frames": 1584,
+      "metres": 6.0000000000000036
+    },
+    "transition-60-brake": {
+      "changeAt": 74,
+      "verifiedAt": 84,
+      "frames": 1584,
+      "metres": 6.0000000000000036
+    },
+    "transition-60-landing": {
+      "changeAt": 84,
+      "verifiedAt": 85,
+      "frames": 1584,
+      "metres": 6.0000000000000036
+    },
+    "transition-60-quarter": {
+      "changeAt": 97,
+      "verifiedAt": 414,
+      "frames": 1584,
+      "metres": 11.999999999999966
+    },
+    "transition-60-yield-turn": {
+      "changeAt": 132,
+      "verifiedAt": 415,
+      "frames": 1584,
+      "metres": 11.999999999999966
+    },
+    "transition-125-rest": {
+      "changeAt": 1,
+      "verifiedAt": 43,
+      "frames": 761,
+      "metres": 6.000000000000006
+    },
+    "transition-125-launch": {
+      "changeAt": 7,
+      "verifiedAt": 43,
+      "frames": 761,
+      "metres": 6.000000000000006
+    },
+    "transition-125-walk": {
+      "changeAt": 13,
+      "verifiedAt": 43,
+      "frames": 761,
+      "metres": 6.000000000000006
+    },
+    "transition-125-brake": {
+      "changeAt": 38,
+      "verifiedAt": 43,
+      "frames": 761,
+      "metres": 6.000000000000006
+    },
+    "transition-125-landing": {
+      "changeAt": 43,
+      "verifiedAt": 44,
+      "frames": 761,
+      "metres": 6.000000000000006
+    },
+    "transition-125-quarter": {
+      "changeAt": 49,
+      "verifiedAt": 205,
+      "frames": 761,
+      "metres": 12.000000000000004
+    },
+    "transition-125-yield-turn": {
+      "changeAt": 66,
+      "verifiedAt": 206,
+      "frames": 761,
+      "metres": 12.000000000000004
+    },
+    "yield": {
+      "nearAt": 13,
+      "releaseAt": 58,
+      "yieldFrames": 36,
+      "metres": 9.000000000000005
+    }
+  },
+  "presentation": {
+    "bridgeProof": [
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 1
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 2
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 3
+      },
+      {
+        "target": "tech-east",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 4
+      },
+      {
+        "target": "tech-east",
+        "clear": false,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 4
+      },
+      {
+        "target": "tech-east",
+        "clear": true,
+        "moveBeforeTrace": true,
+        "writes": 0,
+        "name": "compromise",
+        "k": 4
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 4
+      },
+      {
+        "target": "tech-west",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 5
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 5
+      },
+      {
+        "target": "tech-west",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 6
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 6
+      },
+      {
+        "target": "report",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "compromise",
+        "k": 6
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 1
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 2
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 3
+      },
+      {
+        "target": "tech-east",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 4
+      },
+      {
+        "target": "tech-east",
+        "clear": false,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 4
+      },
+      {
+        "target": "tech-east",
+        "clear": true,
+        "moveBeforeTrace": true,
+        "writes": 0,
+        "name": "order",
+        "k": 4
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 4
+      },
+      {
+        "target": "tech-west",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 5
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 5
+      },
+      {
+        "target": "tech-west",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 6
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 6
+      },
+      {
+        "target": "report",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "order",
+        "k": 6
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 1
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 2
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 3
+      },
+      {
+        "target": "tech-east",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 4
+      },
+      {
+        "target": "tech-east",
+        "clear": false,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 4
+      },
+      {
+        "target": "tech-east",
+        "clear": true,
+        "moveBeforeTrace": true,
+        "writes": 0,
+        "name": "residents",
+        "k": 4
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 4
+      },
+      {
+        "target": "tech-west",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 5
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 5
+      },
+      {
+        "target": "tech-west",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 6
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 6
+      },
+      {
+        "target": "report",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "residents",
+        "k": 6
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 6
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 7
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 8
+      },
+      {
+        "target": "tech-east",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 9
+      },
+      {
+        "target": "tech-east",
+        "clear": false,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 9
+      },
+      {
+        "target": "tech-east",
+        "clear": true,
+        "moveBeforeTrace": true,
+        "writes": 0,
+        "name": "legacy",
+        "k": 9
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 9
+      },
+      {
+        "target": "tech-west",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 10
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 10
+      },
+      {
+        "target": "tech-west",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 11
+      },
+      {
+        "target": "sigma",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 11
+      },
+      {
+        "target": "report",
+        "clear": true,
+        "moveBeforeTrace": false,
+        "writes": 0,
+        "name": "legacy",
+        "k": 11
+      }
+    ],
+    "replays": [
+      {
+        "name": "compromise",
+        "sourceSHA": "33774be345a52faa378cb5e30ca0de9d1030d3b554e9bbc000cbe6bea44c8103",
+        "events": 16,
+        "voxPhases": [
+          {
+            "k": 0,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 1,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 2,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 3,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 4,
+            "phase": "await",
+            "canonicalX": -9,
+            "actualChoice": null
+          },
+          {
+            "k": 5,
+            "phase": "verified",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 6,
+            "phase": "verified",
+            "canonicalX": -12,
+            "actualChoice": "truth"
+          }
+        ],
+        "finalVerdict": "compromise",
+        "finalVox": "truth"
+      },
+      {
+        "name": "order",
+        "sourceSHA": "6fbc901592ac4d26197db2d3d95077a9647b55a5d60d467d73e16d601fc8f750",
+        "events": 16,
+        "voxPhases": [
+          {
+            "k": 0,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 1,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 2,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 3,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 4,
+            "phase": "await",
+            "canonicalX": -9,
+            "actualChoice": null
+          },
+          {
+            "k": 5,
+            "phase": "verified",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 6,
+            "phase": "verified",
+            "canonicalX": -12,
+            "actualChoice": "official"
+          }
+        ],
+        "finalVerdict": "order",
+        "finalVox": "official"
+      },
+      {
+        "name": "residents",
+        "sourceSHA": "98b30017dbc6cac5e7ae659878384185d71ee953b8fa6df64c69b5a2f17f32cb",
+        "events": 16,
+        "voxPhases": [
+          {
+            "k": 0,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 1,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 2,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 3,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 4,
+            "phase": "await",
+            "canonicalX": -9,
+            "actualChoice": null
+          },
+          {
+            "k": 5,
+            "phase": "verified",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 6,
+            "phase": "verified",
+            "canonicalX": -12,
+            "actualChoice": "truth"
+          }
+        ],
+        "finalVerdict": "residents",
+        "finalVox": "truth"
+      },
+      {
+        "name": "legacy",
+        "sourceSHA": "5fe5f0061c6b9540456bf02ceecf53d181b1fa55b2dccd358bdbd19103633df1",
+        "events": 21,
+        "voxPhases": [
+          {
+            "k": 5,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 6,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 7,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 8,
+            "phase": "fault",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 9,
+            "phase": "await",
+            "canonicalX": -9,
+            "actualChoice": null
+          },
+          {
+            "k": 10,
+            "phase": "verified",
+            "canonicalX": -12,
+            "actualChoice": null
+          },
+          {
+            "k": 11,
+            "phase": "verified",
+            "canonicalX": -12,
+            "actualChoice": "truth"
+          }
+        ],
+        "finalVerdict": "residents",
+        "finalVox": "truth"
+      }
+    ],
+    "localProbeRows": 4
+  },
+  "tests": [
+    "phase and fail-closed invalid state",
+    "fault rounds, no snap, bounded complete legs, original profile",
+    "all fault phase transitions settle east and verified return west, no teleport",
+    "same-deck yield and below-deck no phantom yield, resume",
+    "canonical reload positions, modal focus/return, pauses and stale/hidden same pose",
+    "presentation gate only actual settled appropriate phase, report/Sigma text no actions",
+    "exact resource pin/slot/fetch holdouts",
+    "four synthetic offline histories and all original choice targets, exact prefix state/presentation native bridge simulation, no writes"
+  ],
+  "passed": 8
+}

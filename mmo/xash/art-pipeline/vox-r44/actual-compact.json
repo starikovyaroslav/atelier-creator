@@ -1,0 +1,209 @@
+{
+  "scope": "R44 actual ordinary native pre-choice art and one complete genuine legacy truth/compromise route; alternatives offline only; not rendered-bone ground truth or AAA claim",
+  "parentSource": "de45aeef48eb82829ec9ff167ed12c3ca4673f6b",
+  "parentTree": "e98b3b366218b7c139570859c80c9c7c359532b3",
+  "checkedCandidate": {
+    "physicalFiles": 478,
+    "physicalBytes": 247605352,
+    "manifest": "d04eb8cf0e992a76b927670b078420a43abae494e01d94374bbf39dda6cde988",
+    "shiftManifest": "0d29e68775d73ac1ca999d0e8b59d9e36dddd10a3822a3be612204d791de735d",
+    "nested": 305,
+    "logical": 173,
+    "parent": "55f85de8ce3762989064fa2fff5a95b2ef07c2c187ec5e9f412a448e3e568055",
+    "unchangedPhysical": 475,
+    "changedFromParent": [
+      "hive-build-manifest.json",
+      "shift-lab-manifest.json",
+      "xash/runtime/hive.js"
+    ],
+    "runtime": "a26566738229856b4244892bd205c59e61782e590b7f896779f74bee52f84521",
+    "deltaBytes": 16694
+  },
+  "originalWorker": {
+    "uri": "xash/worlds/hive/epilogue/r37b/a_9cd1cb548d4f016be588.mdl",
+    "sha256": "9cd1cb548d4f016be588771ad479468cdbc6c3d39246d453110bd47ae90f833b",
+    "bytes": 1451876,
+    "manifestSha256": "3fbd1a563db8da85fb3d779d8fd459e62f26cb66afa2d0df849422163b5559cb",
+    "source": "mmo/xash/art-pipeline/r37b-late-motion/source/tithe-worker.blend, source/worker-provenance.json, source/ROCKETBOX-MIT.md; unchanged existing R37B2 authorized model"
+  },
+  "baselineArt": {
+    "camera": [
+      -377.09,
+      513.22,
+      144.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "actualRole": "a_226fbbfce666e6986f6c.mdl",
+    "exactReceipts": 7,
+    "rawSaveUnchanged": true
+  },
+  "candidateArt": {
+    "camera": [
+      -380.31,
+      516.81,
+      144.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "actualRole": "tech slot3 source-pinned a_9cd1cb548d4f016be588",
+    "exactReceipts": 9,
+    "actualSubmittedSamples": 627,
+    "preChoiceInteractionNoWrites": true,
+    "preRepairStationERejected": true,
+    "originalSigmaDialogueExact": true,
+    "rawSaveUnchanged": true
+  },
+  "actualLegacy": {
+    "historyCount": 23,
+    "newEvents": [
+      "open-vox",
+      "diagnose-vox",
+      "take-module",
+      "take-filter",
+      "repair-vox",
+      "check-signal",
+      "vox-calibrate",
+      "vox-truth",
+      "vox-depart",
+      "review-records",
+      "hear-prefect",
+      "hear-residents",
+      "check-stock",
+      "verdict-compromise",
+      "verdict-depart",
+      "visit-epilogue",
+      "epilogue-reaction",
+      "finish"
+    ],
+    "actualCommittedEntireSaveMatchesPureDomain": true,
+    "otherFiveKeysExact": true,
+    "repairNativeLights": true,
+    "actualStationSamples": [
+      {
+        "x": -9,
+        "y": 3,
+        "z": -17,
+        "seq": 0,
+        "phaseState": "await",
+        "settled": true,
+        "id": "tech-east"
+      },
+      {
+        "x": -12,
+        "y": 3,
+        "z": -17,
+        "seq": 0,
+        "phaseState": "verified",
+        "settled": true,
+        "id": "tech-west"
+      }
+    ],
+    "actualSubmittedSamples": 1876,
+    "actualPhaseGroups": [
+      {
+        "navigationOrdinal": 3,
+        "phase": "fault",
+        "samples": 895,
+        "settledSamples": 0,
+        "range": [
+          -12,
+          -9
+        ]
+      },
+      {
+        "navigationOrdinal": 3,
+        "phase": "await",
+        "samples": 144,
+        "settledSamples": 10,
+        "range": [
+          -12,
+          -9
+        ]
+      },
+      {
+        "navigationOrdinal": 4,
+        "phase": "await",
+        "samples": 294,
+        "settledSamples": 263,
+        "range": [
+          -9,
+          -9
+        ]
+      },
+      {
+        "navigationOrdinal": 4,
+        "phase": "verified",
+        "samples": 543,
+        "settledSamples": 449,
+        "range": [
+          -12,
+          -9
+        ]
+      }
+    ],
+    "readOnlySigmaEastWestReportNoWrites": true,
+    "wrongResetCancelArchiveNativeR40": true,
+    "fixedViewport": [
+      720,
+      480
+    ],
+    "actualResourceReceipts": 63,
+    "http200": 304,
+    "receiptError": "Initial root page body read after navigation (observer-only, exact raw failure preserved; no game error). Separate completed-state actual root response and normal reload resolved gate. Earlier unchanged V81 baseline target crash cause unknown; no stability claim.",
+    "observedFullFinalSaveSha256": "61ec6055e4ec78978bd365ee18674121e2215f837be0d08616686e5597e1a230"
+  },
+  "completedNormalRestore": {
+    "actualRootResponse": {
+      "file": "index.html",
+      "phase": "root-response-before-navigation",
+      "bytes": 4290,
+      "sha256": "acae72e9a5d76d759c044a9de2fa497f1d98d57061e12ce250786f3961200857"
+    },
+    "actualResourceReceipts": 11,
+    "sameSixKeysByteExact": true,
+    "history": 23,
+    "actualUIComplete": true,
+    "noChoices": true,
+    "browserExitCode": 0
+  },
+  "offline": {
+    "syntheticTestGroups": 8,
+    "simulatedNativeTraceRows": 48,
+    "legacyAndShiftAllThreeVerdictsBothVoxChoices": true,
+    "nativeLaneExact": true,
+    "nativeContactExact": true,
+    "nativeContactScope": "independent source submitted sole proxy, not actual per-bone ground truth",
+    "nativeContactMM": {
+      "24": {
+        "p95": 13.135057961960475,
+        "max": 24.051130145194755
+      },
+      "60": {
+        "p95": 11.828256241175929,
+        "max": 21.37086892324894
+      },
+      "125": {
+        "p95": 11.714243211625258,
+        "max": 19.192101148506506
+      },
+      "137": {
+        "p95": 14.200288522716908,
+        "max": 25.055932063732094
+      }
+    }
+  },
+  "evidenceSHA256": {
+    "offlineOriginal": "9597478b30b0220a96b4a3f2b30dfb0c62633b24198cae9055aa0e1cbb4a80cc",
+    "originalBaselineHold": "0e24ff6dfd4f9a603e7fbe6b65a359a1dd009c873b7c57dbd8d0f133e4318a2e",
+    "fixed720Baseline": "1331bbba531d6222d4781d691955c8ad78572f10c5e59056ca15bbaf1e24fffd",
+    "artBaseline": "baf1d68cdff4cb5ca785fc626a2ac69d7a804cb1f5ed215a7805d52a507ec15c",
+    "artCandidate": "085eb4d55ce73afb5acf0b1b07d8663b5d2d794c4cbb0b2fe4741940910c7aac",
+    "actualFullRouteOriginalObserverError": "76ee69e49a63f8395cc96bfc6b479f232d0ff176c3520b7f9e61cfd77849e539",
+    "completedReload": "9af94bf767e4f07e7ee0ca857ae29421da5f264734806bef1ebf9a0d06a0dd95"
+  }
+}

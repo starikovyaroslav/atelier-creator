@@ -592,3 +592,38 @@ body:has(.shift-r14-dialog.shift-r14-workbench[open]) .arrival-hud{visibility:hi
  .shift-r14-dialog.shift-journal-open .shift-map-panel svg{height:clamp(160px,35vh,260px)}
  .shift-r14-dialog.shift-journal-open>.shift-journal-progress{font-size:11px}
 }
+
+/* R40 — only the trace-authorized Vox physical console modal. */
+.vox-workbench{align-items:center;padding:clamp(8px,2vw,24px);background:linear-gradient(180deg,#0b101438 0%,#0b1014c4 100%)}
+.vox-workbench .arrival-dialog{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:7px;min-width:0;width:min(790px,100%);max-height:calc(100dvh - 20px);padding:clamp(10px,1.5vw,19px);overflow:hidden;background:#101719f2;border:1px solid #807050;border-top:3px solid #b89a5f;box-shadow:0 12px 45px #000b}
+.vox-workbench .arrival-dialog-title{font-size:clamp(17px,2.4vw,23px);line-height:1.15;margin:0;color:#e5c692}
+.vox-workbench .arrival-dialog-text{font-size:clamp(12px,1.5vw,14px);line-height:1.4;margin:0;color:#c5cbc3}
+.vox-workbench .arrival-choices{display:block;min-width:0;min-height:0;max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-color:#826e48 #182022;scrollbar-gutter:stable;padding-right:3px}
+.vox-workbench .arrival-feedback{font-size:13px;margin:0;color:#f2bc8e}.vox-workbench .arrival-feedback:empty{display:none}
+.vox-workbench .arrival-close{justify-self:end;min-height:34px;margin:0;padding:5px 15px}
+.vox-r40-frame{display:grid;gap:7px;min-width:0;padding:8px;background:#1a2224;border:1px solid #526061;box-shadow:inset 0 0 0 3px #111719;color:#e4dcc8}
+.vox-r40-crown{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px;padding:5px 8px;border-bottom:1px solid #6f5e40;background:repeating-linear-gradient(135deg,#242d2d 0 12px,#252f2e 12px 24px)}
+.vox-r40-kicker,.vox-r40-mode,.vox-r40-section-label,.vox-r40-reading-label{font-size:11px;font-weight:700;letter-spacing:.08em;color:#d4be8b}
+.vox-r40-mode{padding:3px 6px;border:1px solid #79866c;color:#b9d1ba;background:#1e312b;font-size:10px}
+.vox-r40-title{font-size:19px;line-height:1.2;color:#e7cca0;margin:0}.vox-r40-subtitle{font-size:13px;line-height:1.4;margin:0;color:#c7cdc3}
+.vox-r40-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-items:stretch}
+.vox-r40-card,.vox-r40-packet{display:flex;flex-direction:column;gap:5px;min-width:0;background:#111b20;border:1px solid #665b43;padding:7px;box-shadow:inset 0 0 0 2px #20292a}
+.vox-r40-card.vox-r40-done{border-color:#6e9a80;background:#162c25}
+.vox-r40-reading{display:grid;gap:4px;min-width:0;flex:1}
+.vox-r40-reading-value{font:700 clamp(14px,1.8vw,20px)/1.15 ui-monospace,Consolas,monospace;color:#d3d9bb;overflow-wrap:anywhere}
+.vox-r40-detail{font-size:12px;line-height:1.3;color:#b8c2b9;overflow-wrap:anywhere}
+.vox-r40-gauge{display:block;height:8px;overflow:hidden;border:1px solid #415d58;background:repeating-linear-gradient(90deg,#0b181a 0 11%,#293c3c 11% 12.5%)}
+.vox-r40-gauge i{display:block;height:100%;background:repeating-linear-gradient(90deg,#7ba99a 0 11%,#557a6c 11% 12.5%)}
+.vox-r40-switches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0}
+.vox-r40-key.arrival-option{font-size:13px;line-height:1.3;padding:7px 9px;min-height:38px;white-space:normal;overflow-wrap:anywhere;cursor:pointer;background:linear-gradient(#303c3d,#253031);border:1px solid #81704d;border-bottom:3px solid #53432b;text-align:left}
+.vox-r40-key[aria-pressed=true]{border-color:#86b6a1;background:linear-gradient(#3a554b,#2a4039);color:#e2f1e4}
+.vox-r40-key.vox-r40-primary{background:linear-gradient(#776341,#51442b);border-color:#bca16b;color:#fff0d3}
+.vox-r40-key:disabled{opacity:.45;cursor:default}.vox-r40-key:focus-visible{outline:2px solid #ffdc8a;outline-offset:1px}
+.vox-r40-status{margin:0;padding:7px 9px;border-left:3px solid #ad9161;background:#202922;font-size:13px;line-height:1.35;color:#e5dbc6;min-height:36px}
+.vox-r40-footer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.vox-r40-archive-line{padding:8px;margin:0;border-left:3px solid #709a82;background:#192a25;font-size:14px;line-height:1.4;color:#d4e5d8}
+@media(max-width:600px){.vox-r40-grid{grid-template-columns:1fr}.vox-r40-card{display:grid;grid-template-columns:1fr 1fr;align-items:start}.vox-r40-switches{gap:4px}.vox-r40-key.arrival-option{font-size:12px;padding:6px}.vox-workbench .arrival-dialog{max-height:calc(100dvh - 12px)}}
+@media(max-height:520px){.vox-workbench .arrival-dialog{padding:8px;gap:4px}.vox-r40-frame{gap:5px;padding:6px}.vox-r40-title{font-size:16px}.vox-r40-subtitle,.vox-r40-status{font-size:12px}.vox-r40-card{padding:5px}.vox-r40-detail{font-size:11px}.vox-workbench .arrival-close{min-height:30px}}
+
+/* R40 V2: isolate the workbench crown from the page-wide header rule. */
+.vox-r40-frame>.vox-r40-crown{position:static;inset:auto;z-index:auto;pointer-events:auto}

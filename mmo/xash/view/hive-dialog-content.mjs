@@ -1,6 +1,7 @@
 // Authored presentation, independent of campaign state mutations; wrong
 // observations remain inside the same trace-authorized dialogue.
 import {r34ChapterDialogue} from './shift-campaign-narrative.mjs';
+import {voxR40Evidence} from './vox-r40-console.mjs';
 const texts={
  tithe:{
   mara:['Мара · старшая кладовщица','«Десятину требуют к концу смены, а ведомость не сходится. Проверь обе партии. Если печать поставить сейчас, недостачу спишут на моих людей».'],
@@ -12,11 +13,11 @@ const texts={
  },
  vox:{
   sigma:['Сигма · техник','«Голоса в статике — это люди, не помехи. Линия питания просела. Нужны диагноз, резерв и контрольный ответ с верхнего яруса».'],
-  diagnostic:['Диагностический пульт','Вольтметр 18 В вместо 24 В · стабилизатор не отвечает · вокс-магистраль исправна. Журнал отмечает разомкнутую цепь питания.'],
+  diagnostic:['Диагностический пульт','Пульт узла позволяет отдельно снять показания трёх линий. Найдите причину неисправности.'],
   reserve:['Шкаф резерва','Пломбированный блок 24 В, место под резервный модуль. Изъятие фиксируется в журнале узла.'],
   'filter-rack':['Стеллаж фильтров','Защитный фильтр для воздуха машинного зала. Можно взять, но он не заменит рабочий модуль питания.'],
-  distribution:['Распределитель','Доступ к силовой секции открыт. Сначала питание, затем стабилизация, только потом запуск вокс-связи.'],
-  relay:['Верхний ретранслятор','Индикатор контрольной линии светится. Код ответного пакета: VII-24; местный протокол ожидает VII-24.'],
+  distribution:['Распределитель','Доступ открыт после диагноза и получения модуля. Проверьте операции на пульте, затем сохраните ремонт.'],
+  relay:['Верхний ретранслятор','Контрольная линия готова. Считайте входящий пакет и установите совпадающий ответ.'],
   report:['Дежурный префект','«Сведения о неисправности обязательны. Показания людей о задержке ремонтных работ — на твоё усмотрение».'],
   'freight-lift':['Служебный выход','Пакет отчёта передан. Зал распределения ждёт окончательного разбора.']
  },
@@ -36,15 +37,18 @@ const texts={
 };
 const decisions={legal:'Проверенная печать',witness:'Свидетельство Иво',report:'Официальная недостача',bargain:'Исправленная ведомость',mercy:'Провизия жителям',official:'Официальный доклад',truth:'Доклад с показаниями',order:'Ведомственный порядок',compromise:'Прозрачный компромисс',residents:'Контроль жителей'};
 export function chapterDialogue(zone,id,state){
- const shifted=r34ChapterDialogue(zone,id,state);if(shifted)return shifted;
+ const shifted=r34ChapterDialogue(zone,id,state);const evidence=(zone==='vox'&&id==='report'||zone==='verdict'&&id==='docket')?voxR40Evidence(state):[];const suffix=evidence.length?' Сохранённые показания узла: '+evidence.join(' '):'';if(shifted)return suffix?{...shifted,text:shifted.text+suffix}:shifted;
  const [title,text]=texts[zone]?.[id]??[id,'Запись личного дела.'];
- if(zone==='verdict'&&id==='docket')return{title,text:text+' '+Object.values(state.decisions).map(d=>decisions[d]??d).join(' · ')+'.'};
+ if(zone==='vox'&&id==='diagnostic'&&state.used?.['diagnose-vox'])return{title,text:state.used['repair-vox']?'Диагноз записан. Узел восстановлен; выполненные показания доступны для повторного чтения.':'Диагноз записан. Следующий этап — восстановление линии.'};
+ if(zone==='vox'&&id==='distribution'&&state.used?.['repair-vox'])return{title,text:'Ремонт закреплён в наряде. Сохранённое состояние узла доступно для повторного чтения.'};
+ if(zone==='vox'&&id==='relay'&&state.used?.['check-signal'])return{title,text:'Контрольный ответ подтверждён и внесён в наряд.'};
+ if(zone==='verdict'&&id==='docket')return{title,text:text+' '+Object.values(state.decisions).map(d=>decisions[d]??d).join(' · ')+'.'+suffix};
  if(zone==='epilogue'){
   const result={order:'Распределение снова контролирует ведомство. Пайки выдают по прежней очереди; часть жителей ушла.',compromise:'Ведомость открыта обеим сторонам. Две подписи на каждой выдаче; спорные строки видны всем.',residents:'Теперь сами жители распределяют свободный запас. Ведомство отстранилось; на квартале появились новые обязанности.'}[state.decisions.verdict];
   if(id==='square'&&result)return{title,text:result};
   if(id==='ivo'&&result)return{title,text:'«'+{order:'Здесь за каждую строку по-прежнему отвечает ведомство.',compromise:'Погляди-ка. Теперь мы с тобой видим те же строки, что и чиновник.',residents:'За свободный запас отвечаем мы сами. Придётся смотреть соседям в глаза, когда будем делить.'}[state.decisions.verdict]+'»'};
  }
- return{title,text};
+ return{title,text:text+suffix};
 }
 export const CHAPTER_CHALLENGES=Object.freeze({
  'tithe-weigh':[{ask:'Как доказать двойную запись, не повредив пломбу?',options:['Сопоставить вес А-17 с накладной','Вскрыть обе партии','Уничтожить ведомость'],correct:0}],
@@ -54,8 +58,5 @@ export const CHAPTER_CHALLENGES=Object.freeze({
  'verdict-inventory':[{ask:'Какой резерв ещё не выдан?',options:['120','34','86'],correct:1}],
  'inspect-west':[{ask:'Что записано на партии А-17?',options:['Провизия, пломба цела','Фильтры, пломба сломана','Резерв питания'],correct:0}],
  'inspect-east':[{ask:'Какой факт подтверждён маркировкой?',options:['Вчерашняя партия','Фильтры, сегодняшняя дата','Провизия с повреждённой пломбой'],correct:1}],
- 'diagnose-vox':[{ask:'Где первичный сбой?',options:['Антенна','Журнал учёта','Цепь питания'],correct:2}],
- 'repair-vox':[{ask:'Первый шаг?',options:['Запустить вокс','Подать питание','Поменять фильтр'],correct:1},{ask:'После питания?',options:['Проверить стабилизацию','Передать доклад','Отключить узел'],correct:0},{ask:'Стабилизация подтверждена. Дальше?',options:['Разомкнуть цепь','Снять модуль','Запустить вокс-связь'],correct:2}],
- 'check-signal':[{ask:'Какой контрольный ответ соответствует локальному коду?',options:['VII-24','VII-17','VI-24'],correct:0}],
  'check-stock':[{ask:'Сколько свободных пайков после резервирования?',options:['86','34','120'],correct:1}]
 });

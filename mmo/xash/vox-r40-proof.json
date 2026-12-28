@@ -1,0 +1,708 @@
+{
+  "scope": "R40 trace-authorized fictional Vox machine console local interaction. No native model/BSP/collision/runtime binary/audio or campaign schema changes. All committed actions use existing native chapter answer and prior reducer. Actual V1 optional witness + V2 CSS-only same-runtime official legacy.",
+  "parent": {
+    "commit": "26e5f8670f585f8d3e1f0bd02993cbe809bd3448",
+    "tree": "9c6dc989ac7280985b8013b92a7a0835da15e7ff",
+    "manifest": "c73b3d3388afd809f732681abce1ff8183b28d043786b8754323f77c897aac51"
+  },
+  "physical": {
+    "v1": {
+      "physicalFiles": 476,
+      "physicalBytes": 246106348,
+      "manifest": "cff3088df9d9d25126afd80ce575de1970f9a795dd73f3004bd5cdd0dd1c6a2c",
+      "shiftManifest": "ae0d5bc294af09b4667999f9cfb562f999d6a4d418c7f4abc707dfa7fa00090f",
+      "nested": 304,
+      "logical": 173,
+      "unchanged": 472,
+      "changed": [
+        "shift-lab-manifest.json",
+        "hive-build-manifest.json",
+        "xash/runtime/hive.js",
+        "xash/campaign.css"
+      ],
+      "runtime": "c119b7d4c8375cb38b4b358106eedcea3c6e2e86e00b8b41b5c3816181d60a27",
+      "css": "07e91c157d18d64107ef012a0fb94100c4f57b599beaf5a66e5b32295df851e3",
+      "patch": "15bcd512dcdbd1448d35be294668b80bd5d41645bdc1411aa6b1c1dfb05ff242",
+      "scope": "Offline exact V78. Actual and art review pending."
+    },
+    "v2": {
+      "physicalFiles": 476,
+      "physicalBytes": 246106668,
+      "manifest": "98c2bfc97fffdb19a5bfc7ce4ee0e4b81df0dc895cc01e154564288647b259ea",
+      "shiftManifest": "ef204f6f0508f6c5b1c37839dfbb58f62f6600b260e85acdfb383b86c7ab7d57",
+      "nested": 304,
+      "logical": 173,
+      "unchangedFromV1": 473,
+      "changedFromV1": [
+        "shift-lab-manifest.json",
+        "hive-build-manifest.json",
+        "xash/campaign.css"
+      ],
+      "runtime": "c119b7d4c8375cb38b4b358106eedcea3c6e2e86e00b8b41b5c3816181d60a27",
+      "css": "83a094c8ad7ef398d2d6614553f0cdb8a0b04cbd2bba59ed124838525a9fca28",
+      "patch": "189fc5ac1a42b441955c21a663368f77a83b47b29e7ce0052cf9552e073f372e",
+      "baseCandidate": "cff3088df9d9d25126afd80ce575de1970f9a795dd73f3004bd5cdd0dd1c6a2c",
+      "scope": "CSS crown only, V1 exact bytes preserved. Actual pending."
+    }
+  },
+  "offline": {
+    "unitTests": 32,
+    "mockKeyboardFocusCycles": 3,
+    "syntheticNativeTraceTests": 4,
+    "historicalPrefixes": 73,
+    "historicalDialogueComparisons": 446,
+    "sourceBundleDialogueComparisons": 446
+  },
+  "actual": {
+    "witness": {
+      "kind": "fresh Shift/Tithe + same own genuine Vox UI continuation after observer-only missing manifest fixture",
+      "events": [
+        "open-vox",
+        "diagnose-vox",
+        "take-module",
+        "take-filter",
+        "repair-vox",
+        "check-signal",
+        "vox-calibrate",
+        "vox-truth",
+        "vox-depart",
+        "review-records",
+        "hear-prefect",
+        "hear-residents",
+        "check-stock",
+        "verdict-compromise",
+        "verdict-depart",
+        "visit-epilogue",
+        "epilogue-reaction",
+        "finish"
+      ],
+      "errors": [],
+      "external": [],
+      "sockets": 0,
+      "receipts": {
+        "receipts": 212,
+        "unique": 61,
+        "required": 52,
+        "sha256": "181600c4a00e847441f70e1cf9de209291b5b198ee360d28622bb6b7558ffcbf"
+      },
+      "exactFinalRestore": true,
+      "optionalFilter": true,
+      "optionalCalibrate": true
+    },
+    "legacy": {
+      "kind": "fresh legacy Arrival/Tithe + genuine Vox and residents verdict + same own ordinary epilogue resume after target crash",
+      "events": [
+        "open-tithe",
+        "inspect-west",
+        "inspect-east",
+        "tithe-report",
+        "tithe-depart",
+        "open-vox",
+        "diagnose-vox",
+        "take-module",
+        "repair-vox",
+        "check-signal",
+        "vox-official",
+        "vox-depart",
+        "review-records",
+        "hear-prefect",
+        "hear-residents",
+        "check-stock",
+        "verdict-residents",
+        "verdict-depart",
+        "visit-epilogue",
+        "epilogue-reaction",
+        "finish"
+      ],
+      "errors": [],
+      "external": [],
+      "sockets": 0,
+      "receiptsEpilogueResume": {
+        "receipts": 106,
+        "unique": 36,
+        "required": 30,
+        "sha256": "1a15fb6f3b35b403fcf1fd771619bd033480c2eeadfcec6fcb1f876dbf6ca25a"
+      },
+      "exactFinalRestore": true,
+      "protectedOtherKeysExact": true,
+      "optionalFilter": false,
+      "optionalCalibrate": false,
+      "priorArrivalTimestamp": 1798465396178,
+      "currentArrivalTimestamp": 1798465399235,
+      "otherArrivalFieldsExact": true,
+      "crash": "Chromium Target crashed in first epilogue walk; unknown cause. Exact 18 event prefix observed on ordinary resume; no state reset or injection. Selected HTTP checks performed inline before target crash but final earlier receipt inventory not emitted."
+    },
+    "layout": {
+      "diagnostic": {
+        "1280": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "panel": [
+            245,
+            48,
+            790,
+            623.984375
+          ],
+          "scroll": [
+            265,
+            130.03125,
+            750,
+            473.953125
+          ],
+          "close": [
+            925.015625,
+            610.984375,
+            89.984375,
+            34
+          ],
+          "scrollHeight": 474,
+          "clientHeight": 474,
+          "scrollWidth": 735,
+          "clientWidth": 735,
+          "scrollTop": 0,
+          "commit": [
+            634,
+            556.984375,
+            354,
+            38
+          ],
+          "active": "verify",
+          "crown": [
+            274,
+            139.03125,
+            714,
+            32
+          ],
+          "title": [
+            265,
+            70,
+            750,
+            26.4375
+          ],
+          "mode": [
+            754.421875,
+            144.03125,
+            225.578125,
+            22
+          ],
+          "crownPosition": "static",
+          "modeText": "ЛОКАЛЬНАЯ ПРОБА · НЕ СОХРАНЕНО"
+        },
+        "720": {
+          "viewport": [
+            720,
+            480
+          ],
+          "panel": [
+            14.390625,
+            10,
+            691.21875,
+            460
+          ],
+          "scroll": [
+            23.390625,
+            65.65625,
+            673.21875,
+            356.34375
+          ],
+          "close": [
+            606.625,
+            426,
+            89.984375,
+            31
+          ],
+          "scrollHeight": 435,
+          "clientHeight": 356,
+          "scrollWidth": 658,
+          "clientWidth": 658,
+          "scrollTop": 0,
+          "commit": [
+            354,
+            456.109375,
+            317.609375,
+            38
+          ],
+          "active": "verify",
+          "crown": [
+            30.390625,
+            72.65625,
+            641.21875,
+            32
+          ],
+          "title": [
+            23.390625,
+            21,
+            673.21875,
+            19.859375
+          ],
+          "mode": [
+            438.03125,
+            77.65625,
+            225.578125,
+            22
+          ],
+          "crownPosition": "static",
+          "modeText": "ЛОКАЛЬНАЯ ПРОБА · НЕ СОХРАНЕНО"
+        },
+        "560": {
+          "viewport": [
+            560,
+            480
+          ],
+          "panel": [
+            11.1875,
+            6,
+            537.625,
+            468
+          ],
+          "scroll": [
+            20.1875,
+            78.140625,
+            519.625,
+            347.859375
+          ],
+          "close": [
+            449.828125,
+            430,
+            89.984375,
+            31
+          ],
+          "scrollHeight": 576,
+          "clientHeight": 348,
+          "scrollWidth": 505,
+          "clientWidth": 505,
+          "scrollTop": 0,
+          "commit": [
+            274,
+            609.1875,
+            240.8125,
+            38
+          ],
+          "active": "verify",
+          "crown": [
+            27.1875,
+            85.140625,
+            487.625,
+            32
+          ],
+          "title": [
+            20.1875,
+            17,
+            519.625,
+            19.546875
+          ],
+          "mode": [
+            281.234375,
+            90.140625,
+            225.578125,
+            22
+          ],
+          "crownPosition": "static",
+          "modeText": "ЛОКАЛЬНАЯ ПРОБА · НЕ СОХРАНЕНО"
+        },
+        "focused560": {
+          "focused": true,
+          "commit": [
+            274,
+            388.1875,
+            240.8125,
+            38
+          ],
+          "scroll": [
+            20.1875,
+            78.140625,
+            519.625,
+            347.859375
+          ],
+          "scrollTop": 221,
+          "scrollHeight": 576,
+          "clientHeight": 348
+        }
+      },
+      "distribution": {
+        "1280": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "panel": [
+            245,
+            97.390625,
+            790,
+            525.203125
+          ],
+          "scroll": [
+            265,
+            199.015625,
+            750,
+            355.578125
+          ],
+          "close": [
+            925.015625,
+            561.59375,
+            89.984375,
+            34
+          ],
+          "scrollHeight": 356,
+          "clientHeight": 356,
+          "scrollWidth": 735,
+          "clientWidth": 735,
+          "scrollTop": 0,
+          "commit": [
+            634,
+            507.59375,
+            354,
+            38
+          ],
+          "active": "operate-link",
+          "crown": [
+            274,
+            208.015625,
+            714,
+            32
+          ],
+          "title": [
+            265,
+            119.390625,
+            750,
+            26.4375
+          ],
+          "mode": [
+            754.421875,
+            213.015625,
+            225.578125,
+            22
+          ],
+          "crownPosition": "static",
+          "modeText": "ЛОКАЛЬНАЯ ПРОБА · НЕ СОХРАНЕНО"
+        },
+        "720": {
+          "viewport": [
+            720,
+            480
+          ],
+          "panel": [
+            14.390625,
+            29.4375,
+            691.21875,
+            421.125
+          ],
+          "scroll": [
+            23.390625,
+            85.09375,
+            673.21875,
+            317.46875
+          ],
+          "close": [
+            606.625,
+            406.5625,
+            89.984375,
+            31
+          ],
+          "scrollHeight": 317,
+          "clientHeight": 317,
+          "scrollWidth": 658,
+          "clientWidth": 658,
+          "scrollTop": 0,
+          "commit": [
+            354,
+            357.5625,
+            317.609375,
+            38
+          ],
+          "active": "operate-link",
+          "crown": [
+            30.390625,
+            92.09375,
+            641.21875,
+            32
+          ],
+          "title": [
+            23.390625,
+            40.4375,
+            673.21875,
+            19.859375
+          ],
+          "mode": [
+            438.03125,
+            97.09375,
+            225.578125,
+            22
+          ],
+          "crownPosition": "static",
+          "modeText": "ЛОКАЛЬНАЯ ПРОБА · НЕ СОХРАНЕНО"
+        },
+        "560": {
+          "viewport": [
+            560,
+            480
+          ],
+          "panel": [
+            11.1875,
+            6,
+            537.625,
+            468
+          ],
+          "scroll": [
+            20.1875,
+            78.140625,
+            519.625,
+            347.859375
+          ],
+          "close": [
+            449.828125,
+            430,
+            89.984375,
+            31
+          ],
+          "scrollHeight": 444,
+          "clientHeight": 348,
+          "scrollWidth": 505,
+          "clientWidth": 505,
+          "scrollTop": 0,
+          "commit": [
+            274,
+            477.09375,
+            240.8125,
+            38
+          ],
+          "active": "operate-link",
+          "crown": [
+            27.1875,
+            85.140625,
+            487.625,
+            32
+          ],
+          "title": [
+            20.1875,
+            17,
+            519.625,
+            19.546875
+          ],
+          "mode": [
+            281.234375,
+            90.140625,
+            225.578125,
+            22
+          ],
+          "crownPosition": "static",
+          "modeText": "ЛОКАЛЬНАЯ ПРОБА · НЕ СОХРАНЕНО"
+        },
+        "focused560": {
+          "focused": true,
+          "commit": [
+            274,
+            388.09375,
+            240.8125,
+            38
+          ],
+          "scroll": [
+            20.1875,
+            78.140625,
+            519.625,
+            347.859375
+          ],
+          "scrollTop": 89,
+          "scrollHeight": 444,
+          "clientHeight": 348
+        }
+      },
+      "relay": {
+        "1280": {
+          "viewport": [
+            1280,
+            720
+          ],
+          "panel": [
+            245,
+            35.1875,
+            790,
+            649.609375
+          ],
+          "scroll": [
+            265,
+            117.21875,
+            750,
+            499.578125
+          ],
+          "close": [
+            925.015625,
+            623.796875,
+            89.984375,
+            34
+          ],
+          "scrollHeight": 500,
+          "clientHeight": 500,
+          "scrollWidth": 735,
+          "clientWidth": 735,
+          "scrollTop": 0,
+          "commit": [
+            634,
+            569.796875,
+            354,
+            38
+          ],
+          "active": "verify",
+          "crown": [
+            274,
+            126.21875,
+            714,
+            32
+          ],
+          "title": [
+            265,
+            57.1875,
+            750,
+            26.4375
+          ],
+          "mode": [
+            754.421875,
+            131.21875,
+            225.578125,
+            22
+          ],
+          "crownPosition": "static",
+          "modeText": "ЛОКАЛЬНАЯ ПРОБА · НЕ СОХРАНЕНО"
+        },
+        "720": {
+          "viewport": [
+            720,
+            480
+          ],
+          "panel": [
+            14.390625,
+            10,
+            691.21875,
+            460
+          ],
+          "scroll": [
+            23.390625,
+            65.65625,
+            673.21875,
+            356.34375
+          ],
+          "close": [
+            606.625,
+            426,
+            89.984375,
+            31
+          ],
+          "scrollHeight": 462,
+          "clientHeight": 356,
+          "scrollWidth": 658,
+          "clientWidth": 658,
+          "scrollTop": 0,
+          "commit": [
+            354,
+            483.03125,
+            317.609375,
+            38
+          ],
+          "active": "verify",
+          "crown": [
+            30.390625,
+            72.65625,
+            641.21875,
+            32
+          ],
+          "title": [
+            23.390625,
+            21,
+            673.21875,
+            19.859375
+          ],
+          "mode": [
+            438.03125,
+            77.65625,
+            225.578125,
+            22
+          ],
+          "crownPosition": "static",
+          "modeText": "ЛОКАЛЬНАЯ ПРОБА · НЕ СОХРАНЕНО"
+        },
+        "560": {
+          "viewport": [
+            560,
+            480
+          ],
+          "panel": [
+            11.1875,
+            6,
+            537.625,
+            468
+          ],
+          "scroll": [
+            20.1875,
+            78.140625,
+            519.625,
+            347.859375
+          ],
+          "close": [
+            449.828125,
+            430,
+            89.984375,
+            31
+          ],
+          "scrollHeight": 462,
+          "clientHeight": 348,
+          "scrollWidth": 505,
+          "clientWidth": 505,
+          "scrollTop": 0,
+          "commit": [
+            274,
+            495.515625,
+            240.8125,
+            38
+          ],
+          "active": "verify",
+          "crown": [
+            27.1875,
+            85.140625,
+            487.625,
+            32
+          ],
+          "title": [
+            20.1875,
+            17,
+            519.625,
+            19.546875
+          ],
+          "mode": [
+            281.234375,
+            90.140625,
+            225.578125,
+            22
+          ],
+          "crownPosition": "static",
+          "modeText": "ЛОКАЛЬНАЯ ПРОБА · НЕ СОХРАНЕНО"
+        },
+        "focused560": {
+          "focused": true,
+          "commit": [
+            274,
+            387.515625,
+            240.8125,
+            38
+          ],
+          "scroll": [
+            20.1875,
+            78.140625,
+            519.625,
+            347.859375
+          ],
+          "scrollTop": 108,
+          "scrollHeight": 462,
+          "clientHeight": 348
+        }
+      }
+    }
+  },
+  "limitations": [
+    "V1 initial actual responsive source exposed global absolute header collision; V2 fixes only crown positioning, verified actual 1280/720/560 and real keyboard scroll.",
+    "No mobile support guarantee. No GPU/FPS, AAA, or avatar animation quality claim. Native test renderer uses software.",
+    "R32 dust and R27 hands remain independent holds."
+  ],
+  "sourceTest": "node mmo/xash/view/vox-r40-console.test.mjs"
+}

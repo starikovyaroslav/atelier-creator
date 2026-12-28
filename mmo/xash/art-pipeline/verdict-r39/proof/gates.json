@@ -1,0 +1,11 @@
+{
+  "manifestHash": "5f1d63f97dc4d8c389f51dbc60ba9d27cd6e4e6d0c3431838ffcb43d0b459b6b",
+  "models": 9,
+  "requests": 10,
+  "slots": 11,
+  "lights": 4,
+  "variantChecks": 6,
+  "negativeChecks": 20,
+  "zeroInvalidWrites": true,
+  "scope": "No scene or state mutations; no actual native runtime asserted."
+}

@@ -1,0 +1,273 @@
+{
+  "status": "actual narrow art and all three Shift outcomes plus separate legacy passed; source-only release proposed",
+  "actualViews": [
+    {
+      "name": "tribunal-entry",
+      "baselineNativePose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "candidateNativePose": [
+        0,
+        -720,
+        36.03,
+        0,
+        90,
+        1
+      ],
+      "positionDeltaMeters": 0.0,
+      "yawDeltaDegrees": 0,
+      "actualBeforeSHA256": "2fa7aae7b324689913bd315a06a1b952275ebbf686b728dd2b805da18556226f",
+      "actualAfterSHA256": "ffd5e836591994d55c0951d7383c0bf1182ffc79772f1d7ae8857055100c3bcd"
+    },
+    {
+      "name": "tribunal-pillar",
+      "baselineNativePose": [
+        -246.97,
+        -489.16,
+        49.03,
+        0,
+        174.69,
+        1
+      ],
+      "candidateNativePose": [
+        -246.97,
+        -493.12,
+        49.03,
+        0,
+        178.7,
+        1
+      ],
+      "positionDeltaMeters": 0.11,
+      "yawDeltaDegrees": 4.01,
+      "actualBeforeSHA256": "eb47d4bbb4054cb82d3d9e183888598e76c9c80c85a8e647d2174161ddd52cf2",
+      "actualAfterSHA256": "ff104913c4f7daf114da955b8e56f96ce115758d0c153d09359fe11a3dd74154"
+    },
+    {
+      "name": "tribunal-west",
+      "baselineNativePose": [
+        -383.81,
+        -104.97,
+        36.03,
+        0,
+        151.86,
+        1
+      ],
+      "candidateNativePose": [
+        -402.53,
+        -109.91,
+        36.03,
+        0,
+        149.17,
+        1
+      ],
+      "positionDeltaMeters": 0.5378,
+      "yawDeltaDegrees": 2.69,
+      "actualBeforeSHA256": "b8d88d218e4167f86b26bdfac85ba5df0d87c3f555c52fecad1e212fa86c3c43",
+      "actualAfterSHA256": "a66c3a0bd330ae9fa10f65eeac678ad05807173ea0eb8b9187337508f120a63f"
+    },
+    {
+      "name": "tribunal-east",
+      "baselineNativePose": [
+        403.25,
+        -118,
+        36.03,
+        0,
+        16.88,
+        1
+      ],
+      "candidateNativePose": [
+        403.5,
+        -97.44,
+        36.03,
+        0,
+        20.61,
+        1
+      ],
+      "positionDeltaMeters": 0.5712,
+      "yawDeltaDegrees": 3.73,
+      "actualBeforeSHA256": "0f1e5bd608735d9298722ac545944745a6898726b84cf7da75ace2ccde5ab5da",
+      "actualAfterSHA256": "4c58cda21bc40234e0c3094f714aed7c6754ae0a3d597a580856817dd52c54eb"
+    },
+    {
+      "name": "tribunal-central",
+      "baselineNativePose": [
+        7.22,
+        164.03,
+        36.03,
+        0,
+        87.32,
+        1
+      ],
+      "candidateNativePose": [
+        -13.41,
+        144.53,
+        36.03,
+        0,
+        90.53,
+        1
+      ],
+      "positionDeltaMeters": 0.7885,
+      "yawDeltaDegrees": 3.21,
+      "actualBeforeSHA256": "fb10a25da2a006ca25cd57646f7c362875cd9dc9393e611ffec5d8544fb5d862",
+      "actualAfterSHA256": "1bdbcc974c4b42eb74969eb61898379cb93ee86a54f7d430e0a75d9d2f2a4f74"
+    },
+    {
+      "name": "tribunal-council",
+      "baselineNativePose": [
+        4.53,
+        399.31,
+        36.03,
+        0,
+        87.32,
+        1
+      ],
+      "candidateNativePose": [
+        -0.88,
+        406.5,
+        36.03,
+        0,
+        90.53,
+        1
+      ],
+      "positionDeltaMeters": 0.2499,
+      "yawDeltaDegrees": 3.21,
+      "actualBeforeSHA256": "3c49e93e24b1f23b0b3c2328b3a84573e70d50caf8a35e2f76ed030bcb6e0cbb",
+      "actualAfterSHA256": "ce0728cdac6c45de56435d1e88065f31f26fed6ead4292920e051890db572004"
+    },
+    {
+      "name": "tribunal-threshold",
+      "baselineNativePose": [
+        148.5,
+        687.03,
+        36.03,
+        0,
+        147.97,
+        1
+      ],
+      "candidateNativePose": [
+        147.91,
+        684.06,
+        36.03,
+        0,
+        138.74,
+        1
+      ],
+      "positionDeltaMeters": 0.0841,
+      "yawDeltaDegrees": 9.23,
+      "actualBeforeSHA256": "1c64a2db7b0d2ffc99b2ca81e5eed106978fff519eb46f0eb24c8fa8ad07256f",
+      "actualAfterSHA256": "ce7cf1d51f97dca0ef73cf9f4c11172b1d9570ad40b6b895a967e8ebdcd80979"
+    }
+  ],
+  "nativeBoundaryBaseline": {
+    "floor": 36.03,
+    "jumpMaximum": 80.5,
+    "restoredStanding": 36.03,
+    "crouchHeight": 18.03,
+    "crouchJumpMaximum": 61.69,
+    "nativePillarMinX": -246.97,
+    "finiteOrdinarySamples": 37
+  },
+  "nativeBoundaryCandidate": {
+    "floor": 36.03,
+    "jumpMaximum": 78.03,
+    "restoredStanding": 36.03,
+    "crouchHeight": 18.03,
+    "crouchJumpMaximum": 54.09,
+    "nativePillarMinX": -246.97,
+    "finiteOrdinarySamples": 37
+  },
+  "predecisionRawSHA256": "b81807dcd1f698bf0c3e1c520466a664f0abab70320eafb434b36f7febb8c46d",
+  "exactCandidatePredecisionRaw": "b81807dcd1f698bf0c3e1c520466a664f0abab70320eafb434b36f7febb8c46d",
+  "actualCompromise": {
+    "lineage": "fresh V77 through Vox; ordinary own-profile R39 same-origin resume and genuine choice to final; split after observer ring rotation",
+    "actualHistoryEvents": 16,
+    "finalRawSHA256": "55a8d1cb20aa2fcd7396bdf4800b3e5a328c0f890196e80551dc04ddb50fba66",
+    "allNamedKeysSHA256": "a95d42f2c3adf3d036b2f6e41456c4e14fd8165da7e3a11c9ec581fa718da651",
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "outcomePNG_SHA256": "af38ad5f1fb3917913276c3b4c70fa38b5c6861c7cbc7d877bbab5e71fac639c",
+    "ordinaryVerdictReloadPNG_SHA256": "f746516732c86b7bc03ae6772bef693a5ec0ee791691093f1d3fe98476e21cfa",
+    "actualEpilogueReceiptCount": 75,
+    "R39AssetsExactArtReceiptScope": "all 10 R39 files verified actual pre-choice art run; native compromise seal observed immediately and after exact raw restore",
+    "rawFinalScope": "split same own profile, exact raw and all six named keys preserved through final normal restore"
+  },
+  "knownObserverFailures": [
+    "missing prior dependency before Vox; genuine Tithe unaffected",
+    "baseline standing DOM sampled late; raw native showed jump, bounded log+DOM repeat passed",
+    "candidate epilogue redundant west log ring rotated; actual 15-event prefix and final ordinary resume passed",
+    "separate legacy Chromium target crashed before changed Verdict: no causal claim, genuine seven-event prefix persisted; first resume pre-launch historical Arrival timestamp differed in documented normal transition only; exact approved pair compared and current raw then preserved, ordinary native remaining route PASS"
+  ],
+  "artArchive": {
+    "sha256": "545ab2fdb5aa63f829b438923c631f43a03bdb26c6281a8ef97d956bd65b7a01",
+    "bytes": 42856993
+  },
+  "compromiseArchive": {
+    "sha256": "3c1f6afdbf10eb656e25d91d336db264c207307cd58df6f207d8acf6a833c013",
+    "bytes": 49550532
+  },
+  "quality": "Native GoldSrc appearance, not AAA. R27 engineer hands and R32 dust remain unresolved.",
+  "actualOrder": {
+    "lineage": "shift-tithe",
+    "actualHistoryEvents": 16,
+    "actualExactHTTPReceipts": 212,
+    "requiredReceipts": 52,
+    "R39ResourceCount": 10,
+    "actualOutcomePNG_SHA256": "303db276ad562901d7dcdfae78ffd9743982db8dc749fd7305296ad0bab51b1d",
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "actualExactReloadAsserted": true,
+    "rawArtifactNote": "actual raw compared on reload by observer; first order harness did not persist separate raw file",
+    "archiveSHA256": "420edb2ed839e01ffaeccc3408fb44506ad7ba98db4bf0849581a15e89b6d519",
+    "archiveBytes": 25855481
+  },
+  "actualResidents": {
+    "lineage": "shift-tithe",
+    "actualHistoryEvents": 16,
+    "actualExactHTTPReceipts": 212,
+    "requiredReceipts": 52,
+    "R39ResourceCount": 10,
+    "actualOutcomePNG_SHA256": "cb48531cddbe54aea5b84beb2c5de7be9bf4bd2558099131999cf3d6f33f90f1",
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "actualExactReloadAsserted": true,
+    "rawArtifactNote": "actual raw and six named keys persisted separately",
+    "archiveSHA256": "72aec00f6971a4cf4c8586d6e2ced327f5eba20eeaf50b9d6b64563394647cb3",
+    "archiveBytes": 26499768,
+    "finalRawSHA256": "50c3bd670357cd90ae92c6f86629039eebb2d5cbb8e5b5707a344b1840e57734",
+    "sixNamedKeysSHA256": "3e34836c829f0bedb4a3c45627d730b408321858157874e2eceb415d534ecc7f"
+  },
+  "actualLegacy": {
+    "lineage": "legacy",
+    "actualHistoryEvents": 21,
+    "actualExactHTTPReceipts": 208,
+    "requiredReceipts": 52,
+    "R39ResourceCount": 10,
+    "actualOutcomePNG_SHA256": "a04e6e5336e0736a3c45f8fb50077b7527f0e8d5f64a6292736001871012319f",
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "actualExactReloadAsserted": true,
+    "rawArtifactNote": "actual raw and six named keys persisted separately",
+    "archiveSHA256": "c50a1e6cdef8dc98448930ed3698e39ef783438e9461a8010c7fc12cbfcfd860",
+    "archiveBytes": 17212799,
+    "finalRawSHA256": "216c0fa91f667b321bacddbb35e10d3db5a0350f047bad8e6382f48cdfbcf082",
+    "sixNamedKeysSHA256": "8f636f13d15f9fe4be0a19c7d8df89da2743c834016db9f2cd9f0edd601c7ae5",
+    "scope": "fresh actual Arrival + Tithe then genuine 7-event Vox prefix before target crash; ordinary same-own-profile exact resume, all 21 events, zero repeat crash",
+    "knownArrivalTimestampTransition": [
+      1798460425241,
+      1798460428326
+    ],
+    "allOtherArrivalFieldsExact": true,
+    "currentRawArrivalPreserved": true,
+    "archiveReadbackExact": true
+  },
+  "sourceBoundary": "R39 stage exactly tested, no changes to native BSP/client/legacy/other zone bytes; all 3,266,600B native model kit generated locally, source-only original Blender/UV/maps + reproducible export and scoped loader/packager."
+}

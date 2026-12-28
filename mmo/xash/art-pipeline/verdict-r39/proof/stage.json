@@ -1,0 +1,30 @@
+{
+  "physicalFiles": 476,
+  "physicalBytes": 246086501,
+  "manifest": "50944d59132a292ebf9a7267a885cbaeb217c8ecd6a7efaa1e5569ad3c95ddb8",
+  "shiftManifest": "d1460b030979b7fd0e182c5892d7950a0354a51450be477fa0a8b5c0451ec1f3",
+  "nested": 304,
+  "logical": 173,
+  "unchanged": 463,
+  "added": [
+    "xash/worlds/hive/verdict/tribunal/manifest.json",
+    "xash/worlds/hive/verdict/tribunal/r39_east.mdl",
+    "xash/worlds/hive/verdict/tribunal/r39_inlay.mdl",
+    "xash/worlds/hive/verdict/tribunal/r39_nave.mdl",
+    "xash/worlds/hive/verdict/tribunal/r39_rear.mdl",
+    "xash/worlds/hive/verdict/tribunal/r39_seal_compromise.mdl",
+    "xash/worlds/hive/verdict/tribunal/r39_seal_order.mdl",
+    "xash/worlds/hive/verdict/tribunal/r39_seal_pending.mdl",
+    "xash/worlds/hive/verdict/tribunal/r39_seal_residents.mdl",
+    "xash/worlds/hive/verdict/tribunal/r39_west.mdl"
+  ],
+  "changed": [
+    "shift-lab-manifest.json",
+    "hive-build-manifest.json",
+    "xash/runtime/hive.js"
+  ],
+  "runtime": "ed0e5b830e8ac4115e281895341ea7e787233b77d610d7395ac0efa3c1e71ff8",
+  "manifestAssets": "5f1d63f97dc4d8c389f51dbc60ba9d27cd6e4e6d0c3431838ffcb43d0b459b6b",
+  "patch": "fa117a59a019b7375f15530e958b74df26848c61bd896b2a2c1b1c1d47ca4e39",
+  "scope": "Offline V77. Actual and art review pending."
+}

@@ -1,0 +1,542 @@
+{
+  "status": "exact native quantized supported geometry gate",
+  "modelChecks": [
+    {
+      "model": "r39_nave",
+      "vertices": 6038,
+      "triangles": 3064,
+      "parts": 5,
+      "textures": 8,
+      "errorMeters": 4.6648906320669344e-07,
+      "sha256": "20ae60e292d477009f7defbcaafd9e3d646fca3cfd952268f5ea790b7f18ea27"
+    },
+    {
+      "model": "r39_west",
+      "vertices": 5276,
+      "triangles": 2664,
+      "parts": 4,
+      "textures": 9,
+      "errorMeters": 5.315117818060689e-07,
+      "sha256": "0c704118c1e4848aeb9517d6940ed56180749fa8daf5b8ce574f0373f7956b11"
+    },
+    {
+      "model": "r39_east",
+      "vertices": 5276,
+      "triangles": 2664,
+      "parts": 4,
+      "textures": 10,
+      "errorMeters": 5.315117818060689e-07,
+      "sha256": "ea6d6f4dd795d2387323745b2b37b0673d5ad4ac54e5389413f649637379d0c1"
+    },
+    {
+      "model": "r39_rear",
+      "vertices": 2244,
+      "triangles": 1154,
+      "parts": 2,
+      "textures": 11,
+      "errorMeters": 8.73028645023581e-07,
+      "sha256": "72ae1166f06908e67e4195d96949be6fc00efbaa86543da9c2d7a19078aa0851"
+    },
+    {
+      "model": "r39_seal_pending",
+      "vertices": 4,
+      "triangles": 2,
+      "parts": 1,
+      "textures": 1,
+      "errorMeters": 1.6729199551904524e-07,
+      "sha256": "4adb37c7ce2fc9a57f51d74c9d079d9e95e3efe4d04bdc726e25e79958f6adfd"
+    },
+    {
+      "model": "r39_seal_order",
+      "vertices": 4,
+      "triangles": 2,
+      "parts": 1,
+      "textures": 1,
+      "errorMeters": 1.6729199551904524e-07,
+      "sha256": "b0cf48779275d1cd34fae1dbe9eecf7c2d648bc1bdde3ccec924c10dbdf95a1b"
+    },
+    {
+      "model": "r39_seal_compromise",
+      "vertices": 4,
+      "triangles": 2,
+      "parts": 1,
+      "textures": 1,
+      "errorMeters": 1.6729199551904524e-07,
+      "sha256": "89b329fdca6d367d2a593da214dfaac464bfa8e50c6b793dc3431444e4800460"
+    },
+    {
+      "model": "r39_seal_residents",
+      "vertices": 4,
+      "triangles": 2,
+      "parts": 1,
+      "textures": 1,
+      "errorMeters": 1.6729199551904524e-07,
+      "sha256": "8539a270e267e3a1203c707889290f1b071123bd8bde427f9b8d4c5ffbd66ab9"
+    },
+    {
+      "model": "r39_inlay",
+      "vertices": 168,
+      "triangles": 84,
+      "parts": 1,
+      "textures": 1,
+      "errorMeters": 8.544325131193663e-07,
+      "sha256": "28b9ef7fed95f4bb4fdc123425784a6b9b513f2f02d28eb6d71859389964dbfe"
+    }
+  ],
+  "placements": [
+    {
+      "slot": 16,
+      "id": "r39_nave",
+      "lowTriangles": 16,
+      "lowSamples": 59856,
+      "badLowSamples": 0,
+      "highTriangles": 3048,
+      "highMinMetres": 5.429999833636814,
+      "origin": {
+        "world": [
+          0.0,
+          5.2,
+          -17.0
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 174,
+          "point": [
+            0.0,
+            612.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            164,
+            126
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 17,
+      "id": "r39_nave",
+      "lowTriangles": 16,
+      "lowSamples": 59856,
+      "badLowSamples": 0,
+      "highTriangles": 3048,
+      "highMinMetres": 5.429999833636814,
+      "origin": {
+        "world": [
+          0.0,
+          5.2,
+          -7.0
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 171,
+          "point": [
+            0.0,
+            252.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            165,
+            129
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 18,
+      "id": "r39_nave",
+      "lowTriangles": 16,
+      "lowSamples": 59856,
+      "badLowSamples": 0,
+      "highTriangles": 3048,
+      "highMinMetres": 5.429999833636814,
+      "origin": {
+        "world": [
+          0.0,
+          5.2,
+          3.0
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 537,
+          "point": [
+            0.0,
+            -108.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            166,
+            130
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 19,
+      "id": "r39_nave",
+      "lowTriangles": 16,
+      "lowSamples": 59856,
+      "badLowSamples": 0,
+      "highTriangles": 3048,
+      "highMinMetres": 5.429999833636814,
+      "origin": {
+        "world": [
+          0.0,
+          5.2,
+          14.0
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 545,
+          "point": [
+            0.0,
+            -504.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            167,
+            131
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 20,
+      "id": "r39_west",
+      "lowTriangles": 24,
+      "lowSamples": 111896,
+      "badLowSamples": 0,
+      "highTriangles": 2640,
+      "highMinMetres": 5.525000042385525,
+      "origin": {
+        "world": [
+          -17.4,
+          3.5,
+          -11.5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 301,
+          "point": [
+            -626.4,
+            414.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            167,
+            133
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 21,
+      "id": "r39_west",
+      "lowTriangles": 24,
+      "lowSamples": 111896,
+      "badLowSamples": 0,
+      "highTriangles": 2640,
+      "highMinMetres": 5.525000042385525,
+      "origin": {
+        "world": [
+          -17.4,
+          3.5,
+          11.5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 569,
+          "point": [
+            -626.4,
+            -414.0,
+            0.0
+          ],
+          "rgb": [
+            173,
+            150,
+            114
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 22,
+      "id": "r39_east",
+      "lowTriangles": 24,
+      "lowSamples": 111896,
+      "badLowSamples": 0,
+      "highTriangles": 2640,
+      "highMinMetres": 5.525000042385525,
+      "origin": {
+        "world": [
+          17.4,
+          3.5,
+          -11.5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 21,
+          "point": [
+            626.4,
+            414.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            168,
+            134
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 23,
+      "id": "r39_east",
+      "lowTriangles": 24,
+      "lowSamples": 111896,
+      "badLowSamples": 0,
+      "highTriangles": 2640,
+      "highMinMetres": 5.525000042385525,
+      "origin": {
+        "world": [
+          17.4,
+          3.5,
+          11.5
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 391,
+          "point": [
+            626.4,
+            -414.0,
+            0.0
+          ],
+          "rgb": [
+            173,
+            150,
+            115
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 24,
+      "id": "r39_rear",
+      "lowTriangles": 16,
+      "lowSamples": 105728,
+      "badLowSamples": 0,
+      "highTriangles": 1138,
+      "highMinMetres": 5.440000089009603,
+      "origin": {
+        "world": [
+          0.0,
+          4.2,
+          -21.2
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 152,
+          "point": [
+            0.0,
+            763.1999999999999,
+            0.0
+          ],
+          "rgb": [
+            188,
+            164,
+            127
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 25,
+      "id": "r39_seal_pending",
+      "lowTriangles": 2,
+      "lowSamples": 19740,
+      "badLowSamples": 0,
+      "highTriangles": 0,
+      "highMinMetres": null,
+      "origin": {
+        "world": [
+          0.0,
+          2.2,
+          -21.2
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 152,
+          "point": [
+            0.0,
+            763.1999999999999,
+            0.0
+          ],
+          "rgb": [
+            188,
+            164,
+            127
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 25,
+      "id": "r39_seal_order",
+      "lowTriangles": 2,
+      "lowSamples": 19740,
+      "badLowSamples": 0,
+      "highTriangles": 0,
+      "highMinMetres": null,
+      "origin": {
+        "world": [
+          0.0,
+          2.2,
+          -21.2
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 152,
+          "point": [
+            0.0,
+            763.1999999999999,
+            0.0
+          ],
+          "rgb": [
+            188,
+            164,
+            127
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 25,
+      "id": "r39_seal_compromise",
+      "lowTriangles": 2,
+      "lowSamples": 19740,
+      "badLowSamples": 0,
+      "highTriangles": 0,
+      "highMinMetres": null,
+      "origin": {
+        "world": [
+          0.0,
+          2.2,
+          -21.2
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 152,
+          "point": [
+            0.0,
+            763.1999999999999,
+            0.0
+          ],
+          "rgb": [
+            188,
+            164,
+            127
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 25,
+      "id": "r39_seal_residents",
+      "lowTriangles": 2,
+      "lowSamples": 19740,
+      "badLowSamples": 0,
+      "highTriangles": 0,
+      "highMinMetres": null,
+      "origin": {
+        "world": [
+          0.0,
+          2.2,
+          -21.2
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 152,
+          "point": [
+            0.0,
+            763.1999999999999,
+            0.0
+          ],
+          "rgb": [
+            188,
+            164,
+            127
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    },
+    {
+      "slot": 26,
+      "id": "r39_inlay",
+      "lowTriangles": 84,
+      "lowSamples": 47796,
+      "badLowSamples": 0,
+      "highTriangles": 0,
+      "highMinMetres": null,
+      "origin": {
+        "world": [
+          0.0,
+          0.8,
+          -0.0
+        ],
+        "originContents": -1,
+        "sourceContents": -1,
+        "hit": {
+          "face": 166,
+          "point": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rgb": [
+            188,
+            166,
+            130
+          ],
+          "verifiedAllocation": true
+        }
+      }
+    }
+  ],
+  "lowestUpperReliefMetres": 5.429999833636814,
+  "allLowSamples": 919492,
+  "badLowSamples": 0,
+  "firstFailures": [],
+  "maxHypotheticalReachableHeadMetres": 5.01,
+  "scope": "Every sampled low triangle is air at rendered point and native solid within 14.99mm inward; high-only projection starts >5.4m. Conservative normal jump 1.5m + standing head2m + highest existing reachable foundation1.51m; no existing intermediate ledge/step except higher native arches. Actual ordinary physical boundary jump and visual gate still required."
+}

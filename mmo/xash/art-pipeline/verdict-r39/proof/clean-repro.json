@@ -1,0 +1,168 @@
+{
+  "status": "PASS",
+  "cleanMaterialsAndNativeFiles": [
+    {
+      "path": "art/amber.png",
+      "sha256": "4dd619c3bb7b168b23a8b589e5e9d4bceb6cc96c056791edbe027a2a8325b1ac",
+      "bytes": 13428
+    },
+    {
+      "path": "art/brass.png",
+      "sha256": "66bcbd534e873be0ae3d7cdcf8faac901ca78bbd99723744901731e901ce3385",
+      "bytes": 13561
+    },
+    {
+      "path": "art/bronze.png",
+      "sha256": "dd770c4f6c381cca2b61dbaefc178ca1d7c54cf8f8f205725648ae18206ab9a1",
+      "bytes": 13373
+    },
+    {
+      "path": "art/copper.png",
+      "sha256": "562b8f888f36f9b5476943e6cc9caac952c692db403c1c169921fb8eac7c6dbb",
+      "bytes": 13318
+    },
+    {
+      "path": "art/dark.png",
+      "sha256": "103e5ff561e75b813a5b487f0981bf1d79f155a6217f137aa6355128b061532f",
+      "bytes": 13376
+    },
+    {
+      "path": "art/east_panel.png",
+      "sha256": "01e47ce8f13b5b7813e48ac0ccb09359077560b3786598332f5de4025a73cf3b",
+      "bytes": 20921
+    },
+    {
+      "path": "art/east_title.png",
+      "sha256": "a2ae8ef404e3b31c8d7307bbe457db5547a2ff76719a7446c2845634cc1e7c5f",
+      "bytes": 14048
+    },
+    {
+      "path": "art/ice.png",
+      "sha256": "41938fddb7e5ed7997964ed3819c07309fd556d80367f0870de85b4d8a720146",
+      "bytes": 13313
+    },
+    {
+      "path": "art/inlay.png",
+      "sha256": "4ff97e48050a2fedef25efe8c0622bc936e794a4217e933b65af7da8d81662f0",
+      "bytes": 24395
+    },
+    {
+      "path": "art/pilaster.png",
+      "sha256": "c620d094eafd31cfcd13f90c04ac4f09da959e5b8c637678b4ca6737ecf12c2c",
+      "bytes": 12554
+    },
+    {
+      "path": "art/red.png",
+      "sha256": "7d9b8cd571495952a39decede8ba26bde4be31b8c709a7ad746204acc6e824ee",
+      "bytes": 13564
+    },
+    {
+      "path": "art/seal_compromise.png",
+      "sha256": "d9a8575942f65537cb23778a4cb6e1c1af4c36d6c6b9944f0d5fb4d1fe807332",
+      "bytes": 8019
+    },
+    {
+      "path": "art/seal_order.png",
+      "sha256": "2a871aecbe5af6dd0a139c9a571306d9cb46c90b76bcadbace4b3779086735d7",
+      "bytes": 8838
+    },
+    {
+      "path": "art/seal_pending.png",
+      "sha256": "f48522ba913955b35e8098387f50aacfb2485a396a5bc4507595968f3399dc02",
+      "bytes": 7197
+    },
+    {
+      "path": "art/seal_residents.png",
+      "sha256": "11e30d551faa219eb1a96d0ebc3182b34275fbaf08348a5462e47c94fc760e96",
+      "bytes": 8233
+    },
+    {
+      "path": "art/steel.png",
+      "sha256": "fbb67f5449bdc68229bb0e7e9d2a9e663d186c69da0985bc7dc16bdc0cb39563",
+      "bytes": 13532
+    },
+    {
+      "path": "art/steel_light.png",
+      "sha256": "8290fc153ffd8826a76c831be01a1d809d781753a099a88a71f2852f4302d3dd",
+      "bytes": 13512
+    },
+    {
+      "path": "art/stone.png",
+      "sha256": "b989e502a9170343c8068cc314be3efe39c762c2b97be0403f6eb44d4ac82dd7",
+      "bytes": 13443
+    },
+    {
+      "path": "art/teal.png",
+      "sha256": "113bb8eb25cfb8a485143ac38022fde805d45efa5a7643943de3167fb05b3efd",
+      "bytes": 13523
+    },
+    {
+      "path": "art/tribunal.png",
+      "sha256": "cbb38f59f82578c9e447c9908f2daa88a5705553325d1d9a0cf3525378772167",
+      "bytes": 15516
+    },
+    {
+      "path": "art/west_panel.png",
+      "sha256": "0e35331fd15ebe50dbda0c5a2cf95fba1930d7a573e53f2507e6515b797607fe",
+      "bytes": 19584
+    },
+    {
+      "path": "art/west_title.png",
+      "sha256": "b43d973da39b926a7c3017ec112e0d6cb1dbc22b42c26800e3817a847b34979b",
+      "bytes": 15848
+    },
+    {
+      "path": "native/manifest.json",
+      "sha256": "5f1d63f97dc4d8c389f51dbc60ba9d27cd6e4e6d0c3431838ffcb43d0b459b6b",
+      "bytes": 8277
+    },
+    {
+      "path": "native/r39_east.mdl",
+      "sha256": "ea6d6f4dd795d2387323745b2b37b0673d5ad4ac54e5389413f649637379d0c1",
+      "bytes": 740924
+    },
+    {
+      "path": "native/r39_inlay.mdl",
+      "sha256": "28b9ef7fed95f4bb4fdc123425784a6b9b513f2f02d28eb6d71859389964dbfe",
+      "bytes": 41064
+    },
+    {
+      "path": "native/r39_nave.mdl",
+      "sha256": "20ae60e292d477009f7defbcaafd9e3d646fca3cfd952268f5ea790b7f18ea27",
+      "bytes": 491052
+    },
+    {
+      "path": "native/r39_rear.mdl",
+      "sha256": "72ae1166f06908e67e4195d96949be6fc00efbaa86543da9c2d7a19078aa0851",
+      "bytes": 1000140
+    },
+    {
+      "path": "native/r39_seal_compromise.mdl",
+      "sha256": "89b329fdca6d367d2a593da214dfaac464bfa8e50c6b793dc3431444e4800460",
+      "bytes": 67436
+    },
+    {
+      "path": "native/r39_seal_order.mdl",
+      "sha256": "b0cf48779275d1cd34fae1dbe9eecf7c2d648bc1bdde3ccec924c10dbdf95a1b",
+      "bytes": 67436
+    },
+    {
+      "path": "native/r39_seal_pending.mdl",
+      "sha256": "4adb37c7ce2fc9a57f51d74c9d079d9e95e3efe4d04bdc726e25e79958f6adfd",
+      "bytes": 67436
+    },
+    {
+      "path": "native/r39_seal_residents.mdl",
+      "sha256": "8539a270e267e3a1203c707889290f1b071123bd8bde427f9b8d4c5ffbd66ab9",
+      "bytes": 67436
+    },
+    {
+      "path": "native/r39_west.mdl",
+      "sha256": "0c704118c1e4848aeb9517d6940ed56180749fa8daf5b8ce574f0373f7956b11",
+      "bytes": 723676
+    }
+  ],
+  "exactNativeManifest": "5f1d63f97dc4d8c389f51dbc60ba9d27cd6e4e6d0c3431838ffcb43d0b459b6b",
+  "editableOriginalBlend": "kit/Tribunal-R39.blend",
+  "note": "Fresh Blender rebuild from original scripts; native bytes and material images exact. Blend metadata itself not claimed deterministic."
+}

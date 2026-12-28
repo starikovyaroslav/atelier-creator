@@ -175,6 +175,10 @@ if args.include_campaign_worlds:
     from vox_r33_package import verified_vox_r33_files
     for source,name in verified_vox_r33_files(XASH/'.build/chapters/vox/r33-machine'):
         put(source,'xash/worlds/hive/vox/r33-machine/'+name)
+    # R39 adds only the shared Verdict tribunal art; original BSP and collision stay exact.
+    from verdict_r39_package import verified_verdict_r39_files
+    for source,name in verified_verdict_r39_files(XASH/'.build/chapters/verdict/r39-tribunal',XASH/'.build/chapters/verdict/hive_verdict.bsp'):
+        put(source,'xash/worlds/hive/verdict/tribunal/'+name)
     # R36 is isolated to the shared legacy/Shift epilogue, with pinned actual-tested native assets.
     from epilogue_r36_package import verified_epilogue_r36_files
     for source,name in verified_epilogue_r36_files(XASH/'.build/chapters/epilogue/r36-district',XASH/'.build/chapters/epilogue/hive_epilogue.bsp'):

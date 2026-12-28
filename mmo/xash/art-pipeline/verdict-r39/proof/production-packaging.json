@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "defaultAndFreshBlenderVerifiedExactNativeFiles": 10,
+  "nativeManifest": "5f1d63f97dc4d8c389f51dbc60ba9d27cd6e4e6d0c3431838ffcb43d0b459b6b",
+  "exactV77Bsp": "f0ec0c147ec634c6695890017254921007eb71d129897dfd21b175321740ab12",
+  "packagerScopeOnlyOneDeclaredBlock": true,
+  "unrelatedIgnored": true,
+  "corruptModelAndWrongBspRejected": true,
+  "stageUnchanged": "50944d59132a292ebf9a7267a885cbaeb217c8ecd6a7efaa1e5569ad3c95ddb8"
+}

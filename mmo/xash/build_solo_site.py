@@ -179,6 +179,10 @@ if args.include_campaign_worlds:
     from epilogue_r36_package import verified_epilogue_r36_files
     for source,name in verified_epilogue_r36_files(XASH/'.build/chapters/epilogue/r36-district',XASH/'.build/chapters/epilogue/hive_epilogue.bsp'):
         put(source,'xash/worlds/hive/epilogue/district/'+name)
+    # R37B changes only late NPC native animations, never their original chapter files.
+    from epilogue_r37b_package import verified_epilogue_r37b_files
+    for source,name in verified_epilogue_r37b_files(XASH/'.build/chapters/epilogue/r37b-late',XASH/'.build/chapters/epilogue/hive_epilogue.bsp'):
+        put(source,'xash/worlds/hive/epilogue/r37b/'+name)
     arr=XASH/'.build/arrakis-textured'
     put(XASH/'art-pipeline/arrakis-r13/arrakis_basin.bsp','xash/worlds/arrakis/basin/arrakis_basin.bsp')
     for f in sorted((arr/'materials').iterdir()):

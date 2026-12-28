@@ -1,0 +1,84 @@
+{
+  "shift-ivo": {
+    "uri": "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+    "manifestURI": "/xash/shift/cast/manifest.json",
+    "manifestSHA": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+    "sha": "78d1e75ba1552cd59a99fba8cd9cf1422f445d850d7320f48832df434bb14aa7",
+    "bytes": 1511800,
+    "bones": 80,
+    "stride": 1.3110938567605428,
+    "draw": [
+      2380,
+      5772,
+      3892,
+      1132,
+      132
+    ],
+    "offset": 270
+  },
+  "tithe-sari-original": {
+    "uri": "/xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+    "manifestURI": "/xash/worlds/hive/tithe/cast/manifest.json",
+    "manifestSHA": "9cd43cf9a156819441c0f091c237d8bd88bb3bbebb2d3d6075638eb1daae342b",
+    "sha": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+    "bytes": 3642496,
+    "bones": 61,
+    "stride": 1.291398978862481,
+    "draw": [
+      14168,
+      4632,
+      10976,
+      1892
+    ],
+    "offset": 90
+  },
+  "shift-resident": {
+    "uri": "/xash/shift/cast/a_e36292c696c460d70da0.mdl",
+    "manifestURI": "/xash/shift/cast/manifest.json",
+    "manifestSHA": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+    "sha": "e36292c696c460d70da0eb519f65fce83493e9b8b894081f54a6ad78661b8bdf",
+    "bytes": 1202128,
+    "bones": 80,
+    "stride": 1.596612261298942,
+    "draw": [
+      24,
+      6137,
+      4027,
+      1130,
+      146,
+      86
+    ],
+    "offset": 270
+  },
+  "tithe-worker": {
+    "uri": "/xash/worlds/hive/tithe/cast/a_296213445ffb004b9f9a.mdl",
+    "manifestURI": "/xash/worlds/hive/tithe/cast/manifest.json",
+    "manifestSHA": "9cd43cf9a156819441c0f091c237d8bd88bb3bbebb2d3d6075638eb1daae342b",
+    "sha": "296213445ffb004b9f9a3319bee24f5a39b4ff03c33ac448b366e6373db6a130",
+    "bytes": 1425912,
+    "bones": 80,
+    "stride": 1.311094,
+    "draw": [
+      2348,
+      5330,
+      3738,
+      1132
+    ],
+    "offset": 270
+  },
+  "tithe-watchman": {
+    "uri": "/xash/worlds/hive/tithe/cast/a_5cb51c5ec820f25c8ae6.mdl",
+    "manifestURI": "/xash/worlds/hive/tithe/cast/manifest.json",
+    "manifestSHA": "9cd43cf9a156819441c0f091c237d8bd88bb3bbebb2d3d6075638eb1daae342b",
+    "sha": "5cb51c5ec820f25c8ae69ba5501c713e6ed6b5d249c304f2df162084b99d35ec",
+    "bytes": 1267084,
+    "bones": 80,
+    "stride": 1.311094,
+    "draw": [
+      3049,
+      4408,
+      3790
+    ],
+    "offset": 270
+  }
+}

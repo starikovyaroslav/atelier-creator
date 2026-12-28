@@ -1,0 +1,124 @@
+{
+  "candidate": {
+    "physicalFiles": 466,
+    "physicalBytes": 242797006,
+    "manifest": "f321513ab58afac0494322274934b20589f72efa97eb7d5582425af82b774e60",
+    "shiftManifest": "290993b35b5d9f12141a9a8688846596929125519ca6631e97cd73ebb57230be",
+    "nested": 295,
+    "logical": 173,
+    "unchanged": 459,
+    "changed": [
+      "shift-lab-manifest.json",
+      "hive-build-manifest.json",
+      "xash/runtime/hive.js"
+    ],
+    "new": [
+      "xash/worlds/hive/epilogue/r37b/a_30f45d1702c14a561976.mdl",
+      "xash/worlds/hive/epilogue/r37b/a_9cd1cb548d4f016be588.mdl",
+      "xash/worlds/hive/epilogue/r37b/a_dca6e704e84bcab29a12.mdl",
+      "xash/worlds/hive/epilogue/r37b/manifest.json"
+    ],
+    "runtime": "642eb34a4b4c1b00170c0fa660e6490887867f8f9ac875174d02120db8046c46",
+    "patch": "4bb244fab4282592e4b3dc618ad8472292dcd13ff12eb3827a56afa099918fbe",
+    "scope": "V75 offline. Game and transition review pending."
+  },
+  "actualBranches": {
+    "order": {
+      "scope": "B had genuine 16 late events, but clock pageerror; B2 normal UI final restore and byte exact reload, no fabricated completion",
+      "status": "pass-order-B2-genuine-final-restore",
+      "events": 16,
+      "saveSHA256": "bb71c277a882551e4fb4ee64997a7484dac1f711389bf58cb48edd5ec5837ea6",
+      "namedKeysExact": true,
+      "actualReceiptHashes": 74,
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    },
+    "compromise": {
+      "scope": "baseline genuine observed prior two epilogue actions, actual B2 final native action and byte-exact reload",
+      "status": "pass-split-genuine-compromise",
+      "events": 16,
+      "saveSHA256": "50eb32e182623379be348d4133c6921d79225968ba2937e2f828ecaf37f5c381",
+      "namedKeysExact": true,
+      "actualReceiptHashes": 75,
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    },
+    "residents": {
+      "scope": "B2 fresh actual prior 15 late events; missed East jump preserved; same genuine own-profile normal UI resume, free floor controls, actual B2 final and byte-exact reload",
+      "status": "pass-split-genuine-residents",
+      "events": 16,
+      "saveSHA256": "2b6952f858b4ddc7d6b0a8634cda612a118ad31e5bba773d1204f5e52e10de17",
+      "namedKeysExact": true,
+      "actualReceiptHashes": 75,
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    },
+    "legacy": {
+      "scope": "B2 legacy actual 20 genuine prior events; missed West jump preserved; same genuine own-profile normal legacy entry URL, free floor controls, actual B2 final/reload",
+      "status": "pass-split-genuine-legacy",
+      "events": 21,
+      "saveSHA256": "d64d50ccbc9bda18a8136930c2df20447dd6ce6c6f02575532ebe971851a3e6e",
+      "namedKeysExact": true,
+      "actualReceiptHashes": 73,
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    }
+  },
+  "arrakis": {
+    "scope": "fresh normal direct entire physical route, full worm, exact mid/final reload",
+    "events": 9,
+    "visits": 8,
+    "scene": {
+      "mode": "complete",
+      "samples": 216,
+      "segments": 12,
+      "airMax": 36,
+      "lastMs": 15499
+    },
+    "receipts": 126,
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "saveExact": true
+  },
+  "actualArt": {
+    "scope": "Native actual 1280x720 software renderer, relaxed west/east workers and watchman compared to rejected A. Timed silent canvas evidence limited to ~2.8–3.2 capture fps; not frame-perfect, not native bone ground truth. Actual motion tracked via genuine native submitted state and offline decoded contact proxy, with first left-censored seed separately retained.",
+    "westProxyMm": {
+      "p95": 32.85,
+      "max": 48.8
+    },
+    "eastProxyMm": {
+      "p95": 27.29,
+      "max": 45.17
+    },
+    "watchmanProxyMm": {
+      "p95": 23.55,
+      "max": 49.22,
+      "rawFirstLeftCensoredMax": 229.91,
+      "correctedFirstPartialMax": 17.12
+    }
+  },
+  "knownFailuresAndCorrectedObserver": {
+    "B": "one actual stale callback error after order; B2 ordinary genuine fresh residents caught five earlier finite RAF callbacks without JS errors and same own-profile order final restore. Models byte-identical.",
+    "residents": "east observer jump missed; fresh entry+west controls passed, exact same-profile resume free-floor control, initial straight square path blocked; west-side bypass and final exact.",
+    "legacy": "west observer jump missed; entry and same-profile free-floor controls passed; historical Arrival updatedAt differs only 1798448573325→1798448575854, all other semantic fields exact, actual six raw keys then exact."
+  },
+  "archiveSHA256": {
+    "R37B2-residents-fresh-partial.tar.gz": "5c310eebb66e9b316fb7382fc00f327aec49c32901193c635824ec14907f11cd",
+    "R37B2-residents-resume.tar.gz": "89f7776552f11ac99c1149f46fccf6799f330d46c2402bd2c91abcd76e38e5d8",
+    "R37B2-compromise-actual.tar.gz": "26ae53c3653345b6cd7f445a9539c537993385a1be79ad4725376b0d93e4ba65",
+    "R37B2-legacy-fresh-partial.tar.gz": "eee2fa45b263e4fe8115493f7197554b8afd7f407f957c677f7dc272f87a051f",
+    "R37B2-legacy-resume.tar.gz": "ff66948769cf5ac776caf61e7b3fe76e969bc73c73e87f293918c113bc3c394c",
+    "R37B2-arrakis-actual.tar.gz": "a7fd05813e7af5cf334d64a2e5d11c84a36b0ea345e00e26c1d071df1906d59e"
+  },
+  "limitations": [
+    "Finite game paths, manual native input via observer, no injection.",
+    "No true native renderer bone ground truth, no GPU performance claim.",
+    "Reduced-motion/actually hidden tab not specifically run.",
+    "R27 hands and R32 screen dust remain HOLD."
+  ]
+}

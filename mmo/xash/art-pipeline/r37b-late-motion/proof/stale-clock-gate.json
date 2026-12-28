@@ -1,0 +1,134 @@
+[
+  {
+    "role": "shift-resident",
+    "implementation": "source",
+    "staleFrames": 499,
+    "modes": [
+      "rest",
+      "launch",
+      "walk",
+      "brake",
+      "landing",
+      "quarter"
+    ],
+    "invalidRejected": 3,
+    "pauseAndFreeze": true
+  },
+  {
+    "role": "shift-resident",
+    "implementation": "bundle",
+    "staleFrames": 499,
+    "modes": [
+      "rest",
+      "launch",
+      "walk",
+      "brake",
+      "landing",
+      "quarter"
+    ],
+    "invalidRejected": 3,
+    "pauseAndFreeze": true
+  },
+  {
+    "role": "tithe-worker",
+    "implementation": "source",
+    "staleFrames": 499,
+    "modes": [
+      "rest",
+      "launch",
+      "walk",
+      "brake",
+      "landing",
+      "quarter"
+    ],
+    "invalidRejected": 3,
+    "pauseAndFreeze": true
+  },
+  {
+    "role": "tithe-worker",
+    "implementation": "bundle",
+    "staleFrames": 499,
+    "modes": [
+      "rest",
+      "launch",
+      "walk",
+      "brake",
+      "landing",
+      "quarter"
+    ],
+    "invalidRejected": 3,
+    "pauseAndFreeze": true
+  },
+  {
+    "role": "tithe-watchman",
+    "implementation": "source",
+    "staleFrames": 499,
+    "modes": [
+      "rest",
+      "launch",
+      "walk",
+      "brake",
+      "landing",
+      "quarter"
+    ],
+    "invalidRejected": 3,
+    "pauseAndFreeze": true
+  },
+  {
+    "role": "tithe-watchman",
+    "implementation": "bundle",
+    "staleFrames": 499,
+    "modes": [
+      "rest",
+      "launch",
+      "walk",
+      "brake",
+      "landing",
+      "quarter"
+    ],
+    "invalidRejected": 3,
+    "pauseAndFreeze": true
+  },
+  {
+    "role": "shift-ivo",
+    "implementation": "source",
+    "staleFrames": 219,
+    "modes": [
+      "idle",
+      "focus",
+      "listen",
+      "speak"
+    ]
+  },
+  {
+    "role": "shift-ivo",
+    "implementation": "bundle",
+    "staleFrames": 219,
+    "modes": [
+      "idle",
+      "focus",
+      "listen",
+      "speak"
+    ]
+  },
+  {
+    "role": "tithe-sari-original",
+    "implementation": "source",
+    "staleFrames": 219,
+    "modes": [
+      "idle",
+      "focus",
+      "listen"
+    ]
+  },
+  {
+    "role": "tithe-sari-original",
+    "implementation": "bundle",
+    "staleFrames": 219,
+    "modes": [
+      "idle",
+      "focus",
+      "listen"
+    ]
+  }
+]

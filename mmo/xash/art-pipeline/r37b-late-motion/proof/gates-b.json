@@ -1,0 +1,589 @@
+{
+  "cases": [
+    {
+      "name": "order",
+      "verdict": "order",
+      "z": "epilogue",
+      "urls": [
+        "/xash/shift/cast/manifest.json",
+        "/xash/worlds/hive/tithe/cast/manifest.json",
+        "/xash/worlds/hive/epilogue/r37b/manifest.json",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_30f45d1702c14a561976.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_dca6e704e84bcab29a12.mdl"
+      ],
+      "output": [
+        "hive_actor 0 a_78d1e75ba1552cd59a99 -432.0000 0.0000 0.0000 -270.0000 0 0.148000 0.000000",
+        "hive_actor 1 a_6ba53bc9f4ef788fd0d6 432.0000 -72.0000 0.0000 -60.0000 0 0.384000 0.000000",
+        "hive_actor 2 a_30f45d1702c14a561976 -504.0000 -216.0000 0.0000 -90.0000 0 0.620000 0.000000",
+        "hive_actor 3 a_dca6e704e84bcab29a12 324.0000 180.0000 0.0000 -90.0000 0 0.856000 0.000000"
+      ]
+    },
+    {
+      "name": "order",
+      "verdict": "order",
+      "z": "verdict",
+      "urls": [
+        "/xash/avatars/manifest.json",
+        "/xash/shift/cast/manifest.json",
+        "/xash/avatars/a_a5c232d49b52d7f4e62e.mdl",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/avatars/a_d297f1717d6d0f248e01.mdl",
+        "/xash/avatars/a_205ba46497d1c11fe63c.mdl",
+        "/xash/avatars/a_56762649ef93a28e2dcf.mdl"
+      ],
+      "output": [
+        "hive_actor 1 a_78d1e75ba1552cd59a99 468.0000 -36.0000 0.0000 -300.0000 0 0.384000 0.000000"
+      ]
+    },
+    {
+      "name": "compromise",
+      "verdict": "compromise",
+      "z": "epilogue",
+      "urls": [
+        "/xash/shift/cast/manifest.json",
+        "/xash/worlds/hive/tithe/cast/manifest.json",
+        "/xash/worlds/hive/epilogue/r37b/manifest.json",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_30f45d1702c14a561976.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_9cd1cb548d4f016be588.mdl"
+      ],
+      "output": [
+        "hive_actor 0 a_78d1e75ba1552cd59a99 -432.0000 0.0000 0.0000 -270.0000 0 0.148000 0.000000",
+        "hive_actor 1 a_6ba53bc9f4ef788fd0d6 432.0000 -72.0000 0.0000 -60.0000 0 0.384000 0.000000",
+        "hive_actor 2 a_30f45d1702c14a561976 -504.0000 -216.0000 0.0000 -90.0000 0 0.620000 0.000000",
+        "hive_actor 3 a_9cd1cb548d4f016be588 324.0000 180.0000 0.0000 -90.0000 0 0.856000 0.000000"
+      ]
+    },
+    {
+      "name": "compromise",
+      "verdict": "compromise",
+      "z": "verdict",
+      "urls": [
+        "/xash/avatars/manifest.json",
+        "/xash/shift/cast/manifest.json",
+        "/xash/avatars/a_a5c232d49b52d7f4e62e.mdl",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/avatars/a_d297f1717d6d0f248e01.mdl",
+        "/xash/avatars/a_205ba46497d1c11fe63c.mdl",
+        "/xash/avatars/a_56762649ef93a28e2dcf.mdl"
+      ],
+      "output": [
+        "hive_actor 1 a_78d1e75ba1552cd59a99 468.0000 -36.0000 0.0000 -300.0000 0 0.384000 0.000000"
+      ]
+    },
+    {
+      "name": "residents",
+      "verdict": "residents",
+      "z": "epilogue",
+      "urls": [
+        "/xash/shift/cast/manifest.json",
+        "/xash/worlds/hive/tithe/cast/manifest.json",
+        "/xash/worlds/hive/epilogue/r37b/manifest.json",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_30f45d1702c14a561976.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_9cd1cb548d4f016be588.mdl"
+      ],
+      "output": [
+        "hive_actor 0 a_78d1e75ba1552cd59a99 -432.0000 0.0000 0.0000 -270.0000 0 0.148000 0.000000",
+        "hive_actor 1 a_6ba53bc9f4ef788fd0d6 432.0000 -72.0000 0.0000 -60.0000 0 0.384000 0.000000",
+        "hive_actor 2 a_30f45d1702c14a561976 -504.0000 -216.0000 0.0000 -90.0000 0 0.620000 0.000000",
+        "hive_actor 3 a_9cd1cb548d4f016be588 324.0000 180.0000 0.0000 -90.0000 0 0.856000 0.000000"
+      ]
+    },
+    {
+      "name": "residents",
+      "verdict": "residents",
+      "z": "verdict",
+      "urls": [
+        "/xash/avatars/manifest.json",
+        "/xash/shift/cast/manifest.json",
+        "/xash/avatars/a_a5c232d49b52d7f4e62e.mdl",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/avatars/a_d297f1717d6d0f248e01.mdl",
+        "/xash/avatars/a_205ba46497d1c11fe63c.mdl",
+        "/xash/avatars/a_56762649ef93a28e2dcf.mdl"
+      ],
+      "output": [
+        "hive_actor 1 a_78d1e75ba1552cd59a99 468.0000 -36.0000 0.0000 -300.0000 0 0.384000 0.000000"
+      ]
+    },
+    {
+      "name": "legacy",
+      "verdict": "order",
+      "z": "epilogue",
+      "urls": [
+        "/xash/shift/cast/manifest.json",
+        "/xash/worlds/hive/tithe/cast/manifest.json",
+        "/xash/worlds/hive/epilogue/r37b/manifest.json",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_30f45d1702c14a561976.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_dca6e704e84bcab29a12.mdl"
+      ],
+      "output": [
+        "hive_actor 0 a_78d1e75ba1552cd59a99 -432.0000 0.0000 0.0000 -270.0000 0 0.148000 0.000000",
+        "hive_actor 1 a_6ba53bc9f4ef788fd0d6 432.0000 -72.0000 0.0000 -60.0000 0 0.384000 0.000000",
+        "hive_actor 2 a_30f45d1702c14a561976 -504.0000 -216.0000 0.0000 -90.0000 0 0.620000 0.000000",
+        "hive_actor 3 a_dca6e704e84bcab29a12 324.0000 180.0000 0.0000 -90.0000 0 0.856000 0.000000"
+      ]
+    },
+    {
+      "name": "legacy",
+      "verdict": "order",
+      "z": "verdict",
+      "urls": [
+        "/xash/avatars/manifest.json",
+        "/xash/shift/cast/manifest.json",
+        "/xash/avatars/a_a5c232d49b52d7f4e62e.mdl",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/avatars/a_d297f1717d6d0f248e01.mdl",
+        "/xash/avatars/a_205ba46497d1c11fe63c.mdl",
+        "/xash/avatars/a_56762649ef93a28e2dcf.mdl"
+      ],
+      "output": [
+        "hive_actor 1 a_78d1e75ba1552cd59a99 468.0000 -36.0000 0.0000 -300.0000 0 0.384000 0.000000"
+      ]
+    },
+    {
+      "name": "legacy",
+      "verdict": "compromise",
+      "z": "epilogue",
+      "urls": [
+        "/xash/shift/cast/manifest.json",
+        "/xash/worlds/hive/tithe/cast/manifest.json",
+        "/xash/worlds/hive/epilogue/r37b/manifest.json",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_30f45d1702c14a561976.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_9cd1cb548d4f016be588.mdl"
+      ],
+      "output": [
+        "hive_actor 0 a_78d1e75ba1552cd59a99 -432.0000 0.0000 0.0000 -270.0000 0 0.148000 0.000000",
+        "hive_actor 1 a_6ba53bc9f4ef788fd0d6 432.0000 -72.0000 0.0000 -60.0000 0 0.384000 0.000000",
+        "hive_actor 2 a_30f45d1702c14a561976 -504.0000 -216.0000 0.0000 -90.0000 0 0.620000 0.000000",
+        "hive_actor 3 a_9cd1cb548d4f016be588 324.0000 180.0000 0.0000 -90.0000 0 0.856000 0.000000"
+      ]
+    },
+    {
+      "name": "legacy",
+      "verdict": "compromise",
+      "z": "verdict",
+      "urls": [
+        "/xash/avatars/manifest.json",
+        "/xash/shift/cast/manifest.json",
+        "/xash/avatars/a_a5c232d49b52d7f4e62e.mdl",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/avatars/a_d297f1717d6d0f248e01.mdl",
+        "/xash/avatars/a_205ba46497d1c11fe63c.mdl",
+        "/xash/avatars/a_56762649ef93a28e2dcf.mdl"
+      ],
+      "output": [
+        "hive_actor 1 a_78d1e75ba1552cd59a99 468.0000 -36.0000 0.0000 -300.0000 0 0.384000 0.000000"
+      ]
+    },
+    {
+      "name": "legacy",
+      "verdict": "residents",
+      "z": "epilogue",
+      "urls": [
+        "/xash/shift/cast/manifest.json",
+        "/xash/worlds/hive/tithe/cast/manifest.json",
+        "/xash/worlds/hive/epilogue/r37b/manifest.json",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_30f45d1702c14a561976.mdl",
+        "/xash/worlds/hive/epilogue/r37b/a_9cd1cb548d4f016be588.mdl"
+      ],
+      "output": [
+        "hive_actor 0 a_78d1e75ba1552cd59a99 -432.0000 0.0000 0.0000 -270.0000 0 0.148000 0.000000",
+        "hive_actor 1 a_6ba53bc9f4ef788fd0d6 432.0000 -72.0000 0.0000 -60.0000 0 0.384000 0.000000",
+        "hive_actor 2 a_30f45d1702c14a561976 -504.0000 -216.0000 0.0000 -90.0000 0 0.620000 0.000000",
+        "hive_actor 3 a_9cd1cb548d4f016be588 324.0000 180.0000 0.0000 -90.0000 0 0.856000 0.000000"
+      ]
+    },
+    {
+      "name": "legacy",
+      "verdict": "residents",
+      "z": "verdict",
+      "urls": [
+        "/xash/avatars/manifest.json",
+        "/xash/shift/cast/manifest.json",
+        "/xash/avatars/a_a5c232d49b52d7f4e62e.mdl",
+        "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+        "/xash/avatars/a_d297f1717d6d0f248e01.mdl",
+        "/xash/avatars/a_205ba46497d1c11fe63c.mdl",
+        "/xash/avatars/a_56762649ef93a28e2dcf.mdl"
+      ],
+      "output": [
+        "hive_actor 1 a_78d1e75ba1552cd59a99 468.0000 -36.0000 0.0000 -300.0000 0 0.384000 0.000000"
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "role": "shift-resident",
+      "hz": 24,
+      "legs": [
+        2.999999999999999,
+        2.999999999999978,
+        2.999999999999984,
+        3,
+        3,
+        2.9999999999999645,
+        2.9999999999999396,
+        2.9999999999999645,
+        2.999999999999961
+      ],
+      "turns": 402
+    },
+    {
+      "role": "shift-resident",
+      "hz": 30,
+      "legs": [
+        2.999999999999987,
+        3.0000000000000004,
+        2.9999999999999982,
+        2.999999999999986,
+        3,
+        2.999999999999961,
+        2.9999999999999396,
+        2.9999999999999645
+      ],
+      "turns": 508
+    },
+    {
+      "role": "shift-resident",
+      "hz": 60,
+      "legs": [
+        2.999999999999987,
+        3.0000000000000004,
+        2.9999999999999982,
+        2.999999999999986,
+        3,
+        2.999999999999961,
+        2.9999999999999396,
+        2.9999999999999645
+      ],
+      "turns": 508
+    },
+    {
+      "role": "shift-resident",
+      "hz": 120,
+      "legs": [
+        2.999999999999987,
+        3.0000000000000004,
+        2.9999999999999982,
+        2.999999999999986,
+        3,
+        2.999999999999961,
+        2.9999999999999396,
+        2.9999999999999645
+      ],
+      "turns": 508
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 1.1,
+      "stoppingDistance": 0.3077044339086913,
+      "mode": "yield"
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 1.4,
+      "stoppingDistance": 0.5843999999999999,
+      "mode": "yield"
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 1.7,
+      "stoppingDistance": 0.3083999999999998,
+      "mode": "yield"
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 2.1,
+      "stoppingDistance": 0.5291999999999998,
+      "mode": "yield"
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 2.5,
+      "stoppingDistance": 0.6947999999999994,
+      "mode": "yield"
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 2.9,
+      "stoppingDistance": 0.3084,
+      "mode": "yield"
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 3.3,
+      "stoppingDistance": 0.5292000000000001,
+      "mode": "yield"
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 3.7,
+      "stoppingDistance": 0.6948000000000003,
+      "mode": "yield"
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 4.1,
+      "stoppingDistance": 0.30839999999999934,
+      "mode": "yield"
+    },
+    {
+      "role": "shift-resident",
+      "yieldOffset": 4.5,
+      "stoppingDistance": 0.06141530464177469,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "hz": 24,
+      "legs": [
+        2.9999999999999996,
+        2.9999999999999702,
+        2.9999999999999805,
+        3,
+        3,
+        2.999999999999968,
+        2.9999999999999396,
+        2.999999999999961
+      ],
+      "turns": 401
+    },
+    {
+      "role": "tithe-worker",
+      "hz": 30,
+      "legs": [
+        2.999999999999999,
+        3,
+        2.999999999999994,
+        3,
+        3,
+        2.999999999999968,
+        2.9999999999999396,
+        2.9999999999999645
+      ],
+      "turns": 504
+    },
+    {
+      "role": "tithe-worker",
+      "hz": 60,
+      "legs": [
+        2.999999999999999,
+        3,
+        2.999999999999994,
+        3,
+        3,
+        2.999999999999968,
+        2.9999999999999396,
+        2.9999999999999645
+      ],
+      "turns": 504
+    },
+    {
+      "role": "tithe-worker",
+      "hz": 120,
+      "legs": [
+        2.999999999999999,
+        3,
+        2.999999999999994,
+        3,
+        3,
+        2.999999999999968,
+        2.9999999999999396,
+        2.9999999999999645
+      ],
+      "turns": 504
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 1.1,
+      "stoppingDistance": 0,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 1.4,
+      "stoppingDistance": 0,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 1.7,
+      "stoppingDistance": 0,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 2.1,
+      "stoppingDistance": 0,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 2.5,
+      "stoppingDistance": 0.48581059261690834,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 2.9,
+      "stoppingDistance": 0.75,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 3.3,
+      "stoppingDistance": 0.41880000000000006,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 3.7,
+      "stoppingDistance": 0.5843999999999998,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 4.1,
+      "stoppingDistance": 0.7499999999999993,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-worker",
+      "yieldOffset": 4.5,
+      "stoppingDistance": 0.41879999999999984,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "hz": 24,
+      "legs": [
+        2.9999999999999996,
+        2.9999999999999702,
+        2.999999999999984,
+        3,
+        3,
+        2.9999999999999645,
+        2.9999999999999467,
+        2.999999999999961
+      ],
+      "turns": 392
+    },
+    {
+      "role": "tithe-watchman",
+      "hz": 30,
+      "legs": [
+        2.999999999999994,
+        2.9999999999999982,
+        2.9999999999999956,
+        3,
+        3,
+        2.99999999999997,
+        2.999999999999943,
+        2.999999999999961
+      ],
+      "turns": 486
+    },
+    {
+      "role": "tithe-watchman",
+      "hz": 60,
+      "legs": [
+        2.999999999999994,
+        2.9999999999999982,
+        2.9999999999999956,
+        3,
+        3,
+        2.99999999999997,
+        2.999999999999943,
+        2.999999999999961
+      ],
+      "turns": 486
+    },
+    {
+      "role": "tithe-watchman",
+      "hz": 120,
+      "legs": [
+        2.999999999999994,
+        2.9999999999999982,
+        2.9999999999999956,
+        3,
+        3,
+        2.99999999999997,
+        2.999999999999943,
+        2.999999999999961
+      ],
+      "turns": 486
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 1.1,
+      "stoppingDistance": 0,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 1.4,
+      "stoppingDistance": 0,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 1.7,
+      "stoppingDistance": 0.4956605281900765,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 2.1,
+      "stoppingDistance": 0.3077044339086913,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 2.5,
+      "stoppingDistance": 0.47399999999999987,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 2.9,
+      "stoppingDistance": 0.6395999999999998,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 3.3,
+      "stoppingDistance": 0.3084,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 3.7,
+      "stoppingDistance": 0.47399999999999975,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 4.1,
+      "stoppingDistance": 0.6396,
+      "mode": "yield"
+    },
+    {
+      "role": "tithe-watchman",
+      "yieldOffset": 4.5,
+      "stoppingDistance": 0.30839999999999934,
+      "mode": "yield"
+    }
+  ]
+}

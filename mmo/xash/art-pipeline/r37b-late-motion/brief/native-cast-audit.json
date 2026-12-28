@@ -1,0 +1,2800 @@
+{
+  "status": "read-only exact stage audit, no new candidate",
+  "stageManifest": "08a816a17ed65905031b1207419e254bbab1297585f8e51dd49ce6a0fadea3c8",
+  "sourceCommit": "22958000740f47b6eda710cf913a9d6dd3506857",
+  "physicalBytes": 238771791,
+  "remainingTo256MiB": 29663665,
+  "manifests": {
+    "avatars": "520bb50a2f011bc8df315155ea3143400b64912598bb664280008570a96323c3",
+    "shift": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+    "tithe": "9cd43cf9a156819441c0f091c237d8bd88bb3bbebb2d3d6075638eb1daae342b"
+  },
+  "models": {
+    "default": {
+      "uri": "/xash/avatars/a_73659920f49901e3362d.mdl",
+      "manifestURI": "/xash/avatars/manifest.json",
+      "manifestSHA": "520bb50a2f011bc8df315155ea3143400b64912598bb664280008570a96323c3",
+      "sha": "49d195a7d051ea77e4ac94e35d156b7fef2afc9a8ce1f876088f0abe6477d59e",
+      "bytes": 341848,
+      "bones": 17,
+      "sequences": 11,
+      "flags": "0x0",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -19.6690673828125,
+          -3.7245285511016846,
+          0.05370471253991127
+        ],
+        [
+          19.665266036987305,
+          13.073156356811523,
+          61.63279342651367
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 1800,
+          "drawCommandVertices": 7983,
+          "triangles": 2661,
+          "meshes": 3
+        },
+        {
+          "vertices": 1148,
+          "drawCommandVertices": 4533,
+          "triangles": 1511,
+          "meshes": 6
+        }
+      ],
+      "triangleCount": 4172,
+      "maxEmittedPerPart": 7983,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 4220
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 5464
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 32.0,
+          "frames": 25,
+          "seconds": 0.75,
+          "flags": 1,
+          "animOffset": 6812
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 8160
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 9508
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 10856
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 12152
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 13344
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 14536
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 15728
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 16972
+        }
+      ]
+    },
+    "prefect": {
+      "uri": "/xash/avatars/a_a5c232d49b52d7f4e62e.mdl",
+      "manifestURI": "/xash/avatars/manifest.json",
+      "manifestSHA": "520bb50a2f011bc8df315155ea3143400b64912598bb664280008570a96323c3",
+      "sha": "1f5f358238bfd701148c81204ce64009ae1b54da1458d6b020183619c1e57895",
+      "bytes": 347620,
+      "bones": 17,
+      "sequences": 11,
+      "flags": "0x0",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -21.267494201660156,
+          -4.813119411468506,
+          0.012153271585702896
+        ],
+        [
+          21.263399124145508,
+          14.080304145812988,
+          66.01708984375
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 1800,
+          "drawCommandVertices": 7566,
+          "triangles": 2522,
+          "meshes": 4
+        },
+        {
+          "vertices": 1526,
+          "drawCommandVertices": 4482,
+          "triangles": 1494,
+          "meshes": 5
+        }
+      ],
+      "triangleCount": 4016,
+      "maxEmittedPerPart": 7566,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 4220
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 5464
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 32.0,
+          "frames": 25,
+          "seconds": 0.75,
+          "flags": 1,
+          "animOffset": 6812
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 8160
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 9508
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 10856
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 12152
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 13344
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 14536
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 15728
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 16972
+        }
+      ]
+    },
+    "merchant": {
+      "uri": "/xash/avatars/a_d297f1717d6d0f248e01.mdl",
+      "manifestURI": "/xash/avatars/manifest.json",
+      "manifestSHA": "520bb50a2f011bc8df315155ea3143400b64912598bb664280008570a96323c3",
+      "sha": "b76924dba2702dab62fb09c4c5ea84565ff868e22ed862957c0cf374eae68a1e",
+      "bytes": 364900,
+      "bones": 17,
+      "sequences": 11,
+      "flags": "0x0",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -17.991626739501953,
+          -4.038588047027588,
+          0.14729905128479004
+        ],
+        [
+          18.015911102294922,
+          10.863679885864258,
+          59.739013671875
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 1800,
+          "drawCommandVertices": 7896,
+          "triangles": 2632,
+          "meshes": 3
+        },
+        {
+          "vertices": 1432,
+          "drawCommandVertices": 4437,
+          "triangles": 1479,
+          "meshes": 7
+        }
+      ],
+      "triangleCount": 4111,
+      "maxEmittedPerPart": 7896,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 4220
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 5464
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 32.0,
+          "frames": 25,
+          "seconds": 0.75,
+          "flags": 1,
+          "animOffset": 6812
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 8160
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 9508
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 10856
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 12152
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 13344
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 14536
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 15728
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 16972
+        }
+      ]
+    },
+    "guard": {
+      "uri": "/xash/avatars/a_205ba46497d1c11fe63c.mdl",
+      "manifestURI": "/xash/avatars/manifest.json",
+      "manifestSHA": "520bb50a2f011bc8df315155ea3143400b64912598bb664280008570a96323c3",
+      "sha": "98eebf3a204589dae461254a256607cc7055dc8df03ea2a3075d0422359108df",
+      "bytes": 300856,
+      "bones": 17,
+      "sequences": 11,
+      "flags": "0x0",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -21.5054931640625,
+          -4.046174049377441,
+          -0.6014577150344849
+        ],
+        [
+          21.381160736083984,
+          14.236640930175781,
+          67.42835998535156
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 1800,
+          "drawCommandVertices": 7776,
+          "triangles": 2592,
+          "meshes": 5
+        },
+        {
+          "vertices": 1092,
+          "drawCommandVertices": 4161,
+          "triangles": 1387,
+          "meshes": 2
+        }
+      ],
+      "triangleCount": 3979,
+      "maxEmittedPerPart": 7776,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 4220
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 5464
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 32.0,
+          "frames": 25,
+          "seconds": 0.75,
+          "flags": 1,
+          "animOffset": 6812
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 8160
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 9508
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 10856
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 12152
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 13344
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 14536
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 15728
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 16972
+        }
+      ]
+    },
+    "felinid": {
+      "uri": "/xash/avatars/a_56762649ef93a28e2dcf.mdl",
+      "manifestURI": "/xash/avatars/manifest.json",
+      "manifestSHA": "520bb50a2f011bc8df315155ea3143400b64912598bb664280008570a96323c3",
+      "sha": "4b557df56600c48d20e94eb27704ac4339acb0636637f769fb6557667fa632a3",
+      "bytes": 380224,
+      "bones": 18,
+      "sequences": 11,
+      "flags": "0x0",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -18.22561264038086,
+          -17.048507690429688,
+          0.07249358296394348
+        ],
+        [
+          18.22561264038086,
+          10.991101264953613,
+          60.33563995361328
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 1800,
+          "drawCommandVertices": 8157,
+          "triangles": 2719,
+          "meshes": 4
+        },
+        {
+          "vertices": 1255,
+          "drawCommandVertices": 4389,
+          "triangles": 1463,
+          "meshes": 7
+        }
+      ],
+      "triangleCount": 4182,
+      "maxEmittedPerPart": 8157,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 4332
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 5640
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 32.0,
+          "frames": 25,
+          "seconds": 0.75,
+          "flags": 1,
+          "animOffset": 7052
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 8464
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 9876
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 11288
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 12648
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 13904
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 15160
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 16416
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 17724
+        }
+      ]
+    },
+    "worker": {
+      "uri": "/xash/avatars/a_226fbbfce666e6986f6c.mdl",
+      "manifestURI": "/xash/avatars/manifest.json",
+      "manifestSHA": "520bb50a2f011bc8df315155ea3143400b64912598bb664280008570a96323c3",
+      "sha": "b561d15649cab3cd0651cf1b7dcd107ebedbab5ed590e38be8f9b4341ef84e3d",
+      "bytes": 341988,
+      "bones": 17,
+      "sequences": 11,
+      "flags": "0x0",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -19.860980987548828,
+          -3.700495958328247,
+          0.055184487253427505
+        ],
+        [
+          19.860980987548828,
+          13.155319213867188,
+          61.99395751953125
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 1798,
+          "drawCommandVertices": 7968,
+          "triangles": 2656,
+          "meshes": 3
+        },
+        {
+          "vertices": 1157,
+          "drawCommandVertices": 4542,
+          "triangles": 1514,
+          "meshes": 6
+        }
+      ],
+      "triangleCount": 4170,
+      "maxEmittedPerPart": 7968,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 4220
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 5464
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 32.0,
+          "frames": 25,
+          "seconds": 0.75,
+          "flags": 1,
+          "animOffset": 6812
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 8160
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 1,
+          "animOffset": 9508
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 10856
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 12152
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 13344
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 14536
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 15728
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 12.0,
+          "frames": 25,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 16972
+        }
+      ]
+    },
+    "shift-ivo": {
+      "uri": "/xash/shift/cast/a_78d1e75ba1552cd59a99.mdl",
+      "manifestURI": "/xash/shift/cast/manifest.json",
+      "manifestSHA": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+      "sha": "78d1e75ba1552cd59a99fba8cd9cf1422f445d850d7320f48832df434bb14aa7",
+      "bytes": 1511800,
+      "bones": 80,
+      "sequences": 17,
+      "flags": "0xc0000000",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -18.0,
+          -18.0,
+          0.0
+        ],
+        [
+          18.0,
+          18.0,
+          66.0
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 847,
+          "drawCommandVertices": 2380,
+          "triangles": 1636,
+          "meshes": 1
+        },
+        {
+          "vertices": 2206,
+          "drawCommandVertices": 5772,
+          "triangles": 4390,
+          "meshes": 1
+        },
+        {
+          "vertices": 1592,
+          "drawCommandVertices": 3892,
+          "triangles": 3122,
+          "meshes": 1
+        },
+        {
+          "vertices": 424,
+          "drawCommandVertices": 1132,
+          "triangles": 840,
+          "meshes": 1
+        },
+        {
+          "vertices": 48,
+          "drawCommandVertices": 132,
+          "triangles": 66,
+          "meshes": 1
+        }
+      ],
+      "triangleCount": 10054,
+      "maxEmittedPerPart": 5772,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 21468
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 36,
+          "seconds": 1.4583333333333333,
+          "flags": 1,
+          "animOffset": 29540
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 24.0,
+          "frames": 23,
+          "seconds": 0.9166666666666666,
+          "flags": 1,
+          "animOffset": 35772
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 40068
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 53416
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 61184
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 24.0,
+          "frames": 33,
+          "seconds": 1.3333333333333333,
+          "flags": 0,
+          "animOffset": 81556
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 90016
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 99000
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 24.0,
+          "frames": 31,
+          "seconds": 1.25,
+          "flags": 0,
+          "animOffset": 107984
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 24.0,
+          "frames": 125,
+          "seconds": 5.166666666666667,
+          "flags": 1,
+          "animOffset": 114804
+        },
+        {
+          "id": 11,
+          "label": "work",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 140944
+        },
+        {
+          "id": 12,
+          "label": "listen",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 148168
+        },
+        {
+          "id": 13,
+          "label": "turn",
+          "fps": 24.0,
+          "frames": 43,
+          "seconds": 1.75,
+          "flags": 0,
+          "animOffset": 161516
+        },
+        {
+          "id": 14,
+          "label": "sit",
+          "fps": 24.0,
+          "frames": 41,
+          "seconds": 1.6666666666666667,
+          "flags": 1,
+          "animOffset": 168252
+        },
+        {
+          "id": 15,
+          "label": "rise",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 0,
+          "animOffset": 175508
+        },
+        {
+          "id": 16,
+          "label": "sitdown",
+          "fps": 24.0,
+          "frames": 32,
+          "seconds": 1.2916666666666667,
+          "flags": 0,
+          "animOffset": 183452
+        }
+      ],
+      "stride": 1.3110938567605428,
+      "motion": "cmu-07-04-planted-v1",
+      "turnMotion": "cmu-69-17",
+      "turnDuration": 1.75,
+      "turnHeading": [
+        0.0,
+        0.5158802656108056,
+        1.0337390683622065,
+        1.7358472960217146,
+        2.4469692944319363,
+        3.1496341879202214,
+        3.722771193705513,
+        4.742163455047633,
+        5.922794683834071,
+        7.684653752747736,
+        9.948123547307114,
+        12.495555496076793,
+        15.385681329299778,
+        18.621721324475544,
+        22.503421526444676,
+        26.717318031351073,
+        31.141539807051934,
+        35.66631043282582,
+        40.43254417404294,
+        44.88572338711479,
+        49.31339085791865,
+        53.90557292068222,
+        58.07576549625742,
+        62.39431349089115,
+        66.37082350192689,
+        70.27377158598524,
+        73.75196073592647,
+        77.1835534693911,
+        81.00921938766594,
+        82.47665633191927,
+        84.5293822593878,
+        86.6406004349587,
+        88.28414887672545,
+        89.58625887416616,
+        90.95626412591156,
+        92.12826252800589,
+        93.29692527964009,
+        94.34638099520669,
+        95.34130119206435,
+        95.95339852553161,
+        96.92386667655501,
+        97.50742328823385,
+        97.95347487699634
+      ],
+      "weightNormalization": "studio-weight-sum255-v1",
+      "provenance": "Microsoft Rocketbox Construction_Male_04 MIT; R16 exact 80-bone anatomy and CMU/UAL clips retained; original Blender VII foundry cloth reinforcement, hardcap fixtures and role atlas R24; R25 exact original-scale idle-only anatomical Blender hand relaxation; non-idle clips and mesh exact"
+    },
+    "shift-rem": {
+      "uri": "/xash/shift/cast/a_672169c2f14a16993adb.mdl",
+      "manifestURI": "/xash/shift/cast/manifest.json",
+      "manifestSHA": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+      "sha": "672169c2f14a16993adbd09b99618da2fa6b0b1f83ffc43029ecb5511e028d53",
+      "bytes": 2076120,
+      "bones": 80,
+      "sequences": 17,
+      "flags": "0xc0000000",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -18.0,
+          -18.0,
+          0.0
+        ],
+        [
+          18.0,
+          18.0,
+          66.0
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 158,
+          "drawCommandVertices": 492,
+          "triangles": 366,
+          "meshes": 1
+        },
+        {
+          "vertices": 2792,
+          "drawCommandVertices": 7550,
+          "triangles": 5508,
+          "meshes": 1
+        },
+        {
+          "vertices": 1557,
+          "drawCommandVertices": 3790,
+          "triangles": 3052,
+          "meshes": 1
+        },
+        {
+          "vertices": 893,
+          "drawCommandVertices": 2372,
+          "triangles": 1776,
+          "meshes": 1
+        },
+        {
+          "vertices": 1164,
+          "drawCommandVertices": 3045,
+          "triangles": 2279,
+          "meshes": 1
+        },
+        {
+          "vertices": 116,
+          "drawCommandVertices": 284,
+          "triangles": 216,
+          "meshes": 1
+        }
+      ],
+      "triangleCount": 13197,
+      "maxEmittedPerPart": 7550,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 21980
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 36,
+          "seconds": 1.4583333333333333,
+          "flags": 1,
+          "animOffset": 30128
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 24.0,
+          "frames": 23,
+          "seconds": 0.9166666666666666,
+          "flags": 1,
+          "animOffset": 36252
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 40636
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 54012
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 61752
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 24.0,
+          "frames": 33,
+          "seconds": 1.3333333333333333,
+          "flags": 0,
+          "animOffset": 82144
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 90628
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 99568
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 24.0,
+          "frames": 31,
+          "seconds": 1.25,
+          "flags": 0,
+          "animOffset": 108508
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 24.0,
+          "frames": 125,
+          "seconds": 5.166666666666667,
+          "flags": 1,
+          "animOffset": 115372
+        },
+        {
+          "id": 11,
+          "label": "work",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 141412
+        },
+        {
+          "id": 12,
+          "label": "listen",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 148756
+        },
+        {
+          "id": 13,
+          "label": "turn",
+          "fps": 24.0,
+          "frames": 43,
+          "seconds": 1.75,
+          "flags": 0,
+          "animOffset": 162132
+        },
+        {
+          "id": 14,
+          "label": "sit",
+          "fps": 24.0,
+          "frames": 41,
+          "seconds": 1.6666666666666667,
+          "flags": 1,
+          "animOffset": 169000
+        },
+        {
+          "id": 15,
+          "label": "rise",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 0,
+          "animOffset": 176216
+        },
+        {
+          "id": 16,
+          "label": "sitdown",
+          "fps": 24.0,
+          "frames": 32,
+          "seconds": 1.2916666666666667,
+          "flags": 0,
+          "animOffset": 184148
+        }
+      ],
+      "stride": 1.32,
+      "motion": "cmu-07-04-planted-v1",
+      "turnMotion": "cmu-69-17",
+      "turnDuration": 1.75,
+      "turnHeading": [
+        0.0,
+        0.4834899741166629,
+        1.0003143493182558,
+        1.6984425644486942,
+        2.4097366231285884,
+        3.1010636347270415,
+        3.660584876392741,
+        4.668991612165476,
+        5.837915268832637,
+        7.581494325241438,
+        9.832730752202206,
+        12.355571214422552,
+        15.234018732484914,
+        18.454849230941942,
+        22.311970938165175,
+        26.491328801237962,
+        30.904516883177028,
+        35.401660216224336,
+        40.16209761711123,
+        44.61863678461202,
+        49.05315399153996,
+        53.677206704314926,
+        57.84292519596166,
+        62.17353657887852,
+        66.15807789556398,
+        70.07111740743235,
+        73.55687226198712,
+        77.00174879500177,
+        80.85777060420158,
+        82.29771560487401,
+        84.34996453069023,
+        86.4767838777718,
+        88.12536571689114,
+        89.43395314862765,
+        90.79632433561969,
+        91.97603612778194,
+        93.15162762068161,
+        94.19444179078513,
+        95.18285361803197,
+        95.78138024841265,
+        96.77164390691303,
+        97.35724398380162,
+        97.81074399486273
+      ],
+      "weightNormalization": "studio-weight-sum255-v1",
+      "provenance": "Microsoft Rocketbox Fire_Male_04 MIT; original industrial shader candidate"
+    },
+    "shift-guard": {
+      "uri": "/xash/shift/cast/a_a7defc0611ce007e6ec0.mdl",
+      "manifestURI": "/xash/shift/cast/manifest.json",
+      "manifestSHA": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+      "sha": "a7defc0611ce007e6ec0e4d719d8c965a37043b010d743889433554e8f71728b",
+      "bytes": 1160204,
+      "bones": 80,
+      "sequences": 17,
+      "flags": "0xc0000000",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -18.0,
+          -18.0,
+          0.0
+        ],
+        [
+          18.0,
+          18.0,
+          66.0
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 944,
+          "drawCommandVertices": 2487,
+          "triangles": 1773,
+          "meshes": 1
+        },
+        {
+          "vertices": 2096,
+          "drawCommandVertices": 5514,
+          "triangles": 4170,
+          "meshes": 1
+        },
+        {
+          "vertices": 1826,
+          "drawCommandVertices": 4514,
+          "triangles": 3572,
+          "meshes": 1
+        }
+      ],
+      "triangleCount": 9515,
+      "maxEmittedPerPart": 5514,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 21596
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 36,
+          "seconds": 1.4583333333333333,
+          "flags": 1,
+          "animOffset": 29584
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 24.0,
+          "frames": 23,
+          "seconds": 0.9166666666666666,
+          "flags": 1,
+          "animOffset": 35864
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 40256
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 53828
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 61604
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 24.0,
+          "frames": 33,
+          "seconds": 1.3333333333333333,
+          "flags": 0,
+          "animOffset": 82004
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 90488
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 99312
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 24.0,
+          "frames": 31,
+          "seconds": 1.25,
+          "flags": 0,
+          "animOffset": 108136
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 24.0,
+          "frames": 125,
+          "seconds": 5.166666666666667,
+          "flags": 1,
+          "animOffset": 114896
+        },
+        {
+          "id": 11,
+          "label": "work",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 140840
+        },
+        {
+          "id": 12,
+          "label": "listen",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 148140
+        },
+        {
+          "id": 13,
+          "label": "turn",
+          "fps": 24.0,
+          "frames": 43,
+          "seconds": 1.75,
+          "flags": 0,
+          "animOffset": 161712
+        },
+        {
+          "id": 14,
+          "label": "sit",
+          "fps": 24.0,
+          "frames": 41,
+          "seconds": 1.6666666666666667,
+          "flags": 1,
+          "animOffset": 168464
+        },
+        {
+          "id": 15,
+          "label": "rise",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 0,
+          "animOffset": 175704
+        },
+        {
+          "id": 16,
+          "label": "sitdown",
+          "fps": 24.0,
+          "frames": 32,
+          "seconds": 1.2916666666666667,
+          "flags": 0,
+          "animOffset": 183644
+        }
+      ],
+      "stride": 1.32,
+      "motion": "cmu-07-04-planted-v1",
+      "turnMotion": "cmu-69-17",
+      "turnDuration": 1.75,
+      "turnHeading": [
+        0.0,
+        0.4834941968534421,
+        1.0003245460971781,
+        1.6984535299347325,
+        2.409741390163015,
+        3.101068755548675,
+        3.660587830687432,
+        4.668997023320494,
+        5.837922989958874,
+        7.581496473982389,
+        9.832735605272138,
+        12.355576805011054,
+        15.23402860149769,
+        18.45485648563332,
+        22.311978260768292,
+        26.491341077035084,
+        30.904520532970558,
+        35.40165781168967,
+        40.16211293065368,
+        44.61862861821613,
+        49.05316408445863,
+        53.67722691164219,
+        57.84293435748113,
+        62.173547268774385,
+        66.1580811482826,
+        70.07112547793197,
+        73.55686777193516,
+        77.00175969476685,
+        80.8577790591534,
+        82.2977322939175,
+        84.34995099045756,
+        86.47679343923272,
+        88.12537183716209,
+        89.4339524010228,
+        90.79631862074494,
+        91.97603847009147,
+        93.15163213746645,
+        94.19443689883532,
+        95.18285946508917,
+        95.78136371098019,
+        96.77164852904572,
+        97.35725230793231,
+        97.81074850898806
+      ],
+      "weightNormalization": "studio-weight-sum255-v1",
+      "provenance": "Microsoft Rocketbox Security_Male_01 MIT; original industrial shader candidate"
+    },
+    "shift-resident": {
+      "uri": "/xash/shift/cast/a_e36292c696c460d70da0.mdl",
+      "manifestURI": "/xash/shift/cast/manifest.json",
+      "manifestSHA": "907e5635ded3029a7ee552428cb8725f625a4a3f5536be46b02866ada43634f7",
+      "sha": "e36292c696c460d70da0eb519f65fce83493e9b8b894081f54a6ad78661b8bdf",
+      "bytes": 1202128,
+      "bones": 80,
+      "sequences": 17,
+      "flags": "0xc0000000",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -18.0,
+          -18.0,
+          0.0
+        ],
+        [
+          18.0,
+          18.0,
+          66.0
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 16,
+          "drawCommandVertices": 24,
+          "triangles": 14,
+          "meshes": 1
+        },
+        {
+          "vertices": 2333,
+          "drawCommandVertices": 6137,
+          "triangles": 4609,
+          "meshes": 1
+        },
+        {
+          "vertices": 1641,
+          "drawCommandVertices": 4027,
+          "triangles": 3213,
+          "meshes": 1
+        },
+        {
+          "vertices": 424,
+          "drawCommandVertices": 1130,
+          "triangles": 840,
+          "meshes": 1
+        },
+        {
+          "vertices": 72,
+          "drawCommandVertices": 146,
+          "triangles": 114,
+          "meshes": 1
+        },
+        {
+          "vertices": 56,
+          "drawCommandVertices": 86,
+          "triangles": 76,
+          "meshes": 1
+        }
+      ],
+      "triangleCount": 8866,
+      "maxEmittedPerPart": 6137,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 21340
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 31,
+          "seconds": 1.25,
+          "flags": 1,
+          "animOffset": 29348
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 24.0,
+          "frames": 23,
+          "seconds": 0.9166666666666666,
+          "flags": 1,
+          "animOffset": 39208
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 43628
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 56768
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 64508
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 24.0,
+          "frames": 33,
+          "seconds": 1.3333333333333333,
+          "flags": 0,
+          "animOffset": 84860
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 93340
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 102364
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 24.0,
+          "frames": 31,
+          "seconds": 1.25,
+          "flags": 0,
+          "animOffset": 111388
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 24.0,
+          "frames": 125,
+          "seconds": 5.166666666666667,
+          "flags": 1,
+          "animOffset": 118288
+        },
+        {
+          "id": 11,
+          "label": "work",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 144764
+        },
+        {
+          "id": 12,
+          "label": "listen",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 152076
+        },
+        {
+          "id": 13,
+          "label": "turn",
+          "fps": 24.0,
+          "frames": 57,
+          "seconds": 2.3333333333333335,
+          "flags": 0,
+          "animOffset": 165216
+        },
+        {
+          "id": 14,
+          "label": "sit",
+          "fps": 24.0,
+          "frames": 41,
+          "seconds": 1.6666666666666667,
+          "flags": 1,
+          "animOffset": 174716
+        },
+        {
+          "id": 15,
+          "label": "rise",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 0,
+          "animOffset": 181924
+        },
+        {
+          "id": 16,
+          "label": "sitdown",
+          "fps": 24.0,
+          "frames": 32,
+          "seconds": 1.2916666666666667,
+          "flags": 0,
+          "animOffset": 190328
+        }
+      ],
+      "stride": 1.596612261298942,
+      "motion": "rocketbox-female-neutral-v1",
+      "turnMotion": "rocketbox-female-left-90",
+      "turnDuration": 2.3333333333333335,
+      "turnHeading": [
+        0.0,
+        0.023665215340085484,
+        0.03297098574673006,
+        0.05965073529535848,
+        0.10101584432113028,
+        0.1618830676643085,
+        0.29719098725615,
+        0.49707193244625264,
+        0.8036685501610595,
+        1.3739657136623122,
+        2.34961482328154,
+        3.667498001033778,
+        5.319456386827771,
+        7.329325719261693,
+        9.692359143355635,
+        12.614458427641809,
+        15.671229141146297,
+        18.315416220268645,
+        20.637518662020053,
+        22.720210385381577,
+        24.751516647444117,
+        27.019037079156107,
+        29.28520337841805,
+        31.645174681304262,
+        33.610372129487004,
+        35.502384029958435,
+        37.25425695865262,
+        39.38207295341497,
+        42.16000882764829,
+        44.97917370700539,
+        48.0820072030343,
+        51.82184406532723,
+        55.757588438988435,
+        59.28541385702735,
+        62.93807610686973,
+        66.69500780471883,
+        70.53930211464356,
+        73.98803570582064,
+        76.75365915471492,
+        79.12968395711188,
+        81.46475529122931,
+        83.31490070761068,
+        84.75598757819608,
+        85.72471552084531,
+        86.54034224824294,
+        87.19818913388899,
+        87.73146661636343,
+        88.25822668630819,
+        88.71376819681889,
+        89.09973660739493,
+        89.33095791522527,
+        89.4711236965854,
+        89.62230694784803,
+        89.7601815552415,
+        89.87893833933356,
+        89.94099777491093,
+        89.9999966734345
+      ],
+      "walkSourceSHA": "e210c9e34949a4eacad0a85021d4d1a59aab177ca1737e6038309896147ebae2",
+      "turnSourceSHA": "240d68bd4ef3ab65a7307256fb733b16bd66b8e2c0e6a437d412cd157e1096c9",
+      "weightNormalization": "studio-weight-sum255-v1",
+      "provenance": "Microsoft Rocketbox Construction_Female_01 MIT; original Blender VII slate-green industrial vest, helmet lamp/tally, genuine licensed female walk/turn and seat-supported source-specific captured transitions with native body clearance; R26 exact original-scale idle-only anatomical Blender wrist/finger relaxation; all other native clips and mesh exact"
+    },
+    "tithe-worker": {
+      "uri": "/xash/worlds/hive/tithe/cast/a_296213445ffb004b9f9a.mdl",
+      "manifestURI": "/xash/worlds/hive/tithe/cast/manifest.json",
+      "manifestSHA": "9cd43cf9a156819441c0f091c237d8bd88bb3bbebb2d3d6075638eb1daae342b",
+      "sha": "296213445ffb004b9f9a3319bee24f5a39b4ff03c33ac448b366e6373db6a130",
+      "bytes": 1425912,
+      "bones": 80,
+      "sequences": 17,
+      "flags": "0xc0000000",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -18.0,
+          -18.0,
+          0.0
+        ],
+        [
+          18.0,
+          18.0,
+          66.0
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 830,
+          "drawCommandVertices": 2348,
+          "triangles": 1604,
+          "meshes": 1
+        },
+        {
+          "vertices": 2034,
+          "drawCommandVertices": 5330,
+          "triangles": 4044,
+          "meshes": 1
+        },
+        {
+          "vertices": 1537,
+          "drawCommandVertices": 3738,
+          "triangles": 3010,
+          "meshes": 1
+        },
+        {
+          "vertices": 424,
+          "drawCommandVertices": 1132,
+          "triangles": 840,
+          "meshes": 1
+        }
+      ],
+      "triangleCount": 9498,
+      "maxEmittedPerPart": 5330,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 21596
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 36,
+          "seconds": 1.4583333333333333,
+          "flags": 1,
+          "animOffset": 29688
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 24.0,
+          "frames": 23,
+          "seconds": 0.9166666666666666,
+          "flags": 1,
+          "animOffset": 35704
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 40076
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 53464
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 61316
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 24.0,
+          "frames": 33,
+          "seconds": 1.3333333333333333,
+          "flags": 0,
+          "animOffset": 81684
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 90128
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 98968
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 24.0,
+          "frames": 31,
+          "seconds": 1.25,
+          "flags": 0,
+          "animOffset": 107808
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 24.0,
+          "frames": 125,
+          "seconds": 5.166666666666667,
+          "flags": 1,
+          "animOffset": 114616
+        },
+        {
+          "id": 11,
+          "label": "work",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 140632
+        },
+        {
+          "id": 12,
+          "label": "listen",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 147904
+        },
+        {
+          "id": 13,
+          "label": "turn",
+          "fps": 24.0,
+          "frames": 43,
+          "seconds": 1.75,
+          "flags": 0,
+          "animOffset": 161292
+        },
+        {
+          "id": 14,
+          "label": "sit",
+          "fps": 24.0,
+          "frames": 41,
+          "seconds": 1.6666666666666667,
+          "flags": 1,
+          "animOffset": 168080
+        },
+        {
+          "id": 15,
+          "label": "rise",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 0,
+          "animOffset": 175272
+        },
+        {
+          "id": 16,
+          "label": "sitdown",
+          "fps": 24.0,
+          "frames": 32,
+          "seconds": 1.2916666666666667,
+          "flags": 0,
+          "animOffset": 183212
+        }
+      ],
+      "stride": 1.311094,
+      "motion": "cmu-07-04-planted-v1",
+      "turnMotion": "cmu-69-17",
+      "turnDuration": 1.75,
+      "turnHeading": [
+        0.0,
+        0.5158802656108056,
+        1.0337390683622065,
+        1.7358472960217146,
+        2.4469692944319363,
+        3.1496341879202214,
+        3.722771193705513,
+        4.742163455047633,
+        5.922794683834071,
+        7.684653752747736,
+        9.948123547307114,
+        12.495555496076793,
+        15.385681329299778,
+        18.621721324475544,
+        22.503421526444676,
+        26.717318031351073,
+        31.141539807051934,
+        35.66631043282582,
+        40.43254417404294,
+        44.88572338711479,
+        49.31339085791865,
+        53.90557292068222,
+        58.07576549625742,
+        62.39431349089115,
+        66.37082350192689,
+        70.27377158598524,
+        73.75196073592647,
+        77.1835534693911,
+        81.00921938766594,
+        82.47665633191927,
+        84.5293822593878,
+        86.6406004349587,
+        88.28414887672545,
+        89.58625887416616,
+        90.95626412591156,
+        92.12826252800589,
+        93.29692527964009,
+        94.34638099520669,
+        95.34130119206435,
+        95.95339852553161,
+        96.92386667655501,
+        97.50742328823385,
+        97.95347487699634
+      ],
+      "weightNormalization": "studio-weight-sum255-v1",
+      "provenance": "Microsoft Rocketbox Construction_Male_06 MIT exact pinned source 0943055db6ec570bcef9f2c8b41c9e5467c808f9; original head, hands, body geometry, tool belt and physical proportions retained; independent work garment art; actual CC0 Quaternius UAL and CMU 07_04/69_17 clean captured-retarget source, world-rest delta rigid locals, exact source phase and body-specific measured clearance; native every-frame gate PASS, actual Xash visual pending; proposed anchor shift only after deliberate QA"
+    },
+    "tithe-watchman": {
+      "uri": "/xash/worlds/hive/tithe/cast/a_5cb51c5ec820f25c8ae6.mdl",
+      "manifestURI": "/xash/worlds/hive/tithe/cast/manifest.json",
+      "manifestSHA": "9cd43cf9a156819441c0f091c237d8bd88bb3bbebb2d3d6075638eb1daae342b",
+      "sha": "5cb51c5ec820f25c8ae69ba5501c713e6ed6b5d249c304f2df162084b99d35ec",
+      "bytes": 1267084,
+      "bones": 80,
+      "sequences": 17,
+      "flags": "0xc0000000",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -18.0,
+          -18.0,
+          0.0
+        ],
+        [
+          18.0,
+          18.0,
+          66.0
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 1164,
+          "drawCommandVertices": 3049,
+          "triangles": 2279,
+          "meshes": 1
+        },
+        {
+          "vertices": 1668,
+          "drawCommandVertices": 4408,
+          "triangles": 3314,
+          "meshes": 1
+        },
+        {
+          "vertices": 1557,
+          "drawCommandVertices": 3790,
+          "triangles": 3052,
+          "meshes": 1
+        }
+      ],
+      "triangleCount": 8645,
+      "maxEmittedPerPart": 4408,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 21980
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 36,
+          "seconds": 1.4583333333333333,
+          "flags": 1,
+          "animOffset": 30108
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 24.0,
+          "frames": 23,
+          "seconds": 0.9166666666666666,
+          "flags": 1,
+          "animOffset": 36136
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 40516
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 53956
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 61744
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 24.0,
+          "frames": 33,
+          "seconds": 1.3333333333333333,
+          "flags": 0,
+          "animOffset": 82120
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 90604
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 99412
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 24.0,
+          "frames": 31,
+          "seconds": 1.25,
+          "flags": 0,
+          "animOffset": 108220
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 24.0,
+          "frames": 125,
+          "seconds": 5.166666666666667,
+          "flags": 1,
+          "animOffset": 115072
+        },
+        {
+          "id": 11,
+          "label": "work",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 140956
+        },
+        {
+          "id": 12,
+          "label": "listen",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 148240
+        },
+        {
+          "id": 13,
+          "label": "turn",
+          "fps": 24.0,
+          "frames": 43,
+          "seconds": 1.75,
+          "flags": 0,
+          "animOffset": 161680
+        },
+        {
+          "id": 14,
+          "label": "sit",
+          "fps": 24.0,
+          "frames": 41,
+          "seconds": 1.6666666666666667,
+          "flags": 1,
+          "animOffset": 168456
+        },
+        {
+          "id": 15,
+          "label": "rise",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 0,
+          "animOffset": 175668
+        },
+        {
+          "id": 16,
+          "label": "sitdown",
+          "fps": 24.0,
+          "frames": 32,
+          "seconds": 1.2916666666666667,
+          "flags": 0,
+          "animOffset": 183616
+        }
+      ],
+      "stride": 1.311094,
+      "motion": "cmu-07-04-planted-v1",
+      "turnMotion": "cmu-69-17",
+      "turnDuration": 1.75,
+      "turnHeading": [
+        0.0,
+        0.5158802656108056,
+        1.0337390683622065,
+        1.7358472960217146,
+        2.4469692944319363,
+        3.1496341879202214,
+        3.722771193705513,
+        4.742163455047633,
+        5.922794683834071,
+        7.684653752747736,
+        9.948123547307114,
+        12.495555496076793,
+        15.385681329299778,
+        18.621721324475544,
+        22.503421526444676,
+        26.717318031351073,
+        31.141539807051934,
+        35.66631043282582,
+        40.43254417404294,
+        44.88572338711479,
+        49.31339085791865,
+        53.90557292068222,
+        58.07576549625742,
+        62.39431349089115,
+        66.37082350192689,
+        70.27377158598524,
+        73.75196073592647,
+        77.1835534693911,
+        81.00921938766594,
+        82.47665633191927,
+        84.5293822593878,
+        86.6406004349587,
+        88.28414887672545,
+        89.58625887416616,
+        90.95626412591156,
+        92.12826252800589,
+        93.29692527964009,
+        94.34638099520669,
+        95.34130119206435,
+        95.95339852553161,
+        96.92386667655501,
+        97.50742328823385,
+        97.95347487699634
+      ],
+      "weightNormalization": "studio-weight-sum255-v1",
+      "provenance": "Microsoft Rocketbox Fire_Male_03 MIT exact pinned source 0943055db6ec570bcef9f2c8b41c9e5467c808f9; original head, gloves, boots, metal protective helmet/collar geometry and body proportions; independent institutional cloth and bronze-steel material; actual CC0 Quaternius UAL and CMU 07_04/69_17 clean captured-retarget source, world-rest delta rigid locals, exact source phase and body-specific clearance; offline native pose gate PASS; actual game art and player stair accessibility pending"
+    },
+    "tithe-sari-original": {
+      "uri": "/xash/worlds/hive/tithe/cast/a_6ba53bc9f4ef788fd0d6.mdl",
+      "manifestURI": "/xash/worlds/hive/tithe/cast/manifest.json",
+      "manifestSHA": "9cd43cf9a156819441c0f091c237d8bd88bb3bbebb2d3d6075638eb1daae342b",
+      "sha": "6ba53bc9f4ef788fd0d6bee093c408f12b2a931f68d155e67f577f9fa928404c",
+      "bytes": 3642496,
+      "bones": 61,
+      "sequences": 17,
+      "flags": "0xc0000000",
+      "groups": 1,
+      "headerBoundsNative": [
+        [
+          -18.0,
+          -18.0,
+          0.0
+        ],
+        [
+          18.0,
+          18.0,
+          66.0
+        ]
+      ],
+      "parts": [
+        {
+          "vertices": 6477,
+          "drawCommandVertices": 14168,
+          "triangles": 12126,
+          "meshes": 3
+        },
+        {
+          "vertices": 2026,
+          "drawCommandVertices": 4632,
+          "triangles": 3454,
+          "meshes": 1
+        },
+        {
+          "vertices": 4290,
+          "drawCommandVertices": 10976,
+          "triangles": 8078,
+          "meshes": 3
+        },
+        {
+          "vertices": 663,
+          "drawCommandVertices": 1892,
+          "triangles": 1268,
+          "meshes": 4
+        }
+      ],
+      "triangleCount": 24926,
+      "maxEmittedPerPart": 14168,
+      "clips": [
+        {
+          "id": 0,
+          "label": "idle",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 17612
+        },
+        {
+          "id": 1,
+          "label": "walk",
+          "fps": 24.0,
+          "frames": 36,
+          "seconds": 1.4583333333333333,
+          "flags": 1,
+          "animOffset": 28292
+        },
+        {
+          "id": 2,
+          "label": "run",
+          "fps": 24.0,
+          "frames": 23,
+          "seconds": 0.9166666666666666,
+          "flags": 1,
+          "animOffset": 35480
+        },
+        {
+          "id": 3,
+          "label": "gesture",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 40720
+        },
+        {
+          "id": 4,
+          "label": "crouch",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 56432
+        },
+        {
+          "id": 5,
+          "label": "crouch_idle",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 65968
+        },
+        {
+          "id": 6,
+          "label": "hop",
+          "fps": 24.0,
+          "frames": 33,
+          "seconds": 1.3333333333333333,
+          "flags": 0,
+          "animOffset": 89444
+        },
+        {
+          "id": 7,
+          "label": "leap",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 99248
+        },
+        {
+          "id": 8,
+          "label": "fall",
+          "fps": 24.0,
+          "frames": 61,
+          "seconds": 2.5,
+          "flags": 1,
+          "animOffset": 110304
+        },
+        {
+          "id": 9,
+          "label": "land",
+          "fps": 24.0,
+          "frames": 31,
+          "seconds": 1.25,
+          "flags": 0,
+          "animOffset": 121360
+        },
+        {
+          "id": 10,
+          "label": "kneel",
+          "fps": 24.0,
+          "frames": 125,
+          "seconds": 5.166666666666667,
+          "flags": 1,
+          "animOffset": 129464
+        },
+        {
+          "id": 11,
+          "label": "work",
+          "fps": 24.0,
+          "frames": 49,
+          "seconds": 2.0,
+          "flags": 1,
+          "animOffset": 161220
+        },
+        {
+          "id": 12,
+          "label": "listen",
+          "fps": 24.0,
+          "frames": 71,
+          "seconds": 2.9166666666666665,
+          "flags": 1,
+          "animOffset": 170416
+        },
+        {
+          "id": 13,
+          "label": "turn",
+          "fps": 24.0,
+          "frames": 43,
+          "seconds": 1.75,
+          "flags": 0,
+          "animOffset": 186128
+        },
+        {
+          "id": 14,
+          "label": "sit",
+          "fps": 24.0,
+          "frames": 41,
+          "seconds": 1.6666666666666667,
+          "flags": 1,
+          "animOffset": 194268
+        },
+        {
+          "id": 15,
+          "label": "rise",
+          "fps": 24.0,
+          "frames": 25,
+          "seconds": 1.0,
+          "flags": 0,
+          "animOffset": 203256
+        },
+        {
+          "id": 16,
+          "label": "sitdown",
+          "fps": 24.0,
+          "frames": 32,
+          "seconds": 1.2916666666666667,
+          "flags": 0,
+          "animOffset": 211988
+        }
+      ],
+      "stride": 1.291398978862481,
+      "motion": "cmu-07-04-planted-v1",
+      "turnMotion": "cmu-69-17",
+      "turnDuration": 1.75,
+      "turnHeading": [
+        0.0,
+        0.5158802656108056,
+        1.0337390683622065,
+        1.7358472960217146,
+        2.4469692944319363,
+        3.1496341879202214,
+        3.722771193705513,
+        4.742163455047633,
+        5.922794683834071,
+        7.684653752747736,
+        9.948123547307114,
+        12.495555496076793,
+        15.385681329299778,
+        18.621721324475544,
+        22.503421526444676,
+        26.717318031351073,
+        31.141539807051934,
+        35.66631043282582,
+        40.43254417404294,
+        44.88572338711479,
+        49.31339085791865,
+        53.90557292068222,
+        58.07576549625742,
+        62.39431349089115,
+        66.37082350192689,
+        70.27377158598524,
+        73.75196073592647,
+        77.1835534693911,
+        81.00921938766594,
+        82.47665633191927,
+        84.5293822593878,
+        86.6406004349587,
+        88.28414887672545,
+        89.58625887416616,
+        90.95626412591156,
+        92.12826252800589,
+        93.29692527964009,
+        94.34638099520669,
+        95.34130119206435,
+        95.95339852553161,
+        96.92386667655501,
+        97.50742328823385,
+        97.95347487699634
+      ],
+      "weightNormalization": "studio-weight-sum255-v1",
+      "provenance": "Original project Sari felinid preset (MakeHuman CC0 official pinned rig, titleknown ears CC0, JALdMIC muzzle/feline morphs CC-BY, Elvaerwyn tail CC-BY, Nyloseth eyes CC0); original source wardrobe and all distinctive geometry retained. Actual source-derived rigid motion and secondary authored tail fit. Offline native narrow PASS, actual game visual pending. Exact source-preserving simultaneous native bodypart split corrects pinned Xash draw-array overflow (31,610→14,168 / 4,632 / 10,976 / 1,892 emitted vertices). Source-native raw triangle and animation comparison exact."
+    }
+  },
+  "nativeLanes": [
+    {
+      "zone": "epilogue",
+      "bspSha256": "e12ec03569d11525c42d7ecb7703dae2d9822810cb68b37170c67a0c82e74294",
+      "actor": "epilogue-ivo",
+      "fromMetres": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "toMetres": [
+        -12.0,
+        0.0,
+        0.0
+      ],
+      "laneDistanceMetres": 0.0,
+      "centerSamples": 1,
+      "standHullBlocked": 0,
+      "conservativeBodySamples": 567,
+      "bodySolid": 0,
+      "floorSupportSamples": 9,
+      "floorUnsupported": 0
+    },
+    {
+      "zone": "epilogue",
+      "bspSha256": "e12ec03569d11525c42d7ecb7703dae2d9822810cb68b37170c67a0c82e74294",
+      "actor": "epilogue-sari",
+      "fromMetres": [
+        12.0,
+        0.0,
+        2.0
+      ],
+      "toMetres": [
+        12.0,
+        0.0,
+        2.0
+      ],
+      "laneDistanceMetres": 0.0,
+      "centerSamples": 1,
+      "standHullBlocked": 0,
+      "conservativeBodySamples": 567,
+      "bodySolid": 0,
+      "floorSupportSamples": 9,
+      "floorUnsupported": 0
+    },
+    {
+      "zone": "epilogue",
+      "bspSha256": "e12ec03569d11525c42d7ecb7703dae2d9822810cb68b37170c67a0c82e74294",
+      "actor": "resident-a",
+      "fromMetres": [
+        -14.0,
+        0.0,
+        6.0
+      ],
+      "toMetres": [
+        -11.0,
+        0.0,
+        6.0
+      ],
+      "laneDistanceMetres": 3.0,
+      "centerSamples": 121,
+      "standHullBlocked": 0,
+      "conservativeBodySamples": 68607,
+      "bodySolid": 0,
+      "floorSupportSamples": 1089,
+      "floorUnsupported": 0
+    },
+    {
+      "zone": "epilogue",
+      "bspSha256": "e12ec03569d11525c42d7ecb7703dae2d9822810cb68b37170c67a0c82e74294",
+      "actor": "resident-b-any-verdict",
+      "fromMetres": [
+        9.0,
+        0.0,
+        -5.0
+      ],
+      "toMetres": [
+        12.0,
+        0.0,
+        -5.0
+      ],
+      "laneDistanceMetres": 3.0,
+      "centerSamples": 121,
+      "standHullBlocked": 0,
+      "conservativeBodySamples": 68607,
+      "bodySolid": 0,
+      "floorSupportSamples": 1089,
+      "floorUnsupported": 0
+    },
+    {
+      "zone": "verdict",
+      "bspSha256": "f0ec0c147ec634c6695890017254921007eb71d129897dfd21b175321740ab12",
+      "actor": "verdict-ivo",
+      "fromMetres": [
+        13.0,
+        0.0,
+        1.0
+      ],
+      "toMetres": [
+        13.0,
+        0.0,
+        1.0
+      ],
+      "laneDistanceMetres": 0.0,
+      "centerSamples": 1,
+      "standHullBlocked": 0,
+      "conservativeBodySamples": 567,
+      "bodySolid": 0,
+      "floorSupportSamples": 9,
+      "floorUnsupported": 0
+    }
+  ],
+  "notes": "Generic model bounds vs exact existing weighted native headers. Conservative native hull and point envelope checks only; native skin/attachments all-frame and real player/NPC movement required later."
+}

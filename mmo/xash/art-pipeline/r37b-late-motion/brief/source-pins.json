@@ -1,0 +1,95 @@
+{
+  "repository": "starikovyaroslav/atelier-creator",
+  "commit": "22958000740f47b6eda710cf913a9d6dd3506857",
+  "tree": "91032b665e9836713e63d1f37ab56af0f0f0359a",
+  "files": [
+    {
+      "path": "mmo/xash/view/hive-chapter-runtime.mjs",
+      "gitBlob": "0d9c7b071d62460ece3a2c0eb805a279a864d8a6"
+    },
+    {
+      "path": "mmo/xash/view/hive-chapter-ambient.mjs",
+      "gitBlob": "8ee617c0b19011340497ec7ab56d33bf672760d7"
+    },
+    {
+      "path": "mmo/xash/view/arrival-ambient.mjs",
+      "gitBlob": "0390b3663fcccd2fb423ea74eb2f9155fef78433"
+    },
+    {
+      "path": "mmo/xash/view/zone-contract.mjs",
+      "gitBlob": "5c37cc8229160eb29d72569b5abc6e82a23eddc2"
+    },
+    {
+      "path": "mmo/xash/view/tithe-native-visuals.mjs",
+      "gitBlob": "94ac7b57e02a733a4851b4ed73d0c8bf40daae2c"
+    },
+    {
+      "path": "mmo/xash/view/tithe-living-scene.mjs",
+      "gitBlob": "c84f7f55999319d33ea10c663fb0a9fe4ceac2eb"
+    },
+    {
+      "path": "mmo/xash/view/shift-vii-runtime.mjs",
+      "gitBlob": "839d529c8c63a77c536f543d034e8c14cde1be7f"
+    },
+    {
+      "path": "mmo/xash/view/epilogue-layout.json",
+      "gitBlob": "8c0fe77f38a193d59fd5c9c403705ff8668bdd79"
+    },
+    {
+      "path": "mmo/xash/view/vox-layout.json",
+      "gitBlob": "691cef5c889921126d713b5fbc208267963a28a1"
+    },
+    {
+      "path": "mmo/xash/view/verdict-layout.json",
+      "gitBlob": "71870e8b2b7742ba40aa2122f0eb3a7efdb73e79"
+    },
+    {
+      "path": "mmo/xash/sdk/hive_client.cpp",
+      "gitBlob": "78d51692e723706483e514d50037039a51f966e8"
+    },
+    {
+      "path": "mmo/xash/view/shift-cast-policy.mjs",
+      "gitBlob": "f1815f55096c19f422921e22099557e99ed9f6d8"
+    },
+    {
+      "path": "mmo/xash/view/shift-npc-brain.mjs",
+      "gitBlob": "f00e57acb0cbb0144f449f599f0628863e49a83e"
+    },
+    {
+      "path": "mmo/xash/view/shift-turn-motion.mjs",
+      "gitBlob": "e3e0a32de6cb0e0035c43e0be98a78e7d3b1e16d"
+    },
+    {
+      "path": "mmo/xash/view/tithe-shift-runtime.mjs",
+      "gitBlob": "936b56887139602cb88625afa642e3e32a6c8bbc"
+    },
+    {
+      "path": "mmo/xash/view/tithe-sari-motion.mjs",
+      "gitBlob": "20b8784c706c9c98c52c23e5a6e5f209e0c4fce6"
+    },
+    {
+      "path": "mmo/xash/view/tithe-worker-motion.mjs",
+      "gitBlob": "613d46bdde9e728d1103f75e10712b83ec810e90"
+    },
+    {
+      "path": "mmo/xash/view/tithe-watchman-motion.mjs",
+      "gitBlob": "14b6e3f9c2d4557e07b729ebedb81f3f193130ee"
+    },
+    {
+      "path": "mmo/xash/view/tithe-clerk-motion.mjs",
+      "gitBlob": "e434aef60d44612e9b64c38b4a273a2c6a368bf5"
+    },
+    {
+      "path": "mmo/xash/view/arrakis-surveyor-motion.mjs",
+      "gitBlob": "59f21f55970db7e1c8a416c08ae4c0f22e5b2163"
+    },
+    {
+      "path": "mmo/xash/view/hive-chapter-data.mjs",
+      "gitBlob": "c937ff0d6a24000ce7042c363c6fe2935bf8174e"
+    },
+    {
+      "path": "mmo/xash/view/hive-native-chapter.mjs",
+      "gitBlob": "e0eb7b9774a205b227b88c1bcce55d25e11ee9a7"
+    }
+  ]
+}

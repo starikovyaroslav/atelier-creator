@@ -1,0 +1,188 @@
+{
+  "shift-resident": {
+    "preserved": 1201620,
+    "sourceSize": 1202128,
+    "checks": {
+      "0": {
+        "min": -14787,
+        "max": 32058,
+        "maxOffset": 5336,
+        "streamBytes": 6060,
+        "maxRotationErrorDeg": 0.002095428999692518,
+        "maxTranslationErrorMM": 0.053944531828165054
+      },
+      "1": {
+        "min": -17980,
+        "max": 32465,
+        "maxOffset": 3176,
+        "streamBytes": 3840,
+        "maxRotationErrorDeg": 0.0027287856379190566,
+        "maxTranslationErrorMM": 0.05141645669937134
+      },
+      "4": {
+        "min": -14802,
+        "max": 32058,
+        "maxOffset": 2264,
+        "streamBytes": 2904,
+        "maxRotationErrorDeg": 0.0022007283052390986,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "5": {
+        "min": -16646,
+        "max": 32465,
+        "maxOffset": 2264,
+        "streamBytes": 2904,
+        "maxRotationErrorDeg": 0.0027287856379190566,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "6": {
+        "min": -15015,
+        "max": 32465,
+        "maxOffset": 2264,
+        "streamBytes": 2904,
+        "maxRotationErrorDeg": 0.0027287856379190566,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "7": {
+        "min": -14802,
+        "max": 32058,
+        "maxOffset": 2264,
+        "streamBytes": 2904,
+        "maxRotationErrorDeg": 0.0022007283052390986,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "13": {
+        "min": -22032,
+        "max": 32058,
+        "maxOffset": 4448,
+        "streamBytes": 5148,
+        "maxRotationErrorDeg": 0.002123718589357866,
+        "maxTranslationErrorMM": 0.053882598876953125
+      }
+    }
+  },
+  "tithe-worker": {
+    "preserved": 1425404,
+    "sourceSize": 1425912,
+    "checks": {
+      "0": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 5236,
+        "streamBytes": 5960,
+        "maxRotationErrorDeg": 0.002041199365415666,
+        "maxTranslationErrorMM": 0.053944531828165054
+      },
+      "1": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 3076,
+        "streamBytes": 3740,
+        "maxRotationErrorDeg": 0.002742446016259082,
+        "maxTranslationErrorMM": 0.05141645669937134
+      },
+      "4": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 2164,
+        "streamBytes": 2804,
+        "maxRotationErrorDeg": 0.002214388683579124,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "5": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 2164,
+        "streamBytes": 2804,
+        "maxRotationErrorDeg": 0.002742446016259082,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "6": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 2164,
+        "streamBytes": 2804,
+        "maxRotationErrorDeg": 0.002742446016259082,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "7": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 2164,
+        "streamBytes": 2804,
+        "maxRotationErrorDeg": 0.002214388683579124,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "13": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 4348,
+        "streamBytes": 5048,
+        "maxRotationErrorDeg": 0.0022220572217738497,
+        "maxTranslationErrorMM": 0.052984803915023804
+      }
+    }
+  },
+  "tithe-watchman": {
+    "preserved": 1266576,
+    "sourceSize": 1267084,
+    "checks": {
+      "0": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 5104,
+        "streamBytes": 5840,
+        "maxRotationErrorDeg": 0.002079828870973582,
+        "maxTranslationErrorMM": 0.053944531828165054
+      },
+      "1": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 3064,
+        "streamBytes": 3740,
+        "maxRotationErrorDeg": 0.002742446016259082,
+        "maxTranslationErrorMM": 0.05141645669937134
+      },
+      "4": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 2152,
+        "streamBytes": 2804,
+        "maxRotationErrorDeg": 0.002214388683579124,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "5": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 2152,
+        "streamBytes": 2804,
+        "maxRotationErrorDeg": 0.002742446016259082,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "6": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 2152,
+        "streamBytes": 2804,
+        "maxRotationErrorDeg": 0.002742446016259082,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "7": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 2152,
+        "streamBytes": 2804,
+        "maxRotationErrorDeg": 0.002214388683579124,
+        "maxTranslationErrorMM": 0.05394010804593563
+      },
+      "13": {
+        "min": -32767,
+        "max": 32766,
+        "maxOffset": 4336,
+        "streamBytes": 5048,
+        "maxRotationErrorDeg": 0.0022417882308935215,
+        "maxTranslationErrorMM": 0.052984803915023804
+      }
+    }
+  }
+}

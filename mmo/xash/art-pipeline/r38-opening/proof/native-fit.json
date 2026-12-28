@@ -1,0 +1,101 @@
+{
+  "status": "exact native BSP camera/rays/actor body/support finite sample PASS",
+  "bspSHA256": "b89c3124350efe279c63143b54b7786784a23f8ac661e0f2abe8e6534000d121",
+  "bspBytes": 5806600,
+  "cameraProbes": 135,
+  "rayProbes": 220807,
+  "bodyProbes": 201150,
+  "floorProbes": 40230,
+  "minActorCenterDistanceMetres": 0.97082439194738,
+  "minCameraActorHorizontalDistanceMetres": 1.956559480312316,
+  "beats": [
+    {
+      "beat": 0,
+      "eye": [
+        0,
+        2.4,
+        22
+      ],
+      "look": [
+        0,
+        3.8,
+        2
+      ],
+      "cameraProbeCount": 27,
+      "lookRayCount": 802,
+      "subjects": []
+    },
+    {
+      "beat": 1,
+      "eye": [
+        2.3,
+        1.85,
+        6.8
+      ],
+      "look": [
+        -1.25,
+        1.48,
+        3.8
+      ],
+      "cameraProbeCount": 27,
+      "lookRayCount": 187,
+      "subjects": [
+        "clerk",
+        "worker"
+      ]
+    },
+    {
+      "beat": 2,
+      "eye": [
+        -1.25,
+        1.65,
+        5.5
+      ],
+      "look": [
+        -3,
+        1.48,
+        6.375
+      ],
+      "cameraProbeCount": 27,
+      "lookRayCount": 79,
+      "subjects": [
+        "worker"
+      ]
+    },
+    {
+      "beat": 3,
+      "eye": [
+        1.05,
+        1.72,
+        4.6
+      ],
+      "look": [
+        0,
+        1.46,
+        2
+      ],
+      "cameraProbeCount": 27,
+      "lookRayCount": 113,
+      "subjects": [
+        "clerk"
+      ]
+    },
+    {
+      "beat": 4,
+      "eye": [
+        0,
+        1.78,
+        24
+      ],
+      "look": [
+        0,
+        1.78,
+        2
+      ],
+      "cameraProbeCount": 27,
+      "lookRayCount": 881,
+      "subjects": []
+    }
+  ],
+  "scope": "BSP world point hull tests, not native model silhouette or raster; actual real rendered composition required"
+}

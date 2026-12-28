@@ -38,7 +38,7 @@ export async function playShiftIntro(engine,canvas,{reduced=false,resume=false,a
   body.dataset.shiftIntroActors=String(roster.length);
  }
  const caption=el('div','arrival-intro-caption'),skip=el('button','arrival-skip','Пропустить вступление'),overlay=el('dialog','shift-intro-overlay');
- skip.type='button';skip.autofocus=true;overlay.setAttribute('aria-label','Вступление Смены VII');overlay.append(caption,skip);let cancelled=false;skip.onclick=()=>{cancelled=true;};overlay.addEventListener('cancel',e=>{e.preventDefault();cancelled=true;});let start=null,last=-Infinity,count=0;
+ skip.type='button';skip.autofocus=true;overlay.setAttribute('aria-label','Вступление Смены VII');overlay.append(caption,skip);let cancelled=false;skip.onclick=()=>{cancelled=true;};overlay.addEventListener('cancel',e=>{e.preventDefault();cancelled=true;});let start=null,last=-Infinity,lastBeat=-1,count=0;
  body.dataset.shiftIntro='playing';
  const gate=e=>{if((MOVE_KEYS.includes(e.code)||e.code==='KeyE')&&!(e.code==='Space'&&e.target===skip)){e.preventDefault();e.stopImmediatePropagation();}};
  const mouseGate=e=>{if(!e.target.closest?.('.arrival-skip')){e.preventDefault();e.stopImmediatePropagation();}};
@@ -50,13 +50,31 @@ export async function playShiftIntro(engine,canvas,{reduced=false,resume=false,a
  if(!skipIntro){body.append(overlay);overlay.showModal();keepUnlocked();skip.focus();}
  let outcome=resume?'resumed':reduced?'reduced':'complete';
  try{
-  if(!skipIntro)outcome=await new Promise(resolve=>{function frame(now){
+  // Native load receipts are emitted over multiple actual renderer frames.
+  // Warm the already mounted opening scenery behind the existing dialog,
+  // not in a second scene. The narrative clock begins only after reveal.
+  const warm=artCast&&Number(body.dataset.shiftR18AuthorityCount)===3&&Number(body.dataset.shiftLoreCount)>0;
+  if(!skipIntro&&warm){
+   body.dataset.shiftIntro='warming';body.dataset.shiftIntroWarmup='pending';overlay.style.background='#111b20';caption.textContent='Подготовка сцены…';
+   const expected=[...models.values(),'shift_hero_clerk','hive_r18_authority_entry','hive_r18_authority_plaza','hive_r18_authority_registrar','hive_aquila_large','hive_aquila_gantry','hive_banner','hive_decree','hive_reliquary'].map(id=>'HIVE_ACTOR_LOADED models/hive/'+id+'.mdl');
+   const warmStart=performance.now();let settled=0;draw(shiftIntroSample(0,{turnPolicies}),0);
+   const result=await new Promise(resolve=>{function ready(now){
+    if(cancelled||document.hidden){resolve(cancelled?'skipped':'interrupted');return;}
+    const log=document.getElementById('log')?.textContent||'',all=expected.every(q=>log.includes(q));
+    if(all&&++settled>=3){resolve('ready');return;}
+    if(now-warmStart>=12000){resolve('timeout');return;}
+    requestAnimationFrame(ready);
+   }requestAnimationFrame(ready);});
+   body.dataset.shiftIntroWarmup=result;body.dataset.shiftIntroWarmupMs=String(Math.round(performance.now()-warmStart));overlay.style.removeProperty('background');caption.textContent='';
+   if(result==='skipped'||result==='interrupted')outcome=result;
+  }else body.dataset.shiftIntroWarmup='bypassed';
+  if(!skipIntro&&!cancelled&&!document.hidden){body.dataset.shiftIntro='playing';outcome=await new Promise(resolve=>{function frame(now){
    if(start===null)start=now;const t=now-start;
    if(cancelled||document.hidden||t>=SHIFT_INTRO_DURATION){resolve(cancelled?'skipped':document.hidden?'interrupted':'complete');return;}
-   const sample=shiftIntroSample(t);caption.textContent=sample.caption;
-   if(now-last>=125){draw(sample,t);last=now;}else command('hive_arrival_camera '+sample.view.map(fmt).join(' '));
+   const sample=shiftIntroSample(t,{turnPolicies});if(lastBeat!==sample.beat){caption.textContent=sample.caption;body.dataset.shiftIntroBeat=String(sample.beat);}
+   if(lastBeat!==sample.beat||now-last>=80){draw(sample,t);last=now;lastBeat=sample.beat;}else command('hive_arrival_camera '+sample.view.map(fmt).join(' '));
    body.dataset.shiftIntroSamples=String(++count);requestAnimationFrame(frame);
-  }requestAnimationFrame(frame);});
+  }requestAnimationFrame(frame);});}else if(!skipIntro){outcome=cancelled?'skipped':'interrupted';}
  }finally{
   const final=shiftIntroSample(SHIFT_INTRO_DURATION,{skip:true});draw(final,SHIFT_INTRO_DURATION);release();
   for(const type of ['keydown','keyup'])window.removeEventListener(type,gate,true);

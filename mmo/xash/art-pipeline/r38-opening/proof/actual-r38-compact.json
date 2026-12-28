@@ -1,0 +1,199 @@
+{
+  "stage": {
+    "physicalFiles": 466,
+    "physicalBytes": 242802186,
+    "manifest": "16dc1f1311d6dec63017a79e74ea1010d901a72a7132d8b03e2cb6a40ce3d200",
+    "shiftManifest": "e8de290387ab4edcf6f6154ced51d6917e57e56a64e83c954c27437cfabc698c",
+    "nested": 295,
+    "logical": 173,
+    "baseManifest": "95583fdaf3479d8bd3837f5ed55da7c8e60d12ef4d304f92a17d7adecff41901",
+    "baseSource": "477e9a440b9308ac6ef0e5977df640a4171102c0",
+    "runtime": "304bb690f05c39836ef530252ed44e4185ebba3fbe20fa3ed47b9187647da18c",
+    "changed": [
+      "hive-build-manifest.json",
+      "shift-lab-manifest.json",
+      "xash/runtime/hive.js"
+    ],
+    "unchanged": 463,
+    "sourcePatch": "ed2f2ea6fe9e679f59cf54c3ca20b66fdd2bc3ab7ea2753cfef31d34dfe0734f",
+    "runtimePatch": "10891645f5d780cda11b95b6828acbba4c11053f19caf414352491e9a762b3ba",
+    "scope": "Only original native Shift VII intro cinematics and actor staging, actual pending; V76 all other exact bytes."
+  },
+  "actualBranches": {
+    "legal": {
+      "scope": "fresh complete legal",
+      "actualEvents": 7,
+      "saveSHA256": "bcfb731010bcba08d2b164795934bd501421df4713268ba11b8cc8d47f7de9fc",
+      "namedKeysExactSameSessionReload": true,
+      "exactReceiptRecords": 40,
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    },
+    "witness": {
+      "scope": "fresh witness skipped warmup; normal same-profile exact 5-event resume and final ration/exit",
+      "actualEvents": 7,
+      "saveSHA256": "cbb62228e6e739fdeb688fd659abcfa5a9d224c7c1b02103b1da6c21a5b34f98",
+      "namedKeysExactSameSessionReload": true,
+      "exactReceiptRecords": 40,
+      "errors": [],
+      "external": [],
+      "sockets": 0
+    }
+  },
+  "warmupActualMs": [
+    7723,
+    7646,
+    7015
+  ],
+  "skipActual": {
+    "status": "skipped",
+    "warmup": "skipped",
+    "ms": 5773,
+    "pose": "0.00,-864.00,36.03,0.00,90.00,28.00,1",
+    "raw": null
+  },
+  "reducedReplayActual": {
+    "status": "pass-genuine-reduced-fresh-replay",
+    "intro": {
+      "status": "reduced",
+      "warmup": "bypassed",
+      "pose": "0.00,-864.00,36.03,0.00,90.00,28.00,1",
+      "overlay": false,
+      "beat": null
+    },
+    "archiveNewKeyCount": 1,
+    "archiveRawExact": true,
+    "allNamedExact": true,
+    "errors": [],
+    "external": [],
+    "sockets": 0,
+    "exactReceiptRecords": 22
+  },
+  "legalControls": {
+    "floor": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "peak": [
+      0,
+      -864,
+      78.09,
+      0,
+      90,
+      28,
+      0
+    ],
+    "crouch": [
+      0,
+      -864,
+      18.03,
+      0,
+      90,
+      12,
+      1
+    ],
+    "back": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "saveExact": true
+  },
+  "witnessControls": {
+    "floor": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "peak": [
+      0,
+      -864,
+      78.09,
+      0,
+      90,
+      28,
+      0
+    ],
+    "crouch": [
+      0,
+      -864,
+      18.03,
+      0,
+      90,
+      12,
+      1
+    ],
+    "back": [
+      0,
+      -864,
+      36.03,
+      0,
+      90,
+      28,
+      1
+    ],
+    "saveExact": true
+  },
+  "visible1280CompositorFrames": [
+    {
+      "frame": "screen-016.jpg",
+      "caption": "Смена VII · Площадь регистрации",
+      "sourceSHA256": "2914b5a487b8c36bc51cca4765b3418c87435f0194bcd6591c8133f50549f718",
+      "nativePose": "0.00,-864.00,36.03,0.00,90.00,28.00,1"
+    },
+    {
+      "frame": "screen-023.jpg",
+      "caption": "Регистратор: «Наряд есть. Отметка счётчика отсутствует. Без неё пайка не будет».",
+      "sourceSHA256": "2d6ac925d9f5e05cec877b561da9aeebd6f9b5ca2e8ff36dbb4a1722567f075c",
+      "nativePose": "0.00,-864.00,36.03,0.00,90.00,28.00,1"
+    },
+    {
+      "frame": "screen-030.jpg",
+      "caption": "Иво: «Я был здесь. Счётчик сбился. Я три смены не получал пайка».",
+      "sourceSHA256": "3f23c98fd51672d6d3cec729051ac6787a859975ac5d5fcf5e1a5bb0bd3b59b3",
+      "nativePose": "0.00,-864.00,36.03,0.00,90.00,28.00,1"
+    },
+    {
+      "frame": "screen-038.jpg",
+      "caption": "Регистратор: «Следующий. Вы тоже без допуска. Подходите».",
+      "sourceSHA256": "42c13ebe16c60366e75efcc129da32f0f6822ca122c100a6cf285287627009fa",
+      "nativePose": "0.00,-864.00,36.03,0.00,90.00,28.00,1"
+    },
+    {
+      "frame": "screen-046.jpg",
+      "caption": "Подойдите к регистратору. Получите временный допуск.",
+      "sourceSHA256": "d65050ca01407e492ecd64c834f61e193f17c4146a36a1cc2ae383dfa7ff8c0a",
+      "nativePose": "0.00,-864.00,36.03,0.00,90.00,28.00,1"
+    }
+  ],
+  "witnessPrefixSHA256": "f63b1f5d1ae61e093d5dbd146ff3eab0f0d5511074ac177da46ebe88aed70912",
+  "archiveSHA256": {
+    "R38-cinematic-offline-exact.tar.gz": "c3ecb05da80980e9afa61d06460344c01f194c6f7c38b218a13b40a794ba7205",
+    "R38-V1-actual-triage.tar.gz": "c916eea73b2a3e23bdeee2efb1d44069c2c2886a03daf7d7993a9414dcacccff",
+    "R38-V2-native-warmup-offline-exact.tar.gz": "ce976f83cdf8e767d9eb55c49acf86c7303bf6b32ea5140203c28faa94bc6d5a",
+    "R38-V2-compositor-legal-actual.tar.gz": "91a15dca6a3f24267fcc9819c34054968feb931e82dbcb0bc6fb555b0934b755",
+    "R38-V2-witness-five-genuine-prefix.tar.gz": "6103adafc4c99e47c99c0beeb5d2c93b4fab0683545f289c9a28a7ab0da8421b",
+    "R38-V2-witness-replay-actual.tar.gz": "aee51b2d75f698b6419cecd493698a78e8465d6fd200e795ed17908d5e4ccfa7"
+  },
+  "limitations": [
+    "V1 actual intro had blank native signage until renderer model receipts; V2 pre-roll fixed. Finite native software renderer observed 7.0–7.7s prep, not a hardware performance claim.",
+    "Actual baseline controls and V2 initial fixed-time crouch observer sampled transitional eye/hull; failures preserved, true measured controls in legal and witness passed.",
+    "1280 full legal observer stalled after true five-beat cinematic and controls; 720 fresh legal complete, witness split after genuine decision.",
+    "No actual hidden-tab scenario; source cancellation only. No AAA claim; existing old cast broad gesture, no new models.",
+    "R27 hands and R32 screen dust remain HOLD."
+  ]
+}

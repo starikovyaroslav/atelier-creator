@@ -1,0 +1,5 @@
+{
+  "status": "source and exact runtime extracted module equal",
+  "checks": 5964,
+  "sourcePatchOnlyTwoModules": true
+}

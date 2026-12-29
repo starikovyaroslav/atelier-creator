@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "provenance": "original-procedural-source",
+  "sourceSHA": "ebdc72a7e5834f21791120e3df170f9778ef7b62dde8fccb46a590156fcb233a",
+  "assets": [
+    {
+      "id": "air-bed",
+      "file": "air-bed.wav",
+      "category": "ambience",
+      "bytes": 352844,
+      "sha256": "d07bb6c9ce19efaefa8d7c7fcf142c636f1576080b8f55df65a28602d9135b63",
+      "sampleRate": 22050,
+      "frames": 176400,
+      "seconds": 8.0,
+      "channels": 1,
+      "bitDepth": 16,
+      "provenance": "original-procedural-source"
+    },
+    {
+      "id": "machine-fault",
+      "file": "machine-fault.wav",
+      "category": "ambience",
+      "bytes": 352844,
+      "sha256": "0bce9ad9587505d9558e57cdd271853bc272c642b8105db1e4a5bcd05296fc65",
+      "sampleRate": 22050,
+      "frames": 176400,
+      "seconds": 8.0,
+      "channels": 1,
+      "bitDepth": 16,
+      "provenance": "original-procedural-source"
+    },
+    {
+      "id": "machine-healthy",
+      "file": "machine-healthy.wav",
+      "category": "ambience",
+      "bytes": 352844,
+      "sha256": "73ea6073f41c4a6006e2a89bb1a0720b636c3900cd885f7f25375be8e3ef0c7d",
+      "sampleRate": 22050,
+      "frames": 176400,
+      "seconds": 8.0,
+      "channels": 1,
+      "bitDepth": 16,
+      "provenance": "original-procedural-source"
+    },
+    {
+      "id": "footstep-1",
+      "file": "footstep-1.wav",
+      "category": "effects",
+      "bytes": 6924,
+      "sha256": "da3f1c0e8fb5133584d5cb973807c1fd523577b1bff1e02f45fe858fe23c7e2e",
+      "sampleRate": 22050,
+      "frames": 3440,
+      "seconds": 0.15600907029478459,
+      "channels": 1,
+      "bitDepth": 16,
+      "provenance": "original-procedural-source"
+    },
+    {
+      "id": "footstep-2",
+      "file": "footstep-2.wav",
+      "category": "effects",
+      "bytes": 7630,
+      "sha256": "b6df85a8bd58833fe2f3be8c4e5f4520cf30fefb5517d0f5e6498d5dc4e5da8f",
+      "sampleRate": 22050,
+      "frames": 3793,
+      "seconds": 0.17201814058956916,
+      "channels": 1,
+      "bitDepth": 16,
+      "provenance": "original-procedural-source"
+    },
+    {
+      "id": "footstep-3",
+      "file": "footstep-3.wav",
+      "category": "effects",
+      "bytes": 7982,
+      "sha256": "16f179ad1404773b7dd3971dbf0f16866badd03823f367e8c6e3ea4d98633e05",
+      "sampleRate": 22050,
+      "frames": 3969,
+      "seconds": 0.18,
+      "channels": 1,
+      "bitDepth": 16,
+      "provenance": "original-procedural-source"
+    }
+  ]
+}

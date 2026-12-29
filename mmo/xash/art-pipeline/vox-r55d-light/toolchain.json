@@ -1,0 +1,18 @@
+{
+  "scope": "Optional author-only GPL source toolchain; no third-party tool binaries, tool sources or map archives redistributed in project",
+  "cmake": {"version":"3.31.8","source":"https://github.com/Kitware/CMake/releases/tag/v3.31.8","archiveSHA256":"e3cde3ca83dc2d3212105326b8f1b565116be808394384007e7ef1c253af6caa","license":"BSD-3-Clause and listed component licenses","copyrightSHA256":"0676e30827684487aa0ea8f72f01e9460a6320fa34a2888df0ad1dd3e8a06eb8"},
+  "ericw": {"source":"https://github.com/ericwa/ericw-tools/tree/c243aa348c9e5a1838bb69cf6c3ff20bebd94a8a","version":"2.0.0-alpha11","commit":"c243aa348c9e5a1838bb69cf6c3ff20bebd94a8a","tree":"c3e81008e15976806a0022b6c8b8e8f32c7841e8","license":"GPLv3+ for Embree-enabled build, see exact COPYING and GPLv3 source","copyingSHA256":"32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670","gplv3SHA256":"8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"},
+  "tbb": {"source":"https://github.com/oneapi-src/oneTBB/tree/8b829acc65569019edb896c5150d427f288e8aba","version":"2021.11","commit":"8b829acc65569019edb896c5150d427f288e8aba","tree":"f20ce04443410deb57b7bf30286ac4a831797176","license":"Apache-2.0","licenseSHA256":"c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"},
+  "embree": {"source":"https://github.com/RenderKit/embree/tree/ff9381774dc99fea81a932ad276677aad6a3d4dd","version":"4.4.0","commit":"ff9381774dc99fea81a932ad276677aad6a3d4dd","tree":"3836941a52d078f4ecf687daa3c992dba067c52e","license":"Apache-2.0","licenseSHA256":"cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"},
+  "gitlinks": {
+    "fmt":{"commit":"407c905e45ad75fc29bf0f9bb7c5c2fd3475976f","tree":"07e6ac840f6697f4a83181d249a4c6aaf23b374e","licenseSHA256":"07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8"},
+    "jsoncpp":{"commit":"89e2973c754a9c02a49974d839779b151e95afd6","tree":"ed268efa0c5eab707fb8d7382dd1fd3a7886faec","licenseSHA256":"cec0db5f6d7ed6b3a72647bd50aed02e13c3377fd44382b96dc2915534c042ad"},
+    "nanobench":{"commit":"26a9c089ca54927c1658c046749ca1b8fd60422c","tree":"190f39084f2dcd9044a6a4f6e092983b50e26842","licenseSHA256":"592735a25e95ce6b07b0885b23fa33b505859418a057a7e2cece6df889a3a985"},
+    "pareto":{"commit":"47f491eeaead1b5a95e27ee3d6bc4c591b0e4462","tree":"4962f316f6028e3e6bdd08f99fdd8b5286b65873","licenseSHA256":"a915d4e6c5cd1ff78e36da007dee81a7f2ea7766fc13aa0cb9cebb24db02ee58"}
+  },
+  "googletest": {"source":"https://github.com/google/googletest/tree/f8d7d77c06936315286eb55f8de22cd23c188571","commit":"f8d7d77c06936315286eb55f8de22cd23c188571","tree":"747143d14ebee24861e6ec39ac58b482cc5523fd","licenseSHA256":"9702de7e4117a8e2b20dafab11ffda58c198aede066406496bef670d40a22138","fetch":"disconnected"},
+  "verifiedHost":{"compiler":"GCC/G++ Debian 14.2.0-19","make":"GNU Make 4.4.1","parallel":2,"cmakeSHA256":"d4f546c60c0c2c59e1866732f34f945fb383d43156b362165c2484ea416092d8","lightSHA256":"993dfa8438f3150bceb6748672e3ad396897d172c132b1b1508e34c76e54105f","libtbbSHA256":"73d7660a1551d568c9fe290dd020c9bfad46373b519de05de358f1b76a1baa18","libtbbmallocSHA256":"ae008630ff169ae15da2e32a4ba35f79768ad81e4a6f8d8cd43655dd0d08a3de","libembreeSHA256":"196985b85c4c9b9a1a72ac3c1e9c892a604364a5471a847d0b4746c794224ff8"},
+  "solverArgv": ["-extra","-threads","1","-dist","1","-bounce","0","-range","0.5","-gamma","1","-maxlight","0","-addmin","-minlight","4","hive_vox.bsp"],
+  "sourceBuildProofSHA256":"6a0d8ec0829b963616fccfaa62ba659c3718defa18dab6ebfa898762d4009ff6",
+  "scopeNote":"Binary hashes are provenance for the observed host, not a promise of bit-identical tool builds across machines; exact C/T output hashes always mandatory. Never use SDHLT or SDK-only licensed tools."
+}

@@ -245,6 +245,10 @@ if args.include_campaign_worlds:
         put(source,'xash/worlds/arrakis/basin/watershed/'+name)
     for f in sorted((XASH/'licenses').iterdir()):
         if f.is_file():put(f,'licenses/'+f.name)
+    # R55d: old .build BSP remains the exact original for R41/R52 guards.
+    # Apply only the verified lightmap recipe to the fresh packaged Vox copy.
+    from vox_r55d_light_package import apply_vox_r55d_light_to_output
+    apply_vox_r55d_light_to_output(out, XASH/'.build/chapters/vox/hive_vox.bsp')
 assert not list(out.rglob('*.zip')), 'Game data must never be bundled'
 source_commit = subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
 manifest = write_manifest(out, source_commit)

@@ -1,9 +1,11 @@
-# Atelier / Улей — private release v15
+# Atelier / Улей — historical private release v15
+
+> Historical record from 24 December, not the current release or player guide.
+> See the [current project overview and controls](../README.md). The launch link is shared privately with the owner.
 
 **Private, noncommercial, desktop-first fan prototype.** Published on 24 Dec
-after automated native release checks: https://hive-production-lab.notablehawthorn128.chatgpt.site.
-Exact game source `797fdbff0ad300cefc8b585b7079417760bfa26e`;
-private Site source `c275242e28507db82b1a34cc3826e5db2aac1566`.
+after automated native release checks.
+Exact game source `797fdbff0ad300cefc8b585b7079417760bfa26e`.
 Manual artistic/duration/hardware review remains. Not an official product,
 not a claim of AAA production quality or commercial distribution rights.
 

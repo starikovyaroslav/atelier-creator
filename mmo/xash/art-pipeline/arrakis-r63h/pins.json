@@ -1,0 +1,98 @@
+{
+  "currentMain": "afbb3269e799ac14c61d3a583080a315c9c62572",
+  "currentTree": "88a44c99eba70df10fd6551ea6e15cb97933db74",
+  "liveBase": "b5047bb8a1457da2a61f1d818e779d5a6d3a3def",
+  "proposedPaths": [
+    "mmo/xash/art-pipeline/arrakis-r63h/original-imagegen-sky.png",
+    "mmo/xash/art-pipeline/arrakis-r63h/README.md",
+    "mmo/xash/art-pipeline/arrakis-r63h/pins.json",
+    "mmo/xash/art-pipeline/arrakis-r63h/build_sky_fusion.py",
+    "mmo/xash/art-pipeline/arrakis-r63h/test_sky_fusion.py",
+    "mmo/xash/art-pipeline/arrakis-r63h/test_package.py",
+    "mmo/xash/arrakis_r63h_package.py",
+    "mmo/xash/stage_arrakis_r63h_release.py"
+  ],
+  "trackedInputs": {
+    "mmo/xash/art-pipeline/arrakis-r12/sky/arrakisbk.tga": {
+      "bytes": 786476,
+      "gitBlob": "1e4baf03fb2a29b89b0e9f7e41ba1b28a3136e79",
+      "sha256": "ddc9e4377498a3d27d4c1eff1d8493d51638b5c308bd59a70599bdd3b61e2f88"
+    },
+    "mmo/xash/art-pipeline/arrakis-r12/sky/arrakisdn.tga": {
+      "bytes": 786476,
+      "gitBlob": "91187a5933a8a8a970af8b05273db960e96091fb",
+      "sha256": "ea65ad00c522ce4c4876ebfbcb0b15b18ce0e24334dd4baa41441152b0f3c1ee"
+    },
+    "mmo/xash/art-pipeline/arrakis-r12/sky/arrakisft.tga": {
+      "bytes": 786476,
+      "gitBlob": "c648d76875be15a06dcf48f69af2c732d2f189ca",
+      "sha256": "9a19d78852993818a866609713deec1a21ef44711265435774a46707878dd375"
+    },
+    "mmo/xash/art-pipeline/arrakis-r12/sky/arrakislf.tga": {
+      "bytes": 786476,
+      "gitBlob": "3a4c63f1e4c600139c1205f8cab98216dba7da88",
+      "sha256": "278ecdb173306f58b11b0ae4210f1863b8b2d0cde496a4aab7209437848ee894"
+    },
+    "mmo/xash/art-pipeline/arrakis-r12/sky/arrakisrt.tga": {
+      "bytes": 786476,
+      "gitBlob": "a4a6db2d93a9cff27dcd86597d32b83283f2b51c",
+      "sha256": "5f6b91fb282e441b6318eeb630ec9a37abb475f4ff853e0b64e21846b8f562ed"
+    },
+    "mmo/xash/art-pipeline/arrakis-r12/sky/arrakisup.tga": {
+      "bytes": 786476,
+      "gitBlob": "b1544fb356a896f9badf8e463dee99080fe3212d",
+      "sha256": "4a4a1867ddd3b0b986ef6039c6d52ffa03b27014cb4a21ab84226bbb02582046"
+    },
+    "mmo/xash/art-pipeline/arrakis-r12/sky-depth-audit.npz": {
+      "bytes": 103221,
+      "gitBlob": "1906a088a25f7698c6533fd22fa4a7b7d98a3005",
+      "sha256": "7d6c37eaaebc42da740801e8d3fde1e54debe22247d6facf3127746b69a0d64b"
+    },
+    "mmo/xash/art-pipeline/arrakis-r12/build_geological_horizon.py": {
+      "bytes": 15274,
+      "gitBlob": "0c394957a7765deeefad34a85636b63805748427",
+      "sha256": "da78cf4fbe0b4acd22e520b2b16d08f4d1eed48ee7d539e54225e296f732f72c"
+    },
+    "mmo/xash/art-pipeline/material-transport/production_manifest.py": {
+      "bytes": 12316,
+      "gitBlob": "f43b0019889e5de3ccf21cd5709fb0247e6266ca",
+      "sha256": "eab9b3d3dcf8b58c8c04ce6947f9e1098af22254197e0a32d218117c26b5ec4d"
+    }
+  },
+  "frozenArtSource": {
+    "bytes": 1688294,
+    "gitBlob": "0be95099d9be692c5af7d966aed28c7bdedd8ec0",
+    "sha256": "b66ba69c1520ca7a6c66db0d92b035be1f8143915f9ab0008cb300c1aeaaa24a"
+  },
+  "baseArchive": {
+    "bytes": 271144,
+    "sha256": "2fbceb9f33426932c0c78d278fd639ee788c9072557423540be7181e8f12743e"
+  },
+  "correctedArchive": {
+    "bytes": 962349,
+    "sha256": "4adfb75490f39c3d7b8ddfe453a95c1779425b01776568f059ae8f773976ca2f"
+  },
+  "oldProfile": "3497c648f635672009f1898cd07fe8055933ee3888139013d3ab99a40a1ffc8a",
+  "newProfile": "2a29a906515d4e9a53537f0f9790cddebf3798dfb487ab1cf0e1978ee6ee9079",
+  "oldBuild": "9f4af2197252ec841cd1312bebb60b1d5e63abf9e32d8d1c49274fa82fec7baa",
+  "candidateBuild": "340f40833d12c8f6923b6c44129c25b7d3c3da66d26205df75fe43d12f01e122",
+  "candidateShift": "eb74bda3b6d5fcd663572d6eee424bd6b74e8e9b29ba50f7ba40df79b67de0fa",
+  "toolchain": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pillow": "13.0.0",
+    "zlib": "1.4"
+  },
+  "correctedFaces": {
+    "arrakisbk.tga": "e4fd76a221933566b1c26bb8f9fc512912193658a6a693a066282e08f03d973e",
+    "arrakisdn.tga": "ea65ad00c522ce4c4876ebfbcb0b15b18ce0e24334dd4baa41441152b0f3c1ee",
+    "arrakisft.tga": "75cad8861ffa9fa9802ac0d6499f9de7b2be76a17e90f4ebda91a5fc3750443a",
+    "arrakislf.tga": "1cbbceecaefb722d0fc20b22552a65e5831284f02175d3a0b4520b0dcb9abbcf",
+    "arrakisrt.tga": "8293422afe381a96a4027df295de000676f9be78928b984b79948a146285104f",
+    "arrakisup.tga": "0953bb1fd5ce4b285d78d525f0080d01a71aad85c0275d7fd1a5e2b21a0d85eb"
+  },
+  "oldShift": "6202a1a81ac5e73143702f3a07619ff572439005b48fc603490650e27449bc33",
+  "oldBytes": 248763404,
+  "candidateBytes": 249455403,
+  "offlineProofArchiveSha256": "2996bca1e9fbc81f01a9afde199950f2f02897c42be628cd1a50769122ec9dd1"
+}
